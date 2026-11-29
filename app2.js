@@ -252,8 +252,8 @@ const WSTAT = {open: ['Open chat', ''], archived: ['Archived', 'g'], you: ['Need
 async function workItems() {
   const [w, ch, q] = await Promise.all([dbLoad('cc', 'work', 5), L.chats(), L.queue().catch(() => ({docs: {}})), loadSunk()]);
   const over = w.docs || {}, inbox = docsOf(q), items = [], used = new Set();
-  ch.chats.forEach(([u, n, p, up]) => { const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
-    items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up}, o || {})); used.add((o && o.id) || u); used.add(u); });
+  ch.chats.forEach(([u, n, p, up, seat]) => { const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
+    items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat}, o || {})); used.add((o && o.id) || u); used.add(u); });
   Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
     const nm = ch.names[id] || ch.names[v.chat] || {};
     items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || nm.n || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, p: v.p || v.proj || nm.p || '', s: v.s || 'open'})); });
@@ -269,7 +269,7 @@ async function workItems() {
 }
 const closedNext = v => /nothing( else)? (is )?open|^done|closed out|no action|archive unless|\bdone\b[^.]*\.\s*archive/i.test(v.next || '');
 function workCard(w) { const st = w.moving ? ['Moving to next step', 'g'] : WSTAT[w.s] || [w.s, ''];
-  return `<div class="card ${w.s === 'you' ? 'flag' : ''} ${w.sunk ? 'fade' : ''}"><div class="row"><div class="t">${esc(w.n)}</div><span class="pill ${st[1]}">${esc(st[0])}</span></div>
+  return `<div class="card ${w.s === 'you' ? 'flag' : ''} ${w.sunk ? 'fade' : ''}"><div class="row"><div class="t">${esc(w.n)}</div><span class="pill ${st[1]}">${esc(st[0])}</span></div>${w.seat || w.up ? `<div class="s">${w.seat ? esc(w.seat) + ' chat' : ''}${w.seat && w.up ? ' · ' : ''}${w.up ? 'active ' + esc(when(w.up.length === 16 ? w.up + 'Z' : w.up)) : ''}</div>` : ''}
   ${w.next ? `<div class="p"><b style="color:var(--neon)">Next step</b> ${esc(w.next)}</div>` : ''}${w.moving ? `<div class="s">${esc(w.respKind)} ${esc(dts(w.respAt))}</div>` : ''}
   ${w.last ? `<details class="fold"><summary>Claude's last reply${w.last.at ? ' · ' + esc(dts(w.last.at + 'Z')) : ''}</summary>${w.last.h ? `<div class="s"><b>You:</b> ${esc(w.last.h)}</div>` : ''}<div class="p quote">${esc(w.last.a || '(last reply was only tool work, no text)')}</div></details>` : ''}
   ${w.replies.map(i => `<div class="p quote"><b>${esc(i.kind)}</b> ${esc(i.text || '')}${i.reply ? '\n\nClaude: ' + esc(String(i.reply).slice(0, 900)) : `\n<span class="muted">${i.status === 'new' ? 'queued, Claude picks this up on its next queue run' : esc(i.status || '')}</span>`}</div>`).join('')}

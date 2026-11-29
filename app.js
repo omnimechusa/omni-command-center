@@ -129,6 +129,7 @@ const L = {
   followups: () => data('followups', () => spJSON(board('proposal/followups.json')), 10),
   wrap: () => data('wrap', () => spText('Open Construction Projects/Claude outputs/wrapup/wrapup.html'), 30),
   ref: () => data('ref', () => spJSON(board('marketing/ref.json')), 600),
+  qfeed: () => data('qfeed', () => spJSON(board('finance/qbo/feed.json')), 30),
   qbo: () => data('qbolive', async () => { try { return await qboFromMail(); } catch (e) { const j = await spJSON(board('finance/qbo/live.json')); j.source = (j.source || '') + ' [fallback: ' + e.message + ']'; return j; } }, 30),
   score: () => data('score', async () => parseCSV(await spText(board('finance/scorecard/summary.csv'))), 60),
   scoreStatus: () => data('scoreStatus', () => spJSON(board('finance/scorecard/status.json')), 60),
@@ -194,18 +195,22 @@ function cashFromBS(rows) {
   const asOf = (rows.find(r => /^As of /i.test(lab(r))) || [''])[0];
   return {cashTotal: b >= 0 ? qnum(rows[b][1]) : null, cash, creditCards: get(/^Total Credit Cards$/i), asOfText: String(asOf), workingCapital: (get(/^Total Current Assets$/i) || 0) - (get(/^Total Current Liabilities$/i) || 0)};
 }
+/* past due = every bucket except Current (1-30, 31-60, 61-90, 91+) */
+function pastOf(x, p) { const ks = Object.keys(x.buckets); return Math.round(x.bucketCols.filter((i, j) => !/current/i.test(ks[j])).reduce((s, i) => s + (p.b[i] || 0), 0) * 100) / 100; }
 function qboBuild(ar, ap, bs) {
   const out = {source: 'QuickBooks 5 AM report emails (CC A/R Aging Summary, CC A/P Aging Summary, CC Balance Sheet)'};
   if (bs) Object.assign(out, cashFromBS(bs.rows), {asOf: bs.at});
   if (ar) { const x = agingFromRows(ar.rows); const over = Object.keys(x.buckets).filter(k => /61|91/.test(k));
     const oi = x.bucketCols.filter((i, j) => /61|91/.test(Object.keys(x.buckets)[j]));
     out.ar = {total: x.total, buckets: x.buckets, check: x.check, over60: over.reduce((s, k) => s + x.buckets[k], 0),
-      customers: x.people.filter(p => p.total > 0).map(p => ({name: p.name, total: p.total, over60: oi.reduce((s, i) => s + (p.b[i] || 0), 0)})).sort((a, b) => b.total - a.total)};
+      customers: x.people.filter(p => p.total > 0).map(p => ({name: p.name, total: p.total, over60: oi.reduce((s, i) => s + (p.b[i] || 0), 0), pastDue: pastOf(x, p)})).sort((a, b) => b.total - a.total)};
+    out.ar.pastDue = Object.keys(x.buckets).filter(k => !/current/i.test(k)).reduce((s, k) => s + x.buckets[k], 0);
     out.asOf = out.asOf || ar.at; }
   if (ap) { const x = agingFromRows(ap.rows); const keys = Object.keys(x.buckets);
     const oi = x.bucketCols.filter((i, j) => /31|61|91/.test(keys[j]));
     out.ap = {total: x.total, buckets: x.buckets, check: x.check, over30: keys.filter(k => /31|61|91/.test(k)).reduce((s, k) => s + x.buckets[k], 0),
-      vendors: x.people.filter(p => p.total > 0).map(p => ({name: p.name, total: p.total, over30: oi.reduce((s, i) => s + (p.b[i] || 0), 0)})).sort((a, b) => b.total - a.total)}; }
+      vendors: x.people.filter(p => p.total > 0).map(p => ({name: p.name, total: p.total, over30: oi.reduce((s, i) => s + (p.b[i] || 0), 0), pastDue: pastOf(x, p)})).sort((a, b) => b.total - a.total)};
+    out.ap.pastDue = keys.filter(k => !/current/i.test(k)).reduce((s, k) => s + x.buckets[k], 0); }
   return out;
 }
 
