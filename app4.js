@@ -137,6 +137,37 @@ function arCard(c) { const k = 'ar_' + c.name;
   return `<div class="card ${c.over60 > 0 ? 'flag' : ''}"><div class="row"><div class="t">${esc(c.name)}</div><div class="amt">${m$(c.total)}</div></div>${c.pastDue > 0 || c.over60 > 0 ? `<div class="s">${c.pastDue > 0 ? m$(c.pastDue) + ' past due' : ''}${c.over60 > 0 ? (c.pastDue > 0 ? ' · ' : '') + m$(c.over60) + ' over 60 days' : ''}</div>` : ''}
   <div class="acts">${c.total > 0 ? `<button class="btn ${c.over60 > 0 ? 'pri' : ''}" data-x="fchase" data-c="${esc(c.name)}">Draft the chase email ➜</button><button class="btn" data-x="asknow" data-title="${esc('A/R: ' + c.name)}" data-q="${esc('Which ' + c.name + ' invoices are open in QuickBooks, their due dates and days late, and the last email about payment from them?')}">Ask Claude now</button><button class="btn" data-x="todo" data-t="${esc('Chase ' + c.name + ' — ' + m$(c.over60 > 0 ? c.over60 : c.total) + (c.over60 > 0 ? ' over 60 days' : ' open'))}">To Do</button>` : `<button class="btn" data-x="todo" data-t="${esc('Apply ' + c.name + ' unapplied payment/credit ' + m$(c.total) + ' in QuickBooks')}">To Do: apply it</button>`}${sinkBtn(k)}</div></div>`; }
 X.fchase = async d => { const q = await L.qbo(); const c = ((q.ar || {}).customers || []).find(x => x.name === d.c); if (!c) return; await qAdd('email', 'fin_ar_' + c.name, 'Chase ' + c.name, fChase(c), {proj: 'Org Instructions'}); toast('Queued, Claude drafts it in Outlook for you to send'); return 'handled'; };
+
+/* QUICKBOOKS DUE-DATE FEED, NO CLAUDE (ORG-034, Tom 11/29 "make it a script not a task"): QuickBooks emails two more daily reports
+   ("CC A/R Aging Detail", "CC A/P Aging Detail", 5 AM, Excel) to tcm@; the phone parses them like the aging summaries and builds the same
+   feed shape as tools/qbo_feed.py. Falls back to SharePoint boards/finance/qbo/feed.json (last hand pull). */
+function detailRows(rows) {
+  const hi = rows.findIndex(r => r.some(c => /^due date$/i.test(String(c).trim())) && r.some(c => /^open balance$/i.test(String(c).trim())));
+  if (hi < 0) return null; const h = rows[hi].map(c => String(c).trim().toLowerCase());
+  const ci = re => h.findIndex(c => re.test(c)); const iDue = ci(/^due date$/), iOpen = ci(/^open balance$/), iNum = ci(/^num$|^no\.?$/), iDate = ci(/^date$/), iName = ci(/^(customer|vendor|name|customer full name|vendor display name)$/);
+  const d = v => { const m = String(v || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (!m) return null; const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return `${y}-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}`; };
+  return rows.slice(hi + 1).map(r => ({due: d(r[iDue]), open: qnum(r[iOpen]), name: iName >= 0 ? String(r[iName] || '').trim() : '', num: iNum >= 0 ? String(r[iNum] || '') : '', date: iDate >= 0 ? d(r[iDate]) : ''})).filter(x => x.due && x.open != null && Math.abs(x.open) > .004);
+}
+function feedSide(items, key) { const t = todayYMD(), td = new Date(t + 'T12:00:00');
+  const B = days => days <= 0 ? 'Current' : days <= 30 ? '1-30' : days <= 60 ? '31-60' : days <= 90 ? '61-90' : '91+';
+  const wk = s => { const x = new Date(s + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x.toISOString()); };
+  const rows = items.map(x => { const late = Math.round((td - new Date(x.due + 'T12:00:00')) / 864e5); return {[key]: x.name, num: x.num, date: x.date, due: x.due, open: Math.round(x.open * 100) / 100, late: Math.max(late, 0), b: B(late)}; }).sort((a, b) => a.due.localeCompare(b.due));
+  const buckets = {Current: 0, '1-30': 0, '31-60': 0, '61-90': 0, '91+': 0}; rows.forEach(r => buckets[r.b] += r.open);
+  const weeks = {}; rows.filter(r => r.b === 'Current').forEach(r => { const w = wk(r.due); weeks[w] = weeks[w] || {week: w, amt: 0, n: 0}; weeks[w].amt += r.open; weeks[w].n++; });
+  const by = {}; rows.filter(r => r.b !== 'Current').forEach(r => { const n = r[key]; by[n] = by[n] || {name: n, amt: 0, n: 0, maxLate: 0}; by[n].amt += r.open; by[n].n++; by[n].maxLate = Math.max(by[n].maxLate, r.late); });
+  const pastDue = Object.keys(buckets).filter(k => k !== 'Current').reduce((s, k) => s + buckets[k], 0);
+  return {total: rows.reduce((s, r) => s + r.open, 0), buckets, pastDue, pastDueCount: rows.filter(r => r.b !== 'Current').length, dueByWeek: Object.values(weeks).sort((a, b) => a.week.localeCompare(b.week)), pastDueBy: Object.values(by).sort((a, b) => b.amt - a.amt), [key === 'c' ? 'invoices' : 'bills']: rows}; }
+async function qfeedFromMail() { if (DEMO) throw new Error('demo');
+  const since = new Date(Date.now() - 4 * 864e5).toISOString();
+  const r = await g(`/me/messages?$filter=receivedDateTime ge ${since} and from/emailAddress/address eq 'quickbooks@notification.intuit.com'&$orderby=receivedDateTime desc&$top=40&$select=subject,receivedDateTime,hasAttachments`);
+  const load = async subj => { const m = (r.value || []).find(x => (x.subject || '').trim().toLowerCase() === subj.toLowerCase() && x.hasAttachments); if (!m) return null;
+    const a = await g(`/me/messages/${m.id}/attachments?$select=id,name`); const f = (a.value || []).find(x => /\.xlsx$/i.test(x.name)); if (!f) return null;
+    const wb = await readXlsx(await (await g(`/me/messages/${m.id}/attachments/${f.id}/$value`, {raw: true})).arrayBuffer()); return {at: m.receivedDateTime, rows: detailRows(Object.values(wb)[0] || [])}; };
+  const [ar, ap] = await Promise.all([load('CC A/R Aging Detail'), load('CC A/P Aging Detail')]);
+  if (!ar || !ar.rows) throw new Error('no detail emails yet');
+  const out = {asOf: ar.at, source: 'QuickBooks 5 AM detail report emails (CC A/R Aging Detail, CC A/P Aging Detail); no Claude', ar: feedSide(ar.rows, 'c')};
+  if (ap && ap.rows) out.ap = feedSide(ap.rows, 'v'); return out; }
+L.qfeed = () => data('qfeed', async () => { try { return await qfeedFromMail(); } catch (e) { const j = await spJSON(board('finance/qbo/feed.json')); j.source = (j.source || '') + ' [hand pull; ' + e.message + ']'; return j; } }, 30);
 const plSum = (p, sec, c) => p.rows.filter(r => r.section === sec).reduce((t, r) => t + ((r.amounts || {})[c] || 0), 0);
 V.finance_act = async () => { const [q, pl, plan] = await Promise.all([L.qbo().catch(() => null), L.pl().catch(() => null), L.plan().catch(() => null), loadSunk()]); const it = [], t = todayYMD();
   if (!q) it.push({k: 'qbmissing', h: `<div class="card flag"><div class="t">Waiting on the QuickBooks report emails</div><div class="s">Cash, A/R and A/P come from the 5 AM QuickBooks emails (CC A/R Aging Summary, CC A/P Aging Summary, CC Balance Sheet).</div></div>`});
