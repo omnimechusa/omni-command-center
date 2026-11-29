@@ -215,6 +215,8 @@ const WK = {q: '', fs: 'open'};
    so opening the phone never asks for a write sign-in. Keep this in step with the board's own block. */
 const MAIL_ME = 'tcm@omnimechusa.com';
 const pacDayS = d => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles'}).format(d);
+/* Tom 11/29 3:39 PM "ignore weekends in the averages": Sat/Sun are still counted (the yesterday tile needs them), just left out of the two averages. */
+const mailWkday = ds => { const p = ds.split('-').map(Number), k = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); return k >= 1 && k <= 5; };
 function pacMid(ds) { for (const o of ['-08:00', '-07:00']) { const d = new Date(ds + 'T00:00:00' + o); if (pacDayS(d) === ds && pacDayS(new Date(d - 1)) !== ds) return d; } return new Date(ds + 'T00:00:00-08:00'); }
 function pacBack(n) { const b = pacMid(pacDayS(new Date())).getTime(), o = []; for (let i = 1; i <= n; i++) o.push(pacDayS(new Date(b - i * 864e5 + 432e5))); return o; }
 async function mailDayCount(ds) {
@@ -232,14 +234,14 @@ L.mailStats = () => data('mailStats', async () => {
   let fills = 10; /* cap the per-load fill so a first open isn't 30 calls deep */
   for (const ds of want) { if (typeof days[ds] === 'number') continue; if (fills-- <= 0) break;
     try { days[ds] = await mailDayCount(ds); } catch (_) { break; } }
-  const avg = n => { const w = pacBack(n); if (!w.every(k => typeof days[k] === 'number')) return null;
-    const tot = w.reduce((s, k) => s + days[k], 0); return {v: Math.round(tot / n * 10) / 10, tot}; };
+  const avg = n => { const w = pacBack(n).filter(mailWkday); if (!w.length || !w.every(k => typeof days[k] === 'number')) return null;
+    const tot = w.reduce((s, k) => s + days[k], 0); return {v: Math.round(tot / w.length * 10) / 10, tot, n: w.length}; };
   return {today, yest: days[want[0]], a7: avg(7), a30: avg(30)};
 }, 30);
 const mailAvgKpis = ms => {
   if (!ms) return '';
-  const n = v => v == null ? '–' : v, a = x => x ? x.v : '–', sub = (x, d) => x ? x.tot.toLocaleString() + ' \u00f7 ' + d : 'still counting';
-  return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today (so far)')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/day \u00b7 7-day avg \u00b7 ' + sub(ms.a7, 7))}${kpi(a(ms.a30), 'Emails/day \u00b7 30-day avg \u00b7 ' + sub(ms.a30, 30))}</div>`;
+  const n = v => v == null ? '–' : v, a = x => x ? x.v : '–', sub = x => x ? x.tot.toLocaleString() + ' \u00f7 ' + x.n + ' weekdays' : 'still counting';
+  return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today (so far)')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/weekday \u00b7 last 7 days \u00b7 ' + sub(ms.a7))}${kpi(a(ms.a30), 'Emails/weekday \u00b7 last 30 days \u00b7 ' + sub(ms.a30))}</div>`;
 };
 
 L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null, names = {};
