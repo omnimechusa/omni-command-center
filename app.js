@@ -1,7 +1,7 @@
 /* Omni Command Center: phone app. Reads Tom's Microsoft 365 (Outlook, To Do,
    Calendar, SharePoint "Claude outputs") with his own sign-in. No server. */
-(function () {
 'use strict';
+/* Top-level names are shared with app2.js, app3.js and app4.js (plain scripts, same page). */
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
@@ -155,7 +155,7 @@ function parseCSV(t) {
   const h = rows.shift() || []; return rows.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
 }
 let xlsxLoaded = null;
-function loadXlsx() { return xlsxLoaded || (xlsxLoaded = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/xlsx.mini.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })); }
+function loadXlsx() { return xlsxLoaded || (xlsxLoaded = new Promise((res, rej) => { const s = document.createElement('script'); s.src = (location.pathname.includes('/next/') ? '../' : '') + 'lib/xlsx.mini.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })); }
 async function readXlsx(buf) { await loadXlsx(); const wb = XLSX.read(buf, {type: 'array'}); const out = {};
   wb.SheetNames.forEach(n => { out[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, raw: false, defval: ''}); }); return out; }
 
@@ -227,31 +227,48 @@ async function qboFromMail() {
 
 /* ---------------- router ---------------- */
 const TABS = {
-  command: [['today', 'Today'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['work', 'Work'], ['systems', 'Systems Review'], ['dash', 'Dashboards'], ['seats', 'Seats']],
-  construction: [['checkins', 'Daily Check-Ins'], ['wrap', 'Wrap-Up'], ['jobs', 'Job Board'], ['thursday', 'Thursday Reports'], ['leadtime', 'Lead Times'], ['permits', 'Permits'], ['permitdesk', 'Permit Desk']],
-  sales: [['due', 'Bids due'], ['followups', 'Follow-ups'], ['submitted', 'Submitted'], ['hold', 'On hold'], ['kit', 'Tools'], ['bidboard', 'Bid Board']],
-  finance: [['cash', 'Cash · A/R · A/P'], ['plan', '2027 Plan'], ['pl', 'P&L by dept'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['tools', 'Tool Accounts']],
-  marketing: [['content', 'Content'], ['site', 'Site health'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms'], ['reviews', 'Reviews']]
+  command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
+  wrap: [['myweek', 'My week']],
+  construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
+  sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['kit', 'Tools'], ['bidboard', 'Bid Board']],
+  finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
+  marketing: [['act', 'Needs you'], ['content', 'Content queue'], ['site', 'Site health'], ['leads', 'Leads'], ['reviews', 'Review emails'], ['ideas', 'Ideas'], ['systems', 'Systems'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms']]
 };
+const DYN = {}, VD = {}, BADGE = {};   /* DYN[tab]() = live sub-tab list; VD[tab](sub) = view for dynamic subs; BADGE['tab_sub'] = count */
 let cur = store.get('route', {tab: 'command', sub: {}});
-function sub() { return cur.sub[cur.tab] || TABS[cur.tab][0][0]; }
-function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); render(); }
+if (!TABS[cur.tab]) cur.tab = 'command';
+function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } catch (_) { return TABS[tab]; } }
+function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
+function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); };
+function paintNav() {
+  const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
+  document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === cur.tab); let n = b.querySelector('.n'); const v = tot[b.dataset.tab];
+    if (v) { if (!n) { n = document.createElement('b'); n.className = 'n'; b.appendChild(n); } n.textContent = v; } else if (n) n.remove(); });
+  const cs = sub();
+  $('#sub').innerHTML = subsOf(cur.tab).map(([k, l]) => `<button data-s="${k}" class="${k === cs ? 'on' : ''}">${esc(l)}${BADGE[cur.tab + '_' + k] ? `<span class="n">${BADGE[cur.tab + '_' + k]}</span>` : ''}</button>`).join('');
+  $('#sub').querySelectorAll('button').forEach(b => b.onclick = () => go(cur.tab, b.dataset.s));
+  const on = $('#sub .on'); if (on) { const nav = $('#sub'); nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2); }
+}
 
-let seq = 0;
+let seq = 0, lastKey = '';
 async function render() {
   const my = ++seq; refreshSeat();
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === cur.tab));
-  $('#sub').innerHTML = TABS[cur.tab].map(([k, l]) => `<button data-s="${k}" class="${k === sub() ? 'on' : ''}">${esc(l)}</button>`).join('');
-  $('#sub').querySelectorAll('button').forEach(b => b.onclick = () => go(cur.tab, b.dataset.s));
-  view.innerHTML = '<div class="loading">Loading…</div>';
+  paintNav();
+  const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
+  if (!same) view.innerHTML = '<div class="loading">Loading…</div>';
+  lastKey = key;
   $('#refresh').classList.add('spin');
   try {
-    const html = await V[cur.tab + '_' + sub()]();
+    const s0 = sub(); const fn = V[key] || (VD[cur.tab] ? () => VD[cur.tab](s0) : null);
+    if (!fn) throw new Error('This tab is not built yet: ' + key);
+    const html = await fn();
     if (my !== seq) return;
     view.innerHTML = html;
-    (W[cur.tab + '_' + sub()] || (() => {}))();
+    (W[key] || W[cur.tab] || (() => {}))();
+    if (same) window.scrollTo(0, y);
+    paintNav();
   } catch (e) { if (my === seq) view.innerHTML = err(e); }
   if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); }
 }
@@ -660,7 +677,7 @@ V.command_queue = async () => {
     ${i.chat ? `<div class="acts"><a class="btn" href="https://claude.ai/chat/${esc(i.chat)}" target="_blank" rel="noopener">Open chat</a></div>` : ''}</div>`;
   return `<h2>Ask Claude<small>goes to the Command Center queue</small></h2><div class="card"><textarea id="qtext" rows="3" placeholder="What do you need done?"></textarea>
     <div class="addrow"><select id="qproj">${PROJECTS.map(p => `<option>${esc(p[0])}</option>`).join('')}</select><button class="btn pri" onclick="OMNI.ask()">Queue it</button></div>
-    <div class="muted">The queue runner picks it up on its next run and answers here.</div></div>`
+    <div class="muted">Claude starts a chat in that project. The desktop board on your PC kicks the queue runner within a few minutes; results show below.</div></div>`
     + (needs.length ? '<h2>Needs you</h2>' + needs.map(card).join('') : '') + '<h2>Recent</h2>' + (items.filter(i => !needs.includes(i)).slice(0, 40).map(card).join('') || '<div class="empty">Queue is empty.</div>');
 };
 V.command_drafts = async () => {
@@ -713,7 +730,7 @@ async function refreshSeat() {
 V.command_seats = async () => {
   const s = await refreshSeat(); const eng = /engineering/.test(s.primary);
   const q = await L.queue().catch(() => ({docs: {}}));
-  const pending = Object.values(q.docs || {}).filter(i => i.kind === 'seat' && /new|working/.test(i.status || ''));
+  const pending = Object.values(q.docs || {}).filter(i => (i.kind === 'seat' || i.was === 'seat') && /new|working/.test(i.status || ''));
   return `<div class="kpis">${kpi(esc(s.primary), 'Active Claude seat', 'hot')}${kpi(esc(s.since ? when(s.since) : '–'), 'Since')}</div>
   <div class="card ${eng ? 'flag' : 'good'}"><div class="t">${eng ? 'Takeover: engineering@ is running things' : 'Normal: tcm@ is primary'}</div>
   <div class="s">The phone app reads the same SharePoint data either way. The seat decides which Claude account runs the queue, tasks and the desktop board.</div>
@@ -904,7 +921,7 @@ Object.assign(OMNI_X, {
 
 window.OMNI = {
   go, tool: openTool,
-  async seat(action) { try { await queueAdd({kind: 'seat', title: action === 'take over' ? 'Take over: make engineering@ primary' : 'Hand back: make tcm@ primary', text: action, project: 'Org Instructions', projectId: '01a123f3-23f0-74f4-ba0d-6982b034e16d'}); toast('Seat switch queued for Claude'); render(); } catch (e) { toast(e.message); } }, set(k, v) { store.set(k, v); render(); },
+  async seat(action) { try { await qAdd('seat', 'seat_' + Date.now(), action === 'take over' ? 'Take over: make engineering@ primary' : 'Hand back: make tcm@ primary', action, {proj: 'Org Instructions'}); render(); } catch (e) { toast(e.message); } }, set(k, v) { store.set(k, v); render(); },
   pickList(k, id) { store.set(k, id); render(); },
   adminSet(type, v) { if (type === 'link' && !/^https?:\/\//.test(v)) return toast('Paste the full https:// link'); store.set('admin', type === 'todo' ? {type, id: v} : {type, url: v, name: 'Admin To Do'}); render(); },
   adminReset() { store.set('admin', null); render(); },
@@ -934,9 +951,9 @@ window.OMNI = {
       else await gw(`/me/messages/${id}`, {method: 'PATCH', body: {isRead: act === 'read'}}, MAIL_SCOPES, 'Marking read');
       delete mem.inbox; if (btn) { toast(act === 'archive' ? 'Archived' : 'Done'); if (act === 'archive') { $('#sheet').hidden = true; render(); } } } catch (e) { if (btn) toast(e.message); } },
   async askMail(id) { const t = document.getElementById('askc').value.trim(); if (!t) return toast('Say what you want done');
-    try { const m = await g(`/me/messages/${id}?$select=internetMessageId,subject`); await queueAdd({kind: 'email', ref: m.internetMessageId || id, title: 'Email: ' + (m.subject || ''), text: t, project: 'Org Instructions', projectId: '01a123f3-23f0-74f4-ba0d-6982b034e16d'}); toast('Queued for Claude'); document.getElementById('askc').value = ''; } catch (e) { toast(e.message); } },
+    try { const m = await g(`/me/messages/${id}?$select=internetMessageId,subject`); await qAdd('email', m.internetMessageId || id, 'Email: ' + (m.subject || ''), t + ' (Inbox email, internetMessageId ' + (m.internetMessageId || id) + ')', {proj: 'Org Instructions'}); document.getElementById('askc').value = ''; } catch (e) { toast(e.message); } },
   async ask() { const t = document.getElementById('qtext').value.trim(); if (!t) return toast('Type a request'); const p = document.getElementById('qproj').value; const pr = PROJECTS.find(x => x[0] === p) || [];
-    try { await queueAdd({kind: 'ask', title: t.slice(0, 80), text: t, project: p, projectId: pr[1] || ''}); toast('Queued for Claude'); render(); } catch (e) { toast(e.message); } },
+    try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); render(); } catch (e) { toast(e.message); } },
   async answer(qid) { const t = document.getElementById('ans_' + qid).value.trim(); if (!t) return;
     try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
   async decide(fid, status) { const path = C.paths.boards + '/content/findings.json';
@@ -978,7 +995,7 @@ function signInScreen() {
   $('#signin').onclick = () => pca.loginRedirect({scopes: SCOPES});
 }
 async function boot() {
-  if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register((location.pathname.includes('/next/') ? '../' : '') + 'sw.js').catch(() => {});
   if (DEMO) { await new Promise(r => { const s = document.createElement('script'); s.src = 'mock.js'; s.onload = r; document.head.appendChild(s); }); }
   try {
     if (!(await initAuth())) return setupScreen();
@@ -987,5 +1004,4 @@ async function boot() {
   } catch (e) { view.innerHTML = err(e); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 5 * 6e4) { Object.keys(mem).forEach(k => delete mem[k]); render(); } store.set('lastShow', Date.now()); } });
-boot();
-})();
+/* boot() is called at the end of app4.js, after every view is registered */

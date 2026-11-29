@@ -3,14 +3,23 @@
 Installable home-screen app (PWA) for Tom's Command Center. Plain HTML/JS, no server, no build step.
 Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph, delegated).
 
-## Tabs
-| Tab | Sub-tabs | Data |
-|---|---|---|
-| Command | Today, To Do, Admin To Do, Inbox, Claude queue | Outlook calendar + inbox, Microsoft To Do (check off / add), SharePoint `boards/cc/inbox.json` |
-| Construction | Daily Check-Ins, Job Board, Thursday Reports, Permits | Joyce's "Daily Check-In" emails, `Accounting/Tom/JobBoard/publish/<newest>/board-data.txt`, Sigma "Daily Reports Weekly" + "Weekly Timecard Exceptions Report" (xlsx opened in-app), `Claude outputs/permits/desk-data.json` |
-| Sales | Bids due, Submitted, On hold | `boards/proposal/bids.json` |
-| Finance | Cash/A/R/A/P, P&L by dept, Scorecard, Payment mix, Tool Accounts | `boards/finance/qbo/live.json`, `pl_class.json`, `scorecard/summary.csv`, `paymix-pc.json`, `Accounting/AP/Employee Tool Purchase Assistance Program/Tool_Account_Master.xlsx` |
-| Marketing | Content, Site health, Uniforms, Reviews | `boards/content/posts.json`, `siteChecks.json`, uniform app link + uniform report emails, `boards/marketing/reviews.json` |
+## Tabs (v8, 11/29/26: same tabs, cards and buttons as the desktop Command Center)
+| Tab | Sub-tabs |
+|---|---|
+| Command | Today, Email (reply queue: Claude's drafts, Reply / Reply all, File, Delete, To Do), Work + next steps, Claude incidents, To Do, Mgmt To Do, Ask Claude (queue), Timecard Exceptions, Systems Review, Inbox, Drafts, Dashboards, Seats |
+| Wrap-Up | My week, each person's action list (Done / new date / reassign), every wrap-up section, full wrap-up |
+| Construction | Needs you, KPIs, Job KPI reports, Job Board, Service, Review, Permits, Inspections, Lead Times, Field Reports, Daily Check-Ins, Thursday Reports, Permit Desk |
+| Sales | Needs you, Pending, Submitted (Sold / Lost / follow-up), Follow-ups, CRM queue, On hold, Open jobs, Filing log, Tools, Bid Board |
+| Finance | Needs you, Cash, Cashflow, A/R, A/P, P&L, 2027 Plan, Scorecard, Payment mix, QBO change log, Tool Accounts |
+| Marketing | Needs you, Content queue (approve / edit / ask for changes), Site health, Leads, Review emails, Ideas, Systems, How We Stand Out, Uniforms |
+
+Data is the same store the desktop board uses: SharePoint `Claude outputs/boards/<key>/<file>.json`, the Claude queue `boards/cc/inbox.json`,
+drop-to-bottom list `boards/cc/sunk.json`, plus the signed-in person's own Outlook, To Do and calendar. No QuickBooks connector on a phone:
+Cash, A/R and A/P come from the 5 AM QuickBooks report emails.
+
+## Files
+- `app.js` core, sign-in, Graph, router, original views. `app2.js` shared helpers + Command. `app3.js` Wrap-Up + Construction. `app4.js` Sales, Finance, Marketing, badges, start-up.
+- One tap handler: a button with `data-x="name"` runs `X.name(dataset, button, card)`.
 
 ## Setup (once)
 1. Host this folder on HTTPS (GitHub Pages or any static host).
@@ -20,5 +29,5 @@ Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph,
 
 ## Change things
 - Paths, mail senders, links: `config.js`.
-- Views: `app.js`, one `V.<tab>_<sub>` function per screen. Bump `?v=` in `index.html` and `SHELL` in `sw.js` after edits.
+- Views: `app.js`, one `V.<tab>_<sub>` function per screen (in `app.js` to `app4.js`). Bump `?v=` in `index.html` and `SHELL` + file list in `sw.js` after edits.
 - Test locally: `python3 -m http.server` in this folder, open `/?demo` (needs the git-ignored `mock.js` + `mock-data/`).
