@@ -45,7 +45,7 @@ async function initAuth() {
   if (DEMO) return true;
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
-    auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: location.origin + location.pathname},
+    auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: location.origin + location.pathname.replace(/next\/$/, '')},
     cache: {cacheLocation: 'localStorage'}
   });
   await pca.initialize();
