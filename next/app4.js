@@ -174,7 +174,7 @@ L.apReport = () => data('apReport', async () => { const wb = await readXlsx(awai
   let rd = null, wafd = null; const drafts = [];
   for (const c of rows) { if (!rd && c.some(v => /^Omni Mechanical Inc/.test(String(v)))) rd = c.map(md).find(Boolean) || null;
     const wi = c.findIndex(v => /^Wafd Total$/i.test(String(v).trim())); if (wi >= 0 && wafd == null) for (let j = wi + 1; j < c.length; j++) { const v = qnum(c[j]); if (v != null && v !== 0) { wafd = v; break; } }
-    for (let i = 1; i < c.length - 1; i++) { const d = md(c[i]), a = qnum(c[i + 1]), nm = String(c[i - 1] || '').trim(); if (d && a != null && a > 0 && nm && !md(nm) && isNaN(+nm.replace(/[$,]/g, ''))) { drafts.push({name: nm, date: d, amt: a}); break; } } }
+    const d = md(c[14]), a = qnum(c[15]); if (d && a != null && a > 0) drafts.push({name: String(c[13] || '').trim(), date: d, amt: a}); }   /* autodraft block: name, date, amount in columns N-P (same columns the desktop add-on reads) */
   return {rd, wafd, drafts}; }, 30);
 V.finance_cf = async () => { let r; try { r = await L.apReport(); } catch (e) { return `<div class="err">Couldn't read Alvina's AP APPROVAL REPORT: ${esc(e.message)}</div>`; }
   if (r.wafd == null) return `<div class="card flag"><div class="t">Couldn't find the WaFd total in the AP APPROVAL REPORT</div><div class="s">The report layout changed. Cash and drafts are on the desktop board until this reader is updated.</div></div>`;
