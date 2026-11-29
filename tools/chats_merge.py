@@ -1,0 +1,41 @@
+"""Command Center chat list merge (ORG-034, 11/29/26). No Claude logic: a refresh run pastes what it read from claude.ai Recents.
+Usage: python3 -I chats_merge.py <old chats.json> <pulled.json> <out dir>
+pulled.json = {"engineering@": [[uuid, name, iso_utc_minute_or_relative], ...], "tcm@": [...]} (newest first, as Recents lists them).
+Relative times ("Just now", "5 minutes ago", "2 hours ago", "3 days ago", "Nov 20") are turned into UTC ISO minutes.
+Keeps every older chat already in chats.json (project kept), updates name/time/seat for pulled ones, sorts newest first,
+drops personal chats by keyword. Writes chats.json + chats-meta.json."""
+import json, sys, re, datetime as dt
+old = json.load(open(sys.argv[1])) if sys.argv[1] != '-' else []
+pulled = json.load(open(sys.argv[2])); out = sys.argv[3]
+now = dt.datetime.now(dt.timezone.utc)
+PERSONAL = re.compile(r'christmas|picks and lineups|lineup|sleeper|snacks|lifting|dividend|trading bot|workout|diet', re.I)
+MON = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+def when(s):
+    s = str(s).strip()
+    if re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d', s): return s[:16]
+    m = re.match(r'(\d+|an?|one)\s+(minute|hour|day|week)s?\s+ago', s, re.I)
+    if m:
+        n = 1 if m.group(1).lower() in ('a', 'an', 'one') else int(m.group(1))
+        return (now - dt.timedelta(**{m.group(2).lower() + 's': n})).strftime('%Y-%m-%dT%H:%M')
+    if re.match(r'just now|now', s, re.I): return now.strftime('%Y-%m-%dT%H:%M')
+    m = re.match(r'([A-Z][a-z]{2})\s+(\d{1,2})', s)
+    if m:
+        y = now.year if MON[m.group(1)] <= now.month else now.year - 1
+        return f'{y}-{MON[m.group(1)]:02d}-{int(m.group(2)):02d}T20:00'
+    return now.strftime('%Y-%m-%dT%H:%M')
+by = {r[0]: r for r in old}
+n_new = 0
+for seat, rows in pulled.items():
+    for r in rows:
+        u, name, t = r[0], r[1], r[2] if len(r) > 2 else ''
+        proj = r[3] if len(r) > 3 else ''
+        if PERSONAL.search(name): by.pop(u, None); continue
+        prev = by.get(u)
+        if not prev: n_new += 1
+        by[u] = [u, name, proj or (prev[2] if prev else ''), when(t), seat]
+rows = sorted(by.values(), key=lambda r: r[3], reverse=True)[:250]
+json.dump(rows, open(out + '/chats.json', 'w'))
+seats = {}
+for r in rows: seats[r[4] if len(r) > 4 else '?'] = seats.get(r[4] if len(r) > 4 else '?', 0) + 1
+json.dump({'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'chats': len(rows), 'new': n_new, 'seats': seats, 'by': 'Command Center chat refresh (tools/chats_merge.py)'}, open(out + '/chats-meta.json', 'w'))
+print('OK', len(rows), 'chats,', n_new, 'new,', seats)
