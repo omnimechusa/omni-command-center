@@ -343,7 +343,7 @@ async function bgBadges() { try { await loadSunk();
   try { const M = await wrapModel(); if (M) BADGE.wrap_myweek = wMine(M).filter(a => !isSunk(wKey(a))).length; } catch (_) {}
   paintNav(); }
 
-/* ASK CLAUDE NOW (instant answers, ORG-033 11/29/26). The phone queues kind "answer" with instant:true; the desktop board's queue kick
+/* ASK CLAUDE NOW (instant answers, ORG-034 11/29/26). The phone queues kind "answer" with instant:true; the desktop board's queue kick
    (ui.txt) starts the runner within ~15-30 s and the runner answers it itself (read-only) and writes the answer into the queue item.
    The phone polls the queue file every 8 s and shows the answer here. Typical wait: 1-3 minutes. */
 const ASKNOW = {};
