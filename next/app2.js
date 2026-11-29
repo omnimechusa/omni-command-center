@@ -208,9 +208,12 @@ function folderPick(key, q) { const box = document.querySelector(`[data-fr="${ke
    boards/cc/work.json (what Claude keeps current) + the chat list (boards/cc/chats.json + lastreplies.json when present).
    Every card: Approve next step, Reject / hold, Mark done, Archive, send the next instruction to its chat, or start a new chat. */
 const WK = {q: '', fs: 'open'};
-L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null;
-  try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
-  return {chats: Array.isArray(chats) ? chats : [], last: last || {}, meta}; }, 10);
+L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null, names = {};
+  try { names = (await spJSON(board('cc/chatnames.json'))).names || {}; } catch (_) {}
+  try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
+  if (meta && meta.updated && Date.now() - Date.parse(meta.updated) < 3 * 864e5) { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
+  (Array.isArray(chats) ? chats : []).forEach(c => { names[c[0]] = {n: c[1], p: c[2]}; });
+  return {chats: Array.isArray(chats) ? chats : [], last: last || {}, meta, names}; }, 30);
 const WSTAT = {open: ['Open chat', ''], archived: ['Archived', 'g'], you: ['Needs you', 'y'], claude: ['Claude next', 'g'], wait: ['Waiting', ''], done: ['Done', 'g']};
 async function workItems() {
   const [w, ch, q] = await Promise.all([dbLoad('cc', 'work', 5), L.chats(), L.queue().catch(() => ({docs: {}})), loadSunk()]);
@@ -218,7 +221,8 @@ async function workItems() {
   ch.chats.forEach(([u, n, p, up]) => { const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
     items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up}, o || {})); used.add((o && o.id) || u); used.add(u); });
   Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
-    items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, s: v.s || 'open'})); });
+    const nm = ch.names[id] || ch.names[v.chat] || {};
+    items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || nm.n || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, p: v.p || v.proj || nm.p || '', s: v.s || 'open'})); });
   const RESP = {reply: 'Sent', approve: 'Approved', reject: 'Rejected', newchat: 'Sent to a new chat', email: 'Sent', fix: 'Sent'};
   return items.map(x => { x.p = PALIAS[x.p] || x.p || x.proj || 'No project';
     const nc = inbox.filter(i => i.ref === x.id && i.newChat).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
