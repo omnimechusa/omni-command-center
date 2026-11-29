@@ -282,6 +282,7 @@ V.command_today = async () => {
   const [cal, inbox, bids, checks, permits, me] = await Promise.all([
     L.calendar().catch(() => null), L.inbox().catch(() => null), L.bids().catch(() => null),
     L.checkins().catch(() => null), L.permits().catch(() => null), L.me().catch(() => null)]);
+  const mstats = await L.mailStats().catch(() => null);
   const t = todayYMD();
   const unread = inbox ? (inbox.value || []).filter(m => !m.isRead).length : '–';
   const active = bids ? Object.values(bids.docs || {}).filter(b => b.section === 'active') : [];
@@ -294,7 +295,7 @@ V.command_today = async () => {
   const engSeat = /engineering/.test(SEAT.primary);
   let h = (engSeat ? `<div class="card flag" onclick="OMNI.go('command','seats')"><div class="t">Takeover on: engineering@ is the active Claude seat</div><div class="s">Tap for seat details or to hand back.</div></div>` : '') + `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}${me ? ', ' + esc((me.displayName || '').split(' ')[0]) : ''}<small>${esc(day(new Date()))}</small></h2>
   <div class="kpis">${kpi(unread, 'Unread in Inbox', unread > 0 ? 'hot' : '')}${kpi(dueWeek.length, 'Bids due in 7 days', dueWeek.length ? 'hot' : '')}
-  ${kpi(late.length, 'Active bids past due', late.length ? 'warn' : '')}${kpi(flags.length + '/' + latest.length, 'Check-ins flagged', flags.length ? 'warn' : '')}</div>`;
+  ${kpi(late.length, 'Active bids past due', late.length ? 'warn' : '')}${kpi(flags.length + '/' + latest.length, 'Check-ins flagged', flags.length ? 'warn' : '')}</div>` + mailAvgKpis(mstats);
   h += `<h2>Today<small>${evs.length} on the calendar</small></h2>`;
   h += evs.length ? evs.map(e => `<div class="card"><div class="row"><div><div class="t">${esc(e.subject)}</div><div class="s">${e.isAllDay ? 'All day' : time(utc(e.start.dateTime)) + ' – ' + time(utc(e.end.dateTime))}${e.location && e.location.displayName ? ' · ' + esc(e.location.displayName) : ''}</div></div></div></div>`).join('') : '<div class="empty">Nothing on the calendar today.</div>';
   if (flags.length) h += `<h2>Field needs you<small>${esc(latest.date || '')}</small></h2>` + flags.map(checkinCard).join('');

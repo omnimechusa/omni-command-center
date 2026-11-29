@@ -208,6 +208,40 @@ function folderPick(key, q) { const box = document.querySelector(`[data-fr="${ke
    boards/cc/work.json (what Claude keeps current) + the chat list (boards/cc/chats.json + lastreplies.json when present).
    Every card: Approve next step, Reject / hold, Mark done, Archive, send the next instruction to its chat, or start a new chat. */
 const WK = {q: '', fs: 'open'};
+/* EMAILS PER DAY (Tom 11/29) — the same four numbers as the desktop board: emails RECEIVED per full
+   Pacific day, every folder, leaving out anything sent by tcm@. Saved days come from the shared file
+   boards/cc/mailstats.json that the board writes; the phone counts today itself and fills in any day the
+   board hasn't counted yet, with Graph's $count (one call a day, no paging) and never writes the file,
+   so opening the phone never asks for a write sign-in. Keep this in step with the board's own block. */
+const MAIL_ME = 'tcm@omnimechusa.com';
+const pacDayS = d => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles'}).format(d);
+function pacMid(ds) { for (const o of ['-08:00', '-07:00']) { const d = new Date(ds + 'T00:00:00' + o); if (pacDayS(d) === ds && pacDayS(new Date(d - 1)) !== ds) return d; } return new Date(ds + 'T00:00:00-08:00'); }
+function pacBack(n) { const b = pacMid(pacDayS(new Date())).getTime(), o = []; for (let i = 1; i <= n; i++) o.push(pacDayS(new Date(b - i * 864e5 + 432e5))); return o; }
+async function mailDayCount(ds) {
+  const a0 = pacMid(ds), a = a0.toISOString(), b = pacMid(pacDayS(new Date(a0.getTime() + 864e5 + 432e5))).toISOString();
+  const base = `/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge ${a} and receivedDateTime lt ${b}`;
+  const h = {headers: {ConsistencyLevel: 'eventual'}};
+  try { const r = await g(encodeURI(base + ` and from/emailAddress/address ne '${MAIL_ME}'`), h); return r['@odata.count']; }
+  catch (_) { const r = await g(encodeURI(base), h); return r['@odata.count']; }
+}
+L.mailStats = () => data('mailStats', async () => {
+  let days = {};
+  try { const j = await dbLoad('cc', 'mailstats', 60); days = Object.assign({}, (((j.docs || {}).days || {}).days) || {}); } catch (_) {}
+  let today = null; try { today = await mailDayCount(pacDayS(new Date())); } catch (_) {}
+  const want = pacBack(30);
+  let fills = 10; /* cap the per-load fill so a first open isn't 30 calls deep */
+  for (const ds of want) { if (typeof days[ds] === 'number') continue; if (fills-- <= 0) break;
+    try { days[ds] = await mailDayCount(ds); } catch (_) { break; } }
+  const avg = n => { const w = pacBack(n); if (!w.every(k => typeof days[k] === 'number')) return null;
+    const tot = w.reduce((s, k) => s + days[k], 0); return {v: Math.round(tot / n * 10) / 10, tot}; };
+  return {today, yest: days[want[0]], a7: avg(7), a30: avg(30)};
+}, 30);
+const mailAvgKpis = ms => {
+  if (!ms) return '';
+  const n = v => v == null ? '–' : v, a = x => x ? x.v : '–', sub = (x, d) => x ? x.tot.toLocaleString() + ' \u00f7 ' + d : 'still counting';
+  return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today (so far)')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/day \u00b7 7-day avg \u00b7 ' + sub(ms.a7, 7))}${kpi(a(ms.a30), 'Emails/day \u00b7 30-day avg \u00b7 ' + sub(ms.a30, 30))}</div>`;
+};
+
 L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null, names = {};
   try { names = (await spJSON(board('cc/chatnames.json'))).names || {}; } catch (_) {}
   try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
