@@ -677,7 +677,7 @@ V.command_queue = async () => {
     ${i.chat ? `<div class="acts"><a class="btn" href="https://claude.ai/chat/${esc(i.chat)}" target="_blank" rel="noopener">Open chat</a></div>` : ''}</div>`;
   return `<h2>Ask Claude<small>goes to the Command Center queue</small></h2><div class="card"><textarea id="qtext" rows="3" placeholder="What do you need done?"></textarea>
     <div class="addrow"><select id="qproj">${PROJECTS.map(p => `<option>${esc(p[0])}</option>`).join('')}</select><button class="btn pri" onclick="OMNI.ask()">Queue it</button></div>
-    <div class="muted">The queue runner picks it up on its next run and answers here.</div></div>`
+    <div class="muted">Claude starts a chat in that project. The desktop board on your PC kicks the queue runner within a few minutes; results show below.</div></div>`
     + (needs.length ? '<h2>Needs you</h2>' + needs.map(card).join('') : '') + '<h2>Recent</h2>' + (items.filter(i => !needs.includes(i)).slice(0, 40).map(card).join('') || '<div class="empty">Queue is empty.</div>');
 };
 V.command_drafts = async () => {
@@ -730,7 +730,7 @@ async function refreshSeat() {
 V.command_seats = async () => {
   const s = await refreshSeat(); const eng = /engineering/.test(s.primary);
   const q = await L.queue().catch(() => ({docs: {}}));
-  const pending = Object.values(q.docs || {}).filter(i => i.kind === 'seat' && /new|working/.test(i.status || ''));
+  const pending = Object.values(q.docs || {}).filter(i => (i.kind === 'seat' || i.was === 'seat') && /new|working/.test(i.status || ''));
   return `<div class="kpis">${kpi(esc(s.primary), 'Active Claude seat', 'hot')}${kpi(esc(s.since ? when(s.since) : '–'), 'Since')}</div>
   <div class="card ${eng ? 'flag' : 'good'}"><div class="t">${eng ? 'Takeover: engineering@ is running things' : 'Normal: tcm@ is primary'}</div>
   <div class="s">The phone app reads the same SharePoint data either way. The seat decides which Claude account runs the queue, tasks and the desktop board.</div>
@@ -921,7 +921,7 @@ Object.assign(OMNI_X, {
 
 window.OMNI = {
   go, tool: openTool,
-  async seat(action) { try { await queueAdd({kind: 'seat', title: action === 'take over' ? 'Take over: make engineering@ primary' : 'Hand back: make tcm@ primary', text: action, project: 'Org Instructions', projectId: '01a123f3-23f0-74f4-ba0d-6982b034e16d'}); toast('Seat switch queued for Claude'); render(); } catch (e) { toast(e.message); } }, set(k, v) { store.set(k, v); render(); },
+  async seat(action) { try { await qAdd('seat', 'seat_' + Date.now(), action === 'take over' ? 'Take over: make engineering@ primary' : 'Hand back: make tcm@ primary', action, {proj: 'Org Instructions'}); render(); } catch (e) { toast(e.message); } }, set(k, v) { store.set(k, v); render(); },
   pickList(k, id) { store.set(k, id); render(); },
   adminSet(type, v) { if (type === 'link' && !/^https?:\/\//.test(v)) return toast('Paste the full https:// link'); store.set('admin', type === 'todo' ? {type, id: v} : {type, url: v, name: 'Admin To Do'}); render(); },
   adminReset() { store.set('admin', null); render(); },
@@ -951,9 +951,9 @@ window.OMNI = {
       else await gw(`/me/messages/${id}`, {method: 'PATCH', body: {isRead: act === 'read'}}, MAIL_SCOPES, 'Marking read');
       delete mem.inbox; if (btn) { toast(act === 'archive' ? 'Archived' : 'Done'); if (act === 'archive') { $('#sheet').hidden = true; render(); } } } catch (e) { if (btn) toast(e.message); } },
   async askMail(id) { const t = document.getElementById('askc').value.trim(); if (!t) return toast('Say what you want done');
-    try { const m = await g(`/me/messages/${id}?$select=internetMessageId,subject`); await queueAdd({kind: 'email', ref: m.internetMessageId || id, title: 'Email: ' + (m.subject || ''), text: t, project: 'Org Instructions', projectId: '01a123f3-23f0-74f4-ba0d-6982b034e16d'}); toast('Queued for Claude'); document.getElementById('askc').value = ''; } catch (e) { toast(e.message); } },
+    try { const m = await g(`/me/messages/${id}?$select=internetMessageId,subject`); await qAdd('email', m.internetMessageId || id, 'Email: ' + (m.subject || ''), t + ' (Inbox email, internetMessageId ' + (m.internetMessageId || id) + ')', {proj: 'Org Instructions'}); document.getElementById('askc').value = ''; } catch (e) { toast(e.message); } },
   async ask() { const t = document.getElementById('qtext').value.trim(); if (!t) return toast('Type a request'); const p = document.getElementById('qproj').value; const pr = PROJECTS.find(x => x[0] === p) || [];
-    try { await queueAdd({kind: 'ask', title: t.slice(0, 80), text: t, project: p, projectId: pr[1] || ''}); toast('Queued for Claude'); render(); } catch (e) { toast(e.message); } },
+    try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); render(); } catch (e) { toast(e.message); } },
   async answer(qid) { const t = document.getElementById('ans_' + qid).value.trim(); if (!t) return;
     try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
   async decide(fid, status) { const path = C.paths.boards + '/content/findings.json';

@@ -4,7 +4,7 @@
    the Claude queue boards/cc/inbox.json, and Tom's own Outlook / To Do through Microsoft Graph. */
 
 const PROJ = {"Proposal Engine": "01a0f0cf-1a20-779d-b953-9f9a8efca7e6", "AI Branding/Online Presence Optimization": "01a0650a-182e-7260-9899-cf1f5c6d19ce", "General HVAC or Other Business Advice": "01a06900-4c91-708c-a00c-58257f6cf060", "Reports & KPIs": "01a0a70e-309a-7168-966b-1a83bcefd905", "Permit Application Agent": "01a0dbee-0adb-7221-a05d-f86398577b18", "CloseOut Documents": "01a09438-e166-763f-af11-4cb3a30603f7", "BuildOps Entry & Admin": "01a0dc0a-3f9b-728f-b7af-c1ca3fb97e4f", "Construction Weekly Wrap-Up": "01a12312-5b4f-715d-8c9c-6d1f2ff1a014", "Org Instructions": "01a123f3-23f0-74f4-ba0d-6982b034e16d", "Personal Assistant": "01a06a93-c047-71c5-9040-09d973f3e27b", "Engineering Technical": "01a06901-6822-7340-95f7-a12706cb3a6f", "HVAC Pricing Agent": "01a0563d-dee0-70db-b073-d3f393f28934"};
-const PALIAS = {"General HVAC": "General HVAC or Other Business Advice", "AI Branding": "AI Branding/Online Presence Optimization", "Construction Wrap-Up": "Construction Weekly Wrap-Up"};
+const PALIAS = {"Personal Command": "Personal Assistant", "General HVAC": "General HVAC or Other Business Advice", "AI Branding": "AI Branding/Online Presence Optimization", "Construction Wrap-Up": "Construction Weekly Wrap-Up"};
 const PORDER = ["Proposal Engine", "AI Branding/Online Presence Optimization", "General HVAC or Other Business Advice", "Reports & KPIs", "Permit Application Agent", "CloseOut Documents", "BuildOps Entry & Admin", "Construction Weekly Wrap-Up", "Org Instructions", "Personal Assistant", "Engineering Technical", "HVAC Pricing Agent"];
 PROJECTS.forEach(p => { if (!p[1]) p[1] = PROJ[p[0]] || (p[0] === 'Personal Command' ? PROJ['Personal Assistant'] : ''); });
 const CHAT = id => 'https://claude.ai/chat/' + id;
@@ -67,7 +67,10 @@ async function todoAdd(title, due, listId) { const list = listId ? {id: listId, 
 X.todo = async d => { await todoAdd(d.t, d.due); return 'handled'; };
 
 /* Claude's queue (boards/cc/inbox.json): same item shape the desktop board writes */
+/* The queue runner starts a new chat in the item's project for kind "newchat" and sends into the chat for items that carry a chat id.
+   Anything else it parks as "needs you", so work requests with no chat go in as newchat (the board's original kind is kept in "was"). */
 async function qAdd(kind, ref, title, text, extra) { const e = Object.assign({}, extra || {}); const pn = PALIAS[e.proj] || e.proj; if (pn) { e.proj = pn; e.project = pn; e.projectId = PROJ[pn] || ''; }
+  if (!e.chat && /^(fix|email|buildops|ask|reply|approve|reject|done|seat)$/.test(kind)) { e.was = kind; kind = 'newchat'; if (!e.projectId) { e.project = 'Org Instructions'; e.projectId = PROJ['Org Instructions']; } }
   await queueAdd(Object.assign({kind, ref, title, text: text || ''}, e)); toast("Sent to Claude's queue"); return true; }
 X.ask = async d => { await qAdd(d.kind || 'fix', (d.ref || 'ph') + '_' + Date.now(), d.title || 'Follow-up', d.q, {proj: d.proj}); return 'handled'; };
 
