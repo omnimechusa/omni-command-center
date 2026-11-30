@@ -232,7 +232,7 @@ async function qboFromMail() {
 
 /* ---------------- router ---------------- */
 const TABS = {
-  command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
+  command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['personal', 'Personal'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
   wrap: [['myweek', 'My week']],
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
   sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['kit', 'Tools'], ['bidboard', 'Bid Board']],

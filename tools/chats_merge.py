@@ -3,7 +3,7 @@ Usage: python3 -I chats_merge.py <old chats.json> <pulled.json> <out dir>
 pulled.json = {"engineering@": [[uuid, name, iso_utc_minute_or_relative], ...], "tcm@": [...]} (newest first, as Recents lists them).
 Relative times ("Just now", "5 minutes ago", "2 hours ago", "3 days ago", "Nov 20") are turned into UTC ISO minutes.
 Keeps every older chat already in chats.json (project kept), updates name/time/seat for pulled ones, sorts newest first,
-drops personal chats by keyword. Writes chats.json + chats-meta.json."""
+tags personal chats (6th field 'personal', project Personal Command) so the phone shows them on Command > Personal, not Work. Writes chats.json + chats-meta.json."""
 import json, sys, re, datetime as dt
 old = json.load(open(sys.argv[1])) if sys.argv[1] != '-' else []
 pulled = json.load(open(sys.argv[2])); out = sys.argv[3]
@@ -29,10 +29,12 @@ for seat, rows in pulled.items():
     for r in rows:
         u, name, t = r[0], r[1], r[2] if len(r) > 2 else ''
         proj = r[3] if len(r) > 3 else ''
-        if PERSONAL.search(name): by.pop(u, None); continue
         prev = by.get(u)
         if not prev: n_new += 1
-        by[u] = [u, name, proj or (prev[2] if prev else ''), when(t), seat]
+        pers = bool(PERSONAL.search(name)) or (prev is not None and len(prev) > 5 and prev[5] == 'personal') or (proj or (prev[2] if prev else '')) == 'Personal Command'
+        row = [u, name, proj or (prev[2] if prev else '') or ('Personal Command' if pers else ''), when(t), seat]
+        if pers: row.append('personal')
+        by[u] = row
 rows = sorted(by.values(), key=lambda r: r[3], reverse=True)[:250]
 json.dump(rows, open(out + '/chats.json', 'w'))
 seats = {}

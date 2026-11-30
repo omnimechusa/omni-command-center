@@ -389,6 +389,20 @@ function askBox() { const a = ASKNOW, secs = a.t0 ? Math.round((Date.now() - a.t
 function paintAsk() { const el = document.getElementById('askout'); if (el) el.outerHTML = askBox(); }
 window.OMNI.askNow = OMNI_X.askNow = () => askNow((document.getElementById('aqtext') || {}).value, 'Ask Claude now', (document.getElementById('aqproj') || {}).value);
 X.asknow = async d => { await askNow(d.q, d.title, d.proj); go('command', 'queue'); };
+
+const PCMD = PROJ['Personal Command'] || PROJ['Personal Assistant'] || '01a06a93-c047-71c5-9040-09d973f3e27b';
+V.command_personal = async () => { const ch = await L.chats(); const pid = PCMD;
+  const rows = (ch.chats || []).filter(([u, n, p, up, seat, tag]) => isPersonalChat(n, p, tag)).sort((a, b) => String(b[3]).localeCompare(String(a[3])));
+  return `<div class="muted">Personal Claude work: everything here runs in the Personal Command project, off the Work list. New personal asks start a chat there.</div>
+  <h2>Start something personal</h2><div class="card"><textarea id="ptext" rows="3" placeholder="Workout plan for this week, Christmas list, dividend check, snacks..."></textarea>
+  <div class="addrow"><button class="btn pri" onclick="OMNI.personalNew()">Start a Personal Command chat</button><button class="btn" onclick="OMNI.personalAsk()">Ask Claude now</button></div></div>${askBox()}
+  <h2>Personal chats<small>${rows.length}</small></h2>` + (rows.length ? rows.map(([u, n, p, up, seat]) => `<div class="card"><div class="row"><div class="t">${esc(n)}</div></div><div class="s">${esc(seat || '')}${up ? ' · active ' + esc(when(String(up).length === 16 ? up + 'Z' : up)) : ''}</div>
+  <div class="acts"><a class="btn pri" href="https://claude.ai/chat/${esc(u)}" target="_blank" rel="noopener">Open chat</a><button class="btn" data-x="pcont" data-u="${esc(u)}" data-n="${esc(n)}">Send a message ➜</button></div></div>`).join('') : '<div class="empty">No personal chats yet.</div>')
+  + `<div class="acts"><a class="btn" href="https://claude.ai/project/${pid}" target="_blank" rel="noopener">Open the Personal Command project</a></div>`; };
+window.OMNI.personalNew = async () => { const t = (document.getElementById('ptext') || {}).value; if (!(t || '').trim()) return toast('Type it first');
+  await queueAdd({kind: 'newchat', title: 'Personal - ' + t.trim().split(/\s+/).slice(0, 6).join(' '), text: t.trim(), project: 'Personal Command', projectId: PCMD}); toast('Queued: Claude starts it in Personal Command.'); document.getElementById('ptext').value = ''; };
+window.OMNI.personalAsk = () => askNow((document.getElementById('ptext') || {}).value, 'Personal - ask now', 'Personal Command');
+X.pcont = async d => { const t = prompt('Message for "' + d.n + '"'); if (!t || !t.trim()) return; await queueAdd({kind: 'reply', chat: d.u, title: d.n, text: t.trim(), project: 'Personal Command', projectId: PCMD}); toast('Queued for that chat.'); };
 const queue1 = V.command_queue;
 V.command_queue = async () => { const h = await queue1();
   return `<h2>Ask Claude now<small>answer right here</small></h2><div class="card"><textarea id="aqtext" rows="3" placeholder="Ask anything: what's past due for Vivmark, when did Dorse say the RTUs ship, what's on my calendar Tuesday..."></textarea>

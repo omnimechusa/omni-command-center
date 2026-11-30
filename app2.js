@@ -250,11 +250,15 @@ L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = nu
   if (meta && meta.updated && Date.now() - Date.parse(meta.updated) < 3 * 864e5) { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
   (Array.isArray(chats) ? chats : []).forEach(c => { names[c[0]] = {n: c[1], p: c[2]}; });
   return {chats: Array.isArray(chats) ? chats : [], last: last || {}, meta, names}; }, 30);
+/* PERSONAL (ORG-034, Tom 11/29 6:33 PM "give me a personal tab for personal claude work in command and lets keep those chats going there"):
+   personal chats live in the Personal Command project; they show on Command > Personal, never on Work. */
+const PERSONAL_RE = /christmas|picks and lineups|lineup|sleeper|snacks|lifting|dividend|trading bot|workout|diet|personal/i;
+function isPersonalChat(n, p, tag) { return tag === 'personal' || p === 'Personal Command' || PERSONAL_RE.test(n || ''); }
 const WSTAT = {open: ['Open chat', ''], archived: ['Archived', 'g'], you: ['Needs you', 'y'], claude: ['Claude next', 'g'], wait: ['Waiting', ''], done: ['Done', 'g']};
 async function workItems() {
   const [w, ch, q] = await Promise.all([dbLoad('cc', 'work', 5), L.chats(), L.queue().catch(() => ({docs: {}})), loadSunk()]);
   const over = w.docs || {}, inbox = docsOf(q), items = [], used = new Set();
-  ch.chats.forEach(([u, n, p, up, seat]) => { const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
+  ch.chats.forEach(([u, n, p, up, seat, tag]) => { if (isPersonalChat(n, p, tag)) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
     items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat}, o || {})); used.add((o && o.id) || u); used.add(u); });
   Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
     const nm = ch.names[id] || ch.names[v.chat] || {};
