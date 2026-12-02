@@ -254,7 +254,7 @@ const PH = {trace: null, url: {}, bad: {}, q: [], run: 0, loading: null};
 const phKeys = p => (Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photo ? [p.photo] : [])).map(PHK).filter(Boolean);
 function phStrip(p) { const ks = phKeys(p);
   if (!ks.length) return p.photoUrl ? `<img src="${esc(p.photoUrl)}" alt="" loading="lazy" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:block">` : (p.channel === 'Blog' ? '' : '<div class="s muted">No photo picked for this post.</div>');
-  return `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${ks.map(k => `<img data-ph="${esc(k)}" alt="${esc(k)}" ${PH.url[k] ? `src="${PH.url[k]}"` : ''} style="height:${ks.length > 1 ? 150 : 220}px;min-width:${ks.length > 1 ? 110 : 160}px;max-width:${ks.length > 1 ? '75%' : '100%'};object-fit:cover;border-radius:8px;background:#1b1f1c;flex:0 0 auto">`).join('')}</div>`; }
+  return `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${ks.map(k => `<img data-ph="${esc(k)}" alt="${esc(k)}" ${PH.url[k] ? `src="${PH.url[k]}"` : ''} style="height:${ks.length > 1 ? 150 : 220}px;min-width:${ks.length > 1 ? 110 : 160}px;max-width:${ks.length > 1 ? '75%' : '100%'};object-fit:cover;border-radius:8px;background:#1b1f1c;flex:0 0 auto;cursor:zoom-in">`).join('')}</div>`; }
 const phSrcPath = t => { if (!t) return null; if (t.item && !/\//.test(t.item)) return `/drives/${C.driveId}/items/${t.item}`; const p = t.item || (t.name ? (/^Claude outputs\//.test(t.dir || '') ? 'Open Construction Projects/' + t.dir + '/' + t.name : (t.dir ? 'Marketing/Social Media/BuildOps Photos/' + t.dir + '/' + t.name : null)) : null); return p ? spItem(p) : null; };
 async function phTrace() { if (PH.trace && Date.now() - PH.trace.at < 120000) return PH.trace.files;
   if (!PH.loading) PH.loading = spJSON(board('content/phototrace.json')).then(j => { PH.trace = {at: Date.now(), files: (j && j.files) || {}}; return PH.trace.files; }).finally(() => { PH.loading = null; });
@@ -271,6 +271,19 @@ async function phFill() { if (DEMO) return; const imgs = [...view.querySelectorA
       catch (e) { PH.bad[k] = 'x'; view.querySelectorAll(`img[data-ph="${CSS.escape(k)}"]`).forEach(x => { x.alt = "Couldn't load " + k; }); } });
   }); phPump(); }
 new MutationObserver(() => { clearTimeout(PH.t); PH.t = setTimeout(phFill, 60); }).observe(view, {childList: true, subtree: true});
+/* Tap a post photo -> full screen viewer, X (or phone Back) returns to the same spot. Shows the thumbnail at once, swaps in the full photo. */
+PH.full = {};
+function phView(k) { const ov = document.createElement('div'); ov.id = 'phview';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom';
+  ov.innerHTML = `<img alt="" style="max-width:100vw;max-height:100vh;object-fit:contain" src="${PH.full[k] || PH.url[k] || ''}"><button type="button" aria-label="Close photo" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:44px;cursor:pointer">✕</button><div class="s" style="position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:0;right:0;text-align:center;color:#bbb"></div>`;
+  const y = window.scrollY, prevOv = document.body.style.overflow; document.body.style.overflow = 'hidden'; document.body.appendChild(ov);
+  let closed = false; const close = fromBack => { if (closed) return; closed = true; ov.remove(); document.body.style.overflow = prevOv; window.scrollTo(0, y); window.removeEventListener('popstate', onPop); if (!fromBack && history.state && history.state.phview) history.back(); };
+  const onPop = () => close(true); history.pushState({phview: 1}, ''); window.addEventListener('popstate', onPop);
+  ov.querySelector('button').onclick = ev => { ev.stopPropagation(); close(false); };
+  ov.onclick = ev => { if (ev.target === ov) close(false); };
+  if (!PH.full[k] && !DEMO) { const cap = ov.querySelector('.s'); cap.textContent = 'Loading full photo…';
+    phTrace().then(tr => { const base = phSrcPath(tr[k]); if (!base) throw new Error('no file'); return g(base + '/content', {raw: true}); }).then(r => r.blob()).then(b => { PH.full[k] = URL.createObjectURL(b); if (!closed) { ov.querySelector('img').src = PH.full[k]; cap.textContent = ''; } }).catch(() => { cap.textContent = PH.url[k] ? '' : "Couldn't load this photo."; }); } }
+document.addEventListener('click', ev => { const im = ev.target.closest && ev.target.closest('img[data-ph]'); if (!im) return; ev.preventDefault(); ev.stopPropagation(); phView(im.dataset.ph); }, true);
 function postCard(p) { const k = 'post_' + p.id, ed = MK.open['ed_' + p.id], rq = MK.open['rq_' + p.id]; const pend = p.status === 'pending' || p.status === 'new';
   return `<div class="card ${pend ? 'flag' : p.status === 'approved' ? 'good' : ''}"><div class="row"><div><div class="t">${esc(p.channel || '')} · ${esc(p.title || p.id)}</div><div class="s">${esc(p.week || '')} · goes out ${esc(dayS(p.date) || '')} ${esc(p.time || '')}${p.pillar ? ' · ' + esc(p.pillar) : ''}${p.format ? ' · ' + esc(p.format) : ''}</div></div><span class="pill ${pend ? 'y' : 'g'}">${pend ? 'Needs your OK' : esc(p.status)}</span></div>
   ${phStrip(p)}
