@@ -247,9 +247,33 @@ V.finance_log = async () => { const b = docsOf(await dbLoad('qbo', 'batches', 30
 const MK = {open: {}, typed: {}};
 const mPosts = async () => docsOf(await dbLoad('content', 'posts', 5));
 const mLatest = cs => cs.slice().sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)))[0];
+/* POST PHOTOS (12/01): same source as the desktop board. boards/content/phototrace.json maps photo key -> SharePoint file
+   ({item: drive item id, or null + dir/name}). Phone pulls Graph thumbnails (small, fast), 3 at a time, cached for the session. */
+const PHK = f => String(f || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+const PH = {trace: null, url: {}, bad: {}, q: [], run: 0, loading: null};
+const phKeys = p => (Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photo ? [p.photo] : [])).map(PHK).filter(Boolean);
+function phStrip(p) { const ks = phKeys(p);
+  if (!ks.length) return p.photoUrl ? `<img src="${esc(p.photoUrl)}" alt="" loading="lazy" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:block">` : (p.channel === 'Blog' ? '' : '<div class="s muted">No photo picked for this post.</div>');
+  return `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${ks.map(k => `<img data-ph="${esc(k)}" alt="${esc(k)}" ${PH.url[k] ? `src="${PH.url[k]}"` : ''} style="height:${ks.length > 1 ? 150 : 220}px;min-width:${ks.length > 1 ? 110 : 160}px;max-width:${ks.length > 1 ? '75%' : '100%'};object-fit:cover;border-radius:8px;background:#1b1f1c;flex:0 0 auto">`).join('')}</div>`; }
+const phSrcPath = t => { if (!t) return null; if (t.item && !/\//.test(t.item)) return `/drives/${C.driveId}/items/${t.item}`; const p = t.item || (t.name ? (/^Claude outputs\//.test(t.dir || '') ? 'Open Construction Projects/' + t.dir + '/' + t.name : (t.dir ? 'Marketing/Social Media/BuildOps Photos/' + t.dir + '/' + t.name : null)) : null); return p ? spItem(p) : null; };
+async function phTrace() { if (PH.trace && Date.now() - PH.trace.at < 120000) return PH.trace.files;
+  if (!PH.loading) PH.loading = spJSON(board('content/phototrace.json')).then(j => { PH.trace = {at: Date.now(), files: (j && j.files) || {}}; return PH.trace.files; }).finally(() => { PH.loading = null; });
+  return PH.loading; }
+function phPump() { while (PH.run < 3 && PH.q.length) { const job = PH.q.shift(); PH.run++; job().catch(() => {}).finally(() => { PH.run--; phPump(); }); } }
+async function phFill() { if (DEMO) return; const imgs = [...view.querySelectorAll('img[data-ph]:not([src])')]; if (!imgs.length) return;
+  let tr; try { tr = await phTrace(); } catch (_) { return; }
+  imgs.forEach(im => { const k = im.dataset.ph; if (PH.url[k]) { im.src = PH.url[k]; return; } if (PH.bad[k] === 'busy') return;
+    const base = phSrcPath(tr[k]); if (!base) { im.alt = 'No SharePoint file for ' + k; return; } PH.bad[k] = 'busy';
+    PH.q.push(async () => { try { let r = await g(base + '/thumbnails/0/large/content', {raw: true}).catch(() => null);
+        if (!r || !r.ok) r = await g(base + '/content', {raw: true});
+        PH.url[k] = URL.createObjectURL(await r.blob()); delete PH.bad[k];
+        view.querySelectorAll(`img[data-ph="${CSS.escape(k)}"]`).forEach(x => { x.src = PH.url[k]; }); }
+      catch (e) { PH.bad[k] = 'x'; view.querySelectorAll(`img[data-ph="${CSS.escape(k)}"]`).forEach(x => { x.alt = "Couldn't load " + k; }); } });
+  }); phPump(); }
+new MutationObserver(() => { clearTimeout(PH.t); PH.t = setTimeout(phFill, 60); }).observe(view, {childList: true, subtree: true});
 function postCard(p) { const k = 'post_' + p.id, ed = MK.open['ed_' + p.id], rq = MK.open['rq_' + p.id]; const pend = p.status === 'pending' || p.status === 'new';
   return `<div class="card ${pend ? 'flag' : p.status === 'approved' ? 'good' : ''}"><div class="row"><div><div class="t">${esc(p.channel || '')} · ${esc(p.title || p.id)}</div><div class="s">${esc(p.week || '')} · goes out ${esc(dayS(p.date) || '')} ${esc(p.time || '')}${p.pillar ? ' · ' + esc(p.pillar) : ''}${p.format ? ' · ' + esc(p.format) : ''}</div></div><span class="pill ${pend ? 'y' : 'g'}">${pend ? 'Needs your OK' : esc(p.status)}</span></div>
-  ${p.photoUrl ? `<img src="${esc(p.photoUrl)}" alt="" loading="lazy" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:block">` : ''}
+  ${phStrip(p)}
   ${ed ? `<textarea data-mk="med_${esc(p.id)}" rows="10">${esc(MK.typed['med_' + p.id] != null ? MK.typed['med_' + p.id] : p.body || '')}</textarea>` : `<details class="fold" ${String(p.body || '').length < 500 ? 'open' : ''}><summary>Post text (${String(p.body || '').length} chars)</summary><div class="p">${esc(p.body || '')}</div></details>`}
   ${p.hashtags ? `<div class="s">${esc([].concat(p.hashtags).join(' '))}</div>` : ''}${p.tomNote ? `<div class="p muted"><b>Your last note:</b> ${esc(p.tomNote)}</div>` : ''}
   ${rq ? `<textarea data-mk="mrq_${esc(p.id)}" rows="2" placeholder="What should Claude change?">${esc(MK.typed['mrq_' + p.id] || '')}</textarea>` : ''}
