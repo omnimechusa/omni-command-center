@@ -2,7 +2,7 @@
 Usage: python3 -I chats_merge.py <old chats.json> <pulled.json> <out dir>
 pulled.json = {"engineering@": [[uuid, name, iso_utc_minute_or_relative], ...], "tcm@": [...]} (newest first, as Recents lists them).
 Relative times ("Just now", "5 minutes ago", "2 hours ago", "3 days ago", "Nov 20") are turned into UTC ISO minutes.
-Keeps every older chat already in chats.json (project kept), updates name/time/seat for pulled ones, sorts newest first,
+Keeps older chats still open (project kept; archived ones, 14+ day idle ones and same-name duplicates dropped, ORG-044), updates name/time/seat for pulled ones, sorts newest first,
 tags personal chats (6th field 'personal', project Personal Command) so the phone shows them on Command > Personal, not Work. Writes chats.json + chats-meta.json."""
 import json, sys, re, datetime as dt
 old = json.load(open(sys.argv[1])) if sys.argv[1] != '-' else []
@@ -35,7 +35,24 @@ for seat, rows in pulled.items():
         row = [u, name, proj or (prev[2] if prev else '') or ('Personal Command' if pers else ''), when(t), seat]
         if pers: row.append('personal')
         by[u] = row
-rows = sorted(by.values(), key=lambda r: r[3], reverse=True)[:250]
+# ORG-044 (Tom 12/2/26 "the work tab isn't cleaning things that get finished ... only one account or chat should be active per thing"):
+# 1) a chat that was in chats.json for a seat we just pulled, but isn't in that seat's pull while being newer than the oldest chat the pull
+#    reached, was archived or deleted: drop it. 2) nothing idle 14+ days. 3) one row per chat name across both seats (newest wins).
+pulled_ids = {seat: {r[0] for r in rows} for seat, rows in pulled.items()}
+oldest = {seat: min((when(r[2] if len(r) > 2 else '') for r in rows), default='') for seat, rows in pulled.items() if rows}
+cut = (now - dt.timedelta(days=14)).strftime('%Y-%m-%dT%H:%M')
+def keep(r):
+    seat = r[4] if len(r) > 4 else ''
+    if seat in pulled_ids and r[0] not in pulled_ids[seat] and oldest.get(seat) and r[3] >= oldest[seat]: return False
+    return r[3] >= cut
+def nkey(n): return re.sub(r'[^a-z0-9]+', ' ', re.sub(r'\[eng clone\]|^\s*(done|holding)\s*[-:]\s*', '', n.lower())).strip()
+rows, seen = [], set()
+for r in sorted(by.values(), key=lambda r: r[3], reverse=True):
+    if not keep(r): continue
+    k = nkey(r[1]) or r[0]
+    if k in seen: continue
+    seen.add(k); rows.append(r)
+rows = rows[:250]
 json.dump(rows, open(out + '/chats.json', 'w'))
 seats = {}
 for r in rows: seats[r[4] if len(r) > 4 else '?'] = seats.get(r[4] if len(r) > 4 else '?', 0) + 1

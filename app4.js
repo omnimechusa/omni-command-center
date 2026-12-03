@@ -7,22 +7,40 @@ const bAmt = b => (b.proposal && b.proposal.found && +b.proposal.amount) || null
 const bMs = b => String((b.crm && b.crm.milestone) || '');
 const bWon = b => /won|sold|signed|awarded/i.test(bMs(b)), bLost = b => /lost|dead|declin/i.test(bMs(b));
 const bOpen = b => b.section !== 'archived' && !bWon(b) && !bLost(b);
-const bSub = b => bOpen(b) && /submitted|sent/.test(b.section || ''), bPend = b => bOpen(b) && !/submitted|sent|on_hold/.test(b.section || '');
+/* SENT CHECK (ORG-044, Tom 12/2 "there are bids there that were already sent, some today others yesterday"): bids.json only moves a bid to
+   submitted on the next Bid Board refresh, hours after the send. The phone also reads your own Sent Items (a PDF sent with proposal/quote/
+   pricing/bid/ROM in the email) and the "Proposal Sent" calendar entries the closeout makes, and treats a matching active bid as sent now. */
+const bSec = b => b._sent && /active|bidding/.test(b.section || '') ? 'submitted' : (b.section || '');
+const bSub = b => bOpen(b) && /submitted|sent/.test(bSec(b)), bPend = b => bOpen(b) && !/submitted|sent|on_hold/.test(bSec(b));
+const SENT_STOP = new Set('the and for with from inc llc rebid re fw bid bids proposal hvac mechanical controls control replacement replacements project apartments apts church building seattle bellevue redmond tacoma kirkland bothell lynnwood renton everett tukwila seatac olympia woodinville silverdale issaquah mill creek'.split(' '));
+const sentToks = x => [...new Set(String(x || '').toLowerCase().replace(/^\s*\d{1,2}-\d{1,2}(-\d{2,4})?\s*/, '').split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !/^\d+$/.test(w) && !SENT_STOP.has(w)))];
+L.sentSignals = () => data('sentSig', async () => { const out = []; const since = new Date(Date.now() - 4 * 864e5).toISOString();
+  try { const r = await g(`/me/mailFolders/sentitems/messages?$filter=sentDateTime ge ${since} and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)`);
+    (r.value || []).forEach(m => { const pdfs = (m.attachments || []).filter(a => !a.isInline && /pdf/i.test(a.contentType || a.name || ''));
+      if (pdfs.length && /proposal|quote|pricing|price|bid|rom\b|estimate/i.test((m.subject || '') + ' ' + (m.bodyPreview || '') + ' ' + pdfs.map(a => a.name).join(' ')))
+        out.push({at: m.sentDateTime, text: (m.subject || '') + ' ' + pdfs.map(a => a.name).join(' '), via: 'Sent Items'}); }); } catch (_) {}
+  try { const c = await g(`/me/calendarView?startDateTime=${new Date(Date.now() - 14 * 864e5).toISOString()}&endDateTime=${new Date(Date.now() + 864e5).toISOString()}&$top=200&$select=subject,start`, {headers: {Prefer: 'outlook.timezone="UTC"'}});
+    (c.value || []).filter(e => /proposal sent/i.test(e.subject || '')).forEach(e => out.push({at: utc(e.start.dateTime), text: e.subject, via: 'calendar'})); } catch (_) {}
+  return out; }, 5);
+function markSent(bids, sig) { (bids || []).forEach(b => { if (!/active|bidding/.test(b.section || '')) return; const t = sentToks(b.title || b.sp_name); if (!t.length) return;
+  const need = t.length >= 2 ? 2 : 1; const hit = sig.find(x => { const h = x.text.toLowerCase(); return t.filter(w => new RegExp('\\b' + w + '\\b').test(h)).length >= need; });
+  if (hit) b._sent = hit; }); }
+{ const bids0 = L.bids; L.bids = async () => { const [bj, sig] = await Promise.all([bids0(), L.sentSignals().catch(() => [])]); markSent(Object.values((bj && bj.docs) || {}), sig); return bj; }; }
 const bName = b => b.sp_name || b.title || b.id;
 const bOdds = b => /likely/i.test(bMs(b)) ? .7 : /50\/50/.test(bMs(b)) ? .5 : .3;
 const nrm = x => String(x || '').toLowerCase().replace(/^\s*\d{1,2}-\d{1,2}-\d{2,4}\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 async function sData() { const [bj, ch] = await Promise.all([L.bids(), L.chats().catch(() => ({chats: []})), loadSunk()]); const bids = docsOf(bj); const chatFor = b => { const n = nrm(bName(b)); const c = n && ch.chats.find(x => nrm(x[1]) === n); return c ? c[0] : ''; };
   return {bj, bids, chatFor}; }
-function sNums(bids) { const o = {}; const open = bids.filter(bOpen); const t7 = b => { const d = daysUntil(b.due); return d != null && d <= 7 && /active|bidding/.test(b.section || ''); };
+function sNums(bids) { const o = {}; const open = bids.filter(bOpen); const t7 = b => { const d = daysUntil(b.due); return d != null && d <= 7 && /active|bidding/.test(bSec(b)); };
   o.tomDue = open.filter(b => b.estimator === 'Tom' && t7(b)); o.allDue = open.filter(t7);
-  const sub = open.filter(b => /submitted|sent/.test(b.section || '') && bAmt(b)); o.subTotal = sub.reduce((s, b) => s + bAmt(b), 0); o.weighted = sub.reduce((s, b) => s + bAmt(b) * bOdds(b), 0);
+  const sub = open.filter(b => /submitted|sent/.test(bSec(b)) && bAmt(b)); o.subTotal = sub.reduce((s, b) => s + bAmt(b), 0); o.weighted = sub.reduce((s, b) => s + bAmt(b) * bOdds(b), 0);
   const since = Date.now() - 30 * 864e5; o.out30 = bids.filter(b => bAmt(b) && Date.parse(b.proposal.date || '') >= since).reduce((s, b) => s + bAmt(b), 0);
   o.follow = sub.filter(b => { const t = Date.parse(b.proposal.date || ''); return !isNaN(t) && Date.now() - t > 7 * 864e5 && !/likely|50\/50/i.test(bMs(b)); });
   const won = bids.filter(b => bWon(b) && bAmt(b)), lost = bids.filter(b => bLost(b) && bAmt(b)); o.won = won.length; o.lost = lost.length; o.wonTotal = won.reduce((s, b) => s + bAmt(b), 0);
   o.winRate = won.length + lost.length ? o.wonTotal / won.concat(lost).reduce((s, b) => s + bAmt(b), 0) : null; o.open = open; return o; }
 function sBidCard(b, chat, why, mode) { const d = daysUntil(b.due), late = d != null && d < 0; const tag = d == null ? 'no due date' : late ? (-d) + 'd late' : d === 0 ? 'Due today' : 'in ' + d + 'd'; const a = bAmt(b), k = 'bid_' + b.id; const sent = b.proposal && b.proposal.date;
   return `<div class="card ${late ? 'bad' : d != null && d <= 2 ? 'flag' : ''}"><div class="row"><div><div class="t">${esc(bName(b))}</div><div class="s">${esc([b.estimator, b.gc, b.city].filter(Boolean).join(' · '))}</div></div><div class="center"><div class="amt">${mode === 'sub' ? (a ? m$(a) : '–') : b.due ? esc(dayS(b.due)) : 'No date'}</div><div class="s">${mode === 'sub' ? (sent ? 'sent ' + esc(dayS(sent)) : '') : tag}</div></div></div>
-  <div>${why ? `<span class="pill y">${esc(why)}</span>` : ''}${b.section ? `<span class="pill">${esc(b.section)}</span>` : ''}${a && mode !== 'sub' ? `<span class="pill">${m$(a)}</span>` : ''}${bMs(b) ? `<span class="pill">CRM: ${esc(bMs(b))}</span>` : ''}${mode === 'sub' ? `<span class="pill">odds ${Math.round(bOdds(b) * 100)}%</span>` : ''}${b.soldAt ? `<span class="pill g">Sold ${esc(String(b.soldAt).slice(0, 10))} · BuildOps setup queued</span>` : ''}</div>
+  <div>${why ? `<span class="pill y">${esc(why)}</span>` : ''}${b._sent ? `<span class="pill g">Sent ${esc(dts(b._sent.at))} (${esc(b._sent.via)}), board catching up</span>` : b.section ? `<span class="pill">${esc(b.section)}</span>` : ''}${a && mode !== 'sub' ? `<span class="pill">${m$(a)}</span>` : ''}${bMs(b) ? `<span class="pill">CRM: ${esc(bMs(b))}</span>` : ''}${mode === 'sub' ? `<span class="pill">odds ${Math.round(bOdds(b) * 100)}%</span>` : ''}${b.soldAt ? `<span class="pill g">Sold ${esc(String(b.soldAt).slice(0, 10))} · BuildOps setup queued</span>` : ''}</div>
   ${b.walk_date ? `<div class="s">Walk ${esc(b.walk_date)}</div>` : ''}${b.note ? `<div class="p muted">${esc(String(b.note).slice(0, 300))}</div>` : ''}
   <textarea data-bt="${esc(b.id)}" rows="1" placeholder="Next instruction for Claude on this bid…"></textarea>
   <div class="acts">${chat ? `<button class="btn pri" data-x="bchat" data-id="${esc(b.id)}" data-chat="${esc(chat)}">Send to bid chat ➜</button><a class="btn" href="${CHAT(chat)}" target="_blank" rel="noopener">Bid chat</a>` : `<button class="btn pri" data-x="bchat" data-id="${esc(b.id)}">Start bid chat ➜</button>`}
@@ -180,8 +198,8 @@ V.finance_act = async () => { const [q, pl, plan] = await Promise.all([L.qbo().c
   if (pl && pl.periods && pl.periods.mtd && pl.periods.lm) { revM = plSum(pl.periods.mtd, 'Income', 'Total'); revLM = plSum(pl.periods.lm, 'Income', 'Total'); pace = revM / dom * dim;
     if (revLM && pace / revLM < .85) it.push({k: 'trip_rev_' + t.slice(0, 7), h: `<div class="card flag"><div class="t">This month is pacing ${p0(pace / revLM)} of last month</div><div class="s">${m$(revM)} in ${dom} days → ${m$(pace)} pace vs ${m$(revLM)} last month (P&L by class, ${esc(pl.periods.mtd.dateRange || '')}). Plan tripwire: under 85% two months running → weekly backlog + bid review.</div><div class="acts">${sinkBtn('trip_rev_' + t.slice(0, 7))}</div></div>`}); }
   if (plan && plan.getReady) plan.getReady.filter(gr => /tom/i.test(gr[1])).forEach(gr => { const k = 'ready_' + gr[0].slice(0, 40), late = gr[2] < t; it.push({k, h: `<div class="card ${late ? 'flag' : ''}"><div class="t">2027 get-ready: ${esc(gr[0])}</div><div class="s">${esc(gr[1])} · due ${esc(gr[2])}${late ? ' · LATE' : ''} · from the 2027 Business Plan</div><div class="acts"><button class="btn" data-x="todo" data-t="${esc('2027 plan: ' + gr[0])}" data-due="${esc(gr[2])}">To Do</button>${sinkBtn(k)}</div></div>`}); });
-  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length;
-  return `<div class="muted">${q ? 'QuickBooks ' + esc(q.asOfText || '') + ' · emailed ' + esc(dts(q.asOf)) : ''}</div><div class="kpis">${kpi(kmoney(q && q.cashTotal), 'Cash in bank', 'hot')}${kpi(kmoney(ar.total), 'AR owed to us')}${kpi(kmoney(pdOf(ar)), 'AR past due', pdOf(ar) > 0 ? 'warn' : '')}${kpi(kmoney(ar.over60), 'AR over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe · ' + kmoney(pdOf(ap)) + ' past due', pdOf(ap) > 0 ? 'warn' : '')}
+  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length; const bc = await bankCash(q);
+  return `<div class="muted">${q ? 'QuickBooks ' + esc(q.asOfText || '') + ' · emailed ' + esc(dts(q.asOf)) : ''}</div><div class="kpis">${kpi(kmoney(bc.v), bc.l, 'hot')}${kpi(kmoney(ar.total), 'AR owed to us')}${kpi(kmoney(pdOf(ar)), 'AR past due', pdOf(ar) > 0 ? 'warn' : '')}${kpi(kmoney(ar.over60), 'AR over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe · ' + kmoney(pdOf(ap)) + ' past due', pdOf(ap) > 0 ? 'warn' : '')}
   ${kpi(kmoney(revM), 'Revenue this month · pace ' + kmoney(pace))}${kpi(kmoney(revLM), 'Last month')}</div><h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Finance right now.'); };
 const pdOf = o => o.pastDue != null ? o.pastDue : Object.keys(o.buckets || {}).filter(k => !/current/i.test(k)).reduce((t, k) => t + o.buckets[k], 0);
 const wkLbl = w => { const d = new Date(w + 'T12:00:00'); return 'Week of ' + (d.getMonth() + 1) + '/' + d.getDate(); };
@@ -198,12 +216,20 @@ V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed(
   return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${fp ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ap.total), 'A/P we owe')}${kpi(kmoney(pd), 'Past due · ' + (ap.total ? p0(pd / ap.total) : '–') + ' of A/P', pd > 0 ? 'warn' : '')}${kpi(kmoney(ap.over30), 'Over 30 days late', ap.over30 > 0 ? 'warn' : '')}${kpi(vs.length, 'Vendors')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div><h2>A/P aging</h2>${fAging(ap)}`
   + dueTables(fp, 'vendor', 'Bills') + `<h2>By vendor<small>most past due first</small></h2>`
   + lanes(vs.slice().sort((a, b) => (b.pastDue || 0) - (a.pastDue || 0) || b.total - a.total).map(v => ({k: 'apv_' + v.name, h: `<div class="card ${v.over30 > 0 ? 'flag' : ''}"><div class="row"><div class="t">${esc(v.name)}</div><div class="amt">${m$(v.total)}</div></div>${v.pastDue > 0 ? `<div class="s">${m$(v.pastDue)} past due${v.over30 > 0 ? ' · ' + m$(v.over30) + ' over 30 days' : ''}</div>` : ''}<div class="acts"><button class="btn" data-x="todo" data-t="${esc('Pay ' + v.name + ' ' + m$(v.pastDue > 0 ? v.pastDue : v.total) + (v.pastDue > 0 ? ' past due' : ''))}">To Do</button>${sinkBtn('apv_' + v.name)}</div></div>`})), 'No open bills.'); };
+/* BANK CASH (ORG-044, Tom 12/2 "finance says the account is negative 16k but it's not"): the old tile showed QuickBooks' Total Bank Accounts,
+   the BOOK balance (checks written but not cleared, $104K of payments not yet deposited in QuickBooks), which ran -$16K to -$23K on 12/2.
+   The real bank number is the WaFd Total on Alvina's AP APPROVAL REPORT (12/2: $36,886.94). Show that as cash; keep the book number beside it. */
+async function bankCash(q) { let r = null; try { r = await L.apReport(); } catch (_) {}
+  const fresh = r && r.wafd != null && r.rd && Date.now() - r.rd.getTime() < 5 * 864e5;
+  return fresh ? {v: r.wafd, l: 'Cash in bank (WaFd, Alvina ' + (r.rd.getMonth() + 1) + '/' + r.rd.getDate() + ')', book: q && q.cashTotal}
+    : {v: q && q.cashTotal, l: 'QuickBooks book balance (bank report not found)', book: null}; }
+const bookKpi = bc => bc.book != null ? kpi(kmoney(bc.book), 'QuickBooks book balance (uncleared items)') : '';
 V.finance_cash = async () => { let q; try { q = await L.qbo(); } catch (e) { q = null; }
   if (!q) return `<div class="card flag"><div class="t">Waiting on the QuickBooks report emails</div><div class="s">Cash, A/R and A/P come from the 5 AM QuickBooks emails. None found in the last 6 days.</div></div>`;
-  const ar = q.ar || {}, ap = q.ap || {};
+  const ar = q.ar || {}, ap = q.ap || {}; const bc = await bankCash(q);
   return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · emailed ${esc(dts(q.asOf))}${(ar.check === false) || (ap.check === false) ? ' · <span style="color:var(--warn)">totals check off, verify in QuickBooks</span>' : ''}</div>
-  <div class="kpis">${kpi(kmoney(q.cashTotal), 'Cash in bank', 'hot')}${kpi(kmoney(ar.total), 'A/R today')}${kpi(kmoney(ar.over60), 'A/R over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe')}
-  ${kpi(q.cashTotal != null && ar.total != null && ap.total != null ? kmoney(q.cashTotal + ar.total - ap.total) : '–', 'Cash + A/R − A/P')}${kpi(kmoney(q.workingCapital), 'Working capital')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div>
+  <div class="kpis">${kpi(kmoney(bc.v), bc.l, 'hot')}${bookKpi(bc)}${kpi(kmoney(ar.total), 'A/R today')}${kpi(kmoney(ar.over60), 'A/R over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe')}
+  ${kpi(bc.v != null && ar.total != null && ap.total != null ? kmoney(bc.v + ar.total - ap.total) : '–', 'Cash + A/R − A/P')}${kpi(kmoney(q.workingCapital), 'Working capital')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div>
   ${q.cash && q.cash.length ? `<h2>Bank accounts</h2>` + tbl(null, q.cash.map(c => [esc(c.name), `<div style="text-align:right">${money(c.balance, 2)}</div>`])) : ''}
   <div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="ar">A/R by customer</button><button class="btn" data-x="go" data-tab="finance" data-s="ap">A/P by vendor</button><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cashflow</button></div>`; };
 /* Cashflow: Alvina's AP APPROVAL REPORT (cash + scheduled drafts) and the weekly payroll model from the desktop add-on */
@@ -433,7 +459,7 @@ V.command_personal = async () => { const ch = await L.chats(); const pid = PCMD;
   return `<div class="muted">Personal Claude work: everything here runs in the Personal Command project, off the Work list. New personal asks start a chat there.</div>
   <h2>Start something personal</h2><div class="card"><textarea id="ptext" rows="3" placeholder="Workout plan for this week, Christmas list, dividend check, snacks..."></textarea>
   <div class="addrow"><button class="btn pri" onclick="OMNI.personalNew()">Start a Personal Command chat</button><button class="btn" onclick="OMNI.personalAsk()">Ask Claude now</button></div></div>${askBox()}
-  <h2>Personal chats<small>${rows.length}</small></h2>` + (rows.length ? rows.map(([u, n, p, up, seat]) => `<div class="card"><div class="row"><div class="t">${esc(n)}</div></div><div class="s">${esc(seat || '')}${up ? ' · active ' + esc(when(String(up).length === 16 ? up + 'Z' : up)) : ''}</div>
+  <h2>Personal chats<small>${rows.length}</small></h2>${staleChatBanner(ch)}` + (rows.length ? rows.map(([u, n, p, up, seat]) => `<div class="card"><div class="row"><div class="t">${esc(n)}</div></div><div class="s">${esc(seat || '')}${up ? ' · active ' + esc(when(String(up).length === 16 ? up + 'Z' : up)) : ''}</div>
   <div class="acts"><a class="btn pri" href="https://claude.ai/chat/${esc(u)}" target="_blank" rel="noopener">Open chat</a><button class="btn" data-x="pcont" data-u="${esc(u)}" data-n="${esc(n)}">Send a message ➜</button></div></div>`).join('') : '<div class="empty">No personal chats yet.</div>')
   + `<div class="acts"><a class="btn" href="https://claude.ai/project/${pid}" target="_blank" rel="noopener">Open the Personal Command project</a></div>`; };
 window.OMNI.personalNew = async () => { const t = (document.getElementById('ptext') || {}).value; if (!(t || '').trim()) return toast('Type it first');
@@ -448,4 +474,17 @@ V.command_queue = async () => { const h = await queue1();
 const queue0 = V.command_queue;
 V.command_queue = async () => { const h = await queue0(); try { BADGE.command_queue = docsOf(await L.queue()).filter(i => /needs you/i.test(i.status || '')).length; } catch (_) {} return h; };
 
+
+/* ================= TOOLS (ORG-044, Tom 12/2 "i want tools to have their own menu at the bottom and tab system") =================
+   Own bottom tab. Each pricer/tool is a sub-tab and runs inline, so the bottom menu and the tool tabs stay on screen. */
+async function toolInline(key) { const box = document.getElementById('toolin'); if (!box || box.dataset.k === key) return; box.dataset.k = key;
+  const st = document.getElementById('toolstat');
+  try { const html = await data('tool.' + key, () => spText(ROOT + '/boards/cc/apptools/' + key + '.html'), 60);
+    if (!document.getElementById('toolin') || box.dataset.k !== key) return;
+    toolFrame = document.getElementById('toolframe'); toolFrame.src = URL.createObjectURL(new Blob([String(html)], {type: 'text/html'})); if (st) st.textContent = ''; }
+  catch (e) { if (st) st.textContent = e.message; } }
+VD.tools = async s => { if (s === 'dash') return V.command_dash();
+  const t = TOOLS.find(x => x[0] === s) || [s, s, ''];
+  return `<div id="toolin" data-k=""><div class="muted"><b>${esc(t[1])}</b> · ${esc(t[2] || '')} <span id="toolstat">Loading…</span></div><div id="tooltabs" class="seg" style="margin:6px 0;overflow-x:auto;flex-wrap:nowrap"></div><iframe id="toolframe" class="toolin"></iframe></div>`; };
+W.tools = () => { const s = sub(); if (s !== 'dash') toolInline(s); };
 boot().then(() => { if (account || DEMO) setTimeout(bgBadges, 1500); });

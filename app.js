@@ -26,6 +26,13 @@ const YMD = new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', mon
 const ymd = d => YMD.format(new Date(d));
 const utc = s => s ? String(s).slice(0, 19) + 'Z' : s;
 const todayYMD = () => ymd(new Date());
+/* CALENDAR DAYS (ORG-044, Tom 12/2: Josh's hunting time off showed today when it starts tomorrow). Graph hands all-day events back as
+   midnight-to-midnight in the zone we ask for (UTC here), so turning them into Pacific moved every all-day event to 4 PM the day before.
+   All-day: the date part as written, end date exclusive. Timed: on today if it overlaps any part of today, Pacific. */
+const evStart = e => String(e.start.dateTime).slice(0, 10);
+const evEnd = e => { const d = new Date(String(e.end.dateTime).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+const evDays = e => Math.round((Date.parse(String(e.end.dateTime).slice(0, 10)) - Date.parse(evStart(e))) / 864e5);
+const evOn = (e, t) => e.isAllDay ? evStart(e) <= t && t <= evEnd(e) : ymd(utc(e.start.dateTime)) <= t && t <= ymd(new Date(Date.parse(utc(e.end.dateTime)) - 1));
 const daysUntil = s => { if (!s) return null; const a = new Date(todayYMD() + 'T00:00:00'), b = new Date(String(s).slice(0, 10) + 'T00:00:00'); return Math.round((b - a) / 864e5); };
 const kpi = (v, l, cls = '') => `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`;
 const err = e => `<div class="err">${esc(e && e.message || e)}</div>`;
@@ -235,8 +242,9 @@ const TABS = {
   command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['personal', 'Personal'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
   wrap: [['myweek', 'My week']],
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
-  sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['kit', 'Tools'], ['bidboard', 'Bid Board']],
+  sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['bidboard', 'Bid Board']],
   finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
+  tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
   marketing: [['act', 'Needs you'], ['content', 'Content queue'], ['site', 'Site health'], ['leads', 'Leads'], ['reviews', 'Review emails'], ['ideas', 'Ideas'], ['systems', 'Systems'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms']]
 };
 const DYN = {}, VD = {}, BADGE = {};   /* DYN[tab]() = live sub-tab list; VD[tab](sub) = view for dynamic subs; BADGE['tab_sub'] = count */
@@ -290,19 +298,19 @@ V.command_today = async () => {
   const mstats = await L.mailStats().catch(() => null);
   const t = todayYMD();
   const unread = inbox ? (inbox.value || []).filter(m => !m.isRead).length : '–';
-  const active = bids ? Object.values(bids.docs || {}).filter(b => b.section === 'active') : [];
+  const active = bids ? Object.values(bids.docs || {}).filter(b => bSec(b) === 'active') : [];   /* bSec: a bid seen in Sent Items / 'Proposal Sent' counts as sent (app4) */
   const dueWeek = active.filter(b => { const d = daysUntil(b.due); return d != null && d >= 0 && d <= 7; });
   const late = active.filter(b => { const d = daysUntil(b.due); return d != null && d < 0; });
   const latest = checks && checks[0] ? parseCheckins(checks[0]) : [];
   const flags = latest.filter(c => c.flags.length);
   const needsTom = permits ? Object.values(permits.portals || {}).filter(p => p.needsTom).length : 0;
-  const evs = cal ? (cal.value || []).filter(e => ymd(utc(e.start.dateTime)) === t) : [];
+  const evs = cal ? (cal.value || []).filter(e => evOn(e, t)) : [];
   const engSeat = /engineering/.test(SEAT.primary);
   let h = (engSeat ? `<div class="card flag" onclick="OMNI.go('command','seats')"><div class="t">Takeover on: engineering@ is the active Claude seat</div><div class="s">Tap for seat details or to hand back.</div></div>` : '') + `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}${me ? ', ' + esc((me.displayName || '').split(' ')[0]) : ''}<small>${esc(day(new Date()))}</small></h2>
   <div class="kpis">${kpi(unread, 'Unread in Inbox', unread > 0 ? 'hot' : '')}${kpi(dueWeek.length, 'Bids due in 7 days', dueWeek.length ? 'hot' : '')}
   ${kpi(late.length, 'Active bids past due', late.length ? 'warn' : '')}${kpi(flags.length + '/' + latest.length, 'Check-ins flagged', flags.length ? 'warn' : '')}</div>` + mailAvgKpis(mstats);
   h += `<h2>Today<small>${evs.length} on the calendar</small></h2>`;
-  h += evs.length ? evs.map(e => `<div class="card"><div class="row"><div><div class="t">${esc(e.subject)}</div><div class="s">${e.isAllDay ? 'All day' : time(utc(e.start.dateTime)) + ' – ' + time(utc(e.end.dateTime))}${e.location && e.location.displayName ? ' · ' + esc(e.location.displayName) : ''}</div></div></div></div>`).join('') : '<div class="empty">Nothing on the calendar today.</div>';
+  h += evs.length ? evs.map(e => `<div class="card"><div class="row"><div><div class="t">${esc(e.subject)}</div><div class="s">${e.isAllDay ? 'All day' + (evDays(e) > 1 ? ' · ' + esc(day(evEnd(e) + 'T12:00:00Z')) + ' is the last day' : '') : time(utc(e.start.dateTime)) + ' – ' + time(utc(e.end.dateTime))}${e.location && e.location.displayName ? ' · ' + esc(e.location.displayName) : ''}</div></div></div></div>`).join('') : '<div class="empty">Nothing on the calendar today.</div>';
   if (flags.length) h += `<h2>Field needs you<small>${esc(latest.date || '')}</small></h2>` + flags.map(checkinCard).join('');
   if (dueWeek.length) h += `<h2>Bids due this week</h2>` + dueWeek.sort((a, b) => a.due.localeCompare(b.due)).map(bidCard).join('');
   if (late.length) h += `<div class="card flag"><div class="t">${late.length} active bid${late.length > 1 ? 's' : ''} past the due date</div><div class="s">Still marked active on the Bid Board</div><div class="acts"><button class="btn" onclick="OMNI.go('sales','due')">Review in Sales</button></div></div>`;
@@ -1009,5 +1017,17 @@ async function boot() {
     render();
   } catch (e) { view.innerHTML = err(e); }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 5 * 6e4) { Object.keys(mem).forEach(k => delete mem[k]); render(); } store.set('lastShow', Date.now()); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });
+/* LIVE REFRESH (ORG-044, Tom 12/2 "the command center, today isn't live updating which it should be"): before this the app only reloaded
+   when it came back to the front after 5+ minutes, so a screen left open never changed. Now every 2 minutes while it's on screen it drops
+   the quick-changing data (mail, calendar, bids, chats, queue, drafts) and redraws in place. It waits while you're typing, a tool is open,
+   or a sheet is up, and skips the Tools tab (redrawing would reload the tool). Heavy reads (QuickBooks emails, job board, wrap-up) keep their own timers. */
+const LIVE_KEEP = /^(me|lists|jobboard|qbolive|wrap|plan|ref|pl|score|scoreStatus|apReport|sigma|tool\.|qfeed|incidents|db\.cc\.rlearn|db\.cc\.replymeta)/;
+function liveBusy() { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+  if (!$('#sheet').hidden) return true; const tb = document.getElementById('toolbox'); if (tb && !tb.hidden) return true;
+  if ([...document.querySelectorAll('textarea[data-wt],textarea[data-bt],#ptext,#aqtext,#newTask,input[data-rqf]')].some(x => x.value && x.value.trim())) return true;
+  return document.querySelector('.febox:not([hidden])') != null || cur.tab === 'tools'; }
+function liveTick() { if (document.hidden || !(account || DEMO) || liveBusy()) return;
+  Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); store.set('lastShow', Date.now()); render(); }
+setInterval(liveTick, 2 * 6e4);
 /* boot() is called at the end of app4.js, after every view is registered */

@@ -85,8 +85,44 @@ const tbl = (head, rows) => `<div class="tbl"><table>${head ? '<tr>' + head.map(
    File to the suggested folder or any folder, To Do, drop to bottom. Filing marks the mail read first and files every
    email of the thread that is still in the Inbox. No grouping of past emails: one row per earlier Inbox email. */
 const normSubj = s => String(s || '').replace(/^\s*((re|fw|fwd|aw|wg|sv)\s*(\[\d+\])?\s*:\s*)+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
+/* FILE PREDICTOR (ORG-044, Tom 12/2: "if it's saying it doesn't know on the InnSpace emails it's not trying, it's in the subject line").
+   Guess the Outlook folder from the subject, the sender's company domain and any job number, against the full folder list. */
+const FP_STOP = new Set('re fw fwd aw the and for with from your our you this that are was has have not but out new all any can get got per via job jobs site project projects quote quotes proposal proposals bid bids rfi rfq invoice invoices update updates meeting meetings weekly daily request requests info question questions follow up followup check in reminder thank thanks please fyi call notes note order orders estimate estimates pricing price review approval approved schedule scheduled service work repair repairs install mechanical hvac omni inc llc co company seattle tacoma bellevue redmond kirkland renton everett lynnwood bothell sent date today tomorrow time week month email emails file files attached attachment draft final revised rev change changes issue issues item items list report reports min complete completed lost past rom lot unit units part parts new old north south east west building bldg floor level phase'.split(' '));
+const FP_GENERIC = /^(gmail|outlook|hotmail|yahoo|icloud|aol|live|msn|me|comcast|omnimechusa|microsoft|google|intuit|notification|mail|email|send|sharepoint|teams|zoom|docusign|buildingconnected|procore)$/i;
+const FP_DEAD = /\/(lost|complete|completed|past projects|delayed|closed|archive)(\/|$)/i;
+const fpWords = s => String(s || '').toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(w => w && (w.length >= 3 || /^\d+$/.test(w)) && !FP_STOP.has(w));
+let FP_IDX = null;
+function fpIndex(folders) { if (FP_IDX && FP_IDX.src === folders) return FP_IDX;
+  const df = {}; const rows = folders.map(f => { const leaf = new Set(fpWords(f.name)); const anc = new Set(fpWords(String(f.path || '').split('/').slice(0, -1).join(' ')));
+    const joined = String(f.name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); leaf.forEach(w => df[w] = (df[w] || 0) + 1); return {f, leaf, anc, joined}; });
+  return (FP_IDX = {src: folders, rows, df, n: folders.length}); }
+function fpPredict(folders, subject, from) {
+  if (!folders || !folders.length) return null; const X = fpIndex(folders);
+  const subj = String(subject || '').replace(/^\s*((re|fw|fwd|aw)\s*:\s*)+/i, '');
+  const toks = [...new Set(fpWords(subj))];
+  const dom = (String(from || '').split('@')[1] || '').split('.').filter(p => p.length >= 3 && !/^(com|net|org|us|co|biz|info|mail|email|send)$/i.test(p))[0] || '';
+  const domTok = dom && !FP_GENERIC.test(dom) ? dom.toLowerCase() : '';
+  if (!toks.length && !domTok) return null;
+  const w = t => Math.log((X.n + 1) / (1 + (X.df[t] || 0)));
+  const all = [];
+  for (const r of X.rows) { let s = 0, hits = [];
+    for (const t of toks) { const jn = /^\d{5,7}$/.test(t);
+      if (r.leaf.has(t)) { s += (jn ? 3 : 1) * w(t) * 1.6; hits.push(t); }
+      else if (t.length >= 5 && r.joined.includes(t)) { s += w(t) * 1.2; hits.push(t); }   /* "InnSpace" / "Innspace" / "Inn Space" */
+      else if (r.anc.has(t)) s += w(t) * 0.35; }
+    if (domTok) { const pre = [...r.leaf].find(x => x.length >= 3 && (domTok.startsWith(x) || x.startsWith(domTok))), apre = [...r.anc].find(x => x.length >= 3 && (domTok.startsWith(x) || x.startsWith(domTok)));
+      if (r.joined.includes(domTok) || pre) { s += w(pre || domTok) * 1.2; hits.push('@' + domTok); } else if (apre || String(r.f.path).toLowerCase().replace(/[^a-z0-9]/g, '').includes(domTok)) { s += w(apre || domTok) * 0.6; if (!hits.length) hits.push('@' + domTok); } }
+    if (!hits.length) continue;
+    if (FP_DEAD.test(r.f.path || '')) s *= 0.45;
+    s -= String(r.f.path || '').split('/').length * 0.01;   /* tie: the shallower job folder */
+    all.push({f: r.f, s, hits}); }
+  all.sort((a, b) => b.s - a.s); const top = all.filter(x => x.s >= 2.2).slice(0, 3);
+  if (!top.length) return null; const b = top[0], close = top[1] && top[1].s > b.s * 0.85;
+  return {folder: {id: b.f.id, name: b.f.path || b.f.name}, why: 'matched ' + b.hits.join(', ') + (close ? ', close call: check it' : ''), close, alts: top.map(x => ({id: x.f.id, name: x.f.name, path: x.f.path}))};
+}
 L.inboxFull = () => data('inboxFull', () => g(`/me/mailFolders/inbox/messages?$top=60&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,isRead,bodyPreview,webLink,internetMessageId,conversationId`), 2);
 const RQ = {opt: {}, ans: {}, edit: {}, cards: {}, groups: {}, folders: null, fe: {}};
+const FOLDERS_NOW = () => { if (RQ.folders) return RQ.folders; const c = store.get('allf', null); return c && c.day === todayYMD() && c.list && c.list.length ? (RQ.folders = c.list) : null; };
 function rqTpl(c) { const o = (c.options || [])[RQ.opt[c.imid] || 0]; return o ? o.text : (c.draft || ''); }
 function rqFill(c) { let t = rqTpl(c); const A = RQ.ans[c.imid] || {};
   (c.questions || []).forEach(q => { const a = A[q.id]; let rep = '___';
@@ -118,6 +154,7 @@ function rqCard(c, key, rest) {
     ${sent ? '' : `<button class="btn no" data-x="rqdel" data-c="${key}">Delete</button>`}${c.status === 'new' ? `<button class="btn" data-x="rqdraft" data-c="${key}">Have Claude draft it</button>` : ''}
     <button class="btn" data-x="todo" data-t="${esc((c.subject || '') + ' (' + (c.fromName || c.from) + ')')}">To Do</button>${c.webLink ? `<a class="btn" href="${esc(c.webLink)}" target="_blank" rel="noopener">Outlook</a>` : ''}${sinkBtn('m_' + (normSubj(c.subject) || c.imid))}</div>`;
   if (c.folderWhy && f.id) h += `<div class="s">Suggested folder: ${esc(f.name || '')} (${esc(c.folderWhy)})</div>`;
+  if ((c.alts || []).length) h += `<div class="acts">${c.alts.map(a => `<button class="btn fpick" data-x="rqpick" data-c="${key}" data-fid="${esc(a.id)}" title="${esc(a.path || '')}">File → ${esc(a.name)}</button>`).join('')}</div>`;
   h += `<div class="febox" data-fe="${key}" ${RQ.fe[c.imid] ? '' : 'hidden'}><input data-rqf="${key}" placeholder="Type part of a folder name" value=""><div class="fres" data-fr="${key}"><span class="muted">Loading your folder list…</span></div></div>`;
   if (rest && rest.length) h += `<div class="thr">${rest.map(r => `<button class="trow" data-x="mail" data-id="${esc(r.gid)}">▸ ${esc(dts(r.received))} · ${esc(r.fromName || r.from)}${r.isRead === false ? ' · <b style="color:var(--warn)">unread</b>' : ''} · ${esc((r.preview || '').slice(0, 90))}</button>`).join('')}</div>`;
   return h + `</div>`;
@@ -135,12 +172,18 @@ V.command_email = async () => {
   RQ.cards = {}; RQ.groups = {}; let n = 0;
   groups.forEach(gp => { const c = gp.top;
     if (!(c.folder && c.folder.id)) { const r = gp.rest.find(x => x.folder && x.folder.id); if (r) { c.folder = r.folder; c.folderWhy = 'suggested for an earlier email in this thread'; }
-      else { const l = learn.find(x => x.sender === (c.from || '').toLowerCase()); if (l && l.folderId) { c.folder = {id: l.folderId, name: l.folderName}; c.folderWhy = 'where you filed this sender before'; } } }
+      else { const pr = fpPredict(FOLDERS_NOW(), c.subject, c.from); const subjHit = pr && !pr.close && pr.why.replace(/@\S+/g, '').match(/matched\s*[a-z0-9]/i);
+        const l = learn.find(x => x.sender === (c.from || '').toLowerCase());
+        if (subjHit) { c.folder = pr.folder; c.folderWhy = 'guessed from the subject: ' + pr.why; }
+        else if (l && l.folderId) { c.folder = {id: l.folderId, name: l.folderName}; c.folderWhy = 'where you filed this sender before'; }
+        else if (pr) { c.folder = pr.folder; c.folderWhy = 'best guess: ' + pr.why; } }
+      if (!c.alts) { const pr2 = fpPredict(FOLDERS_NOW(), c.subject, c.from); if (pr2) c.alts = pr2.alts.filter(a => !(c.folder && a.id === c.folder.id)); } }
     gp.key = 'e' + (n++); RQ.cards[gp.key] = c; RQ.groups[gp.key] = gp; });
   const gSunk = gp => { const at = SUNK[sunkKey('m_' + gp.k)]; return !!at && at.slice(0, 19) >= String(gp.top.received || '').slice(0, 19); };
   const work = groups.filter(gp => gp.top.status !== 'sent' || gp.rest.some(r => r.status !== 'sent')), sentG = groups.filter(gp => !work.includes(gp));
   const sec = gs => { const up = gs.filter(gp => !gSunk(gp)), dn = gs.filter(gSunk); const one = gp => rqCard(gp.top, gp.key, gp.rest);
     return withDates(up, gp => gp.top.received, one) + (dn.length ? `<details class="handled"><summary>Dropped to bottom (${dn.length})</summary>${dn.map(one).join('')}</details>` : ''); };
+  if (!FOLDERS_NOW() && !RQ.fload) { RQ.fload = 1; loadFolders().then(() => { if (cur.tab === 'command' && sub() === 'email') render(); }).catch(() => {}); }
   const st = (rm.docs || {}).status || {};
   BADGE.command_email = work.filter(gp => !gSunk(gp)).length;
   const hist = docsOf(rq).filter(d => /^(filed|deleted|sentfiled)$/.test(d.status || '')).sort((a, b) => String(b.handledAt || b.updatedAt || '').localeCompare(String(a.handledAt || a.updatedAt || ''))).slice(0, 40);
@@ -199,7 +242,8 @@ async function loadFolders() { if (RQ.folders) return RQ.folders; const c = stor
   const list = [], seen = new Set(); raw.forEach(v => { if (seen.has(v.id)) return; seen.add(v.id); const path = pathOf(v); if (!path || SKIP_FOLDERS.test(path)) return; list.push({id: v.id, name: v.displayName, path}); });
   list.sort((a, b) => a.path.localeCompare(b.path)); RQ.folders = list; store.set('allf', {day: todayYMD(), list}); return list; }
 function folderPick(key, q) { const box = document.querySelector(`[data-fr="${key}"]`); if (!box) return; const L0 = RQ.folders || []; const s = String(q || '').trim().toLowerCase();
-  if (!s) { box.innerHTML = `<span class="muted">${L0.length} folders loaded. Type part of a folder name.</span>`; return; }
+  if (!s) { const c = RQ.cards[key]; const pr = c && fpPredict(L0, c.subject, c.from);
+    box.innerHTML = (pr ? `<div class="s">Best guesses from the subject and sender:</div>` + pr.alts.map(f => `<button class="btn fpick" data-x="rqpick" data-c="${key}" data-fid="${esc(f.id)}">${esc(f.path)}</button>`).join('') : '') + `<span class="muted">${L0.length} folders loaded. Type part of a folder name.</span>`; return; }
   const words = s.split(/\s+/); const hits = L0.filter(f => { const t = (f.path || f.name || '').toLowerCase(); return words.every(w => t.includes(w)); });
   hits.sort((a, b) => { const an = (a.name || '').toLowerCase(), bn = (b.name || '').toLowerCase(); const as = an.startsWith(s) ? 0 : an.includes(s) ? 1 : 2, bs = bn.startsWith(s) ? 0 : bn.includes(s) ? 1 : 2; return as - bs || (a.path || '').length - (b.path || '').length; });
   box.innerHTML = hits.slice(0, 25).map(f => `<button class="btn fpick" data-x="rqpick" data-c="${key}" data-fid="${esc(f.id)}">${esc(f.path)}</button>`).join('') || `<span class="muted">No folder matches "${esc(q)}".</span>`; }
@@ -249,7 +293,17 @@ L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = nu
   try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
   if (meta && meta.updated && Date.now() - Date.parse(meta.updated) < 3 * 864e5) { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
   (Array.isArray(chats) ? chats : []).forEach(c => { names[c[0]] = {n: c[1], p: c[2]}; });
-  return {chats: Array.isArray(chats) ? chats : [], last: last || {}, meta, names}; }, 30);
+  return {chats: chatHygiene(Array.isArray(chats) ? chats : []), last: last || {}, meta, names}; }, 10);
+/* CHAT HYGIENE (ORG-044, Tom 12/2 "the work tab isn't cleaning things that get finished ... Personal has duplicate cards, only one account or chat should be active per thing"):
+   one card per chat name (the newest copy wins, so a chat carried from engineering@ to tcm@ shows once), and nothing idle 14+ days. */
+const CHAT_MAX_DAYS = 14;
+const chatKey = n => String(n || '').toLowerCase().replace(/\[eng clone\]|\(continued[^)]*\)/g, '').replace(/^\s*(done|holding)\s*[-:]\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function chatHygiene(rows) { const cut = Date.now() - CHAT_MAX_DAYS * 864e5, seen = new Set(), out = [];
+  [...rows].sort((a, b) => String(b[3] || '').localeCompare(String(a[3] || ''))).forEach(r => { const k = chatKey(r[1]) || r[0]; const t = Date.parse(String(r[3] || '').length === 16 ? r[3] + 'Z' : r[3]);
+    if (seen.has(k) || (!isNaN(t) && t < cut)) return; seen.add(k); out.push(r); });
+  return out; }
+const chatStale = ch => { const u = ch && ch.meta && Date.parse(ch.meta.updated); return !u || Date.now() - u > 6 * 36e5 ? (u ? when(ch.meta.updated) : 'never') : ''; };
+const staleChatBanner = ch => { const s = chatStale(ch); return s ? `<div class="card bad"><div class="t">Chat list is stale (last refresh ${esc(s)})</div><div class="s">The Command Center chat refresh task hasn't written boards/cc/chats.json since then, so chats you archived or finished can still show. Cards idle ${CHAT_MAX_DAYS}+ days and duplicate copies are hidden.</div></div>` : ''; };
 /* PERSONAL (ORG-034, Tom 11/29 6:33 PM "give me a personal tab for personal claude work in command and lets keep those chats going there"):
    personal chats live in the Personal Command project; they show on Command > Personal, never on Work. */
 const PERSONAL_RE = /christmas|picks and lineups|lineup|sleeper|snacks|lifting|dividend|trading bot|workout|diet|personal/i;
@@ -260,7 +314,8 @@ async function workItems() {
   const over = w.docs || {}, inbox = docsOf(q), items = [], used = new Set();
   ch.chats.forEach(([u, n, p, up, seat, tag]) => { if (isPersonalChat(n, p, tag)) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
     items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat}, o || {})); used.add((o && o.id) || u); used.add(u); });
-  Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
+  const liveOver = v => /^(you|claude|wait)$/.test(v.s || '') && v._at && Date.now() - Date.parse(v._at) < CHAT_MAX_DAYS * 864e5;   /* a closed chat's old next-step note isn't work */
+  Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted || !liveOver(v)) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
     const nm = ch.names[id] || ch.names[v.chat] || {};
     items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || nm.n || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, p: v.p || v.proj || nm.p || '', s: v.s || 'open'})); });
   const RESP = {reply: 'Sent', approve: 'Approved', reject: 'Rejected', newchat: 'Sent to a new chat', email: 'Sent', fix: 'Sent'};
@@ -298,7 +353,7 @@ V.command_work = async () => {
   const c = s => all.filter(x => x.s === s).length;
   return `<div class="kpis">${kpi(all.filter(live).filter(x => x.s !== 'done').length, 'Open')}${kpi(c('you'), 'Needs you', c('you') ? 'hot' : '')}${kpi(c('claude'), 'Claude next')}${kpi(c('wait'), 'Waiting')}</div>
   <div class="addrow"><input id="wq" placeholder="Search…" value="${esc(WK.q)}"><select id="wfs" style="max-width:150px">${[['open', 'Open'], ['all', 'All'], ['you', 'Needs you'], ['claude', 'Claude next'], ['wait', 'Waiting'], ['done', 'Done']].map(([v, l]) => `<option value="${v}" ${v === WK.fs ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-  <div class="muted">${ch.chats.length ? ch.chats.length + ' open chats' + (ch.meta && ch.meta.updated ? ', list updated ' + esc(when(ch.meta.updated)) : '') : 'Work list from Claude (boards/cc/work.json).'}</div>`
+  ${staleChatBanner(ch)}<div class="muted">${ch.chats.length ? ch.chats.length + ' open chats' + (ch.meta && ch.meta.updated ? ', list updated ' + esc(when(ch.meta.updated)) : '') : 'Work list from Claude (boards/cc/work.json).'}</div>`
   + (ps.map(p => `<h2>${esc(p)}<small>${(gp[p] || []).length}</small></h2>` + (gp[p] || []).sort((a, b) => ((a.sunk ? 2 : 0) + (a.moving || 0)) - ((b.sunk ? 2 : 0) + (b.moving || 0)) || String(b.up || '').localeCompare(String(a.up || ''))).map(workCard).join('')
     + ((ga[p] || []).length ? `<details class="handled"><summary>Archived / closed in ${esc(p)} (${ga[p].length})</summary>${ga[p].map(w => `<div class="card fade"><div class="t">${esc(w.n || '(untitled)')}</div>${w.next ? `<div class="s">${esc(w.next)}</div>` : ''}${w.chat ? `<div class="acts"><a class="btn" href="${CHAT(w.chat)}" target="_blank" rel="noopener">Open chat</a></div>` : ''}</div>`).join('')}</details>` : '')).join('') || '<div class="empty">Nothing matches.</div>');
 };
