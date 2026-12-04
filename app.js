@@ -295,7 +295,7 @@ V.command_today = async () => {
   const [cal, inbox, bids, checks, permits, me] = await Promise.all([
     L.calendar().catch(() => null), L.inbox().catch(() => null), L.bids().catch(() => null),
     L.checkins().catch(() => null), L.permits().catch(() => null), L.me().catch(() => null)]);
-  const mstats = await L.mailStats().catch(() => null);
+  const [mstats, leadCard] = await Promise.all([L.mailStats().catch(() => null), leadAlertCard()]);
   const t = todayYMD();
   const unread = inbox ? (inbox.value || []).filter(m => !m.isRead).length : '–';
   const active = bids ? Object.values(bids.docs || {}).filter(b => bSec(b) === 'active') : [];   /* bSec: a bid seen in Sent Items / 'Proposal Sent' counts as sent (app4) */
@@ -306,7 +306,7 @@ V.command_today = async () => {
   const needsTom = permits ? Object.values(permits.portals || {}).filter(p => p.needsTom).length : 0;
   const evs = cal ? (cal.value || []).filter(e => evOn(e, t)) : [];
   const engSeat = /engineering/.test(SEAT.primary);
-  let h = (engSeat ? `<div class="card flag" onclick="OMNI.go('command','seats')"><div class="t">Takeover on: engineering@ is the active Claude seat</div><div class="s">Tap for seat details or to hand back.</div></div>` : '') + `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}${me ? ', ' + esc((me.displayName || '').split(' ')[0]) : ''}<small>${esc(day(new Date()))}</small></h2>
+  let h = leadCard + (engSeat ? `<div class="card flag" onclick="OMNI.go('command','seats')"><div class="t">Takeover on: engineering@ is the active Claude seat</div><div class="s">Tap for seat details or to hand back.</div></div>` : '') + `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}${me ? ', ' + esc((me.displayName || '').split(' ')[0]) : ''}<small>${esc(day(new Date()))}</small></h2>
   <div class="kpis">${kpi(unread, 'Unread in Inbox', unread > 0 ? 'hot' : '')}${kpi(dueWeek.length, 'Bids due in 7 days', dueWeek.length ? 'hot' : '')}
   ${kpi(late.length, 'Active bids past due', late.length ? 'warn' : '')}${kpi(flags.length + '/' + latest.length, 'Check-ins flagged', flags.length ? 'warn' : '')}</div>` + mailAvgKpis(mstats);
   h += `<h2>Today<small>${evs.length} on the calendar</small></h2>`;
@@ -824,41 +824,84 @@ V.marketing_uniforms = async () => {
   return h;
 };
 
-/* ---------- Lead-Time Log: SharePoint boards/leadtime/items.json (team edits) + pos.json (PC script, open BuildOps POs) ---------- */
-L.lead = () => data('lead', () => spJSON(board('leadtime/items.json')), 5);
-L.leadPOs = () => data('leadPOs', () => spJSON(board('leadtime/pos.json')), 60);
-const addDays = (base, n) => { const t = todayYMD(); const b = base && base >= t ? base : t; const d = new Date(b + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const LEAD_ST = ['NOT ORDERED', 'ORDERED', 'WAITING', 'CHECK', 'DELIVERED'];
-async function leadWrite(fn) {
-  const raw = await rpcOp('read', {path: 'boards/leadtime/items.json'}); const j = raw ? JSON.parse(raw) : {docs: {}};
-  const now = new Date().toISOString(); fn(j.docs, now); j.updatedAt = now;
-  await rpcOp('write', {path: 'boards/leadtime/items.json', content: JSON.stringify(j, null, 1)}); delete mem.lead;
+/* ---------- Lead Times: same board and data as desktop ---------- */
+const leadTimes = window.OmniLeadTimes;
+const leadPath = board('leadtime/items.json');
+L.lead = () => data('lead', () => spJSON(leadPath), 0.75);
+L.leadAlerts = () => data('leadAlerts', () => spJSON(board('leadtime/alerts.json')), 0.75);
+
+async function saveLeadTime(id, action) {
+  if (DEMO) throw new Error('Saving is unavailable in demo mode.');
+  const [tok, me] = await Promise.all([writeToken(), L.me().catch(() => null)]);
+  const who = me?.displayName || account?.name || 'Tom';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const metadata = await g(spItem(leadPath) + '?$select=id,eTag');
+    if (!metadata?.id || !metadata.eTag) throw new Error('SharePoint could not identify the current board version.');
+    const data = await spJSON(leadPath);
+    if (!data.docs || typeof data.docs !== 'object') throw new Error('Lead Times data is unavailable.');
+    const previous = data.docs[id];
+    if (action.action === 'add' ? previous : !previous || previous._deleted) throw new Error('This row has changed. Refresh and try again.');
+    const next = leadTimes.change(previous || {}, action, who);
+    if (next._at === previous?._at) return;
+    data.docs[id] = next;
+    data.updatedAt = next._at;
+    const endpoint = GRAPH + '/drives/' + C.driveId + '/items/' + encodeURIComponent(metadata.id) + '/createUploadSession';
+    const session = await fetch(endpoint, {
+      method: 'POST', headers: {Authorization: 'Bearer ' + tok, 'If-Match': metadata.eTag, 'Content-Type': 'application/json'},
+      body: JSON.stringify({item: {'@microsoft.graph.conflictBehavior': 'replace'}})
+    });
+    if (session.status === 412) continue;
+    if (!session.ok) throw new Error('SharePoint could not start the save (' + session.status + ').');
+    const {uploadUrl} = await session.json();
+    const body = new TextEncoder().encode(JSON.stringify(data, null, 1));
+    const saved = await fetch(uploadUrl, {
+      method: 'PUT', headers: {'Content-Range': 'bytes 0-' + (body.length - 1) + '/' + body.length}, body
+    });
+    if ([409, 412].includes(saved.status)) continue;
+    if (![200, 201].includes(saved.status)) throw new Error('SharePoint save failed (' + saved.status + ').');
+    delete mem.lead;
+    const readBack = await spJSON(leadPath);
+    if (readBack.docs?.[id]?._at !== next._at || readBack.docs?.[id]?._by !== who) {
+      throw new Error('SharePoint has not confirmed this edit. Refresh before retrying.');
+    }
+    return;
+  }
+  throw new Error('The board changed during this edit. Refresh and try again.');
 }
+
+const leadUI = leadTimes.bind(view, {save: saveLeadTime, render, toast});
 V.construction_leadtime = async () => {
-  const f = store.get('leadView', 'open');
-  let j = {docs: {}}; try { j = await L.lead(); } catch (_) {}
-  const it = Object.entries(j.docs || {}).filter(([, x]) => !x._deleted).map(([id, x]) => Object.assign({id}, x));
-  const open = it.filter(x => x.status !== 'DELIVERED'), t = todayYMD();
-  const late = open.filter(x => x.eta && x.eta < t);
-  const cnt = s => open.filter(x => x.status === s).length;
-  let h = `<div class="kpis">${kpi(cnt('NOT ORDERED'), 'Not ordered', cnt('NOT ORDERED') ? 'bad' : '')}${kpi(cnt('WAITING') + cnt('ORDERED'), 'On order')}${kpi(cnt('CHECK'), 'Check', cnt('CHECK') ? 'hot' : '')}${kpi(late.length, 'Past ETA', late.length ? 'bad' : '')}</div>`;
-  h += `<div class="seg">${[['open', 'Open'], ['NOT ORDERED', 'Not ordered'], ['WAITING', 'On order'], ['CHECK', 'Check'], ['DELIVERED', 'Received'], ['pos', 'BuildOps POs'], ['add', '+ Add']].map(([k, n]) => `<button class="${f === k ? 'on' : ''}" onclick="OMNI.leadView('${k}')">${n}</button>`).join('')}</div>`;
-  if (f === 'add') return h + `<div class="card"><div class="form"><label>Item<input id="lItem"></label><label>Job<input id="lJob"></label><label>Vendor<input id="lVen"></label><label>Lead time<input id="lLead" placeholder="e.g. 6-8 weeks"></label><label>ETA<input id="lEta" type="date"></label><label>Status<select id="lSt">${LEAD_ST.map(s => `<option>${s}</option>`).join('')}</select></label><label>Note<input id="lNote"></label></div><div class="acts"><button class="btn pri" onclick="OMNI.leadAdd()">Save</button></div></div>`;
-  if (f === 'pos') { let p = null; try { p = await L.leadPOs(); } catch (_) {}
-    if (!p) return h + `<div class="card"><div class="s">Open BuildOps POs land here once the PC job "Omni Lead Times" runs (C:\\OmniAgent\\leadtime, daily 6:10 AM, no Claude).</div></div>`;
-    const ov = {}; it.forEach(x => { if (x.po) ov[x.po] = x; });
-    const rows = p.items.map(x => { const o = ov[x.po] || {}; return Object.assign({}, x, {eff: o.eta || x.needBy || '', rec: o.status === 'DELIVERED', oid: o.id || ''}); });
-    const showRec = store.get('poRec', false), list = rows.filter(x => showRec ? x.rec : !x.rec).sort((a, b) => (a.eff || '9').localeCompare(b.eff || '9'));
-    return h + `<div class="muted">From BuildOps ${esc(when(p.updatedAt))} · ${rows.filter(x => !x.rec).length} open · ${rows.filter(x => x.rec).length} marked received <button class="btn" onclick="OMNI.poRec()">${showRec ? 'Show open' : 'Show received'}</button></div>` + list.map(x => {
-      const cls = x.rec ? '' : x.eff && x.eff < t ? 'bad' : !x.eff ? 'flag' : '';
-      return `<div class="card ${cls}"><div class="row"><div class="t">PO ${esc(x.po)} · ${esc(x.vendor || '')}</div><div class="amt">${x.total ? money(x.total) : ''}</div></div><div class="s">${esc(x.job || '')} · ordered ${esc(x.date ? day(x.date + 'T12:00:00Z') : '')}</div><div class="s"><b>${x.rec ? 'Received' : x.eff ? 'Due ' + esc(day(x.eff + 'T12:00:00Z')) + (x.eff < t ? ' (late)' : '') : 'No lead time yet'}</b></div>${x.desc ? `<div class="p muted">${esc(x.desc)}</div>` : ''}
-      <div class="acts">${x.rec ? `<button class="btn" onclick="OMNI.poSet('${esc(x.po)}','status','ORDERED')">Undo received</button>` : `<button class="btn pri" onclick="OMNI.poSet('${esc(x.po)}','status','DELIVERED')">Received</button>${[1, 7, 14, 30].map(n => `<button class="btn" onclick="OMNI.poPush('${esc(x.po)}',${n})">+${n}d</button>`).join('')}<input type="date" value="${esc(x.eff)}" onchange="OMNI.poSet('${esc(x.po)}','eta',this.value)" style="max-width:150px">`}</div></div>`; }).join(''); }
-  const show = (f === 'open' ? open : f === 'WAITING' ? it.filter(x => x.status === 'WAITING' || x.status === 'ORDERED') : it.filter(x => x.status === f)).sort((a, b) => (a.eta || '9').localeCompare(b.eta || '9'));
-  h += show.map(x => { const cls = x.status === 'DELIVERED' ? '' : x.eta && x.eta < t ? 'bad' : x.status === 'NOT ORDERED' ? 'bad' : x.status === 'CHECK' ? 'flag' : '';
-    return `<div class="card ${cls}"><div class="row"><div class="t">${esc(x.item)}</div><div class="s">${esc(x.status)}</div></div><div class="s">${esc(x.job || '')}${x.vendor ? ' · ' + esc(x.vendor) : ''}${x.lead ? ' · ' + esc(x.lead) : ''}</div><div class="s">ETA ${x.eta ? esc(day(x.eta + 'T12:00:00Z')) : esc(x.etaText || 'none')}${x.po ? ' · PO ' + esc(x.po) : ''}</div>${x.note ? `<div class="p muted">${esc(x.note)}</div>` : ''}
-    <div class="acts">${LEAD_ST.filter(s => s !== x.status).map(s => `<button class="btn" onclick="OMNI.leadSet('${x.id}','status','${s}')">${s === 'DELIVERED' ? 'Received' : s[0] + s.slice(1).toLowerCase()}</button>`).join('')}</div>${x.status === 'DELIVERED' ? '' : `<div class="acts">${[1, 7, 14, 30].map(n => `<button class="btn" onclick="OMNI.leadPush('${x.id}',${n})">+${n}d</button>`).join('')}<input type="date" value="${esc(x.eta || '')}" onchange="OMNI.leadSet('${x.id}','eta',this.value)" style="max-width:150px"></div>`}</div>`; }).join('') || '<div class="empty">Nothing here.</div>';
-  return h;
+  const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
+  return staleNote(items) + leadTimes.render(items, alerts, leadUI.options());
 };
+W.construction_leadtime = () => requestAnimationFrame(() => leadUI.scroll());
+
+async function leadAlertCard() {
+  try {
+    const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
+    const count = leadTimes.alertsFor(leadTimes.rowsFrom(items), alerts || {}).filter(a => a.severity === 'red').length;
+    return leadCommandCard(count);
+  } catch (_) { return ''; }
+}
+function leadCommandCard(count) {
+  return '<button class="card ' + (count ? 'flag' : '') +
+    '" onclick="OMNI.go(\'construction\',\'leadtime\')"><b>' + count + '</b> Lead-time alerts</button>';
+}
+function captureLeadLink() {
+  const match = location.hash.match(/^#leadtime=(.+)$/);
+  if (!match) return;
+  try { sessionStorage.setItem('omni.leadtimeRow', decodeURIComponent(match[1])); } catch (_) {}
+}
+function useLeadLink() {
+  const id = sessionStorage.getItem('omni.leadtimeRow');
+  if (!id) return false;
+  sessionStorage.removeItem('omni.leadtimeRow');
+  leadUI.show(id);
+  go('construction', 'leadtime');
+  return true;
+}
+window.addEventListener('hashchange', () => { captureLeadLink(); if (account || DEMO) useLeadLink(); });
+
 const OMNI_X = {
   uniView(k) { store.set('uniView', k); render(); },
   uniForm(k, v) { const f = store.get('uniForm', {name: '', dept: 'Install', key: 'tee', size: 'L', len: 'Standard', qty: 1}); f[k] = v; store.set('uniForm', f); render(); },
@@ -881,22 +924,7 @@ const OMNI_X = {
   },
   async uniExport() { await loadXlsx(); const d = await L.uniLines();
     const rows = d.live.map(l => ({Date: String(l.OrderDate || l.Created || '').slice(0, 10), Name: l.EmployeeName, Department: l.Department, Garment: l.GarmentLabel || l.GarmentType, Color: l.Color, Size: l.Size, Length: l.Length, Quantity: l.Quantity}));
-    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Orders'); XLSX.writeFile(wb, `omni-uniform-orders-${todayYMD()}.xlsx`); },
-  leadView(k) { store.set('leadView', k); render(); },
-  poRec() { store.set('poRec', !store.get('poRec', false)); render(); },
-  async poSet(po, k, v) { try { const p = await L.leadPOs(); const x = (p.items || []).find(i => i.po === po) || {po};
-      await leadWrite((d, now) => { let id = Object.keys(d).find(i => d[i].po === po && !d[i]._deleted); if (!id) { id = 'lt-po-' + po; d[id] = {item: x.desc || ('PO ' + po), job: x.job || '', vendor: x.vendor || '', po, eta: x.needBy || '', status: 'ORDERED', source: 'BuildOps PO', addedAt: now}; }
-        d[id][k] = v; if (k === 'status' && v === 'DELIVERED') d[id].receivedAt = now; d[id]._at = now; d[id].by = 'phone'; });
-      toast(k === 'status' ? (v === 'DELIVERED' ? 'Marked received' : 'Back to open') : 'Lead time updated'); render(); } catch (e) { toast(e.message); } },
-  async poPush(po, n) { const j = await L.lead().catch(() => ({docs: {}})); const p = await L.leadPOs(); const x = (p.items || []).find(i => i.po === po) || {};
-    const o = Object.values(j.docs || {}).find(d => d.po === po && !d._deleted) || {}; return OMNI.poSet(po, 'eta', addDays(o.eta || x.needBy, n)); },
-  async leadPush(id, n) { const j = await L.lead(); const x = (j.docs || {})[id] || {}; return OMNI.leadSet(id, 'eta', addDays(x.eta, n)); },
-
-  async leadSet(id, k, v) { try { await leadWrite((d, now) => { if (d[id]) { d[id][k] = v; d[id]._at = now; d[id].by = 'phone'; } }); toast('Saved'); render(); } catch (e) { toast(e.message); } },
-  async leadAdd() { const v = id => (document.getElementById(id) || {}).value || ''; if (!v('lItem')) return toast('Item is required');
-    try { await leadWrite((d, now) => { d['lt-' + Date.now().toString(36)] = {item: v('lItem'), job: v('lJob'), vendor: v('lVen'), lead: v('lLead'), eta: v('lEta'), status: v('lSt'), note: v('lNote'), source: 'phone', addedAt: now, _at: now}; }); store.set('leadView', 'open'); toast('Added'); render(); } catch (e) { toast(e.message); } },
-  async leadTrack(po) { const p = await L.leadPOs(); const x = (p.items || []).find(i => i.po === po); if (!x) return;
-    try { await leadWrite((d, now) => { d['lt-po-' + po] = {item: x.desc || ('PO ' + po), job: x.job || '', vendor: x.vendor || '', po, eta: x.needBy || '', status: 'ORDERED', source: 'BuildOps PO', addedAt: now, _at: now}; }); toast('Tracking PO ' + po); render(); } catch (e) { toast(e.message); } }
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Orders'); XLSX.writeFile(wb, `omni-uniform-orders-${todayYMD()}.xlsx`); }
 };
 
 /* ---------- Admin To Do = Microsoft List "Management To Do's" (Joyce's OneDrive list, installed as a Chrome app on Tom's PC) ---------- */
@@ -1009,12 +1037,13 @@ function signInScreen() {
   $('#signin').onclick = () => pca.loginRedirect({scopes: SCOPES});
 }
 async function boot() {
+  captureLeadLink();
   if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register((location.pathname.includes('/next/') ? '../' : '') + 'sw.js').catch(() => {});
   if (DEMO) { await new Promise(r => { const s = document.createElement('script'); s.src = 'mock.js'; s.onload = r; document.head.appendChild(s); }); }
   try {
     if (!(await initAuth())) return setupScreen();
     if (!DEMO && !account) return signInScreen();
-    render();
+    if (!useLeadLink()) render();
   } catch (e) { view.innerHTML = err(e); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });

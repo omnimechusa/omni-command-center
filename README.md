@@ -31,3 +31,12 @@ Cash, A/R and A/P come from the 5 AM QuickBooks report emails.
 - Paths, mail senders, links: `config.js`.
 - Views: `app.js`, one `V.<tab>_<sub>` function per screen (in `app.js` to `app4.js`). Bump `?v=` in `index.html` and `SHELL` + file list in `sw.js` after edits.
 - Test locally: `python3 -m http.server` in this folder, open `/?demo` (needs the git-ignored `mock.js` + `mock-data/`).
+
+
+## Construction Lead Times
+
+The phone screens use SharePoint boards/leadtime/items.json and alerts.json. They share rendering, date math, and editing rules with the desktop add-on. The phone uses the signed-in user's existing SharePoint write permission. Each edit checks the current version and confirms the saved row by reading it back. Email links with #leadtime=<item-id> select and highlight the row after sign-in.
+
+Business days are Monday through Friday. A requested item needs both a needed-by date and lead days to compute its order-by date. Edits to Order by set a manual override. Use the row's calculated-date button to restore automatic calculation.
+
+lib/leadtime.js is the shared module. lib/leadtime-desktop.js connects it to the desktop Command Center. To rebuild the desktop add-on on Tom's PC, concatenate the two files in that order into the synced boards/cc/code/addons/leadtime.txt. Keep followups.txt as the existing loader. Tom's PC runner is C:\OmniAgent\leadtime\leadtime.py.
