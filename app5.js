@@ -1,0 +1,393 @@
+/* December 4 operations views. Data writes stay in the explicitly named board files or Outlook Drafts. */
+'use strict';
+
+const lookupAge = value => value ? esc(dts(value)) : 'unavailable';
+const report1204 = (value, label) => '<div class="s">' + esc(label) + ' · as of ' + lookupAge(value) + '</div>';
+const days1204 = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const due1204 = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '').slice(0,10)) ? String(value).slice(0,10) : '';
+const safeLink1204 = value => /^https:\/\//i.test(String(value || '')) ? String(value) : '';
+const source1204 = (url, label='Open source') => safeLink1204(url) ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' : '';
+
+async function pageItems1204(first) {
+  const values = [];
+  let url = first;
+  while (url) {
+    const response = await g(url);
+    values.push(...(response?.value || []));
+    url = response?.['@odata.nextLink'];
+  }
+  return values;
+}
+
+L.todoBoard1204 = () => data('todoBoard1204', async () => {
+  try {
+    const lists = await pageItems1204('/me/todo/lists');
+    const groups = await Promise.all(lists.map(async list => ({
+      list, tasks: await pageItems1204('/me/todo/lists/' + encodeURIComponent(list.id) + '/tasks?$filter=status ne \'completed\'&$top=100')
+    })));
+    return {source:'Live Microsoft To Do', asOf:new Date().toISOString(), lists:groups};
+  } catch (_) {
+    const snapshot = await spJSON(ROOT + '/assistant/todo-snapshot.json');
+    return {...snapshot, source:'To Do snapshot'};
+  }
+}, 2);
+function todoGroup1204(data) {
+  const groups = data.lists || [], picked = store.get('todoList', '');
+  return groups.find(g => g.list.id === picked) ||
+    groups.find(g => g.list.displayName?.toLowerCase() === C.todoMain.toLowerCase()) ||
+    groups.find(g => g.list.wellknownListName === 'defaultList') || groups[0];
+}
+V.command_todo = async () => {
+  const data = await L.todoBoard1204(), choice = todoGroup1204(data), today = todayYMD();
+  const tasks = (choice?.tasks || []).filter(task => task.status !== 'completed').sort((a,b) =>
+    (due1204(a.dueDateTime?.dateTime) || 'z').localeCompare(due1204(b.dueDateTime?.dateTime) || 'z'));
+  const overdue = tasks.filter(task => {const due=due1204(task.dueDateTime?.dateTime);return due && due<today;}).length;
+  return report1204(data.asOf, data.source) + '<div class="kpis">' + kpi(overdue,'Overdue',overdue?'bad':'') + kpi(tasks.length,'Open') +
+    '</div><div class="seg">' + (data.lists || []).map(({list}) => '<button class="' + (list.id === choice?.list.id?'on':'') +
+      '" data-x="todoList1204" data-id="' + esc(list.id) + '">' + esc(list.displayName) + '</button>').join('') + '</div>' +
+    (tasks.map(task => '<article class="card"><div class="t">' + esc(task.title) + '</div><div class="s">' +
+      (task.dueDateTime ? esc(dayS(task.dueDateTime.dateTime)) : 'No due date') + '</div></article>').join('') || '<div class="empty">All clear.</div>');
+};
+X.todoList1204 = d => { store.set('todoList',d.id);render(); };
+
+L.inboxFull = () => data('inboxFull', async () => {
+  const fields='subject,from,receivedDateTime,isRead,bodyPreview,webLink,internetMessageId,conversationId';
+  const [mail, drafted] = await Promise.all([
+    pageItems1204('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=' + fields),
+    dbLoad('cc','replyq',3).then(docsOf).catch(()=>[])
+  ]);
+  const ids = new Set(mail.flatMap(m=>[m.id,m.internetMessageId].filter(Boolean)));
+  for (const d of drafted) {
+    if (!['open','error','new'].includes(d.status) || d.needsReply === false || !d.msgId ||
+        ids.has(d.msgId) || (d.imid && ids.has(d.imid)) || due1204(d.received) !== todayYMD()) continue;
+    mail.push({id:d.msgId,internetMessageId:d.imid||d.msgId,subject:d.subject,receivedDateTime:d.received,
+      bodyPreview:d.summary,from:{emailAddress:{name:d.fromName,address:d.from}},webLink:d.webLink});
+    ids.add(d.msgId); if(d.imid)ids.add(d.imid);
+  }
+  return {value:mail};
+},2);
+
+function openBid1204(b) {
+  if (!bOpen(b) || b._deleted || b.past || b.didnt_bid || b.lostAt || b.soldAt || b._sent ||
+      b.proposal?.sent_at || b.proposal?.sentAt || /^(sent|confirmed sent|submitted)$/i.test(b.sent_check?.result||'') ||
+      isSunk('bid_'+b.id)) return false;
+  return /^(active|bidding)$/.test(bSec(b));
+}
+async function todayCounts1204() {
+  const today=todayYMD(), end=days1204(today,7);
+  const [bids,todos,follow,mail] = await Promise.all([
+    L.bids().then(docsOf).catch(()=>null),L.todoBoard1204().catch(()=>null),
+    dbLoad('proposal','followups',5).then(docsOf).catch(()=>null),L.inboxFull().catch(()=>null)
+  ]);
+  const open=(bids||[]).filter(openBid1204);
+  const window=open.filter(b=>due1204(b.due)>=today && due1204(b.due)<=end);
+  const past=v=>{const day=due1204(v);return day && day<today;};
+  return {bids:bids?window.length:null,mine:bids?window.filter(b=>/^tom(?:\s|$)/i.test(String(b.estimator||''))).length:null,
+    lateBids:bids?open.filter(b=>past(b.due)).length:null,
+    lateTodo:todos?todos.lists.flatMap(g=>g.tasks||[]).filter(x=>x.status!=='completed'&&past(x.dueDateTime?.dateTime)).length:null,
+    lateFollow:follow?follow.filter(x=>!x._deleted&&!/^(won|lost|lost_done|replied|closed|done)$/.test(x.status||'')&&past(x.next_date)).length:null,
+    mail:mail?mail.value.filter(m=>m.receivedDateTime && ymd(m.receivedDateTime)===today).length:null};
+}
+const fieldRows1204=new Map();
+V.command_today = async () => {
+  await loadSunk();
+  const [stats,checks,cal,lead,actions]=await Promise.all([todayCounts1204(),L.checkins().catch(()=>[]),L.calendar().catch(()=>({value:[]})),leadAlertCard(),
+    dbLoad('cc','field-actions',2).catch(()=>({docs:{}}))]);
+  const total=[stats.lateBids,stats.lateTodo,stats.lateFollow].every(n=>n!==null)?stats.lateBids+stats.lateTodo+stats.lateFollow:null;
+  const month=todayYMD();
+  fieldRows1204.clear();
+  const mail=checks[0];
+  const rows=mail?parseCheckins(mail).filter(c=>c.flags.length).map((row,i)=>{
+    const id=String(mail.id||mail.receivedDateTime)+'-'+i; const state=actions.docs?.[id]||{};
+    fieldRows1204.set(id,{row,mail,state});
+    return state.status==='done'?'':'<button class="card flag" style="display:block;width:100%;text-align:left" data-x="fieldOpen1204" data-id="'+esc(id)+'">'+
+      '<div class="t">'+esc(state.title||row.title)+'</div><div class="s">'+esc(row.by)+' · '+esc(row.flags.map(x=>x.label).join(', '))+'</div></button>';
+  }).filter(Boolean):[];
+  return lead+'<h2>Today</h2><div class="kpis">'+kpi(stats.bids===null?'–':stats.mine+'/'+stats.bids,'Bids due in 7 days · Tom / everyone','hot')+
+    kpi(total??'–','Past due'+(total===null?' · source unavailable':' · '+[stats.lateBids,stats.lateTodo,stats.lateFollow].join(' + ')),total?'bad':'')+
+    kpi(stats.mail??'–','Emails today','hot')+'</div><h2>Calendar</h2>'+
+    ((cal.value||[]).filter(e=>evOn(e,month)).map(e=>'<article class="card"><div class="t">'+esc(e.subject)+'</div></article>').join('')||'<div class="empty">Nothing on the calendar today.</div>')+
+    '<h2>Field needs you</h2>'+(rows.join('')||'<div class="empty">Nothing needs you.</div>');
+};
+X.fieldOpen1204=d=>{
+  const current=fieldRows1204.get(d.id);if(!current)return;
+  const {row,mail,state}=current;
+  sheet('<h2>'+esc(row.title)+'</h2>'+checkinCard(row)+'<label>Edit title<input id="field-title-1204" value="'+esc(state.title||row.title)+'"></label>'+
+    '<label>Draft reply<textarea id="field-reply-1204" placeholder="Your draft reply…"></textarea></label><div class="acts">'+
+    '<button class="btn pri" data-x="fieldDraft1204" data-id="'+esc(d.id)+'">Create Outlook draft</button>'+
+    '<button class="btn" data-x="fieldSave1204" data-id="'+esc(d.id)+'">Save item</button><button class="btn" data-x="fieldDone1204" data-id="'+esc(d.id)+'">Mark done</button>'+
+    source1204(mail.webLink||row.f?.webLink||row.f?.jobLink)+'</div>');
+};
+X.fieldSave1204=async d=>{await dbUpdate('cc','field-actions',d.id,{title:$('#field-title-1204').value.trim()});$('#sheet').hidden=true;render();};
+X.fieldDone1204=async d=>{await dbUpdate('cc','field-actions',d.id,{status:'done'});$('#sheet').hidden=true;render();};
+X.fieldDraft1204=async d=>{
+  const msg=fieldRows1204.get(d.id)?.mail, comment=$('#field-reply-1204').value.trim();
+  if(!msg?.id||!comment)return toast('Enter a reply and make sure the source email is available.');
+  await gw('/me/messages/'+encodeURIComponent(msg.id)+'/createReply',{method:'POST',body:{comment}},['Mail.ReadWrite'],'Creating Outlook draft');
+  $('#sheet').hidden=true;toast('Draft saved in Outlook.');
+};
+
+L.incidents = () => dbLoad('cc','incidents-feed',2).then(docsOf);
+const fixed1204 = row => row.status==='fixed' && Number.isFinite(Date.parse(row.fixedAt||row.judgedAt)) && Date.now()-Date.parse(row.fixedAt||row.judgedAt) <= 7*864e5;
+V.command_incidents = async () => {
+  const [items,decisions] = await Promise.all([L.incidents(),dbLoad('cc','incidents-decisions',2)]);
+  const approval=items.filter(x=>x.status==='needs-tom'&&!decisions.docs?.[x.id]?.choice), fixed=items.filter(fixed1204);
+  const pending=items.filter(x=>!x.status||x.status==='unjudged');
+  const card=(x,act=false)=>'<article class="card'+(act?' flag':'')+'"><div class="t">'+esc(x.subject||x.system)+'</div><div class="s">'+
+    esc(x.system)+' · '+esc(dts(x.lastSeen))+' · '+esc(x.count)+' occurrences</div><div class="p">'+esc(x.errorLine)+'</div>'+
+    (act?'<div class="p"><b>Proposed fix</b> '+esc(x.recommendation||x.proposedFix||'Waiting for details')+'</div><div class="acts">'+
+      ['approve','not-now'].map(choice=>'<button class="btn'+(choice==='approve'?' pri':'')+'" data-x="incident1204" data-choice="'+choice+
+      '" data-id="'+esc(x.id)+'">'+(choice==='approve'?'Approve':'Not now')+'</button>').join('')+source1204(x.link)+'</div>':'')+'</article>';
+  return '<h2>Needs Tom</h2>'+(approval.map(x=>card(x,true)).join('')||'<div class="empty">No approvals waiting.</div>')+
+    '<details class="handled"><summary>Fixed by Claude (last 7 days) · '+fixed.length+'</summary>'+fixed.map(x=>card(x)).join('')+'</details>'+
+    '<details class="handled"><summary>Not judged yet · '+pending.length+'</summary>'+pending.map(x=>card(x)).join('')+'</details>';
+};
+X.incident1204=async d=>{if(!['approve','not-now'].includes(d.choice))return;
+  await dbUpdate('cc','incidents-decisions',d.id,{choice:d.choice,decidedAt:new Date().toISOString()});toast('Decision saved.');render();};
+
+const reviewWaiting1204=x=>/^(proposed|needs approval|needs-approval|needs-tom)$/i.test(x.status||'')||(x.status==='new'&&!!x.needsTom);
+const review1204=()=>data('findings',()=>spJSON(board('content/findings.json')),10);
+const priorSystems1204=V.command_systems;
+V.command_systems=async()=>{const report=await review1204();const cards=docsOf(report);const asOf=report.updatedAt||cards.map(x=>x._at||x.updatedAt||'').sort().at(-1);
+  return report1204(asOf,'Systems Review')+await priorSystems1204();};
+V.marketing_systems=async()=>{
+  const [site,posts]=await Promise.all([L.site().catch(()=>({docs:{}})),mPosts().catch(()=>[])]);
+  const latest=mLatest(docsOf(site));
+  const open=posts.filter(x=>/^(new|pending)$/i.test(x.status||'')).length;
+  const siteFailures=siteFailures1204(latest);
+  return '<h2>Marketing systems</h2><div class="kpis">'+kpi(open,'Posts waiting on Tom')+kpi(siteFailures===null?'–':siteFailures,'Website failures',siteFailures?'bad':'')+
+    '</div><div class="acts"><button class="btn pri" data-x="go" data-tab="marketing" data-s="content">Content queue</button><button class="btn" data-x="go" data-tab="marketing" data-s="site">Site health</button></div>'+
+    (latest?report1204(latest._at||latest.date,'omnimechusa.com checks'):'<div class="empty">Website checks are unavailable.</div>');
+};
+function siteFailures1204(site){
+  const checks=site?.checks?.items||site?.checks||site?.siteChecks;
+  if(Array.isArray(checks))return checks.filter(x=>x.ok===false||/^(failed|error|down)$/i.test(x.status||'')).length;
+  if(site?.ok===false)return 1;
+  if(Array.isArray(site?.issues)&&Array.isArray(site?.blocked))return site.issues.length+site.blocked.length;
+  return null;
+}
+const leadSearch1204=L.leads;
+L.leads=async()=> (await leadSearch1204()).filter(m=>{
+  const subject=String(m.subject||''), preview=String(m.bodyPreview||'');
+  return /(?:website|contact|quote|service)\s+form.*(?:submit|submission|entry|message)|(?:submit|submission|entry).*(?:website|contact|quote|service)\s+form/i.test(subject)||
+    (/omnimechusa\.com/i.test(subject+' '+preview)&&/(?:^|\n)\s*(?:name|email|phone)\s*:/i.test(preview));
+});
+V.marketing_leads=async()=>{
+  const leads=await L.leads();
+  await loadSunk();
+  return '<h2>Web Leads</h2>'+(leads.map(m=>{
+    const sender=m.from?.emailAddress||{}, preview=String(m.bodyPreview||'');
+    const value=label=>preview.match(new RegExp('(?:^|\\\\n)'+label+'\\\\s*:\\\\s*([^\\\\n]+)','i'))?.[1]?.trim()||'';
+    const name=value('(?:full )?name')||sender.name||'Unspecified';
+    const contact=value('email|phone')||sender.address||'';
+    const page=value('source page|page url|referrer');
+    return '<article class="card flag"><div class="t">'+esc(name)+'</div><div class="s">'+esc(contact)+' · '+esc(dts(m.receivedDateTime))+
+      ' · '+(isSunk('lead_'+(m.internetMessageId||m.id))?'Handled':'Open')+'</div><div class="p">'+esc(value('message|request|comments')||preview||m.subject)+'</div>'+
+      (page?'<div class="s">Source page '+esc(page)+'</div>':'')+'<div class="acts"><button class="btn pri" data-x="leadDraft1204" data-id="'+esc(m.id)+'">Draft reply</button>'+
+      source1204(m.webLink)+'</div></article>';
+  }).join('')||'<div class="empty">No recent web leads.</div>');
+};
+X.leadDraft1204=async d=>{await gw('/me/messages/'+encodeURIComponent(d.id)+'/createReply',{method:'POST'},['Mail.ReadWrite'],'Creating Outlook draft');toast('Draft saved in Outlook.');};
+
+const wrapView1204=VD.wrap;
+const wrapStamp1204=()=>data('wrapStamp',()=>g(spItem(ROOT+'/wrapup/wrapup.html')+'?$select=lastModifiedDateTime'),10);
+VD.wrap=async tab=>{
+  const [result,model,metadata]=await Promise.all([wrapView1204(tab),wrapModel().catch(()=>null),wrapStamp1204().catch(()=>null)]);
+  const asOf=metadata?.lastModifiedDateTime;
+  return (asOf?report1204(asOf,'SharePoint wrap-up'):model?.date?'<div class="s">'+esc(model.date)+'</div>':'')+result;
+};
+V.construction_reports=async()=>{
+  const bundle=await cJobs(), rows=bundle.jobs.filter(j=>j.hrs!=null||j.hrsB!=null||j.report);
+  return '<h2>Installer KPI reports</h2><div class="s">Job Board publish · '+esc(bundle.B?.__folder||'latest')+'</div>'+
+    (rows.map(j=>'<details class="card fold"><summary>Open KPI report · '+esc(j.key+' '+j.name)+'</summary><div class="s">'+esc(j.status)+' · '+esc(j.crew||'')+'</div>'+
+      tbl(['Measure','Actual / plan'],[['Hours',esc(j.hrs??'–')+' / '+esc(j.hrsB??'–')+' · '+p0(j.hrsPct)],['Cost',kmoney(j.cost)+' / '+kmoney(j.costB)],
+        ['Margin',P0(j.mNow)+' / '+P0(j.mPlan)],['Field reports',esc(j.reps||'–')],['Target',esc(j.target||'–')]])+'</details>').join('')||'<div class="empty">No KPI reports in the published data.</div>');
+};
+
+const salesNeeds1204=V.sales_act;
+TABS.sales=TABS.sales.filter(([key])=>key!=='bidboard');
+TABS.tools=TABS.tools.filter(([key])=>key!=='proposal');
+const toolLinks1204={
+  codes:['Gas to Electric Codes','hpwh'], heatwise:['HeatWise Load Calcs','https://app.heatwise-hvac.com'],
+  rebates:['Rebates Tracker','proposal'], catalog:['Proposal Catalog','proposal'],
+  leadtime:['Lead Times','construction','leadtime'], jobboard:['Job Board','construction','reports'],
+  quotes:['Quote Request Engine','command','queue']
+};
+for(const [key,title] of [['credits','Energy Credits'],...Object.entries(toolLinks1204).map(([key,value])=>[key,value[0]])])
+  if(!TABS.tools.some(([id])=>id===key))TABS.tools.splice(-1,0,[key,title]);
+V.sales_act=async()=>await salesNeeds1204()+'<h2>Bid Board</h2><div id="toolin" data-k=""><div id="toolstat" class="s"></div><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="Bid Board"></iframe></div>';
+W.sales_act=()=>toolInline('proposal');
+const toolView1204=VD.tools;
+VD.tools=async key=>{
+  if(key==='credits')return '<div id="toolin" data-k=""><h2>Energy Credits</h2><div id="toolstat" class="s">Loading…</div><iframe id="toolframe" class="toolin" title="Energy Credits"></iframe></div>';
+  const link=toolLinks1204[key];
+  if(!link)return toolView1204(key);
+  const [title,target,section]=link;
+  if(target==='hpwh'||target==='proposal')return await toolView1204(target);
+  return '<h2>'+esc(title)+'</h2>'+(target.startsWith('https:')?source1204(target,'Open HeatWise'):
+    '<button class="btn pri" data-x="go" data-tab="'+target+'" data-s="'+section+'">Open '+esc(title)+'</button>');
+};
+const toolWire1204=W.tools;
+W.tools=()=>{
+  const link=toolLinks1204[sub()];
+  if(link){if(link[1]==='hpwh'||link[1]==='proposal')void toolInline(link[1]);return;}
+  if(sub()!=='credits')return toolWire1204();
+  data('tool.credits',()=>spText(board('cc/tools/credits/index.html.txt')),60).then(html=>{
+    const frame=document.getElementById('toolframe');if(cur.tab!=='tools'||sub()!=='credits'||!frame)return;
+    frame.src=URL.createObjectURL(new Blob([html],{type:'text/html'}));$('#toolstat').textContent='';
+  }).catch(e=>{if($('#toolstat'))$('#toolstat').textContent=e.message;});
+};
+
+const badgesOld1204=bgBadges;
+async function salesBadge1204(){
+  const [bids,crm,follow,filing]=await Promise.all([L.bids().then(docsOf),dbLoad('proposal','crm',5).then(docsOf),
+    L.followups().then(docsOf),dbLoad('proposal','filing',15).then(docsOf)]);
+  const stats=sNums(bids), due=fuLists(follow,'Tom').due;
+  const pending=crm.filter(x=>x.status==='pending');
+  const ids=[...stats.tomDue.map(x=>'bid_'+x.id),...pending.map(x=>'crm_'+x.id),...due.map(x=>'fu_'+x.id),
+    ...stats.follow.filter(x=>x.estimator==='Tom'&&!due.some(d=>d.bid_id===x.id)).map(x=>'fu_'+x.id),
+    ...filing.filter(x=>/needs_review|needs_folder|failed/.test(x.status||'')).slice(0,8).map(x=>'fil_'+x.id)];
+  BADGE.sales_act=ids.filter(id=>!isSunk(id)).length;
+  BADGE.sales_crm=pending.length;
+  BADGE.sales_followups=due.length;
+}
+async function constructionBadge1204(){
+  const [jobs,permits]=await Promise.all([cJobs().then(x=>x.jobs).catch(()=>[]),cPermits()]);
+  const active=permits.permits.filter(p=>p.open&&p.flags.length);
+  BADGE.construction_permits=active.length;
+  BADGE.construction_insp=permits.insp.filter(i=>/required|scheduled/.test(i.status||'')).length;
+  const ids=[...active.map(p=>'pmt_'+p.id),...permits.insp.filter(i=>/required|scheduled/.test(i.status||'')).map(i=>'insp_'+i.id),
+    ...jobs.filter(j=>j.flags.length).map(j=>'job_'+j.key)];
+  BADGE.construction_act=ids.filter(id=>!isSunk(id)).length;
+  const [lead, alerts]=await Promise.all([L.lead(),L.leadAlerts().catch(()=>null)]);
+  BADGE.construction_leadtime=leadTimes.alertsFor(leadTimes.rowsFrom(lead),alerts||{}).filter(a=>a.severity==='red').length;
+}
+bgBadges=async function(){
+  await badgesOld1204();
+  const results=await Promise.allSettled([
+    workItems(false),workItems(true),L.incidents(),dbLoad('cc','incidents-decisions',2),review1204(),mPosts(),L.leads(),mRev(),L.site(),
+    L.todoBoard1204(),salesBadge1204(),constructionBadge1204()
+  ]);
+  const [work,personal,incidents,decisions,systems,posts,leads,reviews,site,todo]=results.map(r=>r.status==='fulfilled'?r.value:null);
+  if(work)BADGE.command_work=work.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
+  if(personal)BADGE.command_personal=personal.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
+  if(incidents&&decisions)BADGE.command_incidents=incidents.filter(i=>i.status==='needs-tom'&&!decisions.docs?.[i.id]?.choice).length;
+  if(systems)BADGE.command_systems=docsOf(systems).filter(reviewWaiting1204).length;
+  if(posts)BADGE.marketing_content=posts.filter(p=>/^(new|pending)$/i.test(p.status||'')&&!isSunk('post_'+p.id)).length;
+  if(leads)BADGE.marketing_leads=leads.filter(l=>!isSunk('lead_'+(l.internetMessageId||l.id))).length;
+  if(reviews)BADGE.marketing_reviews=reviews.reviews.filter(r=>r.status==='proposed'&&!isSunk('rev_'+r.id)).length;
+  if(site){const failures=siteFailures1204(mLatest(docsOf(site)));if(failures!==null)BADGE.marketing_site=failures;}
+  if(todo)BADGE.command_todo=(todoGroup1204(todo)?.tasks||[]).filter(t=>{
+    const due=due1204(t.dueDateTime?.dateTime);
+    return t.status!=='completed'&&due&&due<todayYMD();
+  }).length;
+  BADGE.marketing_systems=['content','leads','reviews','site'].reduce((n,k)=>n+(BADGE['marketing_'+k]||0),0);
+  paintNav();
+};
+const navPaint1204=paintNav;
+paintNav=function(){
+  navPaint1204();
+  for(const button of document.querySelectorAll('#tabs button')){
+    const tab=button.dataset.tab;
+    const sum=tab==='construction'?(BADGE.construction_act||0)+(BADGE.construction_leadtime||0):
+      tab==='sales'?BADGE.sales_act||0:tab==='marketing'?BADGE.marketing_systems||0:
+      Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act').reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
+    let badge=button.querySelector('.n');
+    if(sum){if(!badge){badge=document.createElement('b');badge.className='n';button.append(badge);}badge.textContent=sum;}
+    else badge?.remove();
+  }
+};
+setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);
+
+let down1204=null, refreshing1204=false;
+window.addEventListener('touchstart',event=>{
+  down1204=null;
+  if(event.touches.length!==1||window.scrollY>1||liveBusy()||event.target.closest('input,select,textarea,iframe'))return;
+  const {clientX,clientY}=event.touches[0];
+  down1204={clientX,clientY};
+},{passive:true});
+
+window.addEventListener('touchcancel',()=>{down1204=null;},{passive:true});
+window.addEventListener('touchend',async event=>{
+  const start=down1204;down1204=null;
+  if(start===null||refreshing1204||window.scrollY>1)return;
+  const {clientX,clientY}=event.changedTouches[0];
+  if(clientY-start.clientY<72||Math.abs(clientX-start.clientX)>50)return;
+  refreshing1204=true;
+  const refresh=$('#refresh');
+  refresh.classList.add('spin');
+  try{
+    const route=cur.tab+'_'+sub();
+    for(const key of routeReads1204.get(route)||[]) delete mem[key];
+    await render();
+    $('#stamp').textContent='Updated '+time(new Date());
+  } finally {refreshing1204=false;refresh.classList.remove('spin');}
+},{passive:true});
+
+
+async function arTotal1204(summary) {
+  const detail=await L.qfeed().catch(()=>null);
+  const recent=[
+    summary?.ar && Number.isFinite(summary.ar.total) && {...summary.ar,asOf:summary.ar.asOf||summary.asOf,source:'QuickBooks aging summary'},
+    detail?.ar && Number.isFinite(detail.ar.total) && {...detail.ar,asOf:detail.asOf,source:'QuickBooks open invoice detail'}
+  ].filter(Boolean);
+  return recent.sort((a,b)=>String(b.asOf||'').localeCompare(String(a.asOf||'')))[0];
+}
+function arTiles1204(ar) {
+  return kpi(kmoney(ar?.total),'Total owed'+(ar?.asOf?' ? '+dayS(ar.asOf):''))+
+    (ar?kpi(kmoney(pdOf(ar)),'Past due',pdOf(ar)>0?'warn':''):'');
+}
+function arAging1204(ar) {
+  if (!ar?.buckets) return '';
+  const buckets=Object.entries(ar.buckets).map(([name,value])=>({
+    key:name.replace(/[??]/g,'-').replace(/\s/g,'').toLowerCase(),value
+  }));
+  const match=pattern=>buckets.find(b=>pattern.test(b.key))?.value;
+  const by=[['Current',/^current$/],['1?30',/^1-30$/],['31?60',/^31-60$/],
+    ['61?90',/^61-90$/],['90+',/^(?:90|91)\+|^(?:90|91)and(?:over|older)$/]];
+  const retainage=ar.retainage??match(/^retainage$/);
+  return tbl(['Age','Amount'],by.map(([label,pattern])=>[label,m$(match(pattern))])
+    .concat(retainage==null?[]:[['Retainage',m$(retainage)]]));
+}
+V.finance_ar=async()=>{
+  const summary=await L.qbo().catch(()=>null), current=await arTotal1204(summary);
+  const detail=await L.qfeed().catch(()=>null);
+  return (current?report1204(current.asOf,current.source)+'<div class="kpis">'+arTiles1204(current)+'</div>'+
+    '<h2>A/R aging</h2>'+arAging1204(current):'<div class="empty">A/R balance unavailable.</div>')+
+    (detail?.ar?dueTables(detail.ar,'customer','Collections'):'')+
+    (summary?.ar?.customers?.length?'<h2>By customer</h2>'+lanes(summary.ar.customers.map(c=>({k:'ar_'+c.name,h:arCard(c)})),'No open A/R.'):'');
+};
+
+function fieldMedia1204(day, report, fallback) {
+  const texts=(day?.texts||[]).map(m=>'<div class="card"><div class="s">'+esc(m.sender)+' · '+esc(dts(m.time))+'</div><div class="p">'+esc(m.text)+'</div></div>');
+  const photos=(day?.photos||[]).filter(p=>p.reportId===String(report.id)).map(p=>
+    '<button class="btn" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
+    '" aria-label="Enlarge '+esc(p.name)+'">'+(p.thumbnailPath?'<img data-field-thumb="'+esc(p.thumbnailPath)+'" alt="'+esc(p.name)+
+      '" style="display:block;height:80px;max-width:140px;object-fit:cover">':esc(p.name))+'</button>');
+  return (texts.length?'<h3>Crew texts</h3>'+texts.join(''):'')+
+    (photos.length?'<div class="seg" style="flex-wrap:nowrap;overflow:auto">'+photos.join('')+'</div>':fallback(report));
+}
+const fieldImages1204=new Map();
+const fieldObserver1204=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    fieldObserver1204.unobserve(target);
+    const path=target.dataset.fieldThumb;
+    if(!fieldImages1204.has(path))fieldImages1204.set(path,spBuf(path).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(()=>null));
+    fieldImages1204.get(path).then(url=>{if(url)target.src=url;});
+  }
+});
+W.construction_field=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
+X.fieldPhoto1204=async d=>{
+  if(!d.path){sheet(source1204(d.url,'Open full photo'));return;}
+  sheet('<div class="loading">Loading photo…</div>');
+  try{
+    const bytes=await spBuf(d.path);
+    const url=URL.createObjectURL(new Blob([bytes]));
+    sheet('<img src="'+url+'" alt="Field report photo" style="width:100%;height:auto">'+source1204(d.url,'Open in SharePoint'));
+    const close=$('#sheetclose');
+    close.addEventListener('click',()=>URL.revokeObjectURL(url),{once:true});
+  }catch(_){sheet(source1204(d.url,'Open full photo')||'<div class="empty">Photo unavailable.</div>');}
+};
+
+boot().then(()=>{if(account||DEMO)void bgBadges();});

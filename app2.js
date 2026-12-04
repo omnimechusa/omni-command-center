@@ -291,7 +291,7 @@ const mailAvgKpis = ms => {
 L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null, names = {};
   try { names = (await spJSON(board('cc/chatnames.json'))).names || {}; } catch (_) {}
   try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
-  if (meta && meta.updated && Date.now() - Date.parse(meta.updated) < 3 * 864e5) { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
+  { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
   (Array.isArray(chats) ? chats : []).forEach(c => { names[c[0]] = {n: c[1], p: c[2]}; });
   return {chats: chatHygiene(Array.isArray(chats) ? chats : []), last: last || {}, meta, names}; }, 10);
 /* CHAT HYGIENE (ORG-044, Tom 12/2 "the work tab isn't cleaning things that get finished ... Personal has duplicate cards, only one account or chat should be active per thing"):
@@ -302,21 +302,30 @@ function chatHygiene(rows) { const cut = Date.now() - CHAT_MAX_DAYS * 864e5, see
   [...rows].sort((a, b) => String(b[3] || '').localeCompare(String(a[3] || ''))).forEach(r => { const k = chatKey(r[1]) || r[0]; const t = Date.parse(String(r[3] || '').length === 16 ? r[3] + 'Z' : r[3]);
     if (seen.has(k) || (!isNaN(t) && t < cut)) return; seen.add(k); out.push(r); });
   return out; }
-const chatStale = ch => { const u = ch && ch.meta && Date.parse(ch.meta.updated); return !u || Date.now() - u > 6 * 36e5 ? (u ? when(ch.meta.updated) : 'never') : ''; };
-const staleChatBanner = ch => { const s = chatStale(ch); return s ? `<div class="card bad"><div class="t">Chat list is stale (last refresh ${esc(s)})</div><div class="s">The Command Center chat refresh task hasn't written boards/cc/chats.json since then, so chats you archived or finished can still show. Cards idle ${CHAT_MAX_DAYS}+ days and duplicate copies are hidden.</div></div>` : ''; };
+const chatTimestamp1204 = value => Date.parse(String(value || '').length === 16 ? value + 'Z' : value);
+const chatWithin1204 = (value, hours) => { const age = Date.now() - chatTimestamp1204(value); return age >= 0 && age < hours * 36e5; };
+const staleChatBanner = ch => {
+  const seats = ch?.meta?.seatUpdatedAt || {};
+  const stale = ['tcm@','engineering@'].filter(seat=>!chatWithin1204(seats[seat],6));
+  const available=Object.keys(seats).join(' + ')||'seat sources unavailable';
+  return '<div class="s">Chats as of '+esc(ch?.meta?.updated?dfmt(ch.meta.updated,{hour:'numeric',minute:'2-digit'}):'unavailable')+' ? '+esc(available)+'</div>'+
+    (stale.length?'<div class="card bad"><div class="t">Chat refresh stale</div><div class="s">'+stale.map(seat=>esc(seat)+' ? '+(seats[seat]?esc(dts(seats[seat])):'no seat export')).join('<br>')+'</div></div>':'');
+};
 /* PERSONAL (ORG-034, Tom 11/29 6:33 PM "give me a personal tab for personal claude work in command and lets keep those chats going there"):
    personal chats live in the Personal Command project; they show on Command > Personal, never on Work. */
 const PERSONAL_RE = /christmas|picks and lineups|lineup|sleeper|snacks|lifting|dividend|trading bot|workout|diet|personal/i;
 function isPersonalChat(n, p, tag) { return tag === 'personal' || p === 'Personal Command' || PERSONAL_RE.test(n || ''); }
 const WSTAT = {open: ['Open chat', ''], archived: ['Archived', 'g'], you: ['Needs you', 'y'], claude: ['Claude next', 'g'], wait: ['Waiting', ''], done: ['Done', 'g']};
-async function workItems() {
+async function workItems(personal = false) {
   const [w, ch, q] = await Promise.all([dbLoad('cc', 'work', 5), L.chats(), L.queue().catch(() => ({docs: {}})), loadSunk()]);
   const over = w.docs || {}, inbox = docsOf(q), items = [], used = new Set();
-  ch.chats.forEach(([u, n, p, up, seat, tag]) => { if (isPersonalChat(n, p, tag)) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
-    items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat}, o || {})); used.add((o && o.id) || u); used.add(u); });
+  ch.chats.forEach(([u, n, p, up, seat, tag, seats]) => { if (isPersonalChat(n, p, tag) !== personal) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
+    items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat: (seats || [seat]).filter(Boolean).join(' + ')}, o || {},
+      {active: chatWithin1204(up,24) && !!o && /^(you|claude|wait)$/.test(o.s||'') && chatWithin1204(o._at,14*24)})); used.add((o && o.id) || u); used.add(u); });
   const liveOver = v => /^(you|claude|wait)$/.test(v.s || '') && v._at && Date.now() - Date.parse(v._at) < CHAT_MAX_DAYS * 864e5;   /* a closed chat's old next-step note isn't work */
   Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted || !liveOver(v)) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
     const nm = ch.names[id] || ch.names[v.chat] || {};
+    if(personal !== isPersonalChat(v.n||v.title||nm.n,v.p||v.proj||nm.p)) return;
     items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || nm.n || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, p: v.p || v.proj || nm.p || '', s: v.s || 'open'})); });
   const RESP = {reply: 'Sent', approve: 'Approved', reject: 'Rejected', newchat: 'Sent to a new chat', email: 'Sent', fix: 'Sent'};
   return items.map(x => { x.p = PALIAS[x.p] || x.p || x.proj || 'No project';
@@ -330,8 +339,8 @@ async function workItems() {
 }
 const closedNext = v => /nothing( else)? (is )?open|^done|closed out|no action|archive unless|\bdone\b[^.]*\.\s*archive/i.test(v.next || '');
 function workCard(w) { const st = w.moving ? ['Moving to next step', 'g'] : WSTAT[w.s] || [w.s, ''];
-  return `<div class="card ${w.s === 'you' ? 'flag' : ''} ${w.sunk ? 'fade' : ''}"><div class="row"><div class="t">${esc(w.n)}</div><span class="pill ${st[1]}">${esc(st[0])}</span></div>${w.seat || w.up ? `<div class="s">${w.seat ? esc(w.seat) + ' chat' : ''}${w.seat && w.up ? ' · ' : ''}${w.up ? 'active ' + esc(when(w.up.length === 16 ? w.up + 'Z' : w.up)) : ''}</div>` : ''}
-  ${w.next ? `<div class="p"><b style="color:var(--neon)">Next step</b> ${esc(w.next)}</div>` : ''}${w.moving ? `<div class="s">${esc(w.respKind)} ${esc(dts(w.respAt))}</div>` : ''}
+  return `<div class="card ${w.s === 'you' ? 'flag' : ''} ${w.sunk ? 'fade' : ''}"><div class="row"><div class="t">${esc(w.n)}</div><span class="pill ${st[1]}">${esc(st[0])}</span></div>${w.seat || w.up ? `<div class="s">${w.seat ? esc(w.seat) + ' chat' : ''}${w.seat && w.up ? ' · ' : ''}${w.up ? (w.active ? 'Active ? ' : 'Updated ') + esc(when(w.up.length === 16 ? w.up + 'Z' : w.up)) : ''}</div>` : ''}
+  ${w.next ? `<div class="p"><b style="color:var(--text)">Next step</b> ${esc(w.next)}</div>` : ''}${w.moving ? `<div class="s">${esc(w.respKind)} ${esc(dts(w.respAt))}</div>` : ''}
   ${w.last ? `<details class="fold"><summary>Claude's last reply${w.last.at ? ' · ' + esc(dts(w.last.at + 'Z')) : ''}</summary>${w.last.h ? `<div class="s"><b>You:</b> ${esc(w.last.h)}</div>` : ''}<div class="p quote">${esc(w.last.a || '(last reply was only tool work, no text)')}</div></details>` : ''}
   ${w.replies.map(i => `<div class="p quote"><b>${esc(i.kind)}</b> ${esc(i.text || '')}${i.reply ? '\n\nClaude: ' + esc(String(i.reply).slice(0, 900)) : `\n<span class="muted">${i.status === 'new' ? 'queued, Claude picks this up on its next queue run' : esc(i.status || '')}</span>`}</div>`).join('')}
   <textarea data-wt="${esc(w.id)}" rows="2" placeholder="Next instruction for Claude on this…"></textarea>
@@ -346,7 +355,7 @@ V.command_work = async () => {
   const live = w => w.s !== 'archived' && !(w.s === 'open' && closedNext(w));
   const rows = all.filter(w => live(w) && (WK.fs === 'all' || (WK.fs === 'open' ? w.s !== 'done' : w.s === WK.fs)) && hit(w));
   const arch = all.filter(w => !live(w) && hit(w));
-  BADGE.command_work = all.filter(w => w.s === 'you' && !w.sunk).length;
+  BADGE.command_work = all.filter(w => w.active && w.s === 'you' && !w.sunk).length;
   const gp = {}; rows.forEach(w => (gp[w.p] = gp[w.p] || []).push(w)); const ga = {}; arch.forEach(w => (ga[w.p] = ga[w.p] || []).push(w));
   const pi = p => { const i = PORDER.indexOf(p); return i < 0 ? (p === 'No project' ? 999 : 500) : i; };
   const ps = [...new Set([...Object.keys(gp), ...Object.keys(ga)])].sort((a, b) => pi(a) - pi(b) || a.localeCompare(b));
@@ -361,7 +370,7 @@ W.command_work = () => { const i = document.getElementById('wq'); if (i) i.oninp
   const s = document.getElementById('wfs'); if (s) s.onchange = () => { WK.fs = s.value; render(); }; };
 const wtxt = id => { const t = document.querySelector(`[data-wt="${CSS.escape(id)}"]`); return t ? t.value.trim() : ''; };
 X.wsend = async d => { const t = wtxt(d.id); if (!t) return toast('Type the instruction first'); await qAdd('reply', d.id, d.title, t, Object.assign({proj: d.proj}, d.chat ? {chat: d.chat} : {})); render(); return 'handled'; };
-X.wnew = async d => { const t = wtxt(d.id); if (!t) return toast('Type what the new chat should do first'); const all = await workItems(); const w0 = all.find(x => x.id === d.id) || {}; const Lr = w0.last;
+X.wnew = async d => { const t = wtxt(d.id); if (!t) return toast('Type what the new chat should do first'); const all = (await Promise.all([workItems(),workItems(true)])).flat(); const w0 = all.find(x => x.id === d.id) || {}; const Lr = w0.last;
   const ctx = [w0.next ? 'Where it stood: ' + w0.next : '', Lr && Lr.h ? 'Tom last said: ' + Lr.h : '', Lr && Lr.a ? 'Claude last said: ' + Lr.a : ''].filter(Boolean).join('\n');
   await qAdd('newchat', d.id, d.title, t, Object.assign({proj: d.proj}, d.chat ? {chat: d.chat} : {}, ctx ? {context: ctx} : {})); render(); return 'handled'; };
 X.wact = async d => { await qAdd(d.a, d.id, d.title, wtxt(d.id), Object.assign({proj: d.proj}, d.chat ? {chat: d.chat} : {})); if (d.a === 'done') await dbUpdate('cc', 'work', d.id, {s: 'done'}); render(); return 'handled'; };

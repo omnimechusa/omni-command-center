@@ -177,7 +177,11 @@ V.construction_field = async () => { let d; try { d = await L.field(); } catch (
   const jk = r => String(r.job_no || r.job || '?'); const top = all.filter(r => r.date === dy), since = addD(t, -10), jobs = {}; all.filter(r => r.date >= since && r.date < t).forEach(r => (jobs[jk(r)] = jobs[jk(r)] || []).push(r));
   const meta = r => [r.author, r.crew ? 'crew ' + r.crew : '', r.hours ? r.hours + ' hrs' : '', r.weather].filter(Boolean).map(esc).join(' · ');
   const photos = r => (r.photos || []).length ? `<div class="acts">${r.photos.map(p => p.thumb ? `<a href="${esc(p.webUrl || '#')}" target="_blank" rel="noopener"><img src="${esc(p.thumb)}" alt="" style="height:84px;border-radius:6px;border:1px solid var(--line)"></a>` : `<a class="btn" href="${esc(p.webUrl || '#')}" target="_blank" rel="noopener">${esc(p.name || 'photo')}</a>`).join('')}</div>` : '';
-  const body = r => (r.text ? `<div class="p">${esc(r.text)}</div>` : '') + photos(r);
+  const media = await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
+  const body = r => {
+    const day=media.docs?.[jk(r)+'|'+r.date];
+    return (r.text ? `<div class="p">${esc(r.text)}</div>` : '') + fieldMedia1204(day,r,photos);
+  };
   const mini = r => `<details class="fold"><summary><b>${esc(dayS(r.date))}</b> <span class="muted">${meta(r)}</span>${(r.photos || []).length ? ` <span class="pill">${r.photos.length} photos</span>` : ''}</summary>${body(r)}</details>`;
   const keys = Object.keys(jobs).sort((a, b) => String(jobs[b][0].date).localeCompare(String(jobs[a][0].date)));
   return `<div class="kpis">${kpi(top.length, 'Reports ' + dayS(dy))}${kpi(new Set(top.map(jk)).size, 'Jobs ' + dayS(dy))}${kpi(keys.length, 'Jobs, last 10 days')}${kpi(esc(dayS(String(d.updatedAt || '').slice(0, 10)) || '–'), 'Pulled (PC, mornings)')}</div>

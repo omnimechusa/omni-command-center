@@ -92,8 +92,10 @@ async function spJSON(p) { return safeJSON(await spText(p)); }
 const board = f => C.paths.boards + '/' + f;
 
 /* cache: memory for this session, last good copy kept for offline */
-const mem = {};
+const mem = {}, routeReads1204 = new Map();
+let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
+  activeReads1204?.add(key);
   const m = mem[key];
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
   try { const v = await fn(); mem[key] = {v, t: Date.now()}; store.set('c.' + key, {v, t: Date.now()}); return v; }
@@ -124,10 +126,11 @@ const L = {
     const r = await g(spItem(C.paths.jobBoardPublish) + '/children?$select=name,folder,lastModifiedDateTime&$top=200');
     const folders = (r.value || []).filter(x => x.folder).sort((a, b) => b.name.localeCompare(a.name));
     for (const f of folders) {
-      try { const t = await spText(C.paths.jobBoardPublish + '/' + f.name + '/board-data.txt');
+      const base = C.paths.jobBoardPublish + '/' + f.name + '/board-data';
+      try { const t = await spText(base + '.txt').catch(() => spText(base + '.js'));
         const j = safeJSON(t.replace(/^\s*window\.__BOARD__\s*=\s*/, '').replace(/;\s*$/, '')); j.__folder = f.name; return j; } catch (_) {}
     }
-    throw new Error('No board-data.txt in ' + C.paths.jobBoardPublish);
+    throw new Error('No board data in ' + C.paths.jobBoardPublish);
   }, 30),
   permits: () => data('permits', () => spJSON(C.paths.permits), 30),
   bids: () => data('bids', () => spJSON(board('proposal/bids.json')), 10),
@@ -209,7 +212,7 @@ function qboBuild(ar, ap, bs) {
   if (bs) Object.assign(out, cashFromBS(bs.rows), {asOf: bs.at});
   if (ar) { const x = agingFromRows(ar.rows); const over = Object.keys(x.buckets).filter(k => /61|91/.test(k));
     const oi = x.bucketCols.filter((i, j) => /61|91/.test(Object.keys(x.buckets)[j]));
-    out.ar = {total: x.total, buckets: x.buckets, check: x.check, over60: over.reduce((s, k) => s + x.buckets[k], 0),
+    out.ar = {asOf: ar.at, total: x.total, buckets: x.buckets, check: x.check, over60: over.reduce((s, k) => s + x.buckets[k], 0),
       customers: x.people.filter(p => p.total > 0).map(p => ({name: p.name, total: p.total, over60: oi.reduce((s, i) => s + (p.b[i] || 0), 0), pastDue: pastOf(x, p)})).sort((a, b) => b.total - a.total)};
     out.ar.pastDue = Object.keys(x.buckets).filter(k => !/current/i.test(k)).reduce((s, k) => s + x.buckets[k], 0);
     out.asOf = out.asOf || ar.at; }
@@ -273,6 +276,7 @@ async function render() {
   if (!same) view.innerHTML = '<div class="loading">Loading…</div>';
   lastKey = key;
   $('#refresh').classList.add('spin');
+  const reads = new Set(); activeReads1204 = reads;
   try {
     const s0 = sub(); const fn = V[key] || (VD[cur.tab] ? () => VD[cur.tab](s0) : null);
     if (!fn) throw new Error('This tab is not built yet: ' + key);
@@ -283,6 +287,7 @@ async function render() {
     if (same) window.scrollTo(0, y);
     paintNav();
   } catch (e) { if (my === seq) view.innerHTML = err(e); }
+  finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
   if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); }
 }
 const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy from ${esc(d.__stale)}</div>` : '';
@@ -713,11 +718,11 @@ V.command_systems = async () => {
   const all = Object.entries(d.docs || {}).map(([id, v]) => Object.assign({id}, v)).filter(v => !v._deleted);
   const order = {new: 0, approved: 1, 'in-progress': 2, done: 3, skipped: 4};
   all.sort((a, b) => (order[a.status] ?? 5) - (order[b.status] ?? 5));
-  const card = f => `<div class="card ${f.status === 'new' ? 'flag' : f.status === 'done' ? 'good' : ''}"><div class="row"><div class="t">${esc(f.title)}</div><span class="pill">${esc(f.status)}</span></div>
+  const card = f => `<div class="card ${reviewWaiting1204(f) ? 'flag' : f.status === 'done' ? 'good' : ''}"><div class="row"><div class="t">${esc(f.title)}</div><span class="pill">${esc(f.status)}</span></div>
     <div class="s">${esc(f.area || '')} · ${esc(f.priority || '')} · ${esc(f.effort || '')}</div><div class="p">${esc(f.why || '')}</div>
     <div class="s">Now: ${esc(f.currentHome || '')}<br>Better: ${esc(f.recommendedHome || '')}</div>${f.needsTom ? `<div class="p muted">Needs you: ${esc(f.needsTom)}</div>` : ''}
-    ${f.status === 'new' ? `<div class="acts"><button class="btn pri" onclick="OMNI.decide('${f.id}','approved')">Approve</button><button class="btn" onclick="OMNI.decide('${f.id}','skipped')">Skip</button></div>` : ''}</div>`;
-  return `<div class="kpis">${kpi(all.filter(f => f.status === 'new').length, 'Waiting on you', 'hot')}${kpi(all.filter(f => /approved|in-progress/.test(f.status)).length, 'Approved / in progress')}${kpi(all.filter(f => f.status === 'done').length, 'Done')}${kpi(all.length, 'Cards')}</div>`
+    ${reviewWaiting1204(f) ? `<div class="acts"><button class="btn pri" onclick="OMNI.decide('${f.id}','approved')">Approve</button><button class="btn" onclick="OMNI.decide('${f.id}','skipped')">Skip</button></div>` : ''}</div>`;
+  return `<div class="kpis">${kpi(all.filter(f => reviewWaiting1204(f)).length, 'Waiting on you', 'hot')}${kpi(all.filter(f => /approved|in-progress/.test(f.status)).length, 'Approved / in progress')}${kpi(all.filter(f => f.status === 'done').length, 'Done')}${kpi(all.length, 'Cards')}</div>`
     + all.filter(f => !/done|skipped/.test(f.status)).map(card).join('') + '<h2>Done / skipped</h2>' + all.filter(f => /done|skipped/.test(f.status)).slice(0, 30).map(card).join('');
 };
 const DASHES = {
@@ -1059,4 +1064,4 @@ function liveBusy() { const a = document.activeElement; if (a && /^(INPUT|TEXTAR
 function liveTick() { if (document.hidden || !(account || DEMO) || liveBusy()) return;
   Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); store.set('lastShow', Date.now()); render(); }
 setInterval(liveTick, 2 * 6e4);
-/* boot() is called at the end of app4.js, after every view is registered */
+/* app5.js starts the app after every view is registered. */

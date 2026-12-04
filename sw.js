@@ -1,7 +1,7 @@
 // App shell cache only. Data always comes live from Microsoft 365.
-const SHELL = 'omni-cc-v19';
-const FILES = ['./', 'index.html', 'styles.css?v=19', 'config.js?v=18', 'app.js?v=18', 'app2.js?v=19', 'app3.js?v=18', 'app4.js?v=18',
-  'lib/leadtime.js?v=18', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png'];
+const SHELL = 'omni-cc-v20';
+const FILES = ['./', 'index.html', 'styles.css?v=20', 'config.js?v=20', 'app.js?v=20', 'app2.js?v=20', 'app3.js?v=20', 'app4.js?v=20',
+  'app5.js?v=20', 'lib/leadtime.js?v=20', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
