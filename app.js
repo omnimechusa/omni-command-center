@@ -296,33 +296,6 @@ const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy 
 const V = {}, W = {};
 
 /* COMMAND */
-V.command_today = async () => {
-  const [cal, inbox, bids, checks, permits, me] = await Promise.all([
-    L.calendar().catch(() => null), L.inbox().catch(() => null), L.bids().catch(() => null),
-    L.checkins().catch(() => null), L.permits().catch(() => null), L.me().catch(() => null)]);
-  const [mstats, leadCard] = await Promise.all([L.mailStats().catch(() => null), leadAlertCard()]);
-  const t = todayYMD();
-  const unread = inbox ? (inbox.value || []).filter(m => !m.isRead).length : '–';
-  const active = bids ? Object.values(bids.docs || {}).filter(b => bSec(b) === 'active') : [];   /* bSec: a bid seen in Sent Items / 'Proposal Sent' counts as sent (app4) */
-  const dueWeek = active.filter(b => { const d = daysUntil(b.due); return d != null && d >= 0 && d <= 7; });
-  const late = active.filter(b => { const d = daysUntil(b.due); return d != null && d < 0; });
-  const latest = checks && checks[0] ? parseCheckins(checks[0]) : [];
-  const flags = latest.filter(c => c.flags.length);
-  const needsTom = permits ? Object.values(permits.portals || {}).filter(p => p.needsTom).length : 0;
-  const evs = cal ? (cal.value || []).filter(e => evOn(e, t)) : [];
-  const engSeat = /engineering/.test(SEAT.primary);
-  let h = leadCard + (engSeat ? `<div class="card flag" onclick="OMNI.go('command','seats')"><div class="t">Takeover on: engineering@ is the active Claude seat</div><div class="s">Tap for seat details or to hand back.</div></div>` : '') + `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}${me ? ', ' + esc((me.displayName || '').split(' ')[0]) : ''}<small>${esc(day(new Date()))}</small></h2>
-  <div class="kpis">${kpi(unread, 'Unread in Inbox', unread > 0 ? 'hot' : '')}${kpi(dueWeek.length, 'Bids due in 7 days', dueWeek.length ? 'hot' : '')}
-  ${kpi(late.length, 'Active bids past due', late.length ? 'warn' : '')}${kpi(flags.length + '/' + latest.length, 'Check-ins flagged', flags.length ? 'warn' : '')}</div>` + mailAvgKpis(mstats);
-  h += `<h2>Today<small>${evs.length} on the calendar</small></h2>`;
-  h += evs.length ? evs.map(e => `<div class="card"><div class="row"><div><div class="t">${esc(e.subject)}</div><div class="s">${e.isAllDay ? 'All day' + (evDays(e) > 1 ? ' · ' + esc(day(evEnd(e) + 'T12:00:00Z')) + ' is the last day' : '') : time(utc(e.start.dateTime)) + ' – ' + time(utc(e.end.dateTime))}${e.location && e.location.displayName ? ' · ' + esc(e.location.displayName) : ''}</div></div></div></div>`).join('') : '<div class="empty">Nothing on the calendar today.</div>';
-  if (flags.length) h += `<h2>Field needs you<small>${esc(latest.date || '')}</small></h2>` + flags.map(checkinCard).join('');
-  if (dueWeek.length) h += `<h2>Bids due this week</h2>` + dueWeek.sort((a, b) => a.due.localeCompare(b.due)).map(bidCard).join('');
-  if (late.length) h += `<div class="card flag"><div class="t">${late.length} active bid${late.length > 1 ? 's' : ''} past the due date</div><div class="s">Still marked active on the Bid Board</div><div class="acts"><button class="btn" onclick="OMNI.go('sales','due')">Review in Sales</button></div></div>`;
-  if (needsTom) h += `<div class="card flag"><div class="t">${needsTom} permit portal${needsTom > 1 ? 's' : ''} need your login</div><div class="acts"><button class="btn" onclick="OMNI.go('construction','permits')">Open Permits</button></div></div>`;
-  return h;
-};
-
 V.command_todo = async () => {
   const lists = (await L.lists()).value || [];
   const main = lists.find(l => l.displayName.toLowerCase() === C.todoMain.toLowerCase()) || lists.find(l => l.wellknownListName === 'defaultList') || lists[0];

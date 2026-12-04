@@ -376,24 +376,6 @@ X.wnew = async d => { const t = wtxt(d.id); if (!t) return toast('Type what the 
 X.wact = async d => { await qAdd(d.a, d.id, d.title, wtxt(d.id), Object.assign({proj: d.proj}, d.chat ? {chat: d.chat} : {})); if (d.a === 'done') await dbUpdate('cc', 'work', d.id, {s: 'done'}); render(); return 'handled'; };
 X.warch = async (d, b) => { if (!armed(b, 'arch' + d.id, 'Tap again to archive')) return; await qAdd('archive', d.id, d.title, 'Archive this chat on ' + SEAT.primary, {chat: d.chat}); await dbUpdate('cc', 'work', d.id, {s: 'archived', n: d.title, p: d.p || 'No project', chat: d.chat}); render(); };
 
-/* ================= COMMAND > CLAUDE INCIDENTS (last 5 days of Claude problem emails) ================= */
-L.incidents = () => data('incidents', async () => { const since = new Date(Date.now() - 5 * 864e5).toISOString(); const seen = new Map();
-  const add = r => (r.value || []).forEach(m => { if (!m.subject || m.receivedDateTime < since) return; const k = m.internetMessageId || m.id; if (!seen.has(k)) seen.set(k, m); });
-  const sel = '$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId&$top=25';
-  for (const q of ['"needs you"', '"need you"', '"mirror skipped"', 'BROKE', 'from:no-reply@email.claude.com', 'failed from:tcm@omnimechusa.com'])
-    try { add(await g(`/me/messages?$search=${encodeURIComponent('"' + q.replace(/"/g, '\\"') + '"')}&${sel}`)); } catch (_) {}
-  return [...seen.values()].sort((a, b) => String(b.receivedDateTime).localeCompare(String(a.receivedDateTime))); }, 10);
-V.command_incidents = async () => { const [ms, q] = await Promise.all([L.incidents(), L.queue().catch(() => ({docs: {}})), loadSunk()]); const inbox = docsOf(q);
-  const items = ms.map((m, i) => { const ref = m.internetMessageId || m.id; const k = 'inc_' + ref; const fa = (m.from && m.from.emailAddress) || {}; const rs = inbox.filter(x => x.ref === ref).slice(0, 2);
-    const fix = `Fix this Claude incident. Email "${m.subject}" (${m.receivedDateTime}) said: ${(m.bodyPreview || '').slice(0, 600)}\nFind the cause, fix the task/skill/doc behind it, rerun what was missed, and tell me what you changed.`;
-    return {k, h: `<div class="card flag"><div class="t">${esc(m.subject)}</div><div class="s">${esc(fa.name || fa.address || '')} · ${esc(dts(m.receivedDateTime))}</div><div class="p muted">${esc((m.bodyPreview || '').slice(0, 320))}</div>
-    ${rs.map(x => `<div class="p quote"><b>${esc(x.kind)}</b> ${esc(String(x.text || '').slice(0, 200))}${x.reply ? '\n\nClaude: ' + esc(String(x.reply).slice(0, 700)) : `\n<span class="muted">${esc(x.status || '')}</span>`}</div>`).join('')}
-    <textarea data-it="${i}" rows="2" placeholder="Anything to add for Claude (optional)"></textarea>
-    <div class="acts"><button class="btn pri" data-x="incfix" data-i="${i}" data-ref="${esc(ref)}" data-title="${esc('Claude incident: ' + m.subject)}" data-q="${esc(fix)}">Fix it</button><button class="btn" data-x="mail" data-id="${esc(m.id)}">Open email</button><button class="btn" data-x="todo" data-t="${esc('Claude incident: ' + m.subject)}">To Do</button>${sinkBtn(k)}</div></div>`}; });
-  BADGE.command_incidents = items.filter(x => !isSunk(x.k)).length;
-  return `<h2>Claude incidents<small>last 5 days</small></h2>` + lanes(items, 'No Claude incidents in the last 5 days.'); };
-X.incfix = async d => { const extra = ((document.querySelector(`[data-it="${d.i}"]`) || {}).value || '').trim(); await qAdd('fix', d.ref, d.title, d.q + (extra ? '\nTom adds: ' + extra : ''), {proj: 'Org Instructions'}); return 'handled'; };
-
 /* ================= COMMAND > TIMECARD EXCEPTIONS (boards/reports/items.json, written by the "CC Reports to SharePoint" flow) ================= */
 const TC = {open: {}, sheet: {}};
 V.command_timecards = async () => { const j = await dbLoad('reports', 'items', 15); const Ls = docsOf(j).filter(d => d.kind === 'timecard').sort((a, b) => String(b.received || '').localeCompare(String(a.received || '')));

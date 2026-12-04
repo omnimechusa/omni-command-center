@@ -6,6 +6,7 @@ Each chats-{tcm,eng}.json contains {"updatedAt": "<ISO UTC>", "chats":
 the legacy three arguments; each seat in that payload updates only its own export.
 """
 from datetime import datetime, timedelta, timezone
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -28,6 +29,14 @@ def utc(value, reference):
             return reference - timedelta(**{unit.lower() + "s": int(count) if count.isdigit() else 1})
         if value.lower() in {"now", "just now"}:
             return reference
+        if value.lower() == "yesterday":
+            return (reference - timedelta(days=1)).replace(hour=20, minute=0, second=0, microsecond=0)
+        try:
+            month_day = datetime.strptime(f"{value} 2000", "%b %d %Y")
+            year = reference.year - ((month_day.month, month_day.day) > (reference.month, reference.day))
+            return month_day.replace(year=year, hour=20, tzinfo=timezone.utc)
+        except ValueError:
+            pass
         return None
 
 
@@ -47,8 +56,10 @@ def title_key(name):
 
 def main(args):
     now = datetime.now(timezone.utc)
+    prior_arg = None
     if len(args) == 3:
         directory = Path(args[2])
+        prior_arg = Path(args[0]) if args[0] != "-" else None
         payload = json.loads(Path(args[1]).read_text(encoding="utf-8-sig"))
         for key, label in SEATS.items():
             if label in payload:
@@ -58,10 +69,20 @@ def main(args):
     else:
         raise SystemExit(__doc__)
     old = {}
-    prior = directory / "chats.json"
+    prior = prior_arg if prior_arg is not None and prior_arg.is_file() else directory / "chats.json"
     if prior.exists():
         old = {r[0]: r for r in json.loads(prior.read_text(encoding="utf-8-sig")) if isinstance(r, list) and len(r) > 2}
     dates, by_title = {}, {}
+
+    def add(when, row, seats):
+        index = title_key(row[1]) or row[0]
+        existing = by_title.get(index)
+        if existing:
+            seats = existing[2] | seats
+            if existing[0] >= when:
+                row, when = existing[1], existing[0]
+        by_title[index] = (when, row, seats)
+
     for key, label in SEATS.items():
         path = directory / f"chats-{key}.json"
         if not path.exists():
@@ -78,23 +99,26 @@ def main(args):
             when = utc(updated, pulled)
             if not when or when <= now - timedelta(days=14) or not isinstance(name, str):
                 continue
-            project = next(iter(rest), "") or (old.get(chat_id) or ["", "", ""])[2]
-            tag = "personal" if project == "Personal Command" or PERSONAL.search(name) else ""
-            index = title_key(name) or chat_id
-            existing = by_title.get(index)
-            if existing is None:
-                by_title[index] = (when, [chat_id, name, project, when.isoformat(), label, tag], {label})
-            else:
-                existing[2].add(label)
-                if when > existing[0]:
-                    by_title[index] = (when, [chat_id, name, project, when.isoformat(), label, tag], existing[2])
+            prev = old.get(chat_id, [])
+            project = next(iter(rest), "") or (prev[2] if prev else "")
+            personal = project == "Personal Command" or PERSONAL.search(name) or prev[5:6] == ["personal"]
+            project = project or ("Personal Command" if personal else "")
+            add(when, [chat_id, name, project, when.isoformat(), label, "personal" if personal else ""], {label})
     if not dates:
         print("No seat exports yet. Existing aggregate preserved.")
         return
-    rows = [row + [sorted(seats)] for _, row, seats in sorted(by_title.values(), key=lambda e: e[0], reverse=True)]
-    save(directory / "chats.json", rows[:250])
-    save(directory / "chats-meta.json", {"updated": max(dates.values()), "seatUpdatedAt": dates, "chats": len(rows[:250])})
-    print(len(rows[:250]), "merged chats", sorted(dates))
+    for row in old.values():
+        if len(row) < 5 or row[4] in dates or row[4] not in SEATS.values():
+            continue
+        when = utc(row[3], now)
+        if when and now - timedelta(days=14) < when <= now:
+            add(when, (row + [""])[:6], {row[4]})
+    rows = [row + [sorted(seats)] for _, row, seats in sorted(by_title.values(), key=lambda e: e[0], reverse=True)[:250]]
+    save(directory / "chats.json", rows)
+    save(directory / "chats-meta.json", {"updated": max(dates.values()), "seatUpdatedAt": dates,
+         "chats": len(rows), "seats": dict(Counter(seat for row in rows for seat in row[6])),
+         "new": sum(row[0] not in old for row in rows), "by": "Command Center chat refresh"})
+    print(len(rows), "merged chats", sorted(dates))
 
 
 if __name__ == "__main__":

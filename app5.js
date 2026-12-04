@@ -83,6 +83,7 @@ async function todayCounts1204() {
   const window=open.filter(b=>due1204(b.due)>=today && due1204(b.due)<=end);
   const past=v=>{const day=due1204(v);return day && day<today;};
   return {bids:bids?window.length:null,mine:bids?window.filter(b=>/^tom(?:\s|$)/i.test(String(b.estimator||''))).length:null,
+    dueBids:window.sort((a,b)=>due1204(a.due).localeCompare(due1204(b.due))),
     lateBids:bids?open.filter(b=>past(b.due)).length:null,
     lateTodo:todos?todos.lists.flatMap(g=>g.tasks||[]).filter(x=>x.status!=='completed'&&past(x.dueDateTime?.dateTime)).length:null,
     lateFollow:follow?follow.filter(x=>!x._deleted&&!/^(won|lost|lost_done|replied|closed|done)$/.test(x.status||'')&&past(x.next_date)).length:null,
@@ -94,7 +95,7 @@ V.command_today = async () => {
   const [stats,checks,cal,lead,actions]=await Promise.all([todayCounts1204(),L.checkins().catch(()=>[]),L.calendar().catch(()=>({value:[]})),leadAlertCard(),
     dbLoad('cc','field-actions',2).catch(()=>({docs:{}}))]);
   const total=[stats.lateBids,stats.lateTodo,stats.lateFollow].every(n=>n!==null)?stats.lateBids+stats.lateTodo+stats.lateFollow:null;
-  const month=todayYMD();
+  const today=todayYMD();
   fieldRows1204.clear();
   const mail=checks[0];
   const rows=mail?parseCheckins(mail).filter(c=>c.flags.length).map((row,i)=>{
@@ -106,8 +107,11 @@ V.command_today = async () => {
   return lead+'<h2>Today</h2><div class="kpis">'+kpi(stats.bids===null?'–':stats.mine+'/'+stats.bids,'Bids due in 7 days · Tom / everyone','hot')+
     kpi(total??'–','Past due'+(total===null?' · source unavailable':' · '+[stats.lateBids,stats.lateTodo,stats.lateFollow].join(' + ')),total?'bad':'')+
     kpi(stats.mail??'–','Emails today','hot')+'</div><h2>Calendar</h2>'+
-    ((cal.value||[]).filter(e=>evOn(e,month)).map(e=>'<article class="card"><div class="t">'+esc(e.subject)+'</div></article>').join('')||'<div class="empty">Nothing on the calendar today.</div>')+
-    '<h2>Field needs you</h2>'+(rows.join('')||'<div class="empty">Nothing needs you.</div>');
+    ((cal.value||[]).filter(e=>evOn(e,today)).map(e=>'<article class="card"><div class="t">'+esc(e.subject)+'</div><div class="s">'+
+      esc(e.isAllDay?'All day':time(utc(e.start?.dateTime))+' – '+time(utc(e.end?.dateTime)))+
+      (e.location?.displayName?' · '+esc(e.location.displayName):'')+'</div></article>').join('')||'<div class="empty">Nothing on the calendar today.</div>')+
+    '<h2>Field needs you</h2>'+(rows.join('')||'<div class="empty">Nothing needs you.</div>')+
+    (stats.dueBids.length?'<h2>Bids due in 7 days</h2>'+stats.dueBids.map(bidCard).join(''):'');
 };
 X.fieldOpen1204=d=>{
   const current=fieldRows1204.get(d.id);if(!current)return;
