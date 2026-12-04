@@ -1,7 +1,9 @@
 """Merge the two delegated Claude Recents exports into the legacy dashboard tuple format.
 
 Use: chats_merge.py <boards/cc directory>
-Each chats-{tcm,eng}.json contains {"updatedAt": "<ISO UTC>", "chats":
+     chats_merge.py <old.json> <pulled.json> <outdir>
+     chats_merge.py <chats-tcm.json> <chats-eng.json> <outdir>
+Each chats-{tcm,eng}.json contains {"updatedAt": "<ISO UTC>", "seat": "<seat>", "chats":
 [[id, title, updatedAt, project?], ...]}. Existing Claude pull tasks can still use
 the legacy three arguments; each seat in that payload updates only its own export.
 """
@@ -57,13 +59,23 @@ def title_key(name):
 def main(args):
     now = datetime.now(timezone.utc)
     prior_arg = None
+    sources = {}
     if len(args) == 3:
         directory = Path(args[2])
-        prior_arg = Path(args[0]) if args[0] != "-" else None
         payload = json.loads(Path(args[1]).read_text(encoding="utf-8-sig"))
-        for key, label in SEATS.items():
-            if label in payload:
-                save(directory / f"chats-{key}.json", {"updatedAt": now.isoformat(), "chats": payload[label]})
+        if "chats" in payload:
+            for source in map(Path, args[:2]):
+                data = json.loads(source.read_text(encoding="utf-8-sig"))
+                seat = data.get("seat") or SEATS.get(source.stem.removeprefix("chats-"))
+                if seat not in SEATS.values():
+                    raise ValueError(f"Unknown seat in {source.name}")
+                sources[seat] = data
+        else:
+            prior_arg = Path(args[0]) if args[0] != "-" else None
+            for key, seat in SEATS.items():
+                if seat in payload:
+                    sources[seat] = {"updatedAt": now.isoformat(), "seat": seat, "chats": payload[seat]}
+                    save(directory / f"chats-{key}.json", sources[seat])
     elif len(args) == 1:
         directory = Path(args[0])
     else:
@@ -84,13 +96,19 @@ def main(args):
         by_title[index] = (when, row, seats)
 
     for key, label in SEATS.items():
-        path = directory / f"chats-{key}.json"
-        if not path.exists():
+        filename = f"chats-{key}.json"
+        candidates = [directory / filename]
+        if prior_arg is not None:
+            candidates.insert(0, prior_arg.parent / filename)
+        exports = [json.loads(p.read_text(encoding="utf-8-sig")) for p in dict.fromkeys(candidates) if p.is_file()]
+        if label in sources:
+            exports.append(sources[label])
+        if not exports:
             continue
-        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload = max(exports, key=lambda data: utc(data.get("updatedAt"), now) or datetime.min.replace(tzinfo=timezone.utc))
         pulled = utc(payload.get("updatedAt"), now)
         if not pulled or not isinstance(payload.get("chats"), list):
-            raise ValueError(f"Bad chat export: {path.name}")
+            raise ValueError(f"Bad chat export: {filename}")
         dates[label] = pulled.isoformat()
         for data in payload["chats"]:
             if not isinstance(data, list) or len(data) < 3:
@@ -118,7 +136,7 @@ def main(args):
     save(directory / "chats-meta.json", {"updated": max(dates.values()), "seatUpdatedAt": dates,
          "chats": len(rows), "seats": dict(Counter(seat for row in rows for seat in row[6])),
          "new": sum(row[0] not in old for row in rows), "by": "Command Center chat refresh"})
-    print(len(rows), "merged chats", sorted(dates))
+    print(f"OK {len(rows)} chats")
 
 
 if __name__ == "__main__":

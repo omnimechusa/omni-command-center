@@ -198,20 +198,15 @@ V.finance_act = async () => { const [q, pl, plan] = await Promise.all([L.qbo().c
   if (pl && pl.periods && pl.periods.mtd && pl.periods.lm) { revM = plSum(pl.periods.mtd, 'Income', 'Total'); revLM = plSum(pl.periods.lm, 'Income', 'Total'); pace = revM / dom * dim;
     if (revLM && pace / revLM < .85) it.push({k: 'trip_rev_' + t.slice(0, 7), h: `<div class="card flag"><div class="t">This month is pacing ${p0(pace / revLM)} of last month</div><div class="s">${m$(revM)} in ${dom} days → ${m$(pace)} pace vs ${m$(revLM)} last month (P&L by class, ${esc(pl.periods.mtd.dateRange || '')}). Plan tripwire: under 85% two months running → weekly backlog + bid review.</div><div class="acts">${sinkBtn('trip_rev_' + t.slice(0, 7))}</div></div>`}); }
   if (plan && plan.getReady) plan.getReady.filter(gr => /tom/i.test(gr[1])).forEach(gr => { const k = 'ready_' + gr[0].slice(0, 40), late = gr[2] < t; it.push({k, h: `<div class="card ${late ? 'flag' : ''}"><div class="t">2027 get-ready: ${esc(gr[0])}</div><div class="s">${esc(gr[1])} · due ${esc(gr[2])}${late ? ' · LATE' : ''} · from the 2027 Business Plan</div><div class="acts"><button class="btn" data-x="todo" data-t="${esc('2027 plan: ' + gr[0])}" data-due="${esc(gr[2])}">To Do</button>${sinkBtn(k)}</div></div>`}); });
-  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length; const bc = await bankCash(q); const liveAR = await arTotal1204(q);
+  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length; const bc = await bankCash(q); const [liveAR,sharedReport] = await Promise.all([arTotal1204(),arSource().catch(()=>null)]); const cash=sharedReport?.cash;
   return `<div class="muted">${q ? 'QuickBooks ' + esc(q.asOfText || '') + ' · emailed ' + esc(dts(q.asOf)) : ''}</div><div class="kpis">${kpi(kmoney(bc.v), bc.l)}${arTiles1204(liveAR)}${kpi(kmoney(ap.total), 'A/P we owe · ' + kmoney(pdOf(ap)) + ' past due', pdOf(ap) > 0 ? 'warn' : '')}
-  ${kpi(kmoney(revM), 'Revenue this month · pace ' + kmoney(pace))}${kpi(kmoney(revLM), 'Last month')}</div><h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Finance right now.'); };
+  ${kpi(kmoney(revM), 'Revenue this month · pace ' + kmoney(pace))}${kpi(kmoney(revLM), 'Last month')}</div>${arDetails1204(liveAR)}${cash?'<button class="card" data-x="go" data-tab="finance" data-s="cf"><b>'+esc(exactMoney1204(cash.remaining))+'</b> left after '+esc(dayS(cash.through))+' ? '+esc(cashPayroll1204(cash).label)+'</button>':''}<h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Finance right now.'); };
 const pdOf = o => o.pastDue != null ? o.pastDue : Object.keys(o.buckets || {}).filter(k => !/current/i.test(k)).reduce((t, k) => t + o.buckets[k], 0);
 const wkLbl = w => { const d = new Date(w + 'T12:00:00'); return 'Week of ' + (d.getMonth() + 1) + '/' + d.getDate(); };
 const feedAge = f => f ? 'due dates from QuickBooks ' + esc(dts(f.asOf)) : '';
 const dueTables = (o, who, label) => !o ? '' : `<h2>${label} by due week<small>not yet due</small></h2>` + tbl(['Week', 'Amount', '#'], (o.dueByWeek || []).slice(0, 8).map(w => [wkLbl(w.week), m$(w.amt), w.n]))
   + `<h2>Past due by ${who}<small>${o.pastDueCount} · ${kmoney(o.pastDue)}</small></h2>` + tbl([who === 'customer' ? 'Customer / job' : 'Vendor', 'Past due', '#', 'Oldest'], (o.pastDueBy || []).slice(0, 40).map(c => [esc(c.name), m$(c.amt), c.n, c.maxLate + ' days late']));
 const fAging = o => o.buckets ? tbl(Object.keys(o.buckets), [Object.values(o.buckets).map(v => kmoney(v))]) : '';
-V.finance_ar = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed().catch(() => null), loadSunk()]); const ar = q.ar || {}; const cs = ar.customers || []; const fa = f && f.ar; const pd = pdOf(ar);
-  const n4 = fa ? (fa.dueByWeek || []).filter(w => w.week <= new Date(Date.now() + 28 * 864e5).toISOString().slice(0, 10)).reduce((t, w) => t + w.amt, 0) : null;
-  return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${f ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ar.total), 'A/R today')}${kpi(kmoney(pd), 'Past due · ' + (ar.total ? p0(pd / ar.total) : '–') + ' of A/R', pd > 0 ? 'warn' : '')}${kpi(kmoney(ar.over60), 'Over 60 days · plan under 10%', ar.total && ar.over60 / ar.total > .1 ? 'bad' : '')}${fa ? kpi(kmoney(n4), 'Coming due next 4 weeks', 'hot') : ''}${kpi(cs.filter(c => c.total > 0).length, 'Customers owing')}</div><h2>A/R aging</h2>${fAging(ar)}`
-  + dueTables(fa, 'customer', 'Collections') + `<h2>By customer<small>who to chase</small></h2>`
-  + lanes(cs.slice().sort((a, b) => (b.pastDue || b.over60) - (a.pastDue || a.over60) || b.total - a.total).map(c => ({k: 'ar_' + c.name, h: arCard(c)})), 'No open A/R.'); };
 V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed().catch(() => null), loadSunk()]); const ap = q.ap || {}; const vs = ap.vendors || []; const fp = f && f.ap; const pd = pdOf(ap);
   return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${fp ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ap.total), 'A/P we owe')}${kpi(kmoney(pd), 'Past due · ' + (ap.total ? p0(pd / ap.total) : '–') + ' of A/P', pd > 0 ? 'warn' : '')}${kpi(kmoney(ap.over30), 'Over 30 days late', ap.over30 > 0 ? 'warn' : '')}${kpi(vs.length, 'Vendors')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div><h2>A/P aging</h2>${fAging(ap)}`
   + dueTables(fp, 'vendor', 'Bills') + `<h2>By vendor<small>most past due first</small></h2>`
@@ -234,7 +229,12 @@ L.apReport = () => data('apReport', async () => {
   const summary=rows.findIndex(r=>r.some(v=>/^APPROVED TOTALS$/i.test(String(v).trim())));
   const rd=title?.map(apDate).find(Boolean);
   const through=summary>=0?apDate(rows[summary][13]):null;
-  const approved=summary>=0?qnum(rows[summary+1]?.[7]):null;
+  const billHeader=rows.findIndex(r=>r.some(v=>/^pay approved$/i.test(String(v).trim())));
+  const approvedRows=billHeader<0?[]:rows.slice(billHeader+1).flatMap((row,i)=>
+    /^yes$/i.test(String(row[7]).trim())&&row[2]?[{row:billHeader+i+2,balance:qnum(row[5]),original:qnum(row[4])}]:[]);
+  const approved=approvedRows.length&&approvedRows.every(r=>r.balance!==null)?
+    approvedRows.reduce((n,r)=>n+r.balance,0):null;
+  const originalApproved=approvedRows.reduce((n,r)=>n+(r.original??0),0);
   const drafts=[], accounts=[], deposits=[];
   let wafd=null;
   for (const row of rows) {
@@ -245,7 +245,7 @@ L.apReport = () => data('apReport', async () => {
     if (/deposit.*in transit|in.transit.*deposit/i.test(name)) deposits.push({name,date,amount});
     else if (!/^cash deposits?$/i.test(name)) drafts.push({name,date,amount});
   }
-  return {rd,through,approved,wafd,drafts,accounts,deposits};
+  return {rd,through,approved,approvedRows,originalApproved,wafd,drafts,accounts,deposits};
 },30);
 V.finance_cash = async () => {
   const q=await L.qbo().catch(()=>null);
@@ -257,33 +257,47 @@ V.finance_cash = async () => {
     (bank.book.length?tbl(['Account','Book balance'],bank.book.map(a=>[esc(a.name),m$(a.balance)])):'<div class="empty">Book balances unavailable.</div>')+
     '<div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cash through Monday</button></div>';
 };
-V.finance_cf = async () => {
-  const r=await L.apReport();
-  if (r.wafd===null || !r.rd) return '<div class="err">Dated WaFd cash is unavailable in the AP Approval Report.</div>';
-  const t=todayYMD(), weekday=new Date(t+'T12:00:00Z').getUTCDay(), end=days1204(t,(8-weekday)%7);
-  const payroll=line=>/direct deposit.*\bpr\b|\bpr\s*941|backup pr|^payroll\b/i.test(line.name);
-  const inWindow=line=>line.date>=t&&line.date<=end;
-  const sum=items=>items.reduce((n,x)=>n+x.amount,0);
-  const drafts=r.drafts.filter(line=>inWindow(line)&&!payroll(line)), pay=r.drafts.filter(line=>inWindow(line)&&payroll(line));
-  const future=r.drafts.filter(line=>line.date>end&&payroll(line)).sort((a,b)=>a.date.localeCompare(b.date));
-  const nextPay=future.length?sum(future.filter(line=>line.date===future[0].date)):null;
-  const deposits=r.deposits.filter(inWindow);
-  const approved=r.through===end?r.approved:null;
-  const left=r.wafd-sum(drafts)-sum(pay)-(approved??0)+sum(deposits);
-  const full=approved!==null&&r.rd===t&&pay.length>0;
-  const covered=full&&nextPay!==null&&left>0&&left>nextPay;
-  const lines=(label,items,sign,empty)=>[label,m$(sign*sum(items)),
-    items.length?items.map(i=>esc(dayS(i.date)+' ? '+i.name+' ? '+m$(i.amount))).join('<br>'):empty];
-  return '<h2>Cash through Monday '+esc(dayS(end))+'</h2>'+report1204(r.rd,'AP Approval Report')+
-    '<div class="kpis">'+kpi(covered?'Covered':m$(left),full?'Monday closing forecast':'Subtotal from dated entries',covered?'hot':'warn')+'</div>'+
-    tbl(['Line','Amount','AP Approval Report source'],[
-      ['WaFd cash',m$(r.wafd),'WaFd Total'],
-      lines('Auto drafts',drafts,-1,'No dated drafts in the window'),
-      lines('Payroll',pay,-1,'No payroll entry dated inside the window'),
-      ['Approved AP',approved===null?'Unavailable':m$(-approved),r.through?'Approved Totals through '+esc(dayS(r.through)):'Payments-through date unavailable'],
-      lines('Deposits in transit',deposits,1,'No confirmed in-transit deposit entries'),
-      ['Next scheduled payroll',nextPay===null?'Unavailable':m$(nextPay),future.length?esc(dayS(future[0].date)):'No future payroll entry']
-    ]);
+const AP_LINK1204='https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx');
+function cashPayroll1204(cash){
+  if(!cash?.payrollDate||!Number.isFinite(cash.payrollBalance))return {label:'Next payroll unavailable',warn:true};
+  if(cash.payrollBalance<0)return {label:'Payroll '+dayS(cash.payrollDate)+' short '+money(-cash.payrollBalance,0),warn:true};
+  return {label:'Payroll covered · '+dayS(cash.payrollDate),warn:false};
+}
+function paymentsInfo1204(report){
+  const actual=report?.balance, reference=report?.balanceReference;
+  const useReference=reference?.asOf&&(!actual?.asOf||reference.asOf>=actual.asOf);
+  const shown=useReference?reference:actual;
+  const crossCheck=useReference&&actual?.asOf===reference.asOf&&actual.paymentsToDeposit!==reference.paymentsToDeposit?
+    ' · same-date email attachment '+exactMoney1204(actual.paymentsToDeposit):'';
+  return 'Payments to deposit '+exactMoney1204(shown?.paymentsToDeposit)+(shown?.asOf?' · '+dayS(shown.asOf):'')+
+    crossCheck+' · received, not deposited, excluded above';
+}
+function cashAge1204(day){
+  const t=todayYMD();
+  if(!day||day>=t)return false;
+  const delta=Math.floor((Date.parse(t)-Date.parse(day))/864e5);
+  if(delta>7)return true;
+  let business=0;
+  for(let i=1;i<=delta;i++){
+    const n=new Date(days1204(day,i)+'T12:00:00Z').getUTCDay();
+    if(n!==0&&n!==6)business++;
+  }
+  return business>2;
+}
+V.finance_cf=async()=>{
+  const ar=await arSource().catch(()=>null), cash=ar?.cash;
+  if(!cash)return '<div class="empty">The AP Approval Report cash snapshot is unavailable.</div>';
+  const status=cashPayroll1204(cash), stale=cashAge1204(cash.reportDate);
+  return '<h2>Cashflow</h2>'+report1204(cash.reportDate,'AP Approval Report')+
+    (stale?'<p class="card flag">AP report is older than 2 business days.</p>':'')+
+    ((cash.checkDifference||cash.remainingDifference)?'<p class="card flag">Workbook totals did not reconcile to the dated charges.</p>':'')+
+    '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'Left after '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
+    '<div class="t'+(status.warn?' warn':'')+'"'+(status.warn?' style="color:var(--warn)"':'')+'>'+esc(status.label)+'</div>'+
+    '<div class="s">'+esc(paymentsInfo1204(ar))+'</div>'+
+    '<h2>Running balance</h2>'+cash.days.map(day=>'<details class="card fold"><summary>'+esc(dayS(day.date)+' · '+exactMoney1204(day.balance))+
+      '</summary>'+tbl(['Charge','Date','Amount','Cells'],day.entries.map(e=>[esc(e.vendor),esc(dayS(e.date)),esc(exactMoney1204(e.amount)),esc(e.cells)])
+        .concat(day.approvedAP?[['Approved AP',esc(dayS(day.date)),esc(exactMoney1204(day.approvedAP)),'H5']]:[]))+
+      source1204(AP_LINK1204,'Open AP Approval Report')+'</details>').join('');
 };
 const plan0 = V.finance_plan;
 V.finance_plan = async () => { let head = ''; try { const [p, bj, pl] = await Promise.all([L.plan(), L.bids(), L.pl().catch(() => null)]); const n = sNums(docsOf(bj)); const G = p.goal || {}, H = p.pipeline || {};

@@ -329,37 +329,33 @@ window.addEventListener('touchend',async event=>{
 },{passive:true});
 
 
-async function arTotal1204(summary) {
-  const detail=await L.qfeed().catch(()=>null);
-  const recent=[
-    summary?.ar && Number.isFinite(summary.ar.total) && {...summary.ar,asOf:summary.ar.asOf||summary.asOf,source:'QuickBooks aging summary'},
-    detail?.ar && Number.isFinite(detail.ar.total) && {...detail.ar,asOf:detail.asOf,source:'QuickBooks open invoice detail'}
-  ].filter(Boolean);
-  return recent.sort((a,b)=>String(b.asOf||'').localeCompare(String(a.asOf||'')))[0];
+const arSource=()=>data('ar-latest',()=>spJSON(board('finance/ar-latest.json')),2);
+const exactMoney1204=value=>Number.isFinite(value)?money(value,2):'Unavailable';
+async function arTotal1204(){
+  const report=await arSource().catch(()=>null);
+  if(!report)return null;
+  const detail=report.detail;
+  const latest=detail?.asOf&&(!report.summary?.asOf||detail.asOf>=report.summary.asOf)?detail:null;
+  return {...latest,balance:report.balance||report.balanceReference,summary:report.summary};
 }
 function arTiles1204(ar) {
-  return kpi(kmoney(ar?.total),'Total owed'+(ar?.asOf?' ? '+dayS(ar.asOf):''))+
-    (ar?kpi(kmoney(pdOf(ar)),'Past due',pdOf(ar)>0?'warn':''):'');
+  return kpi(exactMoney1204(ar?.total),'Total unpaid invoices'+(ar?.asOf?' · '+dayS(ar.asOf):''));
 }
-function arAging1204(ar) {
-  if (!ar?.buckets) return '';
-  const buckets=Object.entries(ar.buckets).map(([name,value])=>({
-    key:name.replace(/[??]/g,'-').replace(/\s/g,'').toLowerCase(),value
-  }));
-  const match=pattern=>buckets.find(b=>pattern.test(b.key))?.value;
-  const by=[['Current',/^current$/],['1?30',/^1-30$/],['31?60',/^31-60$/],
-    ['61?90',/^61-90$/],['90+',/^(?:90|91)\+|^(?:90|91)and(?:over|older)$/]];
-  const retainage=ar.retainage??match(/^retainage$/);
-  return tbl(['Age','Amount'],by.map(([label,pattern])=>[label,m$(match(pattern))])
-    .concat(retainage==null?[]:[['Retainage',m$(retainage)]]));
+function arDetails1204(ar){
+  const lines=[['Current','Current'],['1-30','1-30'],['31-60','31-60'],['61-90','61-90'],['90+','91+']];
+  if(ar?.buckets?.Unbucketed!=null)lines.push(['Unbucketed','Unbucketed']);
+  return (ar?.buckets?tbl(['Age','Amount'],lines.map(([label,key])=>[label,esc(exactMoney1204(ar.buckets[key]))])):'')+
+    '<div class="s">Credits not applied '+esc(exactMoney1204(ar?.credits))+'</div>'+
+    '<div class="s">Retainage '+esc(exactMoney1204(ar?.balance?.retainage))+' (separate)'+
+    (ar?.balance?.asOf?' · '+esc(dayS(ar.balance.asOf)):'')+'</div>'+
+    (!Number.isFinite(ar?.total)&&ar?.summary?'<div class="s">Aging summary net '+esc(exactMoney1204(ar.summary.total))+
+      ' · '+esc(dayS(ar.summary.asOf))+'</div>':'');
 }
 V.finance_ar=async()=>{
-  const summary=await L.qbo().catch(()=>null), current=await arTotal1204(summary);
-  const detail=await L.qfeed().catch(()=>null);
-  return (current?report1204(current.asOf,current.source)+'<div class="kpis">'+arTiles1204(current)+'</div>'+
-    '<h2>A/R aging</h2>'+arAging1204(current):'<div class="empty">A/R balance unavailable.</div>')+
-    (detail?.ar?dueTables(detail.ar,'customer','Collections'):'')+
-    (summary?.ar?.customers?.length?'<h2>By customer</h2>'+lanes(summary.ar.customers.map(c=>({k:'ar_'+c.name,h:arCard(c)})),'No open A/R.'):'');
+  const ar=await arTotal1204();
+  return '<div class="kpis">'+arTiles1204(ar)+'</div>'+
+    (ar?.asOf?report1204(ar.asOf,'QuickBooks A/R Aging Detail'):
+      '<div class="empty">A current Aging Detail attachment is required to total unpaid invoices.</div>')+arDetails1204(ar);
 };
 
 function fieldMedia1204(day, report, fallback) {
