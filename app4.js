@@ -198,70 +198,107 @@ V.finance_act = async () => { const [q, pl, plan] = await Promise.all([L.qbo().c
   if (pl && pl.periods && pl.periods.mtd && pl.periods.lm) { revM = plSum(pl.periods.mtd, 'Income', 'Total'); revLM = plSum(pl.periods.lm, 'Income', 'Total'); pace = revM / dom * dim;
     if (revLM && pace / revLM < .85) it.push({k: 'trip_rev_' + t.slice(0, 7), h: `<div class="card flag"><div class="t">This month is pacing ${p0(pace / revLM)} of last month</div><div class="s">${m$(revM)} in ${dom} days → ${m$(pace)} pace vs ${m$(revLM)} last month (P&L by class, ${esc(pl.periods.mtd.dateRange || '')}). Plan tripwire: under 85% two months running → weekly backlog + bid review.</div><div class="acts">${sinkBtn('trip_rev_' + t.slice(0, 7))}</div></div>`}); }
   if (plan && plan.getReady) plan.getReady.filter(gr => /tom/i.test(gr[1])).forEach(gr => { const k = 'ready_' + gr[0].slice(0, 40), late = gr[2] < t; it.push({k, h: `<div class="card ${late ? 'flag' : ''}"><div class="t">2027 get-ready: ${esc(gr[0])}</div><div class="s">${esc(gr[1])} · due ${esc(gr[2])}${late ? ' · LATE' : ''} · from the 2027 Business Plan</div><div class="acts"><button class="btn" data-x="todo" data-t="${esc('2027 plan: ' + gr[0])}" data-due="${esc(gr[2])}">To Do</button>${sinkBtn(k)}</div></div>`}); });
-  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length; const bc = await bankCash(q);
-  return `<div class="muted">${q ? 'QuickBooks ' + esc(q.asOfText || '') + ' · emailed ' + esc(dts(q.asOf)) : ''}</div><div class="kpis">${kpi(kmoney(bc.v), bc.l, 'hot')}${bc.sav != null ? kpi(kmoney(bc.sav), 'Savings account') : ''}${kpi(kmoney(ar.total), 'AR owed to us')}${kpi(kmoney(pdOf(ar)), 'AR past due', pdOf(ar) > 0 ? 'warn' : '')}${kpi(kmoney(ar.over60), 'AR over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe · ' + kmoney(pdOf(ap)) + ' past due', pdOf(ap) > 0 ? 'warn' : '')}
-  ${kpi(kmoney(revM), 'Revenue this month · pace ' + kmoney(pace))}${kpi(kmoney(revLM), 'Last month')}</div><h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Finance right now.'); };
+  BADGE.finance_act = it.filter(x => !isSunk(x.k)).length; const bc = await bankCash(q); const [liveAR,sharedReport] = await Promise.all([arTotal1204(),arSource().catch(()=>null)]); const cash=sharedReport?.cash;
+  return `<div class="muted">${q ? 'QuickBooks ' + esc(q.asOfText || '') + ' · emailed ' + esc(dts(q.asOf)) : ''}</div><div class="kpis">${kpi(kmoney(bc.v), bc.l)}${arTiles1204(liveAR)}${kpi(kmoney(ap.total), 'A/P we owe · ' + kmoney(pdOf(ap)) + ' past due', pdOf(ap) > 0 ? 'warn' : '')}
+  ${kpi(kmoney(revM), 'Revenue this month · pace ' + kmoney(pace))}${kpi(kmoney(revLM), 'Last month')}</div>${arDetails1204(liveAR)}${cash?'<button class="card" data-x="go" data-tab="finance" data-s="cf"><b>'+esc(exactMoney1204(cash.remaining))+'</b> left after '+esc(dayS(cash.through))+' ? '+esc(cashPayroll1204(cash).label)+'</button>':''}<h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Finance right now.'); };
 const pdOf = o => o.pastDue != null ? o.pastDue : Object.keys(o.buckets || {}).filter(k => !/current/i.test(k)).reduce((t, k) => t + o.buckets[k], 0);
 const wkLbl = w => { const d = new Date(w + 'T12:00:00'); return 'Week of ' + (d.getMonth() + 1) + '/' + d.getDate(); };
 const feedAge = f => f ? 'due dates from QuickBooks ' + esc(dts(f.asOf)) : '';
 const dueTables = (o, who, label) => !o ? '' : `<h2>${label} by due week<small>not yet due</small></h2>` + tbl(['Week', 'Amount', '#'], (o.dueByWeek || []).slice(0, 8).map(w => [wkLbl(w.week), m$(w.amt), w.n]))
   + `<h2>Past due by ${who}<small>${o.pastDueCount} · ${kmoney(o.pastDue)}</small></h2>` + tbl([who === 'customer' ? 'Customer / job' : 'Vendor', 'Past due', '#', 'Oldest'], (o.pastDueBy || []).slice(0, 40).map(c => [esc(c.name), m$(c.amt), c.n, c.maxLate + ' days late']));
 const fAging = o => o.buckets ? tbl(Object.keys(o.buckets), [Object.values(o.buckets).map(v => kmoney(v))]) : '';
-V.finance_ar = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed().catch(() => null), loadSunk()]); const ar = q.ar || {}; const cs = ar.customers || []; const fa = f && f.ar; const pd = pdOf(ar);
-  const n4 = fa ? (fa.dueByWeek || []).filter(w => w.week <= new Date(Date.now() + 28 * 864e5).toISOString().slice(0, 10)).reduce((t, w) => t + w.amt, 0) : null;
-  return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${f ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ar.total), 'A/R today')}${kpi(kmoney(pd), 'Past due · ' + (ar.total ? p0(pd / ar.total) : '–') + ' of A/R', pd > 0 ? 'warn' : '')}${kpi(kmoney(ar.over60), 'Over 60 days · plan under 10%', ar.total && ar.over60 / ar.total > .1 ? 'bad' : '')}${fa ? kpi(kmoney(n4), 'Coming due next 4 weeks', 'hot') : ''}${kpi(cs.filter(c => c.total > 0).length, 'Customers owing')}</div><h2>A/R aging</h2>${fAging(ar)}`
-  + dueTables(fa, 'customer', 'Collections') + `<h2>By customer<small>who to chase</small></h2>`
-  + lanes(cs.slice().sort((a, b) => (b.pastDue || b.over60) - (a.pastDue || a.over60) || b.total - a.total).map(c => ({k: 'ar_' + c.name, h: arCard(c)})), 'No open A/R.'); };
 V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed().catch(() => null), loadSunk()]); const ap = q.ap || {}; const vs = ap.vendors || []; const fp = f && f.ap; const pd = pdOf(ap);
   return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${fp ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ap.total), 'A/P we owe')}${kpi(kmoney(pd), 'Past due · ' + (ap.total ? p0(pd / ap.total) : '–') + ' of A/P', pd > 0 ? 'warn' : '')}${kpi(kmoney(ap.over30), 'Over 30 days late', ap.over30 > 0 ? 'warn' : '')}${kpi(vs.length, 'Vendors')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div><h2>A/P aging</h2>${fAging(ap)}`
   + dueTables(fp, 'vendor', 'Bills') + `<h2>By vendor<small>most past due first</small></h2>`
   + lanes(vs.slice().sort((a, b) => (b.pastDue || 0) - (a.pastDue || 0) || b.total - a.total).map(v => ({k: 'apv_' + v.name, h: `<div class="card ${v.over30 > 0 ? 'flag' : ''}"><div class="row"><div class="t">${esc(v.name)}</div><div class="amt">${m$(v.total)}</div></div>${v.pastDue > 0 ? `<div class="s">${m$(v.pastDue)} past due${v.over30 > 0 ? ' · ' + m$(v.over30) + ' over 30 days' : ''}</div>` : ''}<div class="acts"><button class="btn" data-x="todo" data-t="${esc('Pay ' + v.name + ' ' + m$(v.pastDue > 0 ? v.pastDue : v.total) + (v.pastDue > 0 ? ' past due' : ''))}">To Do</button>${sinkBtn('apv_' + v.name)}</div></div>`})), 'No open bills.'); };
-/* BANK CASH (ORG-044, Tom 12/2 "finance says the account is negative 16k but it's not"): the old tile showed QuickBooks' Total Bank Accounts,
-   the BOOK balance (checks written but not cleared, $104K of payments not yet deposited in QuickBooks), which ran -$16K to -$23K on 12/2.
-   The real bank number is the WaFd Total on Alvina's AP APPROVAL REPORT (12/2: $36,886.94). Show that as cash; keep the book number beside it. */
-async function bankCash(q) { let r = null; try { r = await L.apReport(); } catch (_) {}
-  /* ORG-044 12/3 (Tom: "showing the checking balance there and then the tax/savings account balance on its own card ... label it savings account"):
-     checking = WaFd Total on Alvina's report (real bank); savings = QuickBooks "Tax Account" (*1912), shown as Savings account. */
-  const sv = ((q && q.cash) || []).find(a => /tax account|\*?1912|savings/i.test(a.name || ''));
-  const fresh = r && r.wafd != null && r.rd && Date.now() - r.rd.getTime() < 5 * 864e5;
-  const chkBook = ((q && q.cash) || []).find(a => /6633|business inter|checking/i.test(a.name || ''));
-  return {v: fresh ? r.wafd : (chkBook ? chkBook.balance : q && q.cashTotal), l: fresh ? 'Checking (WaFd, Alvina ' + (r.rd.getMonth() + 1) + '/' + r.rd.getDate() + ')' : 'Checking (QuickBooks book; bank report not found)',
-    book: fresh && chkBook ? chkBook.balance : null, sav: sv ? sv.balance : null}; }
-const bookKpi = bc => (bc.book != null ? kpi(kmoney(bc.book), 'Checking per QuickBooks (uncleared items)') : '');
-V.finance_cash = async () => { let q; try { q = await L.qbo(); } catch (e) { q = null; }
-  if (!q) return `<div class="card flag"><div class="t">Waiting on the QuickBooks report emails</div><div class="s">Cash, A/R and A/P come from the 5 AM QuickBooks emails. None found in the last 6 days.</div></div>`;
-  const ar = q.ar || {}, ap = q.ap || {}; const bc = await bankCash(q);
-  return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · emailed ${esc(dts(q.asOf))}${(ar.check === false) || (ap.check === false) ? ' · <span style="color:var(--warn)">totals check off, verify in QuickBooks</span>' : ''}</div>
-  <div class="kpis">${kpi(kmoney(bc.v), bc.l, 'hot')}${bc.sav != null ? kpi(kmoney(bc.sav), 'Savings account') : ''}${bookKpi(bc)}${kpi(kmoney(ar.total), 'A/R today')}${kpi(kmoney(ar.over60), 'A/R over 60 days' + (ar.total ? ' · ' + p0(ar.over60 / ar.total) : ''), ar.total && ar.over60 / ar.total > .1 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P we owe')}
-  ${kpi(bc.v != null && ar.total != null && ap.total != null ? kmoney(bc.v + (bc.sav || 0) + ar.total - ap.total) : '–', 'Checking + savings + A/R − A/P')}${kpi(kmoney(q.workingCapital), 'Working capital')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div>
-  ${q.cash && q.cash.length ? `<h2>Bank accounts</h2>` + tbl(null, q.cash.map(c => [esc(/tax account|1912/i.test(c.name) ? 'Savings account (QuickBooks "' + c.name + '")' : /6633|business inter/i.test(c.name) ? 'Checking per QuickBooks (' + c.name + ', uncleared items included)' : c.name), `<div style="text-align:right">${money(c.balance, 2)}</div>`])) : ''}
-  <div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="ar">A/R by customer</button><button class="btn" data-x="go" data-tab="finance" data-s="ap">A/P by vendor</button><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cashflow</button></div>`; };
-/* Cashflow: Alvina's AP APPROVAL REPORT (cash + scheduled drafts) and the weekly payroll model from the desktop add-on */
-const PR = {gross: 34663, net: 25614, taxes: 11702, asOf: 'QuickBooks runs 11/13 + 11/20'};
-L.apReport = () => data('apReport', async () => { const wb = await readXlsx(await spBuf('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx')); const rows = Object.values(wb)[0] || [];
-  const md = s => { const m = String(s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (!m) return null; const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return new Date(y, +m[1] - 1, +m[2], 12); };
-  let rd = null, wafd = null; const drafts = [];
-  for (const c of rows) { if (!rd && c.some(v => /^Omni Mechanical Inc/.test(String(v)))) rd = c.map(md).find(Boolean) || null;
-    const wi = c.findIndex(v => /^Wafd Total$/i.test(String(v).trim())); if (wi >= 0 && wafd == null) for (let j = wi + 1; j < c.length; j++) { const v = qnum(c[j]); if (v != null && v !== 0) { wafd = v; break; } }
-    const d = md(c[14]), a = qnum(c[15]); if (d && a != null && a > 0) drafts.push({name: String(c[13] || '').trim(), date: d, amt: a}); }   /* autodraft block: name, date, amount in columns N-P (same columns the desktop add-on reads) */
-  return {rd, wafd, drafts}; }, 30);
-V.finance_cf = async () => { let r; const f = await L.qfeed().catch(() => null); const fa = f && f.ar; try { r = await L.apReport(); } catch (e) { return `<div class="err">Couldn't read Alvina's AP APPROVAL REPORT: ${esc(e.message)}</div>`; }
-  if (r.wafd == null) return `<div class="card flag"><div class="t">Couldn't find the WaFd total in the AP APPROVAL REPORT</div><div class="s">The report layout changed. Cash and drafts are on the desktop board until this reader is updated.</div></div>`;
-  const kind = n => /direct deposit|941|backup pr/i.test(n) ? 'payroll' : /vestwell retirement/i.test(n) ? 'retirement' : /grnshmnt|garnish/i.test(n) ? 'garnishment' : /savings/i.test(n) ? 'savings' : /sales tax/i.test(n) ? 'sales tax' : /^(thermal|pape|rsd)\b/i.test(n) ? 'vendor bill (one-time AP)' : 'company';
-  const T = new Date(todayYMD() + 'T12:00:00'), addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; }, nextDow = (d, w) => addD(d, (w - d.getDay() + 7) % 7), ds = d => d ? (d.getMonth() + 1) + '/' + d.getDate() : '?';
-  const start = r.rd && r.rd < T ? r.rd : T, thu = nextDow(T, 4), fri = addD(thu, 1); const drafts = r.drafts.map(d => Object.assign({kind: kind(d.name)}, d));
-  const outs = drafts.filter(d => d.kind !== 'payroll' && d.date >= start && d.date <= fri).reduce((a, d) => a + d.amt, 0), pays = PR.net + PR.taxes, need = outs + pays - r.wafd;
-  const inv = fa ? (fa.invoices || []).filter(i => i.b === 'Current' && i.open > 0) : [], collIn = (a, b) => inv.filter(i => { const d = new Date(i.due + 'T12:00:00'); return d > a && d <= b; }).reduce((t, i) => t + i.open, 0);
-  const collThu = fa ? collIn(addD(T, -1), thu) : null;
-  const mon = drafts.filter(d => d.kind === 'company' && d.date >= start && d.date < addD(start, 31)), ops = mon.reduce((a, d) => a + d.amt, 0), burn = pays + ops * 12 / 52, reserve = 2 * pays + ops;
-  let cash = r.wafd; const weeks = []; const f0 = nextDow(T, 5);
-  for (let w = 0; w < 6; w++) { const end = addD(f0, 7 * w), beg = w === 0 ? addD(start, -400) : addD(end, -6); const dr = drafts.filter(d => d.kind !== 'payroll' && d.date >= start && d.date >= beg && d.date <= addD(end, .5)).reduce((a, d) => a + d.amt, 0); const co = fa ? collIn(w === 0 ? addD(T, -1) : addD(end, -7), end) : 0; const st = cash; cash = cash - dr - pays + co; weeks.push([ds(end), m$(st), m$(dr), m$(pays), fa ? m$(co) : '–', `<b style="color:${cash < 0 ? 'var(--bad)' : cash < reserve ? 'var(--warn)' : 'var(--neon)'}">${m$(cash)}</b>`]); }
-  return `<div class="muted">Cash from Alvina's AP APPROVAL REPORT (${ds(r.rd)}). Payroll ${kmoney(pays)}/week = net ${kmoney(PR.net)} + taxes ${kmoney(PR.taxes)} (${PR.asOf}).</div>
-  <div class="kpis">${kpi(need > 0 ? kmoney(need) : 'Covered', `Cash needed by Thu ${ds(thu)} for payroll ${ds(fri)}`, need > 0 ? 'bad' : 'hot')}${kpi(kmoney(r.wafd), 'WaFd cash (AP report ' + ds(r.rd) + ')')}${kpi(kmoney(outs), 'Drafts through ' + ds(fri))}${fa ? kpi(kmoney(collThu), 'Invoices coming due by Thu (not counted above)', 'hot') + kpi(kmoney(fa.pastDue), 'A/R past due · ' + fa.pastDueCount + ' invoices', 'warn') : ''}${kpi(kmoney(pays), 'Payroll this week')}
-  ${kpi((r.wafd / burn).toFixed(1) + ' wks', 'Runway on cash alone · burn ' + kmoney(burn) + '/wk', r.wafd / burn < 2 ? 'warn' : '')}${kpi(kmoney(reserve), 'Reserve target · 2 payrolls + 1 month overhead', r.wafd < reserve ? 'warn' : '')}${kpi(kmoney(ops), 'Overhead going out next 30 days')}</div>
-  <div class="muted">Math: drafts ${m$(outs)} + payroll ${m$(pays)} − WaFd ${m$(r.wafd)} = ${m$(need)}.</div>
-  <h2>Next 6 weeks${fa ? ', with collections on their due dates' : ', before collections'}</h2>${tbl(['Week ending (Fri)', 'Start', '− Drafts', '− Payroll', '+ Coming due', 'End cash'], weeks)}<div class="muted">${fa ? `+ Coming due = open invoices whose QuickBooks due date lands in that week (${feedAge(f)}), assuming they pay on time. Past-due A/R (${m$(fa.pastDue)}) is left out because nobody knows when it lands.` : 'Collections are left out: the QuickBooks due-date feed (boards/finance/qbo/feed.json) is not there yet.'}</div>
-  <h2>Drafts coming<small>${drafts.filter(d => d.date >= start).length}</small></h2>` + tbl(['Date', 'What', 'Amount', 'Kind'], drafts.filter(d => d.date >= start).sort((a, b) => a.date - b.date).slice(0, 80).map(d => [ds(d.date), esc(d.name), m$(d.amt), esc(d.kind)])); };
+/* Cash comes from the dated AP workbook. QuickBooks account values are book balances. */
+async function bankCash(q) {
+  const r = await L.apReport().catch(() => null);
+  const book = (q?.cash || []).filter(a => !/undeposited|payments to deposit/i.test(a.name || ''));
+  return {v:r?.wafd ?? null,l:'WaFd total'+(r?.rd?' ? '+dayS(r.rd):''),accounts:r?.accounts||[],book,bookAsOf:q?.asOf};
+}
+const apDate = value => {
+  const m=String(value||'').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);
+  if (!m) return null;
+  return String(+m[3]+(+m[3]<100?2000:0))+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');
+};
+L.apReport = () => data('apReport', async () => {
+  const wb=await readXlsx(await spBuf('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx'));
+  const rows=wb['Vendor Balance Detail']||Object.values(wb)[0]||[];
+  const title=rows.find(r=>/^Omni Mechanical Inc/i.test(String(r[0])));
+  const summary=rows.findIndex(r=>r.some(v=>/^APPROVED TOTALS$/i.test(String(v).trim())));
+  const rd=title?.map(apDate).find(Boolean);
+  const through=summary>=0?apDate(rows[summary][13]):null;
+  const billHeader=rows.findIndex(r=>r.some(v=>/^pay approved$/i.test(String(v).trim())));
+  const approvedRows=billHeader<0?[]:rows.slice(billHeader+1).flatMap((row,i)=>
+    /^yes$/i.test(String(row[7]).trim())&&row[2]?[{row:billHeader+i+2,balance:qnum(row[5]),original:qnum(row[4])}]:[]);
+  const approved=approvedRows.length&&approvedRows.every(r=>r.balance!==null)?
+    approvedRows.reduce((n,r)=>n+r.balance,0):null;
+  const originalApproved=approvedRows.reduce((n,r)=>n+(r.original??0),0);
+  const drafts=[], accounts=[], deposits=[];
+  let wafd=null;
+  for (const row of rows) {
+    const name=String(row[13]||'').trim(), date=apDate(row[14]), amount=qnum(row[15]);
+    if (/^wafd total$/i.test(name)) wafd=amount;
+    if (/^wafd.*(?:checking|savings).*\d{4}/i.test(name) && amount!==null) accounts.push({name,amount});
+    if (!date || amount===null || amount<=0 || !name) continue;
+    if (/deposit.*in transit|in.transit.*deposit/i.test(name)) deposits.push({name,date,amount});
+    else if (!/^cash deposits?$/i.test(name)) drafts.push({name,date,amount});
+  }
+  return {rd,through,approved,approvedRows,originalApproved,wafd,drafts,accounts,deposits};
+},30);
+V.finance_cash = async () => {
+  const q=await L.qbo().catch(()=>null);
+  const bank=await bankCash(q);
+  return '<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),bank.l)+'</div>'+
+    (bank.accounts.length?tbl(['AP report account','Balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):
+      '<div class="s">The AP report lists a single WaFd total.</div>')+
+    '<h2>QuickBooks book balances</h2>'+report1204(bank.bookAsOf,'QuickBooks')+
+    (bank.book.length?tbl(['Account','Book balance'],bank.book.map(a=>[esc(a.name),m$(a.balance)])):'<div class="empty">Book balances unavailable.</div>')+
+    '<div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cash through Monday</button></div>';
+};
+const AP_LINK1204='https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx');
+function cashPayroll1204(cash){
+  if(!cash?.payrollDate||!Number.isFinite(cash.payrollBalance))return {label:'Next payroll unavailable',warn:true};
+  if(cash.payrollBalance<0)return {label:'Payroll '+dayS(cash.payrollDate)+' short '+money(-cash.payrollBalance,0),warn:true};
+  return {label:'Payroll covered · '+dayS(cash.payrollDate),warn:false};
+}
+function paymentsInfo1204(report){
+  const actual=report?.balance, reference=report?.balanceReference;
+  const useReference=reference?.asOf&&(!actual?.asOf||reference.asOf>=actual.asOf);
+  const shown=useReference?reference:actual;
+  const crossCheck=useReference&&actual?.asOf===reference.asOf&&actual.paymentsToDeposit!==reference.paymentsToDeposit?
+    ' · same-date email attachment '+exactMoney1204(actual.paymentsToDeposit):'';
+  return 'Payments to deposit '+exactMoney1204(shown?.paymentsToDeposit)+(shown?.asOf?' · '+dayS(shown.asOf):'')+
+    crossCheck+' · received, not deposited, excluded above';
+}
+function cashAge1204(day){
+  const t=todayYMD();
+  if(!day||day>=t)return false;
+  const delta=Math.floor((Date.parse(t)-Date.parse(day))/864e5);
+  if(delta>7)return true;
+  let business=0;
+  for(let i=1;i<=delta;i++){
+    const n=new Date(days1204(day,i)+'T12:00:00Z').getUTCDay();
+    if(n!==0&&n!==6)business++;
+  }
+  return business>2;
+}
+V.finance_cf=async()=>{
+  const ar=await arSource().catch(()=>null), cash=ar?.cash;
+  if(!cash)return '<div class="empty">The AP Approval Report cash snapshot is unavailable.</div>';
+  const status=cashPayroll1204(cash), stale=cashAge1204(cash.reportDate);
+  return '<h2>Cashflow</h2>'+report1204(cash.reportDate,'AP Approval Report')+
+    (stale?'<p class="card flag">AP report is older than 2 business days.</p>':'')+
+    ((cash.checkDifference||cash.remainingDifference)?'<p class="card flag">Workbook totals did not reconcile to the dated charges.</p>':'')+
+    '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'Left after '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
+    '<div class="t'+(status.warn?' warn':'')+'"'+(status.warn?' style="color:var(--warn)"':'')+'>'+esc(status.label)+'</div>'+
+    '<div class="s">'+esc(paymentsInfo1204(ar))+'</div>'+
+    '<h2>Running balance</h2>'+cash.days.map(day=>'<details class="card fold"><summary>'+esc(dayS(day.date)+' · '+exactMoney1204(day.balance))+
+      '</summary>'+tbl(['Charge','Date','Amount','Cells'],day.entries.map(e=>[esc(e.vendor),esc(dayS(e.date)),esc(exactMoney1204(e.amount)),esc(e.cells)])
+        .concat(day.approvedAP?[['Approved AP',esc(dayS(day.date)),esc(exactMoney1204(day.approvedAP)),'H5']]:[]))+
+      source1204(AP_LINK1204,'Open AP Approval Report')+'</details>').join('');
+};
 const plan0 = V.finance_plan;
 V.finance_plan = async () => { let head = ''; try { const [p, bj, pl] = await Promise.all([L.plan(), L.bids(), L.pl().catch(() => null)]); const n = sNums(docsOf(bj)); const G = p.goal || {}, H = p.pipeline || {};
     const openAmt = n.open.filter(bAmt), openTotal = openAmt.reduce((s, b) => s + bAmt(b), 0), openW = openAmt.reduce((s, b) => s + bAmt(b) * (/likely/i.test(bMs(b)) ? .7 : /50\/50/.test(bMs(b)) ? .5 : (H.hitRate || .3)), 0);
@@ -459,12 +496,11 @@ X.asknow = async d => { await askNow(d.q, d.title, d.proj); go('command', 'queue
 
 const PCMD = PROJ['Personal Command'] || PROJ['Personal Assistant'] || '01a06a93-c047-71c5-9040-09d973f3e27b';
 V.command_personal = async () => { const ch = await L.chats(); const pid = PCMD;
-  const rows = (ch.chats || []).filter(([u, n, p, up, seat, tag]) => isPersonalChat(n, p, tag)).sort((a, b) => String(b[3]).localeCompare(String(a[3])));
+  const rows = await workItems(true);
   return `<div class="muted">Personal Claude work: everything here runs in the Personal Command project, off the Work list. New personal asks start a chat there.</div>
   <h2>Start something personal</h2><div class="card"><textarea id="ptext" rows="3" placeholder="Workout plan for this week, Christmas list, dividend check, snacks..."></textarea>
   <div class="addrow"><button class="btn pri" onclick="OMNI.personalNew()">Start a Personal Command chat</button><button class="btn" onclick="OMNI.personalAsk()">Ask Claude now</button></div></div>${askBox()}
-  <h2>Personal chats<small>${rows.length}</small></h2>${staleChatBanner(ch)}` + (rows.length ? rows.map(([u, n, p, up, seat]) => `<div class="card"><div class="row"><div class="t">${esc(n)}</div></div><div class="s">${esc(seat || '')}${up ? ' · active ' + esc(when(String(up).length === 16 ? up + 'Z' : up)) : ''}</div>
-  <div class="acts"><a class="btn pri" href="https://claude.ai/chat/${esc(u)}" target="_blank" rel="noopener">Open chat</a><button class="btn" data-x="pcont" data-u="${esc(u)}" data-n="${esc(n)}">Send a message ➜</button></div></div>`).join('') : '<div class="empty">No personal chats yet.</div>')
+  <h2>Personal chats<small>${rows.length}</small></h2>${staleChatBanner(ch)}` + (rows.length ? rows.map(workCard).join('') : '<div class="empty">No personal chats yet.</div>')
   + `<div class="acts"><a class="btn" href="https://claude.ai/project/${pid}" target="_blank" rel="noopener">Open the Personal Command project</a></div>`; };
 window.OMNI.personalNew = async () => { const t = (document.getElementById('ptext') || {}).value; if (!(t || '').trim()) return toast('Type it first');
   await queueAdd({kind: 'newchat', title: 'Personal - ' + t.trim().split(/\s+/).slice(0, 6).join(' '), text: t.trim(), project: 'Personal Command', projectId: PCMD}); toast('Queued: Claude starts it in Personal Command.'); document.getElementById('ptext').value = ''; };
@@ -491,4 +527,3 @@ VD.tools = async s => { if (s === 'dash') return V.command_dash();
   const t = TOOLS.find(x => x[0] === s) || [s, s, ''];
   return `<div id="toolin" data-k=""><div class="muted"><b>${esc(t[1])}</b> · ${esc(t[2] || '')} <span id="toolstat">Loading…</span></div><div id="tooltabs" class="seg" style="margin:6px 0;overflow-x:auto;flex-wrap:nowrap"></div><iframe id="toolframe" class="toolin"></iframe></div>`; };
 W.tools = () => { const s = sub(); if (s !== 'dash') toolInline(s); };
-boot().then(() => { if (account || DEMO) setTimeout(bgBadges, 1500); });
