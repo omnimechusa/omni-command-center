@@ -141,7 +141,7 @@ function rqCard(c, key, rest) {
   const pill = sent ? ['Replied, not filed', 'g'] : c.status === 'new' ? ['Not drafted yet', ''] : c.needsReply === false && !c.draft ? ['FYI, no reply needed', 'g'] : c.status === 'error' ? ['Last try failed', 'r'] : ['Reply drafted', 'y'];
   let h = `<div class="card ${c.status === 'error' ? 'bad' : c.isRead === false ? 'good' : ''}" data-card="${key}"><div class="row"><div><div class="t">${esc(c.subject || '(no subject)')}</div><div class="s">${esc(c.fromName || c.from)} · ${esc(dts(c.received))}${c.isRead === false ? ' · <b style="color:var(--warn)">unread</b>' : ''}</div></div><span class="pill ${pill[1]}">${pill[0]}</span></div>`;
   if (c.err) h += `<div class="p" style="color:var(--bad)">Last try failed: ${esc(c.err)}</div>`;
-  if (c.gist) h += `<div class="p"><b style="color:var(--neon)">Gist</b> ${esc(c.gist)}</div>`;
+  if (c.gist) h += `<div class="p"><b style="color:var(--text)">Gist</b> ${esc(c.gist)}</div>`;
   h += `<details class="fold"><summary>${sent ? 'What you sent' : 'The email'}</summary><div class="p quote">${esc(sent ? (c.sentText || '') : (c.body || c.summary || c.preview || ''))}</div><div class="acts"><button class="btn" data-x="mail" data-id="${esc(c.gid)}">Open full email</button></div></details>`;
   if (!sent) {
     if (qs.length) h += `<div class="fillbox"><div class="s" style="color:var(--warn);font-weight:700">Fill in first</div>` + qs.map((q, k) => { const a = A[q.id] || {};
