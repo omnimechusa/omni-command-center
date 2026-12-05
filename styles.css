@@ -242,3 +242,7 @@ details.fold>summary,.trow{display:flex;align-items:center;color:var(--meta);fon
 :root:not([data-theme="light"]) :is(.card,.kpi,.tbl){background-color:#173a25}
 .kpi.bad .v,.amt.bad{color:#ff3131}
 .kpi.good .v,.amt.good{color:#39ff14}
+
+:root{--bad:#ff3131}
+nav#tabs .cc-count.n{top:0;left:auto;right:3px}
+nav#tabs button i{min-height:24px}
