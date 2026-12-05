@@ -1021,6 +1021,7 @@ async function boot() {
   try {
     if (!(await initAuth())) return setupScreen();
     if (!DEMO && !account) return signInScreen();
+    void syncToolCatalog();
     if (!useLeadLink()) render();
   } catch (e) { view.innerHTML = err(e); }
 }
