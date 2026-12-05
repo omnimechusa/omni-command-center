@@ -127,7 +127,7 @@ X.fieldDone1204=async d=>{await dbUpdate('cc','field-actions',d.id,{status:'done
 X.fieldDraft1204=async d=>{
   const msg=fieldRows1204.get(d.id)?.mail, comment=$('#field-reply-1204').value.trim();
   if(!msg?.id||!comment)return toast('Enter a reply and make sure the source email is available.');
-  await gw('/me/messages/'+encodeURIComponent(msg.id)+'/createReply',{method:'POST',body:{comment}},['Mail.ReadWrite'],'Creating Outlook draft');
+  await newSignedReply(msg.id, 'reply', comment, ['Mail.ReadWrite']);
   $('#sheet').hidden=true;toast('Draft saved in Outlook.');
 };
 
@@ -191,7 +191,7 @@ V.marketing_leads=async()=>{
       source1204(m.webLink)+'</div></article>';
   }).join('')||'<div class="empty">No recent web leads.</div>');
 };
-X.leadDraft1204=async d=>{await gw('/me/messages/'+encodeURIComponent(d.id)+'/createReply',{method:'POST'},['Mail.ReadWrite'],'Creating Outlook draft');toast('Draft saved in Outlook.');};
+X.leadDraft1204=async d=>{await newSignedReply(d.id, 'reply', '', ['Mail.ReadWrite']);toast('Draft saved in Outlook.');};
 
 const wrapView1204=VD.wrap;
 const wrapStamp1204=()=>data('wrapStamp',()=>g(spItem(ROOT+'/wrapup/wrapup.html')+'?$select=lastModifiedDateTime'),10);
@@ -305,16 +305,24 @@ bgBadges=async function(){
   paintNav();
 };
 const navPaint1204=paintNav;
+const infoBadgeKeys = new Set(['command_inbox','command_drafts']);
+new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--cc-tabs-height',
+  entry.target.offsetHeight + 'px')).observe(document.getElementById('top'));
 paintNav=function(){
   navPaint1204();
   for(const button of document.querySelectorAll('#tabs button')){
     const tab=button.dataset.tab;
+    const badges=Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act');
     const sum=tab==='construction'?(BADGE.construction_act||0)+(BADGE.construction_leadtime||0):
       tab==='sales'?BADGE.sales_act||0:tab==='marketing'?BADGE.marketing_systems||0:
-      Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act').reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
-    let badge=button.querySelector('.n');
-    if(sum){if(!badge){badge=document.createElement('b');badge.className='n';button.append(badge);}badge.textContent=sum;}
-    else badge?.remove();
+      badges.reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
+    const waits=tab==='command'?badges.some(([key,value])=>value>0&&!infoBadgeKeys.has(key)):sum>0;
+    window.CCPresentation.badge(button,sum,waits);
+  }
+  for(const button of document.querySelectorAll('#sub button')){
+    const key=cur.tab+'_'+button.dataset.s;
+    const value=cur.tab==='tools' ? (button.dataset.s==='permits' ? BADGE.construction_permitdesk : 0) : BADGE[key];
+    window.CCPresentation.badge(button,value,!infoBadgeKeys.has(key));
   }
 };
 setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);
