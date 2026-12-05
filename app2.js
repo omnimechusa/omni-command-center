@@ -70,6 +70,7 @@ X.todo = async d => { await todoAdd(d.t, d.due); return 'handled'; };
 /* The queue runner starts a new chat in the item's project for kind "newchat" and sends into the chat for items that carry a chat id.
    Anything else it parks as "needs you", so work requests with no chat go in as newchat (the board's original kind is kept in "was"). */
 async function qAdd(kind, ref, title, text, extra) { const e = Object.assign({}, extra || {}); const pn = PALIAS[e.proj] || e.proj; if (pn) { e.proj = pn; e.project = pn; e.projectId = PROJ[pn] || ''; }
+  if (isTomMailbox() && /^(email|reply)$/.test(kind)) text = (text || '') + '\n\nIf drafting mail as Tom, use the shared HTML signature in boards/cc/sig.json or the exact boards/cc/SIG-BLOCK.html fallback. Keep the sign-off in the signature.';
   if (!e.chat && /^(fix|email|buildops|ask|reply|approve|reject|done|seat)$/.test(kind)) { e.was = kind; kind = 'newchat'; if (!e.projectId) { e.project = 'Org Instructions'; e.projectId = PROJ['Org Instructions']; } }
   await queueAdd(Object.assign({kind, ref, title, text: text || ''}, e)); toast("Sent to Claude's queue"); return true; }
 X.ask = async d => { await qAdd(d.kind || 'fix', (d.ref || 'ph') + '_' + Date.now(), d.title || 'Follow-up', d.q, {proj: d.proj}); return 'handled'; };
