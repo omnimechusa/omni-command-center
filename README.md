@@ -40,3 +40,11 @@ The phone screens use SharePoint boards/leadtime/items.json and alerts.json. The
 Business days are Monday through Friday. A requested item needs both a needed-by date and lead days to compute its order-by date. Edits to Order by set a manual override. Use the row's calculated-date button to restore automatic calculation.
 
 lib/leadtime.js is the shared module. lib/leadtime-desktop.js connects it to the desktop Command Center. To rebuild the desktop add-on on Tom's PC, concatenate the two files in that order into the synced boards/cc/code/addons/leadtime.txt. Keep followups.txt as the existing loader. Tom's PC runner is C:\OmniAgent\leadtime\leadtime.py.
+
+## Shared Command Center visuals and Outlook signature
+
+The desktop Tools and UI add-ons apply the shared presentation. The phone uses round4.css and lib/presentation.js. The Tools catalog lives in SharePoint at boards/cc/tools/catalog.json. lib/tool-catalog.js is the phone’s offline copy.
+
+The signed-in Tom account checks the latest Sent Items message via delegated Microsoft Graph. Only the signature div is cached in SharePoint at boards/cc/sig.json. The exact approved HTML fallback is boards/cc/SIG-BLOCK.html and stays in SharePoint. Tom’s PC also refreshes the cache from Outlook at 5:30 AM via the Omni CC signature refresh scheduled task. The phone, desktop Review Emails view and the Bid Board follow-up worker use the same signature extractor.
+
+The public review landing page lives at review/. The GitHub Pages production route publishes from main.
