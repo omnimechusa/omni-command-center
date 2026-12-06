@@ -862,7 +862,7 @@ async function saveLeadTime(id, action) {
 const leadUI = leadTimes.bind(view, {save: saveLeadTime, render, toast});
 async function renderLeadTimes(boardName) {
   const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
-  return staleNote(items) + leadTimes.render(items, alerts, {...leadUI.options(), board: boardName});
+  return staleNote(items) + leadTimes.render(items, alerts, {...leadUI.options(boardName), board: boardName});
 }
 V.construction_leadtime = () => renderLeadTimes('construction');
 V.service_leadtime = () => renderLeadTimes('service');
@@ -881,18 +881,18 @@ function leadCommandCard(count) {
 }
 function captureLeadLink() {
   const route = new URLSearchParams(location.hash.slice(1));
-  const id = route.get('leadtime');
-  if (!id) return;
-  sessionStorage.setItem('omni.leadtimeRow', id);
-  sessionStorage.setItem('omni.leadtimeBoard', route.get('board') === 'service' ? 'service' : 'construction');
+  const id = route.get('leadtime') || '';
+  const vendor = route.get('vendor') || '';
+  if (!id && !vendor) return;
+  const boardName = route.get('board') === 'service' ? 'service' : 'construction';
+  sessionStorage.setItem('omni.leadtimeLink', JSON.stringify({id, boardName, vendor}));
 }
 function useLeadLink() {
-  const id = sessionStorage.getItem('omni.leadtimeRow');
-  if (!id) return false;
-  const boardName = sessionStorage.getItem('omni.leadtimeBoard') === 'service' ? 'service' : 'construction';
-  sessionStorage.removeItem('omni.leadtimeRow');
-  sessionStorage.removeItem('omni.leadtimeBoard');
-  leadUI.show(id);
+  const saved = sessionStorage.getItem('omni.leadtimeLink');
+  if (!saved) return false;
+  sessionStorage.removeItem('omni.leadtimeLink');
+  const {id, boardName, vendor} = JSON.parse(saved);
+  leadUI.show(id, boardName, vendor);
   go(boardName, 'leadtime');
   return true;
 }
