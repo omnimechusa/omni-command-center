@@ -107,13 +107,12 @@ def main():
                 name = SEATS[seat]
                 if not os.environ.get(f"OMNI_CC_{name}_ROUTINE_ID") or not os.environ.get(f"OMNI_CC_{name}_ROUTINE_TOKEN"):
                     raise ValueError(f"Missing routine API settings for the {name} seat.")
-                states[seat] = {"attemptedAt":now,"seen":seen}
-                # If the response is lost, respect the cooldown before trying again.
-                save(state_path,states)
-                fire(seat,len(pending))
                 for key,_ in pending:
                     seen[key] = seen.get(key,0) + 1
+                states[seat] = {"attemptedAt":now,"seen":seen}
+                # A lost response may already have started the routine.
                 save(state_path,states)
+                fire(seat,len(pending))
                 print(json.dumps({"seat":seat,"eligible":len(pending),"fired":True}))
             else:
                 print(json.dumps({"seat":seat,"eligible":len(pending),"fired":False}))
