@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omni Command Center</title>
-<meta name="theme-color" content="#101a13">
+<meta name="theme-color" content="#0A110D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,36 +12,36 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="round4.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="round5.css?v=25">
 </head>
-<body>
-<header id="top">
-  <div class="brand"><span class="cc-logo" aria-hidden="true"></span><b>OMNI</b> COMMAND</div>
+<body class="cc-design cc-phone" data-cc-section="command">
+<header id="top" class="cc-brand-header">
+  <div class="brand"><span class="cc-brand-mark" role="img" aria-label="Omni Mechanical"></span><span class="cc-brand-title">Command Center</span></div>
   <div class="topright"><span id="seatbadge" class="seatbadge" onclick="OMNI.go('command','seats')"></span><span id="stamp"></span><button id="refresh" aria-label="Refresh">⟳</button></div>
 </header>
-<nav id="sub"></nav>
-<main id="view"><div class="loading"><span class="cc-logo cc-splash" role="img" aria-label="Omni Mechanical"></span>Loading…</div></main>
-<nav id="tabs">
-  <button data-tab="command"><i>◎</i>Command</button>
-  <button data-tab="wrap"><i>☰</i>Wrap-Up</button>
-  <button data-tab="construction"><i>⚒</i>Construction</button>
-  <button data-tab="sales"><i>✎</i>Sales</button>
-  <button data-tab="finance"><i>$</i>Finance</button>
-  <button data-tab="marketing"><i>✦</i>Marketing</button>
-  <button data-tab="tools"><i>⚙</i>Tools</button>
+<nav id="sub" class="cc-nav" aria-label="Section pages"></nav>
+<main id="view"><div class="loading"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span>Loading…</div></main>
+<nav id="tabs" class="cc-nav" aria-label="Sections">
+  <button data-tab="command" data-cc-section="command"><i>◎</i>Command</button>
+  <button data-tab="wrap" data-cc-section="wrap"><i>☰</i>Wrap-Up</button>
+  <button data-tab="construction" data-cc-section="construction"><i>⚒</i>Construction</button>
+  <button data-tab="sales" data-cc-section="sales"><i>✎</i>Sales</button>
+  <button data-tab="finance" data-cc-section="finance"><i>$</i>Finance</button>
+  <button data-tab="marketing" data-cc-section="marketing"><i>✦</i>Marketing</button>
+  <button data-tab="tools" data-cc-section="tools"><i>⚙</i>Tools</button>
 </nav>
 <div id="sheet" hidden><div class="sheetbox"><button class="close" id="sheetclose">✕</button><div id="sheetbody"></div></div></div>
-<script src="config.js?v=24"></script>
+<script src="config.js?v=25"></script>
 <script src="lib/msal-browser.min.js"></script>
-<script src="lib/leadtime.js?v=24"></script>
-<script src="lib/tool-catalog.js?v=24"></script>
-<script src="lib/signature.js?v=24"></script>
-<script src="lib/presentation.js?v=24"></script>
-<script src="app.js?v=24"></script>
-<script src="app2.js?v=24"></script>
-<script src="app3.js?v=24"></script>
-<script src="app4.js?v=24"></script>
-<script src="app5.js?v=24"></script>
+<script src="lib/leadtime.js?v=25"></script>
+<script src="lib/tool-catalog.js?v=25"></script>
+<script src="lib/signature.js?v=25"></script>
+<script src="lib/presentation.js?v=25"></script>
+<script src="app.js?v=25"></script>
+<script src="app2.js?v=25"></script>
+<script src="app3.js?v=25"></script>
+<script src="app4.js?v=25"></script>
+<script src="app5.js?v=25"></script>
 </body>
 </html>

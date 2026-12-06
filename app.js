@@ -259,6 +259,7 @@ function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route',
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); };
 function paintNav() {
+  document.body.dataset.ccSection = cur.tab;
   const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
   document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === cur.tab); let n = b.querySelector('.n'); const v = tot[b.dataset.tab];
     if (v) { if (!n) { n = document.createElement('b'); n.className = 'n'; b.appendChild(n); } n.textContent = v; } else if (n) n.remove(); });
@@ -863,11 +864,11 @@ async function leadAlertCard() {
   try {
     const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
     const count = leadTimes.alertsFor(leadTimes.rowsFrom(items), alerts || {}).filter(a => a.severity === 'red').length;
-    return leadCommandCard(count);
+    return count ? leadCommandCard(count) : '';
   } catch (_) { return ''; }
 }
 function leadCommandCard(count) {
-  return '<button class="card ' + (count ? 'flag' : '') +
+  return '<button class="card ' + (count ? 'bad' : '') +
     '" onclick="OMNI.go(\'construction\',\'leadtime\')"><b>' + count + '</b> Lead-time alerts</button>';
 }
 function captureLeadLink() {
@@ -1007,7 +1008,7 @@ function sanitize(html) {
 /* ---------------- setup screen + boot ---------------- */
 function setupScreen() {
   const redirect = location.origin + location.pathname;
-  view.innerHTML = `<div class="setup"><span class="cc-logo cc-splash" role="img" aria-label="Omni Mechanical"></span><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
+  view.innerHTML = `<div class="setup"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
   <div class="s">The app signs in with your own Omni login and reads your Outlook, To Do, calendar and the SharePoint board files. It needs one Microsoft app registration (an IT admin step, once for the whole company).</div>
   <ol class="p"><li>entra.microsoft.com → App registrations → New registration</li><li>Name <b>Omni Command Center</b>, "this organizational directory only"</li><li>Redirect URI: platform <b>Single-page application</b>, URL <b>${esc(redirect)}</b></li>
   <li>API permissions → Microsoft Graph → Delegated: ${SCOPES.map(esc).join(', ')} → Grant admin consent</li><li>Copy the <b>Application (client) ID</b> below</li></ol>
@@ -1015,7 +1016,7 @@ function setupScreen() {
   $('#savecid').onclick = () => { const v = $('#cid').value.trim(); if (!/^[0-9a-f-]{36}$/i.test(v)) return toast('That isn\'t a client ID'); store.set('clientId', v); location.reload(); };
 }
 function signInScreen() {
-  view.innerHTML = `<div class="setup center"><span class="cc-logo cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
+  view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
   <p><button class="btn pri big" id="signin">Sign in</button></p></div>`;
   $('#signin').onclick = () => pca.loginRedirect({scopes: SCOPES});
 }

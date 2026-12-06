@@ -43,7 +43,7 @@ lib/leadtime.js is the shared module. lib/leadtime-desktop.js connects it to the
 
 ## Shared Command Center visuals and Outlook signature
 
-The desktop Tools and UI add-ons apply the shared presentation. The phone uses round4.css and lib/presentation.js. The Tools catalog lives in SharePoint at boards/cc/tools/catalog.json. lib/tool-catalog.js is the phone’s offline copy.
+The desktop Tools and UI add-ons apply the shared presentation. The phone uses round5.css and lib/presentation.js, mirrored from boards/cc/code/design in SharePoint. The Tools catalog lives in SharePoint at boards/cc/tools/catalog.json. lib/tool-catalog.js is the phone’s offline copy.
 
 The signed-in Tom account checks the latest Sent Items message via delegated Microsoft Graph. Only the signature div is cached in SharePoint at boards/cc/sig.json. The exact approved HTML fallback is boards/cc/SIG-BLOCK.html and stays in SharePoint. Tom’s PC also refreshes the cache from Outlook at 5:30 AM via the Omni CC signature refresh scheduled task. The phone, desktop Review Emails view and the Bid Board follow-up worker use the same signature extractor.
 
