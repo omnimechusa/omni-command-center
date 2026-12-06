@@ -284,12 +284,19 @@ const mailAvgKpis = ms => {
   return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today (so far)')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/weekday \u00b7 last 7 days \u00b7 ' + sub(ms.a7))}${kpi(a(ms.a30), 'Emails/weekday \u00b7 last 30 days \u00b7 ' + sub(ms.a30))}</div>`;
 };
 
-L.chats = () => data('chats', async () => { let chats = [], last = {}, meta = null, names = {};
-  try { names = (await spJSON(board('cc/chatnames.json'))).names || {}; } catch (_) {}
-  try { meta = await spJSON(board('cc/chats-meta.json')); } catch (_) {}
-  { try { chats = await spJSON(board('cc/chats.json')); } catch (_) {} try { last = await spJSON(board('cc/lastreplies.json')); } catch (_) {} }
-  (Array.isArray(chats) ? chats : []).forEach(c => { names[c[0]] = {n: c[1], p: c[2]}; });
-  return {chats: chatHygiene(Array.isArray(chats) ? chats : []), last: last || {}, meta, names}; }, 10);
+L.chats = () => data('chats', async () => {
+  const [nameData, meta, chats, last] = await Promise.all([
+    spJSON(board('cc/chatnames.json')).catch(() => null),
+    spJSON(board('cc/chats-meta.json'), 'no-store').catch(() => null),
+    spJSON(board('cc/chats.json'), 'no-store').catch(() => null),
+    spJSON(board('cc/lastreplies.json')).catch(() => null)
+  ]);
+  if (!Array.isArray(chats) && !meta) throw new Error('Chat sources unavailable');
+  const names = nameData?.names || {};
+  const rows = Array.isArray(chats) ? chats : [];
+  rows.forEach(c => { names[c[0]] = {n:c[1], p:c[2]}; });
+  return {chats:chatHygiene(rows),last:last || {},meta,names};
+}, 2);
 /* CHAT HYGIENE (ORG-044, Tom 12/2 "the work tab isn't cleaning things that get finished ... Personal has duplicate cards, only one account or chat should be active per thing"):
    one card per chat name (the newest copy wins, so a chat carried from engineering@ to tcm@ shows once), and nothing idle 14+ days. */
 const CHAT_MAX_DAYS = 14;
@@ -301,11 +308,13 @@ function chatHygiene(rows) { const cut = Date.now() - CHAT_MAX_DAYS * 864e5, see
 const chatTimestamp1204 = value => Date.parse(String(value || '').length === 16 ? value + 'Z' : value);
 const chatWithin1204 = (value, hours) => { const age = Date.now() - chatTimestamp1204(value); return age >= 0 && age < hours * 36e5; };
 const staleChatBanner = ch => {
+  const refresh = CCFreshness.chat(ch?.meta);
   const seats = ch?.meta?.seatUpdatedAt || {};
-  const stale = ['tcm@','engineering@'].filter(seat=>!chatWithin1204(seats[seat],6));
-  const available=Object.keys(seats).join(' + ')||'seat sources unavailable';
-  return '<div class="s">Chats as of '+esc(ch?.meta?.updated?dfmt(ch.meta.updated,{hour:'numeric',minute:'2-digit'}):'unavailable')+' ? '+esc(available)+'</div>'+
-    (stale.length?'<div class="card bad"><div class="t">Chat refresh stale</div><div class="s">'+stale.map(seat=>esc(seat)+' ? '+(seats[seat]?esc(dts(seats[seat])):'no seat export')).join('<br>')+'</div></div>':'');
+  const stale = ['tcm@','engineering@'].map(seat => [seat,CCFreshness.describe(seats[seat])])
+    .filter(([,health]) => health.state !== 'fresh');
+  return '<div class="cc-source-status" data-cc-freshness="' + refresh.state + '">Chats updated ' + esc(refresh.text) + '</div>' +
+    (stale.length ? '<div class="cc-source-status" data-cc-freshness="stale">' +
+       stale.map(([seat,health]) => esc(seat + ' · ' + health.text)).join('<br>') + '</div>' : '');
 };
 /* PERSONAL (ORG-034, Tom 11/29 6:33 PM "give me a personal tab for personal claude work in command and lets keep those chats going there"):
    personal chats live in the Personal Command project; they show on Command > Personal, never on Work. */
