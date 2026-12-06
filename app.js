@@ -249,6 +249,7 @@ const TABS = {
   command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['personal', 'Personal'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
   wrap: [['myweek', 'My week']],
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
+  service: [['leadtime', 'Lead Times']],
   sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['bidboard', 'Bid Board']],
   finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
   tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
@@ -859,16 +860,18 @@ async function saveLeadTime(id, action) {
 }
 
 const leadUI = leadTimes.bind(view, {save: saveLeadTime, render, toast});
-V.construction_leadtime = async () => {
+async function renderLeadTimes(boardName) {
   const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
-  return staleNote(items) + leadTimes.render(items, alerts, leadUI.options());
-};
-W.construction_leadtime = () => requestAnimationFrame(() => leadUI.scroll());
+  return staleNote(items) + leadTimes.render(items, alerts, {...leadUI.options(), board: boardName});
+}
+V.construction_leadtime = () => renderLeadTimes('construction');
+V.service_leadtime = () => renderLeadTimes('service');
+W.construction_leadtime = W.service_leadtime = () => requestAnimationFrame(() => leadUI.scroll());
 
 async function leadAlertCard() {
   try {
     const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
-    const count = leadTimes.alertsFor(leadTimes.rowsFrom(items), alerts || {}).filter(a => a.severity === 'red').length;
+    const count = leadTimes.alertsFor(leadTimes.rowsFrom(items, 'construction'), alerts || {}).filter(a => a.severity === 'red').length;
     return count ? leadCommandCard(count) : '';
   } catch (_) { return ''; }
 }
@@ -877,16 +880,20 @@ function leadCommandCard(count) {
     '" onclick="OMNI.go(\'construction\',\'leadtime\')"><b>' + count + '</b> Lead-time alerts</button>';
 }
 function captureLeadLink() {
-  const match = location.hash.match(/^#leadtime=(.+)$/);
-  if (!match) return;
-  try { sessionStorage.setItem('omni.leadtimeRow', decodeURIComponent(match[1])); } catch (_) {}
+  const route = new URLSearchParams(location.hash.slice(1));
+  const id = route.get('leadtime');
+  if (!id) return;
+  sessionStorage.setItem('omni.leadtimeRow', id);
+  sessionStorage.setItem('omni.leadtimeBoard', route.get('board') === 'service' ? 'service' : 'construction');
 }
 function useLeadLink() {
   const id = sessionStorage.getItem('omni.leadtimeRow');
   if (!id) return false;
+  const boardName = sessionStorage.getItem('omni.leadtimeBoard') === 'service' ? 'service' : 'construction';
   sessionStorage.removeItem('omni.leadtimeRow');
+  sessionStorage.removeItem('omni.leadtimeBoard');
   leadUI.show(id);
-  go('construction', 'leadtime');
+  go(boardName, 'leadtime');
   return true;
 }
 window.addEventListener('hashchange', () => { captureLeadLink(); if (account || DEMO) useLeadLink(); });

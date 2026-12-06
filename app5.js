@@ -280,7 +280,9 @@ async function constructionBadge1204(){
     ...jobs.filter(j=>j.flags.length).map(j=>'job_'+j.key)];
   BADGE.construction_act=ids.filter(id=>!isSunk(id)).length;
   const [lead, alerts]=await Promise.all([L.lead(),L.leadAlerts().catch(()=>null)]);
-  BADGE.construction_leadtime=leadTimes.alertsFor(leadTimes.rowsFrom(lead),alerts||{}).filter(a=>a.severity==='red').length;
+  for (const boardName of ['construction', 'service']) {
+    BADGE[boardName+'_leadtime']=leadTimes.alertsFor(leadTimes.rowsFrom(lead, boardName),alerts||{}).filter(a=>a.severity==='red').length;
+  }
 }
 bgBadges=async function(){
   await badgesOld1204();
