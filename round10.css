@@ -1,0 +1,49 @@
+/* Round 10 (Tom 12/6/26 1:20-1:25 AM): fix the weird renders, bring back the spinning blue refresh and the brighter color,
+   room for 10 master tabs, Today at-a-glance rows. Loads last. */
+:root{--r10-blue:#2f7fd6;--r10-blue2:#225f9e;--r10-sky:#5aa6f0}
+[data-cc-section="service"]{--cc-accent:#3FDDC0;--cc-heading:var(--cc-accent)}
+[data-cc-section="bonus"]{--cc-accent:#FF7AD9;--cc-heading:var(--cc-accent)}
+
+/* the cool spinning blue refresh */
+body.cc-design #refresh,body.cc-phone #refresh{width:40px;height:40px;flex:0 0 40px;border-radius:10px;color:#fff;font-size:19px;font-weight:800;
+  background:linear-gradient(160deg,var(--r10-sky),var(--r10-blue) 55%,var(--r10-blue2));border:1px solid #7dbaf5;
+  box-shadow:0 0 0 1px rgba(90,166,240,.25),0 6px 18px -6px rgba(47,127,214,.9);opacity:1}
+body.cc-design #refresh:active{transform:scale(.94)}
+body.cc-design #refresh.spin,body.cc-phone #refresh.spin{animation:r10spin .9s linear infinite;opacity:1}
+@keyframes r10spin{to{transform:rotate(360deg)}}
+
+/* icons sit in the corner; they never push the number onto its own line */
+body.cc-design #view :is(.kpi,.cc-card)[data-cc-kind]{position:relative}
+body.cc-design.cc-phone #view :is(.kpi,.cc-card)[data-cc-kind]:not(.cc-watermarked)::before{position:absolute;top:10px;inset-inline-end:10px;float:none;margin:0;opacity:.9}
+body.cc-design.cc-phone #view .kpi[data-cc-kind]{padding-inline-end:34px}
+/* no black box behind red numbers; numbers never break apart (the "-" stayed on its own line) */
+body.cc-design.cc-phone #view .cc-card :is(.v,b)[data-cc-number=bad]{background:transparent;padding-inline:0}
+body.cc-design #view :is(.kpi .v,[data-cc-number],.amt){white-space:nowrap;font-variant-numeric:tabular-nums}
+body.cc-design.cc-phone #view .kpi .v{font-size:clamp(20px,7.2vw,34px);line-height:1.1;overflow:hidden;text-overflow:ellipsis}
+
+/* bottom bar: 10 master tabs, scrolls sideways on a phone, labels never clipped */
+@media (max-width:1100px){
+  body.cc-phone nav#tabs{display:flex;grid-template-columns:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:2px;justify-content:flex-start}
+  body.cc-phone nav#tabs::-webkit-scrollbar{display:none}
+  body.cc-phone nav#tabs button{flex:0 0 auto;min-width:68px;padding:6px 6px 4px;font-size:11px;letter-spacing:0;white-space:nowrap}
+  body.cc-phone nav#tabs button i{font-size:19px}
+}
+body.cc-phone nav#tabs button[data-tab]{color:#eaf6ee}
+body.cc-phone nav#tabs button[data-tab] i{color:var(--cc-accent,#39ff14);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc-accent,#39ff14) 55%,transparent))}
+
+/* Today at a glance */
+.tiles6{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.tile6{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cc-accent) 70%,transparent);
+  background:color-mix(in srgb,var(--cc-accent) 14%,#14251C);color:#fff;font:600 13px/1.2 Inter,system-ui;cursor:pointer}
+.tile6 b{color:var(--cc-accent);font-size:17px}
+button.card.glance6{display:block;width:100%;text-align:start;cursor:pointer;border-inline-start:4px solid var(--cc-accent)!important}
+button.card.glance6 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.sec6{font:800 11px/1 Inter,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--cc-accent)}
+.when6{font:700 12px/1 Inter,system-ui;padding:4px 8px;border-radius:999px;background:#23392b;color:#dfeee4;white-space:nowrap}
+.when6.bad{background:#FF3131;color:#fff}.when6.flag{background:#FFB020;color:#111}.when6.hot{background:#39FF14;color:#0b1a10}
+.why6{color:#d6e6db!important}
+.kpipick6{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.kpipick6 .btn{font-size:12px;padding:6px 10px}
+#view .ccpage{display:block;margin:4px -4px 0;border-radius:12px;overflow:hidden}
+label.kpipick6{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--cc-accent)}
+label.kpipick6 select{flex:1;min-height:44px;font-size:16px}

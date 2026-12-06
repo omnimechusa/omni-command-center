@@ -215,7 +215,7 @@ V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed(
 async function bankCash(q) {
   const r = await L.apReport().catch(() => null);
   const book = (q?.cash || []).filter(a => !/undeposited|payments to deposit/i.test(a.name || ''));
-  return {v:r?.wafd ?? null,l:'WaFd total'+(r?.rd?' ? '+dayS(r.rd):''),accounts:r?.accounts||[],book,bookAsOf:q?.asOf};
+  return {v:r?.wafd ?? null,l:'WaFd total'+(r?.rd?' · '+dayS(r.rd):''),accounts:r?.accounts||[],book,bookAsOf:q?.asOf};
 }
 const apDate = value => {
   const m=String(value||'').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);

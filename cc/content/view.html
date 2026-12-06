@@ -1,0 +1,40 @@
+<!-- Command Center · Content Queue (queue, site health, systems) · markup. This board's own file: edit here. -->
+<header class="top"><div class="wrap">
+  <h1>Omni <span>Content</span> Queue</h1>
+  <div class="tally" id="tally"></div>
+  <div class="spacer"></div>
+  <label class="sr" for="week" hidden>Week</label>
+  <select id="week" class="weeksel" aria-label="Week"></select>
+  <nav class="tabs" role="tablist" aria-label="Board sections"><button class="tab" type="button" role="tab" data-tab="queue" aria-selected="true">Content queue <span class="tbadge" id="queueBadge" hidden></span></button><button class="tab" type="button" role="tab" data-tab="health" aria-selected="false">Site health <span class="tbadge" id="healthBadge" hidden></span></button><button class="tab" type="button" role="tab" data-tab="sys" aria-selected="false">Systems <span class="tbadge" id="sysBadge" hidden></span></button></nav>
+</div></header>
+
+<div class="wrap"><main id="healthView" hidden>
+  <section class="logins" id="logins" aria-labelledby="loginsH"></section>
+  <p class="intro">Every weekday around 3:30 PM Claude runs the full site check (crawl, links, speed, Search Console, GA4, Bing/AI citations, leads, listings, social), fixes what's safe, and scouts blogs, socials, industry and web news for things we should add or update. Results land here. Approve or skip each idea; the next run reads your calls and notes.</p>
+  <div id="healthBody"><div class="empty">Loading site checks…</div></div>
+</main></div>
+
+<div class="wrap"><main id="sysView" hidden>
+  <p class="intro">Each card says where a workflow runs today and where it should run instead. Approve the ones you want done; the "work approved cards" task (11:45 AM and 3:45 PM weekdays) builds them, and the Monday review adds new ones.</p>
+  <div class="sr-lastrun" id="srLastrun">Last review: loading…</div>
+  <div class="sr-counts" id="srCounts" role="group" aria-label="Filter by status"></div>
+  <div id="srState" class="sr-notice">Loading findings…</div>
+  <div class="sr-list" id="srList"></div>
+</main></div>
+
+<div class="wrap"><main id="queueView">
+  <p class="intro">Every post Claude drafts lands here first, in full, with every photo. Nothing goes out until you approve it. Approve, ask for changes, or skip each one. Every evening at 7, Claude reads your notes and answers, fixes anything you sent back and schedules everything you approved. Edits you make here are what gets posted. Posts about real jobs carry a red REAL JOB banner: check those extra carefully.</p>
+  <section class="qs" id="qs" hidden></section>
+  <section class="inbox" id="inbox" hidden></section>
+  <section class="brief" id="brief" hidden></section>
+  <div class="bar" id="filters"></div>
+  <div class="bar">
+    <button class="btn go" id="approveAll" type="button">Approve all pending this week</button>
+    <button class="btn" id="approveAllYes" type="button" hidden>Yes, approve them</button>
+    <button class="btn" id="approveAllNo" type="button" hidden>Cancel</button>
+    <span class="ro" id="roNote" hidden>View only. Ask Tom for edit access to approve posts.</span>
+  </div>
+  <div class="list" id="list"><div class="empty">Loading the queue…</div></div>
+  <section class="plan" id="plan" hidden></section>
+</main></div>
+<div class="toast" id="toast" hidden></div>

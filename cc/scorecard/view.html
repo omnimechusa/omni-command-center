@@ -1,0 +1,191 @@
+<!-- Command Center · Department Scorecard · markup. This board's own file: edit here. -->
+<div class="osc">
+  <header id="top" class="hero">
+    <div class="brand"><i></i>Omni Mechanical</div>
+    <h1>Department Scorecard</h1>
+    <div class="bar sc-only">
+      <label for="period">Period</label>
+      <select class="pick" id="period" aria-label="Period">
+        <option value="this_week">This week</option>
+        <option value="this_month">This month</option>
+        <option value="last_month">Last month</option>
+        <option value="this_quarter">This quarter</option>
+        <option value="last_quarter">Last quarter</option>
+        <option value="ytd">This year to date</option>
+        <option value="last_12">Last 12 months</option>
+        <option value="last_year">Last year</option>
+        <option value="all">All time (since Jan 2025)</option>
+      </select>
+      <span class="range" data-draw="prange" data-source="summary">—</span>
+    </div>
+    <p class="lede sc-only">All four departments together: <b data-draw="val" data-source="totals" data-field="revenue" data-base="" data-fmt="$0">—</b> in revenue on <b data-draw="val" data-source="totals" data-field="field_hours" data-base="" data-fmt="h0">—</b> field hours, and <b data-draw="val" data-source="totals" data-field="efficiency_pct" data-base="" data-fmt="%">—</b> of those hours were budgeted or billed.</p>
+    <div class="bar sc-only" id="exports">
+      <a class="btn" data-save="Omni_Department_Scorecard.xlsx" href="/_blob/8dc82d00625646a743f28d003d46caa6">Download Excel</a>
+      <a class="btn alt" data-save="Omni_Department_Scorecard_YTD.pdf" href="/_blob/5ad96f3198370e756f6c3f053bafe200">Download PDF</a>
+      <span class="muted">Rebuilt every morning from BuildOps. Excel has every period; the PDF is this year to date.</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Dashboard pages">
+    <button class="tab" type="button" role="tab" id="tab-scorecard" data-tab="scorecard" aria-selected="true">Department Scorecard</button>
+    <button class="tab" type="button" role="tab" id="tab-payment-cost" data-tab="payment-cost" aria-selected="false">Payment Cost Mix</button>
+  </nav>
+
+  <section id="departments" data-tab-page="scorecard">
+    <h2>Departments</h2>
+    <div class="cards">
+      <article class="card" id="card-commercial-service">
+        <h3>Commercial Service</h3>
+        <div class="eff"><span class="big" data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Commercial Service&amp;part=Total" data-fmt="%">—</span><span class="muted">efficiency</span></div>
+        <div class="meter" data-draw="meter" data-source="summary" data-base="department=Commercial Service&amp;part=Total"></div>
+        <dl><dt>Revenue</dt><dd data-draw="val" data-source="summary" data-field="revenue" data-base="department=Commercial Service&amp;part=Total" data-fmt="$0">—</dd><dt>Avg job</dt><dd data-draw="val" data-source="summary" data-field="avg_job_price" data-base="department=Commercial Service&amp;part=Total" data-fmt="$0">—</dd><dt>Field hours</dt><dd data-draw="val" data-source="summary" data-field="field_hours" data-base="department=Commercial Service&amp;part=Total" data-fmt="h0">—</dd><dt>Budgeted / billed hours</dt><dd data-draw="val" data-source="summary" data-field="billed_hours" data-base="department=Commercial Service&amp;part=Total" data-fmt="h0">—</dd><dt>Non-billed hours</dt><dd data-draw="val" data-source="summary" data-field="nonbilled_hours" data-base="department=Commercial Service&amp;part=Total" data-fmt="h0">—</dd></dl>
+        <div class="split"><span class="muted">Part</span><span class="muted">Revenue</span><span class="muted">Efficiency</span><b>Agreements</b><span data-draw="val" data-source="summary" data-field="revenue" data-base="department=Commercial Service&amp;part=Agreements" data-fmt="$0">—</span><span data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Commercial Service&amp;part=Agreements" data-fmt="%">—</span><b>Repairs</b><span data-draw="val" data-source="summary" data-field="revenue" data-base="department=Commercial Service&amp;part=Repairs" data-fmt="$0">—</span><span data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Commercial Service&amp;part=Repairs" data-fmt="%">—</span></div>
+      </article>
+      <article class="card" id="card-residential-service">
+        <h3>Residential Service</h3>
+        <div class="eff"><span class="big" data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Residential Service&amp;part=Total" data-fmt="%">—</span><span class="muted">efficiency</span></div>
+        <div class="meter" data-draw="meter" data-source="summary" data-base="department=Residential Service&amp;part=Total"></div>
+        <dl><dt>Revenue</dt><dd data-draw="val" data-source="summary" data-field="revenue" data-base="department=Residential Service&amp;part=Total" data-fmt="$0">—</dd><dt>Avg job</dt><dd data-draw="val" data-source="summary" data-field="avg_job_price" data-base="department=Residential Service&amp;part=Total" data-fmt="$0">—</dd><dt>Field hours</dt><dd data-draw="val" data-source="summary" data-field="field_hours" data-base="department=Residential Service&amp;part=Total" data-fmt="h0">—</dd><dt>Budgeted / billed hours</dt><dd data-draw="val" data-source="summary" data-field="billed_hours" data-base="department=Residential Service&amp;part=Total" data-fmt="h0">—</dd><dt>Non-billed hours</dt><dd data-draw="val" data-source="summary" data-field="nonbilled_hours" data-base="department=Residential Service&amp;part=Total" data-fmt="h0">—</dd></dl>
+        <div class="split"><span class="muted">Part</span><span class="muted">Revenue</span><span class="muted">Efficiency</span><b>Agreements</b><span data-draw="val" data-source="summary" data-field="revenue" data-base="department=Residential Service&amp;part=Agreements" data-fmt="$0">—</span><span data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Residential Service&amp;part=Agreements" data-fmt="%">—</span><b>Repairs</b><span data-draw="val" data-source="summary" data-field="revenue" data-base="department=Residential Service&amp;part=Repairs" data-fmt="$0">—</span><span data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Residential Service&amp;part=Repairs" data-fmt="%">—</span></div>
+      </article>
+      <article class="card" id="card-commercial-construction">
+        <h3>Commercial Construction</h3>
+        <div class="eff"><span class="big" data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Commercial Construction&amp;part=Total" data-fmt="%">—</span><span class="muted">efficiency</span></div>
+        <div class="meter" data-draw="meter" data-source="summary" data-base="department=Commercial Construction&amp;part=Total"></div>
+        <dl><dt>Revenue</dt><dd data-draw="val" data-source="summary" data-field="revenue" data-base="department=Commercial Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Avg project</dt><dd data-draw="val" data-source="summary" data-field="avg_project_price" data-base="department=Commercial Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Avg job</dt><dd data-draw="val" data-source="summary" data-field="avg_job_price" data-base="department=Commercial Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Field hours</dt><dd data-draw="val" data-source="summary" data-field="field_hours" data-base="department=Commercial Construction&amp;part=Total" data-fmt="h0">—</dd><dt>Budgeted / billed hours</dt><dd data-draw="val" data-source="summary" data-field="billed_hours" data-base="department=Commercial Construction&amp;part=Total" data-fmt="h0">—</dd><dt>Non-billed hours</dt><dd data-draw="val" data-source="summary" data-field="nonbilled_hours" data-base="department=Commercial Construction&amp;part=Total" data-fmt="h0">—</dd></dl>
+      </article>
+      <article class="card" id="card-residential-construction">
+        <h3>Residential Construction</h3>
+        <div class="eff"><span class="big" data-draw="val" data-source="summary" data-field="efficiency_pct" data-base="department=Residential Construction&amp;part=Total" data-fmt="%">—</span><span class="muted">efficiency</span></div>
+        <div class="meter" data-draw="meter" data-source="summary" data-base="department=Residential Construction&amp;part=Total"></div>
+        <dl><dt>Revenue</dt><dd data-draw="val" data-source="summary" data-field="revenue" data-base="department=Residential Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Avg project</dt><dd data-draw="val" data-source="summary" data-field="avg_project_price" data-base="department=Residential Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Avg job</dt><dd data-draw="val" data-source="summary" data-field="avg_job_price" data-base="department=Residential Construction&amp;part=Total" data-fmt="$0">—</dd><dt>Field hours</dt><dd data-draw="val" data-source="summary" data-field="field_hours" data-base="department=Residential Construction&amp;part=Total" data-fmt="h0">—</dd><dt>Budgeted / billed hours</dt><dd data-draw="val" data-source="summary" data-field="billed_hours" data-base="department=Residential Construction&amp;part=Total" data-fmt="h0">—</dd><dt>Non-billed hours</dt><dd data-draw="val" data-source="summary" data-field="nonbilled_hours" data-base="department=Residential Construction&amp;part=Total" data-fmt="h0">—</dd></dl>
+      </article>
+    </div>
+  </section>
+
+  <section id="nonbilled" data-tab-page="scorecard">
+    <h2>Where the non-billed hours went — what to improve</h2>
+    <p class="muted">Top: the 3 biggest items in every department. Then department by department, reason by reason: what the BuildOps jobs, timesheets, tech notes and invoices show, and three things to improve it, most important first. Hours follow the period picker; the write-ups are this year to date (11/17).</p>
+    <div class="nbl" data-draw="nb-list" data-source="nonbilled"></div>
+  </section>
+
+  <section id="payment-cost" data-tab-page="payment-cost" hidden>
+    <h2>Payment Cost Mix: what getting paid costs</h2>
+    <div class="bar pexp" id="pay-exports">
+      <a class="btn" data-save="Omni_Payment_Cost_Mix.xlsx" href="/_blob/83ec93727ac386be104e22c9afa381ca">Download Excel</a>
+      <a class="btn alt" data-save="Omni_Payment_Cost_Mix.pdf" href="/_blob/ad8f30930d03edcb87571328adfb18eb">Download PDF</a>
+      <span class="muted">Payment mix only, this year to date. Rebuilt weekly with the data.</span>
+    </div>
+    <p class="muted">Card and ACH processing fees by department, this year to date (the period picker doesn't change this section). Blended on everything = all fees ÷ every dollar collected: add it on top of the margin target when pricing that department's work. Rebuilt weekly from BuildOps payments and Payabli rates.</p>
+    <div class="cards">
+      <article class="card" id="pay-commercial-service"><h3>Commercial Service</h3><div class="eff"><span class="big" data-draw="pm-val" data-source="payrates" data-field="blended_all" data-where="department=Commercial%20Service">—</span><span class="muted">of every dollar</span></div><dl><dt>Paid-method share</dt><dd data-draw="pm-val" data-source="payrates" data-field="paid_share" data-where="department=Commercial%20Service">—</dd><dt>Cost on paid methods</dt><dd data-draw="pm-val" data-source="payrates" data-field="blended_paid" data-where="department=Commercial%20Service">—</dd></dl></article>
+      <article class="card" id="pay-residential-service"><h3>Residential Service</h3><div class="eff"><span class="big" data-draw="pm-val" data-source="payrates" data-field="blended_all" data-where="department=Residential%20Service">—</span><span class="muted">of every dollar</span></div><dl><dt>Paid-method share</dt><dd data-draw="pm-val" data-source="payrates" data-field="paid_share" data-where="department=Residential%20Service">—</dd><dt>Cost on paid methods</dt><dd data-draw="pm-val" data-source="payrates" data-field="blended_paid" data-where="department=Residential%20Service">—</dd></dl></article>
+      <article class="card" id="pay-commercial-construction"><h3>Commercial Construction</h3><div class="eff"><span class="big" data-draw="pm-val" data-source="payrates" data-field="blended_all" data-where="department=Commercial%20Construction">—</span><span class="muted">of every dollar</span></div><dl><dt>Paid-method share</dt><dd data-draw="pm-val" data-source="payrates" data-field="paid_share" data-where="department=Commercial%20Construction">—</dd><dt>Cost on paid methods</dt><dd data-draw="pm-val" data-source="payrates" data-field="blended_paid" data-where="department=Commercial%20Construction">—</dd></dl></article>
+      <article class="card" id="pay-residential-construction"><h3>Residential Construction</h3><div class="eff"><span class="big" data-draw="pm-val" data-source="payrates" data-field="blended_all" data-where="department=Residential%20Construction">—</span><span class="muted">of every dollar</span></div><dl><dt>Paid-method share</dt><dd data-draw="pm-val" data-source="payrates" data-field="paid_share" data-where="department=Residential%20Construction">—</dd><dt>Cost on paid methods</dt><dd data-draw="pm-val" data-source="payrates" data-field="blended_paid" data-where="department=Residential%20Construction">—</dd></dl></article>
+    </div>
+    <div class="tw">
+      <table data-source="payrates" data-row-key="department" aria-label="Payment mix and cost by department">
+        <thead><tr>
+          <th data-field="department">Department</th><th class="n" data-field="collected">Collected</th><th class="n" data-field="card_share">Card share</th><th class="n" data-field="card_cost">Card cost</th><th class="n" data-field="ach_share">ACH share</th><th class="n" data-field="ach_cost">ACH cost</th><th class="n" data-field="free_share">Check / other share</th><th class="n" data-field="paid_share">Paid-method share</th><th class="n" data-field="blended_paid">Blended on paid methods</th><th class="n" data-field="blended_all">Blended on everything</th>
+        </tr></thead>
+        <tbody data-draw="pm-rows"></tbody>
+      </table>
+    </div>
+    <p class="muted">Card = 2.9% + $0.30 per payment and Payabli ACH = 1% capped at $10 (Payabli statements). Bank ACH, checks and cash are free. Department follows the property, same as the cards above. No customer financing yet.</p>
+  </section>
+
+  <section id="summary-table" data-tab-page="scorecard">
+    <h2>Every department side by side</h2>
+    <div class="tw">
+      <table data-source="summary" data-row-key="period,department,part">
+        <thead><tr>
+          <th data-field="department">Department</th><th data-field="part">Part</th>
+          <th class="n" data-field="revenue">Revenue</th><th class="n" data-field="avg_job_price">Avg job</th><th class="n" data-field="avg_project_price">Avg project</th>
+          <th class="n" data-field="field_hours">Field hrs</th><th class="n" data-field="billed_hours">Budgeted / billed hrs</th><th class="n" data-field="nonbilled_hours">Non-billed hrs</th><th class="n" data-field="efficiency_pct">Efficiency</th><th class="n" data-field="excluded_not_billed_yet_hours">Not billed yet (left out)</th>
+        </tr></thead>
+        <tbody data-draw="summary-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="jobs" data-tab-page="scorecard">
+    <details>
+      <summary>Every job and project in the period, with the department it's counted in</summary>
+      <div class="body"><p>"BuildOps dept" is how the record is coded today. "Report dept" is where it belongs by what the property is. Rows marked coded wrong are coded differently in BuildOps.</p></div>
+      <div class="row" style="margin-top:var(--cds-gap-sm)">
+        <select class="dash-select" id="jobs-dept" aria-label="Report department">
+          <option value="">All departments</option>
+          <option value="Commercial Service – Agreements">Commercial Service – Agreements</option>
+          <option value="Commercial Service – Repairs">Commercial Service – Repairs</option>
+          <option value="Residential Service – Agreements">Residential Service – Agreements</option>
+          <option value="Residential Service – Repairs">Residential Service – Repairs</option>
+          <option value="Commercial Construction">Commercial Construction</option>
+          <option value="Residential Construction">Residential Construction</option>
+        </select>
+        <label class="muted"><input type="checkbox" id="jobs-moved"> Only rows coded wrong in BuildOps</label>
+      </div>
+      <div class="tw jobs-wrap">
+        <table data-source="jobs" data-row-key="period,Report dept,Job/Project #">
+          <thead><tr>
+            <th data-field="Report dept">Report dept</th><th data-field="Job/Project #">#</th><th data-field="Name">Name</th><th data-field="Type">Type</th><th data-field="Status">Status</th><th data-field="BuildOps dept">BuildOps dept</th><th data-field="Moved?">Coded wrong</th>
+            <th class="n" data-field="Field hrs">Field hrs</th><th class="n" data-field="Budget hrs">Budget hrs</th><th class="n" data-field="Billed $ (gross)">Billed $</th><th data-field="Billed-hrs method">Counted by</th><th class="n" data-field="Billed hrs">Billed hrs</th><th class="n" data-field="Non-billed hrs">Non-billed hrs</th>
+          </tr></thead>
+          <tbody data-draw="job-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="how" data-tab-page="scorecard">
+    <details>
+      <summary>How these numbers are worked out</summary>
+      <div class="body">
+        <p><b>Period</b> picks the dates. Revenue is invoices issued in the period; field hours are timesheet hours worked in it. A job or project shows up if it had hours or billing in the period, or is still open and the period reaches today. BuildOps history before late 2025 is thin, so last year and all time run low on hours.</p>
+        <p><b>Revenue</b> is every invoice issued in BuildOps in the period, before tax, with retainage added back, and void and draft invoices left out.</p>
+        <p><b>Department</b> follows what the property is. Houses, rentals and townhouses are residential. Apartments and businesses are commercial. Agreement and member work is always service. Projects use the department on the project in BuildOps.</p>
+        <p><b>Field hours</b> are timesheet hours on the department's work. Service counts Dillon Wilhoite and Jack Tacchi. Construction counts everyone on construction work. Office staff are left out. Holiday time logged as regular time goes to the person's home department as non-billed.</p>
+        <p><b>Budgeted / billed hours</b> are the budgeted hours where a job or project has them, capped at hours worked. With no budget, all hours count if billing covers labor at $80 an hour plus materials; otherwise billed dollars minus materials, divided by $80. Warranty, marketing, overhead projects and $0 jobs count as non-billed.</p>
+        <p><b>Left out</b>: open jobs, and finished work that hasn't been invoiced yet. It comes back in once it's billed.</p>
+        <p><b>Efficiency</b> is budgeted or billed hours divided by field hours.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="projects" data-tab-page="scorecard">
+    <h2>Open projects and jobs</h2>
+    <p class="muted">Every project open during the period: hours or billing in it, or still in progress. Budgeted hours are the estimate plus approved change orders from each project's Labor Report; worked hours are all hours since time tracking started in BuildOps. Closed and work-complete projects sit at the bottom and still count in every total above.</p>
+    <div class="legend"><span><i style="background:var(--omni-green)"></i>Budgeted hours</span><span><i style="background:var(--cds-chart-status-critical)"></i>Worked past budget</span></div>
+    <div class="chartbox" data-draw="overrun-chart" data-source="projects" id="overrun-chart"></div>
+    <h3 class="muted" style="margin:var(--cds-gap-md) 0 6px">Open projects</h3>
+    <div class="tw">
+      <table data-source="projects" data-row-key="period,project" id="open-projects">
+        <thead><tr>
+          <th data-field="name">Project</th><th data-field="department">Department</th><th data-field="status">Status</th>
+          <th class="n" data-field="budget_hours">Budgeted hrs</th><th class="n" data-field="lifetime_hours">Worked hrs (all time)</th><th class="n" data-field="over_budget_hours">Over budget</th><th class="n" data-field="pct_of_budget_used">Budget used</th>
+          <th class="n" data-field="field_hours">Field hrs (period)</th><th class="n" data-field="billed_hours">Budgeted / billed hrs (period)</th><th class="n" data-field="billed_to_date">Billed to date</th>
+        </tr></thead>
+        <tbody data-draw="project-rows-open"></tbody>
+      </table>
+    </div>
+    <h3 class="muted" style="margin:var(--cds-gap-md) 0 6px">Open jobs and projects by department (as of today)</h3>
+    <div class="tw">
+      <table data-source="openwork" data-row-key="number" id="open-work">
+        <thead><tr><th>#</th><th>Name</th><th>Type</th><th>Status</th><th class="n">Budget hrs</th><th class="n">Worked hrs</th><th class="n">Over budget</th><th class="n">Billed to date</th></tr></thead>
+        <tbody data-draw="open-work-rows"></tbody>
+      </table>
+    </div>
+    <details id="closed-projects" style="margin-top:var(--cds-gap-md)">
+      <summary>Closed and work-complete projects (<span data-draw="closed-count" data-source="projects">—</span>)</summary>
+      <div class="tw">
+        <table data-source="projects" data-row-key="period,project">
+          <thead><tr>
+          <th data-field="name">Project</th><th data-field="department">Department</th><th data-field="status">Status</th>
+          <th class="n" data-field="budget_hours">Budgeted hrs</th><th class="n" data-field="lifetime_hours">Worked hrs (all time)</th><th class="n" data-field="over_budget_hours">Over budget</th><th class="n" data-field="pct_of_budget_used">Budget used</th>
+          <th class="n" data-field="field_hours">Field hrs (period)</th><th class="n" data-field="billed_hours">Budgeted / billed hrs (period)</th><th class="n" data-field="billed_to_date">Billed to date</th>
+        </tr></thead>
+          <tbody data-draw="project-rows-closed"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div>
