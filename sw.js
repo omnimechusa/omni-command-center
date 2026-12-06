@@ -1,13 +1,13 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v29';
+const SHELL = 'omni-cc-v30';
 const FILES = [
-  'index.html', 'styles.css?v=29', 'round6.css?v=29', 'round9.css?v=29', 'config.js?v=29',
-  'app.js?v=29', 'app2.js?v=29', 'app3.js?v=29', 'app4.js?v=29', 'app5.js?v=29',
-  'lib/tool-catalog.js?v=29', 'lib/signature.js?v=29', 'lib/presentation.js?v=29', 'lib/round9.js?v=29',
-  'lib/freshness.js?v=29', 'lib/leadtime.js?v=29', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=29', 'manifest.webmanifest?v=29',
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png'),
-  'icons/icon-maskable-512.png', 'icons/brand/omni-mark-hd.png',
+  'index.html', 'styles.css?v=30', 'round6.css?v=30', 'round9.css?v=30', 'config.js?v=30',
+  'app.js?v=30', 'app2.js?v=30', 'app3.js?v=30', 'app4.js?v=30', 'app5.js?v=30',
+  'lib/tool-catalog.js?v=30', 'lib/signature.js?v=30', 'lib/presentation.js?v=30', 'lib/round9.js?v=30',
+  'lib/freshness.js?v=30', 'lib/leadtime.js?v=30', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=30', 'manifest.webmanifest?v=30',
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=30'),
+  'icons/icon-maskable-512.png?v=30', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));

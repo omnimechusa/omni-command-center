@@ -29,7 +29,7 @@ body.cc-design.cc-phone #top .cc-brand-mark {
   inline-size: 48px;
   block-size: 48px;
   background-image:url("icons/brand/omni-mark-hd.png");
-  filter: brightness(2.45) saturate(1.07);
+  filter: none;
 }
 body.cc-design.cc-phone #top .brand {gap: 10px}
 body.cc-design.cc-phone nav#tabs {background: #14271D}
