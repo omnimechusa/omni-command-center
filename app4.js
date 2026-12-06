@@ -358,6 +358,7 @@ document.addEventListener('click', ev => { const im = ev.target.closest && ev.ta
 function postCard(p) { const k = 'post_' + p.id, ed = MK.open['ed_' + p.id], rq = MK.open['rq_' + p.id]; const pend = p.status === 'pending' || p.status === 'new';
   return `<div class="card ${pend ? 'flag' : p.status === 'approved' ? 'good' : ''}"><div class="row"><div><div class="t">${esc(p.channel || '')} · ${esc(p.title || p.id)}</div><div class="s">${esc(p.week || '')} · goes out ${esc(dayS(p.date) || '')} ${esc(p.time || '')}${p.pillar ? ' · ' + esc(p.pillar) : ''}${p.format ? ' · ' + esc(p.format) : ''}</div></div><span class="pill ${pend ? 'y' : 'g'}">${pend ? 'Needs your OK' : esc(p.status)}</span></div>
   ${phStrip(p)}
+  ${contentPhotoEditor9(p)}
   ${ed ? `<textarea data-mk="med_${esc(p.id)}" rows="10">${esc(MK.typed['med_' + p.id] != null ? MK.typed['med_' + p.id] : p.body || '')}</textarea>` : `<details class="fold" ${String(p.body || '').length < 500 ? 'open' : ''}><summary>Post text (${String(p.body || '').length} chars)</summary><div class="p">${esc(p.body || '')}</div></details>`}
   ${p.hashtags ? `<div class="s">${esc([].concat(p.hashtags).join(' '))}</div>` : ''}${p.tomNote ? `<div class="p muted"><b>Your last note:</b> ${esc(p.tomNote)}</div>` : ''}
   ${rq ? `<textarea data-mk="mrq_${esc(p.id)}" rows="2" placeholder="What should Claude change?">${esc(MK.typed['mrq_' + p.id] || '')}</textarea>` : ''}
@@ -499,12 +500,12 @@ async function bgBadges() { try { await loadSunk();
 const ASKNOW = {};
 async function askNow(text, title, proj) { text = (text || '').trim(); if (!text) return toast('Type the question first');
   const pn = PALIAS[proj] || proj || 'Org Instructions'; const id = await queueAdd({kind: 'answer', instant: true, title: title || 'Ask Claude now', text, project: pn, projectId: PROJ[pn] || PROJ['Org Instructions']});
-  ASKNOW.id = id; ASKNOW.q = text; ASKNOW.t0 = Date.now(); ASKNOW.a = null; ASKNOW.st = 'new'; toast('Asked. Answer shows here in 1-3 minutes.'); paintAsk(); pollAsk(); return id; }
+  ASKNOW.id = id; ASKNOW.q = text; ASKNOW.t0 = Date.now(); ASKNOW.a = null; ASKNOW.st = 'new'; toast('Saved to the shared Claude queue.'); paintAsk(); pollAsk(); return id; }
 async function pollAsk() { const id = ASKNOW.id; if (!id) return;
   for (let i = 0; i < 60 && ASKNOW.id === id; i++) { await new Promise(r => setTimeout(r, 8000));
     try { const j = await spJSON(board('cc/inbox.json')); mem.queue = {v: j, t: Date.now()}; const it = (j.docs || {})[id] || {}; ASKNOW.st = it.status || 'new'; ASKNOW.a = it.reply || null; ASKNOW.chat = it.newChat || null; paintAsk(); if (/done|error|needs you/i.test(ASKNOW.st)) return; } catch (_) {} } }
 function askBox() { const a = ASKNOW, secs = a.t0 ? Math.round((Date.now() - a.t0) / 1000) : 0;
-  return `<div id="askout">${a.id ? `<div class="card ${a.a ? '' : 'flag'}"><div class="s">You asked: ${esc(a.q)}</div>${a.a ? `<div class="p" style="white-space:pre-wrap">${esc(a.a)}</div>${a.chat ? `<div class="acts"><a class="btn" href="https://claude.ai/chat/${esc(a.chat)}" target="_blank" rel="noopener">Open the follow-up chat</a></div>` : ''}` : `<div class="p muted">${esc(a.st)} · ${secs}s · Claude is working on it (the desktop board on your PC starts it).</div>`}</div>` : ''}</div>`; }
+  return `<div id="askout">${a.id ? `<div class="card ${a.a ? '' : 'flag'}"><div class="s">You asked: ${esc(a.q)}</div>${a.a ? `<div class="p" style="white-space:pre-wrap">${esc(a.a)}</div>${a.chat ? `<div class="acts"><a class="btn" href="https://claude.ai/chat/${esc(a.chat)}" target="_blank" rel="noopener">Open the follow-up chat</a></div>` : ''}` : `<div class="p muted">${esc(a.st)} · ${secs}s · Waiting for Claude?s reply.</div>`}</div>` : ''}</div>`; }
 function paintAsk() { const el = document.getElementById('askout'); if (el) el.outerHTML = askBox(); }
 window.OMNI.askNow = OMNI_X.askNow = () => askNow((document.getElementById('aqtext') || {}).value, 'Ask Claude now', (document.getElementById('aqproj') || {}).value);
 X.asknow = async d => { await askNow(d.q, d.title, d.proj); go('command', 'queue'); };
@@ -525,7 +526,7 @@ const queue1 = V.command_queue;
 V.command_queue = async () => { const h = await queue1();
   return `<h2>Ask Claude now<small>answer right here</small></h2><div class="card"><textarea id="aqtext" rows="3" placeholder="Ask anything: what's past due for Vivmark, when did Dorse say the RTUs ship, what's on my calendar Tuesday..."></textarea>
   <div class="addrow"><select id="aqproj">${PROJECTS.map(p => `<option>${esc(p[0])}</option>`).join('')}</select><button class="btn pri" onclick="OMNI.askNow()">Ask now</button></div>
-  <div class="muted">Claude answers read-only (Outlook, SharePoint, QuickBooks, BuildOps, project docs) and the answer lands here, usually in 1-3 minutes. Anything that needs real work also gets its own chat.</div></div>${askBox()}` + h; };
+  <div class="muted">Claude answers read-only (Outlook, SharePoint, QuickBooks, BuildOps, project docs) and the answer appears here when the runner finishes. Anything that needs real work also gets its own chat.</div></div>${askBox()}` + h; };
 const queue0 = V.command_queue;
 V.command_queue = async () => { const h = await queue0(); try { BADGE.command_queue = docsOf(await L.queue()).filter(i => /needs you/i.test(i.status || '')).length; } catch (_) {} return h; };
 

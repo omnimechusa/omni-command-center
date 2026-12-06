@@ -48,3 +48,12 @@ The desktop Tools and UI add-ons apply the shared presentation. The phone uses r
 The signed-in Tom account checks the latest Sent Items message via delegated Microsoft Graph. Only the signature div is cached in SharePoint at boards/cc/sig.json. The exact approved HTML fallback is boards/cc/SIG-BLOCK.html and stays in SharePoint. Tom’s PC also refreshes the cache from Outlook at 5:30 AM via the Omni CC signature refresh scheduled task. The phone, desktop Review Emails view and the Bid Board follow-up worker use the same signature extractor.
 
 The public review landing page lives at review/. The GitHub Pages production route publishes from main.
+
+
+## Installed desktop app
+
+Open the production Pages URL in Chrome and install **Omni Command Center** from the address bar or Chrome menu. The app uses the same Microsoft sign-in and preserves the same sections on mobile and desktop. At 1101px and above it opens in a wide layout. The install cache contains the current static shell.
+
+The **Queue it** button writes to the signed-in user?s SharePoint access at `boards/cc/inbox.json`. The artifact used Claude Code Remote to wake its runner. The source for the independent Windows bridge is `tools/cc_queue_wake.py`. Run with `--check` for a read-only inbox probe. Once the existing Claude routine has API credentials in the PC?s secure environment, `--once` can be called by Windows Task Scheduler. Configure the active seat?s `OMNI_CC_TCM_ROUTINE_ID` and `OMNI_CC_TCM_ROUTINE_TOKEN` or `OMNI_CC_ENGINEERING_ROUTINE_ID` and `OMNI_CC_ENGINEERING_ROUTINE_TOKEN`. Keep those values off Pages and out of Git. Validate the cloud wake before retiring the old trigger. [Claude routine API](https://platform.claude.com/docs/en/api/claude-code/routines-fire)
+
+[Round 9 screenshots](review/round9/README.md)

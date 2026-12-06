@@ -246,7 +246,7 @@ async function qboFromMail() {
 
 /* ---------------- router ---------------- */
 const TABS = {
-  command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['personal', 'Personal'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
+  command: [['today', 'Today'], ['email', 'Email'], ['work', 'Work'], ['personal', 'Personal'], ['incidents', 'Claude incidents'], ['todo', 'To Do'], ['admin', 'Mgmt To Do'], ['queue', 'Ask Claude'], ['timecards', 'Timecard Exceptions'], ['daily', 'Daily Check-ins'], ['systems', 'Systems Review'], ['inbox', 'Inbox'], ['drafts', 'Drafts'], ['dash', 'Dashboards'], ['seats', 'Seats']],
   wrap: [['myweek', 'My week']],
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
   service: [['leadtime', 'Lead Times']],
@@ -295,6 +295,7 @@ async function render() {
       wire?.();
     }
     window.CCPresentation.present();
+    CCRound9.present(view, cur.tab, sub());
     showRouteSource(cur.tab);
     if (same) window.scrollTo(0, y);
     paintNav();
@@ -658,16 +659,46 @@ async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   try { return await r.json(); } catch (_) { return {}; }
 }
 const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], ['Proposal Engine', ''], ['General HVAC or Other Business Advice', ''], ['Reports & KPIs', ''], ['AI Branding/Online Presence Optimization', ''], ['Construction Weekly Wrap-Up', ''], ['BuildOps Entry & Admin', ''], ['Personal Command', '']];
-async function queueWrite(fn) { /* read-modify-write boards/cc/inbox.json */
-  const path = C.paths.boards + '/cc/inbox.json';
-  let j; try { j = safeJSON(await spText(path)); } catch (_) { j = {docs: {}}; }
-  j.docs = j.docs || {}; fn(j.docs); j.updatedAt = new Date().toISOString();
-  await gw(spItem(path) + '/content', {method: 'PUT', body: JSON.stringify(j)}, WRITE_SCOPES, 'Saving');
-  delete mem.queue;
+async function queueWrite(mutate) {
+  if (DEMO) throw new Error('Queue writes require a signed-in Microsoft account.');
+  const path = board('cc/inbox.json');
+  const tok = await writeToken();
+  const sessionRoot = GRAPH + '/drives/' + C.driveId + '/items/';
+  let itemId;
+  const confirmed = await CCQueue.update({
+    async read() {
+      const meta = await g(spItem(path) + '?$select=id,eTag', {cache:'no-store'});
+      itemId = meta?.id;
+      const document = await spJSON(path, 'no-store');
+      return {version:itemId && meta.eTag, document};
+    },
+    async save(version, document) {
+      const session = await fetch(sessionRoot + encodeURIComponent(itemId) + '/createUploadSession', {
+        method:'POST', headers:{Authorization:'Bearer ' + tok, 'If-Match':version, 'Content-Type':'application/json'},
+        body:JSON.stringify({item:{'@microsoft.graph.conflictBehavior':'replace'}})
+      });
+      if ([409, 412].includes(session.status)) return false;
+      if (!session.ok) throw new Error('SharePoint could not start the queue write (' + session.status + ').');
+      const {uploadUrl} = await session.json();
+      const body = new TextEncoder().encode(JSON.stringify(document));
+      const response = await fetch(uploadUrl, {
+        method:'PUT', headers:{'Content-Range':'bytes 0-' + (body.length - 1) + '/' + body.length}, body
+      });
+      if ([409, 412].includes(response.status)) return false;
+      if (![200, 201].includes(response.status)) throw new Error('SharePoint could not save the queue (' + response.status + ').');
+      return true;
+    },
+    confirm: () => spJSON(path, 'no-store'),
+  }, mutate);
+  mem.queue = {v:confirmed, t:Date.now()};
 }
 async function queueAdd(item) {
-  const id = 'i' + Date.now() + Math.random().toString(36).slice(2, 6); const now = new Date().toISOString();
-  await queueWrite(d => { d[id] = Object.assign({kind: 'ask', ref: '', title: '', text: '', status: 'new', createdAt: now, _at: now, from: 'phone app', seat: SEAT.primary}, item); });
+  const id = 'i' + Date.now() + Math.random().toString(36).slice(2, 8);
+  const now = new Date().toISOString();
+  await queueWrite(docs => {
+    docs[id] = CCQueue.request(item, SEAT.primary, now);
+    return id;
+  });
   return id;
 }
 V.command_queue = async () => {
@@ -681,7 +712,7 @@ V.command_queue = async () => {
     ${i.chat ? `<div class="acts"><a class="btn" href="https://claude.ai/chat/${esc(i.chat)}" target="_blank" rel="noopener">Open chat</a></div>` : ''}</div>`;
   return `<h2>Ask Claude<small>goes to the Command Center queue</small></h2><div class="card"><textarea id="qtext" rows="3" placeholder="What do you need done?"></textarea>
     <div class="addrow"><select id="qproj">${PROJECTS.map(p => `<option>${esc(p[0])}</option>`).join('')}</select><button class="btn pri" onclick="OMNI.ask()">Queue it</button></div>
-    <div class="muted">Claude starts a chat in that project. The desktop board on your PC kicks the queue runner within a few minutes; results show below.</div></div>`
+    <div class="muted">Saves the request to the shared Claude queue for the selected project. Check the status below.</div></div>`
     + (needs.length ? '<h2>Needs you</h2>' + needs.map(card).join('') : '') + '<h2>Recent</h2>' + (items.filter(i => !needs.includes(i)).slice(0, 40).map(card).join('') || '<div class="empty">Queue is empty.</div>');
 };
 V.command_drafts = async () => {
@@ -940,13 +971,18 @@ V.command_admin = async () => {
   const open = items.filter(x => !done(x)), od = open.filter(x => x.DueDate && x.DueDate.slice(0, 10) < t);
   const pr = {Critical: 0, High: 1, Normal: 2, Low: 3};
   let h = `<h2>Management To Do's<small>Joyce's list</small></h2><div class="kpis">${kpi(open.length, 'Open')}${kpi(od.length, 'Overdue', od.length ? 'bad' : '')}${kpi(open.filter(x => x.Priority === 'Critical').length, 'Critical', 'hot')}${kpi(open.filter(x => x.Status === 'Blocked').length, 'Blocked')}</div>`;
-  h += `<div class="seg">${[['open', 'Open'], ['mine', 'Mine'], ['done', 'Done'], ['add', '+ Add']].map(([k, n]) => `<button class="${f === k ? 'on' : ''}" onclick="OMNI.mgmtView('${k}')">${n}</button>`).join('')}<a class="btn" style="margin-left:auto" href="${MGMT.web}" target="_blank" rel="noopener">Open list</a></div>`;
+  h += `<div class="seg">${[['open', 'Open'], ['mine', 'Mine'], ['critical', 'Critical / High'], ['late', 'Past due'], ['done', 'Done'], ['add', '+ Add']].map(([k, n]) => `<button class="${f === k ? 'on' : ''}" onclick="OMNI.mgmtView('${k}')">${n}</button>`).join('')}<a class="btn" style="margin-left:auto" href="${MGMT.web}" target="_blank" rel="noopener">Open list</a></div>`;
   if (f === 'add') return h + `<div class="card"><div class="form"><label>Task<input id="mT"></label><label>Priority<select id="mP"><option>Normal</option><option>High</option><option>Critical</option><option>Low</option></select></label><label>Due<input id="mD" type="date" value="${t}"></label><label>Description<input id="mN"></label></div><div class="acts"><button class="btn pri" onclick="OMNI.mgmtAdd()">Add</button></div></div>`;
-  const me = (store.get('me', {}) || {}).displayName || 'Tom';
-  const show = (f === 'done' ? items.filter(done) : f === 'mine' ? open.filter(x => /tom|thomas/i.test(x._who)) : open)
+  const me = (store.get('me', {}) || {}).displayName || account?.name || '';
+  const given = me.toLowerCase().split(/\s+/)[0];
+  const show = (f === 'done' ? items.filter(done) : f === 'mine' ? open.filter(x =>
+    given && (String(x._who).toLowerCase().includes(given) || /^(tom|thomas)$/.test(given) && /\btom(?:as|homas)?\b/i.test(x._who))) :
+    f === 'critical' ? open.filter(x => /^(Critical|High)$/.test(x.Priority)) : f === 'late' ? od : open)
     .sort((a, b) => f === 'done' ? String(b.Modified).localeCompare(String(a.Modified)) : ((pr[a.Priority] ?? 2) - (pr[b.Priority] ?? 2)) || String(a.DueDate || '9').localeCompare(String(b.DueDate || '9'))).slice(0, f === 'done' ? 25 : 200);
   h += show.map(x => { const due = x.DueDate ? x.DueDate.slice(0, 10) : ''; const cls = done(x) ? '' : due && due < t ? 'bad' : x.Priority === 'Critical' ? 'flag' : '';
-    return `<div class="card ${cls} todo">${done(x) ? '' : `<button class="check" aria-label="Done" onclick="OMNI.mgmtDone(this,'${x._id}')"></button>`}<div class="grow"><div class="t">${esc(x.Title)}</div><div class="s">${esc(x.Status || '')} · ${esc(x.Priority || 'Normal')}${x._who ? ' · ' + esc(x._who) : ''}${due ? ' · due ' + esc(day(due + 'T12:00:00Z')) : ''}</div>${x.Description ? `<div class="p muted">${esc(String(x.Description).replace(/<[^>]+>/g, ' ').trim().slice(0, 240))}</div>` : ''}</div></div>`; }).join('') || '<div class="empty">All clear.</div>';
+    return `<div class="card ${cls} todo">${done(x) ? '' : `<button class="check" aria-label="Done" onclick="OMNI.mgmtDone(this,'${x._id}')"></button>`}<div class="grow"><div class="t">${esc(x.Title)}</div><div class="s">${esc(x.Status || '')} · ${esc(x.Priority || 'Normal')}${x._who ? ' · ' + esc(x._who) : ''}${due ? ' · due ' + esc(day(due + 'T12:00:00Z')) : ''}</div>${x.Description ? `<div class="p muted">${esc(String(x.Description).replace(/<[^>]+>/g, ' ').trim().slice(0, 240))}</div>` : ''}<div class="acts">${(done(x) ? [['New','Reopen']] :
+      [['In progress','In progress'],['Blocked','Blocked']].filter(([status]) => status !== x.Status)).map(([status,label]) =>
+      `<button class="btn" data-x="mgmtstatus9" data-id="${esc(x._id)}" data-status="${esc(status)}">${esc(label)}</button>`).join('')}</div></div></div>`; }).join('') || '<div class="empty">All clear.</div>';
   return h;
 };
 Object.assign(OMNI_X, {
@@ -991,9 +1027,9 @@ window.OMNI = {
   async askMail(id) { const t = document.getElementById('askc').value.trim(); if (!t) return toast('Say what you want done');
     try { const m = await g(`/me/messages/${id}?$select=internetMessageId,subject`); await qAdd('email', m.internetMessageId || id, 'Email: ' + (m.subject || ''), t + ' (Inbox email, internetMessageId ' + (m.internetMessageId || id) + ')', {proj: 'Org Instructions'}); document.getElementById('askc').value = ''; } catch (e) { toast(e.message); } },
   async ask() { const t = document.getElementById('qtext').value.trim(); if (!t) return toast('Type a request'); const p = document.getElementById('qproj').value; const pr = PROJECTS.find(x => x[0] === p) || [];
-    try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); render(); } catch (e) { toast(e.message); } },
+    try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); document.getElementById('qtext').value = ''; render(); } catch (e) { toast(e.message); } },
   async answer(qid) { const t = document.getElementById('ans_' + qid).value.trim(); if (!t) return;
-    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
+    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); return qid; } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
   async decide(fid, status) { const path = C.paths.boards + '/content/findings.json';
     try { const j = safeJSON(await spText(path)); const f = j.docs[fid]; if (!f) throw new Error('Card not found'); const now = new Date().toISOString();
       f.status = status; f.decidedAt = now; f.decidedBy = 'tom (phone app)'; f._at = now; j.updatedAt = now;
@@ -1034,7 +1070,7 @@ function signInScreen() {
 }
 async function boot() {
   captureLeadLink();
-  if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register((location.pathname.includes('/next/') ? '../' : '') + 'sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register((location.pathname.includes('/next/') ? '../' : '') + 'sw.js', {updateViaCache:'none'}).catch(() => {});
   if (DEMO) { await new Promise(r => { const s = document.createElement('script'); s.src = 'mock.js'; s.onload = r; document.head.appendChild(s); }); }
   try {
     if (!(await initAuth())) return setupScreen();

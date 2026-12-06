@@ -450,3 +450,142 @@ function showRouteSource(tab) {
     if (health.time) node.title = health.time;
   });
 }
+
+/* Shared actions for the installed desktop and phone. */
+X.mgmtstatus9 = async d => {
+  if (!/^\d+$/.test(d.id) || !['New','In progress','Blocked'].includes(d.status)) return;
+  const site = await L.mgmtSite();
+  await gw('/sites/' + site.id + '/lists/' + MGMT.list + '/items/' + d.id + '/fields',
+    {method:'PATCH',body:{Status:d.status}}, ['Sites.ReadWrite.All'], 'Updating management status');
+  delete mem.mgmt;
+  toast('Status saved');
+  render();
+};
+
+const timecardsBefore9 = V.command_timecards;
+const reportFolder9 = ROOT.replace(/^\/+/,'') + '/boards/reports/files/';
+async function savedReports9(kind) {
+  const result = await dbLoad('reports','items',2);
+  return docsOf(result).filter(row => row.kind === kind)
+    .sort((a,b) => String(b.received).localeCompare(String(a.received)));
+}
+function reportCards9(rows, limit) {
+  return rows.slice(0,limit).map((row, index) => {
+    const local = String(row.file || '').replace(/^\/+/,'');
+    const href = /^https:\/\//i.test(String(row.webUrl)) ? row.webUrl : '';
+    return '<details class="card fold"' + (index === 0 ? ' open' : '') + '><summary>' +
+      esc(row.subject || row.kind) + '</summary><div class="s">' + esc(dts(row.received)) +
+      (row.from ? ' · ' + esc(row.from) : '') + '</div>' +
+      (row.text ? '<p class="p" style="white-space:pre-wrap">' + esc(row.text) + '</p>' : '') +
+      '<div class="acts">' + (local.startsWith(reportFolder9) ?
+        '<button class="btn" data-x="sheet9" data-path="' + esc(local) + '">Show sheet</button>' : '') +
+      (href ? source1204(href,'Open file') : '') + '</div></details>';
+  }).join('');
+}
+V.command_daily = async () => {
+  const rows = await savedReports9('daily').catch(() => []);
+  if (!rows.length) return V.construction_checkins();
+  const received = rows.some(row => ymd(row.received) === todayYMD());
+  return '<div class="kpis">' + kpi(received ? 'In' : 'Not yet','Today’s check-in',received ? 'good' : 'warn') +
+    kpi(rows.length,'Saved check-ins') + '</div>' + reportCards9(rows,30);
+};
+V.command_timecards = async () => {
+  const rows = await savedReports9('timecard').catch(() => []);
+  return rows.length ? '<h2>Saved timecard exceptions</h2>' + reportCards9(rows,12) : timecardsBefore9();
+};
+X.sheet9 = async d => {
+  const path = d.path;
+  if (!path.startsWith(reportFolder9) || path.split('/').includes('..')) return;
+  await loadXlsx();
+  const book = XLSX.read(await spBuf(path), {type:'array'});
+  const name = book.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(book.Sheets[name], {header:1,defval:''});
+  sheet('<h2>' + esc(name) + '</h2>' + (rows.length ? tbl(rows[0].map(esc),
+    rows.slice(1,201).map(row => row.map(esc))) : '<p class="s">This sheet is empty.</p>'));
+};
+
+X.toolchat9 = async d => {
+  const tool = toolCatalog.find(item => item.id === d.id);
+  const input = document.getElementById('cc-tool-question');
+  const value = input?.value.trim();
+  if (!tool?.chat || !value) return toast('Enter the job or tool question first.');
+  await qAdd('newchat','tool_' + tool.id + '_' + Date.now(),tool.name,tool.chat + value,{proj:'Proposal Engine'});
+  input.value = '';
+  go('command','queue');
+};
+const toolView9 = VD.tools;
+VD.tools = async id => {
+  const original = await toolView9(id);
+  if (!toolCatalog.find(item => item.id === id)?.chat) return original;
+  return original.replace('<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>','') +
+    '<div class="card"><label for="cc-tool-question">Job or tool question</label><textarea id="cc-tool-question" rows="2"></textarea>' +
+    '<div class="acts"><button class="btn pri" data-x="toolchat9" data-id="' + esc(id) + '">Ask Claude</button></div></div>';
+};
+
+const scoreBefore9 = V.finance_score;
+V.finance_score = async () => {
+  const [markup,rows] = await Promise.all([scoreBefore9(),L.score()]);
+  const trend = new Map();
+  for (const row of rows) {
+    if (row.part !== 'Total' || !row.period) continue;
+    const record = trend.get(row.period) || {title:row.period_label || row.period,amount:0};
+    record.amount += num(row.revenue);
+    trend.set(row.period, record);
+  }
+  const values = [...trend.values()];
+  if (values.length < 2) return markup;
+  const max = Math.max(1,...values.map(x => x.amount));
+  return markup + '<h2>Revenue by reported period</h2><div class="card"><div class="cc-score-spark" aria-hidden="true">' +
+    values.map(x => '<span style="height:' + Math.max(0,Math.round(x.amount/max*100)) + '%"></span>').join('') +
+    '</div>' + tbl(['Period','Revenue'], values.map(x => [esc(x.title),kmoney(x.amount)])) + '</div>';
+};
+
+
+const contentPhotoManifest9 = () => data('contentPhotos9', () => spJSON(board('content/photofiles.json')), 10);
+const contentPhotoOpen9 = new Set();
+function contentPhotoEditor9(post) {
+  if (!['pending','new','approved'].includes(post.status) || post.scheduledIn) return '';
+  const id = esc(post.id);
+  if (!contentPhotoOpen9.has(post.id)) {
+    return '<button class="btn" data-x="photoedit9" data-id="' + id + '">Photos and schedule</button>';
+  }
+  const selected = [...(Array.isArray(post.photos) ? post.photos : []),post.photo].filter(Boolean);
+  return '<div class="card"><div class="form"><label>Date<input type="date" data-content-date value="' +
+    esc(post.date || '') + '"></label><label>Time (Pacific)<input data-content-time placeholder="7:00 AM" value="' +
+    esc(post.time || '') + '"></label><label>Photos<select multiple size="6" data-content-photos>' +
+    contentPhotoFiles9.map(name => '<option' + (selected.includes(name) ? ' selected' : '') + '>' + esc(name) + '</option>').join('') +
+    '</select></label></div><div class="acts"><button class="btn pri" data-x="photosave9" data-id="' + id +
+    '">Save photos and schedule</button><button class="btn" data-x="photoedit9" data-id="' + id + '">Close</button></div></div>';
+}
+let contentPhotoFiles9 = [];
+X.photoedit9 = async d => {
+  if (contentPhotoOpen9.has(d.id)) contentPhotoOpen9.delete(d.id);
+  else {
+    const manifest = await contentPhotoManifest9();
+    contentPhotoFiles9 = (manifest.files || []).filter(name => typeof name === 'string' &&
+      /^[\w.-]+\.(?:jpe?g|png|webp|gif)$/i.test(name)).sort();
+    if (!contentPhotoFiles9.length) throw new Error('The approved photo library is unavailable.');
+    contentPhotoOpen9.add(d.id);
+  }
+  render();
+};
+X.photosave9 = async (d, button) => {
+  if (DEMO) throw new Error('Saving content requires a signed-in Microsoft account.');
+  const form = button.closest('.card');
+  const date = form.querySelector('[data-content-date]').value;
+  const time = form.querySelector('[data-content-time]').value.trim();
+  const photos = [...form.querySelector('[data-content-photos]').selectedOptions].map(option => option.value);
+  if (time && !/^(?:[1-9]|1[0-2]):[0-5]\d [AP]M$/i.test(time)) return toast('Enter a Pacific time like 7:00 AM.');
+  if (photos.some(name => !contentPhotoFiles9.includes(name))) return;
+  await dbWrite('content','posts',(docs,now) => {
+    const post = docs[d.id];
+    if (!post || !['pending','new','approved'].includes(post.status) || post.scheduledIn) {
+      throw new Error('This post has changed or is already scheduled. Refresh before editing.');
+    }
+    docs[d.id] = {...post,date,time,photos,photo:photos[0] || '',photoUrl:'',_at:now};
+  });
+  delete mem.posts;
+  contentPhotoOpen9.delete(d.id);
+  toast('Photos and schedule saved');
+  render();
+};
