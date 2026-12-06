@@ -210,36 +210,52 @@ V.construction_reports=async()=>{
 
 const salesNeeds1204=V.sales_act;
 TABS.sales=TABS.sales.filter(([key])=>key!=='bidboard');
-TABS.tools=TABS.tools.filter(([key])=>key!=='proposal');
-const toolLinks1204={
-  codes:['Gas to Electric Codes','hpwh'], heatwise:['HeatWise Load Calcs','https://app.heatwise-hvac.com'],
-  rebates:['Rebates Tracker','proposal'], catalog:['Proposal Catalog','proposal'],
-  leadtime:['Lead Times','construction','leadtime'], jobboard:['Job Board','construction','reports'],
-  quotes:['Quote Request Engine','command','queue']
-};
-for(const [key,title] of [['credits','Energy Credits'],...Object.entries(toolLinks1204).map(([key,value])=>[key,value[0]])])
-  if(!TABS.tools.some(([id])=>id===key))TABS.tools.splice(-1,0,[key,title]);
+const toolDefault = window.CC_TOOL_CATALOG;
+let toolCatalog = toolDefault;
+DYN.tools = () => toolCatalog.map(tool => [tool.id, tool.name]);
+async function syncToolCatalog() {
+  try {
+    const shared = await spJSON(board('cc/tools/catalog.json'));
+    if (!Array.isArray(shared) || !shared.length || new Set(shared.map(x => x.id)).size !== shared.length ||
+        !shared.every(x => /^[a-z0-9]+$/.test(x.id) && typeof x.name === 'string')) return;
+    toolCatalog = shared;
+    if (cur.tab === 'tools') paintNav();
+  } catch (_) { /* The checked-in catalog is available offline. */ }
+}
+const inlineToolKeys = {elec: 'electrical'};
 V.sales_act=async()=>await salesNeeds1204()+'<h2>Bid Board</h2><div id="toolin" data-k=""><div id="toolstat" class="s"></div><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="Bid Board"></iframe></div>';
 W.sales_act=()=>toolInline('proposal');
-const toolView1204=VD.tools;
-VD.tools=async key=>{
-  if(key==='credits')return '<div id="toolin" data-k=""><h2>Energy Credits</h2><div id="toolstat" class="s">Loading…</div><iframe id="toolframe" class="toolin" title="Energy Credits"></iframe></div>';
-  const link=toolLinks1204[key];
-  if(!link)return toolView1204(key);
-  const [title,target,section]=link;
-  if(target==='hpwh'||target==='proposal')return await toolView1204(target);
-  return '<h2>'+esc(title)+'</h2>'+(target.startsWith('https:')?source1204(target,'Open HeatWise'):
-    '<button class="btn pri" data-x="go" data-tab="'+target+'" data-s="'+section+'">Open '+esc(title)+'</button>');
+VD.tools = async id => {
+  const tool = toolCatalog.find(item => item.id === id);
+  if (!tool) return '';
+  const href = tool.ext || tool.full;
+  const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
+  return `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
+    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
 };
-const toolWire1204=W.tools;
-W.tools=()=>{
-  const link=toolLinks1204[sub()];
-  if(link){if(link[1]==='hpwh'||link[1]==='proposal')void toolInline(link[1]);return;}
-  if(sub()!=='credits')return toolWire1204();
-  data('tool.credits',()=>spText(board('cc/tools/credits/index.html.txt')),60).then(html=>{
-    const frame=document.getElementById('toolframe');if(cur.tab!=='tools'||sub()!=='credits'||!frame)return;
-    frame.src=URL.createObjectURL(new Blob([html],{type:'text/html'}));$('#toolstat').textContent='';
-  }).catch(e=>{if($('#toolstat'))$('#toolstat').textContent=e.message;});
+W.tools = async () => {
+  const id = sub();
+  const tool = toolCatalog.find(item => item.id === id);
+  if (!tool?.page) return;
+  const frame = document.getElementById('toolframe');
+  const key = id === 'codes' ? 'hpwh' : inlineToolKeys[id] || id;
+  try {
+    const html = await data('tool.' + key, async () => {
+      if (key === 'credits') return spText(board('cc/tools/credits/index.html.txt'));
+      return spText(board('cc/apptools/' + key + '.html'));
+    }, 60);
+    if (!frame?.isConnected) return;
+    if (id === 'codes') frame.addEventListener('load', () => {
+      const tab = [...frame.contentDocument.querySelectorAll('button')].find(b => /codes/i.test(b.textContent));
+      tab?.click();
+    }, {once: true});
+    const url = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+    frame.addEventListener('load', () => URL.revokeObjectURL(url), {once: true});
+    frame.src = url;
+    document.getElementById('toolstat').textContent = '';
+  } catch (e) {
+    if (frame?.isConnected) document.getElementById('toolstat').textContent = e.message;
+  }
 };
 
 const badgesOld1204=bgBadges;
