@@ -174,3 +174,40 @@ V.command_today = async () => {
   const b = document.createElement('button'); b.dataset.tab = 'bonus'; b.dataset.ccSection = 'bonus'; b.innerHTML = '<i>★</i>Bonus';
   b.onclick = () => go('bonus'); (svc ? svc.nextSibling : null) ? nav.insertBefore(b, svc.nextSibling) : nav.appendChild(b);
 })();
+
+/* ---------- Finance build-out (Tom 12/6: "Finance is nowhere near built out") ---------- */
+const sortTbl6 = (id, cols, rows) => { const s = store.get('sort6.' + id, {k: cols[1][0], d: true});
+  const r = rows.slice().sort((a, b) => { const x = a[s.k], y = b[s.k]; const v = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? '')); return s.d ? -v : v; });
+  return '<div class="tblwrap6"><table class="t6"><thead><tr>' + cols.map(c => '<th data-x="sort6" data-id="' + id + '" data-k="' + c[0] + '">' + esc(c[1]) + (s.k === c[0] ? (s.d ? ' ▼' : ' ▲') : '') + '</th>').join('') +
+    '</tr></thead><tbody>' + r.map(x => '<tr>' + cols.map(c => '<td>' + (c[2] ? c[2](x[c[0]], x) : esc(x[c[0]] ?? '')) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; };
+X.sort6 = d => { const s = store.get('sort6.' + d.id, {}); store.set('sort6.' + d.id, {k: d.k, d: s.k === d.k ? !s.d : true}); render(); };
+V.finance_ar = async () => {
+  const [ar, q, f] = await Promise.all([arTotal1204(), L.qbo().catch(() => null), L.qfeed().catch(() => null), loadSunk()]);
+  const qa = (q && q.ar) || {}, cust = (qa.customers || []).filter(c => c.total);
+  const total = Number.isFinite(ar?.total) ? ar.total : qa.total, bk = ar?.buckets || qa.buckets || {};
+  const o60 = (+bk['61-90'] || 0) + (+bk['91+'] || bk['90+'] || 0), past = Object.keys(bk).filter(k => !/current/i.test(k)).reduce((s, k) => s + (+bk[k] || 0), 0);
+  const p60 = total ? o60 / total : null;
+  return '<div class="kpis">' + kpi(kmoney(total), 'A/R today' + (ar?.asOf ? ' · ' + dayS(ar.asOf) : '')) + kpi(kmoney(past), 'Past due', past ? 'warn' : '') +
+    kpi(kmoney(o60), 'Over 60 days · ' + (p60 == null ? '' : (p60 * 100).toFixed(1) + '% of A/R · plan under 10%'), p60 > .1 ? 'bad' : '') +
+    kpi(kmoney(ar?.credits), 'Credits not applied') + '</div>' +
+    (ar?.asOf ? report1204(ar.asOf, 'QuickBooks A/R Aging Detail') : '') + arDetails1204(ar) +
+    (cust.length ? '<h2>By customer<small>' + cust.length + ' · tap a header to sort</small></h2>' + sortTbl6('arc', [['name', 'Customer'], ['total', 'Owes', v => m$(v)], ...(cust.some(c => c.pastDue != null) ? [['pastDue', 'Past due', v => v == null ? '–' : m$(v)]] : []), ['over60', 'Over 60', v => v ? '<b class="neg6">' + m$(v) + '</b>' : '–']],
+      cust.map(c => Object.assign({}, c, {pastDue: c.pastDue ?? null}))) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
+    (f && f.ar ? dueTables(f.ar, 'customer', 'Invoices') : '');
+};
+{ const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null; try { j = await L.pl(); } catch (_) {} if (!j || !j.periods) return h;
+  const P = j.periods, keyOf = r => (r.code ? r.code + ' ' : '') + r.name, tot = r => r && r.amounts ? +r.amounts.Total || 0 : null;
+  const map = k => Object.fromEntries((P[k]?.rows || []).map(r => [r.section + '|' + keyOf(r), tot(r)]));
+  const M = map('mtd'), Lm = map('lm'), Y = map('ytd'); const keys = [...new Set([...Object.keys(Y), ...Object.keys(Lm), ...Object.keys(M)])];
+  const SEC = ['Income', 'Cost of Goods Sold', 'Expenses', 'Other'];
+  const rows = SEC.map(sec => { const ks = keys.filter(k => k.startsWith(sec + '|')); if (!ks.length) return '';
+    const sum = o => ks.reduce((s, k) => s + (o[k] || 0), 0);
+    return '<tr class="sec6"><td colspan="4">' + esc(sec) + '</td></tr>' + ks.map(k => '<tr><td>' + esc(k.split('|')[1]) + '</td><td>' + m$(M[k] || 0) + '</td><td>' + m$(Lm[k] || 0) + '</td><td>' + m$(Y[k] || 0) + '</td></tr>').join('') +
+      '<tr class="sum6"><td>Total ' + esc(sec) + '</td><td>' + m$(sum(M)) + '</td><td>' + m$(sum(Lm)) + '</td><td>' + m$(sum(Y)) + '</td></tr>'; }).join('');
+  return h + '<h2>Every line<small>' + esc(P.mtd?.dateRange || 'this month') + ' · last month · year to date</small></h2><div class="tblwrap6"><table class="t6"><thead><tr><th>Account</th><th>This month</th><th>Last month</th><th>YTD</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}; }
+{ const cash0 = V.finance_cash; V.finance_cash = async () => { const h = await cash0(); try { const [q, ar] = await Promise.all([L.qbo().catch(() => null), arTotal1204()]);
+    const bank = await bankCash(q || {}); const arT = Number.isFinite(ar?.total) ? ar.total : q?.ar?.total, apT = q?.ap?.total;
+    if (bank.v == null || arT == null || apT == null) return h;
+    return h + '<h2>Where we stand</h2><div class="kpis">' + kpi(kmoney(bank.v + arT - apT), 'Cash + A/R − A/P', bank.v + arT - apT < 0 ? 'bad' : 'good') + '</div><div class="s">' + esc(kmoney(bank.v) + ' bank + ' + kmoney(arT) + ' A/R − ' + kmoney(apT) + ' A/P') + '</div>';
+  } catch (_) { return h; } }; }

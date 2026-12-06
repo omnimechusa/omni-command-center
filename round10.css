@@ -13,8 +13,8 @@ body.cc-design #refresh.spin,body.cc-phone #refresh.spin{animation:r10spin .9s l
 @keyframes r10spin{to{transform:rotate(360deg)}}
 
 /* icons sit in the corner; they never push the number onto its own line */
-body.cc-design #view :is(.kpi,.cc-card)[data-cc-kind]{position:relative}
-body.cc-design.cc-phone #view :is(.kpi,.cc-card)[data-cc-kind]:not(.cc-watermarked)::before{position:absolute;top:10px;inset-inline-end:10px;float:none;margin:0;opacity:.9}
+body.cc-design #view .kpi[data-cc-kind]{position:relative}
+body.cc-design.cc-phone #view .kpi[data-cc-kind]:not(.cc-watermarked)::before{position:absolute;top:10px;inset-inline-end:10px;float:none;margin:0;opacity:.9}
 body.cc-design.cc-phone #view .kpi[data-cc-kind]{padding-inline-end:34px}
 /* no black box behind red numbers; numbers never break apart (the "-" stayed on its own line) */
 body.cc-design.cc-phone #view .cc-card :is(.v,b)[data-cc-number=bad]{background:transparent;padding-inline:0}
@@ -47,3 +47,13 @@ button.card.glance6 .row{display:flex;justify-content:space-between;align-items:
 #view .ccpage{display:block;margin:4px -4px 0;border-radius:12px;overflow:hidden}
 label.kpipick6{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--cc-accent)}
 label.kpipick6 select{flex:1;min-height:44px;font-size:16px}
+.tblwrap6{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--cc-line);border-radius:12px}
+table.t6{width:100%;border-collapse:collapse;font-size:14px}
+table.t6 th{position:sticky;top:0;background:#1d3226;color:var(--cc-accent);text-align:start;padding:9px 10px;cursor:pointer;white-space:nowrap;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+table.t6 td{padding:8px 10px;border-top:1px solid #24392c;white-space:nowrap}
+table.t6 td:first-child{white-space:normal;min-width:150px}
+table.t6 tr:nth-child(even) td{background:#15261c}
+table.t6 tr.sec6 td{background:#20372a;color:var(--cc-accent);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+table.t6 tr.sum6 td{font-weight:800;border-top:2px solid var(--cc-accent)}
+.neg6{color:#FF5A4F}
+body.cc-design.cc-phone #view .kpi .v{font-size:clamp(18px,5.6vw,30px);overflow:visible;text-overflow:clip}
