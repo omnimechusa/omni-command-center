@@ -1,20 +1,43 @@
-// App shell cache only. Data always comes live from Microsoft 365.
-const SHELL = 'omni-cc-v26';
-const FILES = ['./', 'index.html', 'styles.css?v=26', 'round6.css?v=26', 'config.js?v=26', 'app.js?v=26', 'app2.js?v=26', 'app3.js?v=26', 'app4.js?v=26', 'lib/tool-catalog.js?v=26', 'lib/signature.js?v=26', 'lib/presentation.js?v=26', 'lib/freshness.js?v=26',
-  'app5.js?v=26', 'lib/leadtime.js?v=26', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/brand/omni-mark@1x.png', 'icons/brand/omni-lockup@1x.png', 'icons/brand/omni-mark@2x.png', 'icons/brand/omni-lockup@2x.png', 'icons/brand/omni-mark@3x.png', 'icons/brand/omni-lockup@3x.png'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+// Versioned Pages shell. SharePoint data always uses the network.
+const SHELL = 'omni-cc-v29';
+const FILES = [
+  'index.html', 'styles.css?v=29', 'round6.css?v=29', 'round9.css?v=29', 'config.js?v=29',
+  'app.js?v=29', 'app2.js?v=29', 'app3.js?v=29', 'app4.js?v=29', 'app5.js?v=29',
+  'lib/tool-catalog.js?v=29', 'lib/signature.js?v=29', 'lib/presentation.js?v=29', 'lib/round9.js?v=29',
+  'lib/freshness.js?v=29', 'lib/leadtime.js?v=29', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=29', 'manifest.webmanifest?v=29',
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png'),
+  'icons/icon-maskable-512.png', 'icons/brand/omni-mark-hd.png',
+  ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
+];
+const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
+const entry = new URL('index.html', self.registration.scope).href;
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(
+    [...shellUrls].map(url => new Request(url, {cache:'reload'}))
+  )).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(key => key.startsWith('omni-cc-') && key !== SHELL).map(key => caches.delete(key))
+  )).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  // network first so updates land right away; cache when offline
-  e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); return r;
-  }).catch(() => caches.match(e.request)));
+self.addEventListener('fetch', event => {
+  const {request} = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const base = new URL(self.registration.scope);
+  if (url.origin !== base.origin) return;
+  const navigation = request.mode === 'navigate' && [base.pathname, new URL(entry).pathname].includes(url.pathname);
+  if (!navigation && !shellUrls.has(url.href)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(SHELL);
+    const key = navigation ? entry : request;
+    if (!navigation) return (await cache.match(key)) || fetch(request);
+    try {
+      const result = await fetch(request, {cache:'no-store'});
+      if (result.ok) return result;
+    } catch (_) { /* Use this version's shell during an offline launch. */ }
+    return (await cache.match(key)) || Response.error();
+  })());
 });

@@ -149,7 +149,7 @@ body.cc-phone #view{padding:16px 16px calc(88px + var(--cc-bottom));max-width:76
 body.cc-phone #view :is(.p,.body,.card-body){font-size:16px}
 body.cc-phone :is(#view,.sheetbox) :is(.card,.cc-card,.kpi,.tile,.panel,.dash){padding:14px}
 body.cc-phone :is(.card,.cc-card) + :is(.card,.cc-card){margin-block-start:10px}
-body.cc-phone nav#tabs{position:fixed;inset:auto 0 0;z-index:7;padding:4px 4px calc(4px + var(--cc-bottom));min-height:60px;background:var(--cc-base);border-block-start:1px solid var(--cc-line)}
+body.cc-phone nav#tabs{grid-template-columns:repeat(8,minmax(48px,1fr));overflow-x:auto;position:fixed;inset:auto 0 0;z-index:7;padding:4px 4px calc(4px + var(--cc-bottom));min-height:60px;background:var(--cc-base);border-block-start:1px solid var(--cc-line)}
 body.cc-phone nav#tabs button{padding:6px 0 4px;gap:2px;min-width:0;font-size:9.5px;letter-spacing:-.025em;border-radius:8px}
 body.cc-phone nav#tabs button i{color:var(--cc-accent);font-size:18px;line-height:22px;min-height:22px}
 body.cc-phone nav#tabs button[data-cc-section="command"] i{font-size:18px}

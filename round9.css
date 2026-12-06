@@ -1,0 +1,127 @@
+/* Pages app on phone and installed desktop. */
+:root {
+  --cc-base:#14251C;
+  --cc-card:#20362A;
+  --cc-card-alt:#253D31;
+  --cc-raised:#2B4839;
+  --cc-line:#39594A;
+}
+body.cc-design.cc-phone {
+  background: var(--cc-base);
+  position: relative;
+  isolation: isolate;
+}
+body.cc-design.cc-phone::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('icons/brand/omni-mark-hd.png') center / min(60vw, 32rem) auto no-repeat;
+  filter: brightness(4.4) saturate(.6);
+  opacity: .05;
+}
+body.cc-design.cc-phone #top.cc-brand-header {
+  min-height: 68px;
+  background: linear-gradient(116deg,#183425,#0F2118);
+}
+body.cc-design.cc-phone #top .cc-brand-mark {
+  inline-size: 48px;
+  block-size: 48px;
+  background-image:url("icons/brand/omni-mark-hd.png");
+  filter: brightness(2.45) saturate(1.07);
+}
+body.cc-design.cc-phone #top .brand {gap: 10px}
+body.cc-design.cc-phone nav#tabs {background: #14271D}
+body.cc-design.cc-phone [data-cc-section=service] {--cc-accent:#3FDDC0}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind] {
+  border-block-start: 3px solid var(--kind-edge);
+  --kind-edge: #F7CD69;
+}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind=money] {--kind-edge:#F7CD69}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind=schedule] {--kind-edge:#58DDEF}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind=alerts] {--kind-edge:#FFB85C}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind=content] {--kind-edge:#C8A4FF}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind=tools] {--kind-edge:#79AEFF}
+body.cc-design.cc-phone #view .cc-card[data-cc-kind]:not(.cc-watermarked)::before {
+  content: attr(data-cc-kind-icon);
+  display: inline-grid;
+  place-items: center;
+  float: inline-start;
+  margin: 0 .55rem .1rem 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: .25rem;
+  color: var(--kind-edge);
+  font: 750 1rem/1 system-ui;
+}
+body.cc-design.cc-phone #view .kpi[data-cc-kind]::before {float: none; margin: 0 0 .35rem}
+body.cc-design.cc-phone #view .cc-card :is(.v,b)[data-cc-number=good] {color:#39FF14}
+body.cc-design.cc-phone #view .cc-card :is(.v,b)[data-cc-number=bad] {
+  color:#FF3131;
+  background:#101D16;
+  border-radius:4px;
+  padding-inline:5px;
+  width:fit-content;
+}
+body.cc-design.cc-phone #view [data-cc-number] {font-size: max(19px, 1em); font-weight: 750}
+body.cc-design.cc-phone #view :is(.mailbody,.cc-watermarked) [data-cc-number] {color:#16251C;background:transparent;padding-inline:0}
+body.cc-design.cc-phone #view .cc-score-spark {display:flex; align-items:flex-end; gap:.3rem;height:4rem;margin-top:.55rem}
+body.cc-design.cc-phone #view .cc-score-spark span {flex:1 1 0; min-width:9px;background:#79AEFF;border-radius:3px 3px 0 0}
+@media (min-width:1101px) {
+  body.cc-design.cc-phone {padding:0 0 0 112px}
+  body.cc-design.cc-phone #top.cc-brand-header {
+    min-height:80px;
+    padding-inline:clamp(24px,4vw,72px);
+  }
+  body.cc-design.cc-phone #top .cc-brand-mark {inline-size:62px;block-size:62px}
+  body.cc-design.cc-phone #top .cc-brand-title {font-size:15px}
+  body.cc-design.cc-phone nav#tabs {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:112px;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+    gap:8px;
+    padding:18px 8px;
+    border:none;
+    border-inline-end:1px solid var(--cc-line);
+    overflow-y:auto;
+  }
+  body.cc-design.cc-phone nav#tabs.cc-nav button {
+    min-width:0;
+    min-height:57px;
+    gap:4px;
+    font-size:11px;
+    padding:8px;
+    border-radius:10px;
+    background:#20382A;
+  }
+  body.cc-design.cc-phone nav#sub {
+    top:80px;
+    min-height:52px;
+    padding:8px clamp(24px,4vw,72px);
+    background:#16291E;
+    z-index:4;
+  }
+  body.cc-design.cc-phone #view {
+    width:auto;
+    max-width:1490px;
+    margin-inline:auto;
+    padding:24px clamp(24px,4vw,72px) 56px;
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:12px;
+  }
+  body.cc-design.cc-phone #view > * {grid-column:1/-1;min-width:0}
+  body.cc-design.cc-phone #view > .card:not(:has(textarea,iframe,table,.tbl,.mailbody,form,select,.addrow)) {
+    grid-column:span 4;
+  }
+  body.cc-design.cc-phone #view > .card:not(.card + .card):not(:has(+.card)):not(:has(textarea,iframe,table,.tbl,.mailbody,form,select,.addrow)) {grid-column:span 8}
+  body.cc-design.cc-phone #view > .kpis {grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.cc-design.cc-phone #view > :is(h2,h3,.kpis,.card) {margin-block:0}
+  body.cc-design.cc-phone #view .olt-scroll table {min-width:0}
+}
