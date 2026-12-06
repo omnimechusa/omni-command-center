@@ -1,7 +1,8 @@
 // App shell cache only. Data always comes live from Microsoft 365.
-const SHELL = 'omni-cc-v25';
-const FILES = ['./', 'index.html', 'styles.css?v=25', 'round5.css?v=25', 'config.js?v=25', 'app.js?v=25', 'app2.js?v=25', 'app3.js?v=25', 'app4.js?v=25', 'lib/tool-catalog.js?v=25', 'lib/signature.js?v=25', 'lib/presentation.js?v=25',
-  'app5.js?v=25', 'lib/leadtime.js?v=25', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = 'omni-cc-v26';
+const FILES = ['./', 'index.html', 'styles.css?v=26', 'round6.css?v=26', 'config.js?v=26', 'app.js?v=26', 'app2.js?v=26', 'app3.js?v=26', 'app4.js?v=26', 'lib/tool-catalog.js?v=26', 'lib/signature.js?v=26', 'lib/presentation.js?v=26', 'lib/freshness.js?v=26',
+  'app5.js?v=26', 'lib/leadtime.js?v=26', 'lib/msal-browser.min.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/brand/omni-mark@1x.png', 'icons/brand/omni-lockup@1x.png', 'icons/brand/omni-mark@2x.png', 'icons/brand/omni-lockup@2x.png', 'icons/brand/omni-mark@3x.png', 'icons/brand/omni-lockup@3x.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

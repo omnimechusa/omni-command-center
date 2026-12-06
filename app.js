@@ -34,7 +34,11 @@ const evEnd = e => { const d = new Date(String(e.end.dateTime).slice(0, 10) + 'T
 const evDays = e => Math.round((Date.parse(String(e.end.dateTime).slice(0, 10)) - Date.parse(evStart(e))) / 864e5);
 const evOn = (e, t) => e.isAllDay ? evStart(e) <= t && t <= evEnd(e) : ymd(utc(e.start.dateTime)) <= t && t <= ymd(new Date(Date.parse(utc(e.end.dateTime)) - 1));
 const daysUntil = s => { if (!s) return null; const a = new Date(todayYMD() + 'T00:00:00'), b = new Date(String(s).slice(0, 10) + 'T00:00:00'); return Math.round((b - a) / 864e5); };
-const kpi = (v, l, cls = '') => `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`;
+const kpi = (v, l, cls = '') => {
+  const unavailable = v == null || /^(?:…|\.\.\.|–|—)$/.test(String(v).trim());
+  const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
+  return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
+};
 const err = e => `<div class="err">${esc(e && e.message || e)}</div>`;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('omni.' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
@@ -73,7 +77,7 @@ async function g(path, opt = {}) {
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
   for (let i = 0; i < 3; i++) {
-    r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body});
+    r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});
     if (r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
@@ -85,10 +89,10 @@ async function g(path, opt = {}) {
 }
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
 const spItem = p => `/drives/${C.driveId}/root:/${enc(p)}:`;
-async function spText(p) { const r = await g(spItem(p) + '/content', {raw: true}); return DEMO ? r : r.text(); }
+async function spText(p, cache) { const r = await g(spItem(p) + '/content', {raw: true, cache}); return DEMO ? r : r.text(); }
 async function spBuf(p) { const r = await g(spItem(p) + '/content', {raw: true}); return DEMO ? r : r.arrayBuffer(); }
 function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.parse(t.replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\\n' : c === '\t' ? '\\t' : ' ')); } }
-async function spJSON(p) { return safeJSON(await spText(p)); }
+async function spJSON(p, cache) { return safeJSON(await spText(p, cache)); }
 const board = f => C.paths.boards + '/' + f;
 
 /* cache: memory for this session, last good copy kept for offline */
@@ -290,6 +294,7 @@ async function render() {
       wire?.();
     }
     window.CCPresentation.present();
+    showRouteSource(cur.tab);
     if (same) window.scrollTo(0, y);
     paintNav();
   } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = err(e); } }

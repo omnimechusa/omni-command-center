@@ -416,3 +416,35 @@ X.fieldPhoto1204=async d=>{
 };
 
 boot().then(()=>{if(account||DEMO)void bgBadges();});
+
+/* Timestamp the actual backing source named in each tab. Manual catalogs do not expire. */
+const routeSources = {
+  command: ['To Do snapshot', ROOT + '/assistant/todo-snapshot.json', 24],
+  wrap: ['Wrap-up', ROOT + '/wrapup/wrapup.html', 24 * 8, true],
+  construction: ['Permit data', C.paths.permits, 48],
+  sales: ['Bid Board', board('proposal/bids.json'), 48],
+  finance: ['A/R report', board('finance/ar-latest.json'), 48],
+  marketing: ['Content queue', board('content/posts.json'), 48],
+  tools: ['Tools catalog', board('cc/tools/catalog.json'), Infinity, true]
+};
+function showRouteSource(tab) {
+  if (!window.CCFreshness || !routeSources[tab]) return;
+  const [label, path, maxHours, fileTime] = routeSources[tab];
+  let line = view.querySelector(':scope > .cc-route-source');
+  if (!line) {
+    line = document.createElement('div');
+    line.className = 'cc-route-source cc-source-status';
+    line.textContent = label + ' · Checking source';
+    view.prepend(line);
+  }
+  const node = line;
+  const probe = fileTime ? () => g(spItem(path) + '?$select=lastModifiedDateTime') : () => spJSON(path, 'no-store');
+  data('routeSource.' + tab, probe, 2).catch(() => null).then(row => {
+    if (!node.isConnected || cur.tab !== tab) return;
+    const health = CCFreshness.describe(row?.asOf || row?.updatedAt || row?.updated || row?.lastModifiedDateTime,
+      Date.now(), maxHours);
+    node.dataset.ccFreshness = health.state;
+    node.textContent = label + ' · ' + health.text;
+    if (health.time) node.title = health.time;
+  });
+}
