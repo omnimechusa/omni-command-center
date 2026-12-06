@@ -6,7 +6,15 @@ const WR = {model: null, src: null, err: ''};
 const wT = s => String(s || '').replace(/\s+/g, ' ').trim();
 const wBg = el => { const m = String(el && el.getAttribute && el.getAttribute('style') || '').match(/background:\s*(#[0-9a-fA-F]{3,6})/); return m ? m[1].toUpperCase() : ''; };
 const wSev = bg => ({'#39FF14': 'urgent', '#B42318': 'problem', '#FFF1C2': 'warn', '#0B5D2E': 'ok', '#E3ECE6': 'info', '#E8E8E8': 'neutral', '#FFFFFF': 'outline'}[bg] || 'info');
-const WCHIP = {urgent: 'background:#39FF14;color:#000', problem: 'background:#B42318;color:#fff', warn: 'background:#FFF1C2;color:#5C4300', ok: 'background:#0B5D2E;color:#fff;border-color:#39FF14', info: 'background:#1d3a26;color:#cfe', neutral: 'background:#333;color:#ccc', outline: 'background:transparent;color:#ff8a80;border-color:#B42318'};
+const WCHIP = {
+  urgent: 'color:var(--cc-warn);border-color:var(--cc-warn)',
+  problem: 'color:var(--cc-text);border-color:var(--cc-bad)',
+  warn: 'color:var(--cc-warn);border-color:var(--cc-warn)',
+  ok: 'color:var(--cc-muted);border-color:var(--cc-kelly)',
+  info: 'color:var(--cc-muted);border-color:var(--cc-line)',
+  neutral: 'color:var(--cc-muted);border-color:var(--cc-line)',
+  outline: 'color:var(--cc-text);border-color:var(--cc-faint)'
+};
 const wChip = c => `<span class="pill" style="${WCHIP[c.sev] || ''}">${esc(c.t)}</span>`;
 function wrapParse(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html'); const all = [...doc.querySelectorAll('td')];
@@ -76,7 +84,7 @@ VD.wrap = async s => {
   const sec = re => M.sections.find(x => re.test(x.name));
   if (s === 'myweek') { const others = g => M.actions.filter(a => a.group === g);
     const probs = wProblem(sec(/SITE READINESS/)).concat(wProblem(sec(/NEXT WEEK/))), ord = sec(/ORDERS/), ordP = wProblem(ord), lead = sec(/LEAD TIMES/), perm = sec(/PERMITS/);
-    return `<div class="muted">${esc(M.date)}</div><h2>Your actions<small>${mine.length}</small></h2>` + lanes(mine.map(a => ({k: wKey(a), h: wActCard(a, true)})), 'None open.') + (M.done.TOM ? `<div class="s"><b>Done since last email:</b> ${esc(M.done.TOM)}</div>` : '')
+    return `<div class="kpis">${kpi(BADGE.wrap_myweek, 'My open actions')}</div><div class="muted">${esc(M.date)}</div><h2>Your actions</h2>` + lanes(mine.map(a => ({k: wKey(a), h: wActCard(a, true)})), 'None open.') + (M.done.TOM ? `<div class="s"><b>Done since last email:</b> ${esc(M.done.TOM)}</div>` : '')
     + `<h2>Crew & site problems<small>${probs.length + M.heads.length}</small></h2>` + M.heads.map(h => `<div class="card flag"><div class="t">Heads up</div><div class="p">${esc(h)}</div><div class="acts"><button class="btn" data-x="todo" data-t="${esc(h.slice(0, 200))}">To Do</button><button class="btn pri" data-x="ask" data-ref="wrap_ask" data-title="Wrap-up follow-up" data-proj="Construction Weekly Wrap-Up" data-q="${esc('Heads up from the wrap-up: ' + h + ' — what do we do about it? Check the job and tell me.')}">Ask Claude ➜</button></div></div>`).join('')
     + probs.map(r => `<div class="card flag"><div class="t">${esc(r[0].title || r[0].text)}</div><div class="s">${r.slice(1).map(c => esc([c.text, c.note].filter(Boolean).join(' · '))).filter(Boolean).join(' | ')}</div><div>${r.flatMap(c => c.chips || []).map(wChip).join('')}</div>
       <div class="acts"><button class="btn" data-x="todo" data-t="${esc((r[0].title || r[0].text) + ': ' + r.flatMap(c => c.chips || []).map(x => x.t).join(', '))}">To Do</button><button class="btn pri" data-x="ask" data-ref="wrap_ask" data-title="Wrap-up follow-up" data-proj="Construction Weekly Wrap-Up" data-q="${esc('Site problem on ' + (r[0].title || r[0].text) + ': ' + r.map(c => [c.text, c.note, ...(c.chips || []).map(x => x.t)].join(' ')).join(' | ') + '. Sort it out with Josh and tell me what\'s needed from me.')}">Have Claude chase it ➜</button></div></div>`).join('')

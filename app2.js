@@ -70,6 +70,7 @@ X.todo = async d => { await todoAdd(d.t, d.due); return 'handled'; };
 /* The queue runner starts a new chat in the item's project for kind "newchat" and sends into the chat for items that carry a chat id.
    Anything else it parks as "needs you", so work requests with no chat go in as newchat (the board's original kind is kept in "was"). */
 async function qAdd(kind, ref, title, text, extra) { const e = Object.assign({}, extra || {}); const pn = PALIAS[e.proj] || e.proj; if (pn) { e.proj = pn; e.project = pn; e.projectId = PROJ[pn] || ''; }
+  if (isTomMailbox() && /^(email|reply)$/.test(kind)) text = (text || '') + '\n\nIf drafting mail as Tom, use the shared HTML signature in boards/cc/sig.json or the exact boards/cc/SIG-BLOCK.html fallback. Keep the sign-off in the signature.';
   if (!e.chat && /^(fix|email|buildops|ask|reply|approve|reject|done|seat)$/.test(kind)) { e.was = kind; kind = 'newchat'; if (!e.projectId) { e.project = 'Org Instructions'; e.projectId = PROJ['Org Instructions']; } }
   await queueAdd(Object.assign({kind, ref, title, text: text || ''}, e)); toast("Sent to Claude's queue"); return true; }
 X.ask = async d => { await qAdd(d.kind || 'fix', (d.ref || 'ph') + '_' + Date.now(), d.title || 'Follow-up', d.q, {proj: d.proj}); return 'handled'; };
@@ -205,12 +206,7 @@ X.rqreply = async (d, b) => { const c = RQ.cards[d.c]; if (!c) return; const ta 
   if (!txt) return toast('Type a reply first'); if (txt.includes('___')) return toast('Fill in the box above (or tap IDK) first');
   if (!armed(b, d.kind + c.imid, 'Tap again to send')) return;
   b.disabled = true; b.textContent = 'Sending…';
-  /* make the reply draft (keeps the quoted thread), put Tom's text on top, send */
-  const dr = await gw(`/me/messages/${c.gid}/${d.kind === 'replyAll' ? 'createReplyAll' : 'createReply'}`, {body: {}}, MAIL_SCOPES, 'Sending email');
-  if (!dr || !dr.id) throw new Error('Draft was not created');
-  const old = (dr.body && dr.body.content) || ''; const mine = `<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt">${htmlBody(txt)}</div><br>`;
-  const merged = /<body[^>]*>/i.test(old) ? old.replace(/<body[^>]*>/i, m => m + mine) : mine + old;
-  await gw(`/me/messages/${dr.id}`, {method: 'PATCH', body: {body: {contentType: 'html', content: merged}}}, MAIL_SCOPES, 'Sending email');
+  const dr = await newSignedReply(c.gid, d.kind, txt);
   await gw(`/me/messages/${dr.id}/send`, {}, MAIL_SCOPES, 'Sending email');
   await rqSave(c, {status: 'sent', sentText: txt, proposedText: rqFill(c), optionUsed: RQ.opt[c.imid] || 0, answers: RQ.ans[c.imid] || {}, sentAt: new Date().toISOString(), sentKind: d.kind, sentFrom: 'phone app', err: ''});
   delete RQ.edit[c.imid]; delete mem.inboxFull; toast(d.kind === 'reply' ? 'Reply sent' : 'Reply-all sent'); render(); };

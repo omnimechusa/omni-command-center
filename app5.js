@@ -104,9 +104,9 @@ V.command_today = async () => {
     return state.status==='done'?'':'<button class="card flag" style="display:block;width:100%;text-align:left" data-x="fieldOpen1204" data-id="'+esc(id)+'">'+
       '<div class="t">'+esc(state.title||row.title)+'</div><div class="s">'+esc(row.by)+' · '+esc(row.flags.map(x=>x.label).join(', '))+'</div></button>';
   }).filter(Boolean):[];
-  return lead+'<h2>Today</h2><div class="kpis">'+kpi(stats.bids===null?'–':stats.mine+'/'+stats.bids,'Bids due in 7 days · Tom / everyone','hot')+
+  return '<h2>Today</h2><div class="kpis">'+kpi(stats.bids===null?'–':stats.mine+'/'+stats.bids,'Bids due in 7 days · Tom / everyone','hot')+
     kpi(total??'–','Past due'+(total===null?' · source unavailable':' · '+[stats.lateBids,stats.lateTodo,stats.lateFollow].join(' + ')),total?'bad':'')+
-    kpi(stats.mail??'–','Emails today','hot')+'</div><h2>Calendar</h2>'+
+    kpi(stats.mail??'–','Emails today','hot')+'</div>'+lead+'<h2>Calendar</h2>'+
     ((cal.value||[]).filter(e=>evOn(e,today)).map(e=>'<article class="card"><div class="t">'+esc(e.subject)+'</div><div class="s">'+
       esc(e.isAllDay?'All day':time(utc(e.start?.dateTime))+' – '+time(utc(e.end?.dateTime)))+
       (e.location?.displayName?' · '+esc(e.location.displayName):'')+'</div></article>').join('')||'<div class="empty">Nothing on the calendar today.</div>')+
@@ -127,7 +127,7 @@ X.fieldDone1204=async d=>{await dbUpdate('cc','field-actions',d.id,{status:'done
 X.fieldDraft1204=async d=>{
   const msg=fieldRows1204.get(d.id)?.mail, comment=$('#field-reply-1204').value.trim();
   if(!msg?.id||!comment)return toast('Enter a reply and make sure the source email is available.');
-  await gw('/me/messages/'+encodeURIComponent(msg.id)+'/createReply',{method:'POST',body:{comment}},['Mail.ReadWrite'],'Creating Outlook draft');
+  await newSignedReply(msg.id, 'reply', comment, ['Mail.ReadWrite']);
   $('#sheet').hidden=true;toast('Draft saved in Outlook.');
 };
 
@@ -191,7 +191,7 @@ V.marketing_leads=async()=>{
       source1204(m.webLink)+'</div></article>';
   }).join('')||'<div class="empty">No recent web leads.</div>');
 };
-X.leadDraft1204=async d=>{await gw('/me/messages/'+encodeURIComponent(d.id)+'/createReply',{method:'POST'},['Mail.ReadWrite'],'Creating Outlook draft');toast('Draft saved in Outlook.');};
+X.leadDraft1204=async d=>{await newSignedReply(d.id, 'reply', '', ['Mail.ReadWrite']);toast('Draft saved in Outlook.');};
 
 const wrapView1204=VD.wrap;
 const wrapStamp1204=()=>data('wrapStamp',()=>g(spItem(ROOT+'/wrapup/wrapup.html')+'?$select=lastModifiedDateTime'),10);
@@ -230,7 +230,7 @@ VD.tools = async id => {
   if (!tool) return '';
   const href = tool.ext || tool.full;
   const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
-  return `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
+  return '<div class="kpis">' + kpi(toolCatalog.length, 'Bidding tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
     (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
 };
 W.tools = async () => {
@@ -305,16 +305,25 @@ bgBadges=async function(){
   paintNav();
 };
 const navPaint1204=paintNav;
+const attentionBadge = key => !window.CCPresentation.infoKeys.has(key.split('_').slice(1).join('_'));
 paintNav=function(){
   navPaint1204();
   for(const button of document.querySelectorAll('#tabs button')){
     const tab=button.dataset.tab;
+    const badges=Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act');
     const sum=tab==='construction'?(BADGE.construction_act||0)+(BADGE.construction_leadtime||0):
       tab==='sales'?BADGE.sales_act||0:tab==='marketing'?BADGE.marketing_systems||0:
-      Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act').reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
-    let badge=button.querySelector('.n');
-    if(sum){if(!badge){badge=document.createElement('b');badge.className='n';button.append(badge);}badge.textContent=sum;}
-    else badge?.remove();
+      badges.reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
+    const waits=tab==='command'?badges.some(([key,value])=>value>0&&attentionBadge(key)):sum>0;
+    window.CCPresentation.badge(button,sum,waits);
+    if (tab === cur.tab) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+  for(const button of document.querySelectorAll('#sub button')){
+    const key=cur.tab+'_'+button.dataset.s;
+    const value=cur.tab==='tools' ? (button.dataset.s==='permits' ? BADGE.construction_permitdesk : 0) : BADGE[key];
+    window.CCPresentation.badge(button,value,attentionBadge(key));
+    if (button.dataset.s === sub()) button.setAttribute('aria-current','page');
   }
 };
 setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);

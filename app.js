@@ -41,7 +41,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('omni.' + k, JSON.stringify(v)); } catch (_) {} }
 };
 function toast(msg) { const d = document.createElement('div'); d.className = 'card good'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
-function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; }
+function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; window.CCPresentation?.present(); }
 $('#sheetclose').onclick = () => { $('#sheet').hidden = true; };
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = true; };
 
@@ -259,6 +259,7 @@ function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route',
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); };
 function paintNav() {
+  document.body.dataset.ccSection = cur.tab;
   const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
   document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === cur.tab); let n = b.querySelector('.n'); const v = tot[b.dataset.tab];
     if (v) { if (!n) { n = document.createElement('b'); n.className = 'n'; b.appendChild(n); } n.textContent = v; } else if (n) n.remove(); });
@@ -268,12 +269,12 @@ function paintNav() {
   const on = $('#sub .on'); if (on) { const nav = $('#sub'); nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2); }
 }
 
-let seq = 0, lastKey = '';
+let seq = 0, lastKey = '', lastPaintedHtml = '';
 async function render() {
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
-  if (!same) view.innerHTML = '<div class="loading">Loading…</div>';
+  if (!same) { lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
   lastKey = key;
   $('#refresh').classList.add('spin');
   const reads = new Set(); activeReads1204 = reads;
@@ -282,11 +283,16 @@ async function render() {
     if (!fn) throw new Error('This tab is not built yet: ' + key);
     const html = await fn();
     if (my !== seq) return;
-    view.innerHTML = html;
-    (W[key] || W[cur.tab] || (() => {}))();
+    const wire = W[key] || W[cur.tab];
+    if (!same || html !== lastPaintedHtml || wire) {
+      view.innerHTML = html;
+      lastPaintedHtml = html;
+      wire?.();
+    }
+    window.CCPresentation.present();
     if (same) window.scrollTo(0, y);
     paintNav();
-  } catch (e) { if (my === seq) view.innerHTML = err(e); }
+  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = err(e); } }
   finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
   if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); }
 }
@@ -858,11 +864,11 @@ async function leadAlertCard() {
   try {
     const [items, alerts] = await Promise.all([L.lead(), L.leadAlerts().catch(() => null)]);
     const count = leadTimes.alertsFor(leadTimes.rowsFrom(items), alerts || {}).filter(a => a.severity === 'red').length;
-    return leadCommandCard(count);
+    return count ? leadCommandCard(count) : '';
   } catch (_) { return ''; }
 }
 function leadCommandCard(count) {
-  return '<button class="card ' + (count ? 'flag' : '') +
+  return '<button class="card ' + (count ? 'bad' : '') +
     '" onclick="OMNI.go(\'construction\',\'leadtime\')"><b>' + count + '</b> Lead-time alerts</button>';
 }
 function captureLeadLink() {
@@ -961,9 +967,9 @@ window.OMNI = {
   compose(id, kind) { const c = document.getElementById('composer'); c.innerHTML = `<div class="card"><div class="t">${kind === 'replyAll' ? 'Reply all' : 'Reply'}</div><textarea id="rbody" rows="6" placeholder="Type your reply"></textarea>
       <div class="acts"><button class="btn pri" onclick="OMNI.sendReply('${id}','${kind}',true,this)">Send</button><button class="btn" onclick="OMNI.sendReply('${id}','${kind}',false,this)">Save as draft</button></div></div>`; document.getElementById('rbody').focus(); },
   async sendReply(id, kind, now, btn) { const t = document.getElementById('rbody').value.trim(); if (!t) return toast('Type something first'); btn.disabled = true;
-    const comment = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
-    try { if (now) await gw(`/me/messages/${id}/${kind}`, {body: {comment}}, MAIL_SCOPES, 'Sending email');
-      else await gw(`/me/messages/${id}/${kind === 'replyAll' ? 'createReplyAll' : 'createReply'}`, {body: {comment}}, MAIL_SCOPES, 'Saving drafts');
+    try {
+      const draft = await newSignedReply(id, kind, t);
+      if (now) await gw('/me/messages/' + encodeURIComponent(draft.id) + '/send', {}, MAIL_SCOPES, 'Sending email');
       toast(now ? 'Sent ✓' : 'Saved to Drafts'); delete mem.inbox; delete mem.drafts; $('#sheet').hidden = true; } catch (e) { btn.disabled = false; toast(e.message); } },
   async sendDraft(id, btn) { if (btn) btn.disabled = true; try { await gw(`/me/messages/${id}/send`, {}, MAIL_SCOPES, 'Sending email'); toast('Sent ✓'); delete mem.drafts; $('#sheet').hidden = true; render(); } catch (e) { if (btn) btn.disabled = false; toast(e.message); } },
   async mailAct(id, act, btn) { try {
@@ -1002,7 +1008,7 @@ function sanitize(html) {
 /* ---------------- setup screen + boot ---------------- */
 function setupScreen() {
   const redirect = location.origin + location.pathname;
-  view.innerHTML = `<div class="setup"><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
+  view.innerHTML = `<div class="setup"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
   <div class="s">The app signs in with your own Omni login and reads your Outlook, To Do, calendar and the SharePoint board files. It needs one Microsoft app registration (an IT admin step, once for the whole company).</div>
   <ol class="p"><li>entra.microsoft.com → App registrations → New registration</li><li>Name <b>Omni Command Center</b>, "this organizational directory only"</li><li>Redirect URI: platform <b>Single-page application</b>, URL <b>${esc(redirect)}</b></li>
   <li>API permissions → Microsoft Graph → Delegated: ${SCOPES.map(esc).join(', ')} → Grant admin consent</li><li>Copy the <b>Application (client) ID</b> below</li></ol>
@@ -1010,7 +1016,7 @@ function setupScreen() {
   $('#savecid').onclick = () => { const v = $('#cid').value.trim(); if (!/^[0-9a-f-]{36}$/i.test(v)) return toast('That isn\'t a client ID'); store.set('clientId', v); location.reload(); };
 }
 function signInScreen() {
-  view.innerHTML = `<div class="setup center"><div class="dot" style="width:18px;height:18px"></div><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
+  view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
   <p><button class="btn pri big" id="signin">Sign in</button></p></div>`;
   $('#signin').onclick = () => pca.loginRedirect({scopes: SCOPES});
 }
@@ -1022,6 +1028,7 @@ async function boot() {
     if (!(await initAuth())) return setupScreen();
     if (!DEMO && !account) return signInScreen();
     void syncToolCatalog();
+    if (isTomMailbox()) void tomSignature.load().catch(() => {});
     if (!useLeadLink()) render();
   } catch (e) { view.innerHTML = err(e); }
 }
