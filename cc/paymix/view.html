@@ -1,0 +1,58 @@
+<!-- Command Center · Payment Cost Mix · markup. This board's own file: edit here. -->
+<div class="pm">
+  <header id="top" class="band">
+    <span class="eyebrow">Omni Mechanical · For all things mechanical, think Omni</span>
+    <h1>Payment Cost Mix</h1>
+    <p class="lede">Residential service pays <b data-draw="rs-all" data-source="rates" data-field="blended_all" data-where="department=Residential%20Service">—</b> of every dollar it collects in card and ACH fees, because <b data-draw="rs-paid" data-source="rates" data-field="paid_share" data-where="department=Residential%20Service">—</b> of its money comes in by card or Payabli ACH. Company-wide the cost is <b data-draw="co-all" data-source="rates" data-field="blended_all" data-where="department=Company">—</b>, since most construction money arrives by check or bank transfer.</p>
+  </header>
+
+  <section class="sec" id="blended">
+    <h2>What getting paid costs, by department</h2>
+    <p class="note">Blended cost on everything = all processing fees ÷ every dollar collected. This is the number to add on top of the margin target when pricing that department's work.</p>
+    <div class="tiles">
+      <div class="tile"><span class="k">Commercial Construction</span><span class="v" data-draw="t-cc" data-source="rates" data-field="blended_all" data-where="department=Commercial%20Construction">—</span><span class="s">on paid methods <span data-draw="p-cc" data-source="rates" data-field="blended_paid" data-where="department=Commercial%20Construction">—</span></span></div>
+      <div class="tile"><span class="k">Residential Construction</span><span class="v" data-draw="t-rc" data-source="rates" data-field="blended_all" data-where="department=Residential%20Construction">—</span><span class="s">on paid methods <span data-draw="p-rc" data-source="rates" data-field="blended_paid" data-where="department=Residential%20Construction">—</span></span></div>
+      <div class="tile"><span class="k">Commercial Service</span><span class="v" data-draw="t-cs" data-source="rates" data-field="blended_all" data-where="department=Commercial%20Service">—</span><span class="s">on paid methods <span data-draw="p-cs" data-source="rates" data-field="blended_paid" data-where="department=Commercial%20Service">—</span></span></div>
+      <div class="tile hot"><span class="k">Residential Service</span><span class="v" data-draw="t-rs" data-source="rates" data-field="blended_all" data-where="department=Residential%20Service">—</span><span class="s">on paid methods <span data-draw="p-rs" data-source="rates" data-field="blended_paid" data-where="department=Residential%20Service">—</span></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="table">
+    <h2>Full mix and cost</h2>
+    <p class="note">Shares are of dollars collected. Card cost = card fees ÷ card dollars. ACH cost = ACH fees ÷ all ACH dollars (bank transfers are free; only Payabli ACH costs). Paid methods = card + Payabli ACH.</p>
+    <div class="wrap">
+      <table data-source="rates" data-row-key="department" aria-label="Payment mix and cost by department">
+        <thead><tr>
+          <th data-field="department">Department</th>
+          <th data-field="collected">Collected</th>
+          <th data-field="card_share">Card share</th>
+          <th data-field="card_cost">Card cost</th>
+          <th data-field="ach_share">ACH share</th>
+          <th data-field="ach_cost">ACH cost</th>
+          <th data-field="free_share">Check / other share</th>
+          <th data-field="paid_share" class="key">Paid-method share</th>
+          <th data-field="blended_paid" class="key">Blended on paid methods</th>
+          <th data-field="blended_all" class="key">Blended on everything</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="mix">
+    <h2>How each department gets paid</h2>
+    <div class="legend" data-draw="legend"></div>
+    <div class="chart" data-draw="mixchart" data-source="mix"></div>
+  </section>
+
+  <details id="method">
+    <summary>How this is worked out</summary>
+    <ul>
+      <li>Every payment in BuildOps Accounting &gt; Payments for the year, matched to its invoice. A payment that covers several invoices is split by invoice total.</li>
+      <li>Department follows what the property is, not the BuildOps tag: a house is residential. Projects use the department on the project page.</li>
+      <li>Fees use the Payabli rates on the monthly statements: card 2.9% + $0.30 per payment, Payabli ACH 1% capped at $10. Bank ACH, checks and cash cost nothing.</li>
+      <li>Customer financing is not included. Omni has no active financing yet; add its dealer fee here once plans are live.</li>
+      <li>Updated weekly from BuildOps. Sources shows when the file was last updated and the code that built it.</li>
+    </ul>
+  </details>
+</div>
