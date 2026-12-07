@@ -46,7 +46,7 @@ V.service_act = async () => {
   await loadSunk();
   const [jb, lead, alerts] = await Promise.all([cJobs().catch(() => ({jobs: []})), L.lead().catch(() => null), L.leadAlerts().catch(() => null)]);
   const jobs = jb.jobs.filter(j => /service/i.test(j.dept || '') && j.flags.length && !isSunk('job_' + j.key));
-  const al = lead ? leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red') : [];
+  const al = lead ? leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red' || a.severity === 'amber') : [];
   const rows = lead ? Object.fromEntries(leadTimes.rowsFrom(lead, 'service').map(r => [r.id, r])) : {};
   return '<div class="kpis">' + kpi(jobs.length, 'Service jobs flagged', jobs.length ? 'bad' : '') + kpi(al.length, 'Service lead-time alerts', al.length ? 'bad' : '') + '</div>' +
     '<h2>Service jobs</h2>' + (jobs.map(j => '<button class="card flag glance6" data-x="go6" data-t="service" data-s="jobs"><div class="t">' + esc(j.key + ' ' + j.name) + '</div><div class="s">' +
@@ -99,7 +99,7 @@ async function glance6() {
     it.push({sec: 'construction', sub: 'checkins', t: c.title + ' — ' + f.label, why: (f.detail || 'No detail given in the check-in') + (c.by ? ' (' + c.by + ')' : ''), tag: hold ? 'Holding up' : 'Field', lvl: hold ? 'hold' : 'today'}); }));
   /* Lead times holding jobs up */
   if (lead) ['construction', 'service'].forEach(bd => { const rows = Object.fromEntries(leadTimes.rowsFrom(lead, bd).map(r => [r.id, r]));
-    leadTimes.alertsFor(Object.values(rows), alerts || {}).filter(a => a.severity === 'red').forEach(a => { const r = rows[a.itemId] || {};
+    leadTimes.alertsFor(Object.values(rows), alerts || {}).filter(a => a.severity === 'red' || a.severity === 'amber').forEach(a => { const r = rows[a.itemId] || {};
       it.push({sec: bd, sub: 'leadtime', t: (r.item || 'Item') + (r.job ? ' — ' + r.job : ''), why: [LEAD_RULE6[a.rule] || a.rule, r.vendor, r.neededBy ? 'needed ' + dayS(r.neededBy) : ''].filter(Boolean).join(' · '),
         tag: 'Holding up', lvl: 'hold'}); }); });
   /* Permits + inspections (grouped so one busy page can't bury the rest) */
@@ -148,9 +148,10 @@ V.command_today = async () => {
   if (work) BADGE.command_work = live(work);
   if (personal) BADGE.command_personal = live(personal);
   if (todo) BADGE.command_todo = (todoGroup1204(todo)?.tasks || []).filter(x => { const d = due1204(x.dueDateTime?.dateTime); return x.status !== 'completed' && d && d <= todayYMD(); }).length;
-  if (lead) BADGE.service_leadtime = leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red').length;
+  if (lead) BADGE.service_leadtime = leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red' || a.severity === 'amber').length;
   if (jb) BADGE.service_act = jb.jobs.filter(j => /service/i.test(j.dept || '') && j.flags.length && !isSunk('job_' + j.key)).length + (BADGE.service_leadtime || 0);
-  try { BADGE.command_today = (await glance6()).filter(x => x.lvl === 'late' || x.lvl === 'hold').length; } catch (_) {}
+  try { const rows = await glance6(); BADGE.command_today = rows.filter(x => x.lvl === 'late' || x.lvl === 'hold' || (x.lvl === 'today' && !x.cal)).length;
+    BADGE.__urgent_command_today = rows.some(x => x.lvl === 'late' || x.lvl === 'hold' || (x.lvl === 'today' && !x.cal)); } catch (_) {}
   paintNav();
 }; }
 
