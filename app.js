@@ -1030,7 +1030,7 @@ window.OMNI = {
   async ask() { const t = document.getElementById('qtext').value.trim(); if (!t) return toast('Type a request'); const p = document.getElementById('qproj').value; const pr = PROJECTS.find(x => x[0] === p) || [];
     try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); document.getElementById('qtext').value = ''; render(); } catch (e) { toast(e.message); } },
   async answer(qid) { const t = document.getElementById('ans_' + qid).value.trim(); if (!t) return;
-    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); return qid; } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
+    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i.claimedAt = null; i.claimedBy = null; i.claimRun = null; i.finishedAt = null; i._at = new Date().toISOString(); return qid; } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
   async decide(fid, status) { const path = C.paths.boards + '/content/findings.json';
     try { const j = safeJSON(await spText(path)); const f = j.docs[fid]; if (!f) throw new Error('Card not found'); const now = new Date().toISOString();
       f.status = status; f.decidedAt = now; f.decidedBy = 'tom (phone app)'; f._at = now; j.updatedAt = now;
@@ -1094,4 +1094,17 @@ function liveBusy() { const a = document.activeElement; if (a && /^(INPUT|TEXTAR
 function liveTick() { if (document.hidden || !(account || DEMO) || liveBusy()) return;
   Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); store.set('lastShow', Date.now()); render(); }
 setInterval(liveTick, 2 * 6e4);
+let queuePollBusy = false;
+setInterval(async () => {
+  if (queuePollBusy || document.hidden || !(account || DEMO) || cur.tab !== 'command' || sub() !== 'queue' || liveBusy()) return;
+  if ([...document.querySelectorAll('#qtext, input[id^="ans_"]')].some(input => input.value.trim())) return;
+  queuePollBusy = true;
+  try {
+    const previous = JSON.stringify(mem.queue?.v?.docs || {});
+    delete mem.queue;
+    const fresh = await L.queue();
+    if (cur.tab === 'command' && sub() === 'queue' && !liveBusy() && ![...document.querySelectorAll('#qtext, input[id^="ans_"]')].some(input => input.value.trim()) && previous !== JSON.stringify(fresh.docs || {})) render();
+  } catch (_) { /* Keep the existing queue visible; normal refresh surfaces read errors. */ }
+  finally { queuePollBusy = false; }
+}, 15000);
 /* app5.js starts the app after every view is registered. */

@@ -50,7 +50,7 @@ Baseline: artifact export 8ef19b64 and its synced add-ons; app main at 3a52728. 
 | Content | Meta receipt and failure reason | Marketing > Content Queue | DIFFERENT | Added explicit metaStatus/metaReason; historical posted rows are labeled queue receipts, not independently verified Meta receipts |
 | Content | Website draft receipt | Marketing > Content Queue | DIFFERENT | Six approved items created as WordPress drafts; WordPress IDs and status read back via REST |
 | Wrap-Up | Table text filter, sortable columns and source links | All tabular Wrap-Up sections | SAME | Restored artifact controls; browser checks unmatched filter/reset/sort at both widths |
-| Queue | PC wake without routine token | Ask Claude | PARTIAL | Windows watch task installed, but no verified tray runner command found; no runner pickup claimed |
+| Queue | PC wake without routine token | Ask Claude | SAME | Scheduled task invoked authenticated Claude Code under engineering@; real inbox date request completed in 20 seconds after claim; tested at 390px via synced-file adapter |
 | Content | Photo selection and saved trace | Full Content Queue | PARTIAL | Existing photo/trace handlers preserved; signed-in Graph photo write acceptance remains unverified |
 
 The source index below is a code navigation aid, not evidence that each listed symbol is an independently tested action. PARTIAL remains visible where acceptance is incomplete; it must not be read as SAME.
@@ -1221,3 +1221,7 @@ The source index below is a code navigation aid, not evidence that each listed s
 | design/round5.css:1 | File-level configuration, style or reference data | See source group above | Compare the matching app route | PARTIAL | Check visibility, inputs, output and available actions |
 | design/round6.css:1 | File-level configuration, style or reference data | See source group above | Compare the matching app route | PARTIAL | Check visibility, inputs, output and available actions |
 | design/round6.css.bak-1206-logo.txt:1 | File-level configuration, style or reference data | See source group above | Compare the matching app route | PARTIAL | Check visibility, inputs, output and available actions |
+
+## Queue CLI completion
+
+The cloud queue task remains the backup. The PC task accepts pending and legacy new, claims with a run ID, invokes Sonnet/acceptEdits and writes done/needs you with reply and finishedAt. One lock spans the whole CLI lifetime; timeout kills its process tree after 20 minutes. The test used the actual 390px app queue form and real synced inbox through a local test transport; the physical phone and signed-in Graph upload were not exercised. Five isolated tests pass, including engineering login, timeout recovery/preservation, and prompt argument separation.
