@@ -69,20 +69,20 @@ let PH_SRC={},PH_TRACE=null,PH_DIRS=null,PH_RT=null;const PH_IMG={},PH_REQ={},PH
 const phT=()=>window.CC.ccDirect(),phMcp=()=>window.CC&&window.CC.st&&window.CC.st.mcp,phUri=rel=>"file:///"+SPDB.DRIVE+"/"+rel;
 function phRerender(){clearTimeout(PH_RT);PH_RT=setTimeout(()=>{try{render()}catch(e){}},150)}
 function phParse(t){const out=[],re=/([^\n]*?) \((file|folder), (\d+) bytes\) file:\/\/\/[^\/\s]+\/([0-9A-Z]{34})/g;let m;while((m=re.exec(t)))out.push({name:m[1].trim(),type:m[2],size:+m[3],id:m[4]});return out}
-async function phListDir(rel){if(PH_LIST[rel])return PH_LIST[rel];return PH_LIST[rel]=(async()=>{const mcp=phMcp();if(!mcp)throw new Error("no Microsoft 365");let all=[];
+async function phListDir(rel){if(PH_LIST[rel])return PH_LIST[rel];return PH_LIST[rel]=(async()=>{if(window.CC?.listContentPhotos)return window.CC.listContentPhotos(rel);const mcp=phMcp();if(!mcp)throw new Error("no Microsoft 365");let all=[];
   for(let page=1;page<30;page++){const r=await mcp.callTool(PH_M365,"read_resource",page==1?{uri:phUri(rel)}:{uri:phUri(rel),startPage:page},{cache:{staleTime:600000,gcTime:1800000}});
     const items=phParse(((r&&r.content)||[]).filter(b=>b.type=="text").map(b=>b.text).join("\n"));all=all.concat(items);if(items.length<200)break}
   return all})().catch(e=>{delete PH_LIST[rel];throw e})}
-async function phBlob(item,max){const mcp=phMcp();if(!mcp)return null;const r=await mcp.callTool(PH_M365,"read_resource",{uri:phUri(item)},{cache:{staleTime:3600000,gcTime:7200000}});let u=null;
+async function phBlob(item,max){if(window.CC?.contentPhoto)return window.CC.contentPhoto(item,max);const mcp=phMcp();if(!mcp)return null;const r=await mcp.callTool(PH_M365,"read_resource",{uri:phUri(item)},{cache:{staleTime:3600000,gcTime:7200000}});let u=null;
   for(const b of (r&&r.content)||[]){if(b.type=="image"&&b.data){u="data:"+(b.mimeType||"image/jpeg")+";base64,"+b.data;break}if(b.type=="resource"&&b.resource&&b.resource.blob){u="data:"+(b.resource.mimeType||"image/jpeg")+";base64,"+b.resource.blob;break}}
   if(!u||!max)return u;
   return new Promise(res=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.8))};im.onerror=()=>res(u);im.src=u})}
 async function phInit(){if(PH_TRACE)return;PH_TRACE={};
-  try{const x=await new Promise(res=>{const q=new XMLHttpRequest();q.open("GET","cc/content/photosrc.json?v="+CCV.ver);q.onload=()=>res(q.status<300?JSON.parse(q.responseText):null);q.onerror=()=>res(null);q.send()});PH_SRC=(x&&x.keys)||{}}catch(e){PH_SRC={}}
+  try{const t=await phT().read("boards/cc/apptools/round11/content-photosrc.json");PH_SRC=JSON.parse(t||"{}").keys||{}}catch(e){PH_SRC={}}
   try{const t=await phT().read("boards/content/phototrace.json",60000);if(t)PH_TRACE=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1)).files||{}}catch(e){console.warn("phototrace",e)}
   phRerender()}
 function phKeysFor(p){const ks=(Array.isArray(p.photos)&&p.photos.length?p.photos:(p.photo?[p.photo]:[])).map(photoKey);for(const k in PH_SRC)if((PH_SRC[k].posts||[]).includes(p.id)&&!ks.includes(k))ks.push(k);return ks}
-function phWant(k){const tr=PH_TRACE&&PH_TRACE[k];if(!tr||PH_IMG[k]||PH_REQ[k])return;if(!phMcp()){setTimeout(phRerender,3000);return}PH_REQ[k]=1;
+function phWant(k){const tr=PH_TRACE&&PH_TRACE[k];if(!tr||PH_IMG[k]||PH_REQ[k])return;if(!window.CC?.contentPhoto&&!phMcp())return;PH_REQ[k]=1;
   phBlob(tr.item,1600).then(u=>{if(u)PH_IMG[k]=u;else PH_REQ[k]=2;phRerender()},e=>{console.warn("photo",k,e);PH_REQ[k]=2;phRerender()})}
 async function phCandidates(k){if(PH_CAND[k])return PH_CAND[k];const s=PH_SRC[k]||{};if(!s.job||!s.date){PH_CAND[k]={dir:"",files:[],note:s.source=="website"?"This one is a website photo (omnimechusa.com media library), not a BuildOps pull.":"No job/date recorded for this photo."};return PH_CAND[k]}
   if(!PH_DIRS)PH_DIRS=(await phListDir(PH_ROOT)).filter(x=>x.type=="folder").map(x=>x.name);
@@ -357,6 +357,11 @@ const RERUN_TASK="trig_017EAtXPYKm1aSbqrKkCFUVC", CARDS_TASK="trig_01Boc9mCV4fgM
 const FIRED_AT={};
 async function ccFire(id,why){
   const last=FIRED_AT[id]||0; if(Date.now()-last<45000)return "recent";
+  if (window.CC?.requestContentWork && (id === RERUN_TASK || id === CARDS_TASK)) {
+    await window.CC.requestContentWork(id === RERUN_TASK ? "rerun" : "approved-finding", why);
+    FIRED_AT[id]=Date.now();
+    return "queued";
+  }
   const m=window.CC&&window.CC.st&&window.CC.st.mcp; if(!m)throw new Error("connectors not loaded");
   await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:id,text:"Fired by Tom's Command Center button: "+why},{cache:false});
   FIRED_AT[id]=Date.now(); return "fired";
@@ -404,7 +409,7 @@ VROOT.addEventListener("click",async ev=>{
         try{await db.doc("meta/rerun").set({requestedAt:at,by:"board",startedAt:st0,status:"running on PC (no Claude)"})}catch(e){}
         toast("Started on your PC. No Claude usage. About 10 min");watchPcRerun(dk,at)}}catch(e){console.warn("desktop rerun",e)}
     // 2nd choice (board open in a browser or phone): fire the PC-bound Claude task.
-    if(!pc){try{await ccFire(RERUN_TASK,"site check Rerun requested "+at);toast("Started on your PC. Takes 30–45 min")}
+    if(!pc){try{const result=await ccFire(RERUN_TASK,"site check Rerun requested "+at);toast(result === "queued" ? "Site check requested in Ask Claude" : "Site check requested")}
       catch(e){toast("Saved, but couldn't start it: "+(e.message||e)+". Hit Rerun again.")}}}
   else toast("Didn't save. Try again.");
   renderLogins();
@@ -464,7 +469,7 @@ VROOT.addEventListener("click",async ev=>{
   const patch={status,tomNote:note,decidedAt:new Date().toISOString()};
   try{const uid=srUser?await srUser.id():null;if(uid)patch.decidedBy=uid}catch(e){}
   try{await db.collection("findings").doc(id).update(patch);
-    if(status==="approved"){try{await ccFire(CARDS_TASK,"card "+id+" approved");toast("Approved. Working it now on your PC")}catch(e){toast("Approved, but couldn't start the worker: "+(e.message||e))}}
+    if(status==="approved"){try{const result=await ccFire(CARDS_TASK,"card "+id+" approved");toast(result === "queued" ? "Approved and added to Ask Claude" : "Approved and requested")}catch(e){toast("Approved. Worker request failed: "+(e.message||e))}}
     else toast("Saved")}
   catch(e){t.querySelectorAll("button").forEach(x=>x.disabled=false);toast("Didn't save. Try again.")}
 });
@@ -476,7 +481,7 @@ async function srResolveNames(){
   if(CC){const q=$("queueView"),bar=document.createElement("div");bar.className="ccbar";bar.append($("week"),$("tally"));q.prepend(bar);SPDB.onTab(t=>{if(t==="queue"||t==="health"||t==="sys")setTab(t)})}
   setTab(tab);ccAnnounce();
   try{db=SPDB?SPDB.open("content"):null}catch(e){db=null}
-  if(!db){$("list").innerHTML=`<div class="empty">Connect Microsoft 365 in claude.ai Settings > Connectors to see live data.</div>`;$("approveAll").disabled=true;return}
+  if(!db){$("list").innerHTML=`<div class="empty">Sign in to Microsoft 365 to see live data.</div>`;$("approveAll").disabled=true;return}
   if(!CC)try{const cdb=await window.claude.use("db");if(cdb)await db.migrateFrom(cdb,["posts","replies","briefs","questions","siteChecks","ideas","findings","meta"])}catch(e){console.warn("migrate",e)}
   if(!CC)try{const user=await window.claude.use("user");const c=user?await user.can("data.write"):null;if(c===false){canWrite=false;$("roNote").hidden=false}}catch(e){}
   db.collection("posts").onSnapshot(s=>{if(s.missing&&CC){$("list").innerHTML=`<div class="empty">Waiting for the team board switchover \u2014 live data appears here once it\u2019s done.</div>`;return}posts=s.docs.map(x=>({id:x.id,...x.data()}));render()},e=>{$("list").innerHTML=`<div class="empty">Can't reach the queue store. Connect Microsoft 365 in claude.ai Settings > Connectors to see live data.</div>`});

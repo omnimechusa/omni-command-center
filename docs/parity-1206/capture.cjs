@@ -81,6 +81,21 @@ const server = http.createServer(async (req, res) => {
                   logRows:shadow?.querySelectorAll('#list details').length ?? null};
         });
         await page.screenshot({path:path.join(output, [version,width,tab,sub].join('-')+'.png'),timeout:10000});
+        if (version === 'after' && tab === 'sales' && sub === 'act') {
+          await page.waitForFunction(() => !!document.querySelector('#toolframe')?.contentWindow?.OmniPermits, {timeout:5000});
+          outcome.proposalPermitSource = true;
+        }
+        if (version === 'after' && tab === 'marketing' && sub === 'content') {
+          await page.getByRole('button',{name:'Open full Content Queue'}).click();
+          const content = page.locator('[data-ccview="content"]');
+          await content.locator('#list .ticket').first().waitFor({timeout:5000});
+          for (const key of ['queue','health','sys']) {
+            await content.locator('button.tab[data-tab="'+key+'"]').click();
+            await page.screenshot({path:path.join(output, [version,width,'content',key].join('-')+'.png')});
+          }
+          outcome.artifactContent = true;
+          await page.getByRole('button',{name:'Back to queue summary'}).click();
+        }
         summary.push({tab,sub,...outcome});
       }
       await page.close();
