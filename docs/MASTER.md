@@ -8,3 +8,5 @@ The GitHub Pages app serves the phone and installed Chrome desktop layouts from 
 - The separate desktop content overlay retains the controls listed in the Round 9 SharePoint report pending port and acceptance.
 - [Round 9 screenshot index](../review/round9/README.md)
 - [Round 10 badge screenshots and fixture](../review/round10/README.md)
+
+- Round 11 starts the artifact parity matrix and adds the artifact QBO log, the embedded tools bridge and Lead Times source labels. See [parity status](parity-1206.md).

@@ -57,3 +57,7 @@ Open the production Pages URL in Chrome and install **Omni Command Center** from
 The **Queue it** button writes to the signed-in user?s SharePoint access at `boards/cc/inbox.json`. The artifact used Claude Code Remote to wake its runner. The source for the independent Windows bridge is `tools/cc_queue_wake.py`. Run with `--check` for a read-only inbox probe. Once the existing Claude routine has API credentials in the PC?s secure environment, `--once` can be called by Windows Task Scheduler. Configure the active seat?s `OMNI_CC_TCM_ROUTINE_ID` and `OMNI_CC_TCM_ROUTINE_TOKEN` or `OMNI_CC_ENGINEERING_ROUTINE_ID` and `OMNI_CC_ENGINEERING_ROUTINE_TOKEN`. Keep those values off Pages and out of Git. Validate the cloud wake before retiring the old trigger. [Claude routine API](https://platform.claude.com/docs/en/api/claude-code/routines-fire)
 
 [Round 9 screenshots](review/round9/README.md)
+
+## Artifact parity review
+
+The comparison and open gaps are in [the parity matrix](docs/parity-1206.md). Duct, electrical, plumbing and pipe load the artifact packages from the private SharePoint folder `boards/cc/apptools/round11`. Real screenshots and the local demo adapter are ignored by Git. See [capture instructions](docs/parity-1206/README.md).

@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -16,6 +17,16 @@ BOARDS = Path.home() / (
     "Claude outputs/boards/cc"
 )
 SEATS = {"tcm@":"TCM","engineering@":"ENGINEERING"}
+
+
+def load_local_settings():
+    path = HERE / ".env"
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and re.fullmatch(r"OMNI_CC_(?:TCM|ENGINEERING)_ROUTINE_(?:ID|TOKEN)", key.strip()):
+            os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
 def read(path):
@@ -77,10 +88,15 @@ def save(path, state):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--boards", type=Path, default=BOARDS)
+    parser.add_argument("--log", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check",action="store_true",help="Read the inbox and count eligible requests without firing a routine.")
     mode.add_argument("--once",action="store_true",help="Wake the configured routine once if needed.")
     args = parser.parse_args()
+    if args.log:
+        args.log.parent.mkdir(parents=True, exist_ok=True)
+        logging.basicConfig(filename=args.log, encoding="utf-8", level=logging.INFO,
+                            format="%(asctime)s %(message)s")
     state_path = HERE / "wake-state.json"
     try:
         if args.check:
@@ -89,12 +105,17 @@ def main():
             print(json.dumps({"seat":seat,"eligible":len(pending),"fired":False}))
             return 0
         import msvcrt
+        load_local_settings()
         with (HERE/"wake.lock").open("a+b") as lock:
             lock.seek(0)
             msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
             seat = read(args.boards/"active.json").get("primary")
             if seat not in SEATS:
                 raise ValueError("Active queue seat is unknown.")
+            name = SEATS[seat]
+            if not os.environ.get(f"OMNI_CC_{name}_ROUTINE_TOKEN"):
+                logging.info("no token (%s)", name) if args.log else print("no token")
+                return 0
             queue = read(args.boards/"inbox.json")
             states = read(state_path) if state_path.exists() else {}
             previous = states.get(seat,{})
@@ -104,7 +125,6 @@ def main():
             pending = list(eligible(queue,seen,now,seat))
             gap = 60 if any(instant for _,instant in pending) else 300
             if pending and now - previous.get("attemptedAt",0) >= gap:
-                name = SEATS[seat]
                 if not os.environ.get(f"OMNI_CC_{name}_ROUTINE_ID") or not os.environ.get(f"OMNI_CC_{name}_ROUTINE_TOKEN"):
                     raise ValueError(f"Missing routine API settings for the {name} seat.")
                 for key,_ in pending:
@@ -113,12 +133,15 @@ def main():
                 # A lost response may already have started the routine.
                 save(state_path,states)
                 fire(seat,len(pending))
+                logging.info("wake accepted for %s (%d eligible)", name, len(pending))
                 print(json.dumps({"seat":seat,"eligible":len(pending),"fired":True}))
             else:
                 print(json.dumps({"seat":seat,"eligible":len(pending),"fired":False}))
         return 0
     except (OSError, KeyError, ValueError) as error:
         message = str(error) if type(error) is ValueError else type(error).__name__
+        if args.log:
+            logging.error("Queue bridge: %s", message)
         print("Queue bridge: " + message, file=sys.stderr)
         return 1
 

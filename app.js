@@ -611,13 +611,13 @@ async function rpcOp(op, a) {
   throw new Error('unknown op ' + op);
 }
 window.addEventListener('message', e => {
-  const d = e.data || {}; if (d.type !== 'cc-tabs' || !toolFrame || e.source !== toolFrame.contentWindow) return;
+  const d = e.data || {}; if (e.origin !== location.origin || d.type !== 'cc-tabs' || !toolFrame?.isConnected || e.source !== toolFrame.contentWindow || !Array.isArray(d.tabs)) return;
   const bar = document.getElementById('tooltabs'); if (!bar) return; const curTab = bar.dataset.cur || (d.tabs[0] && d.tabs[0].key);
   bar.innerHTML = (d.tabs || []).map(t => `<button data-k="${esc(t.key)}" class="${t.key === curTab ? 'on' : ''}" style="white-space:nowrap">${esc(t.label)}${t.n ? ' (' + t.n + ')' : ''}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.onclick = () => { bar.dataset.cur = b.dataset.k; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); toolFrame.contentWindow.postMessage({type: 'cc-tab', tab: b.dataset.k}, location.origin); });
 });
 window.addEventListener('message', async e => {
-  const d = e.data || {}; if (d.type !== 'cc-rpc' || !toolFrame || e.source !== toolFrame.contentWindow) return;
+  const d = e.data || {}; if (e.origin !== location.origin || d.type !== 'cc-rpc' || !toolFrame?.isConnected || e.source !== toolFrame.contentWindow) return;
   let msg; try { msg = {type: 'cc-rpc-res', id: d.id, ok: true, result: await rpcOp(d.op, d.args || {})}; }
   catch (err) { msg = {type: 'cc-rpc-res', id: d.id, ok: false, error: {code: 'rpc_error', message: err.message}}; }
   try { e.source.postMessage(msg, location.origin); } catch (_) {}

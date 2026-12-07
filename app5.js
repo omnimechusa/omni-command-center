@@ -231,7 +231,7 @@ VD.tools = async id => {
   const href = tool.ext || tool.full;
   const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
   return '<div class="kpis">' + kpi(toolCatalog.length, 'Bidding tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
-    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
+    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
 };
 W.tools = async () => {
   const id = sub();
@@ -239,12 +239,14 @@ W.tools = async () => {
   if (!tool?.page) return;
   const frame = document.getElementById('toolframe');
   const key = id === 'codes' ? 'hpwh' : inlineToolKeys[id] || id;
+  const packagePath = ['duct', 'electrical', 'plumb', 'pipe'].includes(key) ? 'round11/' + key : key;
   try {
     const html = await data('tool.' + key, async () => {
       if (key === 'credits') return spText(board('cc/tools/credits/index.html.txt'));
-      return spText(board('cc/apptools/' + key + '.html'));
+      return spText(board('cc/apptools/' + packagePath + '.html'));
     }, 60);
     if (!frame?.isConnected) return;
+    toolFrame = frame;
     if (id === 'codes') frame.addEventListener('load', () => {
       const tab = [...frame.contentDocument.querySelectorAll('button')].find(b => /codes/i.test(b.textContent));
       tab?.click();
@@ -306,7 +308,7 @@ bgBadges=async function(){
   if(personal)BADGE.command_personal=personal.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
   if(incidents&&decisions)BADGE.command_incidents=incidents.filter(i=>i.status==='needs-tom'&&!decisions.docs?.[i.id]?.choice).length;
   if(systems)BADGE.command_systems=docsOf(systems).filter(reviewWaiting1204).length;
-  if(posts)BADGE.marketing_content=posts.filter(p=>/^(new|pending)$/i.test(p.status||'')&&!isSunk('post_'+p.id)).length;
+  if(posts)BADGE.marketing_content=posts.filter(p=>p.status==='needs channel'||(/^(new|pending)$/i.test(p.status||'')&&!isSunk('post_'+p.id))).length;
   if(leads)BADGE.marketing_leads=leads.filter(l=>!isSunk('lead_'+(l.internetMessageId||l.id))).length;
   if(reviews)BADGE.marketing_reviews=reviews.reviews.filter(r=>r.status==='proposed'&&!isSunk('rev_'+r.id)).length;
   if(site){const failures=siteFailures1204(mLatest(docsOf(site)));if(failures!==null)BADGE.marketing_site=failures;}
