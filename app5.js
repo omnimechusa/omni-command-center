@@ -259,6 +259,14 @@ W.tools = async () => {
 };
 
 const badgesOld1204=bgBadges;
+let badgeMutationTimer10=0;
+function badgeMutation10(){clearTimeout(badgeMutationTimer10);badgeMutationTimer10=setTimeout(()=>{for(const key of Object.keys(mem))delete mem[key];if(typeof bgBadges==='function')void bgBadges();},850);}
+const graphRead10=g;
+g=async function(path,opt={}){const result=await graphRead10(path,opt);if(opt.method&&opt.method!=='GET')badgeMutation10();return result;};
+const graphWrite10=gw;
+gw=async function(path,opt,scopes,what){const result=await graphWrite10(path,opt,scopes,what);badgeMutation10();return result;};
+document.addEventListener('click',event=>{if(event.target.closest('[data-x],button.check'))badgeMutation10();},true);
+$('#refresh').onclick=()=>{for(const key of Object.keys(mem))delete mem[key];render();void bgBadges();};
 async function salesBadge1204(){
   const [bids,crm,follow,filing]=await Promise.all([L.bids().then(docsOf),dbLoad('proposal','crm',5).then(docsOf),
     L.followups().then(docsOf),dbLoad('proposal','filing',15).then(docsOf)]);
@@ -281,16 +289,19 @@ async function constructionBadge1204(){
   BADGE.construction_act=ids.filter(id=>!isSunk(id)).length;
   const [lead, alerts]=await Promise.all([L.lead(),L.leadAlerts().catch(()=>null)]);
   for (const boardName of ['construction', 'service']) {
-    BADGE[boardName+'_leadtime']=leadTimes.alertsFor(leadTimes.rowsFrom(lead, boardName),alerts||{}).filter(a=>a.severity==='red').length;
+  BADGE[boardName+'_leadtime']=leadTimes.alertsFor(leadTimes.rowsFrom(lead, boardName),alerts||{}).filter(a=>a.severity==='red'||a.severity==='amber').length;
   }
 }
 bgBadges=async function(){
   await badgesOld1204();
   const results=await Promise.allSettled([
     workItems(false),workItems(true),L.incidents(),dbLoad('cc','incidents-decisions',2),review1204(),mPosts(),L.leads(),mRev(),L.site(),
-    L.todoBoard1204(),salesBadge1204(),constructionBadge1204()
+    L.todoBoard1204(),salesBadge1204(),constructionBadge1204(),L.inboxFull(),L.queue(),L.mgmt(),savedReports9('timecard'),
+    savedReports9('daily'),L.checkins().catch(()=>[]),dbLoad('cc','field-actions',2),pageItems1204('/me/mailFolders/drafts/messages?$top=100&$select=id'),
+    L.qbo().catch(()=>null),L.plan().catch(()=>null),L.pl().catch(()=>null),dbLoad('proposal','crm',5),dbLoad('proposal','filing',15),L.bids().then(docsOf),L.followups().then(docsOf),
+    dbLoad('content','ideas',10),dbLoad('content','questions',10),todayCounts1204(),wrapModel().catch(()=>null),dbLoad('cc','replyq',3)
   ]);
-  const [work,personal,incidents,decisions,systems,posts,leads,reviews,site,todo]=results.map(r=>r.status==='fulfilled'?r.value:null);
+  const [work,personal,incidents,decisions,systems,posts,leads,reviews,site,todo,_sales,_construction,inbox,queue,mgmt,timecards,daily,checkins,fieldActions,drafts,qbo,plan,pl,crm,filing,bids,follow,ideas,questions,todayStats,wrap,replyq]=results.map(r=>r.status==='fulfilled'?r.value:null);
   if(work)BADGE.command_work=work.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
   if(personal)BADGE.command_personal=personal.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
   if(incidents&&decisions)BADGE.command_incidents=incidents.filter(i=>i.status==='needs-tom'&&!decisions.docs?.[i.id]?.choice).length;
@@ -303,28 +314,66 @@ bgBadges=async function(){
     const due=due1204(t.dueDateTime?.dateTime);
     return t.status!=='completed'&&due&&due<todayYMD();
   }).length;
-  BADGE.marketing_systems=['content','leads','reviews','site'].reduce((n,k)=>n+(BADGE['marketing_'+k]||0),0);
+  if(inbox){
+    BADGE.command_inbox=inbox.value.filter(m=>m.isRead===false).length;
+    const byIm=new Map(docsOf(replyq||{}).filter(d=>d.imid).map(d=>[d.imid,d]));
+    const groups=new Map();
+    for(const m of inbox.value){const key=normSubj(m.subject)||('_'+(m.internetMessageId||m.id));const list=groups.get(key)||[];list.push(m);groups.set(key,list);}
+    BADGE.command_email=[...groups.entries()].filter(([key,arr])=>{arr.sort((a,b)=>String(b.receivedDateTime).localeCompare(String(a.receivedDateTime)));const top=arr[0],d=byIm.get(top.internetMessageId)||{};const status=d.status||'new';return status!=='sent'&&!arr.slice(1).every(x=>(byIm.get(x.internetMessageId)||{}).status==='sent')&&!isSunk('m_'+key);}).length;
+  }
+  if(queue)BADGE.command_queue=docsOf(queue).filter(i=>/needs you|error/i.test(i.status||'')).length;
+  if(mgmt){const open=mgmt.filter(x=>!/completed|duplicate|by design|won't fix/i.test(x.Status||'')&&/tom/i.test(String(x._who||x.AssignedTo||'')));BADGE.command_admin=open.length;}
+  if(timecards){const reviewed=store.get('timecardReviewed10',{});BADGE.command_timecards=timecards.slice(0,12).filter(x=>!reviewed[x.id]).length;}
+  if(daily&&checkins){const states=fieldActions?.docs||{},mail=checkins[0];BADGE.command_daily=mail?parseCheckins(mail).filter((x,i)=>x.flags.length&&states[String(mail.id||mail.receivedDateTime)+'-'+i]?.status!=='done').length:0;}
+  if(drafts)BADGE.command_drafts=drafts.length;
+  if(todayStats){const n=(todayStats.bids||0)+(todayStats.lateBids||0)+(todayStats.lateTodo||0)+(todayStats.lateFollow||0);BADGE.command_today=n;BADGE.__urgent_command_today=!!((todayStats.lateBids||0)+(todayStats.lateTodo||0)+(todayStats.lateFollow||0));}
+  if(wrap)BADGE.wrap_myweek=wMine(wrap).filter(a=>!isSunk(wKey(a))).length;
+  if(todo){const tasks=todoGroup1204(todo)?.tasks||[];BADGE.command_todo=tasks.filter(t=>t.status!=='completed'&&due1204(t.dueDateTime?.dateTime)&&due1204(t.dueDateTime.dateTime)<todayYMD()).length;}
+  if(bids){const rows=Array.isArray(bids)?bids:docsOf(bids),open=rows.filter(openBid1204),today=todayYMD(),end=days1204(today,7),due=open.filter(b=>due1204(b.due)>=today&&due1204(b.due)<=end),late=open.filter(b=>due1204(b.due)&&due1204(b.due)<today);BADGE.sales_due=due.length+late.length;BADGE.__urgent_sales_due=late.length>0;BADGE.sales_hold=rows.filter(b=>bOpen(b)&&b.section==='on_hold'&&!isSunk('bid_'+b.id)).length;}
+  if(follow)BADGE.sales_followups=fuLists(Array.isArray(follow)?follow:docsOf(follow),'Tom').due.length;
+  if(crm)BADGE.sales_crm=docsOf(crm).filter(x=>x.status==='pending').length;
+  if(filing)BADGE.sales_filing=docsOf(filing).filter(x=>/needs_review|needs_folder|failed/.test(x.status||'')).length;
+  if(qbo){const ar=qbo.ar||{},ap=qbo.ap||{};BADGE.finance_ar=(ar.customers||[]).filter(x=>x.total>0&&x.over60>0).length;BADGE.finance_ap=(ap.vendors||[]).filter(x=>x.over30>0).length;
+    let n=BADGE.finance_ar+BADGE.finance_ap+(ar.customers||[]).filter(x=>x.total < -1000).length;
+    if(ar.total&&ar.over60/ar.total>.1)n++;
+    if(pl?.periods?.mtd&&pl?.periods?.lm){const rev=plSum(pl.periods.mtd,'Income','Total'),prev=plSum(pl.periods.lm,'Income','Total'),dom=+todayYMD().slice(8),dim=new Date(+todayYMD().slice(0,4),+todayYMD().slice(5,7),0).getDate();if(prev&&rev/dom*dim/prev<.85)n++;}
+    BADGE.finance_act=n+(plan?.getReady||[]).filter(x=>/tom/i.test(x[1])).length;BADGE.finance_plan=(plan?.getReady||[]).filter(x=>/tom/i.test(x[1])&&x[2]<todayYMD()).length;}
+  if(ideas)BADGE.marketing_ideas=openIdeas(docsOf(ideas)).filter(x=>x.priority==='high'||x.status==='question').length;
+  if(questions){const n=docsOf(questions).filter(x=>!x.status||/^(open|new)$/i.test(x.status)).length;BADGE.marketing_act=(BADGE.marketing_content||0)+(BADGE.marketing_leads||0)+(BADGE.marketing_reviews||0)+(BADGE.marketing_site||0)+(BADGE.marketing_ideas||0)+n;}
+  if(checkins?.length){const states=fieldActions?.docs||{},mail=checkins[0];BADGE.construction_checkins=mail?parseCheckins(mail).filter((x,i)=>x.flags.length&&states[String(mail.id||mail.receivedDateTime)+'-'+i]?.status!=='done').length:0;}
+  const per=await cPermits().catch(()=>null);if(per)BADGE.construction_permitdesk=per.permits.filter(p=>p.open&&p.flags.length).length;
+  BADGE.tools_permits=BADGE.construction_permitdesk||0;
+  BADGE.marketing_systems=docsOf(systems||{}).filter(reviewWaiting1204).length;
   paintNav();
 };
 const navPaint1204=paintNav;
-const attentionBadge = key => !window.CCPresentation.infoKeys.has(key.split('_').slice(1).join('_'));
 paintNav=function(){
   navPaint1204();
+  const inventoryTabs=Object.assign({},TABS,{tools:subsOf('tools')});
+  const inventory=CCBadgeInventory.build(inventoryTabs);
   for(const button of document.querySelectorAll('#tabs button')){
-    const tab=button.dataset.tab;
-    const badges=Object.entries(BADGE).filter(([key])=>key.startsWith(tab+'_')&&key!==tab+'_act');
-    const sum=tab==='construction'?(BADGE.construction_act||0)+(BADGE.construction_leadtime||0):
-      tab==='sales'?BADGE.sales_act||0:tab==='marketing'?BADGE.marketing_systems||0:
-      badges.reduce((n,[,v])=>n+(+v||0),0)||BADGE[tab+'_act']||0;
-    const waits=tab==='command'?badges.some(([key,value])=>value>0&&attentionBadge(key)):sum>0;
+    const tab=button.dataset.tab,entries=inventory.filter(x=>x.section===tab&&x.actionable);
+    let sum=entries.reduce((n,x)=>n+(Number(BADGE[x.source])||0),0);
+    let waits=entries.some(x=>Number(BADGE[x.source])>0&&BADGE['__urgent_'+x.source]!==false);
+    if(tab==='wrap'&&WR.model){const action=WR.model.sections.find(x=>/ACTION LISTS/.test(x.name));for(const lane of action?.subs||[]){if(lane.name==='TOM'||/CREW/.test(lane.name)){const count=WR.model.actions.filter(a=>a.group===lane.name&&(lane.name==='TOM'||a.owner==='Tom')&&!isSunk(wKey(a))).length;sum+=count;waits=waits||count>0;}}}
     window.CCPresentation.badge(button,sum,waits);
+    button.dataset.badgeSource=entries.length?'inventory':'informational';
     if (tab === cur.tab) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   }
   for(const button of document.querySelectorAll('#sub button')){
-    const key=cur.tab+'_'+button.dataset.s;
-    const value=cur.tab==='tools' ? (button.dataset.s==='permits' ? BADGE.construction_permitdesk : 0) : BADGE[key];
-    window.CCPresentation.badge(button,value,attentionBadge(key));
+    const item=inventory.find(x=>x.section===cur.tab&&x.key===button.dataset.s);
+    let value=item?.actionable?(Number(BADGE[item.source])||0):0;
+    let urgent=!!(item?.actionable&&value>0&&BADGE['__urgent_'+item.source]!==false);
+    if(cur.tab==='wrap'&&/^al-/.test(button.dataset.s)){
+      const group=WR.model?.sections.find(x=>/ACTION LISTS/.test(x.name))?.subs.find(x=>wGrpKey(x.name)===button.dataset.s)?.name;
+      const tomLane=group==='TOM'||/CREW/.test(group||'');
+      value=group&&tomLane?WR.model.actions.filter(a=>a.group===group&&(group==='TOM'||a.owner==='Tom')&&!isSunk(wKey(a))).length:0;
+      urgent=value>0;
+      button.dataset.badgeSource=tomLane?'wrap-actions':'informational';
+    }
+    window.CCPresentation.badge(button,value,urgent);
+    if(!(cur.tab==='wrap'&&/^al-/.test(button.dataset.s)))button.dataset.badgeSource=item?.actionable?'inventory':'informational';
     if (button.dataset.s === sub()) button.setAttribute('aria-current','page');
   }
 };
@@ -469,7 +518,8 @@ async function savedReports9(kind) {
   return docsOf(result).filter(row => row.kind === kind)
     .sort((a,b) => String(b.received).localeCompare(String(a.received)));
 }
-function reportCards9(rows, limit) {
+function reportCards9(rows, limit, reviewTimecards = false) {
+  const reviewed=store.get('timecardReviewed10',{});
   return rows.slice(0,limit).map((row, index) => {
     const local = String(row.file || '').replace(/^\/+/,'');
     const href = /^https:\/\//i.test(String(row.webUrl)) ? row.webUrl : '';
@@ -479,7 +529,7 @@ function reportCards9(rows, limit) {
       (row.text ? '<p class="p" style="white-space:pre-wrap">' + esc(row.text) + '</p>' : '') +
       '<div class="acts">' + (local.startsWith(reportFolder9) ?
         '<button class="btn" data-x="sheet9" data-path="' + esc(local) + '">Show sheet</button>' : '') +
-      (href ? source1204(href,'Open file') : '') + '</div></details>';
+      (href ? source1204(href,'Open file') : '') + (reviewTimecards?(reviewed[row.id]?'<span class="pill g">Reviewed</span>':'<button class="btn" data-x="timecardReview10" data-id="'+esc(row.id)+'">Mark reviewed</button>'):'') + '</div></details>';
   }).join('');
 }
 V.command_daily = async () => {
@@ -491,8 +541,9 @@ V.command_daily = async () => {
 };
 V.command_timecards = async () => {
   const rows = await savedReports9('timecard').catch(() => []);
-  return rows.length ? '<h2>Saved timecard exceptions</h2>' + reportCards9(rows,12) : timecardsBefore9();
+  return rows.length ? '<h2>Saved timecard exceptions</h2>' + reportCards9(rows,12,true) : timecardsBefore9();
 };
+X.timecardReview10=d=>{const state=store.get('timecardReviewed10',{});state[d.id]=new Date().toISOString();store.set('timecardReviewed10',state);badgeMutation10();render();};
 X.sheet9 = async d => {
   const path = d.path;
   if (!path.startsWith(reportFolder9) || path.split('/').includes('..')) return;

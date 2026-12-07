@@ -1,11 +1,11 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v31';
+const SHELL = 'omni-cc-v32';
 const FILES = [
   'index.html', 'styles.css?v=31', 'round6.css?v=31', 'round9.css?v=31', 'config.js?v=31',
-  'app.js?v=31', 'app2.js?v=31', 'app3.js?v=31', 'app4.js?v=31', 'app5.js?v=31',
+  'app.js?v=32', 'app2.js?v=31', 'app3.js?v=31', 'app4.js?v=31', 'app5.js?v=32',
   'lib/tool-catalog.js?v=31', 'lib/signature.js?v=31', 'lib/presentation.js?v=31', 'lib/round9.js?v=31',
-  'lib/freshness.js?v=31', 'lib/leadtime.js?v=31', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=31', 'manifest.webmanifest?v=31', 'round10.css?v=31', 'app6.js?v=31', 'cc/lib/dash.js?v=31', 'cc/lib/ccv.js?v=31', 'lib/ccv-host.js?v=31',
+  'lib/freshness.js?v=31', 'lib/leadtime.js?v=31', 'lib/badge-inventory.js?v=32', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=31', 'manifest.webmanifest?v=31', 'round10.css?v=31', 'app6.js?v=32', 'cc/lib/dash.js?v=31', 'cc/lib/ccv.js?v=31', 'lib/ccv-host.js?v=31',
   ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=31'),
   'icons/icon-maskable-512.png?v=31', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),

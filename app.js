@@ -262,7 +262,7 @@ function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } cat
 function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
 function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
-$('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); };
+$('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); if (typeof bgBadges === 'function') void bgBadges(); };
 function paintNav() {
   document.body.dataset.ccSection = cur.tab;
   const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
@@ -691,6 +691,7 @@ async function queueWrite(mutate) {
     confirm: () => spJSON(path, 'no-store'),
   }, mutate);
   mem.queue = {v:confirmed, t:Date.now()};
+  if (typeof badgeMutation10 === 'function') badgeMutation10();
 }
 async function queueAdd(item) {
   const id = 'i' + Date.now() + Math.random().toString(36).slice(2, 8);
