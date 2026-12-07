@@ -49,6 +49,7 @@ function card(p){
       ${p.link?`<dt>Link</dt><dd>${esc(p.link)}</dd>`:""}
       ${src?`<dt>Sources</dt><dd>${src}</dd>`:""}
       ${p.notes?`<dt>Note</dt><dd>${esc(p.notes)}</dd>`:""}
+      ${p.metaStatus?`<dt>Meta</dt><dd>${esc(p.metaStatus)}${p.metaReason?` ? ${esc(p.metaReason)}`:""}</dd>`:""}
       ${p.scheduledIn?`<dt>Scheduled</dt><dd>${esc(p.scheduledIn)}${p.scheduleNote?` — ${esc(p.scheduleNote)}`:""}</dd>`:""}
     </dl>
     ${p.tomNote?`<div class="note"><b>Your note:</b> ${esc(p.tomNote)}</div>`:""}

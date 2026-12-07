@@ -78,6 +78,7 @@ const server = http.createServer(async (req, res) => {
           return {error:!!document.querySelector('#view > .err'),errorText:document.querySelector('#view > .err')?.textContent,loading:!!document.querySelector('#view .loading'),
                   embedded:!!shadow || !!frame?.contentDocument?.body?.children.length,priceState:frame?.contentWindow?.__PX?.src || null,
                   toolSource:frame?.contentDocument?.getElementById('pxsrc')?.textContent?.startsWith('Prices: SharePoint') || false,
+                  pipe:frame?.contentWindow && cur.tab === "tools" && sub() === "pipe" ? {config:frame.contentWindow.eval("typeof CFG !== 'undefined' && CFG"),error:frame.contentWindow.eval("typeof DBERR !== 'undefined' ? DBERR : null"),runs:frame.contentWindow.eval("typeof RUNS !== 'undefined' ? RUNS.length : null"),prices:frame.contentWindow.eval("typeof OV !== 'undefined' ? Object.keys(OV).length : null")} : null,
                   logRows:shadow?.querySelectorAll('#list details').length ?? null};
         });
         await page.screenshot({path:path.join(output, [version,width,tab,sub].join('-')+'.png'),timeout:10000});
@@ -95,6 +96,17 @@ const server = http.createServer(async (req, res) => {
           }
           outcome.artifactContent = true;
           await page.getByRole('button',{name:'Back to queue summary'}).click();
+        }
+        if (version === 'after' && tab === 'wrap' && await page.locator('[data-wrap-row11]').count()) {
+          const table = page.locator('[data-wrap-table11]').first();
+          const count = await table.locator('[data-wrap-row11]').count();
+          await table.locator('[data-wrap-filter11]').fill('__omni_no_such_row_11__');
+          if (await table.locator('[data-wrap-row11]:visible').count()) throw new Error('Wrap filter did not hide unmatched rows');
+          await table.locator('[data-wrap-filter11]').fill('');
+          if (await table.locator('[data-wrap-row11]:visible').count() !== count) throw new Error('Wrap filter lost rows');
+          await page.locator('[data-x="wrapSort11"]').first().click();
+          outcome.wrapFilterSort = true;
+          outcome.wrapRows = count;
         }
         summary.push({tab,sub,...outcome});
       }

@@ -1,5 +1,36 @@
 'use strict';
 
+/* Artifact Wrap-Up tables expose a filter, sortable columns and source links. */
+const wrapRowsNative11 = wRows;
+const wrapTableState11 = {};
+wRows = function (cols, rows) {
+  const key = sub() + ':' + cols.join('|'), state = wrapTableState11[key] || {column:null, descending:false};
+  const ordered = rows.slice().sort((a, b) => {
+    if (state.column === null) return 0;
+    const compare = wCellTxt(a[state.column]).localeCompare(wCellTxt(b[state.column]));
+    return state.descending ? -compare : compare;
+  });
+  return `<section data-wrap-table11><div class="toolbar"><input data-wrap-filter11 placeholder="Filter this section" aria-label="Filter wrap-up rows"><span class="muted">${rows.length} rows</span></div>` +
+    `<div class="acts">${cols.map((column, index) => `<button class="btn" data-x="wrapSort11" data-table="${esc(key)}" data-column="${index}">${esc(column)}${index === state.column ? state.descending ? ' ▼' : ' ▲' : ''}</button>`).join('')}</div>` +
+    '<div data-wrap-rows11>' + ordered.map(row => {
+      const links = row.flatMap(cell => cell.links || []).filter(link => /^https?:\/\//i.test(link.h));
+      return '<div data-wrap-row11>' + wrapRowsNative11(cols, [row]) +
+        (links.length ? '<div class="acts">' + links.map(link => `<a class="btn" href="${esc(link.h)}" target="_blank" rel="noopener noreferrer">${esc(link.t || 'Open source')}</a>`).join('') + '</div>' : '') + '</div>';
+    }).join('') + '</div></section>';
+};
+X.wrapSort11 = ({column, table}) => {
+  const key = table, previous = wrapTableState11[key];
+  wrapTableState11[key] = {column:Number(column), descending:previous?.column === Number(column) && !previous.descending};
+  render();
+};
+document.addEventListener('input', event => {
+  if (!event.target.matches('[data-wrap-filter11]')) return;
+  const needle = event.target.value.trim().toLocaleLowerCase();
+  event.target.closest('[data-wrap-table11]').querySelectorAll('[data-wrap-row11]').forEach(row => {
+    row.hidden = !row.textContent.toLocaleLowerCase().includes(needle);
+  });
+});
+
 /* Round 11 artifact views. Keep approvals and writes on their existing routes. */
 V.finance_log = async () => ccvSlot('qbo', 'log');
 V.construction_permitdesk = async () => `<div id="toolin" data-k="">
@@ -36,7 +67,16 @@ toolInline = async key => {
 };
 
 function blockedChannels11(posts) {
-  return posts.filter(post => post.status === 'needs channel');
+  return posts.filter(post => post.status === 'needs channel' || post.metaStatus === 'failed');
+}
+
+function metaReceipts11(posts) {
+  const social = posts.filter(post => /^(facebook|instagram)$/i.test(post.channel || ''));
+  if (!social.length) return '';
+  return '<h2>Meta publishing status</h2>' + social.map(post => {
+    const state = post.metaStatus || (String(post.scheduledIn || '').startsWith('meta:') ? 'scheduled' : post.status === 'posted' ? 'posted (queue receipt)' : 'not scheduled');
+    return `<article class="card"><div class="t">${esc(post.title || post.id)}</div><div class="s">${esc(post.channel)} · ${esc(state)}</div>${post.metaReason ? `<p>${esc(post.metaReason)}</p>` : ''}</article>`;
+  }).join('');
 }
 
 function channelCards11(posts) {
@@ -45,7 +85,7 @@ function channelCards11(posts) {
   return '<h2>Needs channel</h2>' + blocked.map(post => `<article class="card flag">
     <div class="t">${esc(post.title || 'Approved post')}</div>
     <div class="s">${esc(post.channel)} · ${esc(post.date || 'No date')}</div>
-    <p>${esc(post.scheduleNote || 'Connect this publishing channel in Buffer.')}</p>
+    <p>${esc(post.scheduleNote || 'Configure this publishing channel.')}</p>
     <button class="btn" data-x="go" data-tab="marketing" data-s="content">Open Content Queue</button>
   </article>`).join('');
 }
@@ -91,16 +131,16 @@ V.marketing_content = async () => {
     (blocked.length ? '<h2>Needs channel</h2>' + blocked.map(post => `<article class="card flag">
     <div class="t">${esc(post.title || 'Approved post')}</div>
     <div class="s">${esc(post.channel)} · ${esc(post.date || 'No date')}</div>
-    <p>${esc(post.scheduleNote || 'Connect this publishing channel in Buffer.')}</p>
+    <p>${esc(post.scheduleNote || 'Configure this publishing channel.')}</p>
     <button class="btn" data-x="retryChannel11" data-id="${esc(post.id)}">Retry after connecting</button>
-  </article>`).join('') : '') + html +
+  </article>`).join('') : '') + html + metaReceipts11(posts) +
     (drafts.length ? '<h2>Drafted on site</h2>' + drafts.map(postCard).join('') : '');
 };
 
 X.retryChannel11 = async ({id}) => {
   const doc = (await mPosts()).find(post => post.id === id);
-  if (doc?.status !== 'needs channel') throw new Error('This item changed. Refresh the queue.');
-  await dbUpdate('content', 'posts', id, {status:'approved', scheduleNote:'Ready to retry after connecting the channel.'});
+  if (doc?.status !== 'needs channel' && doc?.metaStatus !== 'failed') throw new Error('This item changed. Refresh the queue.');
+  await dbUpdate('content', 'posts', id, {status:'approved', metaStatus:'', metaReason:'', scheduleNote:'Ready to retry after connecting the channel.'});
   toast('Returned to the approved queue');
   render();
 };

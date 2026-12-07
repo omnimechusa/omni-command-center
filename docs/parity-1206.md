@@ -36,6 +36,25 @@ Baseline: artifact export 8ef19b64 and its synced add-ons; app main at 3a52728. 
 | Connector / fire_trigger and inboxAdd | Wake runner and add requests | boards/cc/inbox.json and Claude runner | Command > Ask Claude | PARTIAL | Verify pending request and runner pickup |
 | Connector / Outlook drafts | Create and inspect draft | Microsoft Graph delegated mailbox | Command > Drafts and Sales > Follow-ups | PARTIAL | Verify existing graph draft paths |
 
+
+## Continuation verification ? Dec 6, 11:05 PM Pacific
+
+| Artifact place | Action/data | App place | Status | Evidence or remaining reason |
+|---|---|---|---|---|
+| Pipe pricer | Load shared price overrides | Tools > Pipe | SAME | At both 390/1280, CFG=true, DBERR empty, OV has 121 fields from boards/pipe/config.json; baseline CFG=false and no overrides |
+| Pipe pricer | Load saved run log | Tools > Pipe | SAME | RUNS.length=2 at both widths; boards/pipe/runs.json has two records |
+| Pipe pricer | Price calculation, whole-piece purchases, learned factors | Tools > Pipe | SAME | Private package runs the artifact's engLS/engLP/engGS/engUG, priceOut and learn implementations |
+| Pipe pricer | Apply prices / save run / enter actual | Tools > Pipe | PARTIAL | Artifact handler retained and shared SPDB write route present; production price and run changes need isolated write acceptance |
+| Proposal | Permit module | Sales > Needs you | SAME | OmniPermits loads from the private SharePoint runtime module at both widths |
+| Content | Queue, health and systems panels | Marketing > full Content Queue | SAME | Artifact panes opened at both widths; their original view code is retained |
+| Content | Meta receipt and failure reason | Marketing > Content Queue | DIFFERENT | Added explicit metaStatus/metaReason; historical posted rows are labeled queue receipts, not independently verified Meta receipts |
+| Content | Website draft receipt | Marketing > Content Queue | DIFFERENT | Six approved items created as WordPress drafts; WordPress IDs and status read back via REST |
+| Wrap-Up | Table text filter, sortable columns and source links | All tabular Wrap-Up sections | SAME | Restored artifact controls; browser checks unmatched filter/reset/sort at both widths |
+| Queue | PC wake without routine token | Ask Claude | PARTIAL | Windows watch task installed, but no verified tray runner command found; no runner pickup claimed |
+| Content | Photo selection and saved trace | Full Content Queue | PARTIAL | Existing photo/trace handlers preserved; signed-in Graph photo write acceptance remains unverified |
+
+The source index below is a code navigation aid, not evidence that each listed symbol is an independently tested action. PARTIAL remains visible where acceptance is incomplete; it must not be read as SAME.
+
 ## Source index
 
 | Artifact place | What it shows/does | Data source | App place | Status | Fix |

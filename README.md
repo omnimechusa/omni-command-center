@@ -61,3 +61,5 @@ The **Queue it** button writes to the signed-in user?s SharePoint access at `boa
 ## Artifact parity review
 
 The comparison and open gaps are in [the parity matrix](docs/parity-1206.md). Duct, electrical, plumbing and pipe load the artifact packages from the private SharePoint folder `boards/cc/apptools/round11`. Real screenshots and the local demo adapter are ignored by Git. See [capture instructions](docs/parity-1206/README.md).
+
+Round 11 PC watch uses `tools/cc_queue_watch.py` (installed under `C:\OmniAgent\cc-queue-wake`) every two minutes. It requires a verified local runner command in private runner.json; no Claude routine API token is used. `--check` only inspects the shared queue. Current phone requests still use boards/cc/inbox.json; the watcher also checks collections in boards/cc/queue.

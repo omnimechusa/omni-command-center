@@ -1,3 +1,5 @@
 /mock.js
 /mock-data/
 /docs/parity-1206/private/
+
+__pycache__/
