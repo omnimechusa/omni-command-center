@@ -73,3 +73,7 @@ On Tom's PC, install Playwright for Node in the parent workspace and extract the
 Independent action comparisons: `node tools/parity-contracts.cjs`, `node tools/parity-content.cjs`, `node tools/parity-lists.cjs`, `node tools/parity-pipe.cjs`, `node tools/parity-photo.cjs`, `node tools/parity-proposal.cjs`, `node tools/parity-tools.cjs`, `node tools/parity-mail.cjs`, and `node tools/parity-jobboard.cjs`. These do not send mail or publish content. The harness snapshot is bounded: it does not prove actual external delivery or replace the signed-in report-attachment check.
 
 Run the source-only guards with `node tools/test-badge-inventory.cjs`, `node tools/test-ccv-host.cjs`, `node tools/test-parity-inventory.cjs`, `node tools/test-shell.cjs`, `py tools/test_queue_watch.py`, and `py tools/contentpush/test_meta_wait.py`.
+
+## Round 12
+
+Build v38 adds per-view freshness details and active refresh, a shared photo lightbox, manual Lead Times completion/cancellation, Service Job Reports, confirmed follow-up outcomes, live Outlook On Hold/Might Bid checks, and one shared Content Queue waiting filter. Round 12 comparison captures are stored outside Git in `Claude outputs/cc-fixes-1204/shots-12`.

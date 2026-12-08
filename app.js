@@ -102,8 +102,8 @@ async function data(key, fn, maxAgeMin = 5) {
   activeReads1204?.add(key);
   const m = mem[key];
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
-  try { const v = await fn(); mem[key] = {v, t: Date.now()}; store.set('c.' + key, {v, t: Date.now()}); return v; }
-  catch (e) { const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); return old.v; } throw e; }
+  try { const v = await fn(); mem[key] = {v, t: Date.now(), maxAgeMin}; store.set('c.' + key, {v, t: Date.now(), maxAgeMin}); return v; }
+  catch (e) { const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); mem[key] = old; return old.v; } throw e; }
 }
 
 /* ---------------- loaders ---------------- */
@@ -274,7 +274,17 @@ function paintNav() {
   const on = $('#sub .on'); if (on) { const nav = $('#sub'); nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2); }
 }
 
-let seq = 0, lastKey = '', lastPaintedHtml = '';
+let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
+function scheduleRouteRefresh12(key, reads) {
+  clearTimeout(routeRefreshTimer12);
+  const ages=[...reads].map(name=>mem[name]?.maxAgeMin).filter(Number.isFinite);
+  const delay=Math.max(30000,Math.min(ages.length?Math.min(...ages)*60000:120000,30*60000));
+  routeRefreshTimer12=setTimeout(()=>{
+    if(document.hidden||cur.tab+'_'+sub()!==key){scheduleRouteRefresh12(key,reads);return;}
+    for(const name of reads)if(!String(name).startsWith('Graph:'))delete mem[name];
+    void render();
+  },delay);
+}
 async function render() {
   const my = ++seq; refreshSeat();
   paintNav();
@@ -297,13 +307,26 @@ async function render() {
     window.CCPresentation.present();
     CCRound9.present(view, cur.tab, sub());
     showRouteSource(cur.tab);
+    showRouteFreshness(key, reads);
     if (same) window.scrollTo(0, y);
     paintNav();
   } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = err(e); } }
   finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
-  if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); }
+  if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
 }
 const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy from ${esc(d.__stale)}</div>` : '';
+function showRouteFreshness(key, reads) {
+  const items = [...reads].map(k => [k, mem[k]]).filter(([,m]) => m?.t);
+  const direct = [...reads].filter(k=>String(k).startsWith('Graph:')).map(k=>String(k).slice(6));
+  const latest = items.length ? Math.min(...items.map(([,m]) => m.t)) : Date.now();
+  const stale = items.some(([,m]) => m.v?.__stale || (Number.isFinite(m.maxAgeMin) && Date.now()-m.t > m.maxAgeMin*60000));
+  const line = document.createElement('div'); line.className = 'cc-route-asof'+(stale?' is-stale':'');
+  line.setAttribute('role','status');
+  line.innerHTML = (stale?'<b class="cc-stale-tag">STALE</b> · ':'')+'As of '+esc(new Date(latest).toLocaleString())+
+    (items.length?' · '+items.length+' source'+(items.length===1?'':'s'):' · source checked now')+
+    (items.length||direct.length?'<details><summary>Sources and refresh cadence</summary><ul>'+items.map(([name,m])=>'<li>'+esc(name.replace(/[._-]+/g,' '))+' · '+esc(new Date(m.t).toLocaleString())+' · refresh every '+esc(String(m.maxAgeMin))+' min'+(m.v?.__stale?' · <b>offline copy</b>':'')+'</li>').join('')+direct.map(name=>'<li>'+esc(name)+' · checked during this view · refresh every 2 min while open</li>').join('')+'</ul></details>':'');
+  const old=view.querySelector('.cc-route-asof'); if(old)old.remove(); view.prepend(line);
+}
 
 /* ---------------- views ---------------- */
 const V = {}, W = {};

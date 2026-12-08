@@ -149,7 +149,8 @@ window.addEventListener('message', event => {
 });
 
 function blockedChannels11(posts) {
-  return posts.filter(post => ['needs channel', 'waiting on Meta token'].includes(post.status) || post.metaStatus === 'failed');
+  const waiting=typeof contentWaitingTom12==='function'?contentWaitingTom12(posts):posts;
+  return waiting.filter(post => ['needs channel', 'waiting on Meta token'].includes(post.status) || post.metaStatus === 'failed');
 }
 
 function metaReceipts11(posts) {

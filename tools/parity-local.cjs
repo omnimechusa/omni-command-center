@@ -6,7 +6,7 @@ const app=path.resolve(__dirname,'..');
 const synced=path.join(os.homedir(),'Omni Mechanical Inc/OmniMech - Documents');
 const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
-const report=path.join(synced,root,'cc-fixes-1204/shots-11');
+const report=path.join(synced,root,process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-11');
 const privateDir=path.join(os.tmpdir(),'omni-parity-final-'+Date.now());
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
 const events=[], pages=[], seeds=new Map();

@@ -1,5 +1,7 @@
 # Omni Command Center
 
+Round 12 is in progress on branch `round12` from main v37. Current changes target freshness, photo viewing, Service job reports, Lead Times completion, Follow-up decisions, live Outlook bid-folder state, and Content Queue count consistency. Round 12 completion and deployment evidence will be recorded in the SharePoint closeout report.
+
 The GitHub Pages app serves the phone and installed Chrome desktop layouts from one build. SharePoint and Microsoft Graph provide data using the signed-in user?s permissions.
 
 - Round 9 adds the wide layout, branded card types, Service Lead Times, and versioned install shell.
