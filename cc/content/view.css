@@ -18,7 +18,8 @@
 :host(.cc) .badge{background:#e5342b;background-image:linear-gradient(#0000000f,#0000000f);color:#fff;font:800 11px/1.5 Inter,system-ui,sans-serif;border-radius:999px;min-width:18px;padding:0 6px;text-align:center;display:inline-block;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #101511}
 :host(.cc) .pg-body{background:transparent;color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:14px}
 :host(.cc) .pg-body::before{display:none}
-:host(.cc) header.top{display:none}
+:host(.cc) header.top{display:block;position:static}
+:host(.cc) header.top h1{display:none}
 :host(.cc) .wrap{max-width:none;padding-left:14px;padding-right:14px}
 :host(.cc) .ccbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}
 :host(.cc) .tally b{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:999px}

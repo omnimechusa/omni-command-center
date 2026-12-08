@@ -349,6 +349,25 @@ function parseCheckins(m) {
     const flags = CHECK_FLAGS.filter(([q]) => /^y/i.test(f[q] || '')).map(([q, d, l]) => ({label: l, detail: f[d] || ''}));
     out.push({title: f.Title, by: f['Created By'], date: f['Created (Date)'], flags, f});
   });
+  // Mail exports can contain labelled plain text as well as Outlook HTML.
+  if (!out.length) {
+    let fields = null, lastKey = '';
+    const flush = () => {
+      if (!fields?.Title) return;
+      const flags = CHECK_FLAGS.filter(([q]) => /^y/i.test(fields[q] || '')).map(([q, d, label]) => ({label, detail:fields[d] || ''}));
+      out.push({title:fields.Title, by:fields['Created By'], date:fields['Created (Date)'], flags, f:fields});
+    };
+    const text = (doc.body.textContent || '').replace(/\r/g, '');
+    for (const line of text.split('\n')) {
+      const match = line.match(/^\s*(?:\*\*)?([^:*]+?):(?:\*\*)?\s*(.*)$/);
+      if (match) {
+        const key = match[1].trim();
+        if (key === 'Title') { flush(); fields = {}; }
+        if (fields) { fields[key] = match[2].trim(); lastKey = key; }
+      } else if (fields && lastKey && line.trim()) fields[lastKey] += (fields[lastKey] ? '\n' : '') + line.trim();
+    }
+    flush();
+  }
   out.date = (m.subject || '').replace(/^Daily Check-In\s*-\s*/i, '');
   return out;
 }
@@ -611,13 +630,13 @@ async function rpcOp(op, a) {
   throw new Error('unknown op ' + op);
 }
 window.addEventListener('message', e => {
-  const d = e.data || {}; if (d.type !== 'cc-tabs' || !toolFrame || e.source !== toolFrame.contentWindow) return;
+  const d = e.data || {}; if (e.origin !== location.origin || d.type !== 'cc-tabs' || !toolFrame?.isConnected || e.source !== toolFrame.contentWindow || !Array.isArray(d.tabs)) return;
   const bar = document.getElementById('tooltabs'); if (!bar) return; const curTab = bar.dataset.cur || (d.tabs[0] && d.tabs[0].key);
   bar.innerHTML = (d.tabs || []).map(t => `<button data-k="${esc(t.key)}" class="${t.key === curTab ? 'on' : ''}" style="white-space:nowrap">${esc(t.label)}${t.n ? ' (' + t.n + ')' : ''}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.onclick = () => { bar.dataset.cur = b.dataset.k; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); toolFrame.contentWindow.postMessage({type: 'cc-tab', tab: b.dataset.k}, location.origin); });
 });
 window.addEventListener('message', async e => {
-  const d = e.data || {}; if (d.type !== 'cc-rpc' || !toolFrame || e.source !== toolFrame.contentWindow) return;
+  const d = e.data || {}; if (e.origin !== location.origin || d.type !== 'cc-rpc' || !toolFrame?.isConnected || e.source !== toolFrame.contentWindow) return;
   let msg; try { msg = {type: 'cc-rpc-res', id: d.id, ok: true, result: await rpcOp(d.op, d.args || {})}; }
   catch (err) { msg = {type: 'cc-rpc-res', id: d.id, ok: false, error: {code: 'rpc_error', message: err.message}}; }
   try { e.source.postMessage(msg, location.origin); } catch (_) {}
@@ -964,7 +983,7 @@ L.mgmt = () => data('mgmt', async () => { const s = await L.mgmtSite();
   const items = (r.value || []).map(x => Object.assign({_id: x.id}, x.fields));
   const ids = [...new Set(items.map(x => x.Assignedto0LookupId).filter(Boolean))], names = {};
   await Promise.all(ids.map(async i => { try { const u = await g(`/sites/${s.id}/lists/User%20Information%20List/items/${i}?$expand=fields($select=Title)`); names[i] = u.fields.Title; } catch (_) {} }));
-  items.forEach(x => x._who = names[x.Assignedto0LookupId] || ''); return items; }, 5);
+  items.forEach(x => x._who = names[x.Assignedto0LookupId] || x.AssignedTo || ''); return items; }, 5);
 V.command_admin = async () => {
   const f = store.get('mgmtView', 'open'); let items;
   try { items = await L.mgmt(); } catch (e) { return `<h2>Management To Do's</h2><div class="card bad"><div class="s">${esc(e.message)}</div><div class="acts"><a class="btn pri" href="${MGMT.web}" target="_blank" rel="noopener">Open the list</a></div></div>`; }
@@ -1030,7 +1049,7 @@ window.OMNI = {
   async ask() { const t = document.getElementById('qtext').value.trim(); if (!t) return toast('Type a request'); const p = document.getElementById('qproj').value; const pr = PROJECTS.find(x => x[0] === p) || [];
     try { await qAdd('ask', 'ask_' + Date.now(), t.slice(0, 80), t, {proj: p}); document.getElementById('qtext').value = ''; render(); } catch (e) { toast(e.message); } },
   async answer(qid) { const t = document.getElementById('ans_' + qid).value.trim(); if (!t) return;
-    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i._at = new Date().toISOString(); return qid; } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
+    try { await queueWrite(d => { const i = d[qid]; if (i) { i.text = (i.text || '') + '\n\nTom (' + new Date().toLocaleString() + '): ' + t; i.status = 'new'; i.claimedAt = null; i.claimedBy = null; i.claimRun = null; i.finishedAt = null; i._at = new Date().toISOString(); return qid; } }); toast('Sent back to Claude'); render(); } catch (e) { toast(e.message); } },
   async decide(fid, status) { const path = C.paths.boards + '/content/findings.json';
     try { const j = safeJSON(await spText(path)); const f = j.docs[fid]; if (!f) throw new Error('Card not found'); const now = new Date().toISOString();
       f.status = status; f.decidedAt = now; f.decidedBy = 'tom (phone app)'; f._at = now; j.updatedAt = now;
@@ -1094,4 +1113,17 @@ function liveBusy() { const a = document.activeElement; if (a && /^(INPUT|TEXTAR
 function liveTick() { if (document.hidden || !(account || DEMO) || liveBusy()) return;
   Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); store.set('lastShow', Date.now()); render(); }
 setInterval(liveTick, 2 * 6e4);
+let queuePollBusy = false;
+setInterval(async () => {
+  if (queuePollBusy || document.hidden || !(account || DEMO) || cur.tab !== 'command' || sub() !== 'queue' || liveBusy()) return;
+  if ([...document.querySelectorAll('#qtext, input[id^="ans_"]')].some(input => input.value.trim())) return;
+  queuePollBusy = true;
+  try {
+    const previous = JSON.stringify(mem.queue?.v?.docs || {});
+    delete mem.queue;
+    const fresh = await L.queue();
+    if (cur.tab === 'command' && sub() === 'queue' && !liveBusy() && ![...document.querySelectorAll('#qtext, input[id^="ans_"]')].some(input => input.value.trim()) && previous !== JSON.stringify(fresh.docs || {})) render();
+  } catch (_) { /* Keep the existing queue visible; normal refresh surfaces read errors. */ }
+  finally { queuePollBusy = false; }
+}, 15000);
 /* app5.js starts the app after every view is registered. */

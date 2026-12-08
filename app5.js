@@ -45,8 +45,13 @@ V.command_todo = async () => {
   return report1204(data.asOf, data.source) + '<div class="kpis">' + kpi(overdue,'Overdue',overdue?'bad':'') + kpi(tasks.length,'Open') +
     '</div><div class="seg">' + (data.lists || []).map(({list}) => '<button class="' + (list.id === choice?.list.id?'on':'') +
       '" data-x="todoList1204" data-id="' + esc(list.id) + '">' + esc(list.displayName) + '</button>').join('') + '</div>' +
-    (tasks.map(task => '<article class="card"><div class="t">' + esc(task.title) + '</div><div class="s">' +
-      (task.dueDateTime ? esc(dayS(task.dueDateTime.dateTime)) : 'No due date') + '</div></article>').join('') || '<div class="empty">All clear.</div>');
+    (choice ? '<div class="card"><div class="addrow"><input id="newTask" placeholder="Add a task"><input id="newDue" type="date" value="'+noWeekend(today)+'"><button class="btn pri" data-x="tadd" data-list="'+esc(choice.list.id)+'">Add</button></div></div>' : '') +
+    (tasks.map(task => {
+      const due=due1204(task.dueDateTime?.dateTime),list=esc(choice.list.id),id=esc(task.id);
+      return '<article class="card todo"><button class="check" aria-label="Done" data-x="tdone11" data-list="'+list+'" data-id="'+id+'"></button><div class="grow"><div class="t">'+esc(task.title)+'</div><div class="s">'+(due?'Due '+esc(dayS(due)):'No due date')+'</div>'+
+        (task.body?.content?'<div class="p muted">'+esc(task.body.content)+'</div>':'')+
+        '<div class="acts"><input type="date" value="'+esc(due)+'" data-td="'+id+'"><button class="btn" data-x="tdate" data-list="'+list+'" data-id="'+id+'">Set date</button><button class="btn" data-x="tpush" data-list="'+list+'" data-id="'+id+'" data-n="1">+1 day</button><button class="btn" data-x="tpush" data-list="'+list+'" data-id="'+id+'" data-n="7">+1 week</button></div></div></article>';
+    }).join('') || '<div class="empty">All clear.</div>');
 };
 X.todoList1204 = d => { store.set('todoList',d.id);render(); };
 
@@ -231,7 +236,7 @@ VD.tools = async id => {
   const href = tool.ext || tool.full;
   const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
   return '<div class="kpis">' + kpi(toolCatalog.length, 'Bidding tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
-    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
+    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
 };
 W.tools = async () => {
   const id = sub();
@@ -239,12 +244,14 @@ W.tools = async () => {
   if (!tool?.page) return;
   const frame = document.getElementById('toolframe');
   const key = id === 'codes' ? 'hpwh' : inlineToolKeys[id] || id;
+  const packagePath = ['duct', 'electrical', 'plumb', 'pipe'].includes(key) ? 'round11/' + key : key;
   try {
     const html = await data('tool.' + key, async () => {
       if (key === 'credits') return spText(board('cc/tools/credits/index.html.txt'));
-      return spText(board('cc/apptools/' + key + '.html'));
+      return spText(board('cc/apptools/' + packagePath + '.html'));
     }, 60);
     if (!frame?.isConnected) return;
+    toolFrame = frame;
     if (id === 'codes') frame.addEventListener('load', () => {
       const tab = [...frame.contentDocument.querySelectorAll('button')].find(b => /codes/i.test(b.textContent));
       tab?.click();
@@ -262,7 +269,7 @@ const badgesOld1204=bgBadges;
 let badgeMutationTimer10=0;
 function badgeMutation10(){clearTimeout(badgeMutationTimer10);badgeMutationTimer10=setTimeout(()=>{for(const key of Object.keys(mem))delete mem[key];if(typeof bgBadges==='function')void bgBadges();},850);}
 const graphRead10=g;
-g=async function(path,opt={}){const result=await graphRead10(path,opt);if(opt.method&&opt.method!=='GET')badgeMutation10();return result;};
+g=async function(path,opt={}){const result=await graphRead10(path,opt);if(opt.method&&opt.method!=='GET'){if(/\/me\/todo\//.test(path))delete mem.todoBoard1204;badgeMutation10();}return result;};
 const graphWrite10=gw;
 gw=async function(path,opt,scopes,what){const result=await graphWrite10(path,opt,scopes,what);badgeMutation10();return result;};
 document.addEventListener('click',event=>{if(event.target.closest('[data-x],button.check'))badgeMutation10();},true);
@@ -306,7 +313,7 @@ bgBadges=async function(){
   if(personal)BADGE.command_personal=personal.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;
   if(incidents&&decisions)BADGE.command_incidents=incidents.filter(i=>i.status==='needs-tom'&&!decisions.docs?.[i.id]?.choice).length;
   if(systems)BADGE.command_systems=docsOf(systems).filter(reviewWaiting1204).length;
-  if(posts)BADGE.marketing_content=posts.filter(p=>/^(new|pending)$/i.test(p.status||'')&&!isSunk('post_'+p.id)).length;
+  if(posts)BADGE.marketing_content=posts.filter(p=>(p.status==='needs channel'||p.status==='waiting on Meta token')||p.metaStatus==='failed'||(/^(new|pending)$/i.test(p.status||'')&&!isSunk('post_'+p.id))).length;
   if(leads)BADGE.marketing_leads=leads.filter(l=>!isSunk('lead_'+(l.internetMessageId||l.id))).length;
   if(reviews)BADGE.marketing_reviews=reviews.reviews.filter(r=>r.status==='proposed'&&!isSunk('rev_'+r.id)).length;
   if(site){const failures=siteFailures1204(mLatest(docsOf(site)));if(failures!==null)BADGE.marketing_site=failures;}
@@ -550,7 +557,7 @@ X.sheet9 = async d => {
   await loadXlsx();
   const book = XLSX.read(await spBuf(path), {type:'array'});
   const name = book.SheetNames[0];
-  const rows = XLSX.utils.sheet_to_json(book.Sheets[name], {header:1,defval:''});
+  const rows = XLSX.utils.sheet_to_json(book.Sheets[name], {header:1,defval:'',raw:false});
   sheet('<h2>' + esc(name) + '</h2>' + (rows.length ? tbl(rows[0].map(esc),
     rows.slice(1,201).map(row => row.map(esc))) : '<p class="s">This sheet is empty.</p>'));
 };
