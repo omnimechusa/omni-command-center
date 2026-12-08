@@ -15,6 +15,6 @@ assert.throws(()=>lt.change(candidate,{action:'wrong-job',value:'unverified name
 const data={docs:{candidate,service:moved}};
 const html=lt.render(data,{}, {board:'construction',day:'2026-12-07',filter:'review'});
 assert(html.includes('Confirm need'));assert(html.includes('Dismiss'));assert(html.includes('Need &lt;one&gt; fan.'));
-assert(!html.includes('Service example'));assert(html.includes('Open source'));
+assert.equal(lt.rowsFrom(data,'construction').length,1);assert(html.includes('<option value="9000123 Service example">'));assert(html.includes('Open source'));
 assert(!lt.render({docs:{candidate:{...candidate,source:{quote:'text',link:'javascript:alert(1)'}}}},{}).includes('javascript:'));
 console.log('PASS: review isolation, source escaping, confirm, dismiss, exact job correction, board filtering');
