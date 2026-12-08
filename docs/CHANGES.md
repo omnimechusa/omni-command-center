@@ -47,3 +47,6 @@ Construction and Service each have Tom-only Spend Watch Flags and Purchasing rec
 ## SPEND-R2D (2026-12-08)
 Spend Watch honors the original parent decision key on department-split aggregate cards, and shows unresolved-department recommendations in a collapsed group on both tabs. The backend assigns departments from exact BuildOps job/project evidence, not people defaults. Tabs, Tom-only access and draft-only actions are unchanged. The private-data harness also verifies aggregate actions write the existing parent key. Shell v45; existing runtime FILES covers the modified scripts. Tests: npm test; node tools/spend-departments-local.cjs with the local Playwright module path. Private captures: spendwatch-send/shots-round2d.
 - 2026-12-08T21:55:03-08:00 | ORG-059-R3-HOLD | Corrected project On Hold to OPEN via explicit override; verified the audit and one live rerun unblocked. No baseline reset or Claude task changes; 18 gate tests pass.
+
+## ORG-049 Needs review ? 2026-12-07
+Shared phone/desktop Lead Times can confirm, dismiss, or correct the numbered job on extracted needs. Source quotes and links remain visible; unreviewed candidates never generate alerts. Verification: `node tools/test-leadtime-needs.cjs` and private `tools/leadtime-needs-local.cjs` (real files, temp writes).
