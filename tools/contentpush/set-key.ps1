@@ -1,5 +1,5 @@
 param([ValidateSet('BUFFER_API_KEY','META_PAGE_ID','META_IG_USER_ID','META_PAGE_TOKEN')][string]$Name='BUFFER_API_KEY')
-ï»¿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $secret = Read-Host $Name -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
 try {

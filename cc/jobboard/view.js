@@ -1433,6 +1433,12 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   function requestUpdate(scope){
     if(UPD.busy || !BOARD.refresh || !BOARD.refresh.triggerId) return;
     UPD.busy = true; UPD.msg = 'Sending the update request…'; renderDirectory();
+    if(window.CC && window.CC.requestJobboardUpdate){
+      window.CC.requestJobboardUpdate({scope:scope,key:scope==='job'?String(CURRENT.key):null}).then(function(){
+        UPD.msg='Update queued on the Command Center. Track the result in Ask Claude.';renderDirectory();
+      },function(e){UPD.busy=false;UPD.msg='Could not confirm the queue request: '+String(e&&e.message||e);renderDirectory();});
+      return;
+    }
     var t0 = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     var direct = mcpReady().then(function(mcp){
       if(!mcp) throw { code: 'not_granted' };

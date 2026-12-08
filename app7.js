@@ -32,6 +32,75 @@ document.addEventListener('input', event => {
 });
 
 /* Round 11 artifact views. Keep approvals and writes on their existing routes. */
+/* The artifact's list sync owns these mirrors and applies _q changes to Microsoft Lists. */
+L.mgmtSite = async () => ({id:MGMT.site});
+L.uniSite = async () => ({id:UNI.site});
+L.mgmt = () => data('mgmt', async () => docsOf(await dbLoad('mgmt','todos',2)).map(row => ({
+  ...row, ...(row._q || {}), _id:String(row.listId || row.id),
+  _who:row._q?.AssignedTo || row.AssignedTo || row.AssignedEmail || ''
+})), 2);
+L.uniLines = () => data('uniLines', async () => {
+  const [live,archive] = await Promise.all([dbLoad('uniform','lines',2),dbLoad('uniform','archive',10)]);
+  const project = document => docsOf(document).map(row => ({...row,...(row._q || {}),_id:String(row.listId || row.id)}));
+  return {live:project(live),arch:project(archive)};
+},2);
+const listWriteBefore11 = gw;
+gw = async function (url, options, scopes, description) {
+  const decoded = decodeURIComponent(url);
+  const management = decoded.includes('/lists/' + MGMT.list + '/items');
+  const uniform = decoded.includes('/lists/' + UNI.live + '/items');
+  if (!management && !uniform) return listWriteBefore11(url,options,scopes,description);
+  const boardKey = management ? 'mgmt' : 'uniform', collection = management ? 'todos' : 'lines';
+  const item = decoded.match(/\/items\/([^/?]+)\/fields/);
+  const payload = typeof options.body === 'string' ? JSON.parse(options.body) : options.body;
+  let fields = item ? payload : payload.fields;
+  if (management && !item) {
+    const assigned = document.getElementById('mA')?.value.trim() || '';
+    fields = {...fields,DueDate:fields.DueDate?.slice(0,10) || '',AssignedEmail:assigned,AssignedTo:assigned};
+  }
+  let savedId;
+  await dbWrite(boardKey,collection,(docs,now) => {
+    if (item) {
+      savedId = Object.keys(docs).find(key => String(docs[key].listId || key) === item[1]);
+      if (!savedId) throw new Error('This list item changed. Refresh and try again.');
+      docs[savedId] = {...docs[savedId],_q:{...(docs[savedId]._q || {}),...fields},_at:now,
+        _by:account?.username || SEAT.primary};
+    } else {
+      savedId = 'new-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+      docs[savedId] = {...fields,_new:true,addedBy:account?.name || account?.username || SEAT.primary,
+        _at:now,_by:account?.username || SEAT.primary};
+    }
+  });
+  delete mem.mgmt; delete mem.uniLines;
+  return {id:savedId};
+};
+OMNI.uniSubmit = async () => {
+  try {
+    const site = await L.uniSite();
+    for (const line of UNI.cart) {
+      await gw(`/sites/${site.id}/lists/${encodeURIComponent(UNI.live)}/items`, {body:{fields:{
+        Title:line.name + ' - ' + line.type,EmployeeName:line.name,Department:line.dept,
+        GarmentType:line.type,GarmentLabel:line.product,Color:line.color,
+        Size:line.size === 'OSFM' ? '' : line.size,Length:line.len,Quantity:Math.min(2,+line.qty || 1),OrderDate:todayYMD()
+      }}}, ['Sites.ReadWrite.All'], 'Queueing uniform orders');
+    }
+    toast(`Queued ${UNI.cart.length} line(s) for list sync`);
+    UNI.cart=[];delete mem.uniLines;store.set('uniView','orders');render();
+  } catch (error) { toast(error.message); }
+};
+const uniformViewBefore11 = V.marketing_uniforms;
+V.marketing_uniforms = async () => (await uniformViewBefore11()).replace(
+  'Writes straight to the "Uniform Order Lines" list, so the quarterly report picks it up.',
+  'Queues the same shared order lines as the desktop board. The list sync applies them automatically.'
+);
+const managementViewBefore11 = V.command_admin;
+V.command_admin = async () => {
+  let html = await managementViewBefore11();
+  html = html.replace("Joyce's list", "Joyce's list · shared mirror; changes sync in a few minutes");
+  if (html.includes('id="mT"')) html = html.replace('<label>Task<input id="mT">',
+    '<label>Assign to (email)<input id="mA" type="email"></label><label>Task<input id="mT">');
+  return html;
+};
 V.finance_log = async () => ccvSlot('qbo', 'log');
 V.construction_permitdesk = async () => `<div id="toolin" data-k="">
   <p id="toolstat" class="s" role="status">Loading Permit Desk…</p>
@@ -55,7 +124,14 @@ toolInline = async key => {
     if (!shell.includes(marker)) throw new Error('The Proposal package is missing its permit source marker.');
     if (!frame.isConnected) return;
     const escaped = permits.replace(/<\/script/gi, '<\\/script');
-    const html = shell.replace(marker, () => '<script>' + escaped + '</script>');
+    const toolBridge = `document.addEventListener('click', function(event) {
+      const button = event.target.closest('[data-tool]');
+      const key = button && button.dataset.tool;
+      if (!['hpwh','pipe','plumb','duct','elec','electrical'].includes(key)) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      parent.postMessage({type:'cc-proposal-tool', key:key === 'electrical' ? 'elec' : key}, location.origin);
+    }, true);`;
+    const html = shell.replace(marker, () => '<script>' + escaped + '\n' + toolBridge + '</script>');
     const url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
     frame.addEventListener('load', () => URL.revokeObjectURL(url), {once:true});
     toolFrame = frame;
@@ -66,8 +142,14 @@ toolInline = async key => {
   }
 };
 
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== toolFrame?.contentWindow || event.data?.type !== 'cc-proposal-tool') return;
+  if (!['hpwh','pipe','plumb','duct','elec'].includes(event.data.key)) return;
+  OMNI.go('tools', event.data.key);
+});
+
 function blockedChannels11(posts) {
-  return posts.filter(post => post.status === 'needs channel' || post.metaStatus === 'failed');
+  return posts.filter(post => ['needs channel', 'waiting on Meta token'].includes(post.status) || post.metaStatus === 'failed');
 }
 
 function metaReceipts11(posts) {
@@ -139,8 +221,22 @@ V.marketing_content = async () => {
 
 X.retryChannel11 = async ({id}) => {
   const doc = (await mPosts()).find(post => post.id === id);
-  if (doc?.status !== 'needs channel' && doc?.metaStatus !== 'failed') throw new Error('This item changed. Refresh the queue.');
+  if (!['needs channel', 'waiting on Meta token'].includes(doc?.status) && doc?.metaStatus !== 'failed') throw new Error('This item changed. Refresh the queue.');
   await dbUpdate('content', 'posts', id, {status:'approved', metaStatus:'', metaReason:'', scheduleNote:'Ready to retry after connecting the channel.'});
   toast('Returned to the approved queue');
   render();
+};
+
+X.tdone11 = async ({list,id}) => {
+  await g('/me/todo/lists/'+encodeURIComponent(list)+'/tasks/'+encodeURIComponent(id), {method:'PATCH',body:{status:'completed'}});
+  delete mem.todoBoard1204;delete mem['tasks.'+list];toast('Done');render();
+};
+
+window.CC.requestJobboardUpdate = async ({scope,key}) => {
+  if (!['job','all'].includes(scope) || scope==='job' && !/^[a-z0-9_-]{1,100}$/i.test(String(key))) throw new Error('Invalid job update scope');
+  const id='r'+Date.now(),at=new Date().toISOString();
+  await dbWrite('jobboard','updateRequests',docs=>{docs[id]={scope,key:scope==='job'?String(key):null,at,status:'pending'};});
+  await queueAdd({kind:'ask',ref:id,title:scope==='job'?'Refresh Job Board job '+key:'Refresh the full Job Board',
+    text:'Process Job Board updateRequests/'+id+' ('+scope+(key?': '+key:'')+'). Refresh the existing report through its established PC workflow and report the result here. Do not write to BuildOps, send customer email, or delete anything.',
+    project:'Reports & KPIs'});
 };

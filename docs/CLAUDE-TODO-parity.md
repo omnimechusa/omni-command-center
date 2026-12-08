@@ -1,6 +1,5 @@
-# Claude-only parity work
+# Round 11 manual checks
 
-- Restore and verify export of Claude-owned chat lists. The app reads the SharePoint export and queues requests to create or reply to chats.
-- Confirm the Claude runner picks up an approved request from the PC wake task after the active seat receives its routine settings.
-- Identify artifact-only triggers and scheduled tasks that have no app or PC bridge yet. Keep the artifact boards running.
-- Confirm any connector-only QuickBooks views against the app's Outlook reports and SharePoint exports, including the reporting periods.
+The authoritative manual steps are SharePoint `Claude outputs/cc-fixes-1204/CLAUDE-TODO-11.md`: Meta asset/token setup and one signed-in Thursday report attachment check. No routine token or new CLI sign-in is needed. Engineering's verified queue login is accepted.
+
+Artifacts remain available as requested. Existing exporters/weekly feeds and cloud backup task continue unchanged; these are dependencies, not unfinished Codex migration tasks.

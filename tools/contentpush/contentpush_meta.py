@@ -56,6 +56,10 @@ def run(content, path, settings, status, dry):
     for item in planned:
         if missing:
             item['blocked'] = 'Missing ' + ', '.join(missing)
+            if not dry:
+                content.write_receipt(path, item['id'], rows[item['id']], {'status':'waiting on Meta token',
+                    'metaStatus':'waiting on Meta token', 'scheduleNote':item['blocked'], '_at':content.stamp(content.now())})
+            continue
         elif item['service'] == 'instagram':
             item['blocked'] = 'Instagram media_publish has no future scheduling parameter; Planner scheduling needs a supported scheduling integration.'
         row = rows[item['id']]

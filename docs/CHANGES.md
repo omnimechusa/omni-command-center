@@ -9,3 +9,9 @@
 - 2026-12-06 | ORG-058: replaced the unconfigured runner path with Claude Code CLI, accepted engineering login, added account logging/whole-run locking/timeout, and cleared old claims on app replies. Live date request completed; five isolated watcher tests pass.
 
 - Queue view now checks for updated worker results every 15 seconds while idle, preserving unsent request/reply text. The standard refresh cadence elsewhere is unchanged.
+
+- 2026-12-07 | ORG-058 Round 11 final: v37 completes the user-action parity inventory and real-file/temp-write harness at 390/1440. Restored Proposal's Electrical tool and native calculator links, shared management/uniform mirror writes and assignment, formatted XLSX dates, immediate full-view subscriptions, scalar Content briefs and labelled check-in exports. Photo/Content/Wrap-Up/follow-up/list/pipe record contracts are captured privately. Meta waits explicitly for missing credentials; no false posted receipts. Queue and six existing WordPress drafts left unchanged, watcher read-checked. PR #12 merge authorized by Tom; final deployment evidence is in SharePoint REPORT-11.md. This supersedes the earlier open implementation notes; remaining manual checks are Meta setup and signed-in report attachment access.
+
+- 2026-12-07 | Restored To Do Add/Done/date controls that a later read-only view had hidden; task writes invalidate the live/snapshot aggregate before redraw. Corrected the shared file-copy name argument.
+
+- 2026-12-07 | Job Board Update this job/all preserves updateRequests and adds a tracked inbox request through the existing queue. Phone header gives the visible build tag room by hiding the redundant clock below 450px.

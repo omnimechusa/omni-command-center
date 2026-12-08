@@ -5,7 +5,7 @@ The GitHub Pages app serves the phone and installed Chrome desktop layouts from 
 - Round 9 adds the wide layout, branded card types, Service Lead Times, and versioned install shell.
 - Round 10 inventories every live section and sub-tab, including dynamic Tools and Wrap-Up routes for Tom-action badges. Background readers update both navigation levels; successful writes and local review actions refresh the badges without a reload.
 - Queue writes use the shared SharePoint inbox. The independent PC watch is token-free; it now uses Claude Code CLI under the signed-in account; the cloud task stays as backup.
-- The separate desktop content overlay retains the controls listed in the Round 9 SharePoint report pending port and acceptance.
+- The app exposes the full Content Queue, Site Health and Systems views. Parity actions and accepted source changes are listed in docs/parity-1206.md.
 - [Round 9 screenshot index](../review/round9/README.md)
 - [Round 10 badge screenshots and fixture](../review/round10/README.md)
 
@@ -14,3 +14,5 @@ The GitHub Pages app serves the phone and installed Chrome desktop layouts from 
 - 2026-12-06 | ORG-058 Round 11 continuation: verified live pipe config and two saved runs at both widths, added Meta receipt display, installed token-free queue watch, and created/read back six WordPress drafts. Runner pickup, Meta Planner and full action acceptance remain open.
 
 - 2026-12-06 | Queue watch now claims pending/new requests and runs Claude Code Sonnet from C:\OmniAgent, holding watch.lock for the entire run with a 20-minute timeout. Live harmless date request completed under engineering@. Physical phone/Graph-upload acceptance remains separate from the tested 390px app UI plus real synced inbox transport.
+
+- 2026-12-07 | ORG-058 Round 11 final: v37 completes the user-action parity inventory and real-file/temp-write harness at 390/1440. Restored Proposal's Electrical tool and native calculator links, shared management/uniform mirror writes and assignment, formatted XLSX dates, immediate full-view subscriptions, scalar Content briefs and labelled check-in exports. Photo/Content/Wrap-Up/follow-up/list/pipe record contracts are captured privately. Meta waits explicitly for missing credentials; no false posted receipts. Queue and six existing WordPress drafts left unchanged, watcher read-checked. PR #12 merge authorized by Tom; final deployment evidence is in SharePoint REPORT-11.md. This supersedes the earlier open implementation notes; remaining manual checks are Meta setup and signed-in report attachment access.

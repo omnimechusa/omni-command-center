@@ -1,7 +1,7 @@
-# Round 11 browser captures
+# Round 11 browser acceptance
 
-Real synced SharePoint captures stay in the ignored private folder here. They can contain customer, payroll, finance and operational information. Keep them local.
+Use `node tools/parity-local.cjs` from the repository root with Playwright installed. The original export belongs at `%TEMP%/omni-parity-1206/artifact-8ef19b64`. See the repository README for individual action contracts and source-only guards.
 
-The local server opens the previous and current app in demo mode, reads synced SharePoint files, and blocks remote requests. Mail, calendar, To Do and delegated operations require separate live acceptance. Route captures are evidence of rendering, not action tests.
+Real data, mailbox exports, screenshots and receipts remain outside Git in SharePoint `Claude outputs/cc-fixes-1204/shots-11/`. Inputs are read-only; writes go to a fresh TEMP overlay for each surface/width/case. Never commit the real-file fixture or its generated results. The adapter blocks live Graph/connector writes and popup requests. No customer email is sent.
 
-On Tom's PC, extract a Git archive of 3a52728 into the temporary directory omni-parity-baseline-1206. Use a local, ignored mock.js that maps demo SharePoint reads to the local /_synced endpoint and rejects writes. Run node docs/parity-1206/capture.cjs from the repository root with Playwright installed.
+The matrix is `docs/parity-1206.md`. Capture receipts distinguish rendering, temp record mutations, supported source changes and external operations that need a signed-in check.

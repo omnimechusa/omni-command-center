@@ -196,7 +196,7 @@ VROOT.addEventListener("click",async ev=>{
 });
 let rules=null;
 let briefs={}, learn=null;
-function li(arr){return (arr||[]).map(x=>typeof x==="string"?`<li>${esc(x)}</li>`:`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label||x.url)}</a>`:esc(x.label)}${x.why?` — ${esc(x.why)}`:""}</li>`).join("")}
+function li(arr){return (Array.isArray(arr)?arr:arr==null?[]:[arr]).map(x=>typeof x==="string"?`<li>${esc(x)}</li>`:`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label||x.url)}</a>`:esc(x.label)}${x.why?` — ${esc(x.why)}`:""}</li>`).join("")}
 function renderBrief(){
   const b=briefs[week], el=$("brief");
   if(!b&&!learn){el.hidden=true;return}

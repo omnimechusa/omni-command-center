@@ -54,7 +54,7 @@ The public review landing page lives at review/. The GitHub Pages production rou
 
 Open the production Pages URL in Chrome and install **Omni Command Center** from the address bar or Chrome menu. The app uses the same Microsoft sign-in and preserves the same sections on mobile and desktop. At 1101px and above it opens in a wide layout. The install cache contains the current static shell.
 
-The **Queue it** button writes to the signed-in user?s SharePoint access at `boards/cc/inbox.json`. The artifact used Claude Code Remote to wake its runner. The source for the independent Windows bridge is `tools/cc_queue_wake.py`. Run with `--check` for a read-only inbox probe. Once the existing Claude routine has API credentials in the PC?s secure environment, `--once` can be called by Windows Task Scheduler. Configure the active seat?s `OMNI_CC_TCM_ROUTINE_ID` and `OMNI_CC_TCM_ROUTINE_TOKEN` or `OMNI_CC_ENGINEERING_ROUTINE_ID` and `OMNI_CC_ENGINEERING_ROUTINE_TOKEN`. Keep those values off Pages and out of Git. Validate the cloud wake before retiring the old trigger. [Claude routine API](https://platform.claude.com/docs/en/api/claude-code/routines-fire)
+The **Queue it** button writes `boards/cc/inbox.json` using the signed-in user's SharePoint access. The PC task **Omni CC queue watch** runs `C:\OmniAgent\cc-queue-wake\cc_queue_watch.py --once` every two minutes. It uses the signed-in Claude Code CLI account, holds a lock through each run, and times out after twenty minutes. The old cloud task stays as backup. No routine API token is required. `--check` is read-only.
 
 [Round 9 screenshots](review/round9/README.md)
 
@@ -63,3 +63,13 @@ The **Queue it** button writes to the signed-in user?s SharePoint access at `boa
 The comparison and open gaps are in [the parity matrix](docs/parity-1206.md). Duct, electrical, plumbing and pipe load the artifact packages from the private SharePoint folder `boards/cc/apptools/round11`. Real screenshots and the local demo adapter are ignored by Git. See [capture instructions](docs/parity-1206/README.md).
 
 Round 11 PC watch uses `tools/cc_queue_watch.py` (installed under `C:\OmniAgent\cc-queue-wake`) every two minutes. It invokes the signed-in Claude Code CLI account (engineering@ is accepted), with Sonnet and acceptEdits, from C:\OmniAgent. A file lock and a 20-minute process timeout prevent overlapping runs. No routine API token or runner.json is used. Run `claude` once in PowerShell and sign in, then exit. The watcher leaves requests unclaimed when Claude Code is logged out. `--check` only inspects the shared queue. Current phone requests still use boards/cc/inbox.json; the watcher also checks collections in boards/cc/queue.
+
+## Round 11 real-file acceptance harness
+
+This is a static GitHub Pages app; there is no package.json or npm dev/test script. For a normal local server use `py -m http.server 8080`. Syntax checks plus the tests below are the applicable checks.
+
+On Tom's PC, install Playwright for Node in the parent workspace and extract the private artifact export to `%TEMP%/omni-parity-1206/artifact-8ef19b64`. `node tools/parity-local.cjs` serves both surfaces, reads the synced SharePoint files at their original paths, writes only TEMP overlays, blocks remote mutations/popups, and captures 390/1440 screenshots. Private results go to `Claude outputs/cc-fixes-1204/shots-11`. A private `mail-private.json` in that folder is optional; it contains password-free Outlook exports, never credentials, and must never be copied into Git. Missing exports produce explicit unavailable-mail messages.
+
+Independent action comparisons: `node tools/parity-contracts.cjs`, `node tools/parity-content.cjs`, `node tools/parity-lists.cjs`, `node tools/parity-pipe.cjs`, `node tools/parity-photo.cjs`, `node tools/parity-proposal.cjs`, `node tools/parity-tools.cjs`, `node tools/parity-mail.cjs`, and `node tools/parity-jobboard.cjs`. These do not send mail or publish content. The harness snapshot is bounded: it does not prove actual external delivery or replace the signed-in report-attachment check.
+
+Run the source-only guards with `node tools/test-badge-inventory.cjs`, `node tools/test-ccv-host.cjs`, `node tools/test-parity-inventory.cjs`, `node tools/test-shell.cjs`, `py tools/test_queue_watch.py`, and `py tools/contentpush/test_meta_wait.py`.

@@ -1,14 +1,14 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v36';
+const SHELL = 'omni-cc-v37';
 const FILES = [
-  'index.html', 'styles.css?v=31', 'round6.css?v=31', 'round9.css?v=31', 'config.js?v=31',
-  'app.js?v=36', 'app2.js?v=31', 'app3.js?v=31', 'app4.js?v=31', 'app5.js?v=35', 'app7.js?v=35',
-  'lib/tool-catalog.js?v=31', 'lib/signature.js?v=31', 'lib/presentation.js?v=31', 'lib/round9.js?v=31',
-  'lib/freshness.js?v=31', 'lib/leadtime.js?v=33', 'lib/badge-inventory.js?v=32', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=31', 'manifest.webmanifest?v=31', 'round10.css?v=31', 'app6.js?v=32', 'cc/lib/dash.js?v=31', 'cc/lib/ccv.js?v=34', 'lib/ccv-host.js?v=31',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=57')),
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=31'),
-  'icons/icon-maskable-512.png?v=31', 'icons/brand/omni-mark-hd.png',
+  'index.html', 'round11.css?v=37', 'styles.css?v=37', 'round6.css?v=37', 'round9.css?v=37', 'config.js?v=37',
+  'app.js?v=37', 'app2.js?v=37', 'app3.js?v=37', 'app4.js?v=37', 'app5.js?v=37', 'app7.js?v=37',
+  'lib/tool-catalog.js?v=37', 'lib/signature.js?v=37', 'lib/presentation.js?v=37', 'lib/round9.js?v=37',
+  'lib/freshness.js?v=37', 'lib/leadtime.js?v=37', 'lib/badge-inventory.js?v=37', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=37', 'manifest.webmanifest?v=37', 'round10.css?v=37', 'app6.js?v=37', 'cc/lib/dash.js?v=37', 'cc/lib/ccv.js?v=37', 'lib/ccv-host.js?v=37',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=58')),
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=37'),
+  'icons/icon-maskable-512.png?v=37', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));

@@ -148,7 +148,7 @@ def queue_data(raw):
 def patch_queue(raw, post_id, receipt, expected_row):
     text, rows = queue_data(raw)
     row = rows.get(post_id)
-    if row != expected_row or row.get("status") != "approved" or row.get("scheduledIn"):
+    if row != expected_row or row.get("status") not in {"approved", "waiting on Meta token"} or row.get("scheduledIn"):
         raise PushError(f"{post_id}: queue row changed. Check the receipt before retrying.")
     top, _ = object_fields(text, SPACE.match(text).end())
     docs, _ = object_fields(text, top["docs"][0])
@@ -183,7 +183,7 @@ def classify(rows, instant):
         if not isinstance(row, dict):
             errors.append("Queue contains a non-object row.")
             continue
-        if row.get("status") != "approved":
+        if row.get("status") != "approved" and not (row.get("status") == "waiting on Meta token" and str(row.get("channel", "")).casefold() in {"facebook", "instagram"}):
             continue
         channel = row.get("channel")
         key = str(channel or "").strip().casefold()
@@ -408,7 +408,10 @@ def run(path, settings, status, dry):
         post_id = item["id"]
         try:
             if item["service"] in {"facebook", "instagram"}:
-                item["blocked"] = "Use the dedicated Meta schedule path; Buffer is LinkedIn/Google only."
+                missing_meta = [key for key in ("META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN") if not settings.get(key)]
+                item["blocked"] = "waiting on Meta token" if missing_meta else "Use the dedicated Meta schedule path; Buffer is LinkedIn/Google only."
+                if missing_meta and not dry:
+                    write_receipt(path, post_id, rows[post_id], {"status":"waiting on Meta token", "metaStatus":"waiting on Meta token", "scheduleNote":"Missing " + ", ".join(missing_meta), "_at":stamp(now())})
                 status["needsChannel"].append(post_id)
                 continue
             route = routes.get(item["service"])
