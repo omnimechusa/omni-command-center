@@ -14,6 +14,8 @@
 
 - 2026-12-07 | Restored To Do Add/Done/date controls that a later read-only view had hidden; task writes invalidate the live/snapshot aggregate before redraw. Corrected the shared file-copy name argument.
 
+- 2026-12-07 | Round 12 merged from `round12` as v39 after integrating SPEND-01; added per-view source/freshness detail and route refresh, shared image lightbox, manual Lead Times completion/cancellation audit, Service Job Reports, confirmed Follow-up outcomes, live Outlook folder checks for On Hold/Might Bid, and unified Content Queue waiting logic. Public-site Lighthouse was run read-only; 390px/1440px before/after screenshots captured; source guards and parity actions pass, except Job Board parity needs a restored artifact source export.
+
 - 2026-12-07 | Job Board Update this job/all preserves updateRequests and adds a tracked inbox request through the existing queue. Phone header gives the visible build tag room by hiding the redundant clock below 450px.
 
 

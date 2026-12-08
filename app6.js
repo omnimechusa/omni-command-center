@@ -14,7 +14,7 @@ const tmrw6 = () => days1204(todayYMD(), 1);
 
 /* ---------- tabs ---------- */
 TABS.construction = TABS.construction.filter(([k]) => k !== 'service' && k !== 'review');
-TABS.service = [['act', 'Needs you'], ['jobs', 'Service jobs'], ['bonus', 'Bonus review'], ['leadtime', 'Lead Times'], ['field', 'Field Reports']];
+TABS.service = [['act', 'Needs you'], ['jobs', 'Service jobs'], ['bonus', 'Bonus review'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['reports', 'Job reports']];
 TABS.bonus = [['review', 'Bonus review']];
 
 /* ---------- 4. desktop board views in the app ---------- */

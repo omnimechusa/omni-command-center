@@ -1,5 +1,7 @@
 # Omni Command Center
 
+Round 12 v39 was merged to main after integrating SPEND-01. Current changes target freshness, photo viewing, Service job reports, Lead Times completion, Follow-up decisions, live Outlook bid-folder state, and Content Queue count consistency. Round 12 Lighthouse, screenshot, test, and remaining-input evidence is in the SharePoint closeout report at Claude outputs/cc-fixes-1204/REPORT-12.md.
+
 The GitHub Pages app serves the phone and installed Chrome desktop layouts from one build. SharePoint and Microsoft Graph provide data using the signed-in user?s permissions.
 
 - Round 9 adds the wide layout, branded card types, Service Lead Times, and versioned install shell.

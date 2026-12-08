@@ -74,6 +74,9 @@ Independent action comparisons: `node tools/parity-contracts.cjs`, `node tools/p
 
 Run the source-only guards with `node tools/test-badge-inventory.cjs`, `node tools/test-ccv-host.cjs`, `node tools/test-parity-inventory.cjs`, `node tools/test-shell.cjs`, `py tools/test_queue_watch.py`, and `py tools/contentpush/test_meta_wait.py`.
 
+## SPEND-01 - Spend Watch (2026-12-07)
+Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. The PC job uses a read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data and screenshots remain outside Git.
 
-## SPEND-01 ? Spend Watch (2026-12-07)
-Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. PC job uses its own read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data/screenshots remain outside Git.
+## Round 12
+
+Build v39 adds per-view freshness details and active refresh, a shared photo lightbox, manual Lead Times completion/cancellation, Service Job Reports, confirmed follow-up outcomes, live Outlook On Hold/Might Bid checks, and one shared Content Queue waiting filter. Round 12 comparison captures are stored outside Git in Claude outputs/cc-fixes-1204/shots-12.
