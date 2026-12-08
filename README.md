@@ -73,3 +73,7 @@ On Tom's PC, install Playwright for Node in the parent workspace and extract the
 Independent action comparisons: `node tools/parity-contracts.cjs`, `node tools/parity-content.cjs`, `node tools/parity-lists.cjs`, `node tools/parity-pipe.cjs`, `node tools/parity-photo.cjs`, `node tools/parity-proposal.cjs`, `node tools/parity-tools.cjs`, `node tools/parity-mail.cjs`, and `node tools/parity-jobboard.cjs`. These do not send mail or publish content. The harness snapshot is bounded: it does not prove actual external delivery or replace the signed-in report-attachment check.
 
 Run the source-only guards with `node tools/test-badge-inventory.cjs`, `node tools/test-ccv-host.cjs`, `node tools/test-parity-inventory.cjs`, `node tools/test-shell.cjs`, `py tools/test_queue_watch.py`, and `py tools/contentpush/test_meta_wait.py`.
+
+
+## SPEND-01 ? Spend Watch (2026-12-07)
+Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. PC job uses its own read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data/screenshots remain outside Git.
