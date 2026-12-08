@@ -15,3 +15,7 @@
 - 2026-12-07 | Restored To Do Add/Done/date controls that a later read-only view had hidden; task writes invalidate the live/snapshot aggregate before redraw. Corrected the shared file-copy name argument.
 
 - 2026-12-07 | Job Board Update this job/all preserves updateRequests and adds a tracked inbox request through the existing queue. Phone header gives the visible build tag room by hiding the redundant clock below 450px.
+
+
+## SPEND-01 ? Spend Watch (2026-12-07)
+Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. PC job uses its own read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data/screenshots remain outside Git.
