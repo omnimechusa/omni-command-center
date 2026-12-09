@@ -1,6 +1,6 @@
 // Real private feeds; all UI actions write only to the existing TEMP overlay.
 const h=require('./parity-local.cjs'),{chromium}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
-const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','Open Construction Projects','Claude outputs','spendwatch-send','shots-round2c');
+const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','Open Construction Projects','Claude outputs','spendwatch-send','shots-round2d');
 (async()=>{
   await fs.mkdir(out,{recursive:true});await fs.mkdir(h.privateDir,{recursive:true});
   await new Promise(r=>h.server.listen(0,'127.0.0.1',r));
@@ -39,6 +39,15 @@ const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','O
       await page.evaluate(async()=>{cur.sub.construction='sprecs';await render();});
       await page.locator('[data-x="spendRec"][data-id="C2-amazon-split"][data-action="approved"]').click();await page.waitForTimeout(200);
       const sharedRec=await page.evaluate(async()=>{const s=await spendLoad();return ['Construction','Service'].map(dept=>OmniSpend.department(s,dept).recs.find(r=>r.id==='C2-amazon-split').status);});assert.deepEqual(sharedRec,['approved','approved']);
+      await page.evaluate(async()=>{cur.sub.construction='spflags';await render();});
+      const aggregate=await page.evaluate(async()=>OmniSpend.department(await spendLoad(),'Construction').flags.find(f=>f.decisionKey));
+      if(aggregate){
+        for(const b of await page.locator('[data-x="spendAction"][data-action="ok"]').all())if(await b.getAttribute('data-key')===aggregate.key){await b.click();break;}
+        await page.waitForTimeout(200);
+        const decisions=await page.evaluate(async()=>await spJSON(spendPaths('decisions'),'no-store'));
+        assert.equal(decisions.keys[aggregate.decisionKey].status,'ok');
+        assert(!decisions.keys[aggregate.key],'Split card must write the unchanged parent decision key');
+      }
       await page.evaluate(()=>{account={username:'engineering@omnimechusa.com'};});
       assert(await page.evaluate(()=>['construction','service'].every(s=>!DYN[s]().some(t=>['spflags','sprecs'].includes(t[0])))));
       assert.deepEqual(errors,[]);results.push({surface:'app',width,counts,sharedDecision:true,sharedRecommendation:true,engineeringDenied:true});await page.close();

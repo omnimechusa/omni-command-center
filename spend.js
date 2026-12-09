@@ -31,10 +31,14 @@ X.spendHistory=async d=>{
   await spendWrite('decisions',document=>{document.keys||={};document.docs||={};for(const row of rows){const decision={status:'history-ok',category:'history-ok',at:new Date().toISOString(),who:account.username};document.keys[row.key]=decision;document.docs[row.key]=decision;}});
   toast('History marked reviewed.');
 };
+function spendRecCard(r){
+  return '<article class="card"><div class="t">'+esc(r.title)+'</div><div class="p">'+esc(r.change)+'</div><b>'+esc(r.moneyHeadline||(spendMoney(r.monthly)+'/mo / '+spendMoney(r.annual)+'/yr'))+'</b><div class="p">'+esc(r.math)+'</div><div class="s">'+esc(r.evidence)+' / '+esc(r.status)+'</div><div class="acts">'+[['approved','Approve'],['dismissed','Dismiss'],['later','Later']].map(([action,label])=>'<button class="btn" data-x="spendRec" data-action="'+action+'" data-id="'+esc(r.id)+'">'+label+'</button>').join('')+'</div></article>';
+}
 async function spendRecsView(dept){
   const state=OmniSpend.department(await spendLoad(),dept);
-  return report1204(state.status.updatedAt,dept+' Spend Watch - Purchasing recommendations')+['Vendors','Stock lists','Rentals','PO rules','Tools'].map(category=>{const rows=state.recs.filter(r=>r.category===category),newCount=rows.filter(r=>r.status==='new').length;return '<h3>'+esc(category)+(newCount?' <span class="n">'+newCount+'</span>':'')+'</h3>'+rows.map(r=>'<article class="card"><div class="t">'+esc(r.title)+'</div><div class="p">'+esc(r.change)+'</div><b>'+esc(r.moneyHeadline || (spendMoney(r.monthly)+'/mo / '+spendMoney(r.annual)+'/yr'))+'</b><div class="p">'+esc(r.math)+'</div><div class="s">'+esc(r.evidence)+' · '+esc(r.status)+'</div><div class="acts">'+[['approved','Approve'],['dismissed','Dismiss'],['later','Later']].map(([action,label])=>'<button class="btn" data-x="spendRec" data-action="'+action+'" data-id="'+esc(r.id)+'">'+label+'</button>').join('')+'</div></article>').join('');}).join('');
-};
+  const unknown=state.unassigned.recs;
+  return report1204(state.status.updatedAt,dept+' Spend Watch - Purchasing recommendations')+['Vendors','Stock lists','Rentals','PO rules','Tools'].map(category=>{const rows=state.recs.filter(r=>r.category===category),n=rows.filter(r=>r.status==='new').length;return '<h3>'+esc(category)+(n?' <span class="n">'+n+'</span>':'')+'</h3>'+rows.map(spendRecCard).join('');}).join('')+(unknown.length?'<details data-spend-unassigned-recs><summary>Unassigned recommendations ('+unknown.length+')</summary>'+unknown.map(spendRecCard).join('')+'</details>':'');
+}
 async function spendWrite(name,mutate){
   if(!spendAllowed()||DEMO)throw new Error('A signed-in Tom account is required.');
   let document;try{document=await spJSON(spendPaths(name),'no-store');}catch(error){if(!missing(error))throw error;document={docs:{}};}
@@ -64,7 +68,7 @@ X.spendAction=async d=>{
     await spendWrite('draft-requests',document=>{document.docs||={};document.docs[crypto.randomUUID()]={flagKey:flag.key,status:'pending',createdAt:new Date().toISOString(),buyer:flag.buyer,subject:'Spend Watch - '+flag.ruleId+' '+flag.vendor,body:flag.arithmetic+'\n\nPlease review this purchase. Buyer: '+flag.buyer};});
     toast('Outlook draft requested. Nothing will be sent.');return;
   }
-  await spendWrite('decisions',document=>{document.keys||={};document.docs||={};const decision={status:d.action,at:new Date().toISOString(),who:account.username};document.keys[d.key]=decision;document.docs[d.key]=decision;});
+  await spendWrite('decisions',document=>{document.keys||={};document.docs||={};const decision={status:d.action,at:new Date().toISOString(),who:account.username};const key=flag.decisionKey||flag.key;document.keys[key]=decision;document.docs[key]=decision;});
   toast('Decision saved.');
 };
 X.spendOverhead=async d=>{if(!confirm('Confirm '+d.vendor+' as recurring overhead without a PO?'))return;await spendWrite('overhead-vendors',document=>{document.confirmed=[...new Set([...(document.confirmed||[]),d.vendor])];document.newSinceConfirmation=(document.newSinceConfirmation||[]).filter(vendor=>vendor!==d.vendor);});};
@@ -75,9 +79,9 @@ async function spendBadges(){
   if(!spendAllowed()){for(const section of ['construction','service'])for(const sub of ['spflags','sprecs'])delete BADGE[section+'_'+sub];return;}
   try{const all=await spendLoad(),construction=OmniSpend.department(all,'Construction'),service=OmniSpend.department(all,'Service');
     BADGE.construction_spflags=construction.flags.length+construction.unassigned.flags.length;
-    BADGE.construction_sprecs=construction.recs.filter(r=>r.status==='new').length;
+    BADGE.construction_sprecs=[...construction.recs,...construction.unassigned.recs].filter(r=>r.status==='new').length;
     BADGE.service_spflags=service.flags.length+service.unassigned.flags.length;
-    BADGE.service_sprecs=service.recs.filter(r=>r.status==='new').length;
+    BADGE.service_sprecs=[...service.recs,...service.unassigned.recs].filter(r=>r.status==='new').length;
     paintNav();}catch(_){/* The view reports unavailable sources. */}
 }
 function spendUnassigned(state,dept){

@@ -1,6 +1,6 @@
 // Read real private feeds, mutate only the existing harness's TEMP overlay.
 const h=require('./parity-local.cjs'),{chromium}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
-const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','Open Construction Projects','Claude outputs','spendwatch-send','shots-round2c','legacy-actions');
+const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','Open Construction Projects','Claude outputs','spendwatch-send','shots-round2d','legacy-actions');
 (async()=>{await fs.mkdir(out,{recursive:true});await fs.mkdir(h.privateDir,{recursive:true});await new Promise(r=>h.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+h.server.address().port;const browser=await chromium.launch();const results=[];
 try{for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:width===390?844:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',dialog=>dialog.accept());await page.exposeFunction('__localIO',q=>h.io('spend-'+width,q));await page.addInitScript(h.bootstrap);await page.route('**/*',r=>r.request().url().startsWith(origin)||/^(data:|blob:)/.test(r.request().url())?r.continue():r.abort());await page.goto(origin+'/app/?demo');await page.waitForTimeout(700);
