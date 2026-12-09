@@ -4,6 +4,6 @@
   "version": "0.0.41",
   "scripts": {
     "dev": "python -m http.server 8765 --bind 127.0.0.1",
-    "test": "node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs"
+    "test": "node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && python -m unittest discover -s tools/gate -p \"test_*.py\""
   }
 }

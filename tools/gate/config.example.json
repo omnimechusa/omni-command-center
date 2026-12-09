@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "bidboard": {"trigger_id": null},
+    "closeout": {"trigger_id": null, "inbox_paths": [], "status_field": null, "status_values": []},
+    "folder-sync": {"trigger_id": null},
+    "sop": {"trigger_id": null, "document_index": null},
+    "proposal": {"trigger_id": null, "revision_files": []},
+    "systems": {"trigger_id": null},
+    "pricer": {"trigger_id": null, "source_paths": []},
+    "content": {"trigger_id": null}
+  }
+}

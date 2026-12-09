@@ -25,3 +25,5 @@
 Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. PC job uses its own read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data/screenshots remain outside Git.
 
 - 2026-12-08 | Link and logo (v40): manifest icons were still ?v=31, so installed apps kept the old cached icon; now ?v=40 with the shell. Added a link preview (og/twitter tags + icons/og-card.png 1200x630 lion card) so a texted or pasted link shows the Omni logo and title, plus a 32px favicon.
+
+- 2026-12-08 | ORG-059-J2 | Added eight deterministic Python gate functions, private atomic state/logging, unchanged-work suppression and uncertain-fire locks; installed eight Windows check entries. BuildOps read auth verified. Tests cover no-work suppression, one-shot fire and source diffs. Missing task IDs/transport credentials and closeout/SOP/Proposal mappings remain explicit blockers; no Claude schedule changed.
