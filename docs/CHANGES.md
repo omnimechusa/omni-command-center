@@ -1,5 +1,7 @@
 # Command Center changes
 
+- 2026-12-08 | ORG-059-J1 | Added UUID-based inbox chat merging, 15-second idle Work/Personal reads, one-shot desktop chat refresh with persistent cooldown and bounded metadata polling; updated the existing shared desktop add-on and v41 shell. Synthetic transport tests pass; actual Claude task-fire acceptance is pending authenticated access.
+
 - 2026-12-06 | ORG-054 Round 9. Unified the Pages layout for phones and desktops, extended shared board actions, made queue writes conflict-aware, and refreshed the install shell and lion artwork.
 - 2026-12-06 | ORG-054 Round 10. Added an actionable-subtab inventory with background badge counts, section totals, write-triggered refresh, and a timecard review action. Added a badge-inventory guard and 390px/1280px screenshot fixtures.
 - 2026-12-06 | ORG-058 Round 11. Added the artifact QBO log, restored private tool package reads, surfaced Lead Times source freshness, and displayed social posts needing a publishing channel.
@@ -27,3 +29,5 @@ Tom-only Construction Spend Watch and Purchasing recommendations read private bo
 
 ## SPEND-R2 ? precision and history (2026-12-08)
 Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.
+
+- 2026-12-08 | ORG-059-J2 | Added eight deterministic Python gate functions, private atomic state/logging, unchanged-work suppression and uncertain-fire locks; installed eight Windows check entries. BuildOps read auth verified. Tests cover no-work suppression, one-shot fire and source diffs. Missing task IDs/transport credentials and closeout/SOP/Proposal mappings remain explicit blockers; no Claude schedule changed.

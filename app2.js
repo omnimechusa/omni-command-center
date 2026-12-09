@@ -285,18 +285,57 @@ const mailAvgKpis = ms => {
 };
 
 L.chats = () => data('chats', async () => {
-  const [nameData, meta, chats, last] = await Promise.all([
+  const [nameData, meta, chats, last, queue] = await Promise.all([
     spJSON(board('cc/chatnames.json')).catch(() => null),
     spJSON(board('cc/chats-meta.json'), 'no-store').catch(() => null),
     spJSON(board('cc/chats.json'), 'no-store').catch(() => null),
-    spJSON(board('cc/lastreplies.json')).catch(() => null)
+    spJSON(board('cc/lastreplies.json')).catch(() => null),
+    L.queue().catch(() => ({docs:{}}))
   ]);
-  if (!Array.isArray(chats) && !meta) throw new Error('Chat sources unavailable');
+  if (!Array.isArray(chats) && !meta && !Object.values(queue.docs || {}).some(d => d.newChat)) throw new Error('Chat sources unavailable');
   const names = nameData?.names || {};
-  const rows = Array.isArray(chats) ? chats : [];
+  const rows = CCChats.merge(chats, queue);
   rows.forEach(c => { names[c[0]] = {n:c[1], p:c[2]}; });
-  return {chats:chatHygiene(rows),last:last || {},meta,names};
+  return {chats:rows,last:last || {},meta,names};
 }, 2);
+const chatRefresh = CCChats.refresh({
+  get:store.get.bind(store), set:store.set.bind(store),
+  ready() { if (!window.claude?.use) throw new Error('Open Work in the signed-in Claude desktop board to refresh chats.'); },
+  meta:() => spJSON(board('cc/chats-meta.json'), 'no-store'),
+  async fire(trigger_id, text) {
+    const mcp = window.claude?.use ? await window.claude.use('mcp') : null;
+    if (!mcp) throw new Error('Task firing requires the signed-in Claude desktop board. Open Work there to refresh chats.');
+    return mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id,text},{cache:false});
+  },
+  async reload() { delete mem.chats; delete mem.queue; await L.chats(); },
+  changed() { if (cur.tab === 'command' && sub() === 'work' && !liveBusy()) render(); }
+});
+X.refreshChats = async () => {
+  try {
+    const start = () => chatRefresh.start();
+    if (navigator.locks) await navigator.locks.request('omni-chat-refresh059', start);
+    else await start();
+  } catch (e) { toast(e.message); }
+};
+setInterval(() => { void chatRefresh.poll();
+  const button = document.querySelector('[data-x="refreshChats"]');
+  if (button) { button.disabled = chatRefresh.disabled(); button.textContent = chatRefresh.label(); }
+}, 30000);
+let workQueuePoll059 = false;
+setInterval(async () => {
+  if (workQueuePoll059 || document.hidden || !(account || DEMO) || cur.tab !== 'command' || !['work','personal'].includes(sub()) || liveBusy()) return;
+  workQueuePoll059 = true;
+  try {
+    const previous = JSON.stringify(mem.queue?.v?.docs || {});
+    const fresh = await spJSON(board('cc/inbox.json'), 'no-store');
+    mem.queue = {v:fresh,t:Date.now()};
+    if (previous !== JSON.stringify(fresh.docs || {})) {
+      delete mem.chats;
+      if (cur.tab === 'command' && ['work','personal'].includes(sub()) && !liveBusy()) render();
+    }
+  } catch (_) { /* Retain the visible list and any unsent instructions. */ }
+  finally { workQueuePoll059 = false; }
+},15000);
 /* CHAT HYGIENE (ORG-044, Tom 12/2 "the work tab isn't cleaning things that get finished ... Personal has duplicate cards, only one account or chat should be active per thing"):
    one card per chat name (the newest copy wins, so a chat carried from engineering@ to tcm@ shows once), and nothing idle 14+ days. */
 const CHAT_MAX_DAYS = 14;
@@ -367,6 +406,7 @@ V.command_work = async () => {
   const c = s => all.filter(x => x.s === s).length;
   return `<div class="kpis">${kpi(all.filter(live).filter(x => x.s !== 'done').length, 'Open')}${kpi(c('you'), 'Needs you', c('you') ? 'hot' : '')}${kpi(c('claude'), 'Claude next')}${kpi(c('wait'), 'Waiting')}</div>
   <div class="addrow"><input id="wq" placeholder="Search…" value="${esc(WK.q)}"><select id="wfs" style="max-width:150px">${[['open', 'Open'], ['all', 'All'], ['you', 'Needs you'], ['claude', 'Claude next'], ['wait', 'Waiting'], ['done', 'Done']].map(([v, l]) => `<option value="${v}" ${v === WK.fs ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  <div class="acts"><button class="btn" data-x="refreshChats" ${chatRefresh.disabled() ? 'disabled' : ''}>${esc(chatRefresh.label())}</button></div>
   ${staleChatBanner(ch)}<div class="muted">${ch.chats.length ? ch.chats.length + ' open chats' + (ch.meta && ch.meta.updated ? ', list updated ' + esc(when(ch.meta.updated)) : '') : 'Work list from Claude (boards/cc/work.json).'}</div>`
   + (ps.map(p => `<h2>${esc(p)}<small>${(gp[p] || []).length}</small></h2>` + (gp[p] || []).sort((a, b) => ((a.sunk ? 2 : 0) + (a.moving || 0)) - ((b.sunk ? 2 : 0) + (b.moving || 0)) || String(b.up || '').localeCompare(String(a.up || ''))).map(workCard).join('')
     + ((ga[p] || []).length ? `<details class="handled"><summary>Archived / closed in ${esc(p)} (${ga[p].length})</summary>${ga[p].map(w => `<div class="card fade"><div class="t">${esc(w.n || '(untitled)')}</div>${w.next ? `<div class="s">${esc(w.next)}</div>` : ''}${w.chat ? `<div class="acts"><a class="btn" href="${CHAT(w.chat)}" target="_blank" rel="noopener">Open chat</a></div>` : ''}</div>`).join('')}</details>` : '')).join('') || '<div class="empty">Nothing matches.</div>');

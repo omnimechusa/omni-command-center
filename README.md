@@ -1,5 +1,11 @@
 # Omni Command Center (phone app)
 
+ORG-059 local checks: `npm test` runs the dependency-free board guards. `npm run dev` serves the static app on http://127.0.0.1:8765 (Python 3 required). Use the deployed registered redirect URI for Microsoft sign-in.
+
+Work and Personal merge `chats.json` with nondeleted inbox results carrying a valid `newChat` UUID, using `title`, `project` (or `proj`), and `doneAt` (or `finishedAt`). UUIDs are unique; names are not identifiers. Idle Work/Personal views check inbox results every 15 seconds without starting Claude.
+
+Work's Refresh chats control uses the desktop board's signed-in `Claude Code Remote.fire_trigger` connector for `trig_017XtbvGC8xWuFnj38jSLu8v`. It reserves a 10-minute browser cooldown before firing once, then checks `chats-meta.json.updated` every 30 seconds for at most six minutes. Reopening the page preserves cooldown. Standalone Pages has no Claude connector and explicitly directs users to the desktop board. No routine secret is embedded in browser code. `python tools/deploy-chats059.py` updates the existing shared SharePoint `ui.txt` add-on for every copy loading it, with a private backup under C:/OmniAgent/gate-backups.
+
 Installable home-screen app (PWA) for Tom's Command Center. Plain HTML/JS, no server, no build step.
 Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph, delegated).
 
@@ -84,3 +90,5 @@ Build v39 adds per-view freshness details and active refresh, a shared photo lig
 
 ## SPEND-R2 ? precision and history (2026-12-08)
 Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.
+
+ORG-059 gatekeeper installation, sources, schedules, auth requirements, and recovery are documented in [tools/gate/README.md](tools/gate/README.md). Run `powershell -NoProfile -File tools/gate/install.ps1` on Tom's PC. Missing task IDs/auth/source mappings block firing. `npm test` includes the Windows Python gate tests. Optional isolated desktop browser fixture: `node tools/test-chats-browser.cjs` (uses the existing Playwright installation; set PLAYWRIGHT_NODE_PATH on another machine). See REPORT-1208.md for actual acceptance limits.

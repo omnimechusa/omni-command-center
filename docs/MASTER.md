@@ -1,5 +1,7 @@
 # Omni Command Center
 
+ORG-059 (2026-12-08): Work/Personal merge deterministic inbox runner results by UUID and poll every 15 seconds while idle. Shared desktop deployment updates the existing `boards/cc/code/addons/ui.txt` via `tools/deploy-chats059.py`. Refresh uses the signed-in Claude Code Remote connector once per 10-minute browser cooldown, then polls metadata every 30 seconds for six minutes. Pages cannot call that connector directly and shows the desktop requirement. Run `npm test` and `npm run dev`; see REPORT-1208.md for evidence and outstanding live acceptance.
+
 Round 12 v39 was merged to main after integrating SPEND-01. Current changes target freshness, photo viewing, Service job reports, Lead Times completion, Follow-up decisions, live Outlook bid-folder state, and Content Queue count consistency. Round 12 Lighthouse, screenshot, test, and remaining-input evidence is in the SharePoint closeout report at Claude outputs/cc-fixes-1204/REPORT-12.md.
 
 The GitHub Pages app serves the phone and installed Chrome desktop layouts from one build. SharePoint and Microsoft Graph provide data using the signed-in user?s permissions.
@@ -26,3 +28,5 @@ Tom-only Construction Spend Watch and Purchasing recommendations read private bo
 
 ## SPEND-R2 ? precision and history (2026-12-08)
 Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.
+
+ORG-059 gatekeeper lives at C:/OmniAgent/gate/gate.py, with versioned sources in tools/gate. Eight new Windows task entries run deterministic checks; existing Claude schedules remain unchanged. Existing Graph and BuildOps helpers provide auth, with no printed secrets. Only an existing configured routine may be fired. Config paths/trigger IDs and the inherited routine-fire token are required; missing sources block. Per-check atomic snapshots, locks, work fingerprints, and durable fire intents prevent automatic duplicates. Source/schedule details and receipt recovery are in tools/gate/README.md. Installation-day checks do not establish one-week proof; no Claude task is yet eligible for Manual.
