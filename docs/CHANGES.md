@@ -38,3 +38,6 @@ Spend Watch uses current, per-rule history, and doubtful-invoice groups from the
 
 - 2026-12-08 | v42: Finance only uses the QuickBooks API snapshot when AR, AP and cash all parsed; otherwise the 5 AM emails stay in charge (first live run had blank totals).
 - 2026-12-08T18:08:36-08:00 | ORG-059 | At Tom's explicit direction, disabled (did not delete) Omni CC queue watch; retained its files and left the scheduled tcm@ queue runner unchanged. Verified Windows task state Disabled.
+
+## SPEND-R2C - department views (2026-12-08)
+Construction and Service each have Tom-only Spend Watch Flags and Purchasing recommendations, independent badges, and a collapsed shared Unassigned group. The PO job/project wins over buyer defaults; no-PO items use people-roles department data. Both views share decisions and the Amazon recommendation. Storage is excluded. Data files stay private. Run `node tools/spend-departments-local.cjs` with the existing local Playwright module path for read-only real-data rendering and TEMP-only shared-decision tests at 390/1440 plus the artifact. Version v43; the legacy artifact Service section is registered in its top navigation when absent.
