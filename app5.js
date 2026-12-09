@@ -579,7 +579,6 @@ VD.tools = async id => {
     '<div class="card"><label for="cc-tool-question">Job or tool question</label><textarea id="cc-tool-question" rows="2"></textarea>' +
     '<div class="acts"><button class="btn pri" data-x="toolchat9" data-id="' + esc(id) + '">Ask Claude</button></div></div>';
 };
-
 const scoreBefore9 = V.finance_score;
 V.finance_score = async () => {
   const [markup,rows] = await Promise.all([scoreBefore9(),L.score()]);
