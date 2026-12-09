@@ -1,8 +1,8 @@
 import importlib.util
+from datetime import timedelta
 from contextlib import redirect_stdout
 import io
 import json
-import os
 from pathlib import Path
 import tempfile
 import types
@@ -19,79 +19,85 @@ class GateTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)
-        self.cfg = {'trigger_id':'trig_fixture'}
-        self.env = patch.dict(os.environ,{'OMNI_CC_TCM_ROUTINE_TOKEN':'fixture-never-transmitted'})
-        self.env.start()
-        self.addCleanup(self.env.stop)
+        self.cfg = {'mode':'work-file'}
+        self.work_dir = self.home / 'published'
 
     def events(self):
         return [json.loads(line) for line in (self.home/'gate.log').read_text().splitlines()]
 
-    def invoke(self,checker,transport,observe=False):
+    def invoke(self,checker,observe=False):
         with redirect_stdout(io.StringIO()):
-            return gate.run('systems',self.cfg,home=self.home,checker=checker,transport=transport,observe=observe)
+            return gate.run('systems',self.cfg,home=self.home,checker=checker,observe=observe,work_dir=self.work_dir)
 
-    def test_no_work_never_fires_and_one_line_per_time(self):
-        calls=[]
+    def published(self):
+        return gate.read(self.work_dir/'systems.json')
+
+    def test_no_work_writes_fresh_false_and_one_log_per_check(self):
         for _ in range(3):
-            self.assertEqual(self.invoke(lambda *_:([],{'revision':'a'}),lambda *a:calls.append(a)),0)
-        self.assertEqual(calls,[])
+            self.assertEqual(self.invoke(lambda *_:([],{'revision':'a'})),0)
         self.assertEqual(len(self.events()),3)
+        self.assertFalse(self.published()['has_work'])
+        self.assertEqual(self.published()['items'],[])
+        age=gate.datetime.now(gate.timezone.utc)-gate.datetime.fromisoformat(self.published()['checked_at'])
+        self.assertLess(age.total_seconds(),5)
         self.assertEqual([e['status'] for e in self.events()],['baseline','no_work','no_work'])
 
-    def test_work_fires_once_and_includes_work_list(self):
-        calls=[]
-        work=[gate.item('approved_systems_card','sample-1','revision-1')]
-        for _ in range(2):
-            self.invoke(lambda *_:(work,{}),lambda *args:calls.append(args))
-        self.assertEqual(len(calls),1)
-        self.assertEqual(calls[0][1],work)
-        self.assertEqual(self.events()[-1]['status'],'already_fired_unchanged_work')
+    def test_work_file_caps_items_and_does_not_start_claude(self):
+        work=[gate.item('approved',str(i),'v1') for i in range(45)]
+        self.assertEqual(self.invoke(lambda *_:(work,{})),0)
+        self.assertTrue(self.published()['has_work'])
+        self.assertEqual(len(self.published()['items']),30)
+        self.assertEqual(self.published()['item_count'],45)
+        self.assertTrue(self.published()['truncated'])
 
-    def test_ambiguous_receipt_blocks_every_automatic_retry(self):
-        calls=[]
-        def uncertain(*args):
-            calls.append(args)
-            raise gate.Blocked('routine_fire_receipt_uncertain_manual_review_required')
-        check=lambda *_:([gate.item('approved','sample-1','v1')],{})
-        self.assertEqual(self.invoke(check,uncertain),2)
-        self.assertEqual(self.invoke(check,uncertain),2)
-        self.assertEqual(len(calls),1)
-        self.assertIn('unresolved_fire_intent',self.events()[-1]['reason'])
-
-    def test_observe_does_not_consume_pending_work(self):
-        calls=[]
-        check=lambda *_:([gate.item('approved','sample-1','v1')],{'revision':'v1'})
-        self.invoke(check,lambda *a:calls.append(a),observe=True)
-        self.assertEqual(calls,[])
-        self.assertFalse((self.home/'systems-state.json').exists())
-        self.invoke(check,lambda *a:calls.append(a))
-        self.assertEqual(len(calls),1)
-
-    def test_missing_source_blocks_and_preserves_state(self):
+    def test_recheck_does_not_erase_events_before_task_reads(self):
+        self.invoke(lambda *_:([gate.item('new_file','sample','v1')],{'revision':'v1'}))
+        self.invoke(lambda *_:([],{'revision':'v1'}))
+        self.assertTrue(self.published()['has_work'])
         path=self.home/'systems-state.json'
-        original={'snapshot':{'documents':{'sample':'v1'}}}
-        gate.save(path,original)
-        def missing(*_):
-            raise gate.Blocked('source_missing_or_invalid')
-        self.assertEqual(self.invoke(missing,lambda *_:self.fail('fired')),2)
+        state=gate.read(path)
+        state['pending_since']=(gate.datetime.now(gate.timezone.utc)-timedelta(hours=3)).isoformat()
+        gate.save(path,state)
+        self.invoke(lambda *_:([],{'revision':'v1'}))
+        self.assertFalse(self.published()['has_work'])
+
+    def test_observe_does_not_publish_or_consume_pending_work(self):
+        self.invoke(lambda *_:([gate.item('approved','sample','v1')],{}),observe=True)
+        self.assertFalse(self.work_dir.exists())
+        self.assertFalse((self.home/'systems-state.json').exists())
+
+    def test_missing_source_replaces_false_with_fail_open_file(self):
+        self.invoke(lambda *_:([],{'revision':'a'}))
+        path=self.home/'systems-state.json'
+        original=gate.read(path)
+        def missing(*_):raise gate.Blocked('source_missing_or_invalid')
+        self.assertEqual(self.invoke(missing),2)
+        self.assertTrue(self.published()['has_work'])
+        self.assertFalse(self.published()['complete'])
+        self.assertTrue(self.published()['blocked'])
         self.assertEqual(gate.read(path),original)
 
-    def test_missing_auth_never_attempts_fire(self):
-        with patch.dict(os.environ,{'OMNI_CC_TCM_ROUTINE_TOKEN':''}):
-            self.invoke(lambda *_:([gate.item('approved','sample','v1')],{}),lambda *_:self.fail('fired'))
-        self.assertEqual(self.events()[-1]['reason'],'existing_routine_fire_token_missing')
+    def test_publish_failure_preserves_baseline(self):
+        self.work_dir.write_text('not a directory')
+        self.assertEqual(self.invoke(lambda *_:([],{'revision':'new'})),2)
         self.assertFalse((self.home/'systems-state.json').exists())
+        self.assertIn('work_file_error',self.events()[-1])
 
-    def test_proposal_uses_content_not_timestamp(self):
-        first=self.home/'instructions.txt';second=self.home/'MASTER.md'
-        first.write_text('Revision 1');second.write_text('Revision A')
-        cfg={'revision_files':[str(first),str(second)]}
-        work,baseline=gate.proposal(cfg,{})
-        self.assertEqual(work,[])
-        first.touch();self.assertEqual(gate.proposal(cfg,baseline)[0],[])
-        first.write_text('Revision 2')
-        self.assertEqual(len(gate.proposal(cfg,baseline)[0]),1)
+    def test_legacy_uncertain_receipt_stays_blocked(self):
+        gate.save(self.home/'systems-state.json',{'fire_intent':{'sample':'uncertain'}})
+        self.assertEqual(self.invoke(lambda *_:([],{})),2)
+        self.assertTrue(self.published()['has_work'])
+        self.assertEqual(self.events()[-1]['reason'],'legacy_fire_intent_needs_receipt_review')
+
+    def test_no_fire_transport_or_retired_checks_remain(self):
+        self.assertEqual(set(gate.CHECKS),{'bidboard','closeout','folder-sync','systems','pricer','content'})
+        self.assertFalse(hasattr(gate,'fire'))
+        source=Path(gate.__file__).read_text()
+        self.assertNotIn('api.anthropic.com',source)
+        self.assertNotIn('build_opener',source)
+        self.cfg['mode']='fire'
+        self.assertEqual(self.invoke(lambda *_:([],{})),2)
+        self.assertTrue(self.published()['has_work'])
 
     def test_closeout_only_new_transitions_and_files(self):
         inbox=self.home/'inbox';inbox.mkdir()
@@ -118,35 +124,6 @@ class GateTests(unittest.TestCase):
             self.assertEqual({w['kind'] for w in work},{'attachment_missing','attachment_remote_only'})
             response['errs']['9123456']='signed out'
             with self.assertRaises(gate.Blocked):gate.folder_sync({},{})
-
-    def test_sop_requires_both_fresh_complete_sources(self):
-        p=self.home/'sop.json'
-        source={'updated':gate.datetime.now(gate.timezone.utc).isoformat(),'complete':True,'documents':[
-            {'source':'project','name':'Sample','updated_at':'v1'},
-            {'source':'setup-skills','name':'Setup','updated_at':'v1'}]}
-        gate.save(p,source)
-        cfg={'document_index':str(p)}
-        work,baseline=gate.sop(cfg,{})
-        self.assertEqual(work,[])
-        source['documents'][0]['updated_at']='v2';gate.save(p,source)
-        self.assertEqual(len(gate.sop(cfg,baseline)[0]),1)
-        source['complete']=False;gate.save(p,source)
-        with self.assertRaises(gate.Blocked):gate.sop(cfg,baseline)
-
-    def test_fire_is_only_existing_endpoint_no_redirect_no_retry(self):
-        requests=[]
-        class Response:
-            status=200
-            def __enter__(self):return self
-            def __exit__(self,*_):pass
-        helper=types.SimpleNamespace(NoRedirect=gate.module(gate.AGENT/'cc-queue/cc_queue_wake.py','fixture_fire').NoRedirect)
-        opener=types.SimpleNamespace(open=lambda request,timeout:(requests.append(request) or Response()))
-        with patch.object(gate,'module',return_value=helper),patch.object(gate,'build_opener',return_value=opener):
-            gate.fire(self.cfg,[gate.item('sample','sample-id','v1')])
-        self.assertEqual(len(requests),1)
-        self.assertEqual(requests[0].full_url,'https://api.anthropic.com/v1/claude_code/routines/trig_fixture/fire')
-        payload=json.loads(requests[0].data)
-        self.assertIn('sample-id',payload['text'])
 
 
 if __name__=='__main__':

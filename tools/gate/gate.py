@@ -1,7 +1,7 @@
 """ORG-059 deterministic gate. No model calls, CLI launches, sends, or BuildOps writes.
 
-Only the fire transport may POST to the existing routine endpoint. Missing data,
-credentials and uncertain fire receipts are BLOCKED, never interpreted as no work.
+Work-file fallback only: never starts Claude or calls an Anthropic endpoint.
+Missing data is BLOCKED and publishes has_work=true so Claude cannot skip it.
 """
 import argparse
 from contextlib import contextmanager
@@ -16,7 +16,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from urllib.request import Request, build_opener
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
@@ -218,47 +217,6 @@ def folder_sync(cfg, previous):
     return work, {}
 
 
-def sop(cfg, previous):
-    # Mirror must be a complete export of BOTH project docs and setup skills.
-    path = cfg.get('document_index')
-    if not path:
-        raise Blocked('sop_document_index_not_configured')
-    source = read(path)
-    if not isinstance(source, dict) or source.get('complete') is not True or not source.get('updated'):
-        raise Blocked('sop_document_index_incomplete')
-    age = datetime.now(timezone.utc) - datetime.fromisoformat(source['updated'].replace('Z','+00:00'))
-    if age.total_seconds() > 86400 or age.total_seconds() < -300:
-        raise Blocked('sop_document_index_stale')
-    rows = source.get('documents')
-    if not isinstance(rows,list) or not rows:
-        raise Blocked('sop_document_index_empty')
-    current = {}
-    for row in rows:
-        if not all(row.get(k) for k in ('source','name','updated_at')):
-            raise Blocked('sop_document_schema_invalid')
-        key = row['source'] + '/' + row['name']
-        if key in current:
-            raise Blocked('sop_document_name_ambiguous')
-        current[key] = row['updated_at']
-    if {row['source'] for row in rows} != {'project','setup-skills'}:
-        raise Blocked('sop_document_sources_incomplete')
-    work = []
-    if 'documents' in previous:
-        work = [item('sop_document_changed',key,current.get(key,'deleted'))
-                for key in sorted(set(current) | set(previous['documents']))
-                if current.get(key) != previous['documents'].get(key)]
-    return work, {'documents':current}
-
-
-def proposal(cfg, previous):
-    paths = cfg.get('revision_files')
-    if not paths or len(paths) < 2:
-        raise Blocked('proposal_instructions_and_master_not_configured')
-    current = {str(path):hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in paths}
-    work = [item('proposal_revision_changed',key,current[key]) for key in changed(current,previous['revisions'])] if 'revisions' in previous else []
-    return work, {'revisions':current}
-
-
 def systems(cfg, previous):
     work = [item('approved_systems_card',key,digest(row))
             for key,row in docs(BOARDS / 'content/findings.json').items() if row.get('status') == 'approved']
@@ -285,37 +243,10 @@ def content(cfg, previous):
     return work, {}
 
 
-CHECKS = {'bidboard':bidboard,'closeout':closeout,'folder-sync':folder_sync,'sop':sop,
-          'proposal':proposal,'systems':systems,'pricer':pricer,'content':content}
-
-
-def fire(cfg, work):
-    """Same endpoint/headers/env auth as existing cc_queue_wake.py; no retry."""
-    if not work:
-        raise Blocked('empty_work_list_never_fire')
-    trigger = cfg.get('trigger_id','')
-    if not isinstance(trigger,str) or not re.fullmatch(r'trig_[A-Za-z0-9]+',trigger):
-        raise Blocked('existing_trigger_id_not_configured')
-    helper = module(AGENT / 'cc-queue/cc_queue_wake.py', 'gate_existing_fire')
-    if hasattr(helper,'load_local_settings'):
-        helper.load_local_settings()
-    token = os.environ.get('OMNI_CC_TCM_ROUTINE_TOKEN','')
-    if not token or any(c.isspace() for c in token):
-        raise Blocked('existing_routine_fire_token_missing')
-    summary = '\n'.join('- ' + row['kind'] + ': ' + row['id'] for row in work[:30])
-    text = ('Gatekeeper found work for this EXISTING task. Follow its existing instructions and approvals. '
-            'Do not run other Claude tasks. Work list (first 30 of ' + str(len(work)) + '):\n' + summary)
-    request = Request('https://api.anthropic.com/v1/claude_code/routines/' + trigger + '/fire',
-                      data=json.dumps({'text':text}).encode(),method='POST',
-                      headers={'Authorization':'Bearer ' + token,'Content-Type':'application/json',
-                               'anthropic-version':'2023-06-01','anthropic-beta':'experimental-cc-routine-2026-04-01'})
-    try:
-        with build_opener(helper.NoRedirect()).open(request,timeout=30) as response:
-            if not 200 <= response.status < 300:
-                raise Blocked('routine_fire_not_confirmed')
-    except Exception:
-        # Never emit headers, credentials, full URLs, error bodies, or work titles.
-        raise Blocked('routine_fire_receipt_uncertain_manual_review_required') from None
+CHECKS = {'bidboard':bidboard,'closeout':closeout,'folder-sync':folder_sync,
+          'systems':systems,'pricer':pricer,'content':content}
+ITEM_CAP = 30
+FRESH_SECONDS = 7200
 
 
 @contextmanager
@@ -333,44 +264,51 @@ def lock(path):
             msvcrt.locking(stream.fileno(),msvcrt.LK_UNLCK,1)
 
 
-def run(name, cfg, observe=False, home=HERE, checker=None, transport=fire):
-    """Durable fire intent prevents duplicate runs after crashes or lost receipts."""
+def run(name, cfg, observe=False, home=HERE, checker=None, work_dir=None):
+    """Publish a capped work list, with fail-open output on every blocked check."""
     home = Path(home)
+    work_dir = Path(work_dir) if work_dir is not None else OUTPUT / 'gate'
     home.mkdir(parents=True,exist_ok=True)
-    event = {'at':datetime.now(PT).isoformat(timespec='seconds'), 'check':name, 'mode':'observe' if observe else 'live'}
+    event = {'at':datetime.now(PT).isoformat(timespec='seconds'), 'check':name,
+             'mode':'observe' if observe else 'work-file'}
     code = 0
     try:
         with lock(home / (name + '.lock')):
             path = home / (name + '-state.json')
             state = read(path) if path.exists() else {}
             if state.get('fire_intent'):
-                raise Blocked('unresolved_fire_intent_review_receipt_before_retry')
+                raise Blocked('legacy_fire_intent_needs_receipt_review')
+            if cfg.get('mode','work-file') != 'work-file':
+                raise Blocked('only_work_file_mode_is_supported')
             work, snapshot = (checker or CHECKS[name])(cfg,state.get('snapshot',{}))
+            checked = datetime.now(timezone.utc)
+            # Do not let a second check consume event-based changes before the
+            # imminent Claude task reads them. Hold pending events for two hours.
+            pending = state.get('pending_work',[])
+            since = state.get('pending_since')
+            if since:
+                age = (checked - datetime.fromisoformat(since)).total_seconds()
+                if 0 <= age < FRESH_SECONDS:
+                    combined = {digest(row):row for row in pending + work}
+                    work = list(combined.values())
             work.sort(key=lambda row:(row['kind'],row['id']))
-            batch = digest(work)
-            event.update(count=len(work), fingerprint=batch)
-            if not work:
-                event['status'] = 'no_work' if state.get('initialized') else 'baseline'
-                state.update(snapshot=snapshot,initialized=True)
+            event.update(count=len(work),fingerprint=digest(work))
+            event['status'] = ('work_detected_no_fire' if observe else 'work_file_written') if work else ('no_work' if state.get('initialized') else 'baseline')
+            if not observe:
+                work_dir.mkdir(parents=True,exist_ok=True)
+                payload = {'checked_at':checked.isoformat(timespec='seconds'),
+                           'has_work':bool(work),'items':work[:ITEM_CAP],
+                           'item_count':len(work),'truncated':len(work)>ITEM_CAP,'complete':True}
+                save(work_dir / (name + '.json'),payload)
+                # Only consume source snapshots after publishing successfully.
+                state.update(snapshot=snapshot,initialized=True,pending_work=work)
+                if work:
+                    # Retain the original window; repeated checks cannot extend it forever.
+                    if not since or not 0 <= (checked-datetime.fromisoformat(since)).total_seconds() < FRESH_SECONDS:
+                        state['pending_since'] = checked.isoformat()
+                else:
+                    state.pop('pending_since',None)
                 save(path,state)
-            elif batch == state.get('last_fired'):
-                event['status'] = 'already_fired_unchanged_work'
-            elif observe:
-                event['status'] = 'work_detected_no_fire'
-            else:
-                # Validate auth/ID BEFORE reserving intent; no request is made here.
-                if not isinstance(cfg.get('trigger_id'),str) or not re.fullmatch(r'trig_[A-Za-z0-9]+',cfg['trigger_id']):
-                    raise Blocked('existing_trigger_id_not_configured')
-                token = os.environ.get('OMNI_CC_TCM_ROUTINE_TOKEN','')
-                if not token or any(c.isspace() for c in token):
-                    raise Blocked('existing_routine_fire_token_missing')
-                state['fire_intent'] = {'at':event['at'],'fingerprint':batch,'trigger_id':cfg['trigger_id']}
-                save(path,state)
-                transport(cfg,work)
-                state.update(snapshot=snapshot,initialized=True,last_fired=batch)
-                state.pop('fire_intent',None)
-                save(path,state)
-                event['status'] = 'fired'
     except Blocked as error:
         event.update(status='blocked',reason=str(error))
         code = 2
@@ -379,7 +317,16 @@ def run(name, cfg, observe=False, home=HERE, checker=None, transport=fire):
             raise
         event.update(status='blocked',reason='check_failed_' + type(error).__name__)
         code = 2
-    # One single JSON line per invocation. No customer data, credentials or raw exception text.
+    if code and not observe:
+        try:
+            work_dir.mkdir(parents=True,exist_ok=True)
+            # Unknown work MUST NOT be represented as an empty/no-work day.
+            save(work_dir / (name + '.json'),{
+                'checked_at':datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                'has_work':True,'items':[],'complete':False,'blocked':True,
+                'error':event['reason']})
+        except (OSError,Blocked):
+            event['work_file_error'] = 'could_not_publish_fail_open_status'
     with (home / 'gate.log').open('a',encoding='utf-8') as stream:
         stream.write(json.dumps(event,separators=(',',':')) + '\n')
     print(json.dumps(event))
@@ -389,7 +336,8 @@ def run(name, cfg, observe=False, home=HERE, checker=None, transport=fire):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',choices=list(CHECKS),required=True)
-    parser.add_argument('--observe',action='store_true',help='Read sources but never fire or consume work.')
+    parser.add_argument('--mode',choices=['work-file'],default='work-file')
+    parser.add_argument('--observe',action='store_true',help='Diagnostic read/log only; do not publish files or consume snapshots.')
     args = parser.parse_args()
     try:
         config = read(HERE / 'config.json')

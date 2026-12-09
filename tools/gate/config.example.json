@@ -1,12 +1,97 @@
 {
   "checks": {
-    "bidboard": {"trigger_id": null},
-    "closeout": {"trigger_id": null, "inbox_paths": [], "status_field": null, "status_values": []},
-    "folder-sync": {"trigger_id": null},
-    "sop": {"trigger_id": null, "document_index": null},
-    "proposal": {"trigger_id": null, "revision_files": []},
-    "systems": {"trigger_id": null},
-    "pricer": {"trigger_id": null, "source_paths": []},
-    "content": {"trigger_id": null}
+    "bidboard": {
+      "trigger_id": "trig_018xvtCv23Vpok4WgAerGf8S",
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "times": [
+          "12:50",
+          "16:50"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    "closeout": {
+      "trigger_id": "trig_015vLFduDz3weUe4UQmKcxWe",
+      "inbox_paths": [],
+      "status_field": null,
+      "status_values": [],
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Thursday"
+        ],
+        "times": [
+          "09:02"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    "folder-sync": {
+      "trigger_id": null,
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "times": [
+          "21:23"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    "systems": {
+      "trigger_id": "trig_01Boc9mCV4fgMFJuLDamhSo4",
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Tuesday"
+        ],
+        "times": [
+          "14:45"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    "pricer": {
+      "trigger_id": "trig_01R7nASS43K9zeQj6PA1HTmb",
+      "source_paths": [],
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Sunday"
+        ],
+        "times": [
+          "19:40"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    "content": {
+      "trigger_id": null,
+      "mode": "work-file",
+      "claude_schedule": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "times": [
+          "19:00"
+        ],
+        "timezone": "America/Los_Angeles"
+      }
+    }
   }
 }

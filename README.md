@@ -88,4 +88,10 @@ Tom-only Construction Spend Watch and Purchasing recommendations read private bo
 Build v39 adds per-view freshness details and active refresh, a shared photo lightbox, manual Lead Times completion/cancellation, Service Job Reports, confirmed follow-up outcomes, live Outlook On Hold/Might Bid checks, and one shared Content Queue waiting filter. Round 12 comparison captures are stored outside Git in Claude outputs/cc-fixes-1204/shots-12.
 
 
+## SPEND-R2 ? precision and history (2026-12-08)
+Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.
+
 ORG-059 gatekeeper installation, sources, schedules, auth requirements, and recovery are documented in [tools/gate/README.md](tools/gate/README.md). Run `powershell -NoProfile -File tools/gate/install.ps1` on Tom's PC. Missing task IDs/auth/source mappings block firing. `npm test` includes the Windows Python gate tests. Optional isolated desktop browser fixture: `node tools/test-chats-browser.cjs` (uses the existing Playwright installation; set PLAYWRIGHT_NODE_PATH on another machine). See REPORT-1208.md for actual acceptance limits.
+
+
+ORG-059 Round 2 supersedes the earlier gate firing plan: six **work-file-only** gates publish `Claude outputs/gate/<check>.json` ten minutes before the verified Claude task starts. No tokens or fire bridge are used. SOP/Proposal retired; existing queue watcher untouched. Reinstall with `powershell -NoProfile -File tools/gate/install.ps1`. See [current gate runbook](tools/gate/README.md) and REPORT-1208.md Round 2 for schedules, Claude first-step text and the Closeout blocker.

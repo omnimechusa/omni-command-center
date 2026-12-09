@@ -26,7 +26,12 @@ Tom-only Construction Spend Watch and Purchasing recommendations read private bo
 
 - 2026-12-08 | Link and logo (v40): manifest icons were still ?v=31, so installed apps kept the old cached icon; now ?v=40 with the shell. Added a link preview (og/twitter tags + icons/og-card.png 1200x630 lion card) so a texted or pasted link shows the Omni logo and title, plus a 32px favicon.
 
+
+## SPEND-R2 ? precision and history (2026-12-08)
+Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.
+
 - 2026-12-08 | ORG-059-J2 | Added eight deterministic Python gate functions, private atomic state/logging, unchanged-work suppression and uncertain-fire locks; installed eight Windows check entries. BuildOps read auth verified. Tests cover no-work suppression, one-shot fire and source diffs. Missing task IDs/transport credentials and closeout/SOP/Proposal mappings remain explicit blockers; no Claude schedule changed.
 
 - 2026-12-08 | Round 13 branch v41: added PC-only read-only QBO reporting client and Finance freshness fallback, manual Lead Time reconciliation preservation, v41 cache/version refs, and privacy-safe parity harness updates. Native tools remain framed because exact output comparison found a dollar-output mismatch; Job Board artifact parity is still blocked by fixture initialization. No production/live-site changes.
 
+- 2026-12-08 | ORG-059-R2 | Replaced task firing with six work-file gates, removed SOP/Proposal registrations/functions, installed confirmed schedules minus ten minutes, added capped atomic/fail-open publication and event retention, audited BuildOps status values and existing CLI queue watcher without changing it. Ten gate tests and board guards pass; Claude guard edits and Closeout mapping remain with Tom.
