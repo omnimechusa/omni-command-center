@@ -214,9 +214,12 @@ V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed(
 /* Cash comes from the dated AP workbook. QuickBooks account values are book balances. */
 async function bankCash(q) {
   const r = await L.apReport().catch(() => null);
-  const book = (q?.cash || []).filter(a => !/undeposited|payments to deposit/i.test(a.name || ''));
-  const live = q?.source === 'qbo-api' && Number.isFinite(q.cashTotal) && book.length;
-  return {v:live?q.cashTotal:r?.wafd??null,l:live?'QuickBooks live API':'WaFd total'+(r?.rd?' · '+dayS(r.rd):''),accounts:live?book.map(a=>({name:a.name,amount:a.balance})):r?.accounts||[],book,bookAsOf:q?.asOf,source:live?(q.sourceLabel||q.source):null,sourceAt:live?q.asOf:null,live};
+  const book = q?.cash || [];
+  const stale = typeof cashAge1204 === 'function' ? cashAge1204(r?.rd) : false;
+  return {v:r?.wafd??null,l:'WaFd total'+(r?.rd?' · '+dayS(r.rd):''),asOf:r?.rd,stale,
+    accounts:book.map(a=>({name:a.name,amount:a.balance})),book,
+    bookTotal:q?.source==='qbo-api'?q.cashTotal:null,bookAsOf:q?.asOf,
+    paymentsToDeposit:q?.source==='qbo-api'?q.paymentsToDeposit:null,source:q?.sourceLabel||q?.source||null};
 }
 const apDate = value => {
   const m=String(value||'').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);
@@ -251,11 +254,13 @@ L.apReport = () => data('apReport', async () => {
 V.finance_cash = async () => {
   const q=await L.qbo().catch(()=>null);
   const bank=await bankCash(q);
-  return (bank.source?'<div class="muted">'+esc(bank.source)+' | '+esc(dfmt(bank.sourceAt,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div>':'')+'<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),bank.l)+'</div>'+
-      (bank.accounts.length?tbl([bank.live?'QuickBooks account':'AP report account','Balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):
-      '<div class="s">The AP report lists a single WaFd total.</div>')+
-    '<h2>QuickBooks book balances</h2>'+report1204(bank.bookAsOf,'QuickBooks')+
-    (bank.book.length?tbl(['Account','Book balance'],bank.book.map(a=>[esc(a.name),m$(a.balance)])):'<div class="empty">Book balances unavailable.</div>')+
+  const qboDate=bank.bookAsOf?dfmt(bank.bookAsOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'unavailable';
+  return '<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),'WaFd total'+(bank.asOf?' · '+dayS(bank.asOf):''),bank.stale?'warn':'')+
+    kpi(kmoney(bank.bookTotal),'QuickBooks book cash · '+qboDate)+kpi(kmoney(bank.paymentsToDeposit),'Payments to deposit · '+qboDate)+'</div>'+
+    (bank.stale?'<p class="card flag">Alvina’s AP report is older than 2 business days: '+esc(dayS(bank.asOf))+'.</p>':'')+
+    '<h2>QuickBooks Bank Accounts</h2>'+report1204(bank.bookAsOf,'QuickBooks')+
+    (bank.accounts.length?tbl(['Account','Book balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):'<div class="empty">QuickBooks bank account balances unavailable.</div>')+
+    (!Number.isFinite(bank.v)?'<div class="empty">WaFd total is unavailable in Alvina’s AP report.</div>':'')+
     '<div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cash through Monday</button></div>';
 };
 const AP_LINK1204='https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx');

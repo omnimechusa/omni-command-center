@@ -185,14 +185,9 @@ X.sort6 = d => { const s = store.get('sort6.' + d.id, {}); store.set('sort6.' + 
 V.finance_ar = async () => {
   const [ar, q, f] = await Promise.all([arTotal1204(), L.qbo().catch(() => null), L.qfeed().catch(() => null), loadSunk()]);
   const qa = (q && q.ar) || {}, cust = (qa.customers || []).filter(c => c.total);
-  const live = q?.source === 'qbo-api'; const total = live ? qa.total : Number.isFinite(ar?.total) ? ar.total : qa.total, bk = live ? qa.buckets || {} : ar?.buckets || qa.buckets || {};
-  const o60 = (+bk['61-90'] || 0) + (+bk['91+'] || bk['90+'] || 0), past = Object.keys(bk).filter(k => !/current/i.test(k)).reduce((s, k) => s + (+bk[k] || 0), 0);
-  const p60 = total ? o60 / total : null;
   const source = q ? `<div class="muted">${esc(q.sourceLabel || q.source || 'QuickBooks report')} | ${esc(dfmt(q.asOf || ar?.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div>` : '';
-  return source + '<div class="kpis">' + kpi(kmoney(total), 'A/R today' + (ar?.asOf ? ' | ' + dayS(ar.asOf) : '')) + kpi(kmoney(past), 'Past due', past ? 'warn' : '') +
-    kpi(kmoney(o60), 'Over 60 days · ' + (p60 == null ? '' : (p60 * 100).toFixed(1) + '% of A/R · plan under 10%'), p60 > .1 ? 'bad' : '') +
-    kpi(kmoney(ar?.credits), 'Credits not applied') + '</div>' +
-    (ar?.asOf ? report1204(ar.asOf, 'QuickBooks A/R Aging Detail') : '') + arDetails1204(ar) +
+  return source + '<div class="kpis">' + arTiles1204(ar) + '</div>' +
+    (ar?.asOf ? report1204(ar.asOf, ar.source==='QuickBooks live API'?'QuickBooks live API':'QuickBooks A/R Aging Detail') : '') + arDetails1204(ar) +
     (cust.length ? '<h2>By customer<small>' + cust.length + ' · tap a header to sort</small></h2>' + sortTbl6('arc', [['name', 'Customer'], ['total', 'Owes', v => m$(v)], ...(cust.some(c => c.pastDue != null) ? [['pastDue', 'Past due', v => v == null ? '–' : m$(v)]] : []), ['over60', 'Over 60', v => v ? '<b class="neg6">' + m$(v) + '</b>' : '–']],
       cust.map(c => Object.assign({}, c, {pastDue: c.pastDue ?? null}))) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
     (f && f.ar ? dueTables(f.ar, 'customer', 'Invoices') : '');

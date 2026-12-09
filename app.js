@@ -147,7 +147,10 @@ const L = {
   qbo: () => data('qbolive', async () => {
     let live = null; try { live = await spJSON(board('finance/qbo/live.json')); } catch (_) {}
     const age = Date.now() - Date.parse(live && live.asOf || '');
-    const usable = live && Number.isFinite(live.ar && live.ar.total) && Number.isFinite(live.ap && live.ap.total) && Array.isArray(live.cash) && live.cash.length; // KEEP: never show a half-parsed API snapshot
+    const usable = live && Number.isFinite(live.ar && live.ar.total) && Number.isFinite(live.ar && live.ar.invoiceTotal) &&
+      Number.isFinite(live.ar && live.ar.netBookTotal) && Number.isFinite(live.ar && live.ar.unappliedTotal) &&
+      Number.isFinite(live.ar && live.ar.retainage) && Number.isFinite(live.ap && live.ap.total) &&
+      Number.isFinite(live.cashTotal) && Number.isFinite(live.paymentsToDeposit) && Array.isArray(live.cash) && live.cash.length; // KEEP: never show a half-parsed API snapshot
     if (usable && live.source === 'qbo-api' && age >= 0 && age < 2 * 60 * 60 * 1000) { live.sourceLabel = 'QuickBooks live API'; return live; }
     try { const reports = await qboFromMail(); reports.source = 'QuickBooks 5 AM report emails'; return reports; }
     catch (e) { if (live && live.source !== 'qbo-api' && live.status !== 'needs setup') return live; throw e; }

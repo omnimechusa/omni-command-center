@@ -180,19 +180,17 @@ V.construction_insp = async () => { const {insp} = await cPermits(); const rank 
 /* Field Reports: boards/field/reports.json (PC job "Omni Field Reports": BuildOps daily reports + the photos already pulled) */
 L.field = () => data('field', () => spJSON(board('field/reports.json')), 15);
 V.construction_field = async () => { let d; try { d = await L.field(); } catch (e) { if (missing(e)) return '<div class="empty">No field reports yet. The PC job "Omni Field Reports" writes them each morning.</div>'; throw e; }
-  const all = (d.reports || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))), t = todayYMD(); const addD = (s, n) => { const x = new Date(s + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-  let dy = addD(t, -1); const before = all.filter(r => r.date < t); if (!all.some(r => r.date === dy) && before.length) dy = before[0].date;
-  const jk = r => String(r.job_no || r.job || '?'); const top = all.filter(r => r.date === dy), since = addD(t, -10), jobs = {}; all.filter(r => r.date >= since && r.date < t).forEach(r => (jobs[jk(r)] = jobs[jk(r)] || []).push(r));
-  const meta = r => [r.author, r.crew ? 'crew ' + r.crew : '', r.hours ? r.hours + ' hrs' : '', r.weather].filter(Boolean).map(esc).join(' · ');
-  const photos = r => (r.photos || []).length ? `<div class="acts">${r.photos.map(p => p.thumb ? `<a href="${esc(p.webUrl || '#')}" target="_blank" rel="noopener"><img src="${esc(p.thumb)}" alt="" style="height:84px;border-radius:6px;border:1px solid var(--line)"></a>` : `<a class="btn" href="${esc(p.webUrl || '#')}" target="_blank" rel="noopener">${esc(p.name || 'photo')}</a>`).join('')}</div>` : '';
-  const media = await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
-  const body = r => {
-    const day=media.docs?.[jk(r)+'|'+r.date];
-    return (r.text ? `<div class="p">${esc(r.text)}</div>` : '') + fieldMedia1204(day,r,photos);
-  };
-  const mini = r => `<details class="fold"><summary><b>${esc(dayS(r.date))}</b> <span class="muted">${meta(r)}</span>${(r.photos || []).length ? ` <span class="pill">${r.photos.length} photos</span>` : ''}</summary>${body(r)}</details>`;
-  const keys = Object.keys(jobs).sort((a, b) => String(jobs[b][0].date).localeCompare(String(jobs[a][0].date)));
-  return `<div class="kpis">${kpi(top.length, 'Reports ' + dayS(dy))}${kpi(new Set(top.map(jk)).size, 'Jobs ' + dayS(dy))}${kpi(keys.length, 'Jobs, last 10 days')}${kpi(esc(dayS(String(d.updatedAt || '').slice(0, 10)) || '–'), 'Pulled (PC, mornings)')}</div>
-  <h2>${dy === addD(t, -1) ? 'Yesterday' : 'Last report day'}<small>${esc(dayS(dy))} · ${top.length}</small></h2>` + (top.map(r => { const prev = all.filter(x => jk(x) === jk(r) && x.id !== r.id && x.date < r.date).slice(0, 5);
-    return `<div class="card"><div class="row"><div><div class="t">${r.job_no ? '#' + esc(r.job_no) + ' ' : ''}${esc(r.job || '')}</div><div class="s">${esc(dayS(r.date))} · ${meta(r)}</div></div>${(r.photos || []).length ? `<span class="pill">${r.photos.length} photos</span>` : ''}</div>${body(r)}${prev.length ? `<details class="fold"><summary>Last ${prev.length} for this job</summary>${prev.map(mini).join('')}</details>` : ''}</div>`; }).join('') || `<div class="empty">No field reports for ${esc(dayS(dy))}.</div>`)
-  + `<details class="handled"><summary>Jobs from the past 10 days (${keys.length})</summary>${keys.map(k => { const Lr = jobs[k]; return `<details class="card fold"><summary><b>${Lr[0].job_no ? '#' + esc(Lr[0].job_no) + ' ' : ''}${esc(Lr[0].job || k)}</b> <span class="muted">${Lr.length} reports · last ${esc(dayS(Lr[0].date))}</span></summary>${Lr.map(mini).join('')}</details>`; }).join('') || '<div class="empty">None.</div>'}</details>`; };
+  const all=(d.reports||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.id||'').localeCompare(String(a.id||''))), media=await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
+  const jobKey=r=>String(r.job_no||r.job||'?'), groups=new Map(); for(const r of all){const key=jobKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
+  const photoRows=new Map(await Promise.all(all.map(async r=>[r,await fieldDropPhotos1204(r,'field')])));
+  const meta=r=>[r.author,r.crew?'crew '+r.crew:'',r.hours?r.hours+' hrs':'',r.weather].filter(Boolean).map(esc).join(' · ');
+  const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (r.text?`<div class="p">${esc(r.text)}</div>`:'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
+  const mini=r=>`<article class="previous-report"><div class="s"><b>${esc(dayS(r.date))}</b> · ${meta(r)}</div>${body(r)}</article>`;
+  const moreByJob=new Map();
+  X.fieldMoreReports15=async(d0,b)=>{const remaining=moreByJob.get(d0.key)||[], batch=remaining.splice(0,30), list=b.closest('details')?.querySelector('[data-previous-list]');if(list&&batch.length)list.insertAdjacentHTML('beforeend',batch.map(mini).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';};
+  const cards=[...groups.entries()].map(([key,reports])=>{const current=reports[0],older=reports.slice(1),first=older.slice(0,7),pageKey=encodeURIComponent(key);if(older.length>7)moreByJob.set(pageKey,older.slice(7));
+    return `<article class="card field-report-current"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${esc(dayS(current.date))} · ${meta(current)}</div></div>${(photoRows.get(current)||[]).length?`<span class="pill">${photoRows.get(current).length} photos</span>`:''}</div>${body(current)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div>${older.length>7?`<div class="acts"><button class="btn" data-x="fieldMoreReports15" data-key="${esc(pageKey)}">+30 more (${older.length-7} remaining)</button></div>`:''}</details>`:''}</article>`;
+  }).join('');
+  const latest=all[0]?.date;
+  return `<div class="kpis">${kpi(groups.size,'Jobs / projects')}${kpi(all.length,'Field reports')}${kpi(esc(dayS(String(d.updatedAt||'').slice(0,10))||'–'),'Pulled (PC, mornings)')}</div><h2>Field reports<small>Newest report open for each job · ${esc(latest?dayS(latest):'No reports')}</small></h2>` + (cards||'<div class="empty">No field reports are available.</div>');
+};
