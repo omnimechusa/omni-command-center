@@ -47,3 +47,4 @@ ORG-059-R3 (2026-12-08): Closeout now reads both job and project catalogs using 
 
 ## SPEND-R2D (2026-12-08)
 Spend Watch honors the original parent decision key on department-split aggregate cards, and shows unresolved-department recommendations in a collapsed group on both tabs. The backend assigns departments from exact BuildOps job/project evidence, not people defaults. Tabs, Tom-only access and draft-only actions are unchanged. The private-data harness also verifies aggregate actions write the existing parent key. Shell v45; existing runtime FILES covers the modified scripts. Tests: npm test; node tools/spend-departments-local.cjs with the local Playwright module path. Private captures: spendwatch-send/shots-round2d.
+ORG-059 correction (2026-12-08T21:55:03-08:00): project On Hold is explicitly OPEN, overriding its declaration position, matching the job rule. Config/audit updated; one live work-file rerun succeeded unblocked.

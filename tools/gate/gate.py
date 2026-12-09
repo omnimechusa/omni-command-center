@@ -210,6 +210,14 @@ def closeout(cfg, previous):
     if not job_ready or not job_open or job_ready.intersection(job_open):
         raise Blocked('job_closeout_mapping_not_confirmed')
     explicit_project_ready = {normalize(value) for value in cfg.get('project_ready_overrides',[])}
+    explicit_project_open = {normalize(value) for value in cfg.get('project_open_overrides',[])}
+    if explicit_project_ready.intersection(explicit_project_open):
+        raise Blocked('project_status_overrides_conflict')
+    def project_ready(value):
+        key = normalize(value)
+        if key in explicit_project_open:
+            return False
+        return key in explicit_project_ready or key in positions and positions[key] >= positions['work complete']
     bo = module(AGENT / 'common/bo.py', 'gate_existing_bo')
     jobs, projects = closeout_catalog(bo,'jobs'), closeout_catalog(bo,'projects')
     def status_of(row):
@@ -248,9 +256,9 @@ def closeout(cfg, previous):
     for row in projects:
         value = status_of(row)
         position = positions.get(normalize(value))
-        if position is None and normalize(value) not in explicit_project_ready:
+        if position is None and normalize(value) not in explicit_project_ready | explicit_project_open:
             unknown_projects[value] += 1
-        ready = normalize(value) in explicit_project_ready or position is not None and position >= positions['work complete']
+        ready = project_ready(value)
         if str(row['id']) not in excluded_projects:
             current_projects[str(row['id'])] = 'READY' if ready else 'OPEN'
     first = previous.get('closeout_mapping_version') != 3
@@ -272,8 +280,9 @@ def closeout(cfg, previous):
              'project_count':len(projects),'project_order_source':cfg.get('project_order_source'),
              'project_statuses_in_buildops_declaration_order':[
                  {'status':value,'count':sum(n for raw,n in project_counts.items() if normalize(raw)==normalize(value)),
-                  'classification':'READY' if positions[normalize(value)]>=positions['work complete'] else 'OPEN'} for value in order],
+                  'classification':'READY' if project_ready(value) else 'OPEN'} for value in order],
              'explicit_project_ready_overrides':list(cfg.get('project_ready_overrides',[])),
+             'explicit_project_open_overrides':list(cfg.get('project_open_overrides',[])),
              'unplaced_project_statuses_open':dict(sorted(unknown_projects.items())),
              'unplaced_job_statuses_open':dict(sorted(unknown_jobs.items())),
              'excluded_closed_jobs':{'jobs':len(excluded_jobs),'projects':len(excluded_projects)},

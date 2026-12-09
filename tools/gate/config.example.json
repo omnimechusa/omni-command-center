@@ -64,7 +64,10 @@
         "url": "https://live.buildops.com/static/js/main.f41a5706.js",
         "module": "525256 project status enum; declaration order",
         "bundle_sha256": "92eb6558125465027be5027049c1530e27f53f65427d8bc94cf0651a1f965bf9"
-      }
+      },
+      "project_open_overrides": [
+        "On Hold"
+      ]
     },
     "folder-sync": {
       "trigger_id": null,

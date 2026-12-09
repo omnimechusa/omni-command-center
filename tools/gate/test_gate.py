@@ -107,7 +107,8 @@ class GateTests(unittest.TestCase):
              'job_ready_statuses':['Complete','Closed','Canceled','Skipped'],
              'job_open_statuses':['Open','In Progress','Overdue','Scheduled','On Hold','Unscheduled'],
              'project_status_order':['Bid','Accepted','Work in Progress','Work Complete','Closed','Void','On Hold'],
-             'project_ready_overrides':['Canceled'],'status_audit_path':str(self.home/'audit.json')}
+             'project_ready_overrides':['Canceled'],'project_open_overrides':['On Hold'],
+             'status_audit_path':str(self.home/'audit.json')}
         jobs=[{'id':'job-1','jobNumber':'9123456','status':'Open'}]
         projects=[{'id':'project-1','number':'25002','status':'Work in Progress'}]
         requests=[]
@@ -155,6 +156,23 @@ class GateTests(unittest.TestCase):
         audit=gate.read(self.home/'audit.json')
         self.assertEqual(audit['unplaced_project_statuses_open'],{'':1,'Unplaced value':1})
         self.assertEqual([r['status'] for r in audit['project_statuses_in_buildops_declaration_order']],cfg['project_status_order'])
+
+    def test_closeout_project_on_hold_is_open_despite_declaration_position(self):
+        cfg,_,_,_,projects,helper,_=self.closeout_fixture()
+        projects[0]['status']='On Hold'
+        with patch.object(gate,'module',return_value=helper):
+            work,baseline=gate.closeout(cfg,{})
+            self.assertEqual(baseline['projects']['project-1'],'OPEN')
+            self.assertEqual(work,[])
+            audit=gate.read(self.home/'audit.json')
+            self.assertEqual(next(r for r in audit['project_statuses_in_buildops_declaration_order'] if r['status']=='On Hold')['classification'],'OPEN')
+            projects[0]['status']='Work Complete'
+            work,ready=gate.closeout(cfg,baseline)
+            self.assertEqual([w['kind'] for w in work],['project_entered_closeout'])
+            projects[0]['status']='On Hold'
+            work,reopened=gate.closeout(cfg,ready)
+            self.assertEqual(work,[])
+            self.assertEqual(reopened['projects']['project-1'],'OPEN')
 
     def test_closeout_reopening_clears_pending_readiness_work_file(self):
         cfg,_,_,jobs,_,helper,_=self.closeout_fixture()

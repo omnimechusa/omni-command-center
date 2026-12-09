@@ -41,3 +41,5 @@ Keep the Claude tasks on their schedules. Work-file fallback still pays startup 
 Unregister only the six `Omni gate ...` entries to remove this fallback. Archive runtime state if needed; retain historical log/audit and the already retired SOP/Proposal artifacts. Any legacy fire_intent is preserved and results in blocked output pending receipt review.
 
 Round 3 project status order was read from the public BuildOps client project-status declaration (URL/hash recorded in closeout config and audit). This is source declaration order, not a guessed alphabetical order. Unknown values, including blank, remain OPEN and appear in the report. No Claude task edits or calls are involved.
+
+Tom's subsequent correction: project **On Hold is explicitly OPEN**, overriding its declaration position. Config project_open_overrides contains On Hold; it takes precedence over positional READY mapping. Jobs On Hold remains OPEN. Audit output records the override and corrected classification.

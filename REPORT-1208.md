@@ -258,3 +258,10 @@ Verification rerun completed successfully in work-file mode. Read back `gate/clo
 Reopening also clears a retained readiness event within the shared two-hour window, so an OPEN job/project cannot remain queued merely because it was READY on the prior check. An end-to-end work-file test verifies Complete -> Open clears that event and saves OPEN.
 
 Final readback after the additional verification: checked_at `2026-12-09T03:44:29+00:00`, complete:true, blocked/error absent. Baseline migration also discards any legacy retained readiness backlog; its regression test passes. All 17 current gate tests pass.
+
+
+## Round 3 correction - project On Hold = OPEN - 2026-12-08T21:55:03-08:00
+
+At Tom's direction, project **On Hold is explicitly OPEN**, the same as jobs. Added project_open_overrides=[On Hold] in runtime/example config; this overrides the positional project rule and supersedes the earlier Round 3 table/text marking On Hold READY. The audit now reports On Hold as OPEN (observed project count 0). No baseline reset.
+
+Reran Closeout **exactly once** in work-file mode. Readback: complete:true, blocked/error absent, has_work:true, item_count:1; checked_at `2026-12-09T05:54:34+00:00`. Work item categories: closeout_inbox_folder. No Claude task or schedule changed. Tests pass, including 18 gate tests and project On Hold -> Work Complete readiness followed by reopening to On Hold without work. Dev server starts and returns HTTP 200. Updated report copied to SharePoint codex folder.

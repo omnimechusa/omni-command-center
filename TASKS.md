@@ -15,3 +15,5 @@ No edits to the unrelated Proposal Engine checkout or its conflicted TASKS.md.
 | R14 | Finance QBO display, native-tool config parity probe, Job Board private fixture parity, shell version and closeout | IMPLEMENTED; PR review pending; exact native-tool golden cases await real saved-run exports |
 
 | ORG-059-R3 | Closeout gate functions/tests/config and installer defaults, private baseline/audit, _inbox folder metadata and Closed Jobs exclusions, report/README/STATE/MASTER/CHANGES | DONE: baseline and verification passed; Closeout unblocked; report delivered; no Claude task changes |
+
+| ORG-059-R3-HOLD | Closeout project OPEN override, config/tests/runbook/report/state/system docs; one live work-file rerun | DONE: audit OPEN; one rerun unblocked; report delivered |
