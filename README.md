@@ -1,5 +1,11 @@
 # Omni Command Center (phone app)
 
+ORG-059 local checks: `npm test` runs the dependency-free board guards. `npm run dev` serves the static app on http://127.0.0.1:8765 (Python 3 required). Use the deployed registered redirect URI for Microsoft sign-in.
+
+Work and Personal merge `chats.json` with nondeleted inbox results carrying a valid `newChat` UUID, using `title`, `project` (or `proj`), and `doneAt` (or `finishedAt`). UUIDs are unique; names are not identifiers. Idle Work/Personal views check inbox results every 15 seconds without starting Claude.
+
+Work's Refresh chats control uses the desktop board's signed-in `Claude Code Remote.fire_trigger` connector for `trig_017XtbvGC8xWuFnj38jSLu8v`. It reserves a 10-minute browser cooldown before firing once, then checks `chats-meta.json.updated` every 30 seconds for at most six minutes. Reopening the page preserves cooldown. Standalone Pages has no Claude connector and explicitly directs users to the desktop board. No routine secret is embedded in browser code. `python tools/deploy-chats059.py` updates the existing shared SharePoint `ui.txt` add-on for every copy loading it, with a private backup under C:/OmniAgent/gate-backups.
+
 Installable home-screen app (PWA) for Tom's Command Center. Plain HTML/JS, no server, no build step.
 Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph, delegated).
 
