@@ -6,7 +6,8 @@ const app = fs.readFileSync('app.js','utf8');
 const app5 = fs.readFileSync('app5.js','utf8');
 const app6 = fs.readFileSync('app6.js','utf8');
 const app8 = fs.readFileSync('app8.js','utf8');
-const source = app5 + app6 + app8;
+const spend=fs.readFileSync('spend.js','utf8');
+const source = app5 + app6 + app8 + spend;
 const routeBlock=app.match(/const TABS = (\{[\s\S]*?\n\};)/);
 assert(routeBlock,'Could not read app.js route table');
 const tabs=vm.runInNewContext('('+routeBlock[1].replace(/;\s*$/,'')+')');
@@ -24,6 +25,7 @@ const toolRows=toolContext.window.CC_TOOL_CATALOG.map(x=>[x.id,x.name]);
 tabs.tools=toolRows;
 const context={globalThis:{}};
 vm.runInNewContext(fs.readFileSync('lib/badge-inventory.js','utf8'),context);
+for(const section of ['construction','service']){tabs[section].push(['spflags','Spend Watch - Flags'],['sprecs','Spend Watch - Purchasing recommendations']);context.globalThis.CCBadgeInventory.actionable[section].spflags='Unresolved department and Unassigned purchase flags.';context.globalThis.CCBadgeInventory.actionable[section].sprecs='New department purchasing recommendations for Tom.';}
 const inventory=context.globalThis.CCBadgeInventory.build(tabs);
 assert.equal(inventory.length,Object.values(tabs).reduce((n,rows)=>n+rows.length,0),'Every live static and catalog sub-tab must be inventoried');
 const seen=new Set();

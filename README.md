@@ -95,3 +95,6 @@ ORG-059 gatekeeper installation, sources, schedules, auth requirements, and reco
 
 
 ORG-059 Round 2 supersedes the earlier gate firing plan: six **work-file-only** gates publish `Claude outputs/gate/<check>.json` ten minutes before the verified Claude task starts. No tokens or fire bridge are used. SOP/Proposal retired; existing queue watcher untouched. Reinstall with `powershell -NoProfile -File tools/gate/install.ps1`. See [current gate runbook](tools/gate/README.md) and REPORT-1208.md Round 2 for schedules, Claude first-step text and the Closeout blocker.
+
+## SPEND-R2C - department views (2026-12-08)
+Construction and Service each have Tom-only Spend Watch Flags and Purchasing recommendations, independent badges, and a collapsed shared Unassigned group. The PO job/project wins over buyer defaults; no-PO items use people-roles department data. Both views share decisions and the Amazon recommendation. Storage is excluded. Data files stay private. Run `node tools/spend-departments-local.cjs` with the existing local Playwright module path for read-only real-data rendering and TEMP-only shared-decision tests at 390/1440 plus the artifact. Version v43; the legacy artifact Service section is registered in its top navigation when absent.

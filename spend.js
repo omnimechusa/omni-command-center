@@ -11,29 +11,29 @@ async function spendLoad(){
 }
 const spendMoney=value=>value==null?'$ unknown':money(value,2);
 function spendFlagCard(f){
-  return '<article class="card"><div class="t">'+esc(f.ruleId+' · '+f.vendor+' · '+f.docNo)+'</div><div class="s">'+esc(f.date+' · '+f.buyer+' · '+f.buyerEvidence)+'</div><div class="v bad">'+spendMoney(f.difference)+'</div><div class="p">'+esc(f.arithmetic)+'</div><div class="s">Should cost: '+spendMoney(f.shouldCost)+' · '+esc(f.shouldCostSource||'No supported benchmark')+'</div>'+(f.links?.receipt?'<button class="btn" data-x="spendSource" data-path="'+esc(f.links.receipt)+'">Open receipt</button>':'')+(f.links?.po?'<button class="btn" data-x="spendPO" data-po="'+esc(f.links.po)+'">View PO record</button>':'')+Object.entries(f.links||{}).filter(([,href])=>/^https:\/\//i.test(href)).map(([label,href])=>source1204(href,label)).join('')+'<div class="acts">'+[['ok','OK'],['not_ok','Not OK'],['snooze14d','Snooze 14 days'],['draft','Ask buyer — draft only']].map(([action,label])=>'<button class="btn" data-x="spendAction" data-action="'+action+'" data-key="'+esc(f.key)+'">'+label+'</button>').join('')+'</div></article>';
+  return '<article class="card"><div class="t">'+esc(f.ruleId+' · '+f.vendor+' · '+f.docNo)+'</div><div class="s">'+esc((f.dept||'Unassigned')+' / '+f.date+' · '+f.buyer+' · '+f.buyerEvidence)+'</div><div class="v bad">'+spendMoney(f.difference)+'</div><div class="p">'+esc(f.arithmetic)+'</div><div class="s">Should cost: '+spendMoney(f.shouldCost)+' · '+esc(f.shouldCostSource||'No supported benchmark')+'</div>'+(f.links?.receipt?'<button class="btn" data-x="spendSource" data-path="'+esc(f.links.receipt)+'">Open receipt</button>':'')+(f.links?.po?'<button class="btn" data-x="spendPO" data-po="'+esc(f.links.po)+'">View PO record</button>':'')+Object.entries(f.links||{}).filter(([,href])=>/^https:\/\//i.test(href)).map(([label,href])=>source1204(href,label)).join('')+'<div class="acts">'+[['ok','OK'],['not_ok','Not OK'],['snooze14d','Snooze 14 days'],['draft','Ask buyer — draft only']].map(([action,label])=>'<button class="btn" data-x="spendAction" data-action="'+action+'" data-key="'+esc(f.key)+'">'+label+'</button>').join('')+'</div></article>';
 }
-function spendHistory(state){
+function spendHistory(state,dept,unassigned=false){
   if(!state.history.length)return '';
   const rules=[...new Set(state.history.map(row=>row.ruleId))].sort();
   return '<details data-spend-history><summary>'+esc(state.historyLabel)+' ('+state.history.length+')</summary>'+rules.map(rule=>{
     const rows=state.history.filter(row=>row.ruleId===rule);
-    return '<details><summary>'+esc(rule)+' ('+rows.length+')</summary><button class="btn" data-x="spendHistory" data-rule="'+esc(rule)+'">Mark history reviewed ('+rows.length+')</button>'+rows.map(spendFlagCard).join('')+'</details>';
+    return '<details><summary>'+esc(rule)+' ('+rows.length+')</summary><button class="btn" data-x="spendHistory" data-rule="'+esc(rule)+'" data-dept="'+esc(dept)+'" data-unassigned="'+unassigned+'">Mark history reviewed ('+rows.length+')</button>'+rows.map(spendFlagCard).join('')+'</details>';
   }).join('')+'</details>';
 }
-V.construction_spflags=async()=>{
-  const state=await spendLoad();
-  return report1204(state.status.updatedAt,'Spend Watch')+((state.overhead.newSinceConfirmation||[]).length?'<details><summary>Recurring overhead awaiting confirmation ('+state.overhead.newSinceConfirmation.length+')</summary>'+state.overhead.newSinceConfirmation.map(vendor=>'<div class="card">'+esc(vendor)+'<button class="btn" data-x="spendOverhead" data-vendor="'+esc(vendor)+'">Confirm recurring overhead</button></div>').join('')+'</details>':'')+'<h2>Spend flags ('+state.flags.length+')</h2>'+['Overcost','Waste','Employee purchase'].map(category=>{const rows=state.flags.filter(f=>f.category===category);return '<h3>'+esc(category)+' ('+rows.length+')</h3>'+(rows.map(spendFlagCard).join('')||'<div class="empty">All clear.</div>');}).join('')+spendHistory(state)+(state.doubtful.length?'<details data-spend-doubtful><summary>Match doubtful - check the doc ('+state.doubtful.length+')</summary>'+state.doubtful.map(spendFlagCard).join('')+'</details>':'')+(state.handled.length?'<details class="handled"><summary>Handled ('+state.handled.length+')</summary>'+state.handled.map(f=>'<article class="card"><div class="t">'+esc(f.ruleId+' - '+f.vendor+' - '+f.docNo)+'</div><p>'+esc(f.arithmetic)+'</p></article>').join('')+'</details>':'');
+async function spendFlagsView(dept){
+  const state=OmniSpend.department(await spendLoad(),dept);
+  return report1204(state.status.updatedAt,'Spend Watch')+((state.overhead.newSinceConfirmation||[]).length?'<details><summary>Recurring overhead awaiting confirmation ('+state.overhead.newSinceConfirmation.length+')</summary>'+state.overhead.newSinceConfirmation.map(vendor=>'<div class="card">'+esc(vendor)+'<button class="btn" data-x="spendOverhead" data-vendor="'+esc(vendor)+'">Confirm recurring overhead</button></div>').join('')+'</details>':'')+'<h2>'+esc(dept)+' Spend Watch - Flags ('+(state.flags.length+state.unassigned.flags.length)+')</h2>'+['Overcost','Waste','Employee purchase'].map(category=>{const rows=state.flags.filter(f=>f.category===category);return '<h3>'+esc(category)+' ('+rows.length+')</h3>'+(rows.map(spendFlagCard).join('')||'<div class="empty">All clear.</div>');}).join('')+spendHistory(state,dept)+spendUnassigned(state,dept)+(state.doubtful.length?'<details data-spend-doubtful><summary>Match doubtful - check the doc ('+state.doubtful.length+')</summary>'+state.doubtful.map(spendFlagCard).join('')+'</details>':'')+(state.handled.length?'<details class="handled"><summary>Handled ('+state.handled.length+')</summary>'+state.handled.map(f=>'<article class="card"><div class="t">'+esc(f.ruleId+' - '+f.vendor+' - '+f.docNo)+'</div><p>'+esc(f.arithmetic)+'</p></article>').join('')+'</details>':'');
 };
 X.spendHistory=async d=>{
-  const state=await spendLoad(),rows=state.history.filter(row=>row.ruleId===d.rule);
+  const state=OmniSpend.department(await spendLoad(),d.dept),rows=(d.unassigned==='true'?state.unassigned.history:state.history).filter(row=>row.ruleId===d.rule);
   if(!rows.length||!confirm('Mark '+rows.length+' '+d.rule+' history items reviewed?'))return;
   await spendWrite('decisions',document=>{document.keys||={};document.docs||={};for(const row of rows){const decision={status:'history-ok',category:'history-ok',at:new Date().toISOString(),who:account.username};document.keys[row.key]=decision;document.docs[row.key]=decision;}});
   toast('History marked reviewed.');
 };
-V.construction_sprecs=async()=>{
-  const state=await spendLoad();
-  return report1204(state.status.updatedAt,'Purchasing recommendations')+['Vendors','Stock lists','Rentals','PO rules','Tools'].map(category=>{const rows=state.recs.filter(r=>r.category===category),newCount=rows.filter(r=>r.status==='new').length;return '<h3>'+esc(category)+(newCount?' <span class="n">'+newCount+'</span>':'')+'</h3>'+rows.map(r=>'<article class="card"><div class="t">'+esc(r.title)+'</div><div class="p">'+esc(r.change)+'</div><b>'+esc(r.moneyHeadline || (spendMoney(r.monthly)+'/mo / '+spendMoney(r.annual)+'/yr'))+'</b><div class="p">'+esc(r.math)+'</div><div class="s">'+esc(r.evidence)+' · '+esc(r.status)+'</div><div class="acts">'+[['approved','Approve'],['dismissed','Dismiss'],['later','Later']].map(([action,label])=>'<button class="btn" data-x="spendRec" data-action="'+action+'" data-id="'+esc(r.id)+'">'+label+'</button>').join('')+'</div></article>').join('');}).join('');
+async function spendRecsView(dept){
+  const state=OmniSpend.department(await spendLoad(),dept);
+  return report1204(state.status.updatedAt,dept+' Spend Watch - Purchasing recommendations')+['Vendors','Stock lists','Rentals','PO rules','Tools'].map(category=>{const rows=state.recs.filter(r=>r.category===category),newCount=rows.filter(r=>r.status==='new').length;return '<h3>'+esc(category)+(newCount?' <span class="n">'+newCount+'</span>':'')+'</h3>'+rows.map(r=>'<article class="card"><div class="t">'+esc(r.title)+'</div><div class="p">'+esc(r.change)+'</div><b>'+esc(r.moneyHeadline || (spendMoney(r.monthly)+'/mo / '+spendMoney(r.annual)+'/yr'))+'</b><div class="p">'+esc(r.math)+'</div><div class="s">'+esc(r.evidence)+' · '+esc(r.status)+'</div><div class="acts">'+[['approved','Approve'],['dismissed','Dismiss'],['later','Later']].map(([action,label])=>'<button class="btn" data-x="spendRec" data-action="'+action+'" data-id="'+esc(r.id)+'">'+label+'</button>').join('')+'</div></article>').join('');}).join('');
 };
 async function spendWrite(name,mutate){
   if(!spendAllowed()||DEMO)throw new Error('A signed-in Tom account is required.');
@@ -72,17 +72,33 @@ X.spendRec=async d=>{
   await spendWrite('decisions',document=>{document.recommendations||={};document.recommendations[d.id]=d.action;});toast('Recommendation saved.');
 };
 async function spendBadges(){
-  if(!spendAllowed()){delete BADGE.construction_spflags;delete BADGE.construction_sprecs;return;}
-  try{const state=await spendLoad();BADGE.construction_spflags=state.flags.length;BADGE.construction_sprecs=state.recs.filter(r=>r.status==='new').length;paintNav();}catch(_){/* unavailable is shown in the view, never a fabricated zero */}
+  if(!spendAllowed()){for(const section of ['construction','service'])for(const sub of ['spflags','sprecs'])delete BADGE[section+'_'+sub];return;}
+  try{const all=await spendLoad(),construction=OmniSpend.department(all,'Construction'),service=OmniSpend.department(all,'Service');
+    BADGE.construction_spflags=construction.flags.length+construction.unassigned.flags.length;
+    BADGE.construction_sprecs=construction.recs.filter(r=>r.status==='new').length;
+    BADGE.service_spflags=service.flags.length+service.unassigned.flags.length;
+    BADGE.service_sprecs=service.recs.filter(r=>r.status==='new').length;
+    paintNav();}catch(_){/* The view reports unavailable sources. */}
 }
-const spendBaseTabs=TABS.construction;
-const spendPriorDynamic=DYN.construction;
-DYN.construction=()=>[...(spendPriorDynamic?.()||spendBaseTabs),...(spendAllowed()?[['spflags','Spend Watch'],['sprecs','Purchasing recommendations']]:[])];
-CCBadgeInventory.actionable.construction.spflags='Unresolved purchasing flags on Tom’s board.';
-CCBadgeInventory.actionable.construction.sprecs='New purchasing recommendations waiting on Tom.';
+function spendUnassigned(state,dept){
+  const u=state.unassigned,total=['flags','history','doubtful','handled'].reduce((n,key)=>n+u[key].length,0);
+  if(!total)return '';
+  return '<details data-spend-unassigned><summary>Unassigned ('+u.flags.length+' current; '+total+' total)</summary><p class="s">Shared on both departments. A decision here applies everywhere.</p>'+u.flags.map(spendFlagCard).join('')+spendHistory({...u,historyLabel:state.historyLabel},dept,true)+(u.doubtful.length?'<details><summary>Match doubtful ('+u.doubtful.length+')</summary>'+u.doubtful.map(spendFlagCard).join('')+'</details>':'')+(u.handled.length?'<details><summary>Handled ('+u.handled.length+')</summary>'+u.handled.map(spendFlagCard).join('')+'</details>':'')+'</details>';
+}
+const spendOriginalTabs={},spendOriginalDynamic={};
+for(const [section,dept] of [['construction','Construction'],['service','Service']]){
+  V[section+'_spflags']=()=>spendFlagsView(dept);
+  V[section+'_sprecs']=()=>spendRecsView(dept);
+  spendOriginalTabs[section]=TABS[section];spendOriginalDynamic[section]=DYN[section];
+  DYN[section]=()=>[...(spendOriginalDynamic[section]?.()||spendOriginalTabs[section]),...(spendAllowed()?[['spflags','Spend Watch - Flags'],['sprecs','Spend Watch - Purchasing recommendations']]:[])];
+  CCBadgeInventory.actionable[section].spflags='Unresolved department purchasing flags, including shared Unassigned items on Tom board.';
+  CCBadgeInventory.actionable[section].sprecs='New department purchasing recommendations waiting on Tom.';
+}
 const spendBaseNav=paintNav;
 paintNav=function(){
-  const original=TABS.construction;try{TABS.construction=DYN.construction();spendBaseNav();}finally{TABS.construction=original;}
+  const construction=TABS.construction,service=TABS.service;
+  try{TABS.construction=DYN.construction();TABS.service=DYN.service();spendBaseNav();}
+  finally{TABS.construction=construction;TABS.service=service;}
 };
 const spendBaseBadges=bgBadges;
 bgBadges=async function(){await spendBaseBadges();await spendBadges();};
