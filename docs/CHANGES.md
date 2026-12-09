@@ -37,3 +37,4 @@ Spend Watch uses current, per-rule history, and doubtful-invoice groups from the
 - 2026-12-08 | ORG-059-R2 | Replaced task firing with six work-file gates, removed SOP/Proposal registrations/functions, installed confirmed schedules minus ten minutes, added capped atomic/fail-open publication and event retention, audited BuildOps status values and existing CLI queue watcher without changing it. Ten gate tests and board guards pass; Claude guard edits and Closeout mapping remain with Tom.
 
 - 2026-12-08 | v42: Finance only uses the QuickBooks API snapshot when AR, AP and cash all parsed; otherwise the 5 AM emails stay in charge (first live run had blank totals).
+- 2026-12-08T18:08:36-08:00 | ORG-059 | At Tom's explicit direction, disabled (did not delete) Omni CC queue watch; retained its files and left the scheduled tcm@ queue runner unchanged. Verified Windows task state Disabled.

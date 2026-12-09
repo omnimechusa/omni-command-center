@@ -10,3 +10,5 @@ No edits to the unrelated Proposal Engine checkout or its conflicted TASKS.md.
 | ORG-059-OPS | Root package scripts, STATE.md handoff/questions, report delivery and verification records | DELIVERED; report copied and handoff saved |
 
 | ORG-059-R2 | tools/gate, C:/OmniAgent/gate, SharePoint Claude outputs/gate work files, six gate schedules, remove SOP/Proposal tasks, watcher read-only audit, README/STATE/report/docs | DELIVERED: six work files, verified schedules, SOP/Proposal retired, watcher/status audits; Closeout mapping and Claude first-step edits remain with Tom |
+
+| ORG-059-QW | Disable only Omni CC queue watch; preserve task/files; update report, STATE and system docs | DONE: Disabled verified; scheduled tcm@ runner unchanged |

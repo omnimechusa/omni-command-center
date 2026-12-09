@@ -207,3 +207,8 @@ These Claude task edits remain for Tom's Claude chat; I did not edit them. Tom a
 Updated Org Instructions line for Tom to paste if useful:
 
 `2026-12-08 | ORG-059 Round 2 | Six PC gates now publish capped, fresh work files ten minutes before verified Claude task starts; SOP/Proposal gates retired. No Claude tokens/firing. Add the fresh-false/no-message first step to the six scheduled tasks; retain schedules. Closeout awaits Tom's status mapping/inbox. Queue watcher audited and left unchanged.`
+
+
+## Queue worker decision - 2026-12-08T18:08:36-08:00
+
+Tom explicitly directed disabling the Windows task **Omni CC queue watch** so the scheduled tcm@ queue runner remains the one queue worker. Disabled that exact Windows task with Disable-ScheduledTask and read it back as **Disabled**. The task was not deleted, and its action/settings and all files under C:/OmniAgent/cc-queue-wake were retained. The task was Ready before the change; no running task needed stopping. No Claude task was edited or fired. The scheduled tcm@ queue runner trig_01DjbbHTUGKKGN2Zadw4G26E remains unchanged. This decision supersedes the earlier instructions to leave the Windows watcher enabled/unchanged.

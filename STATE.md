@@ -16,3 +16,7 @@ Six SharePoint Claude outputs/gate/<check>.json files published and validated. C
 ## Resume
 
 Read the Round 2 section of REPORT-1208.md and tools/gate/README.md. Runtime config/state at C:/OmniAgent/gate; private work lists at SharePoint Claude outputs/gate. Reinstall with tools/gate/install.ps1; it calculates minus ten minutes and never touches Omni CC queue watch or Claude tasks. Branch ORG-059 at C:/OmniAgent/work/org059. No Claude/browser caches were read and no Claude run was started by this round. Preserve any historical fire_intent for receipt review.
+
+## Latest queue worker decision - 2026-12-08T18:08:36-08:00
+
+Tom directed disabling Omni CC queue watch. Done and verified Disabled; task/files retained. The scheduled tcm@ queue runner remains the sole designated queue worker, unchanged. This supersedes the earlier watcher decision pending/leave unchanged notes. Do not re-enable the Windows watcher without Tom's direction.
