@@ -3,6 +3,7 @@ from datetime import timedelta
 from contextlib import redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import types
@@ -99,19 +100,126 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.invoke(lambda *_:([],{})),2)
         self.assertTrue(self.published()['has_work'])
 
-    def test_closeout_only_new_transitions_and_files(self):
+    def closeout_fixture(self):
         inbox=self.home/'inbox';inbox.mkdir()
-        cfg={'inbox_paths':[str(inbox)],'status_field':'status','status_values':['Work Complete','startup']}
-        rows=[{'id':'sample-job','status':'Open'}]
-        helper=types.SimpleNamespace(pageall=lambda _:(200,rows))
+        closed=self.home/'Closed Jobs';closed.mkdir()
+        cfg={'inbox_paths':[str(inbox)],'closed_jobs_root':str(closed),
+             'job_ready_statuses':['Complete','Closed','Canceled','Skipped'],
+             'job_open_statuses':['Open','In Progress','Overdue','Scheduled','On Hold','Unscheduled'],
+             'project_status_order':['Bid','Accepted','Work in Progress','Work Complete','Closed','Void','On Hold'],
+             'project_ready_overrides':['Canceled'],'status_audit_path':str(self.home/'audit.json')}
+        jobs=[{'id':'job-1','jobNumber':'9123456','status':'Open'}]
+        projects=[{'id':'project-1','number':'25002','status':'Work in Progress'}]
+        requests=[]
+        def get(path):
+            requests.append(path)
+            rows=jobs if path.startswith('/v1/jobs?') else projects
+            return 200,{'items':rows,'totalCount':len(rows)}
+        return cfg,inbox,closed,jobs,projects,types.SimpleNamespace(get=get),requests
+
+    def test_closeout_first_run_baselines_entities_but_keeps_inbox_work(self):
+        cfg,inbox,_,jobs,projects,helper,requests=self.closeout_fixture()
+        jobs[0]['status']='Complete';projects[0]['status']='Work Complete'
+        (inbox/'sample-folder').mkdir()
         with patch.object(gate,'module',return_value=helper):
             work,baseline=gate.closeout(cfg,{})
+        self.assertEqual([w['kind'] for w in work],['closeout_inbox_folder'])
+        self.assertEqual(baseline['jobs']['job-1'],'READY')
+        self.assertEqual(baseline['projects']['project-1'],'READY')
+        self.assertTrue(gate.read(self.home/'audit.json')['baseline_only'])
+        self.assertTrue(all('page_size=100' in path and 'limit=' not in path for path in requests))
+
+    def test_closeout_only_open_to_ready_not_reopened_or_ready_to_ready(self):
+        cfg,_,_,jobs,projects,helper,_=self.closeout_fixture()
+        with patch.object(gate,'module',return_value=helper):
+            _,baseline=gate.closeout(cfg,{})
+            jobs[0]['status']='Complete';projects[0]['status']='Work Complete'
+            work,ready=gate.closeout(cfg,baseline)
+            self.assertEqual({w['kind'] for w in work},{'job_entered_closeout','project_entered_closeout'})
+            jobs[0]['status']='Closed';projects[0]['status']='Void'
+            self.assertEqual(gate.closeout(cfg,ready)[0],[])
+            jobs[0]['status']='Open';projects[0]['status']='Work In Progress'
+            work,reopened=gate.closeout(cfg,ready)
             self.assertEqual(work,[])
-            rows[0]['status']='Work Complete'
-            (inbox/'sample.txt').write_text('sample')
-            work,next_snapshot=gate.closeout(cfg,baseline)
-            self.assertEqual({w['kind'] for w in work},{'job_entered_closeout','closeout_file'})
-            self.assertEqual(gate.closeout(cfg,next_snapshot)[0],[])
+            self.assertEqual(reopened['jobs']['job-1'],'OPEN')
+            jobs[0]['status']='Skipped';projects[0]['status']='Canceled'
+            self.assertEqual(len(gate.closeout(cfg,reopened)[0]),2)
+
+    def test_closeout_unknown_project_values_open_and_audited(self):
+        cfg,_,_,_,projects,helper,_=self.closeout_fixture()
+        projects[0]['status']=''
+        projects.append({'id':'project-unknown','number':'25003','status':'Unplaced value'})
+        with patch.object(gate,'module',return_value=helper):
+            _,baseline=gate.closeout(cfg,{})
+        self.assertTrue(all(v=='OPEN' for v in baseline['projects'].values()))
+        audit=gate.read(self.home/'audit.json')
+        self.assertEqual(audit['unplaced_project_statuses_open'],{'':1,'Unplaced value':1})
+        self.assertEqual([r['status'] for r in audit['project_statuses_in_buildops_declaration_order']],cfg['project_status_order'])
+
+    def test_closeout_reopening_clears_pending_readiness_work_file(self):
+        cfg,_,_,jobs,_,helper,_=self.closeout_fixture()
+        def check():
+            with redirect_stdout(io.StringIO()):
+                return gate.run('closeout',cfg,home=self.home,work_dir=self.work_dir)
+        with patch.object(gate,'module',return_value=helper):
+            self.assertEqual(check(),0)
+            jobs[0]['status']='Complete'
+            self.assertEqual(check(),0)
+            self.assertTrue(gate.read(self.work_dir/'closeout.json')['has_work'])
+            jobs[0]['status']='Open'
+            self.assertEqual(check(),0)
+            self.assertFalse(gate.read(self.work_dir/'closeout.json')['has_work'])
+            self.assertEqual(gate.read(self.home/'closeout-state.json')['snapshot']['jobs']['job-1'],'OPEN')
+
+    def test_closeout_new_baseline_discards_legacy_pending_backlog(self):
+        cfg,_,_,jobs,_,helper,_=self.closeout_fixture()
+        jobs[0]['status']='Complete'
+        gate.save(self.home/'closeout-state.json',{
+            'initialized':True,'snapshot':{'jobs':{'job-1':'Complete'}},
+            'pending_work':[gate.item('job_entered_closeout','job-1','legacy')],
+            'pending_since':gate.datetime.now(gate.timezone.utc).isoformat()})
+        with patch.object(gate,'module',return_value=helper),redirect_stdout(io.StringIO()):
+            self.assertEqual(gate.run('closeout',cfg,home=self.home,work_dir=self.work_dir),0)
+        self.assertFalse(gate.read(self.work_dir/'closeout.json')['has_work'])
+        self.assertEqual(gate.read(self.home/'closeout-state.json')['snapshot']['jobs']['job-1'],'READY')
+
+    def test_closeout_excludes_closed_folder_numbers_and_project_children(self):
+        cfg,_,closed,jobs,projects,helper,_=self.closeout_fixture()
+        (closed/'25002 Sample').mkdir()
+        jobs[0]['parentId']='project-1'
+        with patch.object(gate,'module',return_value=helper):
+            _,baseline=gate.closeout(cfg,{})
+            self.assertEqual(baseline['jobs'],{})
+            self.assertEqual(baseline['projects'],{})
+            jobs[0]['status']='Complete';projects[0]['status']='Work Complete'
+            self.assertEqual(gate.closeout(cfg,baseline)[0],[])
+        self.assertEqual(gate.read(self.home/'audit.json')['excluded_closed_jobs'],{'jobs':1,'projects':1})
+
+    def test_closeout_watches_folder_mtime_not_existing_file_content(self):
+        cfg,inbox,_,_,_,helper,_=self.closeout_fixture()
+        folder=inbox/'sample';folder.mkdir()
+        file=folder/'sample.txt';file.write_text('fixture')
+        with patch.object(gate,'module',return_value=helper):
+            _,baseline=gate.closeout(cfg,{})
+            stamp=folder.stat().st_mtime_ns
+            file.write_text('changed fixture')
+            os.utime(folder,ns=(stamp,stamp))
+            self.assertEqual(gate.closeout(cfg,baseline)[0],[])
+            os.utime(folder,ns=(stamp+1000000000,stamp+1000000000))
+            self.assertEqual([w['kind'] for w in gate.closeout(cfg,baseline)[0]],['closeout_inbox_folder'])
+
+    def test_closeout_pagination_requires_complete_distinct_pages(self):
+        pages={0:[{'id':'one'}],1:[{'id':'two'}]}
+        requests=[]
+        def get(path):
+            requests.append(path)
+            page=int(path.split('page=')[1].split('&')[0])
+            return 200,{'items':pages[page],'totalCount':2}
+        helper=types.SimpleNamespace(get=get)
+        self.assertEqual(len(gate.closeout_catalog(helper,'projects')),2)
+        self.assertTrue(all('page_size=100' in p and 'limit=' not in p for p in requests))
+        pages[1]=pages[0]
+        with self.assertRaises(gate.Blocked):gate.closeout_catalog(helper,'projects')
 
     def test_folder_diff_bidirectional_and_api_failure_blocks(self):
         job=self.home/'9123456 Sample';job.mkdir()

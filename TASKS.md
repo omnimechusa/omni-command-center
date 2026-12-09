@@ -13,3 +13,5 @@ No edits to the unrelated Proposal Engine checkout or its conflicted TASKS.md.
 
 | ORG-059-QW | Disable only Omni CC queue watch; preserve task/files; update report, STATE and system docs | DONE: Disabled verified; scheduled tcm@ runner unchanged |
 | R14 | Finance QBO display, native-tool config parity probe, Job Board private fixture parity, shell version and closeout | IMPLEMENTED; PR review pending; exact native-tool golden cases await real saved-run exports |
+
+| ORG-059-R3 | Closeout gate functions/tests/config and installer defaults, private baseline/audit, _inbox folder metadata and Closed Jobs exclusions, report/README/STATE/MASTER/CHANGES | DONE: baseline and verification passed; Closeout unblocked; report delivered; no Claude task changes |

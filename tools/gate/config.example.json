@@ -20,9 +20,9 @@
     },
     "closeout": {
       "trigger_id": "trig_015vLFduDz3weUe4UQmKcxWe",
-      "inbox_paths": [],
-      "status_field": null,
-      "status_values": [],
+      "inbox_paths": [
+        "<OMNI_SYNC_ROOT>/Open Construction Projects/Claude outputs/_inbox"
+      ],
       "mode": "work-file",
       "claude_schedule": {
         "days": [
@@ -32,6 +32,38 @@
           "09:02"
         ],
         "timezone": "America/Los_Angeles"
+      },
+      "closed_jobs_root": "<OMNI_SYNC_ROOT>/Open Construction Projects/Closed Jobs",
+      "job_ready_statuses": [
+        "Complete",
+        "Closed",
+        "Canceled",
+        "Skipped"
+      ],
+      "job_open_statuses": [
+        "Open",
+        "In Progress",
+        "Overdue",
+        "Scheduled",
+        "On Hold",
+        "Unscheduled"
+      ],
+      "project_status_order": [
+        "Bid",
+        "Accepted",
+        "Work in Progress",
+        "Work Complete",
+        "Closed",
+        "Void",
+        "On Hold"
+      ],
+      "project_ready_overrides": [
+        "Canceled"
+      ],
+      "project_order_source": {
+        "url": "https://live.buildops.com/static/js/main.f41a5706.js",
+        "module": "525256 project status enum; declaration order",
+        "bundle_sha256": "92eb6558125465027be5027049c1530e27f53f65427d8bc94cf0651a1f965bf9"
       }
     },
     "folder-sync": {

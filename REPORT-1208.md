@@ -1,5 +1,7 @@
 # REPORT-1208 - ORG-059 - 2026-12-08
 
+**Latest: Round 3 Closeout is configured, baselined and verified unblocked.**
+
 **Current status: Round 2 below supersedes the Round 1 firing/auth/eight-gate plan. Six work-file gates are installed and enabled ten minutes before the verified Claude starts. No Claude tokens or task firing are used.**
 
 Job 1's chat UI is shipped to Command Center main (commit 4c77238, v41) and the existing shared desktop add-on. Job 2's eight deterministic checks and Windows entries are installed. **Live task firing and full acceptance remain incomplete:** this PC has no configured routine-fire credentials, the eight gate task IDs were not supplied, several sources need identification, and signed-in desktop acceptance could not be performed. No Claude/Anthropic request or Claude CLI run was started by this work. Existing Claude schedules were not changed.
@@ -212,3 +214,47 @@ Updated Org Instructions line for Tom to paste if useful:
 ## Queue worker decision - 2026-12-08T18:08:36-08:00
 
 Tom explicitly directed disabling the Windows task **Omni CC queue watch** so the scheduled tcm@ queue runner remains the one queue worker. Disabled that exact Windows task with Disable-ScheduledTask and read it back as **Disabled**. The task was not deleted, and its action/settings and all files under C:/OmniAgent/cc-queue-wake were retained. The task was Ready before the change; no running task needed stopping. No Claude task was edited or fired. The scheduled tcm@ queue runner trig_01DjbbHTUGKKGN2Zadw4G26E remains unchanged. This decision supersedes the earlier instructions to leave the Windows watcher enabled/unchanged.
+
+
+## Round 3 - Closeout job/project mapping and baseline - 2026-12-08
+
+Implemented Tom's pasted Round 3 instructions for Closeout only. The named Org Instructions file was not present in the synced folder; Tom supplied its complete text in this conversation. No Claude task or gate schedule was changed. No Claude task was fired.
+
+### Confirmed mapping and read-only sources
+
+- Jobs READY: **Complete, Closed, Canceled, Skipped**. Jobs OPEN: **Open, In Progress, Overdue, Scheduled, On Hold, Unscheduled**. Unknown job values stay OPEN and are audited. Only a previously observed OPEN to READY transition creates entity work. READY-to-READY changes do not create work; READY-to-OPEN reopening updates the saved map without creating work.
+- Projects: recorded the project's status declaration from BuildOps' own published client, module 525256. The declaration order is **Bid, Accepted, Work in Progress, Work Complete, Closed, Void, On Hold**. Positions from Work Complete onward are READY; Work in Progress and earlier are OPEN. Tom explicitly specified **Canceled=READY**, so it is an explicit override rather than an invented position in the declaration. No Canceled project was returned by the API.
+- Evidence: [BuildOps published client status declaration](https://live.buildops.com/static/js/main.f41a5706.js). Source URL, module identifier and SHA-256 are stored in the private config/audit. This is the client's declaration order, not alphabetical sorting or API row arrival order. In that declaration On Hold follows Work Complete; it therefore maps READY for projects under Tom's positional rule (zero observed). Job On Hold remains OPEN under Tom's separate job rule.
+- Both /v1/jobs and /v1/projects are fully paginated with **page_size=100**, through existing common/bo.py auth/GET. There is **no limit fallback**. Missing/repeated/incomplete pages block safely.
+- Inbox is exactly `Open Construction Projects/Claude outputs/_inbox`. Recursively compares **folder modification times**, not existing file content timestamps. New or more recently modified folders create inbox work. On the first run existing inbox folders are conservatively treated as pending inbox work; historical job/project status backlogs are suppressed.
+- Excludes records whose exact job/project number is filed under `Open Construction Projects/Closed Jobs`, explicit source folder links under that tree, and jobs whose source parent/project IDs link to an excluded project. No fuzzy name matching. The baseline excluded **13 jobs and 34 projects** using this rule.
+
+### Actual project statuses/counts in BuildOps declaration order
+
+| Position | Project status | Count | Classification |
+| --- | --- | ---: | --- |
+| 1 | Bid | 0 | OPEN |
+| 2 | Accepted | 0 | OPEN |
+| 3 | Work in Progress | 35 | OPEN |
+| 4 | Work Complete | 48 | READY |
+| 5 | Closed | 10 | READY |
+| 6 | Void | 3 | READY |
+| 7 | On Hold | 0 | READY by position |
+
+Unplaceable value: **blank / empty string: 312 projects, treated as OPEN**. No other unplaceable project value was observed. Total: **408 projects**. Canceled is an explicit Tom-approved READY override outside the observed declaration; count **0**. Unknown values do not block the gate and never get guessed into READY.
+
+Job audit read **668 jobs**, with the same ten observed status labels from Round 2. Both job and project counts, declaration source/order, unknown values, exclusion counts and baseline flag are written to `C:/OmniAgent/gate/closeout-status-audit.json`. Private runtime config and state retain source identifiers; no customer records or inbox folder names are committed to Git.
+
+### Baseline and verification
+
+First live run used mapping version 3, saved both maps and the inbox folder snapshot, and suppressed all historical job/project transitions. It read 668 jobs and 408 projects; after exclusions the state retains 655 jobs and 374 projects. There were **336 inbox folders**, so baseline has_work was true from **inbox only**, with items capped at 30. Assertions checked all saved pending work kinds: **zero job/project backlog items**. The baseline audit/state/work-file evidence is retained privately as `C:/OmniAgent/gate/round3-baseline-*.json`.
+
+The gate's existing two-hour event retention prevents an immediate repeat from clearing those inbox items before the scheduled Claude task reads them. Therefore has_work may remain true on the verification run even when no new entity transitions occurred; true means inbox work is pending, not that the check is blocked.
+
+Verification rerun completed successfully in work-file mode. Read back `gate/closeout.json`: **complete:true; blocked and error fields absent; has_work:true; item_count:336; items:30; truncated:true**. checked_at: `2026-12-09T03:41:51+00:00`. Saved job and project maps matched the baseline (zero new entity transitions); all retained work remained inbox-folder work. The audit now records baseline_only:false. **Closeout is no longer blocked.**
+
+`npm test` passes, including 17 gate tests; `npm run dev` starts and serves HTTP 200. The installed gate/runbook match versioned sources. No other gate behavior, Windows schedule, Claude task, or queue worker was changed. Round 3 report copies are delivered to SharePoint Claude outputs/codex/REPORT-1208.md and C:/AI/omni-builds/REPORT-1208.md.
+
+Reopening also clears a retained readiness event within the shared two-hour window, so an OPEN job/project cannot remain queued merely because it was READY on the prior check. An end-to-end work-file test verifies Complete -> Open clears that event and saves OPEN.
+
+Final readback after the additional verification: checked_at `2026-12-09T03:44:29+00:00`, complete:true, blocked/error absent. Baseline migration also discards any legacy retained readiness backlog; its regression test passes. All 17 current gate tests pass.

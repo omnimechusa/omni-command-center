@@ -7,6 +7,8 @@ $configPath = Join-Path $gateDir 'config.json'
 if (-not (Test-Path -LiteralPath $configPath)) {
     $config = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'config.example.json') -Raw | ConvertFrom-Json
     $syncRoot = Join-Path $env:USERPROFILE 'Omni Mechanical Inc\OmniMech - Documents'
+    $config.checks.closeout.inbox_paths = @((Join-Path $syncRoot 'Open Construction Projects\Claude outputs\_inbox'))
+    $config.checks.closeout.closed_jobs_root = Join-Path $syncRoot 'Open Construction Projects\Closed Jobs'
     # Existing pricer-data source paths, confirmed in pricer_data.py.
     $config.checks.pricer.source_paths = @(
         (Join-Path $syncRoot 'Accounting\AP\INVOICES\ENTERED'),

@@ -4,6 +4,7 @@ Work-file fallback only: never starts Claude or calls an Anthropic endpoint.
 Missing data is BLOCKED and publishes has_work=true so Claude cannot skip it.
 """
 import argparse
+from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
@@ -145,34 +146,140 @@ def bidboard(cfg, previous):
     return work, {'bids':current}
 
 
+def closeout_catalog(bo, endpoint):
+    """Read every page using page_size only, never the helper's limit fallback."""
+    rows, seen, page = [], set(), 0
+    while True:
+        status, result = bo.get(f'/v1/{endpoint}?page={page}&page_size=100')
+        if status != 200 or not isinstance(result,dict) or not isinstance(result.get('items'),list):
+            raise Blocked('buildops_closeout_catalog_failed')
+        batch = result['items']
+        total = result.get('totalCount')
+        if not isinstance(total,int) or total < 0:
+            raise Blocked('buildops_closeout_total_missing')
+        for row in batch:
+            if not isinstance(row,dict) or not row.get('id') or str(row['id']) in seen:
+                raise Blocked('buildops_closeout_page_incomplete')
+            seen.add(str(row['id']))
+        rows.extend(batch)
+        if len(rows) == total:
+            return rows
+        if not batch or len(rows) > total:
+            raise Blocked('buildops_closeout_page_incomplete')
+        page += 1
+
+
+def closeout_folders(paths):
+    """Folders, not file content/mtime; read failures must not clear a baseline."""
+    if not paths:
+        raise Blocked('closeout_inbox_not_configured')
+    folders = {}
+    for value in paths:
+        root = Path(value)
+        if not root.is_dir():
+            raise Blocked('closeout_folder_missing')
+        def fail(_):
+            raise Blocked('closeout_folder_walk_failed')
+        for directory, names, _ in os.walk(root,onerror=fail):
+            for name in names:
+                path = Path(directory) / name
+                folders[str(path)] = path.stat().st_mtime_ns
+    return folders
+
+
 def closeout(cfg, previous):
-    inbox = files(cfg.get('inbox_paths'))
-    field = cfg.get('status_field')
-    values = cfg.get('status_values')
-    if not field or not values:
-        raise Blocked('closeout_status_mapping_not_confirmed')
+    inbox = closeout_folders(cfg.get('inbox_paths'))
+    closed_root = cfg.get('closed_jobs_root')
+    if not closed_root:
+        raise Blocked('closed_jobs_root_not_configured')
+    closed_folders = closeout_folders([closed_root])
+    closed_numbers = set()
+    for path in closed_folders:
+        match = re.match(r'^(\d+)(?=$|[\s_-])',Path(path).name)
+        if match:
+            closed_numbers.add(match[1])
+    order = cfg.get('project_status_order')
+    normalize = lambda value: ' '.join(str(value).split()).casefold()
+    if not isinstance(order,list) or len({normalize(v) for v in order}) != len(order):
+        raise Blocked('project_status_order_not_confirmed')
+    positions = {normalize(value):index for index,value in enumerate(order)}
+    if 'work complete' not in positions or 'work in progress' not in positions or positions['work in progress'] >= positions['work complete']:
+        raise Blocked('project_status_order_not_confirmed')
+    job_ready = {normalize(value) for value in cfg.get('job_ready_statuses',[])}
+    job_open = {normalize(value) for value in cfg.get('job_open_statuses',[])}
+    if not job_ready or not job_open or job_ready.intersection(job_open):
+        raise Blocked('job_closeout_mapping_not_confirmed')
+    explicit_project_ready = {normalize(value) for value in cfg.get('project_ready_overrides',[])}
     bo = module(AGENT / 'common/bo.py', 'gate_existing_bo')
-    status, rows = bo.pageall('jobs')
-    if status != 200 or not isinstance(rows, list):
-        raise Blocked('buildops_jobs_failed')
-    current = {}
-    for row in rows:
-        if not row.get('id') or field not in row:
-            raise Blocked('buildops_job_schema_changed')
-        value = row[field]
-        if isinstance(value, dict):
-            value = value.get('name')
-        if not isinstance(value, str):
-            raise Blocked('buildops_status_schema_changed')
-        current[str(row['id'])] = value
+    jobs, projects = closeout_catalog(bo,'jobs'), closeout_catalog(bo,'projects')
+    def status_of(row):
+        value = row.get('status')
+        if not isinstance(value,str):
+            raise Blocked('buildops_closeout_status_schema_changed')
+        return value
+    def number(row, field):
+        value = row.get(field)
+        return str(value).strip() if value is not None else ''
+    def explicit_closed_path(row):
+        # Optional source links are honored only as exact paths, never fuzzy titles.
+        for field in ('sharepoint_path','sp_path','folderPath'):
+            value = row.get(field)
+            if isinstance(value,str):
+                path = Path(value)
+                if path.is_absolute() and path.resolve().is_relative_to(Path(closed_root).resolve()):
+                    return True
+        return False
+    excluded_projects = {str(row['id']) for row in projects
+                         if number(row,'number') in closed_numbers or explicit_closed_path(row)}
+    excluded_jobs = set()
+    for row in jobs:
+        hierarchy = row.get('hierarchy') if isinstance(row.get('hierarchy'),dict) else {}
+        parent_ids = {str(row.get('parentId') or ''),str(row.get('projectId') or ''),str(hierarchy.get('projectId') or '')}
+        if number(row,'jobNumber') in closed_numbers or parent_ids.intersection(excluded_projects) or explicit_closed_path(row):
+            excluded_jobs.add(str(row['id']))
+    unknown_projects, unknown_jobs = Counter(), Counter()
+    current_jobs, current_projects = {}, {}
+    for row in jobs:
+        value = status_of(row)
+        if normalize(value) not in job_ready | job_open:
+            unknown_jobs[value] += 1
+        if str(row['id']) not in excluded_jobs:
+            current_jobs[str(row['id'])] = 'READY' if normalize(value) in job_ready else 'OPEN'
+    for row in projects:
+        value = status_of(row)
+        position = positions.get(normalize(value))
+        if position is None and normalize(value) not in explicit_project_ready:
+            unknown_projects[value] += 1
+        ready = normalize(value) in explicit_project_ready or position is not None and position >= positions['work complete']
+        if str(row['id']) not in excluded_projects:
+            current_projects[str(row['id'])] = 'READY' if ready else 'OPEN'
+    first = previous.get('closeout_mapping_version') != 3
     work = []
-    if 'jobs' in previous:
-        accepted = {str(v).casefold() for v in values}
-        work += [item('job_entered_closeout',key,current[key]) for key in changed(current,previous['jobs'])
-                 if current[key].casefold() in accepted]
-    if 'files' in previous:
-        work += [item('closeout_file',key,inbox[key]) for key in changed(inbox,previous['files'])]
-    return work, {'jobs':current, 'files':inbox}
+    if not first:
+        for kind,current in (('jobs',current_jobs),('projects',current_projects)):
+            before = previous.get(kind,{})
+            work += [item('job_entered_closeout' if kind=='jobs' else 'project_entered_closeout',key,'OPEN->READY')
+                     for key,value in current.items() if value=='READY' and before.get(key)=='OPEN']
+    # Initial inbox folders remain actionable; only entity history is baselined.
+    before_folders = previous.get('inbox_folders',{})
+    work += [item('closeout_inbox_folder',path,modified) for path,modified in inbox.items()
+             if path not in before_folders or modified > before_folders[path]]
+    job_counts = Counter(status_of(row) for row in jobs)
+    project_counts = Counter(status_of(row) for row in projects)
+    audit = {'checked_at':datetime.now(timezone.utc).isoformat(timespec='seconds'),
+             'pagination':'page_size=100; no limit fallback','baseline_only':first,
+             'job_count':len(jobs),'job_status_values':dict(sorted(job_counts.items())),
+             'project_count':len(projects),'project_order_source':cfg.get('project_order_source'),
+             'project_statuses_in_buildops_declaration_order':[
+                 {'status':value,'count':sum(n for raw,n in project_counts.items() if normalize(raw)==normalize(value)),
+                  'classification':'READY' if positions[normalize(value)]>=positions['work complete'] else 'OPEN'} for value in order],
+             'explicit_project_ready_overrides':list(cfg.get('project_ready_overrides',[])),
+             'unplaced_project_statuses_open':dict(sorted(unknown_projects.items())),
+             'unplaced_job_statuses_open':dict(sorted(unknown_jobs.items())),
+             'excluded_closed_jobs':{'jobs':len(excluded_jobs),'projects':len(excluded_projects)},
+             'inbox_folder_count':len(inbox)}
+    save(Path(cfg.get('status_audit_path') or HERE/'closeout-status-audit.json'),audit)
+    return work, {'closeout_mapping_version':3,'jobs':current_jobs,'projects':current_projects,'inbox_folders':inbox}
 
 
 def folder_sync(cfg, previous):
@@ -285,6 +392,14 @@ def run(name, cfg, observe=False, home=HERE, checker=None, work_dir=None):
             # Do not let a second check consume event-based changes before the
             # imminent Claude task reads them. Hold pending events for two hours.
             pending = state.get('pending_work',[])
+            if name == 'closeout':
+                if state.get('snapshot',{}).get('closeout_mapping_version') != snapshot.get('closeout_mapping_version'):
+                    pending = []  # The first R3 baseline cannot inherit old backlog.
+                # A reopening or move into Closed Jobs supersedes an earlier
+                # readiness event, even inside the shared two-hour hold window.
+                pending = [row for row in pending if
+                           (row['kind'] != 'job_entered_closeout' or snapshot.get('jobs',{}).get(row['id']) == 'READY') and
+                           (row['kind'] != 'project_entered_closeout' or snapshot.get('projects',{}).get(row['id']) == 'READY')]
             since = state.get('pending_since')
             if since:
                 age = (checked - datetime.fromisoformat(since)).total_seconds()

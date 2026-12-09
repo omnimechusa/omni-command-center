@@ -20,3 +20,7 @@ Read the Round 2 section of REPORT-1208.md and tools/gate/README.md. Runtime con
 ## Latest queue worker decision - 2026-12-08T18:08:36-08:00
 
 Tom directed disabling Omni CC queue watch. Done and verified Disabled; task/files retained. The scheduled tcm@ queue runner remains the sole designated queue worker, unchanged. This supersedes the earlier watcher decision pending/leave unchanged notes. Do not re-enable the Windows watcher without Tom's direction.
+
+## Round 3 Closeout update - 2026-12-08
+
+Tom supplied the exact mapping and _inbox path in chat. Implemented job/project OPEN->READY detection; no reopening event; Closed Jobs number/path/parent exclusions; client declaration project order plus explicit Canceled=READY. Blank statuses on 312 projects remain OPEN and are audited. Initial entity baseline succeeded (668 jobs/408 projects; 13 jobs/34 projects excluded). Initial work came only from 336 inbox folders; no job/project backlog. Runtime config/audit/baseline is private under C:/OmniAgent/gate. Verification rerun succeeded: complete:true, no blocked/error fields, has_work:true only from retained inbox folders; no new entity transitions. npm test passes (17 gate tests). Round 3 report delivery completed. Previous Closeout mapping/inbox blockers are superseded. No Claude task changed.
