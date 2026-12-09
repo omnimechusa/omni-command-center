@@ -392,12 +392,28 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   function renderTabBar(job){
     var runs = job.runs || [];
     var bar = VROOT.getElementById('tabbar');
-    var html = runs.map(function(r,i){
-      var d = fmtDateShort(r.capturedAt);
-      return '<button type="button" class="tab-btn'+(i===selected?' active':'')+'" data-idx="'+i+'">'+esc(r.label||('Report '+(i+1)))+(d?'<span class="tab-date">'+d+'</span>':'')+'</button>';
-    }).join('');
-    bar.innerHTML = html;
-    Array.prototype.forEach.call(bar.querySelectorAll('.tab-btn'), function(btn){
+    var latest = Math.max(0, runs.length - 1);
+    if(selected < 0 || selected >= runs.length) selected = latest;
+    bar.innerHTML = runs.length ? '<div class="section-note">Latest report · '+esc(runs[latest].label||('Report '+(latest+1)))+(fmtDateShort(runs[latest].capturedAt)?' · '+esc(fmtDateShort(runs[latest].capturedAt)):'')+'</div>' : '';
+    var old = runs.map(function(r,i){return {r:r,i:i};}).filter(function(x){return x.i!==latest;}).reverse();
+    var doc = VROOT.ownerDocument || document;
+    var history = doc.createElement('details'); history.className = 'panel previous-job-reports';
+    history.innerHTML = '<summary>Previous reports ('+old.length+')</summary><div class="previous-job-report-list"></div>';
+    var list = history.querySelector('.previous-job-report-list'), shown = 7;
+    function appendBatch(){
+      old.slice(list.children.length, list.children.length+shown).forEach(function(x){
+        var r=x.r, d=fmtDateShort(r.capturedAt), btn=doc.createElement('button');
+        btn.type='button'; btn.className='tab-btn'+(x.i===selected?' active':''); btn.setAttribute('data-idx',x.i);
+        btn.innerHTML=esc(r.label||('Report '+(x.i+1)))+(d?'<span class="tab-date">'+esc(d)+'</span>':''); list.appendChild(btn);
+      });
+      var more=history.querySelector('[data-more-reports]'); if(more)more.remove();
+      if(list.children.length<old.length){more=doc.createElement('button');more.type='button';more.className='btn';more.setAttribute('data-more-reports','');more.textContent='+30 more ('+(old.length-list.children.length)+' remaining)';more.addEventListener('click',function(){shown=30;appendBatch();});history.appendChild(more);}
+    }
+    appendBatch();
+    var previous=bar.nextElementSibling;
+    if(previous&&previous.classList.contains('previous-job-reports'))previous.remove();
+    var dyn=VROOT.getElementById('dyn'); dyn.after(history);
+    Array.prototype.forEach.call(history.querySelectorAll('.tab-btn'), function(btn){
       btn.addEventListener('click', function(){
         selected = Number(btn.getAttribute('data-idx'));
         renderTabBar(job);

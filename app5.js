@@ -415,24 +415,31 @@ window.addEventListener('touchend',async event=>{
 const arSource=()=>data('ar-latest',()=>spJSON(board('finance/ar-latest.json')),2);
 const exactMoney1204=value=>Number.isFinite(value)?money(value,2):'Unavailable';
 async function arTotal1204(){
-  const report=await arSource().catch(()=>null);
+  const [report,q]=await Promise.all([arSource().catch(()=>null),L.qbo().catch(()=>null)]);
+  if(q?.source==='qbo-api'&&Number.isFinite(q.ar?.invoiceTotal))return {total:q.ar.invoiceTotal,invoiceTotal:q.ar.invoiceTotal,
+    buckets:q.ar.buckets,over60:q.ar.over60,credits:q.ar.unappliedTotal,netBookTotal:q.ar.netBookTotal,
+    agedGrandTotal:q.ar.agedGrandTotal,retainage:q.ar.retainage,checkNetBooks:q.ar.checkNetBooks,
+    invoiceDetailTotal:q.ar.invoiceDetailTotal,customers:q.ar.customers,asOf:q.asOf,source:'QuickBooks live API'};
   if(!report)return null;
   const detail=report.detail;
   const latest=detail?.asOf&&(!report.summary?.asOf||detail.asOf>=report.summary.asOf)?detail:null;
   return {...latest,balance:report.balance||report.balanceReference,summary:report.summary};
 }
 function arTiles1204(ar) {
-  return kpi(exactMoney1204(ar?.total),'Total unpaid invoices'+(ar?.asOf?' · '+dayS(ar.asOf):''));
+  return (kpi(exactMoney1204(ar?.invoiceTotal??ar?.total),'All unpaid invoices')+
+    kpi(exactMoney1204(ar?.credits),'Unapplied payments/credits')+
+    kpi(exactMoney1204(ar?.netBookTotal??ar?.summary?.total),'Net A/R (books)')+
+    kpi(exactMoney1204(ar?.retainage??ar?.balance?.retainage),'Retainage'))
+    .replace(/class="v"/g,'class="v" style="font-size:14px;white-space:nowrap;letter-spacing:-.04em"');
 }
 function arDetails1204(ar){
-  const lines=[['Current','Current'],['1-30','1-30'],['31-60','31-60'],['61-90','61-90'],['90+','91+']];
+  const lines=[['Current','Current'],['1-30','1-30'],['31-60','31-60'],['61-90','61-90'],['91+','91+']];
   if(ar?.buckets?.Unbucketed!=null)lines.push(['Unbucketed','Unbucketed']);
-  return (ar?.buckets?tbl(['Age','Amount'],lines.map(([label,key])=>[label,esc(exactMoney1204(ar.buckets[key]))])):'')+
-    '<div class="s">Credits not applied '+esc(exactMoney1204(ar?.credits))+'</div>'+
-    '<div class="s">Retainage '+esc(exactMoney1204(ar?.balance?.retainage))+' (separate)'+
-    (ar?.balance?.asOf?' · '+esc(dayS(ar.balance.asOf)):'')+'</div>'+
-    (!Number.isFinite(ar?.total)&&ar?.summary?'<div class="s">Aging summary net '+esc(exactMoney1204(ar.summary.total))+
-      ' · '+esc(dayS(ar.summary.asOf))+'</div>':'');
+  return (ar?.buckets?tbl(['Invoice age','Open invoice balance'],lines.map(([label,key])=>[label,esc(exactMoney1204(ar.buckets[key]))])):'')+
+    (ar?.source==='QuickBooks live API'?'<div class="s">A/R account matches Aged Receivables: '+
+      (ar.checkNetBooks?'yes':'<span style="color:var(--warn)">no — reconcile the Balance Sheet to Aged Receivables</span>')+
+      ' · detail invoice rows '+esc(exactMoney1204(ar.invoiceDetailTotal??ar.total))+'</div>':'')+
+    (ar?.asOf?'<div class="s">As of '+esc(dts(ar.asOf))+'</div>':'');
 }
 V.finance_ar=async()=>{
   const ar=await arTotal1204();
@@ -441,9 +448,24 @@ V.finance_ar=async()=>{
       '<div class="empty">A current Aging Detail attachment is required to total unpaid invoices.</div>')+arDetails1204(ar);
 };
 
-function fieldMedia1204(day, report, fallback) {
+const fieldDropManifests15=new Map();
+async function fieldDropPhotos1204(report,mode='field'){
+  const day=String(report?.date||'').slice(0,10), job=String(report?.job_no||report?.job||'').replace(/\D/g,'');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!job)return [];
+  if(!fieldDropManifests15.has(day))fieldDropManifests15.set(day,spJSON('Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json','no-store').catch(()=>({photos:[]})));
+  const manifest=await fieldDropManifests15.get(day), id=String(report?.id||'');
+  return (manifest?.photos||[]).flatMap(photo=>{
+    const file=String(photo.file||'').split(/[\\/]/).pop(), f=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_fr_(.+)_(\d{2})\.jpg$/i), s=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_svc_(\d{2})\.jpg$/i);
+    // Daily-drop names retain the first six characters of the full BuildOps report UUID.
+    const match=mode==='service'?!!s&&s[1]===day&&s[2]===job:!!f&&f[1]===day&&f[2]===job&&!!id&&id.toLowerCase().startsWith(f[3].toLowerCase());
+    if(!match)return [];
+    const path='Marketing/Social Media/BuildOps Photos/'+day+'/'+file;
+    return [{name:file,reportId:id,fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:''}];
+  });
+}
+function fieldMedia1204(day, report, fallback, dropPhotos=null) {
   const texts=(day?.texts||[]).map(m=>'<div class="card"><div class="s">'+esc(m.sender)+' · '+esc(dts(m.time))+'</div><div class="p">'+esc(m.text)+'</div></div>');
-  const photos=(day?.photos||[]).filter(p=>p.reportId===String(report.id)).map(p=>
+  const photos=(dropPhotos===null?(day?.photos||[]).filter(p=>p.reportId===String(report.id)):dropPhotos).map(p=>
     '<button class="btn" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
     '" aria-label="Enlarge '+esc(p.name)+'">'+(p.thumbnailPath?'<img data-field-thumb="'+esc(p.thumbnailPath)+'" alt="'+esc(p.name)+
       '" style="display:block;height:80px;max-width:140px;object-fit:cover">':esc(p.name))+'</button>');
