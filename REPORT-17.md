@@ -1,6 +1,6 @@
 # REPORT-17 ? v49
 
-Date: 2026-12-09. Branch: round17. PR: pending creation.
+Date: 2026-12-09. Branch: round17. PR: https://github.com/omnimechusa/omni-command-center/pull/24 (OPEN, unmerged).
 
 ## Base and safety
 
