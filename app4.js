@@ -215,7 +215,8 @@ V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed(
 async function bankCash(q) {
   const r = await L.apReport().catch(() => null);
   const book = (q?.cash || []).filter(a => !/undeposited|payments to deposit/i.test(a.name || ''));
-  return {v:r?.wafd ?? null,l:'WaFd total'+(r?.rd?' · '+dayS(r.rd):''),accounts:r?.accounts||[],book,bookAsOf:q?.asOf};
+  const live = q?.source === 'qbo-api' && Number.isFinite(q.cashTotal) && book.length;
+  return {v:live?q.cashTotal:r?.wafd??null,l:live?'QuickBooks live API':'WaFd total'+(r?.rd?' · '+dayS(r.rd):''),accounts:live?book.map(a=>({name:a.name,amount:a.balance})):r?.accounts||[],book,bookAsOf:q?.asOf,source:live?(q.sourceLabel||q.source):null,sourceAt:live?q.asOf:null,live};
 }
 const apDate = value => {
   const m=String(value||'').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);
@@ -250,8 +251,8 @@ L.apReport = () => data('apReport', async () => {
 V.finance_cash = async () => {
   const q=await L.qbo().catch(()=>null);
   const bank=await bankCash(q);
-  return '<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),bank.l)+'</div>'+
-    (bank.accounts.length?tbl(['AP report account','Balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):
+  return (bank.source?'<div class="muted">'+esc(bank.source)+' | '+esc(dfmt(bank.sourceAt,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div>':'')+'<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),bank.l)+'</div>'+
+      (bank.accounts.length?tbl([bank.live?'QuickBooks account':'AP report account','Balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):
       '<div class="s">The AP report lists a single WaFd total.</div>')+
     '<h2>QuickBooks book balances</h2>'+report1204(bank.bookAsOf,'QuickBooks')+
     (bank.book.length?tbl(['Account','Book balance'],bank.book.map(a=>[esc(a.name),m$(a.balance)])):'<div class="empty">Book balances unavailable.</div>')+
