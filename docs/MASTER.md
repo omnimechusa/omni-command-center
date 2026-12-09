@@ -48,3 +48,9 @@ ORG-059-R3 (2026-12-08): Closeout now reads both job and project catalogs using 
 ## SPEND-R2D (2026-12-08)
 Spend Watch honors the original parent decision key on department-split aggregate cards, and shows unresolved-department recommendations in a collapsed group on both tabs. The backend assigns departments from exact BuildOps job/project evidence, not people defaults. Tabs, Tom-only access and draft-only actions are unchanged. The private-data harness also verifies aggregate actions write the existing parent key. Shell v45; existing runtime FILES covers the modified scripts. Tests: npm test; node tools/spend-departments-local.cjs with the local Playwright module path. Private captures: spendwatch-send/shots-round2d.
 ORG-059 correction (2026-12-08T21:55:03-08:00): project On Hold is explicitly OPEN, overriding its declaration position, matching the job rule. Config/audit updated; one live work-file rerun succeeded unblocked.
+
+## ORG-049 Needs review ? 2026-12-07
+Shared phone/desktop Lead Times can confirm, dismiss, or correct the numbered job on extracted needs. Source quotes and links remain visible; unreviewed candidates never generate alerts. Verification: `node tools/test-leadtime-needs.cjs` and private `tools/leadtime-needs-local.cjs` (real files, temp writes).
+
+## ORG-049 finish roll-up (2026-12-08)
+PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-job correction and provenance coexist with existing manual complete/cancel controls. npm test now includes the Needs review model. Cache v46. The private PC scanner uses100 sources per nightly batch; Rev H/H2 mail/vendor/non-billable rules and Tom-only recipients are preserved. Private acceptance: leadtime-send/shots-finish-1208.
