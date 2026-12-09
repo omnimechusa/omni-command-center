@@ -30,3 +30,11 @@ assert.equal(sw.recs({recommendations:[{id:'B5-storage-release'}]},{}).length,0)
 assert(addon.includes('data-spend-unassigned')&&addon.includes('spendUnassigned'));
 for(const key of ['construction_spflags','construction_sprecs','service_spflags','service_sprecs'])assert(addon.includes('BADGE.'+key+'='));
 console.log('PASS Round 2c: department scope, collapsed Unassigned, shared decisions/recommendations, independent badges, no storage');
+
+const split={flags:[{key:'group|dept=Construction',decisionKey:'group',dept:'Construction'},{key:'group|dept=Service',decisionKey:'group',dept:'Service'}]};
+assert.equal(sw.buckets(split,{keys:{group:{status:'ok'}}}).flags.length,0,'Old aggregate decision applies to both split scopes');
+const unknownIdea={flags:[],recs:[{id:'same-idea',dept:'Unassigned',status:'new'}]};
+for(const dept of ['Construction','Service'])assert.equal(sw.department(unknownIdea,dept).unassigned.recs.length,1);
+assert(addon.includes('data-spend-unassigned-recs'));
+assert(addon.includes('flag.decisionKey||flag.key'));
+console.log('PASS Round 2d: parent decision keys preserved and Unassigned recommendations visible in both departments');
