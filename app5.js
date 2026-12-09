@@ -296,7 +296,7 @@ async function constructionBadge1204(){
   BADGE.construction_act=ids.filter(id=>!isSunk(id)).length;
   const [lead, alerts]=await Promise.all([L.lead(),L.leadAlerts().catch(()=>null)]);
   for (const boardName of ['construction', 'service']) {
-  BADGE[boardName+'_leadtime']=leadTimes.alertsFor(leadTimes.rowsFrom(lead, boardName),alerts||{}).filter(a=>a.severity==='red'||a.severity==='amber').length + leadTimes.rowsFrom(lead,boardName).filter(row=>row.status==='NEEDS REVIEW').length;
+  BADGE[boardName+'_leadtime']=leadTimes.alertsFor(leadTimes.rowsFrom(lead, boardName),alerts||{}).filter(a=>a.severity==='red'||a.severity==='amber').length + leadTimes.reviewCount(leadTimes.rowsFrom(lead,boardName));
   }
 }
 bgBadges=async function(){

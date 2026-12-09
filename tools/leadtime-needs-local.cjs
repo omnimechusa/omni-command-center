@@ -5,7 +5,7 @@ const root=process.env.OMNI_OUTPUTS || path.join(os.homedir(),'Omni Mechanical I
 const folder=fs.mkdtempSync(path.join(os.tmpdir(),'omni-leadtime-needs-'));
 const source=path.join(root,'boards','leadtime','items.json'),copy=path.join(folder,'items.json');fs.copyFileSync(source,copy);
 const before=fs.readFileSync(source),engine=fs.readFileSync(path.join(__dirname,'../lib/leadtime.js'),'utf8');
-const out=path.join(root,'leadtime-send','shots-finish');fs.mkdirSync(out,{recursive:true});
+const out=path.join(root,'leadtime-send','shots-finish-1208');fs.mkdirSync(out,{recursive:true});
 let writes=0;
 const server=http.createServer(async(req,res)=>{
   if(req.url==='/items'){

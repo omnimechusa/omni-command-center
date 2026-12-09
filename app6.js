@@ -148,7 +148,7 @@ V.command_today = async () => {
   if (work) BADGE.command_work = live(work);
   if (personal) BADGE.command_personal = live(personal);
   if (todo) BADGE.command_todo = (todoGroup1204(todo)?.tasks || []).filter(x => { const d = due1204(x.dueDateTime?.dateTime); return x.status !== 'completed' && d && d <= todayYMD(); }).length;
-  if (lead) BADGE.service_leadtime = leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red' || a.severity === 'amber').length;
+  if (lead) BADGE.service_leadtime = leadTimes.alertsFor(leadTimes.rowsFrom(lead, 'service'), alerts || {}).filter(a => a.severity === 'red' || a.severity === 'amber').length + leadTimes.reviewCount(leadTimes.rowsFrom(lead, 'service'));
   if (jb) BADGE.service_act = jb.jobs.filter(j => /service/i.test(j.dept || '') && j.flags.length && !isSunk('job_' + j.key)).length + (BADGE.service_leadtime || 0);
   try { const rows = await glance6(); BADGE.command_today = rows.filter(x => x.lvl === 'late' || x.lvl === 'hold' || (x.lvl === 'today' && !x.cal)).length;
     BADGE.__urgent_command_today = rows.some(x => x.lvl === 'late' || x.lvl === 'hold' || (x.lvl === 'today' && !x.cal)); } catch (_) {}

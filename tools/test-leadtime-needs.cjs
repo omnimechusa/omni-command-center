@@ -18,3 +18,9 @@ assert(html.includes('Confirm need'));assert(html.includes('Dismiss'));assert(ht
 assert.equal(lt.rowsFrom(data,'construction').length,1);assert(html.includes('<option value="9000123 Service example">'));assert(html.includes('Open source'));
 assert(!lt.render({docs:{candidate:{...candidate,source:{quote:'text',link:'javascript:alert(1)'}}}},{}).includes('javascript:'));
 console.log('PASS: review isolation, source escaping, confirm, dismiss, exact job correction, board filtering');
+
+assert.equal(lt.reviewCount([candidate,confirmed,dismissed]),1,'Only unresolved candidates count toward either board badge');
+assert.equal(lt.reviewCount([confirmed,dismissed]),0);
+const complete=lt.change({...confirmed,stage:'ordered',po:'123'},{action:'complete'},'Fixture',stamp);
+assert.equal(complete.manualStatus,'delivered');
+assert.equal(lt.change(confirmed,{action:'cancelled'},'Fixture',stamp).manualStatus,'cancelled');
