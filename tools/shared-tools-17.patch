@@ -1,0 +1,88 @@
+--- boards/cc/code/addons/tools.txt
++++ boards/cc/code/addons/tools.txt
+@@ -12,6 +12,8 @@
+ const T={sel:"hpwh",q:""};
+ const PE="https://claude.ai/artifact/1KjFibJnA9wChDTxSX54yH";
+ let TOOLS=[
++ {id:"qr",name:"QR Codes",page:"boards/qr/index.html"},
++ {id:"proposal",name:"Proposal",page:"runtime"},
+  {id:"hpwh",name:"HPWH Sizer",what:"Central heat pump water heating: size from units, people or the existing plant, heat pumps vs storage, good / better / best equipment, Gas to Electric code tab.",page:"boards/hpwh/index.html",full:"https://claude.ai/artifact/EU75rAPgszxmWcYqzp9QBr",where:"skill omni-hpwh-sizing"},
+  {id:"pipe",name:"Pipe Pricer",what:"Material cost for linesets (soft, rigid, pre-insulated), interior and underground gas. Run it before the bid sheet; the sheet adds markup.",page:"boards/pipe/index.html",full:"https://claude.ai/artifact/BdTHUh41nqasmXJau3naT8",where:"Pipe-Pricer-Default-Step.md"},
+  {id:"plumb",name:"Plumbing Pricer",what:"Plumbing / hydronic sub price range from GS Mechanical, Parker and Robson: low and high named, hours, rate, material and excludes.",page:"boards/plumb/index.html",full:"https://claude.ai/artifact/F2yNKJeEM4fGZTYRMB97YK",where:"Plumbing-Pricer-Tool.md"},
+@@ -35,48 +37,32 @@
+  return getText("boards/cc/tools/catalog.json");
+ }).then(raw=>{
+  try{const shared=JSON.parse(raw);if(!Array.isArray(shared)||!shared.length||new Set(shared.map(x=>x.id)).size!==shared.length)return;
+- const prior=new Map(TOOLS.map(x=>[x.id,x]));TOOLS=shared.map(x=>({...prior.get(x.id),...x}));window.CC?.render?.()}catch(e){}
++ const prior=new Map(TOOLS.map(x=>[x.id,x]));TOOLS=shared.map(x=>({...prior.get(x.id),...x}));for(const x of [{id:"qr",name:"QR Codes",page:"boards/qr/index.html"},{id:"proposal",name:"Proposal",page:"runtime"}])if(!TOOLS.some(t=>t.id===x.id))TOOLS.push(x);window.CC?.render?.()}catch(e){}
+ }).catch(()=>{});
+ function view(){const t=TOOLS.find(x=>x.id==T.sel)||TOOLS[0];
+  return `<h2>Bidding tools (${TOOLS.length})</h2><p class="note">Everything on the Proposal Engine's Tools tab. Calculators run right here; the rest open their page or start a chat.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">${TOOLS.map(x=>`<div class="card ${x.id==t.id&&x.page?"you":""}" style="margin:0"><div class="t">${esc(x.name)}</div><div class="sub2">${esc(x.what)}</div><div class="note">${esc(x.where)}</div>
+   ${x.chat?`<textarea id="tq_${x.id}" rows="1" placeholder="Job / details for Claude…">${esc(T["q_"+x.id]||"")}</textarea>`:""}
+   <div class="acts">${x.page?`<button class="btn go" data-tx="open" data-t="${x.id}">Open here</button>`:""}${x.chat?`<button class="btn go" data-tx="chat" data-t="${x.id}">Start chat ➜</button>`:""}${x.full?`<a class="btn" href="${esc(x.full)}" target="_blank" rel="noopener">Full page ↗</a>`:""}${x.ext?`<a class="btn" href="${esc(x.ext)}" target="_blank" rel="noopener">Open ↗</a>`:""}</div></div>`).join("")}</div>
+- ${t.page?`<h2 style="margin-top:18px">${esc(t.name)}</h2><div id="toolhost2" data-tool="${t.id}" class="tool"><p class="note">Loading ${esc(t.name)}…</p></div>`:""}`}
++ ${t.page?`<h2 style="margin-top:18px">${esc(t.name)}</h2><div id="toolhost2" data-tool="${t.id}" style="height:auto;max-height:none;overflow:visible"><p class="note">Loading ${esc(t.name)}…</p></div>`:""}`}
+ const getText=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+(p.includes("?")?"&":"?")+"v=5.1");x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
+-/* SharePoint copy first: boards/cc/tools/<id>/<file>.txt. Cached for this page load. Missing/slow = the board's own copy. */
+-const SPC={};
+-const spText=async(id,file)=>{const k=id+"/"+file;if(k in SPC)return SPC[k];const C=window.CC;let t=null;
+- try{if(C&&C.readPaged&&C.st&&C.st.mcp)t=String(await Promise.race([C.readPaged("file:///"+C.DRIVE+"/Open Construction Projects/Claude outputs/boards/cc/tools/"+k+".txt"),new Promise(r=>setTimeout(()=>r(""),15000))])||"")}catch(e){t=null}
+- if(t&&!/^\s*$/.test(t)&&!/^(error|not found)/i.test(t.trim()))return SPC[k]=t;return SPC[k]=null};
+-const pageText=async(t,file)=>(await spText(t.page.split("/")[1],file))||await getText(t.page.replace(/index\.html$/,"")+file);
+-const TOOLCSS=`:host{display:block;--bg:transparent!important;--card:#101911!important;--surface:#101911!important;--fg:#f2f5f2!important;--ink:#f2f5f2!important;--mute:#9fb3a5!important;--muted:#9fb3a5!important;--line:#20362a!important;--brand:#0b6b2f!important;--onbrand:#fff!important;--neon:#39ff14!important;--field:#fff!important;--chip:#152117!important;--good:#39ff14!important;--warn:#ffcc33!important;--bad:#ff5c5c!important;color:#f2f5f2;font:14px/1.45 Inter,system-ui,sans-serif;color-scheme:dark}
+-.tool-body{background:transparent!important;color:#f2f5f2;min-height:0!important;margin:0!important}
+-.tool-body header,.tool-body .band,.tool-body .hero{background:linear-gradient(180deg,#122318,#0d170f)!important;border:1px solid #20362a;border-top:3px solid #0b6b2f;border-radius:12px;color:#f2f5f2!important}
+-.tool-body input,.tool-body select,.tool-body textarea{background:#fff!important;color:#101511!important;border:1px solid #cfe3d4!important;border-radius:8px;color-scheme:light}
+-.tool-body table{border-collapse:collapse}.tool-body td,.tool-body th{border-bottom:1px solid #18291e}`;
+-async function mount(){const host=document.getElementById("toolhost2");if(!host||host.dataset.mounted==host.dataset.tool)return;const key=host.dataset.tool;host.dataset.mounted=key;
+- const t=TOOLS.find(x=>x.id==key);if(!t||!t.page)return;const base=t.page.replace(/index\.html$/,"");const html=await pageText(t,"index.html");
+- if(!html){host.innerHTML=`<p class="err">Couldn't load the ${esc(t.name)}. Use Full page ↗.</p>`;return}
+- const doc=new DOMParser().parseFromString(html,"text/html");
+- const css=[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n").replace(/:root/g,":host").replace(/(^|[}\s,])html(?![\w-])/g,"$1:host").replace(/(^|[}\s,])body(?![\w-])/g,"$1.tool-body").replace(/:host((?:\.[\w-]+|\[[^\]]+\]|:not\([^)]*\))+)/g,":host($1)");
+- let code="";for(const src of [...doc.querySelectorAll("script[src]")].map(x=>x.getAttribute("src")).filter(x=>!/spdb\.js/.test(x))){code+=((src.indexOf("/")<0?await pageText(t,src):await getText(base+src))||"")+"\n;\n"}
+- code+=[...doc.querySelectorAll("script:not([src])")].map(x=>x.textContent).filter(c=>!/Command Center embed detection|standalone copies may keep spdb|whenSPDB=function/.test(c)).join("\n;\n");
+- code=code.replace(/WAIT\.(config|runs)=!!\([^)]*\)/g,"WAIT.$1=false").replace(/DBERR='The shared database script[^']*'/,"DBERR=''");
+- doc.querySelectorAll("script,style,link,title,meta").forEach(n=>n.remove());
+- const root=host.shadowRoot||host.attachShadow({mode:"open"});
+- root.innerHTML=`<style>${css}\n${TOOLCSS}</style><div class="tool-body">${doc.body.innerHTML}</div>`;
+- const D=new Proxy(document,{get(o,k){
+-  if(k=="getElementById")return id=>root.getElementById(id);if(k=="querySelector")return q=>root.querySelector(q);if(k=="querySelectorAll")return q=>root.querySelectorAll(q);
+-  if(k=="getElementsByTagName")return q=>root.querySelectorAll(q);if(k=="getElementsByClassName")return q=>root.querySelectorAll("."+q);
+-  if(k=="addEventListener")return (a,b,c)=>root.addEventListener(a,b,c);if(k=="removeEventListener")return (a,b,c)=>root.removeEventListener(a,b,c);
+-  if(k=="activeElement")return root.activeElement;if(k=="body")return root.querySelector(".tool-body");if(k=="documentElement")return host;if(k=="head")return root;if(k=="title")return t.name;
+-  const v=o[k];return typeof v=="function"?v.bind(o):v},set(o,k,v){if(k!="title")o[k]=v;return true}});
+- const W=new Proxy(window,{get(o,k){if(k=="document")return D;if(k=="__CC__"||k=="__CCTOOL__")return false;if(k=="SPDB")return undefined;if(k=="scrollTo")return ()=>host.scrollIntoView({block:"start"});const v=o[k];return typeof v=="function"&&!/^[A-Z]/.test(String(k))?v.bind(o):v},set(o,k,v){o[k]=v;return true}});
+- /* EVERY tool gets the common database over the board's connector (ORG-062 12/8/26: pricers were handed null, so in the Command Center they fell back to the page's built-in default prices and Save run was dead). Permit Desk reads permits/desk-data.json + boards/permits/*; the pricers read boards/<id>/config.json. */
+- const DBSHIM=window.SPDB&&window.CC&&window.CC.ccDirect?Object.assign({},window.SPDB,{open:b=>window.SPDB.makeDb(b,window.CC.ccDirect()),onTab:()=>{},announceTabs:()=>{}}):null;
+- try{new Function("document","window","claude","whenSPDB","parent","top",code)(D,W,undefined,cb=>cb(DBSHIM),W,W)}catch(e){console.error("tool",key,e);root.innerHTML+=`<p style="color:#ff5c5c">The ${esc(t.name)} hit an error: ${esc(e.message)}. Use Full page ↗.</p>`}
+- if(key=="codes")setTimeout(()=>{try{const b=[...root.querySelectorAll("button,a,[role=tab]")].find(n=>/gas to electric|codes/i.test(n.textContent||""));b&&b.click()}catch(e){}},300)}
++/* R17: same host as the phone board; runtime sources have no per-page cache. */
++async function mount(){
++ const host=document.getElementById("toolhost2");if(!host||host.dataset.loading===host.dataset.tool||host.dataset.mounted===host.dataset.tool)return;
++ const key=host.dataset.tool;host.dataset.loading=key;
++ try{
++  const C=window.CC, transport=C&&C.ccDirect&&C.ccDirect();
++  if(!transport)throw Error("Connect Microsoft 365 to open shared tools");
++  const read=p=>C.readPaged("file:///"+C.DRIVE+"/Open Construction Projects/Claude outputs/"+p,0);
++  const code=await read("boards/cc/code/addons/native-tools17.txt");
++  if(!host.isConnected)return;
++  new Function(code)();
++  const styles=[...document.querySelectorAll('style')].map(n=>n.textContent).join('\n');
++  await window.CCNativeTool.mount(key==="codes"?"hpwh":key,host,{read,write:(p,v)=>transport.write(p,v),drive:C.DRIVE,
++   user:C.st?.me?.mail||C.st?.user?.email||C.st?.user?.name||C.SEAT?.primary||window.SEAT?.primary||"Signed-in board user",styles,
++   openTool:k=>{T.sel=k==="electrical"?"elec":k;C.render()},error:e=>console.error("shared tool save",e)});
++ }catch(e){host.textContent=e.message;delete host.dataset.mounted;}finally{delete host.dataset.loading;}
++}
+ const P={count:null,at:0,reading:false};
+ async function permitBadge(){
+  const C=window.CC;if(!C?.st?.mcp||P.reading||Date.now()-P.at<120000)return;P.reading=true;P.at=Date.now();
+@@ -95,7 +81,7 @@
+ }
+ setInterval(permitBadge,120000);
+ /* Permit Desk back as its own Sales & Bidding sub-tab (Tom 11/24 11:2x PM: "you took the permit thing off my board that was in sales and bidding, put it back"). Same in-board page as Tools > Permit Desk. */
+-const PERMIT_VIEW=()=>`<h2>Permit Desk</h2><p class="note">Open permits, inspections and finals once a job is sold. Weekly permit check (Tue 6 PM) keeps it current.</p><div id="toolhost2" data-tool="permits" class="tool"><p class="note">Loading Permit Desk…</p></div>`;
++const PERMIT_VIEW=()=>`<h2>Permit Desk</h2><p class="note">Open permits, inspections and finals once a job is sold. Weekly permit check (Tue 6 PM) keeps it current.</p><div id="toolhost2" data-tool="permits" style="height:auto;max-height:none;overflow:visible"><p class="note">Loading Permit Desk…</p></div>`;
+ function patch(v){if(!v||v.__toolsWrapped)return false;v.__toolsWrapped=1;const view0=v.view,keep0=v.keep,subs0=v.subs;
+   v.subs=()=>{const L=subs0();if(!L.some(s=>s[0]=="sb-permits")){const i=L.findIndex(s=>s[0]=="sb-jobs");L.splice(i>=0?i+1:L.length,0,["sb-permits","Permit Desk"])}permitBadge();
+     return L.map(row=>row[0]==="sb-permits"?[row[0],row[1],row[2]??null,P.count||null]:row)};

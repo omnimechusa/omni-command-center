@@ -1,14 +1,15 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v47';
+const SHELL = 'omni-cc-v49';
 const FILES = [
-  'lib/spend-core.js?v=47', 'spend.js?v=47',
-  'index.html', 'round11.css?v=47', 'styles.css?v=47', 'round6.css?v=47', 'round9.css?v=47', 'config.js?v=47',
-  'app.js?v=47', 'app2.js?v=47', 'app3.js?v=47', 'app4.js?v=47', 'app5.js?v=47', 'app7.js?v=47', 'app8.js?v=47', 'lib/lightbox.js?v=47',  'lib/tool-catalog.js?v=47', 'lib/signature.js?v=47', 'lib/presentation.js?v=47', 'lib/round9.js?v=47',
-  'lib/freshness.js?v=47', 'lib/leadtime.js?v=47', 'lib/badge-inventory.js?v=47', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=47', 'manifest.webmanifest?v=47', 'round10.css?v=47', 'app6.js?v=47', 'cc/lib/dash.js?v=47', 'cc/lib/ccv.js?v=47', 'lib/ccv-host.js?v=47',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=58')),
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=47'),
-  'icons/icon-maskable-512.png?v=47', 'icons/icon-32.png?v=47', 'icons/brand/omni-mark-hd.png',
+  'lib/native-tools.js?v=49', 'app17.js?v=49',
+  'lib/spend-core.js?v=49', 'spend.js?v=49',
+  'index.html', 'round11.css?v=49', 'styles.css?v=49', 'round6.css?v=49', 'round9.css?v=49', 'config.js?v=49',
+  'app.js?v=49', 'app2.js?v=49', 'app3.js?v=49', 'app4.js?v=49', 'app5.js?v=49', 'app7.js?v=49', 'app8.js?v=49', 'lib/lightbox.js?v=49',  'lib/tool-catalog.js?v=49', 'lib/signature.js?v=49', 'lib/presentation.js?v=49', 'lib/round9.js?v=49',
+  'lib/freshness.js?v=49', 'lib/leadtime.js?v=49', 'lib/badge-inventory.js?v=49', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=49', 'manifest.webmanifest?v=49', 'round10.css?v=49', 'app6.js?v=49', 'cc/lib/dash.js?v=49', 'cc/lib/ccv.js?v=49', 'lib/ccv-host.js?v=49',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=49')),
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=49'),
+  'icons/icon-maskable-512.png?v=49', 'icons/icon-32.png?v=49', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));

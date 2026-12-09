@@ -619,19 +619,7 @@ V.construction_permitdesk = async () => { setTimeout(() => OMNI.tool('permits'),
 
 const ROOT = 'Open Construction Projects/Claude outputs';
 let toolFrame = null;
-async function openTool(key) {
-  const t = TOOLS.find(x => x[0] === key) || [key, key];
-  let box = document.getElementById('toolbox');
-  if (!box) { box = document.createElement('div'); box.id = 'toolbox'; document.body.appendChild(box); }
-  box.innerHTML = `<div class="toolbar"><button class="btn" id="toolclose">✕ Close</button><b>${esc(t[1])}</b><span class="muted" id="toolstat">Loading…</span></div><div id="tooltabs" class="seg" style="padding:6px 10px;margin:0;overflow-x:auto;flex-wrap:nowrap"></div><iframe id="toolframe"></iframe>`;
-  box.hidden = false; document.getElementById('toolclose').onclick = () => { box.hidden = true; box.innerHTML = ''; toolFrame = null; };
-  try {
-    const html = await data('tool.' + key, () => spText(ROOT + '/boards/cc/apptools/' + key + '.html'), 60);
-    toolFrame = document.getElementById('toolframe');
-    toolFrame.src = URL.createObjectURL(new Blob([String(html)], {type: 'text/html'}));
-    document.getElementById('toolstat').textContent = '';
-  } catch (e) { document.getElementById('toolstat').textContent = e.message; }
-}
+async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {

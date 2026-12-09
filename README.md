@@ -66,7 +66,7 @@ The **Queue it** button writes `boards/cc/inbox.json` using the signed-in user's
 
 ## Artifact parity review
 
-The comparison and open gaps are in [the parity matrix](docs/parity-1206.md). Duct, electrical, plumbing and pipe load the artifact packages from the private SharePoint folder `boards/cc/apptools/round11`. Real screenshots and the local demo adapter are ignored by Git. See [capture instructions](docs/parity-1206/README.md).
+The comparison and open gaps are in [the parity matrix](docs/parity-1206.md). Round 17 loads every tool from current private SharePoint `boards/cc/tools/<folder>/` sources on each open. Proposal uses `boards/cc/apptools/round11/proposal.html`. The native host preserves calculator source and config load order; only host layout and transport change. Real screenshots and the local demo adapter are ignored by Git. See [capture instructions](docs/parity-1206/README.md).
 
 Round 11 PC watch uses `tools/cc_queue_watch.py` (installed under `C:\OmniAgent\cc-queue-wake`) every two minutes. It invokes the signed-in Claude Code CLI account (engineering@ is accepted), with Sonnet and acceptEdits, from C:\OmniAgent. A file lock and a 20-minute process timeout prevent overlapping runs. No routine API token or runner.json is used. Run `claude` once in PowerShell and sign in, then exit. The watcher leaves requests unclaimed when Claude Code is logged out. `--check` only inspects the shared queue. Current phone requests still use boards/cc/inbox.json; the watcher also checks collections in boards/cc/queue.
 
@@ -107,3 +107,8 @@ Needs review acceptance: `node tools/test-leadtime-needs.cjs`; on Tom's PC, `nod
 
 ## ORG-049 finish roll-up (2026-12-08)
 PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-job correction and provenance coexist with existing manual complete/cancel controls. npm test now includes the Needs review model. Cache v46. The private PC scanner uses100 sources per nightly batch; Rev H/H2 mail/vendor/non-billable rules and Tom-only recipients are preserved. Private acceptance: leadtime-send/shots-finish-1208.
+
+
+Round 17 (v49): `node tools/parity-round17.cjs` compares current-source framed/native defaults and saved runs at 390/1440; `node tools/board-round17.cjs` checks real board routes, scrolling, runtime refresh and run audit writes. Set `CC_PARITY_OUTPUT=cc-fixes-1204/shots-17`. `parity-tools` and `parity-native-tools` use the same comprehensive gate. Screenshots and real data stay in synced SharePoint or TEMP.
+
+`tools/service-jobs-index.py` uses the existing GET-only `C:/OmniAgent/common/bo.py` helper. Install with `tools/install-service-jobs-index.ps1`; the PC task runs at 6:10 AM. It exports the job index and visit report links, never photo copies. Report ownership uses exact job identifiers and the scorecard's department/maintenance classification. Ambiguous identities stay unmatched. `tools/shared-tools-17.patch` records the shared team-board loader change; `lib/native-tools.js` is its host source.

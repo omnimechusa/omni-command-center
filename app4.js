@@ -539,13 +539,6 @@ V.command_queue = async () => { const h = await queue0(); try { BADGE.command_qu
 
 /* ================= TOOLS (ORG-044, Tom 12/2 "i want tools to have their own menu at the bottom and tab system") =================
    Own bottom tab. Each pricer/tool is a sub-tab and runs inline, so the bottom menu and the tool tabs stay on screen. */
-async function toolInline(key) { const box = document.getElementById('toolin'); if (!box || box.dataset.k === key) return; box.dataset.k = key;
-  const st = document.getElementById('toolstat');
-  try { const html = await data('tool.' + key, () => spText(ROOT + '/boards/cc/apptools/' + key + '.html'), 60);
-    if (!document.getElementById('toolin') || box.dataset.k !== key) return;
-    toolFrame = document.getElementById('toolframe'); toolFrame.src = URL.createObjectURL(new Blob([String(html)], {type: 'text/html'})); if (st) st.textContent = ''; }
-  catch (e) { if (st) st.textContent = e.message; } }
-VD.tools = async s => { if (s === 'dash') return V.command_dash();
-  const t = TOOLS.find(x => x[0] === s) || [s, s, ''];
-  return `<div id="toolin" data-k=""><div class="muted"><b>${esc(t[1])}</b> · ${esc(t[2] || '')} <span id="toolstat">Loading…</span></div><div id="tooltabs" class="seg" style="margin:6px 0;overflow-x:auto;flex-wrap:nowrap"></div><iframe id="toolframe" class="toolin"></iframe></div>`; };
-W.tools = () => { const s = sub(); if (s !== 'dash') toolInline(s); };
+async function toolInline(key) { return mountNative17(key); }
+VD.tools = async s => `<h2>${esc(s)}</h2><div id="toolin"><p id="toolstat">Loading?</p><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>`;
+W.tools = () => toolInline(sub());

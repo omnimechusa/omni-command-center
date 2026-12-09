@@ -14,7 +14,7 @@ const tmrw6 = () => days1204(todayYMD(), 1);
 
 /* ---------- tabs ---------- */
 TABS.construction = TABS.construction.filter(([k]) => k !== 'service' && k !== 'review');
-TABS.service = [['act', 'Needs you'], ['jobs', 'Service jobs'], ['bonus', 'Bonus review'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['reports', 'Job reports']];
+TABS.service = [['act', 'Needs you'], ['jobs', 'Service jobs'], ['bonus', 'Bonus review'], ['leadtime', 'Lead Times'], ['reports', 'Job/Visit Reports'], ['maintenance', 'Maintenance Reports']];
 TABS.bonus = [['review', 'Bonus review']];
 
 /* ---------- 4. desktop board views in the app ---------- */
@@ -35,7 +35,7 @@ V.construction_jobs = async () => ccvSlot('jobboard', 'construction');
 V.service_jobs = async () => ccvSlot('jobboard', 'service');
 V.bonus_review = async () => ccvSlot('jobboard', 'review');
 V.service_bonus = async () => '<div class="s" style="margin:0 0 8px">Pick <b>Service</b> in the list switch to see the service techs.</div>' + ccvSlot('jobboard', 'review');
-V.service_field = V.construction_field;
+
 V.finance_score = async () => ccvSlot('scorecard', 'scorecard', {dash: {summary: {path: 'boards/finance/scorecard/summary.csv', fmt: 'csv'}, openwork: {path: 'boards/finance/scorecard/openwork.csv', fmt: 'csv'},
   projects: {path: 'boards/finance/scorecard/projects.csv', fmt: 'csv'}, nonbilled: {path: 'boards/finance/scorecard/nonbilled.csv', fmt: 'csv'}, jobs: {path: 'boards/finance/scorecard/jobs.csv', fmt: 'csv'},
   paymix: {path: 'boards/finance/paymix-pc.json', fallback: 'boards/finance/paymix.json', fmt: 'json'}}});
