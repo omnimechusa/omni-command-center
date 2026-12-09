@@ -1,16 +1,18 @@
-# ORG-059 state and handoff - 2026-12-08
+# ORG-059 state and handoff - Round 2, 2026-12-08
 
-Job 1 code pushed to Command Center main as 4c77238 (v41). Existing shared desktop ui.txt updated with a private backup; signed-in Tom/Lucas/Josh acceptance remains unverified. Synthetic runner-result and refresh-click browser tests pass. No live runner test was queued and no refresh task was fired from this session. The standalone web app has no Claude connector and explicitly directs users to desktop.
+Tom confirmed no API tokens. All six remaining gates now use work-file fallback only; the gate code has no Claude fire transport/token loader. SOP/Proposal functions, config entries and Windows tasks retired. Historical logs/locks retained. Four supplied task IDs are recorded as metadata; Folder Sync/Content remain null and do not block fallback.
 
-Job 2 code installed at C:/OmniAgent/gate with eight new Windows entries. Live Pricer scheduler test returned no_work/exit 0; Systems scheduler test returned blocked/exit 2 for missing trigger ID. Bidboard observe completed with 21 items; folder-sync observe with 152 differences; content observe with 10 items; closeout/SOP/Proposal blocked on missing sources. Results are in REPORT-1208.md and gate.log. Existing Claude schedules and PC queue watcher are unchanged. Do not run the existing CLI queue watcher as a replacement for routine firing in this task.
+All six gate schedules are verified/enabled ten minutes before Tom's confirmed Pacific Claude starts: Bidboard weekdays 12:40/16:40; Closeout Thu 08:52; Folder Sync M/W/F 21:13; Systems Tue 14:35; Pricer Sun 19:30; Content weekdays 18:50. Existing Claude schedules unchanged.
 
-## Questions for Tom
+Six SharePoint Claude outputs/gate/<check>.json files published and validated. Closeout is blocked and publishes has_work:true/complete:false so Claude continues its normal check. Other results are in REPORT-1208.md. Ten work-file unit tests and all board guards pass. Work lists cap at 30; pending event changes remain latched for two hours. Missing sources never publish false.
 
-- Provide the eight EXISTING gate task trigger IDs and the supported plain-Python task-fire auth path. The exported board uses Claude Code Remote.fire_trigger; the old PC helper documents a routine API endpoint but has no configured token or .env. Do not put secrets into this file or chat.
-- Identify the closeout inbox and confirm the exact BuildOps status/field representation for Work Complete/startup. Public API status Complete was observed but equivalence was not assumed.
-- Identify a fresh complete non-Claude export of SOP project document names+updated_at and setup skills, plus the actual Proposal Engine instructions/MASTER paths.
-- Verify Tom/Lucas/Josh copies load shared boards/cc/code/addons/ui.txt, reload them, and perform the live runner-result/one-refresh-run acceptance. Required node_repl computer-use tool is absent in this session.
+## Questions / remaining actions for Tom
+
+- Pick Closeout status trigger values/field and identify its inbox path. Observed BuildOps statuses: Canceled, Closed, Complete, In Progress, On Hold, Open, Overdue, Scheduled, Skipped, Unscheduled. No Work Complete/startup mapping was guessed.
+- Have Tom's Claude chat add the report's fresh-false/no-message first step to the six existing scheduled tasks. Keep their schedules; work-file mode never fires them. Do not switch to Manual.
+- Decide separately what to do about Omni CC queue watch. It remains untouched. Current CLI account engineering@omnimechusa.com; retained log proves three process runs since Dec 6 (one success/two failure), overlapping the scheduled runner's primary inbox. Log has overwritten/interleaved start lines; no claim of complete earlier history.
+- Job 1's signed-in Tom/Lucas/Josh and live queue/refresh acceptance remain separate and unverified here.
 
 ## Resume
 
-Read REPORT-1208.md and tools/gate/README.md. Preserve all existing queue items and per-check fire intents. Supply config only from confirmed sources; run --observe first, then prove a full live week before Tom sets any Claude task to Manual. Branch/checkouts: C:/OmniAgent/work/org059 on ORG-059. The unrelated C:/AI/omni-builds checkout has pre-existing TASKS.md/LOG.md conflicts; C:/AI/codex-1/command-center has pre-existing round13 edits. Both were left untouched.
+Read the Round 2 section of REPORT-1208.md and tools/gate/README.md. Runtime config/state at C:/OmniAgent/gate; private work lists at SharePoint Claude outputs/gate. Reinstall with tools/gate/install.ps1; it calculates minus ten minutes and never touches Omni CC queue watch or Claude tasks. Branch ORG-059 at C:/OmniAgent/work/org059. No Claude/browser caches were read and no Claude run was started by this round. Preserve any historical fire_intent for receipt review.

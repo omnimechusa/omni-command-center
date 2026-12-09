@@ -1,5 +1,7 @@
 # REPORT-1208 - ORG-059 - 2026-12-08
 
+**Current status: Round 2 below supersedes the Round 1 firing/auth/eight-gate plan. Six work-file gates are installed and enabled ten minutes before the verified Claude starts. No Claude tokens or task firing are used.**
+
 Job 1's chat UI is shipped to Command Center main (commit 4c77238, v41) and the existing shared desktop add-on. Job 2's eight deterministic checks and Windows entries are installed. **Live task firing and full acceptance remain incomplete:** this PC has no configured routine-fire credentials, the eight gate task IDs were not supplied, several sources need identification, and signed-in desktop acceptance could not be performed. No Claude/Anthropic request or Claude CLI run was started by this work. Existing Claude schedules were not changed.
 
 ## Exact task-fire paths found
@@ -101,3 +103,107 @@ Only Bidboard/Content exact times were supplied. Other times are initial determi
 Read STATE.md and tools/gate/README.md. Do not clear a fire_intent without checking the real run history. Private runtime data stays under C:\OmniAgent\gate, never Git. Shared desktop backup is C:\OmniAgent\gate-backups\org059-ui-before.txt; compare against later edits before restoring. Unregister only the eight Omni gate entries to remove gates; do not change other OmniAgent jobs. Revert ORG-059 Git commits and bump shell version for a web rollback.
 
 Report delivery: same report is copied to C:/AI/omni-builds/REPORT-1208.md and the requested SharePoint Claude outputs/codex/REPORT-1208.md. The tracked source copy is in the ORG-059 worktree.
+
+
+## Round 2 - December 8, 2026 - work-file fallback
+
+Tom confirmed **no API token option** and selected work-file fallback for every remaining gate. The gatekeeper's HTTP/routine-fire transport and token lookup have been removed. It cannot start Claude. Existing Graph and BuildOps source authentication remains in the established helpers. No Claude/browser cache was read, no Claude task was modified, and no token was printed or written to Git/report.
+
+### Configuration and schedules applied
+
+Four confirmed tcm@ IDs are recorded as metadata in config.json: bidboard `trig_018xvtCv23Vpok4WgAerGf8S`, closeout `trig_015vLFduDz3weUe4UQmKcxWe`, systems `trig_01Boc9mCV4fgMFJuLDamhSo4`, pricer `trig_01R7nASS43K9zeQj6PA1HTmb`. Folder Sync and Content IDs remain null, as requested. IDs and tokens are not needed to publish work files.
+
+**Omni gate sop** and **Omni gate proposal** were unregistered. Their Python functions, CLI choices, config entries and installer schedules were removed. Historical log/lock files were retained. The six remaining entries are enabled and explicitly run `--mode work-file`.
+
+All task start times below were verified by Tom from tcm@ Scheduled on December 8. Windows trigger times and weekday masks were read back and checked programmatically, including both Bidboard starts. All are America/Los_Angeles; the installer verifies the PC's Pacific zone and calculates minus ten minutes, including previous-day rollover if needed.
+
+| Gate | Claude task starts | Windows gate checks |
+| --- | --- | --- |
+| bidboard | Weekdays 12:50 PM / 4:50 PM | Weekdays **12:40 PM / 4:40 PM** |
+| closeout | Thursday 9:02 AM | Thursday **8:52 AM** |
+| folder-sync | Monday/Wednesday/Friday 9:23 PM | Monday/Wednesday/Friday **9:13 PM** |
+| systems | Tuesday 2:45 PM | Tuesday **2:35 PM** |
+| pricer | Sunday 7:40 PM | Sunday **7:30 PM** |
+| content | Weekdays 7:00 PM | Weekdays **6:50 PM** |
+
+The earlier provisional schedules in Round 1 are historical and no longer installed. Existing Claude schedules are unchanged. **Do not switch these tasks to Manual in fallback mode**: their scheduled startup must read the work file. This fallback reduces the work body; it still pays the Claude startup cost.
+
+### Work files and actual checks
+
+Each check atomically writes:
+
+`C:\Users\Tom Mitchell\Omni Mechanical Inc\OmniMech - Documents\Open Construction Projects\Claude outputs\gate\<check>.json`
+
+The required fields are `checked_at`, boolean `has_work`, and `items` capped at 30. Successful output also includes item_count, truncated and complete. checked_at is UTC ISO 8601, written after checking finishes. The files contain private source IDs/paths only in the synced operational folder, never Git. The gate records one sanitized line per invocation in C:\OmniAgent\gate\gate.log.
+
+If a source is missing/invalid or a check fails, the file is freshly overwritten with **has_work:true**, complete:false, blocked:true and a sanitized error. This means work is **unknown; do not skip**. It prevents a previous fresh false result hiding a failed check. Snapshots are saved only after successful publication. Pending event-based changes remain visible for two hours, preventing a second pre-run check from erasing changes before Claude reads them. An --observe diagnostic does not publish or consume state.
+
+Manual work-file check results on December 8:
+
+| Check | Result | Published item count |
+| --- | --- | --- |
+| bidboard | Work found | 21 |
+| closeout | **Blocked**, has_work:true | 0, complete:false; inbox/status config unresolved |
+| folder-sync | Differences found | 30 of 152, truncated:true |
+| systems | Approved cards found | 3 |
+| pricer | New/changed source found | 1 |
+| content | Fix/scheduling/comment work found | 10 |
+
+All six files were read back and validated: required types, at most 30 items, and timestamps less than two hours old. A real Task Scheduler invocation of **Omni gate systems** also completed successfully after the switch. No check started a Claude run.
+
+### Closeout: actual BuildOps status values
+
+Using existing C:\OmniAgent\common\bo.py, a paginated, read-only Public API GET returned **668 jobs, HTTP 200**. The exact observed `status` values and counts were:
+
+| Value | Jobs |
+| --- | ---: |
+| Canceled | 58 |
+| Closed | 245 |
+| Complete | 259 |
+| In Progress | 13 |
+| On Hold | 1 |
+| Open | 21 |
+| Overdue | 3 |
+| Scheduled | 8 |
+| Skipped | 47 |
+| Unscheduled | 13 |
+
+Neither literal Work Complete nor startup appeared in that field. **No equivalence was inferred and no trigger status was selected.** Closeout remains blocked pending Tom's choice of field/values and the actual closeout inbox path. Audit summary (no customer records) is saved at C:\OmniAgent\gate\closeout-status-audit.json.
+
+### Omni CC queue watch audit - unchanged
+
+- Current CLI `auth status` reports **loggedIn:true**, account **engineering@omnimechusa.com**, authMethod claude.ai, subscriptionType team. This was a read-only CLI status command, not a `claude -p` run. The retained log's account entries also name engineering@.
+- The retained C:\OmniAgent\cc-queue-wake\watch.log evidences **three distinct launched/completed CLI process runs** since December 6: matching claim and exit run IDs for December 6 at approximately **11:27 PM** (exit 1), December 6 **11:31 PM** (exit 0), and December 8 **5:34 PM** (exit 1), all Pacific. Thus **one succeeded and two failed**. The latest run's output says the account hit its weekly limit.
+- The log begins December 6 at approximately 11:04 PM Pacific. It is partially interleaved/overwritten: literal `start run=` lines are missing, so the count comes from the three matching unique claim/exit records. **Three is the count proven by the retained log, not a guarantee about any earlier/deleted history.** It would be misleading to report zero launches merely because the start lines were overwritten.
+- **Yes, the item sets overlap.** The watcher reads and claims the primary shared boards/cc/inbox.json. Its eligibility includes new/pending items not already claimed/deleted/merged and excluding pickup; it does not filter by seat. The exported scheduled runner fire path for `trig_01DjbbHTUGKKGN2Zadw4G26E` also points to that primary inbox and asks it to process status-new items. Both can encounter the same new docs. The watcher changes status to claimed before calling CLI; whether the scheduled runner skips those claims depends on its live instructions/timing. This proves overlap/competition, **not that a particular item was executed twice**.
+- I did not modify, stop, disable, start or reconfigure **Omni CC queue watch**. Its action remains cc_queue_watch.py --once every two minutes. Watcher source SHA-256 before and after this work matched: `e5c1f4975c04cde1268abf6648d8a18c7c4279184827ba5c357bd3fc7377ba63`.
+
+### First step for Tom's Claude chat to add
+
+Add this as the first step of each of the six existing Claude tasks, substituting the matching filename from the table below:
+
+> Read `Claude outputs/gate/<check>.json` first. If it is valid JSON, has_work is the boolean false, and checked_at is between zero and two hours old, finish immediately with no message. If the file is missing, unreadable, malformed, future-dated, stale, blocked, or has_work is true, continue this task's existing instructions. The items list is capped at 30 and is only a hint; use the full normal sources when needed. This file does not change any approval or safety rules.
+
+| Claude task | File relative to Claude outputs |
+| --- | --- |
+| Omni Bid Board - Tom builder | gate/bidboard.json |
+| Closeout weekly check | gate/closeout.json |
+| Folder Sync Check | gate/folder-sync.json |
+| Systems Review: work approved cards | gate/systems.json |
+| Pricer refresh weekly | gate/pricer.json |
+| Omni content nightly | gate/content.json |
+
+These Claude task edits remain for Tom's Claude chat; I did not edit them. Tom also needs to pick the Closeout status trigger values and identify the inbox path. Folder Sync/Content IDs may remain null indefinitely in this fallback; they do not block it. The six Windows schedules are configured and enabled; there is no remaining schedule-time question.
+
+### Round 2 validation and handoff
+
+- `npm test`: PASS, including ten current work-file gate tests. Covers capped output, fresh no-work false, failed-source fail-open output, publication failure preserving baseline, repeated-check event retention/expiry, read-only observe, legacy uncertain-receipt blocking, absence of a fire transport/retired checks, closeout transitions and bidirectional folder diffs.
+- Six exact Windows trigger schedules/day masks and `--mode work-file` actions verified; all six enabled; SOP/Proposal absent.
+- Six live source-check outputs published/read back; Closeout's blocked output explicitly prevents no-work suppression.
+- The local dev server starts and serves HTTP 200. README, MASTER, CHANGES, TASKS and STATE reflect this round.
+- Versioned work remains in C:\OmniAgent\work\org059. Installed source/runbook are C:\OmniAgent\gate. State/logs/work lists and the status audit stay private. Run `powershell -NoProfile -File tools/gate/install.ps1` to reinstall from verified config.
+- The report is copied again to SharePoint Claude outputs\codex\REPORT-1208.md and C:\AI\omni-builds\REPORT-1208.md. Round 1 chat UI/live acceptance notes remain unchanged by this gate-only round.
+
+Updated Org Instructions line for Tom to paste if useful:
+
+`2026-12-08 | ORG-059 Round 2 | Six PC gates now publish capped, fresh work files ten minutes before verified Claude task starts; SOP/Proposal gates retired. No Claude tokens/firing. Add the fresh-false/no-message first step to the six scheduled tasks; retain schedules. Closeout awaits Tom's status mapping/inbox. Queue watcher audited and left unchanged.`

@@ -1,37 +1,41 @@
-# ORG-059 gatekeeper
+# ORG-059 gatekeeper - Round 2 work-file fallback
 
-Install from the Command Center checkout: `powershell -NoProfile -File tools/gate/install.ps1`. It copies gate.py and this runbook to C:/OmniAgent/gate, creates config.json only if missing, and adds eight **Omni gate ...** Task Scheduler entries. Existing jobs and Claude schedules stay unchanged. Tasks use the current user's interactive session and pythonw.exe; the PC must be awake and signed in. Missed triggers run when available; overlapping runs of the same task are ignored. Times use the PC's local Pacific zone.
+Tom confirmed that the Claude task pages have no API tokens. All six remaining gates use **work-file mode only**. This version contains no routine-fire transport, no token loader, and no Claude CLI invocation. It reuses existing Graph/BuildOps credentials only for deterministic source reads. SOP and Proposal gates are retired; the installer unregisters exactly `Omni gate sop` and `Omni gate proposal`. It never changes or stops `Omni CC queue watch` or any Claude schedule.
 
-| Check | Schedule |
-| --- | --- |
-| bidboard | Weekdays 12:50 and 16:50 |
-| closeout | Thursday 18:00 |
-| folder-sync | Monday/Wednesday/Friday 21:05 |
-| sop | Tuesday 08:00 |
-| proposal | Wednesday 08:00 |
-| systems | Tuesday 08:10 |
-| pricer | Sunday 17:45 |
-| content | Weekdays 19:00 |
+Run `powershell -NoProfile -File tools/gate/install.ps1` from the Command Center checkout. It installs gate.py and this runbook under C:/OmniAgent/gate, preserves existing private config/source settings, and configures each gate **10 minutes before its confirmed Claude start time**. Set each check's `claude_schedule` in C:/OmniAgent/gate/config.json to `{days:["Monday"],times:["12:50"],timezone:"America/Los_Angeles"}` using verified Claude times, then rerun the installer. It handles checks crossing midnight by moving to the previous weekday. Existing provisional entries without confirmed Claude times are disabled, rather than guessed. Tasks use pythonw.exe and Tom's interactive sign-in; the PC must be awake/signed in. The installer requires the PC's Pacific time zone and does not change it.
 
-Only bidboard/content times were specified by Tom; other times are initial local check times. Folder/pricer checks follow their existing PC collectors. Schedule changes can be made in Windows Task Scheduler. No task is eligible to replace a Claude schedule until it has complete sources, configured transport, and a proven live week.
+| Check | Confirmed Claude start (Pacific) | Gate start |
+| --- | --- | --- |
+| bidboard | Weekdays 12:50 / 16:50 | Weekdays 12:40 / 16:40 |
+| content | Weekdays 19:00 | Weekdays 18:50 |
+| closeout | Thursday 09:02 | Thursday 08:52 |
+| folder-sync | Monday/Wednesday/Friday 21:23 | Monday/Wednesday/Friday 21:13 |
+| systems | Tuesday 14:45 | Tuesday 14:35 |
+| pricer | Sunday 19:40 | Sunday 19:30 |
 
-`python C:/OmniAgent/gate/gate.py --check systems --observe` performs deterministic reads and logs the result without firing or consuming pending work. Remove --observe for live operation. Tests: `python -m unittest discover -s tools/gate -p "test_*.py" -v`. Logs contain one JSON line per invocation, counts and hashes, never credentials or customer work lists. Missing/invalid sources produce **blocked**, not **no_work**. First successful transition/file-list check records **baseline**, not an assertion that historical work was processed. Persistent approved/fix cards are actionable on the first run.
+`python C:/OmniAgent/gate/gate.py --check systems --mode work-file` reads sources, writes one status line to gate.log, and atomically publishes the result to:
 
-Edit **C:/OmniAgent/gate/config.json** with existing trigger IDs; the eight IDs are not supplied in the request. No new Claude tasks are created. Auth uses only the existing helper C:/OmniAgent/cc-queue/cc_queue_wake.py and its process environment variable **OMNI_CC_TCM_ROUTINE_TOKEN**. No token was found/configured during this work. Never paste tokens into the board, Git, reports, or logs. The existing helper's documented routine POST endpoint is implemented with its NoRedirect opener; live authentication/endpoint acceptance remains unproven. The Claude artifact connector session cannot be borrowed by a plain scheduled Python process.
+`C:/Users/Tom Mitchell/Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs/gate/systems.json`
 
-Sources:
+Replace systems with bidboard, closeout, folder-sync, pricer, or content. The JSON contains `{checked_at,has_work,items:[...up to 30],item_count,truncated,complete}`. `checked_at` is UTC ISO 8601, written after source checks finish. File publication never starts Claude. Trigger IDs in config are historical task identifiers only; no token or ID is needed for publication. Four IDs were confirmed by Tom; Folder Sync/Content IDs remain null.
 
-- Bidboard: runs scan.py **--dry-run** with MAIL_BACKEND=graph (reusing common/mailgraph); captures JSON without printing it; avoids the normal bidmail tail, which can do mail work. Any scan problem blocks firing. Checks Tom's new/renamed/moved bids, due changes, changed bid rows, ready filing, approved CRM without writes, and follow-ups dated today.
-- Closeout: common/bo.py reads all jobs. Configure **inbox_paths**, **status_field**, **status_values** after confirming the exact Work Complete/startup representation. The live Public API exposed `status` values such as `Complete`; equivalence to Tom's requested stages was not assumed. New entries into configured statuses and new/changed inbox files trigger work. First successful scan establishes the prior-run baseline.
-- Folder sync: reuses foldersync/folder_sync.py's folder filters and authenticated **GET-only** BuildOps attachment helper. That existing helper uses the Job Board browser profile because its public API has no job attachment listing. Detects local missing files, remote-only files, size mismatches, and KPI duplicate candidates. No uploads/deletes. Incomplete job listings block. It needs the existing Job Board session signed in and its profile available.
-- SOP: **document_index** must name a fresh (<24h), complete mirrored document list with `{updated, complete:true, documents:[{source:"project"|"setup-skills",name,updated_at}]}`. Both sources are required. This gate cannot read Claude project documents through a forbidden Claude API call. An existing non-Claude export/source must be identified; no exporter is invented.
-- Proposal: **revision_files** must contain the actual instructions and MASTER paths. Compares SHA-256 content, ignoring timestamp-only changes. No guessed Proposal Engine files are used.
-- Systems: boards/content/findings.json, exact `status:approved`.
-- Pricer: existing Accounting/AP/INVOICES/ENTERED and Claude outputs/pricer-data/inbox source folders (installer defaults), metadata diff since baseline. Add any other actual quote source folders to source_paths.
-- Content: boards/content/posts.json needing fixes/scheduling, live notes on unfinished posts, and unfinished replies.json comments. Does not post content or send replies.
+A blocked/missing/failed source overwrites any previous no-work result with `{checked_at,has_work:true,items:[],complete:false,blocked:true,error:<sanitized reason>}`. This means **do not skip; work is unknown**, and never claims that an unreadable source is clean. Baselines are recorded separately from actual historical processing. Pending event-based changes remain latched for two hours so a repeated check cannot erase them before the imminent Claude task reads the file; the window does not extend on each recheck. Diagnostic `--observe` reads/logs but does not publish or consume snapshots. State is committed only after successful publication. Private runtime files and work lists must never enter Git.
 
-Before POST, the gate atomically writes a **fire_intent** into its per-check state. On a confirmed response it stores the work fingerprint and snapshot. Unchanged work is suppressed. A lost response, crash, or HTTP error leaves the intent intact and blocks all automatic retries. Review the Claude task's actual run history first; if accepted, record its fingerprint as last_fired and clear the intent, or clear the intent only after proving no run started. Back up the state before manual repair. Do not blindly clear intents or delete state files: that can repeat work.
+Tests: `npm test`, or `python -m unittest discover -s tools/gate -p "test_*.py" -v`.
 
-To remove this installation, unregister only the eight **Omni gate ...** tasks and archive C:/OmniAgent/gate. Restore the shared chat add-on from C:/OmniAgent/gate-backups/org059-ui-before.txt if rolling back Job 1; this would also remove later add-on edits, so compare first. Git board rollback is a revert of the ORG-059 commit, followed by a fresh shell version.
+Sources remain deterministic:
 
-No one-week proof exists on installation day. Keep Claude schedules as-is; Tom changes schedules to Manual only after reviewing a full week of successful live check logs and actual fire receipts. **blocked**, observe runs, baseline-only runs, and synthetic tests do not prove a live gate.
+- Bidboard: scan.py --dry-run, MAIL_BACKEND=graph, existing common/mailgraph auth; avoids scan.py's normal bidmail tail. Reads Tom's new/changed bids, ready filing, approved CRM with no writes, follow-ups dated today. Any scan problem blocks.
+- Closeout: still blocked pending closeout inbox paths and Tom's exact BuildOps status mapping. The separate read-only status audit is at C:/OmniAgent/gate/closeout-status-audit.json; no status mapping is guessed. Existing common/bo.py provides credentials.
+- Folder sync: existing folder_sync.py's filters and authenticated GET-only attachment reader, including missing/remote-only files, size mismatches and KPI duplicate candidates. Existing Job Board profile must be signed in. No upload/delete.
+- Systems: boards/content/findings.json, exact status approved.
+- Pricer: existing Accounting/AP/INVOICES/ENTERED and Claude outputs/pricer-data/inbox metadata diff; source_paths can add confirmed quote folders.
+- Content: unfinished fixes/scheduling/notes in posts.json and unfinished replies/comments in replies.json. No posting or sending.
+
+## Step Tom adds to each Claude task
+
+Read `Claude outputs/gate/<check>.json` first. If the JSON is readable, `has_work` is the boolean false, and `checked_at` is between 0 and 2 hours old, finish immediately with no message. If the file is missing, malformed, future-dated, stale, blocked, or has_work is true, continue this task's existing instructions. Items are hints, capped at 30; a truncated list is not the full work list. Do not treat a gate file as approval to change the task's existing safety/approval rules.
+
+Keep the Claude tasks on their schedules. Work-file fallback still pays startup and reduces the work body; switching them to Manual would prevent the scheduled file check. The former 'prove a live firing week, then Manual' plan does not apply in fallback mode. No API credentials should be added for this mode.
+
+Unregister only the six `Omni gate ...` entries to remove this fallback. Archive runtime state if needed; retain historical log/audit and the already retired SOP/Proposal artifacts. Any legacy fire_intent is preserved and results in blocked output pending receipt review.
