@@ -23,3 +23,7 @@
 Tom-only Construction Spend Watch and Purchasing recommendations read private boards/spend feeds. Decisions persist without removing evidence; 14-day snoozes expire. Ask buyer queues an Outlook draft, never a send. PC job uses its own read-only BuildOps pull, QBO emailed CSV, AP PDFs and common/mailgraph; no external accounting writes. Run `node tools/test-spend.cjs`; existing source guards still apply. Private data/screenshots remain outside Git.
 
 - 2026-12-08 | Link and logo (v40): manifest icons were still ?v=31, so installed apps kept the old cached icon; now ?v=40 with the shell. Added a link preview (og/twitter tags + icons/og-card.png 1200x630 lion card) so a texted or pasted link shows the Omni logo and title, plus a 32px favicon.
+
+
+## SPEND-R2 ? precision and history (2026-12-08)
+Spend Watch uses current, per-rule history, and doubtful-invoice groups from the same private feed. Bulk history review stores one history-ok decision per actual flag key. Confirmed overhead exempts all four purchase-control rules while storage reviews remain visible. Recommendation headlines show both trip scenarios and first-year/later-year net ownership savings. Run `node tools/test-spend.cjs`; `node tools/spend-local.cjs` uses real private feeds with TEMP-only decisions and drafts. Private round-2 screenshots stay in spendwatch-send/shots-round2.

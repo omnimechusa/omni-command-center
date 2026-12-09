@@ -8,3 +8,10 @@ assert.equal(sw.flags(flags,decisions,Date.parse('2026-12-14')).length,0);assert
 assert.equal(sw.recs({recommendations:[{id:'one',status:'new'}]},{recommendations:{one:'dismissed'}}).length,0);
 const addon=fs.readFileSync('spend.js','utf8');assert(!addon.includes('mailto:'));assert(addon.includes("'draft-requests'"));assert(!addon.includes('/sendMail'));new vm.Script(addon);
 console.log('PASS Spend Watch: Tom-only gating, expiring snooze, recommendation dismissal, draft-only UI');
+
+const mixed={flags:[{key:'now',ruleId:'C1',vendor:'Supplier'},{key:'loan',ruleId:'C3',vendor:'Confirmed'},{key:'keep',ruleId:'B5',vendor:'Confirmed'}],history:[{key:'old',ruleId:'C1',vendor:'Supplier'}],doubtful:[{key:'doc',ruleId:'A4?',vendor:'Supplier'}]};
+const selected=sw.buckets(mixed,{keys:{old:{status:'history-ok',category:'history-ok'}}},Date.now(),{confirmed:['CONFIRMED']});
+assert.equal(selected.history.length,0);assert.equal(selected.doubtful.length,1);assert(selected.handled.some(row=>row.key==='old'));
+assert(!selected.flags.some(row=>row.key==='loan'));assert(selected.flags.some(row=>row.key==='keep'));
+assert(addon.includes('spendHistory'));assert(addon.includes('moneyHeadline'));assert(!addon.includes('Cards and limits'));
+console.log('PASS Round 2: per-key history decisions, doubtful-match isolation, overhead exemption and both savings scenarios');
