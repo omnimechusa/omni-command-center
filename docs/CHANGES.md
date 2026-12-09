@@ -32,4 +32,6 @@ Spend Watch uses current, per-rule history, and doubtful-invoice groups from the
 
 - 2026-12-08 | ORG-059-J2 | Added eight deterministic Python gate functions, private atomic state/logging, unchanged-work suppression and uncertain-fire locks; installed eight Windows check entries. BuildOps read auth verified. Tests cover no-work suppression, one-shot fire and source diffs. Missing task IDs/transport credentials and closeout/SOP/Proposal mappings remain explicit blockers; no Claude schedule changed.
 
+- 2026-12-08 | Round 13 branch v41: added PC-only read-only QBO reporting client and Finance freshness fallback, manual Lead Time reconciliation preservation, v41 cache/version refs, and privacy-safe parity harness updates. Native tools remain framed because exact output comparison found a dollar-output mismatch; Job Board artifact parity is still blocked by fixture initialization. No production/live-site changes.
+
 - 2026-12-08 | ORG-059-R2 | Replaced task firing with six work-file gates, removed SOP/Proposal registrations/functions, installed confirmed schedules minus ten minutes, added capped atomic/fail-open publication and event retention, audited BuildOps status values and existing CLI queue watcher without changing it. Ten gate tests and board guards pass; Claude guard edits and Closeout mapping remain with Tom.

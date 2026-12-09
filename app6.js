@@ -185,10 +185,11 @@ X.sort6 = d => { const s = store.get('sort6.' + d.id, {}); store.set('sort6.' + 
 V.finance_ar = async () => {
   const [ar, q, f] = await Promise.all([arTotal1204(), L.qbo().catch(() => null), L.qfeed().catch(() => null), loadSunk()]);
   const qa = (q && q.ar) || {}, cust = (qa.customers || []).filter(c => c.total);
-  const total = Number.isFinite(ar?.total) ? ar.total : qa.total, bk = ar?.buckets || qa.buckets || {};
+  const live = q?.source === 'qbo-api'; const total = live ? qa.total : Number.isFinite(ar?.total) ? ar.total : qa.total, bk = live ? qa.buckets || {} : ar?.buckets || qa.buckets || {};
   const o60 = (+bk['61-90'] || 0) + (+bk['91+'] || bk['90+'] || 0), past = Object.keys(bk).filter(k => !/current/i.test(k)).reduce((s, k) => s + (+bk[k] || 0), 0);
   const p60 = total ? o60 / total : null;
-  return '<div class="kpis">' + kpi(kmoney(total), 'A/R today' + (ar?.asOf ? ' · ' + dayS(ar.asOf) : '')) + kpi(kmoney(past), 'Past due', past ? 'warn' : '') +
+  const source = q ? `<div class="muted">${esc(q.sourceLabel || q.source || 'QuickBooks report')} | ${esc(dfmt(q.asOf || ar?.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div>` : '';
+  return source + '<div class="kpis">' + kpi(kmoney(total), 'A/R today' + (ar?.asOf ? ' | ' + dayS(ar.asOf) : '')) + kpi(kmoney(past), 'Past due', past ? 'warn' : '') +
     kpi(kmoney(o60), 'Over 60 days · ' + (p60 == null ? '' : (p60 * 100).toFixed(1) + '% of A/R · plan under 10%'), p60 > .1 ? 'bad' : '') +
     kpi(kmoney(ar?.credits), 'Credits not applied') + '</div>' +
     (ar?.asOf ? report1204(ar.asOf, 'QuickBooks A/R Aging Detail') : '') + arDetails1204(ar) +
@@ -196,7 +197,9 @@ V.finance_ar = async () => {
       cust.map(c => Object.assign({}, c, {pastDue: c.pastDue ?? null}))) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
     (f && f.ar ? dueTables(f.ar, 'customer', 'Invoices') : '');
 };
-{ const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null; try { j = await L.pl(); } catch (_) {} if (!j || !j.periods) return h;
+{ const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null, q = null; try { [j, q] = await Promise.all([L.pl().catch(() => null), L.qbo().catch(() => null)]); } catch (_) {}
+  if (q?.source === 'qbo-api' && q.pnl) { const rows = report => { const out=[]; const walk=rs=>{ for (const r of (rs||[])) { const cells=r.ColData || r.Header?.ColData || r.Summary?.ColData || []; if (cells.length) out.push('<tr>'+cells.map((c,i)=>'<td>'+esc(c.value||'')+'</td>').join('')+'</tr>'); walk(r.Rows?.Row); } }; walk(report?.Rows?.Row); return out.join(''); }; const t=report=>'<div class="tblwrap6"><table class="t6">'+rows(report)+'</table></div>'; return '<div class="muted">QuickBooks live API | '+esc(dfmt(q.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div><h2>Month to date</h2>'+t(q.pnl.mtd)+'<h2>Year to date</h2>'+t(q.pnl.ytd)+h; }
+  if (!j || !j.periods) return h;
   const P = j.periods, keyOf = r => (r.code ? r.code + ' ' : '') + r.name, tot = r => r && r.amounts ? +r.amounts.Total || 0 : null;
   const map = k => Object.fromEntries((P[k]?.rows || []).map(r => [r.section + '|' + keyOf(r), tot(r)]));
   const M = map('mtd'), Lm = map('lm'), Y = map('ytd'); const keys = [...new Set([...Object.keys(Y), ...Object.keys(Lm), ...Object.keys(M)])];

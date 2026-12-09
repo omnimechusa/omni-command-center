@@ -8,13 +8,14 @@ const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
 const report=path.join(synced,root,process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-11');
 const privateDir=path.join(os.tmpdir(),'omni-parity-final-'+Date.now());
+const privateJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
 const events=[], pages=[], seeds=new Map();
 async function photoRegistry(){try{const data=JSON.parse(await fs.readFile(path.join(synced,root,'boards/content/phototrace.json'),'utf8'));for(const row of Object.values(data.files||{})){if(row.item&&row.name&&row.dir){const rel=row.dir.startsWith('Marketing/')?row.dir+'/'+row.name:'Marketing/Social Media/BuildOps Photos/'+row.dir+'/'+row.name;registry.set(row.item,rel);}}}catch{}}
 const safe=(base,p)=>{const full=path.resolve(base,p);if(full!==base&&!full.startsWith(base+path.sep))throw Error('Path escapes test root');return full;};
 const id=p=>{const key=crypto.createHash('sha256').update(p).digest('hex').slice(0,34).toUpperCase();registry.set(key,p);return key;};
 const text=payload=>({content:[{type:'text',text:typeof payload==='string'?payload:JSON.stringify(payload)}],payload});
-async function actual(surface,relative){const temp=safe(path.join(privateDir,surface),relative);try{return await fs.readFile(temp)}catch{}if(!seeds.has(relative))seeds.set(relative,await fs.readFile(safe(synced,relative)));return seeds.get(relative);}
+async function actual(surface,relative){const temp=safe(path.join(privateDir,surface),relative);try{return await fs.readFile(temp)}catch{}const job=relative.match(/^Accounting\/Tom\/JobBoard\/publish\/([^/]+)\/(.+)$/i);if(job){try{return await fs.readFile(safe(privateJobboard,job[1]+'/'+job[2]));}catch{}}if(!seeds.has(relative))seeds.set(relative,await fs.readFile(safe(synced,relative)));return seeds.get(relative);}
 async function write(surface,relative,content){
 let changes=null;
 try{let previous;try{previous=JSON.parse((await actual(surface,relative)).toString('utf8'));}catch{previous={};}const next=typeof content==='string'?JSON.parse(content):content;
@@ -221,5 +222,5 @@ async function main(){await fs.mkdir(report,{recursive:true});await fs.mkdir(pri
   await fs.writeFile(path.join(report,`${surface}-${width}-results.json`),JSON.stringify(results,null,2));pages.push({surface,width,routes:results.length,errors:results.filter(r=>r.error).length});await page.close();
  }}finally{await browser.close();server.close();await fs.writeFile(path.join(report,'events.json'),JSON.stringify(events,null,2));await fs.writeFile(path.join(report,'summary.json'),JSON.stringify({pages,privateDir},null,2));}
  console.log(JSON.stringify({pages,tempCopies:privateDir}));}
-module.exports={server,io,bootstrap,report,privateDir,events,app};
+module.exports={server,io,bootstrap,report,privateDir,privateJobboard,events,app};
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;server.close();});

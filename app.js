@@ -144,7 +144,13 @@ const L = {
   wrap: () => data('wrap', () => spText('Open Construction Projects/Claude outputs/wrapup/wrapup.html'), 30),
   ref: () => data('ref', () => spJSON(board('marketing/ref.json')), 600),
   qfeed: () => data('qfeed', () => spJSON(board('finance/qbo/feed.json')), 30),
-  qbo: () => data('qbolive', async () => { try { return await qboFromMail(); } catch (e) { const j = await spJSON(board('finance/qbo/live.json')); j.source = (j.source || '') + ' [fallback: ' + e.message + ']'; return j; } }, 30),
+  qbo: () => data('qbolive', async () => {
+    let live = null; try { live = await spJSON(board('finance/qbo/live.json')); } catch (_) {}
+    const age = Date.now() - Date.parse(live && live.asOf || '');
+    if (live && live.source === 'qbo-api' && age >= 0 && age < 2 * 60 * 60 * 1000) { live.sourceLabel = 'QuickBooks live API'; return live; }
+    try { const reports = await qboFromMail(); reports.source = 'QuickBooks 5 AM report emails'; return reports; }
+    catch (e) { if (live && live.source !== 'qbo-api' && live.status !== 'needs setup') return live; throw e; }
+  }, 30),
   score: () => data('score', async () => parseCSV(await spText(board('finance/scorecard/summary.csv'))), 60),
   scoreStatus: () => data('scoreStatus', () => spJSON(board('finance/scorecard/status.json')), 60),
   paymix: () => data('paymix', () => spJSON(board('finance/paymix-pc.json')).catch(() => spJSON(board('finance/paymix.json'))), 240),
@@ -252,7 +258,7 @@ const TABS = {
   service: [['leadtime', 'Lead Times']],
   sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['bidboard', 'Bid Board']],
   finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
-  tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
+  tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['credits', 'Energy Credits'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
   marketing: [['act', 'Needs you'], ['content', 'Content queue'], ['site', 'Site health'], ['leads', 'Leads'], ['reviews', 'Review emails'], ['ideas', 'Ideas'], ['systems', 'Systems'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms']]
 };
 const DYN = {}, VD = {}, BADGE = {};   /* DYN[tab]() = live sub-tab list; VD[tab](sub) = view for dynamic subs; BADGE['tab_sub'] = count */
@@ -466,10 +472,11 @@ V.sales_hold = () => bidList('on_hold', (a, b) => (b.updated_at || '').localeCom
 /* FINANCE */
 V.finance_cash = async () => {
   let q; try { q = await L.qbo(); } catch (e) { q = null; }
-  if (!q) return `<div class="card flag"><div class="t">Waiting on the QuickBooks export</div><div class="s">Cash, A/R and A/P come from Claude outputs/boards/finance/qbo/live.json, which your PC writes from the QuickBooks report emails. It isn't there yet.</div></div>`;
+  if (!q) return `<div class="card flag"><div class="t">Waiting on the QuickBooks export</div><div class="s">Cash, A/R and A/P use the live API snapshot when under two hours old, then fall back to the 5 AM QuickBooks reports.</div></div>`;
   const ar = q.ar || {}, ap = q.ap || {};
-  let h = `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · emailed ${esc(dfmt(q.asOf, {month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'}))}${(q.ar && q.ar.check === false) || (q.ap && q.ap.check === false) ? ' · <span style="color:var(--warn)">totals check off, verify in QuickBooks</span>' : ''}</div>
-  <div class="kpis">${kpi(kmoney(q.cashTotal), 'Cash in bank', 'hot')}${kpi(kmoney(ar.total), 'A/R open')}${kpi(kmoney(ar.over60), 'A/R over 60 days', ar.over60 > 0 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P open')}</div>`;
+  const cashTotal = Number.isFinite(q.cashTotal) ? q.cashTotal : (q.cash || []).reduce((s, c) => s + (Number(c.balance) || 0), 0);
+  let h = `<div class="muted">${esc(q.sourceLabel || q.source || 'QuickBooks report')} | ${esc(dfmt(q.asOf || q.asOfText, {month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'}))}${(q.ar && q.ar.check === false) || (q.ap && q.ap.check === false) ? ' | <span style="color:var(--warn)">totals check off, verify in QuickBooks</span>' : ''}</div>
+  <div class="kpis">${kpi(kmoney(cashTotal), 'Cash in bank', 'hot')}${kpi(kmoney(ar.total), 'A/R open')}${kpi(kmoney(ar.over60), 'A/R over 60 days', ar.over60 > 0 ? 'warn' : '')}${kpi(kmoney(ap.total), 'A/P open')}</div>`;
   if (q.cash && q.cash.length) h += `<h2>Bank accounts</h2><div class="tbl"><table>${q.cash.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${money(c.balance, 2)}</td></tr>`).join('')}</table></div>`;
   const aging = (o) => o.buckets ? `<div class="tbl"><table><tr>${Object.keys(o.buckets).map(k => `<th class="n">${esc(k)}</th>`).join('')}</tr><tr>${Object.values(o.buckets).map(v => `<td class="n">${kmoney(v)}</td>`).join('')}</tr></table></div>` : '';
   h += `<h2>A/R aging<small>who to chase</small></h2>${aging(ar)}` + (ar.customers || []).slice(0, 25).map(c => `<div class="card ${c.over60 > 0 ? 'flag' : ''}"><div class="row"><div class="t">${esc(c.name)}</div><div class="amt">${money(c.total)}</div></div>${c.over60 > 0 ? `<div class="s">${money(c.over60)} over 60 days</div>` : ''}</div>`).join('');
@@ -599,7 +606,7 @@ V.sales_followups = async () => {
 
 /* Tools: private copies in SharePoint Claude outputs/boards/cc/apptools/<key>.html, run inside the app */
 const TOOLS = [['hpwh', 'HPWH sizer', 'Heat pump water heater sizing + equipment'], ['pipe', 'Pipe pricer', 'Pipe material + labor'], ['plumb', 'Plumbing pricer', 'Plumbing scope pricing'],
-  ['duct', 'Duct pricer', 'Duct takeoff pricing'], ['electrical', 'Electrical pricer', 'Electrical sub pricing'], ['permits', 'Permit Desk', 'Permits, portals, inspections'], ['proposal', 'Bid Board', 'Full Proposal Engine board']];
+  ['duct', 'Duct pricer', 'Duct takeoff pricing'], ['electrical', 'Electrical pricer', 'Electrical sub pricing'], ['credits', 'Energy Credits', 'WSEC-R and WSEC-C credit counter'], ['permits', 'Permit Desk', 'Permits, portals, inspections'], ['proposal', 'Bid Board', 'Full Proposal Engine board']];
 V.sales_kit = async () => `<h2>Tools</h2>` + TOOLS.filter(t => !['permits', 'proposal'].includes(t[0])).map(([k, l, d]) =>
   `<div class="card" onclick="OMNI.tool('${k}')"><div class="row"><div><div class="t">${esc(l)}</div><div class="s">${esc(d)}</div></div><span class="btn pri">Open</span></div></div>`).join('')
   + `<div class="muted">Tools run right here from your private SharePoint copies. Saved work goes back to the same SharePoint files the desktop board uses.</div>`;
