@@ -184,12 +184,12 @@ const sortTbl6 = (id, cols, rows) => { const s = store.get('sort6.' + id, {k: co
 X.sort6 = d => { const s = store.get('sort6.' + d.id, {}); store.set('sort6.' + d.id, {k: d.k, d: s.k === d.k ? !s.d : true}); render(); };
 V.finance_ar = async () => {
   const [ar, q, f] = await Promise.all([arTotal1204(), L.qbo().catch(() => null), L.qfeed().catch(() => null), loadSunk()]);
-  const qa = (q && q.ar) || {}, cust = (qa.customers || []).filter(c => c.total);
+  const qa = (q && q.ar) || {}, cust = (qa.invoiceCustomers || qa.customers || []).filter(c => c.total || c.credits);
   const source = q ? `<div class="muted">${esc(q.sourceLabel || q.source || 'QuickBooks report')} | ${esc(dfmt(q.asOf || ar?.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div>` : '';
   return source + '<div class="kpis">' + arTiles1204(ar) + '</div>' +
     (ar?.asOf ? report1204(ar.asOf, ar.source==='QuickBooks live API'?'QuickBooks live API':'QuickBooks A/R Aging Detail') : '') + arDetails1204(ar) +
-    (cust.length ? '<h2>By customer<small>' + cust.length + ' · tap a header to sort</small></h2>' + sortTbl6('arc', [['name', 'Customer'], ['total', 'Owes', v => m$(v)], ...(cust.some(c => c.pastDue != null) ? [['pastDue', 'Past due', v => v == null ? '–' : m$(v)]] : []), ['over60', 'Over 60', v => v ? '<b class="neg6">' + m$(v) + '</b>' : '–']],
-      cust.map(c => Object.assign({}, c, {pastDue: c.pastDue ?? null}))) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
+    (cust.length ? '<h2>By customer<small>' + cust.length + ' · tap a header to sort</small></h2>' + sortTbl6('arc', [['name', 'Customer'], ['total', 'Open invoices', v => m$(v)], ['credits', 'Credits', v => m$(v)], ['over60', 'OVER 60', v => v ? '<b class="neg6">' + m$(v) + '</b>' : '–']],
+      cust) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
     (f && f.ar ? dueTables(f.ar, 'customer', 'Invoices') : '');
 };
 { const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null, q = null; try { [j, q] = await Promise.all([L.pl().catch(() => null), L.qbo().catch(() => null)]); } catch (_) {}

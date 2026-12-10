@@ -11,6 +11,7 @@ const privateDir=path.join(os.tmpdir(),'omni-parity-final-'+Date.now());
 const privateJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
 const events=[], pages=[], seeds=new Map(),jobboardReads=[];
+let mailAttachmentFixture=null;
 async function photoRegistry(){try{const data=JSON.parse(await fs.readFile(path.join(synced,root,'boards/content/phototrace.json'),'utf8'));for(const row of Object.values(data.files||{})){if(row.item&&row.name&&row.dir){const rel=row.dir.startsWith('Marketing/')?row.dir+'/'+row.name:'Marketing/Social Media/BuildOps Photos/'+row.dir+'/'+row.name;registry.set(row.item,rel);}}}catch{}}
 const safe=(base,p)=>{const full=path.resolve(base,p);if(full!==base&&!full.startsWith(base+path.sep))throw Error('Path escapes test root');return full;};
 const id=p=>{const key=crypto.createHash('sha256').update(p).digest('hex').slice(0,34).toUpperCase();registry.set(key,p);return key;};
@@ -30,9 +31,16 @@ async function mailIO(surface,args={}){
  const p=decodeURIComponent(args.p||''),u=new URL('https://offline.invalid'+(p||'/'));
  const field=value=>value?.emailAddress?.address||value?.address||value||'';
  let rows=data.messages.filter(x=>!x._deleted);
+ const attachmentPath=p.match(/\/messages\/([^/?]+)\/attachments(?:\/([^/?]+)\/\$value)?/);
+ if(attachmentPath&&attachmentPath[1]==='parity-thursday-report'&&mailAttachmentFixture){
+  if(attachmentPath[2]===mailAttachmentFixture.id)return {__binary:true,base64:mailAttachmentFixture.bytes.toString('base64')};
+  return {value:[{id:mailAttachmentFixture.id,name:mailAttachmentFixture.name,contentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',size:mailAttachmentFixture.bytes.length,isInline:false}]};
+ }
+ if(attachmentPath)throw Error('Sample attachment requested outside the Thursday report fixture');
  const folder=args.folder||p.match(/\/mailFolders\/([^/?]+)/)?.[1];
  if(folder){const f=data.folders.find(x=>x.id===folder||x.path.toLowerCase()===folder.toLowerCase());rows=rows.filter(x=>x.parentFolderId===f?.id);}
  const filter=u.searchParams.get('$filter')||'',sender=args.sender||filter.match(/from\/emailAddress\/address eq '([^']+)'/)?.[1];
+ if(sender&&/sigma/i.test(sender)&&mailAttachmentFixture)rows.unshift({id:'parity-thursday-report',subject:'Daily Reports Weekly · parity fixture',receivedDateTime:new Date().toISOString(),from:{emailAddress:{address:sender,name:'Report fixture'}},hasAttachments:true,webLink:'https://example.invalid/parity-thursday-report'});
  if(sender)rows=rows.filter(x=>String(field(x.from)).toLowerCase()===sender.toLowerCase());
  const after=args.afterDateTime||filter.match(/receivedDateTime ge ([^ ]+)/)?.[1],before=args.beforeDateTime||filter.match(/receivedDateTime lt ([^ ]+)/)?.[1];
  if(after)rows=rows.filter(x=>Date.parse(x.receivedDateTime)>=Date.parse(after));if(before)rows=rows.filter(x=>Date.parse(x.receivedDateTime)<Date.parse(before));
@@ -41,7 +49,7 @@ async function mailIO(surface,args={}){
  const id=args.id||p.match(/\/messages\/([^/?]+)/)?.[1];
  if(id){const row=data.messages.find(x=>x.id===id||x.internetMessageId===id);if(!row)throw Error('Message absent from private snapshot');
   if(args.method&&args.method!=='GET'){const body=typeof args.body==='string'?JSON.parse(args.body):args.body||{};if(/\/move$/.test(p))row.parentFolderId=body.destinationId;else if(args.method==='DELETE')row._deleted=true;else Object.assign(row,body);await write(surface,relative,JSON.stringify(data));return row;}
-  if(/\/attachments/.test(p))throw Error('needs signed-in check: attachments were not exported; use synced saved report');return row;
+  return row;
  }
  rows.sort((a,b)=>String(b.receivedDateTime||b.lastModifiedDateTime||'').localeCompare(a.receivedDateTime||a.lastModifiedDateTime||''));
  const offset=Number(args.offset||u.searchParams.get('$skip')||0),limit=Number(args.limit||u.searchParams.get('$top')||100);
@@ -120,7 +128,7 @@ const bootstrap=()=>{
   }
   const itemPath=decoded.match(/\/drives\/[^/]+\/items\/([^/?]+)(?:\/(content|children))?(?:\?|$)/);
   if(itemPath)return window.__localIO({op:'item',relative:itemPath[1],args:{action:itemPath[2]}});
-  if(/^\/me\/(?:mailFolders|messages)(?:[/?]|$)/.test(p))return window.__localIO({op:'mail',args:{p:decoded,method:opt.method||'GET',body:opt.body}});
+  if(/^\/me\/(?:mailFolders|messages)(?:[/?]|$)/.test(p)){const value=await window.__localIO({op:'mail',args:{p:decoded,method:opt.method||'GET',body:opt.body}});return value?.__binary?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}
   if(p.startsWith('/me/calendarView'))return window.__localIO({op:'calendar',args:{p:decoded}});
   if(p.startsWith('/me/todo/lists'))return window.__localIO({op:'todo',args:{p:decoded,method:opt.method||'GET',body:opt.body}});
   if(p.startsWith('/sites/')){
@@ -222,5 +230,5 @@ async function main(){await fs.mkdir(report,{recursive:true});await fs.mkdir(pri
   await fs.writeFile(path.join(report,`${surface}-${width}-results.json`),JSON.stringify(results,null,2));pages.push({surface,width,routes:results.length,errors:results.filter(r=>r.error).length});await page.close();
  }}finally{await browser.close();server.close();await fs.writeFile(path.join(report,'events.json'),JSON.stringify(events,null,2));await fs.writeFile(path.join(report,'summary.json'),JSON.stringify({pages,privateDir},null,2));}
  console.log(JSON.stringify({pages,tempCopies:privateDir}));}
-module.exports={server,io,bootstrap,report,privateDir,privateJobboard,events,jobboardReads,app};
+module.exports={server,io,bootstrap,report,privateDir,privateJobboard,events,jobboardReads,app,setMailAttachmentFixture(fixture){mailAttachmentFixture=fixture;}};
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;server.close();});
