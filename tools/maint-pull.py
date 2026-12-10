@@ -7,8 +7,18 @@ from pathlib import Path
 import sys, csv, importlib.util, re
 sys.path.insert(0, r'C:/OmniAgent/common')
 import bo
+from dispatch19 import enrich_visits
 OUT = os.environ.get('MAINT_OUT', str(Path(bo.ROOT) / 'Open Construction Projects/Claude outputs/boards/maint'))
 refresh = Path(OUT, 'refresh.json')
+if '--dispatch-only' in sys.argv:
+    source=Path(OUT,'visits.json');document=json.loads(source.read_text(encoding='utf-8-sig'))
+    audit=enrich_visits(list(document['docs'].values()),bo.get)
+    document['dispatchAsOf']=dt.datetime.now(dt.UTC).isoformat()
+    temporary=source.with_suffix('.tmp');temporary.write_text(json.dumps(document),encoding='utf-8');os.replace(temporary,source)
+    status_path=Path(OUT,'status.json');status=json.loads(status_path.read_text(encoding='utf-8-sig'))
+    status['dispatch']=audit;status['dispatchAsOf']=document['dispatchAsOf']
+    temporary=status_path.with_suffix('.tmp');temporary.write_text(json.dumps(status),encoding='utf-8');os.replace(temporary,status_path)
+    print(json.dumps(audit));sys.exit(0)
 if '--tick' in sys.argv:
     try:
         last = dt.datetime.fromisoformat(json.loads(Path(OUT, 'status.json').read_text())['ranAt'])
@@ -42,6 +52,7 @@ agrs, _ = pull('/v1/service-agreements')
 types, _ = pull('/v1/service-agreement-types')
 jobs, jt = pull('/v1/jobs', 'limit')
 visits, vt = pull('/v1/visits')
+dispatch_audit = enrich_visits(visits, bo.get)
 pos, pt = pull('/v1/purchase-orders')
 TYPE = {t['id']: (t.get('name') or t.get('tagName')) for t in types}
 AGR = {a['id']: a for a in agrs}
@@ -117,6 +128,7 @@ write('trips.json', trips)
 write('agreements.json', ags)
 summary = {
     'ranAt': stamp, 'ok': True, 'quarter': THIS_Q, 'qStart': Q_START.isoformat(), 'qEnd': Q_END.isoformat(),
+    'dispatch': dispatch_audit,
     'agreements': len(ags), 'trips': len(trips), 'lanes': dict(counts),
     'newAgreements': sum(1 for a in ags.values() if a['isNew']),
     'soldNothingScheduled': sum(1 for a in ags.values() if a['noTripsEver']),
