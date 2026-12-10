@@ -2,7 +2,7 @@
 'use strict';
 
 const lookupAge = value => value ? esc(dts(value)) : 'unavailable';
-const report1204 = (value, label) => '<div class="s">' + esc(label) + ' · as of ' + lookupAge(value) + '</div>';
+let report1204 = (value, label) => '<div class="s">' + esc(label) + ' · as of ' + lookupAge(value) + '</div>';
 const days1204 = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const due1204 = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '').slice(0,10)) ? String(value).slice(0,10) : '';
 const safeLink1204 = value => /^https:\/\//i.test(String(value || '')) ? String(value) : '';
@@ -426,12 +426,12 @@ V.finance_ar=async()=>{
 
 const fieldDropManifests15=new Map();
 async function fieldDropPhotos1204(report,mode='field'){
-  const day=String(report?.date||'').slice(0,10), job=String(report?.job_no||report?.job||'').replace(/\D/g,'');
+  const day=String(report?.date||'').slice(0,10), job=String(report?.job_no||report?.job||'').trim().toUpperCase();
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!job)return [];
   if(!fieldDropManifests15.has(day))fieldDropManifests15.set(day,spJSON('Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json','no-store').catch(()=>({photos:[]})));
   const manifest=await fieldDropManifests15.get(day), id=String(report?.id||'');
   return (manifest?.photos||[]).flatMap(photo=>{
-    const file=String(photo.file||'').split(/[\\/]/).pop(), f=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_fr_(.+)_(\d{2})\.jpg$/i), s=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_svc_(\d{2})\.jpg$/i);
+    const file=String(photo.file||'').split(/[\\/]/).pop(), f=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_fr_(.+)_(\d{2})\.jpg$/i), s=file.match(/^(\d{4}-\d{2}-\d{2})_(SA\d+-\d+|\d+)_svc_(\d{2})\.jpg$/i);
     // Daily-drop names retain the first six characters of the full BuildOps report UUID.
     const match=mode==='service'?!!s&&s[1]===day&&s[2]===job:!!f&&f[1]===day&&f[2]===job&&!!id&&id.toLowerCase().startsWith(f[3].toLowerCase());
     if(!match)return [];
@@ -497,7 +497,7 @@ function showRouteSource(tab) {
   const probe = fileTime ? () => g(spItem(path) + '?$select=lastModifiedDateTime') : () => spJSON(path, 'no-store');
   data('routeSource.' + tab, probe, 2).catch(() => null).then(row => {
     if (!node.isConnected || cur.tab !== tab) return;
-    const health = CCFreshness.describe(row?.asOf || row?.updatedAt || row?.updated || row?.lastModifiedDateTime,
+    const health = CCFreshness.describe(row?.asOf || row?.ranAt || row?.updatedAt || row?.updated || row?.lastModifiedDateTime,
       Date.now(), maxHours);
     node.dataset.ccFreshness = health.state;
     node.textContent = label + ' · ' + health.text;

@@ -1541,13 +1541,14 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   }
   var MODE = 'construction'; if(!true) try{ if(/^#service/.test(LOC.hash)) MODE = 'service'; if(/^#review/.test(LOC.hash)) MODE = 'review'; if(/^#permits/.test(LOC.hash)) MODE = 'permits'; }catch(e){}
   function setMode(m){
+    ENV.M.mode = m || MODE;
     if(!m || m === MODE) return; if(!BOARD){ MODE = m; return; } MODE = m;
     if(!true){ try{ LOC.hash = (m === 'service' || m === 'review' || m === 'permits') ? m : ('j' + (CURRENT ? CURRENT.key : '')); }catch(e){} }
     if(m === 'service' || m === 'review' || m === 'permits'){ renderDirectory(); } else { VROOT.getElementById('app').innerHTML = APP0; selectJob(CURRENT ? CURRENT.key : BOARD.jobs[0].key); }
     
   }
   function wireModes(){
-    Array.prototype.forEach.call(VROOT.querySelectorAll('.dept-tab[data-mode]'), function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
+    Array.prototype.forEach.call(VROOT.querySelectorAll('.dept-tab[data-mode]'), function(b){ b.addEventListener('click', function(){ var mode=b.getAttribute('data-mode');if(window.CCHomes18){var homes={construction:['construction','kpis'],service:['service','jobs'],review:['bonus','review'],permits:['permits','permits']};if(homes[mode]){window.OMNI.go(homes[mode][0],homes[mode][1]);return;}}setMode(mode); }); });
   }
   var TABS_JB = [['construction','Construction'],['service','Service'],['review','Review'],['permits','Permits']];
   function announceJb(){
@@ -1675,7 +1676,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
       var b = document.createElement('script'); b.src = 'board-data.js'; b.onload = bootBoard; b.onerror = function(){ showFail('The shared database script (spdb.js) didn’t load, so the live Job Board can’t be read here.'); }; document.head.appendChild(b); return;
     }
     JBT = SP.open('jobboard').transport;
-    loadLive().then(bootBoard, function(e){
+    loadLive().then(function(){bootBoard();setMode(ENV.M.desired || 'construction');}, function(e){
       if(true){ showFail(failMsg(e)); return; }
       var b = document.createElement('script'); b.src = 'board-data.js'; b.onload = function(){ if(window.__BOARD__) bootBoard(); else showFail(failMsg(e)); }; b.onerror = function(){ showFail(failMsg(e)); }; document.head.appendChild(b);
     });

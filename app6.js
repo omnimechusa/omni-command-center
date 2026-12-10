@@ -192,9 +192,9 @@ V.finance_ar = async () => {
       cust) : '<div class="empty">The by-customer list comes from the 5 AM QuickBooks A/R Aging Summary email.</div>') +
     (f && f.ar ? dueTables(f.ar, 'customer', 'Invoices') : '');
 };
-{ const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null, q = null; try { [j, q] = await Promise.all([L.pl().catch(() => null), L.qbo().catch(() => null)]); } catch (_) {}
-  if (q?.source === 'qbo-api' && q.pnl) { const rows = report => { const out=[]; const walk=rs=>{ for (const r of (rs||[])) { const cells=r.ColData || r.Header?.ColData || r.Summary?.ColData || []; if (cells.length) out.push('<tr>'+cells.map((c,i)=>'<td>'+esc(c.value||'')+'</td>').join('')+'</tr>'); walk(r.Rows?.Row); } }; walk(report?.Rows?.Row); return out.join(''); }; const t=report=>'<div class="tblwrap6"><table class="t6">'+rows(report)+'</table></div>'; return '<div class="muted">QuickBooks live API | '+esc(dfmt(q.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div><h2>Month to date</h2>'+t(q.pnl.mtd)+'<h2>Year to date</h2>'+t(q.pnl.ytd)+h; }
-  if (!j || !j.periods) return h;
+{ const pl0 = V.finance_pl; V.finance_pl = async () => { const h = await pl0(); let j = null, q = null, api18=''; try { [j, q] = await Promise.all([L.pl().catch(() => null), L.qbo().catch(() => null)]); } catch (_) {}
+  if (q?.source === 'qbo-api' && q.pnl) { const rows = report => { const out=[]; const walk=rs=>{ for (const r of (rs||[])) { const cells=r.ColData || r.Header?.ColData || r.Summary?.ColData || []; if (cells.length) out.push('<tr>'+cells.map((c,i)=>'<td>'+esc(c.value||'')+'</td>').join('')+'</tr>'); walk(r.Rows?.Row); } }; walk(report?.Rows?.Row); return out.join(''); }; const t=report=>'<div class="tblwrap6"><table class="t6">'+rows(report)+'</table></div>'; api18='<div class="muted">QuickBooks live API | '+esc(dfmt(q.asOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div><h2>Month to date</h2>'+t(q.pnl.mtd)+'<h2>Year to date</h2>'+t(q.pnl.ytd)+h; }
+  if (!j || !j.periods) return api18||h;
   const P = j.periods, keyOf = r => (r.code ? r.code + ' ' : '') + r.name, tot = r => r && r.amounts ? +r.amounts.Total || 0 : null;
   const map = k => Object.fromEntries((P[k]?.rows || []).map(r => [r.section + '|' + keyOf(r), tot(r)]));
   const M = map('mtd'), Lm = map('lm'), Y = map('ytd'); const keys = [...new Set([...Object.keys(Y), ...Object.keys(Lm), ...Object.keys(M)])];
@@ -203,7 +203,7 @@ V.finance_ar = async () => {
     const sum = o => ks.reduce((s, k) => s + (o[k] || 0), 0);
     return '<tr class="sec6"><td colspan="4">' + esc(sec) + '</td></tr>' + ks.map(k => '<tr><td>' + esc(k.split('|')[1]) + '</td><td>' + m$(M[k] || 0) + '</td><td>' + m$(Lm[k] || 0) + '</td><td>' + m$(Y[k] || 0) + '</td></tr>').join('') +
       '<tr class="sum6"><td>Total ' + esc(sec) + '</td><td>' + m$(sum(M)) + '</td><td>' + m$(sum(Lm)) + '</td><td>' + m$(sum(Y)) + '</td></tr>'; }).join('');
-  return h + '<h2>Every line<small>' + esc(P.mtd?.dateRange || 'this month') + ' · last month · year to date</small></h2><div class="tblwrap6"><table class="t6"><thead><tr><th>Account</th><th>This month</th><th>Last month</th><th>YTD</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  return (api18||h) + '<h2>Every line<small>' + esc(P.mtd?.dateRange || 'this month') + ' · last month · year to date</small></h2><div class="tblwrap6"><table class="t6"><thead><tr><th>Account</th><th>This month</th><th>Last month</th><th>YTD</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }; }
 { const cash0 = V.finance_cash; V.finance_cash = async () => { const h = await cash0(); try { const [q, ar] = await Promise.all([L.qbo().catch(() => null), arTotal1204()]);
     const bank = await bankCash(q || {}); const arT = Number.isFinite(ar?.total) ? ar.total : q?.ar?.total, apT = q?.ap?.total;

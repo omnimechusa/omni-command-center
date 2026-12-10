@@ -41,8 +41,8 @@ const kpi = (v, l, cls = '') => {
 };
 const err = e => `<div class="err">${esc(e && e.message || e)}</div>`;
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('omni.' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
-  set(k, v) { try { localStorage.setItem('omni.' + k, JSON.stringify(v)); } catch (_) {} }
+  get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
 };
 function toast(msg) { const d = document.createElement('div'); d.className = 'card good'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; window.CCPresentation?.present(); }
@@ -53,7 +53,7 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = t
 let pca = null, account = null;
 function clientId() { return C.clientId || store.get('clientId', ''); }
 async function initAuth() {
-  if (DEMO) return true;
+  if (DEMO) { CCProfiles.set({...CCProfiles.roles.owner,role:'owner',name:'Tom',email:'tcm@omnimechusa.com',todoList:C.todoMain},'tcm@omnimechusa.com'); return true; }
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
     auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: location.origin + location.pathname},
@@ -63,6 +63,13 @@ async function initAuth() {
   const r = await pca.handleRedirectPromise().catch(() => null);
   account = (r && r.account) || pca.getAllAccounts()[0] || null;
   if (account) pca.setActiveAccount(account);
+  if (account) {
+    CCProfiles.set(null,account.username);
+    try { const profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); CCProfiles.set(profile,account.username); }
+    catch (_) { CCProfiles.set(null,account.username); }
+    Object.keys(mem).forEach(key=>delete mem[key]);
+    if(CCProfiles.profile?.todoList)C.todoMain=CCProfiles.profile.todoList;
+  }
   return true;
 }
 async function token() {
@@ -72,8 +79,11 @@ async function token() {
 
 /* ---------------- graph ---------------- */
 async function g(path, opt = {}) {
+  const identity=CCProfiles.epoch;
+  CCProfiles.assertRead(path,opt);
   if (DEMO) return window.MOCK.graph(path, opt);
   const h = Object.assign({Authorization: 'Bearer ' + await token()}, opt.headers || {});
+  CCProfiles.stable(identity);
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
   for (let i = 0; i < 3; i++) {
@@ -82,28 +92,32 @@ async function g(path, opt = {}) {
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
   if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw new Error('Microsoft 365: ' + m); }
+  CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
   const ct = r.headers.get('content-type') || '';
-  return ct.includes('json') ? r.json() : r.text();
+  const value=ct.includes('json') ? await r.json() : await r.text();
+  CCProfiles.stable(identity);CCProfiles.learn(path,value);
+  return value;
 }
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
 const spItem = p => `/drives/${C.driveId}/root:/${enc(p)}:`;
-async function spText(p, cache) { const r = await g(spItem(p) + '/content', {raw: true, cache}); return DEMO ? r : r.text(); }
-async function spBuf(p) { const r = await g(spItem(p) + '/content', {raw: true}); return DEMO ? r : r.arrayBuffer(); }
+async function spText(p, cache) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true, cache}); return CCProfiles.projectText(p,CCProfiles.stable(identity,DEMO ? r : await r.text())); }
+async function spBuf(p) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true}); return CCProfiles.stable(identity,DEMO ? r : await r.arrayBuffer()); }
 function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.parse(t.replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\\n' : c === '\t' ? '\\t' : ' ')); } }
 async function spJSON(p, cache) { return safeJSON(await spText(p, cache)); }
-const board = f => C.paths.boards + '/' + f;
+const board = f => C.paths.boards + '/' + CCProfiles.scoped(f);
 
 /* cache: memory for this session, last good copy kept for offline */
 const mem = {}, routeReads1204 = new Map();
 let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
+  const identity=CCProfiles.epoch;
   activeReads1204?.add(key);
   const m = mem[key];
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
-  try { const v = await fn(); mem[key] = {v, t: Date.now(), maxAgeMin}; store.set('c.' + key, {v, t: Date.now(), maxAgeMin}); return v; }
-  catch (e) { const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); mem[key] = old; return old.v; } throw e; }
+  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; store.set('c.' + key, {v, t: Date.now(), maxAgeMin}); return v; }
+  catch (e) { CCProfiles.stable(identity);const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); mem[key] = old; return old.v; } throw e; }
 }
 
 /* ---------------- loaders ---------------- */
@@ -296,6 +310,7 @@ function scheduleRouteRefresh12(key, reads) {
   },delay);
 }
 async function render() {
+  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p></div>'; return; }
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -628,6 +643,8 @@ async function writeToken() {
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
 async function rpcOp(op, a) {
+  if(a.path)CCProfiles.assertRead(ROOT+'/'+a.path,{method:op==='write'?'PUT':'GET'});
+  if(a.uri)CCProfiles.assertRead(a.uri);
   if (op === 'read') { try { return await spText(ROOT + '/' + a.path); } catch (e) { if (/404|itemNotFound/i.test(e.message)) return null; throw e; } }
   if (op === 'list') { try { const r = await g(spItem(ROOT + (a.path ? '/' + a.path : '')) + '/children?$top=999&$select=name,id,size,folder,file');
       return (r.value || []).map(x => ({name: x.name, type: x.folder ? 'folder' : 'file', size: x.size || 0, uri: `file:///${C.driveId}/${x.id}`, id: x.id})); }
@@ -637,7 +654,7 @@ async function rpcOp(op, a) {
     const rest = decodeURIComponent(m[2]); const base = rest.includes('/') ? `/drives/${m[1]}/root:/${enc(rest)}:` : `/drives/${m[1]}/items/${rest}`;
     const it = await g(base + '?$select=name,id,size,folder,file');
     if (it.folder) { const r = await g(base + '/children?$top=999&$select=name,id,size,folder,file'); return (r.value || []).map(listingLine).join('\n'); }
-    const r = await g(base + '/content', {raw: true}); return DEMO ? r : r.text();
+    const r = await g(base + '/content', {raw: true}); return CCProfiles.projectText(rest,DEMO ? r : await r.text());
   }
   if (op === 'write') {
     const tok = await writeToken();
@@ -686,12 +703,13 @@ V.marketing_standout = async () => {
 };
 
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
-const MAIL_SCOPES = ['Mail.ReadWrite', 'Mail.Send'];
+const MAIL_SCOPES = ['Mail.ReadWrite'];
 async function scopedToken(scopes, what) {
   try { return (await pca.acquireTokenSilent({scopes, account})).accessToken; }
   catch (e) { throw new Error(what + ' needs one more Microsoft approval. Ask your Microsoft admin to approve it, then try again.'); }
 }
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
+  CCProfiles.assertRead(path,{method:opt?.method||'POST'});
   if (DEMO) return {};
   const tok = await scopedToken(scopes, what); const h = {Authorization: 'Bearer ' + tok};
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';

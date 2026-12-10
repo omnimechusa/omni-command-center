@@ -121,7 +121,11 @@ def main(args):
             project = next(iter(rest), "") or (prev[2] if prev else "")
             personal = project == "Personal Command" or PERSONAL.search(name) or prev[5:6] == ["personal"]
             project = project or ("Personal Command" if personal else "")
-            add(when, [chat_id, name, project, when.isoformat(), label, "personal" if personal else ""], {label})
+            exchange = next((x for x in rest[1:] if isinstance(x, dict)), None)
+            exchange = exchange or (prev[7] if len(prev) > 7 and isinstance(prev[7], dict) else {})
+            exchange = {"human": exchange.get("human") or exchange.get("lastHuman") or "",
+                        "assistant": exchange.get("assistant") or exchange.get("lastAssistant") or ""}
+            add(when, [chat_id, name, project, when.isoformat(), label, "personal" if personal else "", exchange], {label})
     if not dates:
         print("No seat exports yet. Existing aggregate preserved.")
         return
@@ -130,8 +134,8 @@ def main(args):
             continue
         when = utc(row[3], now)
         if when and now - timedelta(days=14) < when <= now:
-            add(when, (row + [""])[:6], {row[4]})
-    rows = [row + [sorted(seats)] for _, row, seats in sorted(by_title.values(), key=lambda e: e[0], reverse=True)[:250]]
+            add(when, (row + [""])[:6] + [row[7] if len(row)>7 else {}], {row[4]})
+    rows = [row[:6] + [sorted(seats), row[6] if len(row)>6 else {}] for _, row, seats in sorted(by_title.values(), key=lambda e: e[0], reverse=True)[:250]]
     save(directory / "chats.json", rows)
     save(directory / "chats-meta.json", {"updated": max(dates.values()), "seatUpdatedAt": dates,
          "chats": len(rows), "seats": dict(Counter(seat for row in rows for seat in row[6])),

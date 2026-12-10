@@ -2,14 +2,14 @@
    A view = cc/<name>/view.html + view.css + view.js, all owned and edited here. It draws inside its own root (so its styles
    can't leak), is kept alive across renders, and reads the shared SharePoint database (SPDB / CC.ccDirect). */
 (function(){
-const VER="58",DEF={},LIVE={},LOADING={};
+const VER="50",DEF={},LIVE={},LOADING={};
 const get=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+"?v="+VER);x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
 const script=p=>LOADING[p]||(LOADING[p]=new Promise(res=>{const s=document.createElement("script");s.src=p+"?v="+VER;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)}));
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function open(u){if(!/^(https?:|mailto:|tel:)/i.test(u))return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),0)}
 async function attach(slot){
  const name=slot.dataset.view,tab=slot.dataset.tab||"";let M=LIVE[name];
- if(M){slot.replaceWith(M.host);setTimeout(()=>M.go(tab),0);return}
+ if(M){M.desired=tab;slot.replaceWith(M.host);setTimeout(()=>M.go(M.desired),0);return}
  let opt={};try{opt=JSON.parse(slot.dataset.opt||"{}")}catch(e){}
  const host=document.createElement("div");host.className="ccpage cc";host.setAttribute("data-theme","dark");host.setAttribute("data-ccview",name);slot.replaceWith(host);
  const root=host.attachShadow({mode:"open"});
@@ -28,8 +28,9 @@ async function attach(slot){
  if(opt.dash)ENV.dash=window.CCDash.make(root,opt.dash,()=>window.CC);
  try{DEF[name](ENV)}catch(e){console.error("view",name,e);const p=document.createElement("p");p.style.cssText="color:#ff5c5c;font:13px Inter,system-ui";p.textContent="This view hit an error: "+e.message;root.appendChild(p)}
  if(ENV.dash)ENV.dash.start();
- setTimeout(()=>M.go(tab),400);setTimeout(()=>M.go(tab),2500)}
+ M.desired=tab;setTimeout(()=>M.go(M.desired),400);setTimeout(()=>M.go(M.desired),2500)}
 window.CCV={ver:VER,define(n,f){DEF[n]=f},live:n=>LIVE[n],open,
+ reset(){for(const key of Object.keys(LIVE)){LIVE[key].host.remove();delete LIVE[key];}},
  slot(name,tab,opt){return `<div class="ccview" data-view="${esc(name)}" data-tab="${esc(tab||"")}" data-opt="${esc(JSON.stringify(opt||{}))}"></div>`},
  go(name,tab){const M=LIVE[name];if(M&&M.host.isConnected){M.go(tab);return true}return false},
  call(name,fn,...a){const M=LIVE[name];if(M&&typeof M[fn]=="function"){try{return M[fn](...a)}catch(e){console.warn(e)}}return false}};

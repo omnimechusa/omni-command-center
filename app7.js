@@ -13,9 +13,9 @@ wRows = function (cols, rows) {
   return `<section data-wrap-table11><div class="toolbar"><input data-wrap-filter11 placeholder="Filter this section" aria-label="Filter wrap-up rows"><span class="muted">${rows.length} rows</span></div>` +
     `<div class="acts">${cols.map((column, index) => `<button class="btn" data-x="wrapSort11" data-table="${esc(key)}" data-column="${index}">${esc(column)}${index === state.column ? state.descending ? ' ▼' : ' ▲' : ''}</button>`).join('')}</div>` +
     '<div data-wrap-rows11>' + ordered.map(row => {
-      const links = row.flatMap(cell => cell.links || []).filter(link => /^https?:\/\//i.test(link.h));
+      const links = row.flatMap(cell => cell.links || []).filter(link => link.h);
       return '<div data-wrap-row11>' + wrapRowsNative11(cols, [row]) +
-        (links.length ? '<div class="acts">' + links.map(link => `<a class="btn" href="${esc(link.h)}" target="_blank" rel="noopener noreferrer">${esc(link.t || 'Open source')}</a>`).join('') + '</div>' : '') + '</div>';
+        (links.length ? '<div class="acts">' + links.map(link => /^https?:\/\//i.test(link.h)?`<a class="btn" href="${esc(link.h)}" target="_blank" rel="noopener noreferrer">${esc(link.t || 'Open source')}</a>`:`<button class="btn" data-x="wrapSource18" data-source-href18="${esc(link.h)}">${esc(link.t || 'Source')} · source pending</button>`).join('') + '</div>' : '') + '</div>';
     }).join('') + '</div></section>';
 };
 X.wrapSort11 = ({column, table}) => {
