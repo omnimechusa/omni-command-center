@@ -48,8 +48,8 @@ const out=path.join(os.homedir(),'Omni Mechanical Inc','OmniMech - Documents','O
         assert.equal(decisions.keys[aggregate.decisionKey].status,'ok');
         assert(!decisions.keys[aggregate.key],'Split card must write the unchanged parent decision key');
       }
-      await page.evaluate(()=>{account={username:'engineering@omnimechusa.com'};});
-      assert(await page.evaluate(()=>['construction','service'].every(s=>!DYN[s]().some(t=>['spflags','sprecs'].includes(t[0])))));
+      await page.evaluate(()=>{account={username:'engineering@omnimechusa.com'};CCProfiles.set({...CCProfiles.roles.service,role:'service',email:account.username},account.username);});
+      assert(await page.evaluate(()=>['construction','service'].every(s=>!subsOf(s).some(t=>['spflags','sprecs','spend'].includes(t[0])))));
       assert.deepEqual(errors,[]);results.push({surface:'app',width,counts,sharedDecision:true,sharedRecommendation:true,engineeringDenied:true});await page.close();
     }
     const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=await prepare(page,'spend-departments-artifact');

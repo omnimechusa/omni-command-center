@@ -8,7 +8,7 @@ try{for(const width of [390,1440]){
   await page.evaluate(async()=>{await spendBadges();});
   for(const sub of ['spflags','sprecs']){await page.evaluate(async sub=>{cur.tab='construction';cur.sub.construction=sub;await render();},sub);await page.locator('#view .card:visible').first().waitFor();await page.screenshot({path:path.join(out,width+'-'+sub+'.png')});assert(!(await page.locator('#view').innerText()).includes('ReferenceError'));}
   await page.evaluate(async()=>{cur.sub.construction='spflags';await render();});const before=h.events.length;await page.locator('[data-x=spendAction][data-action=ok]').first().click();await page.waitForTimeout(350);await page.locator('[data-x=spendAction][data-action=draft]').first().click();await page.waitForTimeout(350);
-  const history=page.locator('#view > [data-spend-history]');assert.equal(await history.count(),1);assert.equal(await history.evaluate(el=>el.open),false);
+  const history=page.locator('#view [data-spend-history]').first();assert.equal(await history.count(),1);assert.equal(await history.evaluate(el=>el.open),false);
   await history.locator(':scope > summary').click();await history.locator('details > summary').first().click();
   const historyButton=page.locator('[data-x=spendHistory]').first(),rule=await historyButton.getAttribute('data-rule');
   const expected=await page.evaluate(async rule=>OmniSpend.department(await spendLoad(),'Construction').history.filter(row=>row.ruleId===rule).map(row=>row.key),rule);

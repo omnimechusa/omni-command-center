@@ -409,7 +409,7 @@ const tomSignature = CCSignature.loader({
 function revSigHtml() { return tomSignature.current(); }
 
 async function newSignedReply(id, kind, text, scopes = MAIL_SCOPES) {
-  const signature = isTomMailbox() ? await tomSignature.load() : '';
+  const signature = isTomMailbox() ? await tomSignature.load() : await spJSON(board('cc/sig.json')).then(s=>s.html||s.signature||'').catch(()=>'');
   const draft = await gw('/me/messages/' + encodeURIComponent(id) + '/' +
     (kind === 'replyAll' ? 'createReplyAll' : 'createReply'), {body: {}}, scopes, 'Creating Outlook draft');
   if (!draft?.id) throw new Error('Draft was not created');

@@ -2,7 +2,7 @@
 const fs=require('node:fs/promises'), path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),http=require('node:http');
 const {chromium}=require('playwright');
 const {spawnSync}=require('node:child_process');
-const app=path.resolve(__dirname,'..');
+const app=process.env.CC_APP_ROOT||path.resolve(__dirname,'..');
 const synced=path.join(os.homedir(),'Omni Mechanical Inc/OmniMech - Documents');
 const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
@@ -16,7 +16,17 @@ async function photoRegistry(){try{const data=JSON.parse(await fs.readFile(path.
 const safe=(base,p)=>{const full=path.resolve(base,p);if(full!==base&&!full.startsWith(base+path.sep))throw Error('Path escapes test root');return full;};
 const id=p=>{const key=crypto.createHash('sha256').update(p).digest('hex').slice(0,34).toUpperCase();registry.set(key,p);return key;};
 const text=payload=>({content:[{type:'text',text:typeof payload==='string'?payload:JSON.stringify(payload)}],payload});
-async function actual(surface,relative){const temp=safe(path.join(privateDir,surface),relative);try{return await fs.readFile(temp)}catch{}const job=relative.replace(/\/+$/,'').match(/^Accounting\/Tom\/JobBoard\/publish\/([^/]+)\/(.+)$/i);if(job){try{const bytes=await fs.readFile(safe(privateJobboard,job[1]+'/'+job[2]));jobboardReads.push({surface,relative});return bytes;}catch{}}if(!seeds.has(relative))seeds.set(relative,await fs.readFile(safe(synced,relative)));return seeds.get(relative);}
+async function actual(surface,relative){
+ const temp=safe(path.join(privateDir,surface),relative);try{return await fs.readFile(temp)}catch{}
+ const frozen=process.env.CC_FIXTURE_DIR?safe(process.env.CC_FIXTURE_DIR,relative):null;
+ if(frozen){try{return await fs.readFile(frozen)}catch{}}
+ const job=relative.replace(/\/+$/,'').match(/^Accounting\/Tom\/JobBoard\/publish\/([^/]+)\/(.+)$/i);
+ let bytes;
+ if(job){try{bytes=await fs.readFile(safe(privateJobboard,job[1]+'/'+job[2]));jobboardReads.push({surface,relative});}catch{}}
+ if(!bytes){if(!seeds.has(relative))seeds.set(relative,await fs.readFile(safe(synced,relative)));bytes=seeds.get(relative);}
+ if(frozen){await fs.mkdir(path.dirname(frozen),{recursive:true});await fs.writeFile(frozen,bytes);}
+ return bytes;
+}
 async function write(surface,relative,content){
 let changes=null;
 try{let previous;try{previous=JSON.parse((await actual(surface,relative)).toString('utf8'));}catch{previous={};}const next=typeof content==='string'?JSON.parse(content):content;
@@ -74,7 +84,10 @@ async function io(surface,{op,relative,content,tool,args={}}){
  if(op==='todo'){
   const relative=root+'/assistant/todo-snapshot.json';const snapshot=JSON.parse((await actual(surface,relative)).toString('utf8').replace(/^\uFEFF/,''));
   const match=args.p.match(/\/me\/todo\/lists\/(.*?)\/tasks(?:\/(.*?))?(?:\?|$)/);
-  if(!match)return {value:snapshot.lists.map(row=>row.list)};
+  if(!match){
+   if(args.method==='POST'){const body=typeof args.body==='string'?JSON.parse(args.body):args.body;const list={id:'local-list-'+crypto.randomUUID(),...body};snapshot.lists.push({list,tasks:[]});await write(surface,relative,JSON.stringify(snapshot));return list;}
+   return {value:snapshot.lists.map(row=>row.list)};
+  }
   const list=snapshot.lists.find(row=>row.list.id===match[1]);if(!list)throw Error('Task list is absent from the real snapshot');
   if(args.method&&args.method!=='GET'){
    const body=typeof args.body==='string'?JSON.parse(args.body):args.body||{};let task;
@@ -117,6 +130,13 @@ async function io(surface,{op,relative,content,tool,args={}}){
  throw Error('Unknown local operation');
 }
 const bootstrap=()=>{
+ // Action parity deliberately opens collapsed lists; visual/default-state tests
+ // turn this off before DOMContentLoaded and verify the product defaults.
+ window.__parityAutoExpand18=true;
+ document.addEventListener('DOMContentLoaded',()=>new MutationObserver(()=>{
+  if(window.__parityAutoExpand18===false)return;
+  document.querySelectorAll('#view details:not([open])').forEach(d=>{if(!d.closest('[data-spend-history],[data-spend-unassigned],[data-spend-doubtful]'))d.open=true;});
+ }).observe(document.body,{childList:true,subtree:true}));
  const mcp={callTool:async(server,tool,args)=>window.__localIO({op:'mcp',tool,args})};
  window.claude={use:async cap=>cap==='mcp'?mcp:cap==='user'?{id:async()=>({id:'local-parity',name:'Local parity'})}:null};
  window.MOCK={graph:async(p,opt={})=>{

@@ -1,5 +1,6 @@
 ﻿const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const version=fs.readFileSync('sw.js','utf8').match(/omni-cc-v(\d+)/)[1];
+assert(fs.readFileSync('cc/lib/ccv.js','utf8').includes('const VER="'+version+'"'),'Native view asset version must match the shell');
 const handlers={},removed=[],loaded=[];
 const ctx={URL,Set,Promise,Request,Response,self:{registration:{scope:'https://example.invalid/omni-command-center/'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}},caches:{open:async()=>({addAll:async items=>loaded.push(...items)}),keys:async()=>['omni-cc-v'+(Number(version)-1),'omni-cc-v'+version,'unrelated'],delete:async key=>removed.push(key)}};
 vm.runInNewContext(fs.readFileSync('sw.js','utf8'),ctx);let pending;handlers.install({waitUntil:p=>pending=p});

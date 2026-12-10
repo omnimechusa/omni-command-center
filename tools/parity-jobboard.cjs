@@ -12,7 +12,8 @@ try{for(const surface of ['artifact','app'])for(const width of [390,1440]){const
   const writes=h.events.slice(before);if(!writes.some(e=>e.path?.endsWith('/jobboard/updateRequests.json'))||!writes.some(e=>e.path?.endsWith('/cc/inbox.json')))throw Error('Job update did not preserve request and queue it');
   await page.evaluate(()=>CC.requestJobboardUpdate({scope:'all',key:null}));evidence.jobAndAllRequestsQueued=true;
  }
+ evidence.fieldHash=await page.evaluate(()=>{const root=document.querySelector('[data-ccview="jobboard"]').shadowRoot,walker=document.createTreeWalker(root.querySelector('#app'),NodeFilter.SHOW_TEXT),fields=[];let n;while(n=walker.nextNode())if(!n.parentElement.closest('style,script')){const s=n.textContent.replace(/\s+/g,' ').trim();if(s)fields.push(s);}return fields.join('\n');}).then(value=>require('node:crypto').createHash('sha256').update(value).digest('hex'));
  results.push({surface,width,mode,...evidence});await page.locator('[data-ccview="jobboard"]').evaluate(el=>el.scrollIntoView({block:'start'}));await page.waitForTimeout(250);await page.screenshot({path:path.join(h.report,surface+'-'+width+'-jobboard-'+mode+'-verified.png')});
  }await page.close();
-}}finally{await browser.close();h.server.close();await fs.writeFile(path.join(h.report,'jobboard-contract.json'),JSON.stringify(results,null,2));}console.log(JSON.stringify(results));}
+}}finally{await browser.close();h.server.close();await fs.writeFile(path.join(h.report,'jobboard-contract.json'),JSON.stringify(results,null,2));}for(const row of results.filter(r=>r.surface==='app')){const reference=results.find(r=>r.surface==='artifact'&&r.width===row.width&&r.mode===row.mode);require('node:assert/strict').equal(row.fieldHash,reference?.fieldHash,'Artifact rendered-field mismatch: '+row.mode+' '+row.width);}console.log(JSON.stringify(results));}
 main().catch(e=>{console.error(e);process.exitCode=1;h.server.close();});
