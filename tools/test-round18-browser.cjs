@@ -1,4 +1,4 @@
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-18';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-18';
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 async function main(){
  await fs.mkdir(h.report,{recursive:true});await new Promise(r=>h.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+h.server.address().port,browser=await chromium.launch(),results=[];
@@ -34,10 +34,11 @@ async function main(){
   assert.equal(moved.source.status,'completed');assert.equal(moved.target.title,moved.source.title);assert(moved.target.body.content.includes('Keep these details'));assert.equal(moved.target.checklistItems.length,1);assert.equal(moved.target.linkedResources.length,1);assert(!moved.calls.some(x=>x.method==='DELETE'));assert.equal(moved.calls.filter(x=>x.method==='POST'&&x.path.endsWith('/tasks')).length,1);
   await page.evaluate(async()=>{cur.tab='command';cur.sub.command='email';await render();});
   const draft=await page.evaluate(async()=>{
-   const old=gw,calls=[];gw=async(p,o,s,w)=>{if(p.includes('/createReply')){calls.push({path:p,method:o?.method||'POST'});return {id:'r18-draft'};}if(p==='/me/messages/r18-draft'){calls.push({path:p,method:o.method,body:o.body});return {id:'r18-draft'};}return old(p,o,s,w);};
-   try{const key=Object.keys(RQ.cards)[0],card=RQ.cards[key],input=document.querySelector('[data-rqt="'+CSS.escape(key)+'"]');input.value='Round 18 reply draft test.';await X.rqreply({c:key,kind:'reply'});return {calls,kind:card.subject};}finally{gw=old;}
+   const old=gw,oldRpc=rpcOp,calls=[],queued=[];gw=async(p,o,s,w)=>{if(p.includes('/createReply')){calls.push({path:p,method:o?.method||'POST'});return {id:'r18-draft'};}if(p==='/me/messages/r18-draft'){calls.push({path:p,method:o.method,body:o.body});return {id:'r18-draft'};}return old(p,o,s,w);};
+   rpcOp=async(op,a)=>{if(op==='write'&&a.path.startsWith('assistant/mail-actions/'))queued.push(JSON.parse(a.content));return oldRpc(op,a);};
+   try{const key=Object.keys(RQ.cards)[0],card=RQ.cards[key],input=document.querySelector('[data-rqt="'+CSS.escape(key)+'"]');input.value='Round 18 reply draft test.';await X.rqreply({c:key,kind:'reply'});return {calls,queued,kind:card.subject};}finally{gw=old;rpcOp=oldRpc;}
   });
-  assert(draft.calls.some(x=>x.path.includes('/createReply')));assert(!draft.calls.some(x=>/\/send(?:$|\/)/i.test(x.path)));assert(draft.calls.some(x=>String(x.body?.body?.content||'').includes('Round 18 reply draft test.')));
+  if(draft.queued.length){assert.equal(draft.queued.length,1);assert.equal(draft.queued[0].action,'reply-draft');assert(draft.queued[0].bodyHtml.includes('Round 18 reply draft test.'));assert.equal(draft.calls.length,0);}else{assert(draft.calls.some(x=>x.path.includes('/createReply')));assert(draft.calls.some(x=>String(x.body?.body?.content||'').includes('Round 18 reply draft test.')));}assert(!draft.calls.some(x=>/\/send(?:$|\/)/i.test(x.path)));
   const guard=await page.evaluate(async()=>{
    CCProfiles.set({...CCProfiles.roles.service,role:'service',email:'jack@omnimechusa.com',dataScope:{departments:['Service','Maintenance']}},'jack@omnimechusa.com');account={username:'jack@omnimechusa.com'};
    const refused=[];for(const p of ['boards/finance/pl_class.json','assistant/todo-snapshot.json','boards/cc/chats.json','boards/spend/flags.json','boards/people/tcm@omnimechusa.com.json'])try{await spJSON(ROOT+'/'+p);refused.push(false);}catch(_){refused.push(true);}
