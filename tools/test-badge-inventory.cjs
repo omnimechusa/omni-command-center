@@ -12,6 +12,7 @@ const routeBlock=app.match(/const TABS = (\{[\s\S]*?\n\};)/);
 assert(routeBlock,'Could not read app.js route table');
 const tabs=vm.runInNewContext('('+routeBlock[1].replace(/;\s*$/,'')+')');
 tabs.sales=tabs.sales.filter(([key])=>key!=='bidboard');
+tabs.construction.push(['visits','Job/Visit Reports']);
 tabs.construction=tabs.construction.filter(([key])=>key!=='service'&&key!=='review');
 const service=app6.match(/TABS\.service = (\[[\s\S]*?\]);/);
 const bonus=app6.match(/TABS\.bonus = (\[[\s\S]*?\]);/);

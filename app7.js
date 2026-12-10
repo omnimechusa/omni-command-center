@@ -105,42 +105,9 @@ V.finance_log = async () => ccvSlot('qbo', 'log');
 V.construction_permitdesk = async () => `<div id="toolin" data-k="">
   <p id="toolstat" class="s" role="status">Loading Permit Desk…</p>
   <div id="tooltabs" class="seg"></div>
-  <iframe id="toolframe" class="toolin" title="Permit Desk"></iframe>
+  <div id="native-tool"></div>
 </div>`;
 W.construction_permitdesk = () => toolInline('permits');
-
-const existingToolInline11 = toolInline;
-toolInline = async key => {
-  if (key !== 'proposal') return existingToolInline11(key);
-  const frame = document.getElementById('toolframe');
-  const status = document.getElementById('toolstat');
-  if (!frame) return;
-  try {
-    const [shell, permits] = await Promise.all([
-      data('tool.proposal.shell', () => spText(board('cc/apptools/round11/proposal.html')), 15),
-      data('tool.proposal.permits', () => spText(board('cc/apptools/round11/proposal-permits.js')), 5),
-    ]);
-    const marker = '<!-- OMNI_PERMITS_RUNTIME -->';
-    if (!shell.includes(marker)) throw new Error('The Proposal package is missing its permit source marker.');
-    if (!frame.isConnected) return;
-    const escaped = permits.replace(/<\/script/gi, '<\\/script');
-    const toolBridge = `document.addEventListener('click', function(event) {
-      const button = event.target.closest('[data-tool]');
-      const key = button && button.dataset.tool;
-      if (!['hpwh','pipe','plumb','duct','elec','electrical'].includes(key)) return;
-      event.preventDefault(); event.stopImmediatePropagation();
-      parent.postMessage({type:'cc-proposal-tool', key:key === 'electrical' ? 'elec' : key}, location.origin);
-    }, true);`;
-    const html = shell.replace(marker, () => '<script>' + escaped + '\n' + toolBridge + '</script>');
-    const url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
-    frame.addEventListener('load', () => URL.revokeObjectURL(url), {once:true});
-    toolFrame = frame;
-    frame.src = url;
-    if (status) status.textContent = '';
-  } catch (error) {
-    if (status?.isConnected) status.textContent = error.message;
-  }
-};
 
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== toolFrame?.contentWindow || event.data?.type !== 'cc-proposal-tool') return;

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx={toolCatalog:[],TABS:{service:[['field','Field Reports'],['reports','Job reports']],construction:[['field','Field Reports'],['checkins','Daily Check-Ins']]},V:{},W:{},L:{},DYN:{},window:{},toolInline:null};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('app17.js','utf8'),ctx);
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.TABS.service)),[['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]);
+assert(ctx.TABS.construction.some(([k,n])=>k==='visits'&&n==='Job/Visit Reports'));
+const jobs=[{jobId:'j1',jobNumber:'9260395',projectId:'p1',reportIds:['r1']},{jobId:'j2',jobNumber:'9260396',projectId:'p2',reportIds:[]}];
+assert.equal(ctx.reportJob17({id:'r1'}, {jobs}).jobNumber,'9260395');
+assert.equal(ctx.reportJob17({jobId:'j2'}, {jobs}).jobNumber,'9260396');
+assert.equal(ctx.reportJob17({jobNumber:'926039'}, {jobs}),null);
+assert.equal(ctx.reportJob17({projectId:'missing',date:'2026-12-09'}, {jobs}),null);
+assert.equal(ctx.reportJob17({projectId:'p1'}, {jobs:[...jobs,{jobId:'j3',projectId:'p1'}]}),null);
+assert(!ctx.V.service_field);assert(ctx.DYN.construction().some(([k])=>k==='visits'));assert(!ctx.DYN.service().some(([k])=>k==='field'));
+const photo=fs.readFileSync('app5.js','utf8');const start=photo.indexOf('async function fieldDropPhotos1204'),end=photo.indexOf('function fieldMedia1204',start);
+const photoCtx={fieldDropManifests15:new Map(),spJSON:async()=>({photos:[{file:'2026-12-09_9260395_svc_01.jpg'},{file:'2026-12-09_9260396_svc_02.jpg'},{file:'2026-12-08_9260395_svc_03.jpg'}]})};vm.createContext(photoCtx);vm.runInContext(photo.slice(start,end),photoCtx);
+(async()=>{const rows=await photoCtx.fieldDropPhotos1204({id:'r1',job_no:'9260395',date:'2026-12-09'},'service');assert.equal(rows.length,1);assert(rows[0].fullPath.endsWith('2026-12-09_9260395_svc_01.jpg'));assert.equal((await photoCtx.fieldDropPhotos1204({id:'r1',job_no:'unmatched',date:'2026-12-09'},'service')).length,0);console.log('PASS R17: exclusive report routes, exact/unique job join, exact job-number + date photos, no partial or date-only match');})().catch(e=>{console.error(e);process.exitCode=1});

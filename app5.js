@@ -224,11 +224,12 @@ async function syncToolCatalog() {
     if (!Array.isArray(shared) || !shared.length || new Set(shared.map(x => x.id)).size !== shared.length ||
         !shared.every(x => /^[a-z0-9]+$/.test(x.id) && typeof x.name === 'string')) return;
     toolCatalog = shared;
+    for (const [id,name] of [['qr','QR Codes'],['proposal','Proposal']]) if(!toolCatalog.some(t=>t.id===id))toolCatalog.push({id,name,page:'runtime'});
     if (cur.tab === 'tools') paintNav();
   } catch (_) { /* The checked-in catalog is available offline. */ }
 }
 const inlineToolKeys = {elec: 'electrical'};
-V.sales_act=async()=>await salesNeeds1204()+'<h2>Bid Board</h2><div id="toolin" data-k=""><div id="toolstat" class="s"></div><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="Bid Board"></iframe></div>';
+V.sales_act=async()=>await salesNeeds1204()+'<h2>Bid Board</h2><div id="toolin" data-k=""><div id="toolstat" class="s"></div><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>';
 W.sales_act=()=>toolInline('proposal');
 VD.tools = async id => {
   const tool = toolCatalog.find(item => item.id === id);
@@ -236,34 +237,9 @@ VD.tools = async id => {
   const href = tool.ext || tool.full;
   const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
   return '<div class="kpis">' + kpi(toolCatalog.length, 'Bidding tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
-    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><iframe id="toolframe" class="toolin" title="${esc(tool.name)}"></iframe></div>` : '');
+    (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>` : '');
 };
-W.tools = async () => {
-  const id = sub();
-  const tool = toolCatalog.find(item => item.id === id);
-  if (!tool?.page) return;
-  const frame = document.getElementById('toolframe');
-  const key = id === 'codes' ? 'hpwh' : inlineToolKeys[id] || id;
-  const packagePath = ['duct', 'electrical', 'plumb', 'pipe'].includes(key) ? 'round11/' + key : key;
-  try {
-    const html = await data('tool.' + key, async () => {
-      if (key === 'credits') return spText(board('cc/tools/credits/index.html.txt'));
-      return spText(board('cc/apptools/' + packagePath + '.html'));
-    }, 60);
-    if (!frame?.isConnected) return;
-    toolFrame = frame;
-    if (id === 'codes') frame.addEventListener('load', () => {
-      const tab = [...frame.contentDocument.querySelectorAll('button')].find(b => /codes/i.test(b.textContent));
-      tab?.click();
-    }, {once: true});
-    const url = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
-    frame.addEventListener('load', () => URL.revokeObjectURL(url), {once: true});
-    frame.src = url;
-    document.getElementById('toolstat').textContent = '';
-  } catch (e) {
-    if (frame?.isConnected) document.getElementById('toolstat').textContent = e.message;
-  }
-};
+W.tools = () => mountNative17(sub());
 
 const badgesOld1204=bgBadges;
 let badgeMutationTimer10=0;
