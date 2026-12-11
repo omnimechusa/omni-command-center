@@ -67,7 +67,7 @@ The registered app host is https://omnimechusa.github.io/omni-command-center/ (P
 | Payment mix / Payment Cost Mix / Payment Mix | Payment Mix in navigation, native headings and accessibility labels |
 | Bonus review / area drop-down | Bonus Construction and Service tabs; operating areas retain Review |
 
-An active-label sweep covers navigation, headings, badge descriptions and toasts. Legacy actions bookmarks and external source/API identifiers remain compatibility aliases; they are not active UI names. For Tom, count-capable main tabs are Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; slots include zero. Team boards have Command, Construction, Service, Permits and Bonus counters, with Lucas also Sales/Marketing. Team Finance is informational (Scorecard + Payment Mix), so it has no aggregate slot. Tools and HR have no aggregate slot.
+An active-label sweep covers navigation, headings, badge descriptions and toasts. Legacy actions bookmarks and external source/API identifiers remain compatibility aliases; they are not active UI names. For Tom, count-capable main tabs are Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; slots include real zero values; unknown counts show '?' and are cleared on identity changes. Team boards have Command, Construction, Service, Permits and Bonus counters, with Lucas also Sales/Marketing. Team Finance is informational (Scorecard + Payment Mix), so it has no aggregate slot. Tools and HR have no aggregate slot.
 
 Actionable sub-tabs retain their registry criteria. New count groups include operating Review (pending requests), Time Cards (people with cards), Service Dispatch (today's Service visits), Quotes (awaiting approval), permit flags/inspections/review, and both Bonus areas. Informational tabs such as This week, KPIs, Field Reports, Job/Visit Reports, Metrics, Scorecard, Payment Mix, financial references and tool/HR pages have no empty slot. Feed failure is not proof of a zero count; live acceptance remains required.
 
@@ -75,7 +75,7 @@ Actionable sub-tabs retain their registry criteria. New count groups include ope
 
 REGRESSIONS-21.md contains the before/after navigation/data-view inventory and dropping commits. Examined range: R17 4eaa82f through R18 aeb7729/acc50bb to R19 ee28c97. Retained history shows a condense regression, not a literal revert; older unretained rewrites cannot be ruled out. Lost reachable views were restored or given documented homes.
 
-Both nextRefresh render sites use the helper that requires a next time strictly later than source time, including PST/PDT tests. Job Board uses the observed Monday 16:15 cadence when old metadata is invalid. Permit source explains the next Tuesday shift (first after rebuild: Dec 15). Cache read time is labeled Read. New operating views name their real source instead of the old Construction-wide Permit label. Full feed-by-feed cadence acceptance is still pending.
+Refresh render sites require the next time to be later than both the source and current clock, including PST/PDT tests. Job Board uses the observed Monday 16:15 cadence when old metadata is invalid. Permit source explains the next Tuesday shift (first after rebuild: Dec 15). Cache read time is labeled Read. New operating views name their real source instead of the old Construction-wide Permit label. Full feed-by-feed cadence acceptance is still pending.
 
 ## Runs/week - planned, not realized by this candidate
 

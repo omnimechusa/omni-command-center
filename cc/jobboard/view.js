@@ -1531,7 +1531,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     var h = '<div class="dir-inner">';
     h += '<div class="dir-top"><div class="dir-brand"><span class="brand-mark"></span><span>Omni Mechanical · Job Board</span></div>';
     h += '<div class="dept-tabs"><button type="button" class="dept-tab'+(MODE==='construction'?' active':'')+'" data-mode="construction">Construction</button><button type="button" class="dept-tab'+(MODE==='service'?' active':'')+'" data-mode="service">Service</button><button type="button" class="dept-tab'+(MODE==='review'?' active':'')+'" data-mode="review">Review</button><button type="button" class="dept-tab'+(MODE==='permits'?' active':'')+'" data-mode="permits">Permits</button></div>';
-    h += '<div class="dir-meta">'+(BOARD.updatedAt?'Refreshed '+fmtDate(BOARD.updatedAt):'')+(BOARD.nextRefresh?' · next refresh '+fmtDate(window.CCSchedule21 ? window.CCSchedule21.nextRefresh(BOARD.updatedAt,BOARD.nextRefresh) : ''):'')+'</div></div>';
+    h += '<div class="dir-meta">'+(BOARD.updatedAt?'Refreshed '+fmtDate(BOARD.updatedAt):'')+(BOARD.nextRefresh?' · next refresh '+fmtDate(window.CCSchedule21 ? window.CCSchedule21.upcoming(BOARD.updatedAt,BOARD.nextRefresh) : ''):'')+'</div></div>';
     if(MODE==='service'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderService(); return; }
     if(MODE==='review'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderReview(); return; }
     if(MODE==='permits'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderPermits(); return; }

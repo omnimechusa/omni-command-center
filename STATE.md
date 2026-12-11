@@ -34,3 +34,5 @@ Candidate branch task/round21-final at C:/OmniAgent/work/round21; companion task
 22:50: public BuildOps investigation closed. Wait for Tom genuine samples and Route A UI export vs Route B dropping unsupported fields; neither route built. Job grids/full time cards with totals proceed degraded. Current margins stay unavailable until QBO department export is published. Private R21-STORE is verified (immutable SQLite/PDF, reviewed handoff, public guards); actual bid attachment/native persistence remain pending.
 
 Draft reviews: command-center PR27 and omni-builds PR1. Branches pushed; Pages main remains v51. Board guard CI is added; backend guard/PC contract CI passed. Do not interpret draft PRs as production release.
+
+2026-12-11 checkpoint: final app branch includes future-clock refresh labels, unknown-count indicators and identity count reset. Draft PR27 (app) and PR1 (backend) are the review packet; full Round21 is still not deployed. Backend local counts are 121 pass/one skip plus 28 PC contracts; six degraded views passed desktop/mobile. No further BuildOps probes/importers without Tom.

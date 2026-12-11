@@ -21,7 +21,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
    return {field,primary:view.querySelector('[data-list18="primary-fixture"]').open,secondary:view.querySelector('[data-list18="drafts-fixture"]').open};
   });assert.equal(sections.field.chevrons,0);assert.equal(sections.field.article,'ARTICLE');assert(sections.field.body.includes('Preserved body'));assert(sections.primary);assert(!sections.secondary);
   await page.screenshot({path:path.join(h.report,'layout-21-'+width+'.png'),fullPage:true});
-  const teamBadges=await page.evaluate(()=>Object.keys(CCTeams21.people).map(person=>{const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);paintNav();return {person,finance:!!document.querySelector('#tabs [data-tab=finance] .n'),construction:!!document.querySelector('#tabs [data-tab=construction] .n')};}));for(const b of teamBadges){assert.equal(b.finance,false);assert.equal(b.construction,true);}
+  const teamBadges=await page.evaluate(()=>Object.keys(CCTeams21.people).map(person=>{BADGE.command_today=999;const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);paintNav();return {person,command:document.querySelector('#tabs [data-tab=command] .n')?.textContent,finance:!!document.querySelector('#tabs [data-tab=finance] .n'),construction:!!document.querySelector('#tabs [data-tab=construction] .n')};}));for(const b of teamBadges){assert.equal(b.command,'?');assert.equal(b.finance,false);assert.equal(b.construction,true);}
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('PASS R21 browser: desktop sidebar, mobile bottom bar, primary open, secondary closed, single section no chevron, finished cards preserved at both widths');

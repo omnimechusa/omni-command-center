@@ -1,7 +1,7 @@
 /* Round 18: original data, actions and calculations at their new homes. */
 'use strict';
 const old18={...V},wire18={...W},dynamic18={...VD};
-window.CCProfileChanged=()=>{Object.keys(mem).forEach(k=>delete mem[k]);SUNK={};RQ.folders=null;CCProfiles.resetRoute();window.CCV?.reset();window.__BOARD__=null;};
+window.CCProfileChanged=()=>{Object.keys(mem).forEach(k=>delete mem[k]);Object.keys(BADGE).forEach(k=>delete BADGE[k]);SUNK={};RQ.folders=null;CCProfiles.resetRoute();window.CCV?.reset();window.__BOARD__=null;};
 const indexRead18=L.serviceIndex17;
 L.serviceIndex17=async()=>{const value=await indexRead18(),jobs=CCProfiles.filter(value.jobs||[]),ids=new Set(jobs.map(j=>j.jobId));return {...value,jobs,reports:(value.reports||[]).filter(r=>ids.has(r.jobId))};};
 const leadRead18=L.lead;

@@ -164,3 +164,5 @@ Add-on D supersedes the kit method. Team configurations use this same app; no ar
 
 
 22:50 degraded source contract: dispatch now groups by job while preserving an explicit verified-person flag; original Construction This week content remains below it. Time Cards retains whole cards/jobs and totals rather than dropping rows from other departments. Unsupported time comparisons and unpublished current margins remain unavailable with source dates. The current-week visit export has Service records only; Construction planning remains visible and no visit is invented.
+
+Next-refresh display was also audited relative to the current clock: a value can be later than source time yet already past. All three current render sites now use the upcoming occurrence; the shared helper retains the expected-missed-run explanation separately. Unknown counts display ? and identity switches discard old counters.

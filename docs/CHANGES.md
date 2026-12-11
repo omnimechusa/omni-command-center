@@ -67,3 +67,5 @@ Added source-based regression inventory, primary-open native UI repairs, shared 
 Added push/PR Board guards workflow (no cron, no Claude) so next-refresh, naming/catalog, team scope and existing board contracts are exercised in CI as well as locally.
 
 Main badge availability now follows the person's actual counter source: team Finance (Scorecard/Payment Mix only) has no misleading aggregate zero bubble. Browser checks cover all four identities at desktop/mobile, and the portable role guard covers this policy in CI.
+
+2026-12-11 checkpoint: unknown badge counts show ? rather than a fabricated zero; identity changes clear old counts and late old-identity badge refreshes are discarded. Job Board next-refresh labels now select a future occurrence relative to both source time and the current clock, with a regression guard.

@@ -52,7 +52,7 @@ V.marketing_site=async()=>{
 V.construction_kpis=async()=>{
  const {B,jobs}=await cJobs();
  const groups=[['Construction, all jobs',jobs],['Commercial construction',jobs.filter(j=>/commercial/i.test(j.dept))],['Residential construction',jobs.filter(j=>/residential/i.test(j.dept))]];
- return '<p class="muted">Job Board data '+esc(B.updatedAt||'unknown')+' · next refresh '+esc(CCSchedule21.nextRefresh(B.updatedAt,B.nextRefresh)||'unknown')+'</p>'+groups.map(([title,list])=>'<section class="kpi-group21"><h2>'+esc(title)+'</h2>'+cTiles(cDept(list),'Summary')+(list.length?jobRows18(list):'<p>No jobs in this group in the current source.</p>')+'</section>').join('')+'<section><h2>Full job KPI board</h2>'+nativeSlot18('jobboard','construction')+'</section>';
+ return '<p class="muted">Job Board data '+esc(B.updatedAt||'unknown')+' · next refresh '+esc(CCSchedule21.upcoming(B.updatedAt,B.nextRefresh)||'unknown')+'</p>'+groups.map(([title,list])=>'<section class="kpi-group21"><h2>'+esc(title)+'</h2>'+cTiles(cDept(list),'Summary')+(list.length?jobRows18(list):'<p>No jobs in this group in the current source.</p>')+'</section>').join('')+'<section><h2>Full job KPI board</h2>'+nativeSlot18('jobboard','construction')+'</section>';
 };
 // B1: render every wrap-up section; the old regex projection stranded sections.
 V.construction_week=async()=>{
@@ -100,7 +100,7 @@ paintNav=function(){
   for(const b of document.querySelectorAll('#sub [data-s]')){
     const route=cur.tab+'_'+b.dataset.s,criterion=badgeRoutes21[route];
     b.querySelectorAll('.n').forEach(n=>n.remove());
-    if(criterion){const n=document.createElement('span');n.className='n';n.textContent=String(BADGE[route]??(route==='construction_todo'?BADGE.wrap_myweek:0)??0);n.title=criterion;b.append(n);}
+    if(criterion){const n=document.createElement('span');n.className='n';n.textContent=CCLayout21.badgeText(BADGE[route]??(route==='construction_todo'?BADGE.wrap_myweek:undefined));n.title=criterion+(n.textContent==='?'?' Count unavailable; check source status.':'');b.append(n);}
   }
   for(const b of document.querySelectorAll('#tabs [data-tab]')){
     if(!b.querySelector('[data-main-label]')){
@@ -111,7 +111,7 @@ paintNav=function(){
     if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     const area=b.dataset.tab,key=area==='command'?'command_today':area+'_act';
     b.querySelectorAll('.n').forEach(n=>n.remove());
-    if(badgeRoutes21[key]&&CCLayout21.mainCount(area,CCProfiles.allowedTab)){const n=document.createElement('span');n.className='n';n.textContent=String(BADGE[key]||0);n.title=badgeRoutes21[key];b.append(n);}
+    if(badgeRoutes21[key]&&CCLayout21.mainCount(area,CCProfiles.allowedTab)){const n=document.createElement('span');n.className='n';n.textContent=CCLayout21.badgeText(BADGE[key]);n.title=badgeRoutes21[key]+(n.textContent==='?'?' Count unavailable; check source status.':'');b.append(n);}
   }
 };
 const catalog21=syncToolCatalog;
@@ -120,7 +120,7 @@ toolCatalog=catalogFinal21(toolCatalog);
 syncToolCatalog=async()=>{await catalog21();toolCatalog=catalogFinal21(toolCatalog);};
 DYN.tools=()=>CCLayout21.visibleTools(toolCatalog).map(t=>[t.id,t.name]);
 const badgeRefresh21=bgBadges;
-bgBadges=async()=>{await badgeRefresh21();
+bgBadges=async()=>{const badgeEpoch21=CCProfiles.epoch;await badgeRefresh21();if(badgeEpoch21!==CCProfiles.epoch){Object.keys(BADGE).forEach(k=>delete BADGE[k]);paintNav();return;}
  if(CCProfiles.allowedTab('permits'))try{const {permits,insp}=await cPermits();BADGE.permits_act=BADGE.permits_permits=permits.filter(p=>p.open&&p.flags.length).length;BADGE.permits_insp=insp.filter(i=>/required|scheduled/.test(i.status||'')).length;BADGE.permits_review=permits.filter(p=>/review|correction|resubmi/i.test([p.portalStatus,p.stage,p.lastChangeNote].join(' '))).length;}catch(e){toast('Permit badge source unavailable: '+e.message);}
  if(CCProfiles.allowedTab('service'))try{BADGE.service_quotes=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/quotes.json')).map(q=>({...q,department:'Service'}))).filter(q=>!q.approvedDate&&!/approved|declined/i.test(q.status||'')).length;}catch(e){toast('Quote badge source unavailable: '+e.message);}
  if(CCProfiles.allowedTab('bonus'))try{await window.CCExceptionRequests21();}catch(e){document.body.dataset.exceptionFeed21='unavailable';}
