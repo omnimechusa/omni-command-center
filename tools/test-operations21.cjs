@@ -6,4 +6,6 @@ const matrix=ops.matrix(visits,'Service');assert.equal(matrix.length,2);assert.e
 assert.equal(ops.timecards({people:[{cards:[{rows:[{department:'Commercial Service'},{department:null},{department:'Commercial Construction'}]}]}]},'Service')[0].cards[0].rows.length,3);
 console.log('PASS C: weighted metrics, missing-period safety, people/day placement, unassigned retention and timecard scope');
 
-const jobs=ops.dispatchMatrix({visits:[...visits.visits.map(v=>({...v,job_id:'job-one',job_number:'9260001',property:'Sample site'}))]},'Service');assert.equal(jobs.length,1);assert.equal(jobs[0].days['2026-12-10'].length,2);assert.equal(ops.dispatchMatrix({...visits,person_layout_ready:true},'Service').length,2);
+const jobs=ops.dispatchMatrix({visits:[...visits.visits.map(v=>({...v,job_id:'job-one',job_number:'9260001',property:'Sample site'}))]},'Service','job');assert.equal(jobs.length,1);assert.equal(jobs[0].days['2026-12-10'].length,2);assert.equal(ops.dispatchMatrix({...visits,person_layout_ready:true},'Service').length,2);
+
+assert.equal(ops.dispatchMatrix(visits,'Service').length,2); // Person layout is the default, even before source verification.

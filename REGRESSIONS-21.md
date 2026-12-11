@@ -8,7 +8,7 @@ Service Reports (`app18.js:V.service_reports`) combines service Job/Visit Report
 
 The existing timecard exports contain work date, employee code/name, duration, action start/end, approval status, tech action and project number. They contain no original-versus-edited audit trail and no per-person scheduled hours. Those fields must say unavailable; elapsed timestamps are not proof that a row was clocked rather than edited. The source currently has eight saved weekly exports, newest received November 19. A last-10 selector must show only the history actually present.
 
-The existing visit feed contains 1,113 visits; 1,101 have no assignment fields and the twelve enriched visits report assignment unknown. A person/day grid must retain an explicit unknown-assignment lane rather than invent technicians from report authors or audit users. Existing job/index data supplies job/report joins where exact identifiers match. No additional BuildOps pull is authorized by these views.
+The existing visit feed contains 1,113 visits; 1,101 have no assignment fields and the twelve enriched visits report assignment unknown. A person/day grid must retain an explicit unknown-assignment lane rather than invent technicians from report authors or audit users. Existing job/index data supplies job/report joins where exact identifiers match. Tom 23:05 authorizes verified UI-source fields in the existing hourly Maintenance pull; no new scheduled Claude run is allowed.
 
 Status: candidate branch; restoration and browser verification remain in progress. This is a source inventory, not a claim of deployment.
 
@@ -166,3 +166,5 @@ Add-on D supersedes the kit method. Team configurations use this same app; no ar
 22:50 degraded source contract: dispatch now groups by job while preserving an explicit verified-person flag; original Construction This week content remains below it. Time Cards retains whole cards/jobs and totals rather than dropping rows from other departments. Unsupported time comparisons and unpublished current margins remain unavailable with source dates. The current-week visit export has Service records only; Construction planning remains visible and no visit is invented.
 
 Next-refresh display was also audited relative to the current clock: a value can be later than source time yet already past. All three current render sites now use the upcoming occurrence; the shared helper retains the expected-missed-run explanation separately. Unknown counts display ? and identity switches discard old counters.
+
+23:05 supersedes the 22:50 fallback: person rows restored as the default; Sunday?Saturday Pacific week boundaries tested. Real verification examples supplied outside git. Assignments and clocked/allocated comparison remain visibly unavailable pending actual UI response verification, not deemed absent from BuildOps. Preserve the source variance flag; editor identity/time is a separate optional Audit detail.

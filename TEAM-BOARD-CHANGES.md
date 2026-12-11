@@ -28,3 +28,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 | 2026-12-10 | Canonical core/report bundle regenerated with engine version and complete PDF input tables | shared loadcalc/core.js.txt from omni-builds | Nine native tool checks passed; server persistence remains private preview |
 
 | 2026-12-10 | Aggregate badges respect configured counter sources; team Finance is informational | layout21.js, app21.js | Four-identity desktop/mobile checks and role-policy guard passed |
+
+| 2026-12-10 23:05 | Person dispatch restored; Sunday?Saturday Pacific week; unknown assignments explicitly unavailable pending UI-source proof | app21c.js, operations21.js, board_views.py | Supersedes the by-job fallback; no new schedule or production deployment |

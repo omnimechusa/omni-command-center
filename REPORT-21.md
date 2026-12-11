@@ -11,9 +11,9 @@
 - One shared native tool shell removes tool-owned CSS/frames, nested cards and iframes. Nine real tool pages pass mounting checks. Proposal, proposal catalog and quote request engine are removed from active navigation/catalog/payloads; old pages are deletion candidates. boards/proposal/catalog.json remains DATA. Every person gets every surviving tool.
 - One canonical packages/incentives serves Rebates and load-calc next steps. Server-only optional DSIRE_API_KEY; no key in browser code or purchased subscription. Missing key uses maintained federal/state/utility/grant sources and labels utility coverage partial. Census lookup, address cache, search/sort and conditional equipment/utility recommendations are implemented; no guaranteed total is invented. Deprecated NREL DSIRE is not used.
 
-## Dispatch, Time Cards and Metrics - Tom's 22:50 degraded scope
+## Dispatch, Time Cards and Metrics - Tom's 23:05 correction
 
-Both week grids now put JOBS down the left and days across the top. Cards retain source times, job numbers and available job/site labels. Service Today appears above its week grid. Existing Construction This week content stays below its grid. The person layout remains implemented behind person_layout_ready; it is selected only when an upstream verified assignment source is available.
+Both week grids use PEOPLE down the left and days across the top, with a Sunday?Saturday Pacific week matching BuildOps. The by-job fallback is superseded. Until real Dispatch assignments are verified, the person grid explicitly marks assignments unavailable and retains visits in an unknown-assignment lane. No report author is used as a technician. Service Today stays above the week grid; existing Construction content stays below it.
 
 The current-week visit file contains 26 Service visits and no Construction visit record. This is a feed limit, not proof that no Construction work is scheduled. Existing Construction crew planning remains visible. Report authors are never treated as assigned technicians.
 
@@ -27,14 +27,9 @@ One local-file projection publishes four shared display files. Its candidate hoo
 
 Read the installed maint/pull.py and service/jobs-index.py first. Maintenance already preserves raw visits. Live public visit list/detail responses had no assignee field. GET /v1/reports/timesheets returned 769 entries across 90 days, all overrides null, with no edit actor/time or per-person scheduled duration. That API report is not the UI timesheet export used by the quarterly bonus process. These results do not prove that nobody edited time.
 
-**Investigation is closed.** No more endpoint probing. The prior wider Maintenance candidate is marked SUPERSEDED-DO-NOT-INSTALL. buildops_fields.py now refuses further probes and is not scheduled.
+Tom's 23:05 UI inspection confirms that dispatch assignments and raw-clocked/allocated pairs exist on separate UI sources. Real verification examples have now been supplied (kept outside git). The previous stop-investigation and by-job instructions are superseded. Trace the actual Dispatch and employee/week Timesheets requests; do not keep probing visit payloads. Preserve BuildOps' own variance flag, without computing a substitute threshold. A variance is not proof of who edited an entry. Join scheduled windows and allocated hours by verified employee/visit/job identifiers; do not guess dates or ambiguous joins. Only editor name/time may remain unavailable if Audit does not expose them. Add verified fields to the existing hourly Maintenance pull, with no new scheduled Claude run.
 
-Tom supplies the real visit (job/date/technician) and known manual edit (employee/date/before-after if available), and chooses:
-
-- **Route A:** one real pay-period timesheet UI export and Dispatch export/report dropped in Claude outputs/codex. Inspect the actual columns before implementing an importer.
-- **Route B:** if the real export also has no edit history, state that the comparison cannot be automated as specified and drop that unsupported column.
-
-Neither route is built before Tom chooses. Synthetic fixtures verify software behavior only; they are not verification samples. These optional enhancements do not block the degraded views above.
+**Access gap:** this Codex session exposes no browser control/node_repl tool, and running Chrome has no remote debugging port. No live Chrome profile was opened or copied. Requested a secret-free export of actual Dispatch, Timesheets and optional Audit requests/responses from the Claude session that can access Chrome. URL/query/body/response are needed, never cookies or Authorization headers. The public-report probe CLI still refuses because it cannot supply these UI fields. No UI endpoint or response mapping has been invented. Comparison fields stay explicitly unavailable until real response verification passes.
 
 ## Existing QuickBooks exporter extension
 
