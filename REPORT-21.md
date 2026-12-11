@@ -95,7 +95,7 @@ One PC projection module in **omni-builds/tools/pc21/board_views.py**, included 
 
 Billing efficiency uses billed hours / field hours, weighted across departments; gross margin uses Finance Income minus Cost of Goods Sold and the matching Income denominator. Exact job/day/author matches provide timecard visit-report links; unmatched rows retain the original workbook link.
 
-Verification: seven affected routes passed real-source browser checks at desktop and 390px mobile with no route errors or page overflow. Unit guards cover weighted metrics, missing periods, explicit assignees, timecard scope, and strict D1 identity matching. PC suite: 13 tests passed. Shared board suite passed; existing four browser suites passed. Source labels on the new pages now name their actual backing feed instead of the former main-tab Permit label.
+Verification: all 71 current navigation routes passed the real-source desktop audit with zero defects; seven affected routes also passed at 390px mobile with no route errors or page overflow. Unit guards cover weighted metrics, missing periods, explicit assignees, timecard scope, and strict D1 identity matching. PC suite: 13 tests passed. Shared board suite passed; existing four browser suites passed. Source labels on the new pages now name their actual backing feed instead of the former main-tab Permit label.
 
 **Systems decision resolved:** Tuesday Evening with gate/systems.json; site Chrome and Manual watch remain M/W/F. Existing Systems gate production must move before the evening shift so the two-hour freshness rule remains useful; this is a rollout edit, not a new gate. Sunday Pricer remains inside Evening only. **No new scheduled Claude run was added.**
 
