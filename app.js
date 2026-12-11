@@ -65,7 +65,7 @@ async function initAuth() {
   if (account) pca.setActiveAccount(account);
   if (account) {
     CCProfiles.set(null,account.username);
-    try { const profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); CCProfiles.set(profile,account.username); }
+    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); CCProfiles.set(profile,account.username); }
     catch (_) { CCProfiles.set(null,account.username); }
     Object.keys(mem).forEach(key=>delete mem[key]);
     if(CCProfiles.profile?.todoList)C.todoMain=CCProfiles.profile.todoList;
@@ -275,7 +275,7 @@ const TABS = {
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
   service: [['leadtime', 'Lead Times']],
   sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['bidboard', 'Bid Board']],
-  finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
+  finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment Mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
   tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['credits', 'Energy Credits'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
   marketing: [['act', 'Needs you'], ['content', 'Content queue'], ['site', 'Site health'], ['leads', 'Leads'], ['reviews', 'Review emails'], ['ideas', 'Ideas'], ['systems', 'Systems'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms']]
 };
@@ -347,8 +347,8 @@ function showRouteFreshness(key, reads) {
   const stale = items.some(([,m]) => m.v?.__stale || (Number.isFinite(m.maxAgeMin) && Date.now()-m.t > m.maxAgeMin*60000));
   const line = document.createElement('div'); line.className = 'cc-route-asof'+(stale?' is-stale':'');
   line.setAttribute('role','status');
-  line.innerHTML = (stale?'<b class="cc-stale-tag">STALE</b> · ':'')+'As of '+esc(new Date(latest).toLocaleString())+
-    (items.length?' · '+items.length+' source'+(items.length===1?'':'s'):' · source checked now')+
+  line.innerHTML = (stale?'<b class="cc-stale-tag">STALE</b> · ':'')+'Read '+esc(new Date(latest).toLocaleString())+
+    (items.length?' · '+items.length+' source'+(items.length===1?'':'s')+' read; feed timestamps shown separately':' · source checked now')+
     (items.length||direct.length?'<details><summary>Sources and refresh cadence</summary><ul>'+items.map(([name,m])=>'<li>'+esc(name.replace(/[._-]+/g,' '))+' · '+esc(new Date(m.t).toLocaleString())+' · refresh every '+esc(String(m.maxAgeMin))+' min'+(m.v?.__stale?' · <b>offline copy</b>':'')+'</li>').join('')+direct.map(name=>'<li>'+esc(name)+' · checked during this view · refresh every 2 min while open</li>').join('')+'</ul></details>':'');
   const old=view.querySelector('.cc-route-asof'); if(old)old.remove(); view.prepend(line);
 }
@@ -643,6 +643,7 @@ async function writeToken() {
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
 async function rpcOp(op, a) {
+  if(!CCProfiles.owner()&&!['read','list','readUri','write'].includes(op))throw Error('Team boards cannot copy, move or delete shared data.');
   if(a.path)CCProfiles.assertRead(ROOT+'/'+a.path,{method:op==='write'?'PUT':'GET'});
   if(a.uri)CCProfiles.assertRead(a.uri);
   if (op === 'read') { try { return await spText(ROOT + '/' + a.path); } catch (e) { if (/404|itemNotFound/i.test(e.message)) return null; throw e; } }
@@ -803,7 +804,7 @@ V.command_systems = async () => {
 };
 const DASHES = {
   'Construction': [['Job Board', 'UREWSNqroZwEJbZ3bQengX', 'Weekly job board, KPIs, Review tab'], ['Omni Lead-Time Log (old doc)', '9byfp1ihp7yxbHtoYkZuTm', 'Frozen 10/9; live log is Construction > Lead Times'], ['The Monroe Hub', 'GvQsbD6iJ3iuJ6SdHvNZBY', 'Monroe job hub'], ['Construction Wrap-Up (page)', 'AqGuDhSzWcWfodSUXTNTSh', 'Older wrap-up page']],
-  'Sales & Bidding': [['Proposal Engine', '1KjFibJnA9wChDTxSX54yH', 'Bid board, CRM queue, filing, catalog, rebates'], ['Plumbing Pricer', 'F2yNKJeEM4fGZTYRMB97YK', 'Sub price range'], ['Duct Pricer', 'R5LuNWXNvoAP7k975G6nhC', 'QuickTin-based duct cost'], ['Electrical Pricer', 'BzzNWWVARUM3rtn9D1JLTm', 'Apex-based electrical cost']],
+  'Sales & Bidding': [['Plumbing Pricer', 'F2yNKJeEM4fGZTYRMB97YK', 'Sub price range'], ['Duct Pricer', 'R5LuNWXNvoAP7k975G6nhC', 'QuickTin-based duct cost'], ['Electrical Pricer', 'BzzNWWVARUM3rtn9D1JLTm', 'Apex-based electrical cost']],
   'Finance': [['Omni Department Scorecard', 'Ufoo4dhbbBEGJ3VsNspyuv', 'Department metrics'], ['2027 Revenue Plan', '5CBBdBHQT3muxTCpXd5dho', 'Plan sheet'], ['2027 Business Plan', '772hxWaJn6mjoW3CaFSzEV', 'Plan doc']],
   'Other': [['Desktop Command Center', 'Ni1J4DsD6J2it5XdBC1Epi', 'Full board on claude.ai'], ['Uniform Order', 'DmjEGWzYQApfNVmiU3Tfws', 'Uniform ordering'], ['BuildOps Entry Desk', 'NHGSPaFamtjWMqRdbTVNMf', 'Job/project setup queue'], ['QBO Change Log', 'VdFfd5pLWTSE6Zhc9xB7X7', 'QuickBooks change batches']]
 };

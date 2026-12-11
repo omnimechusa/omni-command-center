@@ -1,0 +1,7 @@
+{
+  "canonical_repository": "omnimechusa/omni-builds",
+  "canonical_path": "packages/incentives/index.js",
+  "canonical_branch": "task/round21-loadcalc",
+  "sha256": "5848e7ba30598850b633578c948a22ebf6edc4b24883dd58c1ace83d9ceacbbf",
+  "edit": "Edit canonical source; regenerate this browser deployment bundle."
+}

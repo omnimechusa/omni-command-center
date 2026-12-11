@@ -224,13 +224,13 @@ async function syncToolCatalog() {
     if (!Array.isArray(shared) || !shared.length || new Set(shared.map(x => x.id)).size !== shared.length ||
         !shared.every(x => /^[a-z0-9]+$/.test(x.id) && typeof x.name === 'string')) return;
     toolCatalog = shared;
-    for (const [id,name] of [['qr','QR Codes'],['proposal','Proposal']]) if(!toolCatalog.some(t=>t.id===id))toolCatalog.push({id,name,page:'runtime'});
+    for (const [id,name] of [['qr','QR Codes']]) if(!toolCatalog.some(t=>t.id===id))toolCatalog.push({id,name,page:'runtime'});
     if (cur.tab === 'tools') paintNav();
   } catch (_) { /* The checked-in catalog is available offline. */ }
 }
 const inlineToolKeys = {elec: 'electrical'};
-V.sales_act=async()=>await salesNeeds1204()+'<h2>Bid Board</h2><div id="toolin" data-k=""><div id="toolstat" class="s"></div><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>';
-W.sales_act=()=>toolInline('proposal');
+V.sales_act=salesNeeds1204;
+W.sales_act=()=>{};
 VD.tools = async id => {
   const tool = toolCatalog.find(item => item.id === id);
   if (!tool) return '';

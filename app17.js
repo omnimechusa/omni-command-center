@@ -1,6 +1,6 @@
 /* Round 17: runtime sources remain in SharePoint; this file owns presentation only. */
 'use strict';
-for (const [id,name] of [['qr','QR Codes'],['proposal','Proposal']]) if(!toolCatalog.some(t=>t.id===id))toolCatalog.push({id,name,page:'runtime'});
+for (const [id,name] of [['qr','QR Codes']]) if(!toolCatalog.some(t=>t.id===id))toolCatalog.push({id,name,page:'runtime'});
 async function mountNative17(id){
   const host=document.getElementById('native-tool'),status=document.getElementById('toolstat');if(!host)return;
   try{
@@ -9,14 +9,14 @@ async function mountNative17(id){
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
       read:p=>spText(ROOT+'/'+p,'no-store'),write:(path,content)=>rpcOp('write',{path,content}),
-      user:account?.username||account?.name||'Unknown',styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
+      user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
     });if(status)status.textContent='';
   }catch(e){if(status)status.textContent=e.message;}
 }
 toolInline=async key=>mountNative17(key);
-V.sales_act=async()=>await salesNeeds1204()+'<h2>Proposal</h2><div id="toolin"><p id="toolstat" class="s">Loading…</p><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>';
-W.sales_act=()=>toolInline('proposal');
+V.sales_act=salesNeeds1204;
+W.sales_act=()=>{};
 
 TABS.service=TABS.service.filter(([k])=>!['field','reports','maintenance'].includes(k)).concat([['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]);
 TABS.construction=TABS.construction.filter(([k])=>k!=='visits').map(([k,n])=>[k,k==='field'?'Field Reports':k==='checkins'?'Daily Check-Ins':n]).concat([['visits','Job/Visit Reports']]);

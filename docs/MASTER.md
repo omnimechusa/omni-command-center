@@ -58,3 +58,7 @@ Shared phone/desktop Lead Times can confirm, dismiss, or correct the numbered jo
 
 ## ORG-049 finish roll-up (2026-12-08)
 PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-job correction and provenance coexist with existing manual complete/cancel controls. npm test now includes the Needs review model. Cache v46. The private PC scanner uses100 sources per nightly batch; Rev H/H2 mail/vendor/non-billable rules and Tom-only recipients are preserved. Private acceptance: leadtime-send/shots-finish-1208.
+
+
+## Round 21 candidate index
+REPORT-21.md, REGRESSIONS-21.md, CLAUDE-TODO-21.md and TEAM-BOARD-CHANGES.md track this unreleased candidate. app21.js/app21c.js and shared libraries implement native UI; same-app team configuration is lib/teams21.js. Canonical engineering/incentive/PC code is in omni-builds, not per-board copies.

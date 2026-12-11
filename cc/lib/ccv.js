@@ -2,7 +2,7 @@
    A view = cc/<name>/view.html + view.css + view.js, all owned and edited here. It draws inside its own root (so its styles
    can't leak), is kept alive across renders, and reads the shared SharePoint database (SPDB / CC.ccDirect). */
 (function(){
-const VER="51",DEF={},LIVE={},LOADING={};
+const VER="52",DEF={},LIVE={},LOADING={};
 const get=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+"?v="+VER);x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
 const script=p=>LOADING[p]||(LOADING[p]=new Promise(res=>{const s=document.createElement("script");s.src=p+"?v="+VER;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)}));
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
