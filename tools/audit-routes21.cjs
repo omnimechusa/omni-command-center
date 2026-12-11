@@ -19,13 +19,13 @@ const fs=require('node:fs/promises'),path=require('node:path'),{chromium}=requir
   const results=[];
   for(const route of routes){const before=errors.length;
    await page.evaluate(async r=>{cur.tab=r.tab;cur.sub[r.tab]=r.sub;await render();},route);await page.waitForTimeout(500);
-   const result=await page.evaluate(()=>{const host=document.getElementById('view'),text=host.innerText+'\n'+[...host.querySelectorAll('*')].filter(n=>n.shadowRoot).map(n=>[...n.shadowRoot.children].filter(x=>x.tagName!=='STYLE').map(x=>x.innerText||'').join('\n')).join('\n');return {actual:{tab:cur.tab,sub:sub()},text,cards:host.querySelectorAll('.card').length,emptyShells:[...host.querySelectorAll('details')].filter(n=>!n.querySelector('.list-body18')?.textContent.trim()).length,overflow:document.documentElement.scrollWidth>innerWidth};});
+   const result=await page.evaluate(()=>{const host=document.getElementById('view'),text=host.innerText+'\n'+[...host.querySelectorAll('*')].filter(n=>n.shadowRoot).map(n=>[...n.shadowRoot.children].filter(x=>x.tagName!=='STYLE').map(x=>x.innerText||'').join('\n')).join('\n');return {actual:{tab:cur.tab,sub:sub()},text,cards:host.querySelectorAll('.card').length,emptyShells:[...host.querySelectorAll('details')].filter(n=>!n.querySelector('.list-body18')?.textContent.trim()).length,dispatchCardOverflow:[...host.querySelectorAll('.dispatch-matrix21 article.card')].filter(c=>c.scrollWidth>c.clientWidth+2).length,overflow:document.documentElement.scrollWidth>innerWidth};});
    results.push({...route,...result,errors:errors.slice(before)});
    if(process.env.R21_SHOTS)await page.screenshot({path:path.join(h.report,route.tab+'-'+route.sub+'-'+(process.env.R21_WIDTH||1440)+'.png'),fullPage:false});
   }
   await fs.writeFile(path.join(h.report,process.env.R21_ROUTES?'routes-targeted-21.json':'routes-21.json'),JSON.stringify(results,null,2));
-  const defects=results.filter(r=>r.errors.length||r.actual.tab!==r.tab||r.actual.sub!==r.sub||r.overflow||/This tab is not built yet|This view hit an error|Shared tool source unavailable/.test(r.text));
-  console.log(JSON.stringify({routes:results.length,defects:defects.map(r=>({tab:r.tab,sub:r.sub,actual:r.actual,overflow:r.overflow,errors:r.errors})),privateReport:path.join(h.report,process.env.R21_ROUTES?'routes-targeted-21.json':'routes-21.json')}));
+  const defects=results.filter(r=>r.errors.length||r.actual.tab!==r.tab||r.actual.sub!==r.sub||r.overflow||r.dispatchCardOverflow||/This tab is not built yet|This view hit an error|Shared tool source unavailable/.test(r.text));
+  console.log(JSON.stringify({routes:results.length,defects:defects.map(r=>({tab:r.tab,sub:r.sub,actual:r.actual,overflow:r.overflow,dispatchCardOverflow:r.dispatchCardOverflow,errors:r.errors})),privateReport:path.join(h.report,process.env.R21_ROUTES?'routes-targeted-21.json':'routes-21.json')}));
   process.exitCode=defects.length?1:0;
  }finally{await b.close();h.server.close();}
 })().catch(e=>{console.error(e);h.server.close();process.exitCode=1;});
