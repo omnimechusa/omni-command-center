@@ -80,3 +80,12 @@ Current active exporter stage: exporter-candidates-localviews-qbo. This contains
 
 
 Cutover dependency for the PC scheduler (not yet applied): existing Closeout producer before Thu Morning (05:20), Folder Sync M/W/F before Evening (18:50), Systems Tue before Evening (18:50), Pricer Sun before Evening (18:50). Otherwise the two-hour rule correctly fails open and loses empty-boot savings. Keep existing Bidboard pre-midday and Content pre-evening production. Dayplan now reads only the six real gate files; jobs without a gate are explicit scheduled work.
+
+
+## 12/11 work-order handoff - ready now, no approval wait
+
+Live file: Claude outputs/gate/dayplan.json. Top-level date/checked_at/timezone/shifts/jobs; every due job has job/shift/has_work/items/anchor_time plus existing-gate reason/count and optional anchors. File-only PC refreshes 05:25/12:45/18:55 daily; Task Scheduler action result 0. Empty shift-journal.json exists; no job was pretended complete. This unblocks authoring the three prompts, but their execution/trigger/journal handshake is still not installed. Disabled Claude tasks remain off.
+
+Feature Watch trig_01TZrpXfC1NNB7JeYCzNBo3T is SAFE TO RETIRE based on two correct real PC outputs and a successful Windows task action, Monday 11:17 replacement installed. No approval is awaited; Codex did not delete it under the explicit no-deletes work order. Full evidence and all unsafe retirements are in REPORT-21.md and claude/RETIREMENT-CANDIDATES-21.json. Do not mistake a missing procedure/auth/transport proof for an approval blocker.
+
+Maintenance Dispatch/Labor and QBO department margin patches are installed on their original schedules; four shared operating feeds and 12 owner margin results are live. New feature-watch operational alerts are file/board only, no email. Native app deployment remains the combined R21 release, not a claim that Pages main has changed from v51.

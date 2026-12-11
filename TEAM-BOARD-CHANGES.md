@@ -32,3 +32,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 | 2026-12-10 23:05 | Person dispatch restored; Sunday?Saturday Pacific week; unknown assignments explicitly unavailable pending UI-source proof | app21c.js, operations21.js, board_views.py | Supersedes the by-job fallback; no new schedule or production deployment |
 
 | 2026-12-11 | Verified person dispatch and initial/updated Time Cards; allocated-hours variance, event schedule, manager lookup; source labels updated | app21.js, app21c.js, buildops_ui.py, board_views.py | 71 assigned events; 14 people; real examples reproduced; desktop/mobile pass; no new schedule |
+
+| 2026-12-11 work order | Live shared Dispatch/Time Cards/department Metrics feeds; file-only dayplan refresh and Feature Watch; no team P&L exposure | Existing Maintenance/QBO plus PC dayplan/feature-watch jobs | Guarded owner/team projections; zero new Claude runs; native app release still pending |

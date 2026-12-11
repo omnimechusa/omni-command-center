@@ -7,7 +7,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),{chromium}=requir
   const page=await b.newPage({viewport:{width:Number(process.env.R21_WIDTH||1440),height:1000}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.exposeFunction('__localIO',async request=>{
-   if(request.op==='read'&&request.relative){const rel=request.relative.slice(request.relative.indexOf('boards/')+7);if(['dispatch/week.json','metrics/departments.json','metrics/team-departments.json','timecards/people.json'].includes(rel))return fs.readFile(path.join('C:/OmniAgent/round21-proof/views',rel),'utf8');}
+   if(request.op==='read'&&request.relative){const rel=request.relative.slice(request.relative.indexOf('boards/')+7);if(process.env.R21_LIVE_FEEDS!=='1'&&['dispatch/week.json','metrics/departments.json','metrics/team-departments.json','timecards/people.json'].includes(rel))return fs.readFile(path.join('C:/OmniAgent/round21-proof/views',rel),'utf8');}
    if(request.op==='read'&&request.relative){const rel=request.relative.slice(request.relative.indexOf('boards/'));if(rel.startsWith('boards/cc/'))try{return await fs.readFile(path.join(process.cwd(),'shared21',rel),'utf8');}catch(e){if(e.code!=='ENOENT')throw e;}}
    return h.io('routes21',request);
   });
