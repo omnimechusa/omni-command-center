@@ -59,3 +59,5 @@ PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-jo
 
 ## 2026-12-10 ? R21 candidate, not released
 Added source-based regression inventory, primary-open native UI repairs, shared tools, exception ownership, same-app team configurations and C dispatch/metrics/timecards. Existing report content retained in documented homes. No new scheduled Claude run or production task/file change. Full acceptance limitations are in REPORT-21.md.
+
+22:15: applied Tom's drift-port withdrawal, verified existing-client current class margins, staged existing exporter patches, and tightened team Metrics to the Scorecard/Payment Mix allowlist. 25 PC contracts pass. No production deployment or added Claude schedule.

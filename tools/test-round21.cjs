@@ -5,13 +5,16 @@ const b='Open Construction Projects/Claude outputs/boards/';
 for(const name of ['lucas','josh','jack','tim']){
  const profile=ctx.CCTeams21.profile(name);ctx.CCProfiles.set(profile,profile.email);
  for(const file of ['finance/scorecard/summary.csv','finance/paymix.json','finance/paymix-pc.json'])assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+file));
- for(const file of ['finance/qbo/live.json','finance/pl_class.json','finance/ar.json','cc/chats.json'])assert.throws(()=>ctx.CCProfiles.assertRead(b+file));
+ for(const file of ['finance/qbo/live.json','finance/pl_class.json','finance/ar.json','cc/chats.json','metrics/departments.json'])assert.throws(()=>ctx.CCProfiles.assertRead(b+file));
  for(const file of ['proposal/bids.json','cc/inbox.json','finance/paymix.json'])assert.throws(()=>ctx.CCProfiles.assertRead(b+file,{method:'PUT'}));
  assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+name+'/mail.json',{method:'PUT'}));
+ assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+'metrics/team-departments.json'));
  assert(ctx.CCProfiles.scoped('cc/chats.json')===name+'/chats.json');assert.throws(()=>ctx.CCProfiles.assertRead('/me/drive/root:/'+b+'finance/qbo/live.json:/content'));assert.throws(()=>ctx.CCProfiles.assertRead(b+'finance/scorecard/private.xlsx'));assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+'infrastructure/feed-schedules.json'));
  for(const tool of ['pipe','duct','elec','credits','rebates','hpwh','qr'])assert(ctx.CCProfiles.allowedTab('tools',tool));
  for(const section of ['construction','service','permits'])assert.equal(ctx.CCProfiles.allowedTab(section),true);
 }
+ctx.CCProfiles.set({email:'fixture@omnimechusa.com',role:'construction',tabs:{construction:['metrics']},finance:false},'fixture@omnimechusa.com');
+assert.throws(()=>ctx.CCProfiles.assertRead(b+'metrics/team-departments.json'));
 assert.throws(()=>ctx.CCTeams21.profile('jack','tcm@omnimechusa.com'));
 assert.throws(()=>ctx.CCTeams21.forIdentity('jack@omnimechusa.com','josh'));
 assert.equal(ctx.CCTeams21.forIdentity('timmitchell@omnimechusa.com').dataRoot,'tim');

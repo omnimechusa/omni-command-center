@@ -158,3 +158,6 @@ Both Reports navigation entries are now replaced by Time Cards after the invento
 The prior Construction-wide source label always referenced Permit data, even on unrelated sub-tabs. New operating views now label the actual visit, Finance or saved-timecard source. Missing technician assignments, manual-edit history, scheduled hours and current MTD/QTD P&L are feed limitations, not silently removed views; they are explicit in REPORT-21.md.
 
 Add-on D supersedes the kit method. Team configurations use this same app; no artifact-era kit, Uniforms main tab or copied team implementation is being restored.
+
+
+22:15 source follow-up: wider private API reads confirm the assignee/edit-audit gap is in the current public responses, not a hidden local mapping. QBO Classes MTD/QTD/YTD retrieval now succeeds privately. Existing qbolive failure behavior overwrites a good snapshot and reports success; the candidate patch preserves it and returns non-zero. No live feed was replaced.

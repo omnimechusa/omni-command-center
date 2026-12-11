@@ -4,7 +4,7 @@ This is a pending handover, not a record of task changes. Codex has added no sch
 
 ## Export the specific missing source contracts
 
-The task-prompt export is received, including section 0: C is a placeholder collection, not a literal filename. The actual bids.json/crm.json/meta.json contracts stay in use. Refresh/card skills remain pending next session per D4(a); do not infer scanning, status or filing rules. Drift-check sources remain unavailable and D4(b) arrived truncated. Feature Watch's three configured pages, two official-source searches, keyword/care filters and state rules are implemented as a candidate and need live acceptance. The four teammate identities are verified by D1. The kit is canceled by D2. No repeated search for Claude project docs on disk is needed.
+The task-prompt export is received, including section 0: C is a placeholder collection, not a literal filename. The actual bids.json/crm.json/meta.json contracts stay in use. Refresh/card skills remain pending next session per D4(a); do not infer scanning, status or filing rules. The PC drift port is withdrawn; keep it on Claude in Tuesday Morning and do not request document exports. Feature Watch's three configured pages, two official-source searches, keyword/care filters and state rules are implemented as a candidate and need live acceptance. The four teammate identities are verified by D1. The kit is canceled by D2. No repeated search for Claude project docs on disk is needed.
 
 ## Author three shift prompts, preserving each job's existing procedure
 
@@ -16,7 +16,7 @@ Wrap every job independently: write started; run its existing procedure; write d
 
 | Shift | Due jobs and ordering |
 |---|---|
-| Morning, about 05:30 weekdays | Field Knowledge sync; To Do done-check judgment half; SOP Tuesday; Permit Check Tuesday; Closeout check+builder Thursday. Keep the existing To Do machine/judgment split exactly. |
+| Morning, about 05:30 weekdays | Field Knowledge sync; To Do done-check judgment half; SOP Tuesday; Permit Check Tuesday; Proposal Engine Drift Check Tuesday using its live project documents; Closeout check+builder Thursday. Keep the existing To Do machine/judgment split exactly. |
 | Midday, about 12:50 weekdays | Anchored wrap-up writes FIRST and before the 13:00 Power Automate send. Then one shared Bid Board CRM/PandaDoc builder, no earlier than 12:50 after the PC 12:20 refresh. City pages Wednesday after anchored work. Preserve Monday–Wednesday, Thursday and Friday wrap-up variations and email sends. |
 | Evening, about 19:00 weekdays; Sunday weekend run | Content nightly; site-check Chrome half and folder Manual change watch M/W/F; Systems Review Tuesday from gate/systems.json. Sunday Pricer judgment from gate/pricer.json joins this shift; no standalone Pricer remains. Do not run weekday work on Sunday unless the dayplan explicitly says it is due. |
 
@@ -29,7 +29,7 @@ Record the three verified trigger IDs only in the PC shifts `.env`, never in bro
 | Existing task | Action after replacement has two verified correct outputs |
 |---|---|
 | Tom + Lucas Bid Board Refresh | Delete both refresh tasks; shared PC scan/write once; preserve person status keys. |
-| Proposal Engine Drift Check `trig_01UCirYQoCtCKhcrZXUXaRYK` | Delete; PC writes existing content findings card shape. |
+| Proposal Engine Drift Check `trig_01UCirYQoCtCKhcrZXUXaRYK` | KEEP on Claude as a Tuesday Morning shift job; PC port withdrawn, no export cache. Remove only its standalone schedule at coordinated shift cutover. |
 | Claude Feature Watch `trig_01TZrpXfC1NNB7JeYCzNBo3T` | Delete; PC uses exact existing keywords, three configured pages, official-source searches and baseline. Check reported last failure 11/27 USAGE_LIMIT_REACHED against task history. |
 
 Round 20 owns its own retirement proofs (chat list, Tool Purchase, Olympus etc). Do not repeat those jobs here or treat Round 21 preview tests as their proof.
@@ -61,4 +61,11 @@ Do not clone/publish artifact kit 08e5e4f2. Four configurations of the app repla
 
 Systems Review joins Tuesday Evening, preserving the existing systems gate semantics. Remove its standalone Claude schedule when the shift is live. Move the existing PC gate producer before the evening shift, retain missing/stale/blocked/incomplete fail-open behavior. Site Chrome and folder Manual watch are M/W/F. These override the earlier daily-site wording.
 
-Bid refresh/cards skill exports are pending next session; do not infer their rules. D4(b) is truncated and the drift source export recommendation remains unresolved. Feature Watch code and real-network dry-run now exist; retain its Claude task until two correct real outputs. No live cutoff, log or mail send was changed by the dry-run.
+Bid refresh/cards skill exports are pending next session; do not infer their rules. D4(b) is resolved: do not port drift checking; use the authoritative Proposal Engine project documents in Tuesday Morning. Feature Watch code and real-network dry-run now exist; retain its Claude task until two correct real outputs. No live cutoff, log or mail send was changed by the dry-run.
+
+
+## 22:15 coordination and source proof
+
+Do not reactivate the intentionally disabled Claude schedules before the coordinated release. Feature Watch stays in scope; drift stays inside Tuesday Morning with no new PC gate or standalone scheduled session. When authoring the Morning prompt, verify that its Claude project/context can access the live Proposal Engine documents; do not replace that access with stale exports or add a compensating scheduled run.
+
+Known technician visit + known manual-edit examples are still needed to verify the public BuildOps responses. The current list/detail visit API omits assignee fields; the timesheet report has null overrides across 769 entries and no edit actor/time. No guessed mapping is connected. The QBO margin proof succeeded in all periods/departments; existing-writer candidate patches are ready for coordinated release, not installed.

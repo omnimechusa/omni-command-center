@@ -62,3 +62,5 @@ PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-jo
 
 ## Round 21 candidate index
 REPORT-21.md, REGRESSIONS-21.md, CLAUDE-TODO-21.md and TEAM-BOARD-CHANGES.md track this unreleased candidate. app21.js/app21c.js and shared libraries implement native UI; same-app team configuration is lib/teams21.js. Canonical engineering/incentive/PC code is in omni-builds, not per-board copies.
+
+22:15 follow-up: drift remains a Tuesday Morning Claude job; no PC port or source exports. Existing-writer QBO margin retrieval is proved privately; BuildOps assignment/manual-audit verification remains pending. Team Metrics cannot fetch the owner P&L projection.

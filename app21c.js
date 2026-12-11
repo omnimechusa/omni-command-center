@@ -1,6 +1,6 @@
 /* Add-on C: one shared native presentation over existing local export projections. */
 'use strict';
-const opsRead21=path=>data('ops21.'+path,()=>spJSON(board(path),'no-store'),2);
+const opsRead21=path=>{const source=path==='metrics/departments.json'&&!CCProfiles.owner()?'metrics/team-departments.json':path;return data('ops21.'+path,()=>spJSON(board(source),'no-store'),2);};
 const opMoney21=value=>Number.isFinite(value)?money(value):'Unavailable';
 const opPct21=value=>Number.isFinite(value)?value.toFixed(1)+'%':'Unavailable';
 const visitWhen21=value=>new Date(value).toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});
