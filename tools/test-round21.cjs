@@ -11,6 +11,7 @@ for(const name of ['lucas','josh','jack','tim']){
  assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+'metrics/team-departments.json'));
  assert(ctx.CCProfiles.scoped('cc/chats.json')===name+'/chats.json');assert.throws(()=>ctx.CCProfiles.assertRead('/me/drive/root:/'+b+'finance/qbo/live.json:/content'));assert.throws(()=>ctx.CCProfiles.assertRead(b+'finance/scorecard/private.xlsx'));assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+'infrastructure/feed-schedules.json'));
  for(const tool of ['pipe','duct','elec','credits','rebates','hpwh','qr'])assert(ctx.CCProfiles.allowedTab('tools',tool));
+ assert.equal(ctx.CCLayout21.mainCount('finance',ctx.CCProfiles.allowedTab),false);
  for(const section of ['construction','service','permits'])assert.equal(ctx.CCProfiles.allowedTab(section),true);
 }
 ctx.CCProfiles.set({email:'fixture@omnimechusa.com',role:'construction',tabs:{construction:['metrics']},finance:false},'fixture@omnimechusa.com');

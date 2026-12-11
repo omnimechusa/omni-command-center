@@ -26,3 +26,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 
 | 2026-12-10 22:50 | Jobs-by-day dispatch default with verified-person flag; full Time Cards and total hours; current margins withheld until published | app21c.js, operations21.js, board_views.py | Real-source desktop/mobile checks; no API/export route built or new schedule |
 | 2026-12-10 | Canonical core/report bundle regenerated with engine version and complete PDF input tables | shared loadcalc/core.js.txt from omni-builds | Nine native tool checks passed; server persistence remains private preview |
+
+| 2026-12-10 | Aggregate badges respect configured counter sources; team Finance is informational | layout21.js, app21.js | Four-identity desktop/mobile checks and role-policy guard passed |

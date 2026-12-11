@@ -77,3 +77,6 @@ Do not probe more endpoints or port a UI export before Tom chooses. Tom owns the
 
 
 Current active exporter stage: exporter-candidates-localviews-qbo. This contains QBO class margins plus a Maintenance LOCAL-FILE projection step, with no wider BuildOps pull or UI-export adapter. Maintenance alone owns the four operating display feeds. The old wider-pull Maintenance candidate remains superseded.
+
+
+Cutover dependency for the PC scheduler (not yet applied): existing Closeout producer before Thu Morning (05:20), Folder Sync M/W/F before Evening (18:50), Systems Tue before Evening (18:50), Pricer Sun before Evening (18:50). Otherwise the two-hour rule correctly fails open and loses empty-boot savings. Keep existing Bidboard pre-midday and Content pre-evening production. Dayplan now reads only the six real gate files; jobs without a gate are explicit scheduled work.

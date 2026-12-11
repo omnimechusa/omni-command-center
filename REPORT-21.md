@@ -67,7 +67,7 @@ The registered app host is https://omnimechusa.github.io/omni-command-center/ (P
 | Payment mix / Payment Cost Mix / Payment Mix | Payment Mix in navigation, native headings and accessibility labels |
 | Bonus review / area drop-down | Bonus Construction and Service tabs; operating areas retain Review |
 
-An active-label sweep covers navigation, headings, badge descriptions and toasts. Legacy actions bookmarks and external source/API identifiers remain compatibility aliases; they are not active UI names. Count-capable main tabs are Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; their count slots include zero. Tools and HR have no aggregate slot.
+An active-label sweep covers navigation, headings, badge descriptions and toasts. Legacy actions bookmarks and external source/API identifiers remain compatibility aliases; they are not active UI names. For Tom, count-capable main tabs are Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; slots include zero. Team boards have Command, Construction, Service, Permits and Bonus counters, with Lucas also Sales/Marketing. Team Finance is informational (Scorecard + Payment Mix), so it has no aggregate slot. Tools and HR have no aggregate slot.
 
 Actionable sub-tabs retain their registry criteria. New count groups include operating Review (pending requests), Time Cards (people with cards), Service Dispatch (today's Service visits), Quotes (awaiting approval), permit flags/inspections/review, and both Bonus areas. Informational tabs such as This week, KPIs, Field Reports, Job/Visit Reports, Metrics, Scorecard, Payment Mix, financial references and tool/HR pages have no empty slot. Feed failure is not proof of a zero count; live acceptance remains required.
 
@@ -131,4 +131,4 @@ CLAUDE-TODO-21.md covers prompt/task edits, three shift prompts, engineering-sea
 
 ## Verification
 
-121 repository tests passed with one existing skip; 27 PC contracts passed; TypeScript passed. Board guards passed. The full 71-route desktop audit passed before the latest source-layout refinement; all six affected routes passed again at desktop and 390px mobile. Nine real native tools pass. Private HTTP checks verify saved PDF digest/idempotence, explicit confirmation and public boundaries. Synthetic checks are not substitutes for Tom's known BuildOps examples or five-project engineering parity.
+121 repository tests passed with one existing skip; 28 PC contracts passed; TypeScript passed. Board guards passed. The full 71-route desktop audit passed before the latest source-layout refinement; all six affected routes passed again at desktop and 390px mobile. Nine real native tools pass. Private HTTP checks verify saved PDF digest/idempotence, explicit confirmation and public boundaries. Synthetic checks are not substitutes for Tom's known BuildOps examples or five-project engineering parity.

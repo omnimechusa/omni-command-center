@@ -111,7 +111,7 @@ paintNav=function(){
     if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     const area=b.dataset.tab,key=area==='command'?'command_today':area+'_act';
     b.querySelectorAll('.n').forEach(n=>n.remove());
-    if(badgeRoutes21[key]){const n=document.createElement('span');n.className='n';n.textContent=String(BADGE[key]||0);n.title=badgeRoutes21[key];b.append(n);}
+    if(badgeRoutes21[key]&&CCLayout21.mainCount(area,CCProfiles.allowedTab)){const n=document.createElement('span');n.className='n';n.textContent=String(BADGE[key]||0);n.title=badgeRoutes21[key];b.append(n);}
   }
 };
 const catalog21=syncToolCatalog;
