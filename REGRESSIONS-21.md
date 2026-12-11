@@ -161,3 +161,6 @@ Add-on D supersedes the kit method. Team configurations use this same app; no ar
 
 
 22:15 source follow-up: wider private API reads confirm the assignee/edit-audit gap is in the current public responses, not a hidden local mapping. QBO Classes MTD/QTD/YTD retrieval now succeeds privately. Existing qbolive failure behavior overwrites a good snapshot and reports success; the candidate patch preserves it and returns non-zero. No live feed was replaced.
+
+
+22:50 degraded source contract: dispatch now groups by job while preserving an explicit verified-person flag; original Construction This week content remains below it. Time Cards retains whole cards/jobs and totals rather than dropping rows from other departments. Unsupported time comparisons and unpublished current margins remain unavailable with source dates. The current-week visit export has Service records only; Construction planning remains visible and no visit is invented.

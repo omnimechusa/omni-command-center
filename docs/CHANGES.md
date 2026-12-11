@@ -61,3 +61,5 @@ PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-jo
 Added source-based regression inventory, primary-open native UI repairs, shared tools, exception ownership, same-app team configurations and C dispatch/metrics/timecards. Existing report content retained in documented homes. No new scheduled Claude run or production task/file change. Full acceptance limitations are in REPORT-21.md.
 
 22:15: applied Tom's drift-port withdrawal, verified existing-client current class margins, staged existing exporter patches, and tightened team Metrics to the Scorecard/Payment Mix allowlist. 25 PC contracts pass. No production deployment or added Claude schedule.
+
+22:50: implemented job-based week grids, whole-card jobs/hours and explicit margin/source limits. Stopped further BuildOps investigation and withdrew the wider Maintenance candidate. Regenerated shared engineering bundle from canonical core; private immutable-result milestone verified with 121 repository tests (one skip), 25 PC tests, HTTP and visual PDF checks. No production rollout/new Claude run.

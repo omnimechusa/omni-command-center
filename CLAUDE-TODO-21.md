@@ -69,3 +69,11 @@ Bid refresh/cards skill exports are pending next session; do not infer their rul
 Do not reactivate the intentionally disabled Claude schedules before the coordinated release. Feature Watch stays in scope; drift stays inside Tuesday Morning with no new PC gate or standalone scheduled session. When authoring the Morning prompt, verify that its Claude project/context can access the live Proposal Engine documents; do not replace that access with stale exports or add a compensating scheduled run.
 
 Known technician visit + known manual-edit examples are still needed to verify the public BuildOps responses. The current list/detail visit API omits assignee fields; the timesheet report has null overrides across 769 entries and no edit actor/time. No guessed mapping is connected. The QBO margin proof succeeded in all periods/departments; existing-writer candidate patches are ready for coordinated release, not installed.
+
+
+## Tom 22:50 supersedes the wider BuildOps pull
+
+Do not probe more endpoints or port a UI export before Tom chooses. Tom owns the genuine known visit/edit examples. Route A is a real timesheet + Dispatch UI export dropped in codex for column inspection; Route B drops a comparison that the real export cannot support. No guessed mappings or constructed verification samples. These enhancements do not block the job-based dispatch grid, saved Time Cards/totals or existing Finance metrics. Current margins remain unavailable until the extended QBO export is published with real period dates. Do not install the superseded private Maintenance candidate. No new Claude run.
+
+
+Current active exporter stage: exporter-candidates-localviews-qbo. This contains QBO class margins plus a Maintenance LOCAL-FILE projection step, with no wider BuildOps pull or UI-export adapter. Maintenance alone owns the four operating display feeds. The old wider-pull Maintenance candidate remains superseded.

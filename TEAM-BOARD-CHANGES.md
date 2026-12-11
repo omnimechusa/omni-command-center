@@ -23,3 +23,6 @@ No individual board receives a tool-only patch. The release payload targets the 
 | 2026-12-10 D | Same app, four exact identity configurations; no kit copies; Systems Tuesday Evening | lib/teams21.js, app.js; omni-builds/tools/pc21/shifts-config.json | Identity mismatch fails closed; dated team Finance guard retained; Tuesday shift guard passes |
 
 | 2026-12-10 22:15 | Team Metrics projection restricted to Scorecard + Payment Mix; owner projection can use P&L margins | app21c.js, profiles18.js; omni-builds/tools/pc21/board_views.py | Full-feed team GET denied; unexpected/P&L fields stripped and tested |
+
+| 2026-12-10 22:50 | Jobs-by-day dispatch default with verified-person flag; full Time Cards and total hours; current margins withheld until published | app21c.js, operations21.js, board_views.py | Real-source desktop/mobile checks; no API/export route built or new schedule |
+| 2026-12-10 | Canonical core/report bundle regenerated with engine version and complete PDF input tables | shared loadcalc/core.js.txt from omni-builds | Nine native tool checks passed; server persistence remains private preview |

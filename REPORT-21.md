@@ -1,123 +1,134 @@
-# Round 21 final + add-ons B/C/D — candidate report, 2026-12-10
+# Round 21 - current implementation and release report
 
-**Not shipped as a complete round.** Work is isolated on `task/round21-final` (Command Center) and `task/round21-loadcalc` (omni-builds). No production board, shared tool, scheduled task or Claude trigger has been changed by this round. Round 20 jobs remain in place. No new scheduled Claude run was added.
+**Candidate, not a completed production release.** Code is on task/round21-final (Command Center) and task/round21-loadcalc (omni-builds). Round 20 jobs were not redone. No new scheduled Claude run, production feed deployment, public load-calculator release or task retirement has occurred. The remaining work below is not marked done by preview tests.
 
-## Implemented and verified in candidates
+## Board and tool changes implemented
 
-- Source-based pre/post inventory and git investigation: see REGRESSIONS-21.md. The examined history supports a condense regression, not a literal revert.
-- Primary-open lists; single-section pages have no collapse control; finished cards retain their body. Desktop icon + label sidebar and mobile bottom navigation pass browser checks.
-- Email opens the full Inbox and follows every nextLink. The previous full-inbox reader stopped at the first `$top=100` page; the condensed Email page emphasized reply work. Both restrictions are removed.
-- Construction KPIs render the real 78-job source as per-job cards in all/commercial/residential groups plus the native full KPI board. Summaries now select the latest captured run instead of blindly selecting the first.
-- Construction and Service both expose Review. Bonus has separate Construction and Service tabs. Uniforms remains inside HR.
-- Exception grants exist only in Tom's Bonus view and commit visible state after the storage write succeeds. Other review surfaces offer a request. The PC aggregator reads requests from each person's own folder, merges Tom's decisions and publishes one shared request feed without modifying grant data. A browser test saves/reopens an exception using a private overlay, not live data; worker tests prove dry-run preservation and repeat-run idempotence.
-- All four profile factories include Construction, Service and Permits; Lucas also has Sales/Marketing. Finance is exactly Scorecard + Payment Mix. Tools ignore former per-board allowlists. Own mail/chat/To Do paths and shared-write denial have regression tests. The generic board-creation UI no longer offers full team Finance.
-- Shared tool candidates include tools.txt, one native-shell runtime, a cleaned catalog, Rebates and Omni Design Load. Nine real tool sources mount without tool-authored CSS, iframes or nested card frames. Retired tool pages are deletion candidates only; `boards/proposal/catalog.json` remains data. These files are not yet deployed.
-- One canonical incentive service in omni-builds; board assets are generated copies. Server-only optional DSIRE_API_KEY; unset key selects maintained federal/state/utility/grant sources and explicitly says utility coverage is partial. Search/sort/equipment/utility recommendations and per-address request/cache paths exist. Utility account eligibility is not inferred from a county boundary.
-- Load core, private Next.js app, calculation endpoint and Playwright branded PDF endpoint. Twenty-five core/weather/spec/incentive tests pass, including the spec's first Valence pair (50 F → 80.7 MBH, 60 F → 109 MBH). PDF generated via HTTP and visually inspected. This does **not** establish complete standards compliance or five-project parity.
-- PC dayplan, job journal, fail-open gate evaluation, anchored ordering, durable dispatch intent and one ended-shift remainder retry. One shared PC tick processes address/exception requests and the plan. Existing Round 20 trigger transport is reused. Scripts have dry-run modes; nothing has been scheduled.
+- Desktop icon/label sidebar; mobile bottom bar. Page, section, card and header levels use distinct backgrounds. Primary content opens; secondary references collapse; one-section views have no collapse control. Finished cards retain their content.
+- Command Email opens the complete Inbox and follows every nextLink. The former reader stopped at its first $top=100 page; the condensed view also emphasized reply work. Those restrictions are removed.
+- Construction KPIs show all 78 source jobs in per-job boards, with 156 grouped cards and the full native KPI view. Summaries select the latest captured run. Construction and Service have Review. Bonus has separate Construction and Service tabs. Uniforms stays in HR.
+- Exception grants persist only in Tom's Bonus view, after storage succeeds. Other surfaces submit an own-folder request. One PC aggregator merges requests with Tom's decisions without granting anything. Team boards never write shared bonus data.
+- One shared native tool shell removes tool-owned CSS/frames, nested cards and iframes. Nine real tool pages pass mounting checks. Proposal, proposal catalog and quote request engine are removed from active navigation/catalog/payloads; old pages are deletion candidates. boards/proposal/catalog.json remains DATA. Every person gets every surviving tool.
+- One canonical packages/incentives serves Rebates and load-calc next steps. Server-only optional DSIRE_API_KEY; no key in browser code or purchased subscription. Missing key uses maintained federal/state/utility/grant sources and labels utility coverage partial. Census lookup, address cache, search/sort and conditional equipment/utility recommendations are implemented; no guaranteed total is invented. Deprecated NREL DSIRE is not used.
 
-## Naming collisions fixed
+## Dispatch, Time Cards and Metrics - Tom's 22:50 degraded scope
 
-| Prior names for one concept | Final active name / route |
+Both week grids now put JOBS down the left and days across the top. Cards retain source times, job numbers and available job/site labels. Service Today appears above its week grid. Existing Construction This week content stays below its grid. The person layout remains implemented behind person_layout_ready; it is selected only when an upstream verified assignment source is available.
+
+The current-week visit file contains 26 Service visits and no Construction visit record. This is a feed limit, not proof that no Construction work is scheduled. Existing Construction crew planning remains visible. Report authors are never treated as assigned technicians.
+
+Time Cards shows complete saved cards, their jobs and total reported hours. The latest card is open; up to ten prior cards are selectable below. Department selection retains the other jobs on that person's cards. Original punches, manual changes and per-person scheduled hours remain unavailable with a one-line reason; recorded intervals are not advertised as original punches.
+
+Metrics uses existing Finance Scorecard billings and billed/field hours at MTD/QTD/YTD, commercial/residential splits, and Payment Mix fees/source windows. Efficiency is weighted billed hours / field hours. All current margin values remain unavailable until the normalized department export actually publishes valid MTD/QTD/YTD results. The actual legacy Finance dates/ranges remain visible, including November. Old numbers are never relabeled as current. Team Metrics fetches only a separate Scorecard/Payment Mix projection; owner P&L values and raw reports are denied to teams.
+
+One local-file projection publishes four shared display files. Its candidate hook runs at the end of the EXISTING hourly Maintenance job and adds no API call, export route or scheduled job. It is removed from the separate shared-writer loop so there is one publisher. The hook is prepared for coordinated rollout, not installed.
+
+## BuildOps evidence and Tom's decision
+
+Read the installed maint/pull.py and service/jobs-index.py first. Maintenance already preserves raw visits. Live public visit list/detail responses had no assignee field. GET /v1/reports/timesheets returned 769 entries across 90 days, all overrides null, with no edit actor/time or per-person scheduled duration. That API report is not the UI timesheet export used by the quarterly bonus process. These results do not prove that nobody edited time.
+
+**Investigation is closed.** No more endpoint probing. The prior wider Maintenance candidate is marked SUPERSEDED-DO-NOT-INSTALL. buildops_fields.py now refuses further probes and is not scheduled.
+
+Tom supplies the real visit (job/date/technician) and known manual edit (employee/date/before-after if available), and chooses:
+
+- **Route A:** one real pay-period timesheet UI export and Dispatch export/report dropped in Claude outputs/codex. Inspect the actual columns before implementing an importer.
+- **Route B:** if the real export also has no edit history, state that the comparison cannot be automated as specified and drop that unsupported column.
+
+Neither route is built before Tom chooses. Synthetic fixtures verify software behavior only; they are not verification samples. These optional enhancements do not block the degraded views above.
+
+## Existing QuickBooks exporter extension
+
+The existing qbolive client privately returned MTD/QTD/YTD ProfitAndLoss by Classes for all four departments. All twelve combinations reconciled Income - COGS = Gross Profit. Period and Accrual basis are validated; the existing live MTD/YTD reports also use Accrual. Existing OAuth/report functions and credentials were reused. The proof necessarily rotated/persisted the existing refresh token once; no credential was displayed, logged or copied into git.
+
+The prepared patch adds departmentMargins to the existing snapshot and atomically publishes finance/department-margins.json from that same token session. AR/AP/cash and existing P&L fields remain. No separate QBO pull or schedule is added. Live current margins stay unavailable until this patch publishes the actual export.
+
+An existing defect was found in C:/OmniAgent/qbolive/qbolive.py: run() catches errors, overwrites good data with a needs-setup stub and exits 0. The candidate preserves good data, logs failure and exits 2 for auth expiration or 1 for other errors. Tests cover preservation and the original snapshot contract.
+
+Active exporter candidates contain the QBO extension plus the Maintenance LOCAL-FILE projection hook, under C:/OmniAgent/round21-proof/exporter-candidates-localviews-qbo. They contain no wider BuildOps field pull or UI-export adapter. Installed-source hashes must still match before rollout.
+
+## Team configurations and entry links
+
+All five boards use one app. Each configured teammate has their own identity/dataRoot; Command reads their own Microsoft mail/To Do and own chat files, never Tom's. Everyone gets Construction, Service, Permits, Finance (exactly Scorecard + Payment Mix), Tools, HR and Bonus. Lucas also gets Sales/Marketing. Disallowed tabs are not rendered and their feeds are denied. No QuickBooks or Credit Karma connector is declared for a team board. Team writes are restricted to their own area.
+
+| Person | Verified sign-in | Same-app entry path after v52 deployment |
+|---|---|---|
+| Lucas | lucas.barker@omnimechusa.com | ?person=lucas |
+| Josh | josh.beggs@omnimechusa.com | ?person=josh |
+| Jack | jack@omnimechusa.com | ?person=jack |
+| Tim | timmitchell@omnimechusa.com | ?person=tim |
+
+The registered app host is https://omnimechusa.github.io/omni-command-center/ (Pages main/root, currently v51). The v52 configurations are NOT deployed or authenticated as those four users yet; these are not claimed as four published boards. No artifact kit is needed. Four plain-language own-writer prompts are in claude/TEAM-SETUP-PROMPTS.md.
+
+## Names and badge groups
+
+| Prior collision | Final active name |
 |---|---|
-| Construction Actions vs Command To Do | To Do; construction/todo. Old actions bookmarks redirect; source collection keys remain compatible. |
-| Bonus review vs Construction/Service list switch | Bonus > Construction and Bonus > Service; operating areas also have Review. |
-| Payment mix vs Payment Mix | Payment Mix in active navigation. |
+| Construction Actions / To Do | To Do; old actions bookmarks remain redirects only |
+| Payment mix / Payment Cost Mix / Payment Mix | Payment Mix in navigation, native headings and accessibility labels |
+| Bonus review / area drop-down | Bonus Construction and Service tabs; operating areas retain Review |
 
-Broader prose/code-name sweep is still pending. Do not read this table as a completed audit of every notification template.
+An active-label sweep covers navigation, headings, badge descriptions and toasts. Legacy actions bookmarks and external source/API identifiers remain compatibility aliases; they are not active UI names. Count-capable main tabs are Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; their count slots include zero. Tools and HR have no aggregate slot.
 
-## Badge groups
+Actionable sub-tabs retain their registry criteria. New count groups include operating Review (pending requests), Time Cards (people with cards), Service Dispatch (today's Service visits), Quotes (awaiting approval), permit flags/inspections/review, and both Bonus areas. Informational tabs such as This week, KPIs, Field Reports, Job/Visit Reports, Metrics, Scorecard, Payment Mix, financial references and tool/HR pages have no empty slot. Feed failure is not proof of a zero count; live acceptance remains required.
 
-Count-capable main tabs: Command, Construction, Service, Permits, Sales, Finance, Marketing and Bonus; their count slots include zero. Tools and HR have no aggregate count slot.
+## Freshness and source inventory
 
-Actionable sub-tabs retain their existing registry criteria. Newly completed count groups are Construction/Service Review (pending requests), Time Cards (people with available cards), Service Dispatch (today visits from both service departments), Service Quotes (awaiting approval), Permits flags/inspections/review, and both Bonus review tabs (pending requests). Count bubbles always render for those routes, including zero.
+REGRESSIONS-21.md contains the before/after navigation/data-view inventory and dropping commits. Examined range: R17 4eaa82f through R18 aeb7729/acc50bb to R19 ee28c97. Retained history shows a condense regression, not a literal revert; older unretained rewrites cannot be ruled out. Lost reachable views were restored or given documented homes.
 
-Informational sub-tabs have no slot: This week, KPIs, Field Reports, Job/Visit Reports, Metrics, Scorecard, Payment Mix, QBO log, cash/P&L references, tools/calculators and HR reference views. Reports is no longer navigation; its content homes are recorded below and in REGRESSIONS-21.md. Badge criteria are encoded in CCBadgeRoutes21 rather than an empty placeholder on every tab. Counts for unloaded feeds remain a live acceptance concern; a bubble is not proof of feed health.
+Both nextRefresh render sites use the helper that requires a next time strictly later than source time, including PST/PDT tests. Job Board uses the observed Monday 16:15 cadence when old metadata is invalid. Permit source explains the next Tuesday shift (first after rebuild: Dec 15). Cache read time is labeled Read. New operating views name their real source instead of the old Construction-wide Permit label. Full feed-by-feed cadence acceptance is still pending.
 
-## Freshness audit
+## Runs/week - planned, not realized by this candidate
 
-Both production `nextRefresh` render sites were identified: app3.js and cc/jobboard/view.js. The candidate shared helper requires next_refresh to be strictly later than updatedAt and derives a weekly Pacific occurrence when source metadata is invalid. The actual PC Job Board weekly trigger is Monday 16:15. Tests cover the inverted example and PST/PDT boundaries. Cache-read timestamps are labelled Read, rather than represented as source-generation time. The Permit line explains its next scheduled Tuesday morning run; with the Dec 10 rebuild floor it correctly says Tue Dec 15. Full feed-by-feed expected-cadence coverage remains pending.
+| Work | Before supplied | Intended after |
+|---|---:|---|
+| Chat list | 14 | Round 20 PC; not redone |
+| Olympus | 5 | Round 20 PC; judgment only when unresolved |
+| Tool Purchase | 1 | Round 20 PC |
+| Folder uploads | M/W/F; manual judgment separate | Round 20 PC uploads; Manual watch in Evening |
+| Queue runner | Click-fired | Round 20 mechanical pre-pass; judgment only boots Claude |
+| Bid refresh | 10 stated; Tom/Lucas duplicate scans described | One PC writer; exact refresh/cards skills pending next session |
+| Proposal drift | 1 standalone | KEEP on Claude inside Tuesday Morning; PC port withdrawn |
+| Feature Watch | 1 | PC candidate; two correct real outputs still required |
+| Other judgment work | Separate sessions | 15 weekday shifts + Sunday Evening maximum, gated; one remainder retry only |
+| Whole system | 111 supplied | About 52; about 39 if Tom trims Heartbeat |
 
-## Runs/week — planned, not yet realized
+The 111/52/39 figures are Tom's planning baseline, not a reconciled trigger inventory. Do not count duplicate Bid refresh descriptions twice. No realized R21 boot reduction is claimed before cutover.
 
-| Work | Supplied before | Intended after | Current R21 rollout |
-|---|---:|---|---|
-| Chat list | 14 | 0 scheduled Claude | Round 20; unchanged here |
-| Olympus | 5 | 0 mechanical; judgment only if unresolved | Round 20; unchanged here |
-| Tool Purchase | 1 | 0 | Round 20; unchanged here |
-| Folder uploads | M/W/F; judgment watch separate | PC uploads; manual watch inside Evening | Round 20 port not redone |
-| Queue runner | Click-driven | Claude only for judgment items | Round 20 port not redone |
-| Bid refresh | 10 stated in Round 21; two-person duplication also described | 0 scheduled Claude refreshes | Prompts received; actual refresh/card skills pending next session; not replaced |
-| Proposal drift | 1 standalone | Tuesday Morning shift job; no separate boot | PC port WITHDRAWN by Tom 22:15; no document exports required |
-| Feature watch | 1 | 0 | Exact port + real-network dry-run complete; two real outputs pending |
-| Individual judgment jobs | Numerous individual sessions | 15 weekday shifts + 1 Sunday Evening maximum, fewer if genuinely empty | PC candidate only; Claude must author/install prompts |
-| Whole system | 111 supplied baseline | Approximately 52; approximately 39 if Tom trims Heartbeat | **No realized reduction claimed by R21** |
+The dayplan reuses existing gates. Drift is explicitly weekly scheduled work in Tuesday Morning, without inventing a gate. Systems is Tuesday Evening; site Chrome and Manual watch are M/W/F; Sunday Pricer is inside Evening. Wrap-up writes run first before 13:00; the builder cannot start before 12:50 after the 12:20 refresh. Journal/failure isolation and once-only unstarted remainder dispatch are implemented. Claude must author/install the three prompts and remove superseded schedules. Quarterly financing, button rerun, click queue and Duet remain separate. Intentionally disabled schedules before Friday 20:00 are not reactivated by this work.
 
-The 111/52/39 numbers are Tom's planning estimates, not an authenticated task inventory. Do not sum the two-seat Bid refresh description into the supplied baseline twice. Retries are exceptional, once-only, and add a boot only for documented unstarted remainder.
+## Load calculator milestone and limits
 
-## Incomplete work / external inputs
+The Rev A spec is saved byte-for-byte; its SHA256 guard passes. Valence's 50/60 F pair reproduces 80.7/109 MBH. The private app and shared core provide editable indoor design temperatures, envelope/air/component calculations, supplied-coefficient RTS convolution, and branded PDF. These are not a complete validated residential standard or commercial envelope-response implementation. No licensed table is reproduced and output is never labeled Manual J.
 
-Received: verbatim spec and task-prompt export. Remaining export: bid refresh/cards skills (next session per D4a). Tom withdrew the PC drift port at 22:15; no drift source export is requested. Claude project reference documents are not repository files; no further disk search is being made. Team identities and Systems shift are resolved; no kit export is needed.
+SQLite/Prisma now stores immutable allowlisted inputs, engine-versioned results, exact PDF bytes/digest and estimator confirmations. Identical input/variant/version reuses the result/PDF; SQL triggers reject changes. Each successful private calculation generates its PDF before committing. PDF sections follow Inputs, Method, Results, Next step, with entered inputs and assumptions visible and ESTIMATE in the header.
 
-Still to implement/accept: actual bid-diff application port, live feature-watch acceptance, full feed cadence/badge/name sweep, live exception aggregation, all shared-file deployment and scheduler acceptance runs, complete Mode A county/footprint/climate/vintage pipeline, validated procedure implementations, immutable result records, five-project variance table, four same-app team entry links and verified sign-in acceptance. None of those are represented as completed.
+Handoff requires estimator name, bid reference and reviewed:true. An unconfirmed HTTP request returned 400; repeated confirmations reused the original record. The JSON retains ESTIMATE and the PDF digest. It does NOT yet attach to or change a live bid. Input edits clear result/review; late old-input responses are discarded. Public mode forces lite regardless of body variant and denies private artifacts/confirmations. Owner/financial/unknown fields are stripped before storage. Data/generated SDK stay outside git; dev/start bind 127.0.0.1. A synthetic two-page PDF was visually checked. The shared native core/report bundle was regenerated from canonical source.
 
-**Tom decisions:** ASHRAE Climatic Design Data licence ($2,000 one-time per Tom), ACCA standard purchase, 30-minute ODbL/RCW attorney review before anything public ships. **DSIRE subscription — decide**; optional for expanded coverage, not a blocker for fallback operation. No subscription was purchased and no key was placed in browser code.
+Still incomplete: Mode A Census/county/footprint/NOAA/vintage pipeline, complete procedure validation, native-board/server persistence integration, actual bid attachment, sourced equipment ranges and the five-job +/-10% parity/sign-off. HeatWise and every legacy project remain. Mode C was not started. No fake variance or sign-off was supplied.
 
-## Existing broken behavior found
+| Legacy parity project | Status | Variance / sign-off |
+|---|---|---|
+| Valence Warehouse | Spec temperature-rescaling pair passes; full project re-run pending | Not supplied; no full-project sign-off |
+| Pulse Warehouse | Inputs and re-run pending | Not supplied |
+| Velocity Pickleball | Inputs and re-run pending | Not supplied |
+| Encounter Church | Inputs and re-run pending | Not supplied |
+| Molly Moons | Inputs and re-run pending | Not supplied |
 
-- R18 kept render functions but stranded/reframed data through redirects and selective wrap-up projection. Restoring a function alone did not restore the page; a legacy construction/review redirect was still sending the new Review page away and was repaired.
-- KPI summary used the first historical run; native board uses the latest.
-- Job Board refresh metadata can point earlier than the data timestamp.
-- Exception controls changed memory even when there was no ready storage, producing apparent success followed by loss on reload.
-- Existing `C:/OmniAgent/bidboard/advance.py:818-820` logs a crash and exits 0; `scan.py:576` prints OK even with nonempty problems. These source findings are recorded, not silently changed as part of redoing Round 20.
-- NOAA reports ISD was superseded and stopped updating in August 2025. A new fetcher must use the historical archive deliberately, not request nonexistent 2026 ISD observations. [NOAA service notice](https://www.nesdis.noaa.gov/news/service-location-change-integrated-surface-data-global-hourly).
+The acceptance threshold is +/-10%; no project or HeatWise data was deleted.
 
-## Artifact-only code remaining (9e)
+**Tom decisions:** ASHRAE Climatic Design Data license ($2,000 one-time as supplied by Tom), ACCA standard purchase, and 30-minute ODbL/RCW attorney review before anything public. Until licensed weather is available, computed conditions must retain their NOAA label. **DSIRE subscription - decide**; optional coverage, not a blocker.
 
-- `app5.js:VD.tools` still offers full-page links for surviving calculators; these are legacy compatibility links, not proof those artifacts may be retired.
-- Shared tools.txt contains prior presentation compatibility code; its obsolete blob-iframe presentation hook is removed in the candidate, while the rest is retained to avoid another styling regression.
-- Old proposal runtime `boards/cc/apptools/round11/proposal.html` is a retirement candidate, not deleted. The proposal catalog data file is explicitly excluded.
-- `app18.js` retains old renderer definitions and redirect aliases for inventory/migration. This round removes active legacy Bid Board artifact references from the tool catalog; Claude must update the two filing_rules prompt pointers.
-- Native permit publisher retirement and engineering-owned Job Board publication task retirement remain gated on render/data verification and Claude's prompt edits. Wrap-up HTML generation and emails stay running.
+## Artifact-only code and handover
 
-This list is provisional pending the final retired-artifact reference sweep.
+- Active retired Bid Board artifact references are removed. Claude must replace the two live prompt filing_rules pointers with docs.filing_rules in proposal/meta.json.
+- app5.js VD.tools still contains full-page compatibility links for surviving calculators; these are not authority to retire their data.
+- Shared tools.txt retains older presentation compatibility code while the obsolete blob/iframe hook is removed.
+- Old proposal runtime is a deletion candidate; proposal catalog DATA is excluded.
+- app18.js retains renderer definitions and redirect aliases for migration/source inventory.
+- Permit publisher and engineering-owned Job Board publisher retirement remain gated on native data/render verification and Claude prompt edits. Keep the PC KPI source writer. Wrap-up HTML and all emails, including Friday, keep running.
 
+CLAUDE-TODO-21.md covers prompt/task edits, three shift prompts, engineering-seat work and the MIRROR-LOG row. TEAM-BOARD-CHANGES.md records shared changes. Remaining acceptance includes production deployment, actual four-person sign-in, scheduler/watchdog integration and real-run/retirement proofs. No deletes were performed.
 
-## Add-ons C and D ? candidate verified, not production release
+## Verification
 
-D cancels artifact-kit copies. `lib/teams21.js` is the single per-person configuration, now pinned to the four D1 Microsoft addresses. App sign-in chooses the matching configuration before shared reads; an explicit `?person=` mismatch fails closed. All four get Construction, Service and Permits, Tools, HR and Bonus; Lucas also Sales and Marketing. Finance stays exactly Scorecard + Payment Mix. Uniforms stays inside HR. No per-person source files or branches.
-
-Construction This week now starts with the dispatch week matrix and retains its prior content. Service Dispatch starts with larger Today cards for both Service departments, then the week matrix. Both operating areas have Metrics and Time Cards. Latest time cards open directly; previous ten are selectable below each person. Reports navigation is replaced only after its old content inventory and new homes were recorded in REGRESSIONS-21.md. Service visit/photo/history remains under Jobs; Construction Thursday operations emails remain an owner-only secondary reference under This week.
-
-One PC projection module in **omni-builds/tools/pc21/board_views.py**, included in the shared writer, reads existing local exports. It makes zero BuildOps/Finance API calls and creates no Claude schedule. A reviewed dry-run found 26 current-week visits, four Finance departments and ten timecard people. Private preview output was generated twice only under C:/OmniAgent/round21-proof; no production feed was overwritten.
-
-**Genuine source gaps:** all 26 current-week visits lack confirmed assignees in the existing feed, so their cards appear in an explicit Assignment not provided row. Saved timecards contain neither original clock punches/manual-edit audit history nor per-person scheduled hours; those comparisons show unavailable. Finance P&L MTD covers November, not current December, and has no QTD export. Those eight department/period margin combinations stay unavailable. YTD margins retain their November source range/date. Payment Mix has only its existing aggregate window, not MTD/QTD/YTD fee history. No amount, person assignment, manual edit or report match is inferred.
-
-Billing efficiency uses billed hours / field hours, weighted across departments; gross margin uses Finance Income minus Cost of Goods Sold and the matching Income denominator. Exact job/day/author matches provide timecard visit-report links; unmatched rows retain the original workbook link.
-
-Verification: all 71 current navigation routes passed the real-source desktop audit with zero defects; seven affected routes also passed at 390px mobile with no route errors or page overflow. Unit guards cover weighted metrics, missing periods, explicit assignees, timecard scope, and strict D1 identity matching. PC suite: 25 tests passed after the 22:15 follow-up. Shared board suite passed; existing four browser suites passed. Source labels on the new pages now name their actual backing feed instead of the former main-tab Permit label.
-
-**Systems decision resolved:** Tuesday Evening with gate/systems.json; site Chrome and Manual watch remain M/W/F. Existing Systems gate production must move before the evening shift so the two-hour freshness rule remains useful; this is a rollout edit, not a new gate. Sunday Pricer remains inside Evening only. **No new scheduled Claude run was added.**
-
-The bid refresh/cards rules are explicitly pending next session per D4(a); no inferred port has replaced them. D4(b) is now resolved: keep drift checking on Claude in Tuesday Morning; the PC prototype is a withdrawn refusal stub, never scheduled. The feature watcher now implements the exported three configured URLs (two resolve to the same canonical feed), two official-source searches, exact care filters and preserved state. Its real-network dry-run found 13 matching new notices; no email or live cutoff/state change occurred. Two correct real outputs are still required before retiring its Claude task.
-
-DSIRE subscription ? decide. It remains optional for expanded utility coverage; no browser key or subscription purchase. ASHRAE purchase, ACCA standard and attorney review remain Tom decisions as listed above. Full load-calc Phase 1, production rollout and acceptance remain incomplete; this candidate is not represented as shipped.
-
-
-## Tom 22:15 answers - implemented follow-up, not production rollout
-
-**Drift check PC port withdrawn.** The job is due in Tuesday Morning, using the authoritative Proposal Engine project documents directly. No substitute export cache, new gate file or extra Claude schedule was created. Feature Watch remains a PC port with its existing acceptance gate.
-
-Read C:/OmniAgent/maint/pull.py and service/jobs-index.py first. They use common/bo.py; maint already publishes the full raw visit records, so no current assignee field is being discarded by that projection. Live GET /v1/visits and GET /v1/visits/{id} returned no assigned technician field. The linked /technicians and /assignments routes returned 404. Existing report endpoint GET /v1/reports/timesheets returned 769 entries across the last 90 days, carrying actualStartTime/actualEndTime and nullable actualStartTimeOverride/actualEndTimeOverride. Every override was null. It returned neither editor identity, edit timestamp nor per-person scheduled duration. GET /v1/timesheets returned 404. This is not proof that nobody edited time; original punches and assignment semantics remain unverified. Known visit and known-edit examples/API documentation have been requested. All related UI fields remain unavailable pending the required proof.
-
-`omni-builds/tools/pc21/buildops_fields.py` adds monthly, bounded 90-day timesheet reads through the EXISTING bo.get auth/client; excludes pay/labor rates, cost and unrelated notes; never retries 401/403; privately captures candidates. `patch_existing_exports.py` prepares a patch to the existing hourly maint script, consuming its already-fetched visits rather than scanning a second catalog. No separate schedule is introduced and nothing is installed yet.
-
-**Margin pull gap solved in private proof.** Existing qbolive MTD/YTD reports are Accrual; the extension preserves that basis. The existing OAuth/report client returned MTD, QTD and YTD Classes P&L for all four departments. All twelve department/period combinations reconciled Income - COGS = Gross Profit; report period and basis are validated. Private preview Metrics now has current margins for all periods. Live files still retain their actual prior source until the existing writer patch is deployed with the complete release. The patch adds departmentMargins to the snapshot and atomically publishes finance/department-margins.json from that same session; no separate QBO auth or scheduled pull.
-
-**Additional broken behavior found:** C:/OmniAgent/qbolive/qbolive.py run() catches errors, overwrites the good snapshot with a needs-setup stub and exits 0. The candidate patch preserves good files, logs one failure and exits 2 for auth expiration or 1 for other failures. Tests verify preservation and exit codes.
-
-**Team read guard correction:** owner Metrics reads the complete normalized department projection. Team Metrics fetches a different shared projection containing only Scorecard and Payment Mix values; P&L margin values and raw reports are never fetched. Direct team reads of the full metrics projection are denied. This preserves D's explicit Finance allowlist even though Tom's Metrics now includes P&L-derived margins.
-
-Validation: 25 PC contracts pass, including report date/basis/reconciliation, missing values, one-call auth failure, private candidate writes, existing-writer failure preservation, Tuesday drift placement and strict team projection privacy. Current-margin Construction/Service preview routes pass mobile checks. No accounting record changed, no mail was sent, no new Claude run was added and no production feed/script/schedule was deployed. The private QBO proof necessarily refreshed and persisted the existing OAuth token once through the existing client; no credential was displayed or copied into git.
-
-All Claude schedules that could fire before Friday 20:00 Pacific are intentionally disabled per Tom. This is recorded as coordination state, not used as a reason to skip rollout safeguards or reactivate anything.
+121 repository tests passed with one existing skip; 27 PC contracts passed; TypeScript passed. Board guards passed. The full 71-route desktop audit passed before the latest source-layout refinement; all six affected routes passed again at desktop and 390px mobile. Nine real native tools pass. Private HTTP checks verify saved PDF digest/idempotence, explicit confirmation and public boundaries. Synthetic checks are not substitutes for Tom's known BuildOps examples or five-project engineering parity.

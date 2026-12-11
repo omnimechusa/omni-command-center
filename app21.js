@@ -75,7 +75,7 @@ showRouteFreshness=function(key,reads){
  else if(cur.tab==='sales')rules={days:weekday,times:['12:20','16:20']};
  else if(key==='finance_score'||/^(construction|service)_metrics$/.test(key))rules={days:daily,times:['04:30']};
  else if(cur.tab==='marketing')rules={days:weekday,times:['19:00']};
- else if(/^(construction|service)_timecards$/.test(key))explanation='Saved timecards update when the existing report intake saves a new workbook. No separate Time Cards or Claude schedule exists; the source date above is the newest saved report.';
+ else if(/^(construction|service)_timecards$/.test(key))explanation='The existing hourly Maintenance job republishes saved timecards. The source date is the newest workbook received; no newer report is invented and no separate Claude run is scheduled.';
  else if(cur.tab==='hr')explanation='Updated when orders or account records change; no scheduled refresh is expected.';
  else if(cur.tab==='tools')explanation='Shared tool source loads when opened; address requests are processed by the PC writer. No scheduled Claude refresh.';
  else if(cur.tab==='command')explanation='Own Microsoft data refreshes while this board is open; chat lists refresh on the PC at 05:52 and 18:52 daily. Writer receipts show their own source dates.';
