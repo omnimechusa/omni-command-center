@@ -66,3 +66,5 @@ REPORT-21.md, REGRESSIONS-21.md, CLAUDE-TODO-21.md and TEAM-BOARD-CHANGES.md tra
 22:15 follow-up: drift remains a Tuesday Morning Claude job; no PC port or source exports. Existing-writer QBO margin retrieval is proved privately; BuildOps assignment/manual-audit verification remains pending. Team Metrics cannot fetch the owner P&L projection.
 
 22:50 degraded board: jobs down the left until verified people arrive; Time Cards retains full cards and totals; current margins stay unavailable until an actual department export exists. Route A/B waits for Tom without blocking these views. R21-STORE private API persistence/confirmation is verified; native-board integration is still pending.
+
+Board guards now run on Windows CI on source/contract changes, including the strict next-refresh invariant and team boundaries. Draft review: https://github.com/omnimechusa/omni-command-center/pull/27; companion https://github.com/omnimechusa/omni-builds/pull/1.
