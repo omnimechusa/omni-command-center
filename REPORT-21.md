@@ -1,5 +1,11 @@
 # Round 21 - current implementation and release report
 
+## 12/11 resumed work and login repair
+
+Production Pages now runs v53 from login-only PR #28 (main commit 76670fc). Its deployed startup and canonical Microsoft return URL were verified in a clean browser. Failed callback errors are visible; silent token failures no longer trigger automatic redirects; explicit retry recovers unfinished interactions. Real account completion remains interactive and has not been claimed.
+
+This unfinished Round 21 branch now includes that production repair and advances to v54 so its later release cannot overwrite the fix or reuse an older cache. Full repository tests and desktop/mobile auth browser checks pass after integration. Earlier v51 production/v52 candidate descriptions below are historical; the broader Round 21 features remain unreleased in PR #27. The remaining calculator, real-person sign-in, shift-handshake, and source/procedure blockers below remain open.
+
 **Candidate, not a completed production release.** Code is on task/round21-final (Command Center) and task/round21-loadcalc (omni-builds). Round 20 jobs were not redone. No new scheduled Claude run, public load-calculator release or task retirement has occurred. Live operational publications are identified in the work-order section below; the app remains a candidate. The remaining work below is not marked done by preview tests.
 
 ## 12/11 work order - live progress

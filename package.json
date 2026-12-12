@@ -1,10 +1,10 @@
 {
   "name": "omni-command-center",
   "private": true,
-  "version": "0.0.52",
+  "version": "0.0.54",
   "scripts": {
     "dev": "python -m http.server 8765 --bind 127.0.0.1",
-    "test": "node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p \"test_*.py\" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs",
+    "test": "node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p \"test_*.py\" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs",
     "test:r21-browser": "node tools/test-ui21.cjs && node tools/test-regressions21.cjs && node tools/test-exceptions21.cjs && node tools/test-native21.cjs"
   }
 }

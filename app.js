@@ -39,7 +39,7 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => `<div class="err">${esc(e && e.message || e)}</div>`;
+const err = e => `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
 const store = {
   get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
   set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
@@ -51,17 +51,46 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = t
 
 /* ---------------- auth ---------------- */
 let pca = null, account = null;
+let authFailure = null, signInBusy = false;
 function clientId() { return C.clientId || store.get('clientId', ''); }
+function authRedirectUri() {
+  // Entra registers the app directory, not index.html or the legacy next entry.
+  return location.origin + location.pathname.replace(/(?:next\/)?(?:index\.html)?$/, '');
+}
+function signInError(error) {
+  const code = error?.errorCode || '';
+  const message = code === 'interaction_in_progress' ? 'A previous sign-in did not finish. Try signing in again.' :
+    code === 'state_not_found' || code === 'no_token_request_cache_error' ? 'Your previous sign-in expired. Try signing in again in this window.' :
+    error?.message || 'Microsoft sign-in did not finish. Try again.';
+  const failure = new Error(message);
+  failure.needsSignIn = true;
+  return failure;
+}
+window.CCSignIn = async function () {
+  if (signInBusy) return;
+  signInBusy = true;
+  const button = $('#signin');
+  if (button) button.disabled = true;
+  try {
+    // Only an explicit retry clears an unfinished interaction for this app.
+    if (authFailure?.errorCode === 'interaction_in_progress') await pca.clearCache();
+    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri()});
+  } catch (error) {
+    authFailure = error;
+    signInScreen(error);
+  } finally { signInBusy = false; }
+};
 async function initAuth() {
   if (DEMO) { CCProfiles.set({...CCProfiles.roles.owner,role:'owner',name:'Tom',email:'tcm@omnimechusa.com',todoList:C.todoMain},'tcm@omnimechusa.com'); return true; }
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
-    auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: location.origin + location.pathname},
+    auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: authRedirectUri()},
     cache: {cacheLocation: 'localStorage'}
   });
   await pca.initialize();
-  const r = await pca.handleRedirectPromise().catch(() => null);
-  account = (r && r.account) || pca.getAllAccounts()[0] || null;
+  // A failed return must not silently reuse an old account and redirect again.
+  const r = await pca.handleRedirectPromise();
+  account = (r && r.account) || pca.getActiveAccount() || pca.getAllAccounts()[0] || null;
   if (account) pca.setActiveAccount(account);
   if (account) {
     CCProfiles.set(null,account.username);
@@ -74,7 +103,12 @@ async function initAuth() {
 }
 async function token() {
   try { return (await pca.acquireTokenSilent({scopes: SCOPES, account})).accessToken; }
-  catch (e) { await pca.acquireTokenRedirect({scopes: SCOPES, account}); throw new Error('Signing in…'); }
+  catch (e) {
+    authFailure = e;
+    if (e instanceof window.msal.InteractionRequiredAuthError || ['interaction_required','login_required','consent_required','no_account_error','interaction_in_progress'].includes(e.errorCode)) throw signInError(e);
+    // Network/server failures stay on the page; redirecting cannot repair them.
+    throw e;
+  }
 }
 
 /* ---------------- graph ---------------- */
@@ -1124,10 +1158,11 @@ function setupScreen() {
   <div class="addrow"><input id="cid" placeholder="Application (client) ID"><button class="btn pri" id="savecid">Save</button></div></div></div>`;
   $('#savecid').onclick = () => { const v = $('#cid').value.trim(); if (!/^[0-9a-f-]{36}$/i.test(v)) return toast('That isn\'t a client ID'); store.set('clientId', v); location.reload(); };
 }
-function signInScreen() {
+function signInScreen(error) {
   view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
-  <p><button class="btn pri big" id="signin">Sign in</button></p></div>`;
-  $('#signin').onclick = () => pca.loginRedirect({scopes: SCOPES});
+  ${error ? '<div class="err" role="alert">'+esc(signInError(error).message)+'</div>' : ''}
+  <p><button class="btn pri big" id="signin">${error ? 'Try sign-in again' : 'Sign in'}</button></p></div>`;
+  $('#signin').onclick = window.CCSignIn;
 }
 async function boot() {
   captureLeadLink();
@@ -1139,7 +1174,7 @@ async function boot() {
     void syncToolCatalog();
     if (isTomMailbox()) void tomSignature.load().catch(() => {});
     if (!useLeadLink()) render();
-  } catch (e) { view.innerHTML = err(e); }
+  } catch (e) { authFailure = e; if (pca && !account) signInScreen(e); else view.innerHTML = err(e); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });
 /* LIVE REFRESH (ORG-044, Tom 12/2 "the command center, today isn't live updating which it should be"): before this the app only reloaded
