@@ -9,6 +9,12 @@ Work's Refresh chats control uses the desktop board's signed-in `Claude Code Rem
 Installable home-screen app (PWA) for Tom's Command Center. Plain HTML/JS, no server, no build step.
 Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph, delegated).
 
+## Sign-in recovery (v53)
+
+Failed Microsoft returns display their error and a retry button. Expired sessions offer **Sign in again**; background reads and network failures never start automatic sign-in redirects. If a previous interaction is stuck, an explicit retry clears this application's Microsoft sign-in cache. App data and board profiles are retained. Directory, `index.html`, and legacy `next/` entries use the registered directory return URL.
+
+`npm test` includes authentication regression checks. With Playwright available, `node tools/test-auth-browser.cjs` verifies desktop/mobile callback errors, explicit recovery, and startup with the bundled Microsoft library. Real account completion still requires the user's interactive Microsoft sign-in.
+
 ## Tabs (v8, 11/29/26: same tabs, cards and buttons as the desktop Command Center)
 | Tab | Sub-tabs |
 |---|---|
