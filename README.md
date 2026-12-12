@@ -118,3 +118,10 @@ PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-jo
 Round 17 (v49): `node tools/parity-round17.cjs` compares current-source framed/native defaults and saved runs at 390/1440; `node tools/board-round17.cjs` checks real board routes, scrolling, runtime refresh and run audit writes. Set `CC_PARITY_OUTPUT=cc-fixes-1204/shots-17`. `parity-tools` and `parity-native-tools` use the same comprehensive gate. Screenshots and real data stay in synced SharePoint or TEMP.
 
 `tools/service-jobs-index.py` uses the existing GET-only `C:/OmniAgent/common/bo.py` helper. Install with `tools/install-service-jobs-index.ps1`; the PC task runs at 6:10 AM. It exports the job index and visit report links, never photo copies. Report ownership uses exact job identifiers and the scorecard's department/maintenance classification. Ambiguous identities stay unmatched. `tools/shared-tools-17.patch` records the shared team-board loader change; `lib/native-tools.js` is its host source.
+
+
+## Round 21 candidate
+
+Candidate details, limits and acceptance are in REPORT-21.md; source-based view inventory is REGRESSIONS-21.md. The same app selects four team configurations by verified Microsoft identity (optional ?person= entry link); no artifact kit copies. Add-on C dispatch, metrics and Time Cards read three projections from the existing PC exports. Canonical PC sources live in omni-builds/tools/pc21. Generate private previews there before running tools/audit-routes21.cjs; that manual audit reads C:/OmniAgent/round21-proof/views for these feeds. `npm test` includes the model, identity and Finance guards; browser checks require Playwright via NODE_PATH pointing to the isolated round21-builds/node_modules.
+
+No production rollout, new Claude schedule or task retirement is represented by the candidate tests. Missing bid skills, BuildOps source verification and remaining load-calc Phase 1 work are explicit in the report and handover.

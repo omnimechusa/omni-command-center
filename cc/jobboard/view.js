@@ -589,6 +589,9 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   var RV = { st: null, db: null, dbState: 'loading', reason: {}, list: 'Construction', who: '' };
   function rvId(job, emp, phase){ return String(job) + '|' + (emp || '*') + '|' + (phase || ''); }
   function rvDocId(id){ return id.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 140); }
+  var REQUESTS21=null,REQUEST_ERROR21="",REQUEST_LOADING21=false,REQUEST_AT21=0;
+  var requestTimer21=setInterval(function(){if(MODE==='review'&&ENV.host.isConnected)renderReview();},120000);
+  window.addEventListener('pagehide',function(){clearInterval(requestTimer21);},{once:true});
   function rvInit(){
     if(RV.st) return;
     var R = BOARD.review || {}, st = {};
@@ -600,7 +603,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
       if(!db){ RV.dbState = 'none'; if(MODE === 'review') renderReview(); return; }
       RV.db = db; RV.dbState = 'ok';
       db.collection('exclusions').onSnapshot(function(snap){
-        var was = RV.dbState; RV.dbState = (snap.missing && true) ? 'wait' : 'ok';
+        var was = RV.dbState; RV.dbState = 'ok'; // A readable empty collection can accept its first confirmed write.
         snap.docs.forEach(function(d){ var x = d.data() || {}; if(!x.job) return; var id = rvId(x.job, x.emp, x.phase);
           if(x.excluded) RV.st[id] = { job: String(x.job), emp: x.emp || '*', phase: x.phase || '', reason: x.reason || 'excluded on the Review tab' }; else delete RV.st[id]; });
         if(MODE === 'review') renderReview();
@@ -623,12 +626,15 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     return tot;
   }
   function rvPoolCount(tot){ var inn = {}; Object.keys(tot).forEach(function(k){ if(tot[k].inn) inn[tot[k].emp] = 1; }); return Object.keys(inn).length; }
-  function rvSave(t, on){
+  async function rvSave(t, on){
+    if(!window.CCCanGrantException21 || !window.CCCanGrantException21()) throw Error('Only Tom can grant exceptions from Bonus');
+    if(!RV.db || RV.dbState !== 'ok') throw Error('Exception storage is not ready; nothing changed');
     var id = rvId(t.job, t.emp, t.phase);
-    if(on) RV.st[id] = { job: t.job, emp: t.emp, phase: t.phase, reason: t.reason || 'excluded on the Review tab' }; else delete RV.st[id];
-    renderReview();
-    if(RV.db){ RV.db.doc('exclusions/' + rvDocId(id)).set({ job: String(t.job), emp: t.emp, phase: t.phase || '', excluded: !!on, reason: t.reason || '', updatedAt: new Date().toISOString() })
-      .catch(function(e){ RV.dbState = 'error:' + ((e && e.code) || 'failed'); renderReview(); }); }
+    try {
+      await RV.db.doc('exclusions/' + rvDocId(id)).set({job:String(t.job),emp:t.emp,phase:t.phase||'',excluded:!!on,reason:t.reason||'',updatedAt:new Date().toISOString()});
+      if(on) RV.st[id]={job:t.job,emp:t.emp,phase:t.phase,reason:t.reason||'Approved by Tom in Bonus'}; else delete RV.st[id];
+      renderReview();
+    } catch(e){ RV.dbState='error:'+((e && (e.code||e.message))||'save_failed');renderReview();throw e; }
   }
   // One person's points on one job: the same card on the Review tab and on the job's KPI report (Tom 11/17 7:48 PM). Every area shows
   // points earned / possible and the %.
@@ -656,8 +662,14 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     if(o.eff) h += rvB(esc(o.eff), 'eff');
     return h + '</div></div>';
   }
+  var FIXED_REVIEW = null;
   function renderReview(){
+    if(!REQUEST_LOADING21 && Date.now()-REQUEST_AT21>=120000 && window.CCExceptionRequests21){
+      REQUEST_LOADING21=true;REQUEST_AT21=Date.now();window.CCExceptionRequests21().then(function(rows){REQUEST_LOADING21=false;REQUESTS21=rows;REQUEST_ERROR21='';if(MODE==='review')renderReview();},function(){REQUEST_LOADING21=false;REQUEST_ERROR21='Exception request feed unavailable; requests have not been checked.';if(MODE==='review')renderReview();});
+    }
+
     rvInit();
+    if(FIXED_REVIEW)RV.list=FIXED_REVIEW;
     var R = BOARD.review || {}, jobs = R.jobs || [];
     function f(v){ return (v===null||v===undefined) ? 'n/a' : Math.round(v)+'%'; }
     var base = rvScores(null), now = base, raw = (function(){ var s = RV.st; RV.st = {}; var t = rvScores(null); RV.st = s; return t; })();
@@ -679,15 +691,16 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
                   lab: function(a,b){ return jp(b,'lab')-jp(a,'lab'); }, hrs: function(a,b){ return jp(b,'hrs')-jp(a,'hrs'); } };
     jobs = jobs.slice().sort(SORTS[RV.sort||'neg']);
     var h = '<div class="shell"><h1 style="margin:18px 0 4px;">Review: what is driving the scores</h1><div class="section-note">'+esc(R.quarter||'')+' · as of '+esc(R.asOf||'')+'. Every job with points at stake this quarter. Sort by what is hurting or helping, or by how far over budget. Check a box to exclude the whole job, one person on it, or one phase\'s hours, and see what it does to everyone first. Exclusions save to this page and apply on the next Monday run.</div>';
-    h += '<div class="dept-tabs" style="margin:10px 0;"><button type="button" class="dept-tab rv-list'+(L==='Construction'?' active':'')+'" data-list="Construction"'+(L==='Construction'?'':' style="color:var(--ink);"')+'>Construction exclusions</button><button type="button" class="dept-tab rv-list'+(L==='Service'?' active':'')+'" data-list="Service"'+(L==='Service'?'':' style="color:var(--ink);"')+'>Service exclusions</button></div>';
+    if(!FIXED_REVIEW)h += '<div class="dept-tabs" style="margin:10px 0;"><button type="button" class="dept-tab rv-list'+(L==='Construction'?' active':'')+'" data-list="Construction"'+(L==='Construction'?'':' style="color:var(--ink);"')+'>Construction exclusions</button><button type="button" class="dept-tab rv-list'+(L==='Service'?' active':'')+'" data-list="Service"'+(L==='Service'?'':' style="color:var(--ink);"')+'>Service exclusions</button></div>';
     h += '<div style="margin:6px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><label for="rv-who" style="font-weight:700;">Show jobs for</label><select id="rv-who" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-size:.95rem;"><option value="">Everyone ('+jobs.length+' jobs)</option>'+Object.keys(names).sort().map(function(n){ return '<option value="'+esc(n)+'"'+(n===RV.who?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>'+(RV.who?'<span class="dir-meta">'+jobs.length+' job'+(jobs.length===1?'':'s')+' with '+esc(RV.who)+'</span>':'')
       +'<label for="rv-sort" style="font-weight:700;margin-left:8px;">Sort</label><select id="rv-sort" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-size:.95rem;">'
       +[['neg','Biggest drag on scores'],['pos','Biggest lift to scores'],['cost','Most over cost budget'],['lab','Most over labor $ budget'],['hrs','Most over hours budget']].map(function(o){ return '<option value="'+o[0]+'"'+((RV.sort||'neg')===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'
       +'<label style="display:flex;gap:6px;align-items:center;margin-left:8px;"><input type="checkbox" id="rv-under"'+(RV.under?' checked':'')+' style="width:18px;height:18px;"> Only jobs pulling someone under the bar</label></div>';
     // Tom 11/20: change orders over 16 labor hours show as sub cards on their own job card below (not a box above everything)
     var COS = R.changeOrders || {};
-    var ds = RV.dbState === 'ok' ? 'Exclusions save as you click (shared board on SharePoint).' : RV.dbState === 'loading' ? 'Connecting to the shared board…' : RV.dbState === 'wait' ? 'Waiting for the team board switchover \u2014 live data appears here once it\u2019s done. You can still try exclusions to see the effect.' : /server_not_connected|not available|consent|not_granted|reauth/i.test(RV.dbState) ? 'Connect Microsoft 365 in claude.ai Settings > Connectors to see live data. You can still try exclusions to see the effect.' : RV.dbState === 'none' ? 'Exclusions can\'t be saved in this view (shared database didn\'t load). You can still try them to see the effect.' : 'Couldn\'t reach the shared board ('+RV.dbState.replace(/^error:/,'')+'). You can still try exclusions to see the effect.';
-    h += '<div class="count-note">'+esc(ds)+' Pool split now (both lists): <strong>'+rvPoolCount(now)+'</strong> people in (with no exclusions: '+rvPoolCount(raw)+').</div>';
+    var grant21=!!(window.CCCanGrantException21 && window.CCCanGrantException21());
+    var ds = grant21 ? (RV.dbState==='ok' ? 'Exceptions save to the shared board after storage confirms the write.' : 'Exception storage is unavailable; nothing can be changed. '+RV.dbState) : 'Request an exception for Tom to approve or deny in Bonus.';
+    h += '<div class="count-note">'+esc(REQUEST_ERROR21)+' '+esc(ds)+' Pool split now (both lists): <strong>'+rvPoolCount(now)+'</strong> people in (with no exclusions: '+rvPoolCount(raw)+').</div>';
     h += '<div class="section"><div class="section-head"><h2>'+L+' scores with your exclusions (finished jobs counted as if Closed)</h2></div><div class="panel"><div class="pts-wrap"><table class="pts-table"><thead><tr><th>Person</th><th>Bar</th><th>No exclusions</th><th>With exclusions</th><th>In the pool?</th></tr></thead><tbody>';
     Object.keys(now).sort(function(a,b){ return (now[a].former?1:0)-(now[b].former?1:0) || (a<b?-1:a>b?1:0); }).forEach(function(k){ var t = now[k], r = raw[k]; if(t.dept !== L) return; h += '<tr'+(t.former?' style="opacity:.45;"':(RV.who===t.emp?' style="outline:2px solid var(--kelly-text);"':''))+'><td>'+esc(t.emp)+(t.former?' <span class="rv-chip">no longer here · no bonus</span>':'')+'</td><td>'+t.bar+'%</td><td>'+f(r.pct)+'</td><td class="pts-tot">'+f(t.pct)+'</td><td>'+(t.former?'No (no longer here)':(t.inn?'Yes':'No'))+(t.inn!==r.inn?(t.inn?' (in because of an exclusion)':' (out because of an exclusion)'):'')+'</td></tr>'; });
     h += '</tbody></table></div></div></div>';
@@ -695,8 +708,13 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     if(!jobs.length) h += '<div class="section"><div class="panel"><p class="pts-how">No '+L.toLowerCase()+' jobs match.</p></div></div>';
     jobs.forEach(function(j, ji){
       var jid = rvId(j.key, '*', ''), jOn = !!RV.st[jid];
-      var cb = function(emp, ph, on, dis){ return '<input type="checkbox" class="rv-cb" data-job="'+esc(j.key)+'" data-emp="'+esc(emp)+'" data-phase="'+esc(ph)+'"'+(on?' checked':'')+(dis?' disabled':'')+' style="width:18px;height:18px;flex:none;">'; };
+      var cb = function(emp, ph, on, dis){ if(!grant21)return ph||emp!=='*'?'':'<button class="btn rv-request21" data-job="'+esc(j.key)+'">Request exception</button>'; dis=dis||RV.dbState!=='ok'; return '<input type="checkbox" class="rv-cb" data-job="'+esc(j.key)+'" data-emp="'+esc(emp)+'" data-phase="'+esc(ph)+'"'+(on?' checked':'')+(dis?' disabled':'')+' style="width:18px;height:18px;flex:none;">'; };
       h += '<div class="rv-card'+(jOn?' rv-off':'')+'">';
+      (REQUESTS21||[]).filter(function(r){return String(r.job)===String(j.key);}).forEach(function(r){
+        h+='<div class="count-note"><b>Exception '+esc(r.status)+'</b>: '+esc(r.source_person)+' ('+esc(r.requested_by)+') ? '+esc(r.requested_at)+' ? '+esc(r.note||'');
+        if(grant21 && r.status==='pending')h+='<button class="btn rv-decision21" data-id="'+esc(r.id)+'" data-job="'+esc(j.key)+'" data-status="approved">Approve exception</button><button class="btn rv-decision21" data-id="'+esc(r.id)+'" data-job="'+esc(j.key)+'" data-status="denied">Deny exception</button>';
+        h+='</div>';
+      });
       h += '<div class="rv-head"><label class="rv-check">'+cb('*','',jOn,false)+'<span>Exclude whole job</span></label>';
       var ji_ = jImp(j);
       h += '<div class="rv-title"><span class="rv-key">'+esc(j.key)+'</span> '+esc(j.name||'')+'<span class="rv-chip">'+esc(j.status||'')+'</span><span class="rv-chip" style="'+(ji_<0?'color:var(--critical);':'color:var(--kelly-text);')+'">'+(ji_>=0?'+':'')+Math.round(ji_)+' pts vs the bar'+(RV.who?' for '+esc(RV.who.split(' ')[0]):'')+'</span></div>';
@@ -734,13 +752,17 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     });
     h += '</div>';
     VROOT.getElementById('app').innerHTML = h;
+    VROOT.querySelectorAll('.rv-decision21').forEach(function(b){b.addEventListener('click',async function(){
+      b.disabled=true;try{if(b.dataset.status==='approved')await rvSave({job:b.dataset.job,emp:'*',phase:''},true);await window.CCExceptionDecision21(b.dataset.id,b.dataset.status);REQUESTS21=REQUESTS21.map(function(r){return r.id===b.dataset.id?Object.assign({},r,{status:b.dataset.status}):r;});renderReview();}catch(e){b.disabled=false;window.alert('Decision was not saved: '+e.message);}
+    });});
+    VROOT.querySelectorAll('.rv-request21').forEach(function(b){b.addEventListener('click',async function(){try{if(!window.CCRequestException21)throw Error('Requests unavailable in this surface');await window.CCRequestException21({job:b.dataset.job,area:RV.list});}catch(e){window.alert('Request was not saved: '+e.message);}});});
     var sel = VROOT.getElementById('rv-who'); if(sel) sel.addEventListener('change', function(){ RV.who = sel.value; renderReview(); });
     var so = VROOT.getElementById('rv-sort'); if(so) so.addEventListener('change', function(){ RV.sort = so.value; renderReview(); });
     var un = VROOT.getElementById('rv-under'); if(un) un.addEventListener('change', function(){ RV.under = un.checked; renderReview(); });
     Array.prototype.forEach.call(VROOT.querySelectorAll('.rv-list'), function(b){ b.addEventListener('click', function(){ RV.list = b.getAttribute('data-list'); renderReview(); }); });
-    Array.prototype.forEach.call(VROOT.querySelectorAll('.rv-cb'), function(cb){ cb.addEventListener('change', function(){
+    Array.prototype.forEach.call(VROOT.querySelectorAll('.rv-cb'), function(cb){ cb.addEventListener('change', async function(){
       var t = { job: cb.getAttribute('data-job'), emp: cb.getAttribute('data-emp') || '*', phase: cb.getAttribute('data-phase') || '' };
-      rvSave(t, cb.checked);
+      cb.disabled=true;try{await rvSave(t, cb.checked);}catch(e){cb.checked=!cb.checked;window.alert('Exception was not saved: '+e.message);}
     }); });
   }
   function savePdf(name, noteEl){
@@ -1509,7 +1531,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     var h = '<div class="dir-inner">';
     h += '<div class="dir-top"><div class="dir-brand"><span class="brand-mark"></span><span>Omni Mechanical · Job Board</span></div>';
     h += '<div class="dept-tabs"><button type="button" class="dept-tab'+(MODE==='construction'?' active':'')+'" data-mode="construction">Construction</button><button type="button" class="dept-tab'+(MODE==='service'?' active':'')+'" data-mode="service">Service</button><button type="button" class="dept-tab'+(MODE==='review'?' active':'')+'" data-mode="review">Review</button><button type="button" class="dept-tab'+(MODE==='permits'?' active':'')+'" data-mode="permits">Permits</button></div>';
-    h += '<div class="dir-meta">'+(BOARD.updatedAt?'Refreshed '+fmtDate(BOARD.updatedAt):'')+(BOARD.nextRefresh?' · next refresh '+fmtDate(BOARD.nextRefresh):'')+'</div></div>';
+    h += '<div class="dir-meta">'+(BOARD.updatedAt?'Refreshed '+fmtDate(BOARD.updatedAt):'')+(BOARD.nextRefresh?' · next refresh '+fmtDate(window.CCSchedule21 ? window.CCSchedule21.upcoming(BOARD.updatedAt,BOARD.nextRefresh) : ''):'')+'</div></div>';
     if(MODE==='service'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderService(); return; }
     if(MODE==='review'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderReview(); return; }
     if(MODE==='permits'){ h += '</div>'; VROOT.getElementById('dir').innerHTML = h; wireModes(); renderPermits(); return; }
@@ -1541,6 +1563,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   }
   var MODE = 'construction'; if(!true) try{ if(/^#service/.test(LOC.hash)) MODE = 'service'; if(/^#review/.test(LOC.hash)) MODE = 'review'; if(/^#permits/.test(LOC.hash)) MODE = 'permits'; }catch(e){}
   function setMode(m){
+    if(/^review-(construction|service)$/.test(m)){FIXED_REVIEW=m==='review-service'?'Service':'Construction';m='review';}
     ENV.M.mode = m || MODE;
     if(!m || m === MODE) return; if(!BOARD){ MODE = m; return; } MODE = m;
     if(!true){ try{ LOC.hash = (m === 'service' || m === 'review' || m === 'permits') ? m : ('j' + (CURRENT ? CURRENT.key : '')); }catch(e){} }
@@ -1670,7 +1693,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   }
   }
   whenSPDB(function(SP){
-    if(SP && true) SP.onTab(function(t){ if(TABS_JB.some(function(x){ return x[0] === t; })) setMode(t); });
+    if(SP && true) SP.onTab(function(t){ if(/^review-(construction|service)$/.test(t)){FIXED_REVIEW=t==='review-service'?'Service':'Construction';MODE='';setMode('review');return;} if(TABS_JB.some(function(x){ return x[0] === t; })) setMode(t); });
     if(!SP){
       // spdb.js missing: fall back to a board-data.js beside the page (old standalone layout)
       var b = document.createElement('script'); b.src = 'board-data.js'; b.onload = bootBoard; b.onerror = function(){ showFail('The shared database script (spdb.js) didn’t load, so the live Job Board can’t be read here.'); }; document.head.appendChild(b); return;

@@ -28,7 +28,7 @@
 
   <nav class="tabs" role="tablist" aria-label="Dashboard pages">
     <button class="tab" type="button" role="tab" id="tab-scorecard" data-tab="scorecard" aria-selected="true">Department Scorecard</button>
-    <button class="tab" type="button" role="tab" id="tab-payment-cost" data-tab="payment-cost" aria-selected="false">Payment Cost Mix</button>
+    <button class="tab" type="button" role="tab" id="tab-payment-cost" data-tab="payment-cost" aria-selected="false">Payment Mix</button>
   </nav>
 
   <section id="departments" data-tab-page="scorecard">
@@ -70,11 +70,11 @@
   </section>
 
   <section id="payment-cost" data-tab-page="payment-cost" hidden>
-    <h2>Payment Cost Mix: what getting paid costs</h2>
+    <h2>Payment Mix: what getting paid costs</h2>
     <div class="bar pexp" id="pay-exports">
       <a class="btn" data-save="Omni_Payment_Cost_Mix.xlsx" href="/_blob/83ec93727ac386be104e22c9afa381ca">Download Excel</a>
       <a class="btn alt" data-save="Omni_Payment_Cost_Mix.pdf" href="/_blob/ad8f30930d03edcb87571328adfb18eb">Download PDF</a>
-      <span class="muted">Payment mix only, this year to date. Rebuilt weekly with the data.</span>
+      <span class="muted">Payment Mix only, this year to date. Rebuilt weekly with the data.</span>
     </div>
     <p class="muted">Card and ACH processing fees by department, this year to date (the period picker doesn't change this section). Blended on everything = all fees ÷ every dollar collected: add it on top of the margin target when pricing that department's work. Rebuilt weekly from BuildOps payments and Payabli rates.</p>
     <div class="cards">
@@ -84,7 +84,7 @@
       <article class="card" id="pay-residential-construction"><h3>Residential Construction</h3><div class="eff"><span class="big" data-draw="pm-val" data-source="payrates" data-field="blended_all" data-where="department=Residential%20Construction">—</span><span class="muted">of every dollar</span></div><dl><dt>Paid-method share</dt><dd data-draw="pm-val" data-source="payrates" data-field="paid_share" data-where="department=Residential%20Construction">—</dd><dt>Cost on paid methods</dt><dd data-draw="pm-val" data-source="payrates" data-field="blended_paid" data-where="department=Residential%20Construction">—</dd></dl></article>
     </div>
     <div class="tw">
-      <table data-source="payrates" data-row-key="department" aria-label="Payment mix and cost by department">
+      <table data-source="payrates" data-row-key="department" aria-label="Payment Mix and cost by department">
         <thead><tr>
           <th data-field="department">Department</th><th class="n" data-field="collected">Collected</th><th class="n" data-field="card_share">Card share</th><th class="n" data-field="card_cost">Card cost</th><th class="n" data-field="ach_share">ACH share</th><th class="n" data-field="ach_cost">ACH cost</th><th class="n" data-field="free_share">Check / other share</th><th class="n" data-field="paid_share">Paid-method share</th><th class="n" data-field="blended_paid">Blended on paid methods</th><th class="n" data-field="blended_all">Blended on everything</th>
         </tr></thead>

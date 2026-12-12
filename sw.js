@@ -1,17 +1,22 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v53';
+const SHELL = 'omni-cc-v54';
 const FILES = [
-  'app19.js?v=53',
-  'app18.js?v=53','round18.css?v=53','lib/profiles18.js?v=53','lib/maint.js?v=53','docs/ONBOARD-TEMPLATE.md',
-  'lib/native-tools.js?v=53', 'app17.js?v=53',
-  'lib/spend-core.js?v=53', 'spend.js?v=53',
-  'index.html', 'round11.css?v=53', 'styles.css?v=53', 'round6.css?v=53', 'round9.css?v=53', 'config.js?v=53',
-  'app.js?v=53', 'app2.js?v=53', 'app3.js?v=53', 'app4.js?v=53', 'app5.js?v=53', 'app7.js?v=53', 'app8.js?v=53', 'lib/lightbox.js?v=53',  'lib/tool-catalog.js?v=53', 'lib/signature.js?v=53', 'lib/presentation.js?v=53', 'lib/round9.js?v=53',
-  'lib/freshness.js?v=53', 'lib/leadtime.js?v=53', 'lib/badge-inventory.js?v=53', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=53', 'manifest.webmanifest?v=53', 'round10.css?v=53', 'app6.js?v=53', 'cc/lib/dash.js?v=53', 'cc/lib/ccv.js?v=53', 'lib/ccv-host.js?v=53',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=53')),
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=53'),
-  'icons/icon-maskable-512.png?v=53', 'icons/icon-32.png?v=53', 'icons/brand/omni-mark-hd.png',
+  'lib/operations21.js?v=54','app21c.js?v=54',
+  'lib/cadence21.js?v=54',
+  'lib/schedule21.js?v=54',
+  'lib/incentives21.js?v=54','lib/teams21.js?v=54',
+  'app21.js?v=54','round21.css?v=54','lib/layout21.js?v=54','lib/tool-shell21.js?v=54',
+  'app19.js?v=54',
+  'app18.js?v=54','round18.css?v=54','lib/profiles18.js?v=54','lib/maint.js?v=54','docs/ONBOARD-TEMPLATE.md',
+  'lib/native-tools.js?v=54', 'app17.js?v=54',
+  'lib/spend-core.js?v=54', 'spend.js?v=54',
+  'index.html', 'round11.css?v=54', 'styles.css?v=54', 'round6.css?v=54', 'round9.css?v=54', 'config.js?v=54',
+  'app.js?v=54', 'app2.js?v=54', 'app3.js?v=54', 'app4.js?v=54', 'app5.js?v=54', 'app7.js?v=54', 'app8.js?v=54', 'lib/lightbox.js?v=54',  'lib/tool-catalog.js?v=54', 'lib/signature.js?v=54', 'lib/presentation.js?v=54', 'lib/round9.js?v=54',
+  'lib/freshness.js?v=54', 'lib/leadtime.js?v=54', 'lib/badge-inventory.js?v=54', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=54', 'manifest.webmanifest?v=54', 'round10.css?v=54', 'app6.js?v=54', 'cc/lib/dash.js?v=54', 'cc/lib/ccv.js?v=54', 'lib/ccv-host.js?v=54',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=54')),
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=54'),
+  'icons/icon-maskable-512.png?v=54', 'icons/icon-32.png?v=54', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));

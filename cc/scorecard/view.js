@@ -248,7 +248,7 @@ dash.draw('job-rows', (tb) => {
 ;
 
 dash.calc('payrates', {
-  title: 'Payment mix and cost by department',
+  title: 'Payment Mix and cost by department',
   description: 'Shares of dollars collected by payment method, fee rates, and blended processing cost per department and company-wide, this year to date.',
   inputs: ['paymix'],
   fn: (mix) => {

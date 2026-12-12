@@ -1,7 +1,7 @@
 /* Round 18: original data, actions and calculations at their new homes. */
 'use strict';
 const old18={...V},wire18={...W},dynamic18={...VD};
-window.CCProfileChanged=()=>{Object.keys(mem).forEach(k=>delete mem[k]);SUNK={};RQ.folders=null;CCProfiles.resetRoute();window.CCV?.reset();window.__BOARD__=null;};
+window.CCProfileChanged=()=>{Object.keys(mem).forEach(k=>delete mem[k]);Object.keys(BADGE).forEach(k=>delete BADGE[k]);SUNK={};RQ.folders=null;CCProfiles.resetRoute();window.CCV?.reset();window.__BOARD__=null;};
 const indexRead18=L.serviceIndex17;
 L.serviceIndex17=async()=>{const value=await indexRead18(),jobs=CCProfiles.filter(value.jobs||[]),ids=new Set(jobs.map(j=>j.jobId));return {...value,jobs,reports:(value.reports||[]).filter(r=>ids.has(r.jobId))};};
 const leadRead18=L.lead;
@@ -16,10 +16,10 @@ const main18=['command','construction','service','permits','sales','finance','ma
 const names18={command:'Command',construction:'Construction',service:'Service',permits:'Permits',sales:'Sales',finance:'Finance',marketing:'Marketing',tools:'Tools',hr:'HR',bonus:'Bonus'};
 const nav18=CCProfiles.roles.owner.tabs;
 const labels18={command:['Today','Email','Work','Personal','Parking lot / Ideas','To Do','Claude incidents','Mgmt To Do','Systems Review'],
-construction:['Needs you','This week','Actions','KPIs','Field Reports','Job/Visit Reports','Daily Check-Ins','Lead Times','Reports','Spend Watch'],
+construction:['Needs you','This week','To Do','KPIs','Field Reports','Job/Visit Reports','Daily Check-Ins','Lead Times','Reports','Spend Watch'],
 service:['Needs you','Dispatch today','Jobs','Agreements','Materials','Quotes awaiting approval','Callbacks & warranty','Reports','Spend Watch'],
 permits:['Permits','Inspections','Review','Portals'],sales:['Needs you','Pending','Might bid','Follow-ups','Submitted','On hold'],
-finance:['Needs you','Cash & cashflow','A/R & A/P','P&L & 2027 Plan','Scorecard','Payment mix','QBO change log'],
+finance:['Needs you','Cash & cashflow','A/R & A/P','P&L & 2027 Plan','Scorecard','Payment Mix','QBO change log'],
 marketing:['Needs you','Content queue','Site health','Review emails','Ideas','Systems','Leads'],hr:['Uniforms','Tool Accounts'],bonus:['Bonus review']};
 for(const key of Object.keys(TABS))delete TABS[key];
 for(const tab of main18)TABS[tab]=(nav18[tab]||[]).map((key,i)=>[key,labels18[tab]?.[i]||toolCatalog.find(t=>t.id===key)?.name||key]);
@@ -39,7 +39,7 @@ const redirects18={
  marketing:{uniforms:['hr','uniforms'],standout:['marketing','site']},
  tools:{permits:['permits','portals'],leadtime:['construction','leadtime'],jobboard:['construction','kpis'],dash:['command','systems']}};
 function home18(tab,key){
- if(tab==='wrap')return /^al-|^myweek$/.test(key)?['construction','actions']:/team-score|how-we/.test(key)?['bonus','review']:/permit/.test(key)?['permits','permits']:/equipment|orders|lead-times/.test(key)?['construction','leadtime']:['construction','week'];
+ if(tab==='wrap')return /^al-|^myweek$/.test(key)?['construction','todo']:/team-score|how-we/.test(key)?['bonus','review']:/permit/.test(key)?['permits','permits']:/equipment|orders|lead-times/.test(key)?['construction','leadtime']:['construction','week'];
  return redirects18[tab]?.[key]||[tab,key];
 }
 window.CCHomes18={resolve:home18};
@@ -51,9 +51,10 @@ const go18=go;
 go=function(tab,key){[tab,key]=home18(tab,key||'');if(!CCProfiles.allowedTab(tab,key||undefined))return toast('This page is not in your board profile.');go18(tab,key);};
 OMNI.go=go;
 const safe18=async key=>{try{return await (old18[key]||(()=>''))();}catch(e){return err(e);}};
-const fold18=(id,title,html,open=false)=>`<details class="list18" data-list18="${esc(id)}"${store.get('list18.'+id,open)?' open':''}><summary>${esc(title)}</summary><div class="list-body18">${html}</div></details>`;
+// Tom 2026-12-10: primary starts open; secondary alone starts collapsed. New state namespace discards the R18 regression.
+const fold18=(id,title,html,open)=>`<details class="list18" data-list18="${esc(id)}"${store.get('list21.'+id,open??!CCLayout21.secondary(id))?' open':''}><summary>${esc(title)}</summary><div class="list-body18">${html}</div></details>`;
 const nativeSlot18=ccvSlot;
-ccvSlot=(name,tab,opt)=>{const html=nativeSlot18(name,tab,opt);if(name==='jobboard'&&tab==='construction')return html;const title={scorecard:'Scorecard',paymix:'Payment mix',content:'Full content queue',jobboard:tab==='review'?'Bonus review details':'Service performance'}[name]||name;return fold18('native-view18/'+name+'/'+(tab||''),title,html);};
+ccvSlot=(name,tab,opt)=>{const html=nativeSlot18(name,tab,opt);if(name==='jobboard'&&tab==='construction')return html;const title={scorecard:'Scorecard',paymix:'Payment Mix',content:'Full content queue',jobboard:tab==='review'?'Bonus review details':'Service performance'}[name]||name;return fold18('native-view18/'+name+'/'+(tab||''),title,html);};
 const split18=(left,right)=>`<div class="split18"><section>${left}</section><section>${right}</section></div>`;
 function drawer18(id,label,count,body,main){
  const open=store.get('drawer18.'+id,false);
@@ -76,8 +77,8 @@ V.service_quotes=async()=>{const rows=CCProfiles.filter(CCMaint.docs(await board
 V.service_callbacks=async()=>{const rows=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/callbacks.json')).map(j=>({...j,department:j.departments?.[0]?.name||'Service'})));return '<h2>Callbacks & warranty</h2>'+rows.map(j=>`<article class="card"><div class="t">${esc(j.customIdentifier||j.id)} · ${esc(j.jobName||j.customerPropertyName||'')}</div>${fact18('Original job',j.originalJobId||j.originalNumber||'Needs explicit original job ID')}${fact18('Original project',j.originalProjectId)}${fact18('Relationship',j.identityStatus)}${fact18('Callback hours',j.callbackHours??'Not in current scorecard export')}${fact18('Callback cost',j.callbackCost==null?'Not in current scorecard export':money(Number(j.callbackCost),2))}${fact18('Period',j.costPeriod)}${fact18('Status',j.status)}</article>`).join('');};
 async function wrap18(pattern){const m=await wrapModel();if(!m)return '<div class="empty">Wrap-up unavailable.</div>';return (await Promise.all(m.sections.filter(s=>pattern.test(s.name)).map(async s=>`<section data-wrap-section18="${esc(s.key)}">${await dynamic18.wrap(s.key)}</section>`))).join('');}
 V.construction_week=async()=>'<h2>This week</h2>'+await wrap18(/NEXT WEEK|WHO IS WHERE|COMING UP|SITE READINESS|HEADS UP/)+`<p>This week's wrap-up as emailed (SharePoint wrapup.html)</p><a class="btn" href="https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/${enc(ROOT+'/wrapup/wrapup.html')}" target="_blank" rel="noopener">Full wrap-up</a>`;
-V.construction_actions=async()=>{const m=await wrapModel(),who=store.get('actionWho18','All'),groups=['All','Tom','Josh','Lucas','Crew'];if(!m)return '<div class="empty">No action list available.</div>';return `<h2>Construction To-Dos</h2><div class="muted">${esc(m.date)}</div><div class="kpis">${kpi(wMine(m).filter(a=>!isSunk(wKey(a))).length,'My open actions')}${kpi(m.actions.filter(a=>!isSunk(wKey(a))).length,'Open')}${kpi(m.actions.filter(a=>/TODAY/.test(a.due)).length,'Due today')}</div><div class="seg">${groups.map(x=>`<button class="${x===who?'on':''}" data-x="set" data-k="actionWho18" data-v="${x}">${x}</button>`).join('')}</div>`+
- fold18('action-groups18','Action counts and responsibilities',((m.sections.find(s=>/ACTION LISTS/.test(s.name))||{}).subs||[]).map(g=>{const list=m.actions.filter(a=>a.group===g.name);return '<div class="card"><b>'+esc(g.name)+'</b>'+fact18('Responsibilities',g.note)+kpi(list.filter(a=>!isSunk(wKey(a))).length,'Open')+kpi(list.filter(a=>/TODAY/.test(a.due)).length,'Due today')+'</div>';}).join(''))+m.actions.filter(a=>who==='All'||(who==='Crew'?/CREW/.test(a.group):a.group===who.toUpperCase()||a.owner===who)).map(a=>wActCard(a,a.group==='TOM')).join('')+
+V.construction_todo=async()=>{const m=await wrapModel(),who=store.get('actionWho18','All'),groups=['All','Tom','Josh','Lucas','Crew'];if(!m)return '<div class="empty">No To Do list available.</div>';return `<h2>Construction To Do</h2><div class="muted">${esc(m.date)}</div><div class="kpis">${kpi(wMine(m).filter(a=>!isSunk(wKey(a))).length,'My open To Do items')}${kpi(m.actions.filter(a=>!isSunk(wKey(a))).length,'Open')}${kpi(m.actions.filter(a=>/TODAY/.test(a.due)).length,'Due today')}</div><div class="seg">${groups.map(x=>`<button class="${x===who?'on':''}" data-x="set" data-k="actionWho18" data-v="${x}">${x}</button>`).join('')}</div>`+
+ fold18('action-groups18','To Do counts and responsibilities',((m.sections.find(s=>/ACTION LISTS/.test(s.name))||{}).subs||[]).map(g=>{const list=m.actions.filter(a=>a.group===g.name);return '<div class="card"><b>'+esc(g.name)+'</b>'+fact18('Responsibilities',g.note)+kpi(list.filter(a=>!isSunk(wKey(a))).length,'Open')+kpi(list.filter(a=>/TODAY/.test(a.due)).length,'Due today')+'</div>';}).join(''))+m.actions.filter(a=>who==='All'||(who==='Crew'?/CREW/.test(a.group):a.group===who.toUpperCase()||a.owner===who)).map(a=>wActCard(a,a.group==='TOM')).join('')+
  Object.entries(m.done).map(([group,text])=>fold18('done-actions-'+group,'Done since last email · '+group,'<b>Done since last email:</b> '+esc(text))).join('')+fold18('wrap-kpi18','This week vs last',m.kpis.map(k=>kpi(esc(k.v),k.l+(k.s?' · '+k.s:''))).join(''));};
 V.construction_checkins=async()=>{const saved=await savedReports9('daily').catch(()=>[]);return await safe18('construction_checkins')+(saved.length?fold18('saved-daily18','Saved daily check-ins',reportCards9(saved,30)):'');};
 W.construction_checkins=wire18.construction_checkins;
@@ -160,7 +161,7 @@ X.mrevsend=async d=>{const {reviews,delayed,link}=await mRev(),r=[...reviews,...
 X.reviewDelay18=async d=>{const until=new Date(Date.now()+14*864e5).toISOString();await dbUpdate('marketing','reviews',d.id,{delayUntil:until});render();};
 V.marketing_reviews=async()=>{const {delayed,link}=await mRev(),html=await safe18('marketing_reviews')+(delayed.length?fold18('delayed-reviews18','Delayed review emails',delayed.map(r=>fact18('Delayed until',dayS(r.delayUntil))+revCard(r,link)).join('')):'');return html.replace(/(<button[^>]+data-x="mrevcancel"[^>]+data-id="([^"]+)"[^>]*>)/g,`<button class="btn" data-x="reviewDelay18" data-id="$2">Delay 2 weeks</button>$1`);};
 
-L.inboxFull=()=>data('inboxFull',()=>g('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,webLink,hasAttachments'),2);
+L.inboxFull=()=>data('inboxFull',()=>CCLayout21.allPages('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,webLink,hasAttachments',g),2);
 L.drafts=()=>data('drafts',()=>g('/me/mailFolders/drafts/messages?$filter=createdDateTime ge '+new Date(Date.now()-14*864e5).toISOString()+'&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)'),2);
 const cleanMail=html=>sanitize(html);
 async function drafts18(){const d=await L.drafts();return (d.value||[]).filter(m=>Date.parse(m.createdDateTime||m.lastModifiedDateTime||m.receivedDateTime)>=Date.now()-14*864e5).map(m=>`<article class="card"><div class="t">${esc(m.subject)}</div>${fact18('To:',(m.toRecipients||[]).map(x=>x.emailAddress?.name&&x.emailAddress?.address?x.emailAddress.name+' <'+x.emailAddress.address+'>':x.emailAddress?.name||x.emailAddress?.address).join(', '))}${fact18("Preview",m.bodyPreview)}<div class="mailbody">${cleanMail(m.body?.content||'')}</div>${(m.attachments||[]).map(a=>`<a class="btn" target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose/${encodeURIComponent(m.id)}">${esc(a.name)}</a>`).join('')}${source1204(m.webLink,'Open draft')}</article>`).join('')||'<div class="empty">No drafts in the last 14 days.</div>';}
@@ -169,7 +170,8 @@ V.command_email=async()=>{
  const html=await safe18('command_email'),drafts=await drafts18().catch(e=>err(e)),messages=(await L.inboxFull()).value||[];
  const doc=new DOMParser().parseFromString(html,'text/html');
  for(const card of doc.querySelectorAll('[data-card]')){const context=RQ.cards[card.dataset.card],source=messages.find(m=>m.internetMessageId===context?.imid);if(!source)continue;const body=card.querySelector('.fold .quote');if(body){const old=body.innerHTML;body.innerHTML=cleanMail(source.body?.content||source.bodyPreview||'')+(old?'<details><summary>Drafting context</summary>'+old+'</details>':'');}const thread=card.querySelector('.thr');if(thread){const details=doc.createElement('details');details.innerHTML='<summary>Earlier emails in this thread</summary>';thread.before(details);details.append(thread);const earlier=messages.filter(m=>m.id!==source.id&&((m.conversationId&&m.conversationId===source.conversationId)||normSubj(m.subject)===normSubj(source.subject)));for(const m of earlier)details.insertAdjacentHTML('beforeend',`<article><b>${esc(m.from?.emailAddress?.name||'')}</b> ${esc(m.subject)}<p>${esc(m.bodyPreview||'')}</p>${fact18("Preview",m.bodyPreview)}<div class="mailbody">${cleanMail(m.body?.content||'')}</div></article>`);}}
- return fold18('drafts18','Drafts · last 14 days',drafts)+doc.body.innerHTML;
+ const inbox=messages.map(m=>`<article class="card inbox21"><div class="row"><b>${esc(m.subject||'(no subject)')}</b>${m.isRead?'':'<span class="pill">Unread</span>'}</div><div class="s">${esc(m.from?.emailAddress?.name||m.from?.emailAddress?.address||'')} · ${esc(dayS(m.receivedDateTime))}</div><p>${esc(m.bodyPreview||'')}</p><div class="acts">${source1204(m.webLink,'Open email')}</div></article>`).join('')||'<div class="empty">Your inbox is empty.</div>';
+ return fold18('inbox21','Inbox ('+messages.length+')',inbox,true)+fold18('drafts18','Drafts · last 14 days',drafts,false)+fold18('reply-queue21','Reply work',doc.body.innerHTML,false);
 };
 let filingMap18=null;
 fpPredict=function(folders,subject,from){
@@ -337,23 +339,22 @@ render=async function(){
 };
 function present18(){
  view.classList.toggle('permit18',cur.tab==='permits');
- // Whole finished cards become one-line rows; no paragraph-only folding.
- for(const card of [...view.querySelectorAll('.card')]){
-  if(card.closest('summary')||card.classList.contains('done-row18')||card.closest('.done-row18'))continue;
-  const status=[...card.querySelectorAll(':scope > .pill,:scope > .row > .pill,:scope > .s')].map(x=>x.textContent.trim()).join(' ');
-  if(!card.classList.contains('fade')&&!/^(done|finished|closed|settled|delivered|cancelled|canceled|posted|complete)$/i.test(status))continue;
-  const detail=document.createElement('details');for(const a of card.attributes)detail.setAttribute(a.name,a.value);detail.classList.add('done-row18');
-  const summary=document.createElement('summary');summary.textContent=card.querySelector('.t')?.textContent||status;const body=document.createElement('div');body.className='done-body18';while(card.firstChild)body.append(card.firstChild);detail.append(summary,body);card.replaceWith(detail);
- }
+ // Tom 2026-12-10 supersedes ORG-062 A.2: finished primary cards remain cards.
+ const headings=[...view.querySelectorAll('h2,h3')].filter(h=>!h.closest('.list18,.list21-static,aside,.card,summary,.today18'));
  for(const heading of [...view.querySelectorAll('h2,h3')]){
-  if(heading.closest('.list18,aside,.card,summary,.today18'))continue;
+  if(headings.length===1||heading.closest('.list18,.list21-static,aside,.card,summary,.today18'))continue;
   const parent=heading.parentElement,id=cur.tab+'/'+sub()+'/'+heading.textContent.replace(/\d+/g,'').trim();
   const details=document.createElement('details');details.className='list18';details.dataset.list18=id;
-  details.open=store.get('list18.'+id,cur.tab==='command'&&sub()==='today');
+  details.open=store.get('list21.'+id,!CCLayout21.secondary(id));
   const summary=document.createElement('summary');summary.append(...heading.childNodes);details.append(summary);
   const content=document.createElement('div');content.className='list-body18';let next=heading.nextSibling;
   while(next&&!/^H[23]$/.test(next.nodeName)){const sibling=next.nextSibling;content.append(next);next=sibling;}
   details.append(content);parent.replaceChild(details,heading);
+ }
+ const top=[...view.querySelectorAll('details.list18')].filter(n=>!n.parentElement.closest('details.list18'));
+ if(top.length===1&&!CCLayout21.secondary(top[0].dataset.list18)){
+  const d=top[0],section=document.createElement('section'),title=document.createElement('h2');section.className='list21-static';title.textContent=d.querySelector(':scope > summary')?.textContent||'';
+  section.append(title);const body=d.querySelector(':scope > .list-body18');if(body)section.append(...body.childNodes);d.replaceWith(section);
  }
  for(const button of view.querySelectorAll('button')){
   if(button.dataset.x==='rqreply')button.textContent=button.dataset.kind==='replyAll'?'Draft reply all':'Draft reply';
@@ -361,7 +362,7 @@ function present18(){
   if(button.getAttribute('onclick')?.includes('OMNI.sendDraft'))button.textContent='Open draft';
  }
 }
-document.addEventListener('toggle',e=>{const id=e.target.dataset?.list18;if(id)store.set('list18.'+id,e.target.open);},true);
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.list18;if(id)store.set('list21.'+id,e.target.open);},true);
 const badges18=bgBadges;
 bgBadges=async function(){if(!CCProfiles.profile)return;if(CCProfiles.owner())await badges18().catch(()=>{});
  try{const [work,personal]=await Promise.all([workItems(false),CCProfiles.allowedTab('command','personal')?workItems(true):[]]);BADGE.command_work=work.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;BADGE.command_personal=personal.filter(w=>w.active&&w.s==='you'&&!w.sunk).length;}catch(_){}
@@ -380,14 +381,15 @@ async function boardsAdmin18(){
  const files=await rpcOp('list',{path:'boards/people'}).catch(()=>[]);
  const profiles=await Promise.all((files||[]).filter(f=>f.name?.endsWith('.json')&&f.name!=='roles.json').map(f=>spJSON(board('people/'+f.name)).catch(()=>null)));
  sheet('<h2>Boards</h2>'+profiles.filter(Boolean).map(p=>`<div class="card"><b>${esc(p.name)}</b> ${esc(p.email)} · ${esc(p.role)}</div>`).join('')+
- '<h2>New board</h2><input id="board-name18" placeholder="Name"><input id="board-email18" type="email" placeholder="name@omnimechusa.com"><select id="board-role18">'+Object.keys(CCProfiles.roles).filter(k=>k!=='owner').map(k=>'<option>'+k+'</option>').join('')+'</select><label>Finance access<select id="board-finance18"><option value="false">None</option><option value="scorecard">Scorecard only</option><option value="true">Full finance</option></select></label><div id="board-tabs18"></div><button class="btn pri" data-x="createBoard18">Create board & setup prompt</button>');
+ '<h2>New board</h2><input id="board-name18" placeholder="Name"><input id="board-email18" type="email" placeholder="name@omnimechusa.com"><select id="board-role18">'+Object.keys(CCProfiles.roles).filter(k=>k!=='owner').map(k=>'<option>'+k+'</option>').join('')+'</select><label>Finance access<select id="board-finance18"><option value="scorecard-payment-mix">Scorecard + Payment Mix</option></select></label><div id="board-tabs18"></div><button class="btn pri" data-x="createBoard18">Create board & setup prompt</button>');
  const select=document.getElementById('board-role18'),update=()=>{document.getElementById('board-tabs18').innerHTML=main18.map(t=>`<fieldset><legend><label><input type="checkbox" data-profile-tab18="${t}" ${CCProfiles.roles[select.value].tabs[t]?'checked':''}>${names18[t]}</label></legend>${(nav18[t]||[]).map((key,i)=>'<label><input type="checkbox" data-profile-sub18="'+key+'" data-main18="'+t+'" '+(CCProfiles.roles[select.value].tabs[t]?.includes(key)?'checked':'')+'>'+esc(labels18[t]?.[i]||toolCatalog.find(x=>x.id===key)?.name||key)+'</label>').join('')}</fieldset>`).join('');};select.onchange=update;update();
 }
 X.createBoard18=async()=>{
  if(!CCProfiles.owner())return;const email=document.getElementById('board-email18').value.trim().toLowerCase(),name=document.getElementById('board-name18').value.trim(),role=document.getElementById('board-role18').value;
  if(!/^[a-z0-9._+-]+@omnimechusa\.com$/.test(email)||!name)return toast('Enter an Omni email and name.');
  const preset=CCProfiles.roles[role],tabs={};for(const checkbox of document.querySelectorAll('[data-profile-tab18]:checked')){const tab=checkbox.dataset.profileTab18;const selected=[...document.querySelectorAll('[data-profile-sub18]:checked')].filter(x=>x.dataset.main18===tab).map(x=>x.dataset.profileSub18);if(selected.length)tabs[tab]=selected;}
- const choice=document.getElementById('board-finance18').value,finance=choice==='true'?true:choice==='scorecard'?'scorecard':false;if(finance==='scorecard')tabs.finance=['score'];else if(!finance)delete tabs.finance;
+ // Tom 2026-12-10 add-on B: team Finance has exactly these two views, including newly created profiles.
+ const finance='scorecard-payment-mix';tabs.finance=['score','paymix'];tabs.tools=['*'];
  const profile={...preset,name,email,role,tabs,finance,todoList:name+' Current To Do',mailbox:'self',claudeSeat:email,dataScope:{departments:role==='service'?['Service','Maintenance']:['construction','sales'].includes(role)?['Construction']:[],estimator:role==='sales'?name:''},created:new Date().toISOString(),by:account.username};
  await rpcOp('write',{path:'boards/people/'+email+'.json',content:JSON.stringify(profile,null,2)});
  const template=await (await fetch('docs/ONBOARD-TEMPLATE.md')).text(),prompt=template.replaceAll('{{name}}',name).replaceAll('{{email}}',email).replaceAll('{{role}}',role).replaceAll('{{url}}',location.origin+location.pathname);
@@ -419,8 +421,8 @@ V.command_email=async()=>await emailView18()+fold18('inbox-message-index18','Inb
 for(const [view18,url18] of [['permits_portals','https://claude.ai/artifact/3gYprmbqJCQmXFg32ktdD7'],['construction_leadtime','https://claude.ai/artifact/9byfp1ihp7yxbHtoYkZuTm'],['construction_kpis','https://claude.ai/artifact/UREWSNqroZwEJbZ3bQengX']]){const original18=V[view18];V[view18]=async()=>await original18()+'<p>'+source1204(url18,'Open full page')+'</p>';}
 const financeNeeds18=V.finance_act;
 V.finance_act=async()=>await financeNeeds18()+fold18('finance-source-history18','Report sources','Cash, A/R and A/P come from the 5 AM QuickBooks emails (CC A/R Aging Summary, CC A/P Aging Summary, CC Balance Sheet). Current API balances are shown when available.');
-const actionView18=V.construction_actions;
-V.construction_actions=async()=>{const stamp=await wrapStamp1204().catch(()=>null);return (stamp?.lastModifiedDateTime?report1204(stamp.lastModifiedDateTime,'SharePoint wrap-up'):'')+await actionView18();};
+const todoView21=V.construction_todo;
+V.construction_todo=async()=>{const stamp=await wrapStamp1204().catch(()=>null);return (stamp?.lastModifiedDateTime?report1204(stamp.lastModifiedDateTime,'SharePoint wrap-up'):'')+await todoView21();};
 const originalRow18=row6;
 const jobRows18=jobs=>'<div class="job-list18">'+jobs.map(j=>`<article class="card"><div class="row"><div class="t">#${esc(j.key)} · ${esc(j.name)}</div><span class="pill">${esc(j.status)}</span></div>${fact18('Customer',j.customer)}${fact18('Crew',j.crew)}${fact18('Hours / budget',[j.hrs,j.hrsB].filter(x=>x!=null).join(' / '))}${fact18('Cost / budget',[j.cost,j.costB].filter(x=>x!=null).map(x=>money(x)).join(' / '))}${fact18('Target',j.target)}${fact18('Last report',j.lastReport)}${fact18('Flags',(j.flags||[]).join(' · '))}<button class="btn" data-x="kpiPick6" data-k="${esc(j.key)}">Job KPI report</button></article>`).join('')+'</div>';
 V.construction_kpis=async()=>{const p=await metricSections18(),{jobs}=await cJobs();return p.construction+fold18('construction-job-list18','Jobs ('+jobs.length+')',jobRows18(jobs))+fold18('selected-job-report18','Selected job KPI report',await safe18('construction_jobs'))+fold18('sales-job-status18','Proposal / job records',await safe18('sales_jobs'))+source1204('https://claude.ai/artifact/UREWSNqroZwEJbZ3bQengX','Open full page');};

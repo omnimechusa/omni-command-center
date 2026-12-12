@@ -1,0 +1,192 @@
+/* Generated from omni-builds/packages/loadcalc-core. Edit canonical TypeScript only. */
+(function(){const core={},report={};
+(function(exports){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.mbh = exports.ENGINE_VERSION = void 0;
+exports.rescaleHeating = rescaleHeating;
+exports.rts = rts;
+exports.calculate = calculate;
+exports.bidTransfer = bidTransfer;
+exports.lite = lite;
+exports.parcelBoundary = parcelBoundary;
+exports.requireSingleAddress = requireSingleAddress;
+exports.noaaDesign = noaaDesign;
+/** Omni Design Load. No licensed ACCA/ASHRAE tables are embedded. Units: ft, F, Btu/h. */
+exports.ENGINE_VERSION = '0.1.0-private-preview';
+const finite = (name, n, min = 0, max = Infinity) => { if (!Number.isFinite(n) || n < min || n > max)
+    throw Error('invalid_' + name); return n; };
+function rescaleHeating(p) {
+    finite('safety', p.safety, 1, 2);
+    if (p.outdoor >= 70)
+        throw Error('invalid_reference_delta');
+    return (p.envelope_at_70 / (70 - p.outdoor) * (p.target - p.outdoor) + p.partition_ua * (p.target - p.buffer)) * p.safety;
+}
+const mbh = (btuh) => Number((btuh / 1000).toPrecision(3));
+exports.mbh = mbh;
+function rts(hourly, coefficients) {
+    if (hourly.length !== 24 || coefficients.length !== 24)
+        throw Error('rts_requires_24_hours');
+    hourly.forEach(n => finite('hourly', n));
+    coefficients.forEach(n => finite('rts_coefficient', n, 0, 1));
+    if (Math.abs(coefficients.reduce((a, b) => a + b, 0) - 1) > 1e-6)
+        throw Error('rts_coefficients_must_sum_to_one');
+    return hourly.map((_, h) => coefficients.reduce((sum, c, lag) => sum + c * hourly[(h - lag + 24) % 24], 0));
+}
+function calculate(input) {
+    if (input.address !== undefined && input.address !== '')
+        requireSingleAddress(input.address);
+    if (input.mode === 'A' && !input.address)
+        throw Error('single_address_required');
+    if (typeof input.climate_source !== 'string' || !input.climate_source.trim())
+        throw Error('climate_evidence_required');
+    if (!['A', 'B'].includes(input.mode) || !['residential', 'commercial'].includes(input.procedure))
+        throw Error('unsupported_mode_or_procedure');
+    finite('safety', input.safety, 1, 2);
+    finite('outdoor_heating', input.outdoor_db_heating, -80, 100);
+    finite('outdoor_cooling', input.outdoor_db_cooling, 0, 140);
+    finite('humidity_difference', input.outdoor_grains_difference);
+    if (!input.spaces.length || new Set(input.spaces.map(s => s.id)).size !== input.spaces.length)
+        throw Error('spaces_required_with_unique_ids');
+    const warnings = [];
+    const spaces = input.spaces.map(s => {
+        finite('area', s.area_ft2, 1);
+        finite('height', s.height_ft, 1, 200);
+        finite('ach', s.ach, 0, 20);
+        finite('ventilation', s.ventilation_cfm);
+        finite('internal_sensible', s.internal_sensible_btuh);
+        finite('internal_latent', s.internal_latent_btuh);
+        const heat = s.indoor_db_heating ?? 70, cool = s.indoor_db_cooling ?? 75;
+        finite('indoor_heating', heat, 32, 90);
+        finite('indoor_cooling', cool, 50, 100);
+        if (heat > cool)
+            throw Error('heating_setpoint_above_cooling');
+        const volume = s.area_ft2 * s.height_ft, ach = s.old_bay ? Math.max(.5, s.ach) : s.ach;
+        if (s.old_bay && s.ach < .5)
+            warnings.push(s.id + ': old bay infiltration raised to the Omni minimum 0.5 ACH.');
+        if (s.open_volume_ft3 && volume < s.open_volume_ft3 && !s.spot_radiant)
+            throw Error('partial_open_volume_requires_whole_volume');
+        const cfm = volume * ach / 60 + s.ventilation_cfm;
+        let envelope = 0, partitions = 0, coolingEnvelope = 0;
+        const solar = Array(24).fill(0);
+        if (!s.surfaces.length)
+            throw Error('envelope_surfaces_required');
+        const components = s.surfaces.map(surface => {
+            finite('surface_area', surface.area_ft2);
+            finite('u_value', surface.u, .001, 5);
+            const ua = surface.area_ft2 * surface.u;
+            if (surface.kind === 'partition') {
+                if (surface.height_ft === undefined || surface.height_ft < s.height_ft)
+                    throw Error('partition_must_be_full_height');
+                if (surface.buffer_db === undefined)
+                    throw Error('partition_buffer_required');
+                finite('buffer_temperature', surface.buffer_db, -80, 140);
+                partitions += ua * (heat - surface.buffer_db);
+            }
+            else {
+                envelope += ua * (heat - input.outdoor_db_heating);
+                coolingEnvelope += ua * Math.max(0, input.outdoor_db_cooling - cool);
+            }
+            if (surface.solar_btu_ft2) {
+                if (surface.solar_btu_ft2.length !== 24)
+                    throw Error('solar_requires_24_hours');
+                finite('shgc', surface.shgc ?? 0, 0, 1);
+                surface.solar_btu_ft2.forEach((n, h) => { finite('solar', n); solar[h] += surface.area_ft2 * (surface.shgc ?? 0) * n; });
+            }
+            return { id: surface.id, ua, heating_btuh: ua * (heat - (surface.kind === 'partition' ? surface.buffer_db : input.outdoor_db_heating)) };
+        });
+        const airHeating = 1.08 * cfm * Math.max(0, heat - input.outdoor_db_heating);
+        const airCooling = 1.08 * cfm * Math.max(0, input.outdoor_db_cooling - cool);
+        const latent = .68 * cfm * input.outdoor_grains_difference + s.internal_latent_btuh;
+        let sensible;
+        if (input.procedure === 'commercial') {
+            if (!s.rts_coefficients)
+                throw Error('commercial_requires_sourced_rts_coefficients');
+            const fraction = s.radiant_fraction ?? .5;
+            finite('radiant_fraction', fraction, 0, 1);
+            const internal = s.hourly_internal ?? Array(24).fill(s.internal_sensible_btuh);
+            if (internal.length !== 24)
+                throw Error('internal_requires_24_hours');
+            const delayed = rts(internal.map((n, h) => n * fraction + solar[h]), s.rts_coefficients);
+            sensible = Math.max(...delayed.map((n, h) => n + internal[h] * (1 - fraction) + coolingEnvelope + airCooling));
+        }
+        else {
+            // Explicit component/block procedure, supplied design solar inputs; no ACCA tabular factors.
+            sensible = coolingEnvelope + airCooling + s.internal_sensible_btuh + Math.max(...solar);
+            warnings.push(s.id + ': residential component procedure; ACCA standard purchase and procedure validation remain pending.');
+        }
+        for (const a of s.assumptions)
+            if (a.inferred && !a.confirmed)
+                warnings.push(s.id + ': confirm ' + a.field + ' (' + a.source + ').');
+        return { id: s.id, indoor_db_heating: heat, indoor_db_cooling: cool, components, envelope_heating_btuh: envelope, partition_heating_btuh: partitions, air_heating_btuh: airHeating, heating_btuh: Math.max(0, (envelope + partitions + airHeating) * input.safety), cooling_sensible_btuh: sensible, cooling_latent_btuh: latent, cooling_total_btuh: sensible + latent, assumptions: s.assumptions };
+    });
+    const sum = (key) => spaces.reduce((n, s) => n + s[key], 0);
+    return { title: 'Omni Design Load', engine_version: exports.ENGINE_VERSION, classification: input.mode === 'A' ? 'ESTIMATE' : 'DESIGN REVIEW', mode: input.mode, procedure: input.procedure, heating_btuh: sum('heating_btuh'), cooling_btuh: sum('cooling_total_btuh'), spaces, warnings: [...new Set(warnings)], climate_source: input.climate_source, seattle_design_db: 21, heatwise_reference_db: 26.8, attribution: input.footprint_source === 'overture' ? '© OpenStreetMap contributors, Overture Maps Foundation.' : '', created_at: new Date().toISOString() };
+}
+function bidTransfer(result, confirmation) {
+    if (!confirmation?.estimator.trim() || !Number.isFinite(Date.parse(confirmation.confirmed_at)))
+        throw Error('estimator_confirmation_required');
+    return { title: result.title, heating_btuh: result.heating_btuh, cooling_btuh: result.cooling_btuh, confirmation };
+}
+/** Explicit allowlist: adding an internal financial field cannot leak it through lite. */
+function lite(result) { return { title: 'Omni Design Load', classification: result.mode === 'A' ? 'ESTIMATE' : 'DESIGN REVIEW', heating_btuh: result.heating_btuh, cooling_btuh: result.cooling_btuh, warnings: ['Estimator review required before equipment selection or bid transfer.'], climate_source: result.climate_source, attribution: result.attribution }; }
+function parcelBoundary(raw) {
+    const result = {};
+    for (const k of ['year_built', 'area_ft2', 'stories', 'building_type', 'units', 'height_ft', 'perimeter_ft', 'source', 'license'])
+        if (typeof raw[k] === 'number' || typeof raw[k] === 'string')
+            result[k] = raw[k];
+    return result;
+}
+function requireSingleAddress(value) { if (typeof value !== 'string' || !value.trim() || value.length > 240 || /[\r\n]/.test(value))
+    throw Error('single_address_required'); return value.trim(); }
+function noaaDesign(observations) {
+    const unique = new Map(observations.map(x => [x.timestamp, x]));
+    if (unique.size < 8760)
+        throw Error('insufficient_noaa_hourly_coverage');
+    const values = [...unique.values()].map(x => finite('noaa_temperature', x.drybulb_f, -100, 150)).sort((a, b) => a - b);
+    const q = (p) => values[Math.round((values.length - 1) * p)];
+    return { heating_996_f: q(.004), cooling_004_f: q(.996), source: 'Computed from NOAA ISD hourly observations; not licensed ASHRAE design data', samples: values.length };
+}
+
+})(core);
+(function(exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.reportHtml = reportHtml;
+const index_1 = require("./index");
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function reportHtml(input, result, variant = 'internal') {
+    if (variant === 'lite') {
+        if (input.mode !== 'A')
+            throw Error('public_lite_is_address_estimate_only');
+        const fields = new Set(['wall_r', 'roof_r', 'window_u', 'window_shgc', 'floor_r', 'door_u', 'ach', 'area_ft2', 'height_ft', 'year_built', 'stories', 'perimeter_ft', 'indoor_db_heating', 'indoor_db_cooling', 'ventilation_cfm']);
+        for (const space of result.spaces)
+            for (const a of space.assumptions) {
+                if (!fields.has(a.field.toLowerCase().replace(/\s+/g, '_')) || /\$|price|labor|price.?sheet|cost|dollars/i.test(String(a.value) + ' ' + a.source))
+                    throw Error('public_assumption_field_not_allowed');
+            }
+    }
+    const publicResult = (0, index_1.lite)(result);
+    const assumptions = result.spaces.flatMap(s => s.assumptions.map(a => `<tr><td>${esc(s.id)}</td><td>${esc(a.field)}</td><td>${esc(a.value)}</td><td>${esc(a.source)}</td><td>${a.inferred ? (a.confirmed ? 'Confirmed inference' : 'INFERRED - confirm') : 'Entered'}</td></tr>`)).join('');
+    const inputRooms = input.spaces.map(s => `<tr><td>${esc(s.id)}</td><td>${s.area_ft2} ft2 / ${s.height_ft} ft</td><td>${s.indoor_db_heating ?? 70} / ${s.indoor_db_cooling ?? 75} F</td><td>${s.old_bay ? Math.max(.5, s.ach) : s.ach} ACH / ${s.ventilation_cfm} CFM</td><td>${s.internal_sensible_btuh} / ${s.internal_latent_btuh} Btu/h</td></tr>`).join('');
+    const surfaces = input.spaces.flatMap(s => s.surfaces.map(v => `<tr><td>${esc(s.id)} / ${esc(v.id)}</td><td>${esc(v.kind)}</td><td>${v.area_ft2}</td><td>${v.u}</td><td>${v.buffer_db === undefined ? '' : v.buffer_db + ' F buffer'}${v.height_ft === undefined ? '' : ' / ' + v.height_ft + ' ft'}</td></tr>`)).join('');
+    const components = result.spaces.flatMap(s => s.components.map(v => `<tr><td>${esc(s.id)} / ${esc(v.id)}</td><td>${v.ua.toFixed(2)}</td><td>${(v.heating_btuh / 1000).toFixed(2)}</td></tr>`)).join('');
+    const rooms = result.spaces.map(s => `<tr><td>${esc(s.id)}</td><td>${s.indoor_db_heating} / ${s.indoor_db_cooling} F</td><td>${(s.heating_btuh / 1000).toFixed(1)}</td><td>${(s.cooling_total_btuh / 1000).toFixed(1)}</td></tr>`).join('');
+    // No arbitrary object serialization or financial fields enter either report variant.
+    return `<!doctype html><html><head><meta charset="utf-8"><title>Omni Design Load</title><style>
+ @page{size:letter;margin:0.6in}*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#15231a;margin:0;line-height:1.5}header{border-top:8px solid #1E5631;border-bottom:2px solid #39FF14;padding:15px 0;margin-bottom:20px}h1{font-size:26px;margin:0;color:#1E5631}h2{font-size:15px;color:#1E5631;margin:22px 0 8px}p{margin:5px 0}.classification{font-size:19px;font-weight:bold;letter-spacing:2px}.result{display:flex;gap:30px;padding:16px;background:#eff5ef}.result strong{display:block;font-size:23px}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c7d5c9;padding:6px;overflow-wrap:anywhere}th{background:#e8f0e9}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:22px;border-top:1px solid #1E5631;padding-top:8px;font-size:9px}.warning{border-left:3px solid #1E5631;padding-left:9px}</style></head><body>
+ <header><p>OMNI MECHANICAL</p><div class="classification">${esc(publicResult.classification)}</div><h1>${esc(publicResult.title)}</h1><p>${esc(input.address || 'Room-by-room project')} | ${esc(result.created_at)}</p></header>
+
+ <h2>Inputs</h2><p>Outdoor heating ${input.outdoor_db_heating} F; cooling ${input.outdoor_db_cooling} F; humidity difference ${input.outdoor_grains_difference} grains/lb. Safety factor ${input.safety}.</p><p>Seattle Omni heating default: 21 F. HeatWise reference: 26.8 F.</p>
+ <table><thead><tr><th>Space</th><th>Area / height</th><th>Indoor heat / cool</th><th>Infiltration / ventilation</th><th>Internal sensible / latent</th></tr></thead><tbody>${inputRooms}</tbody></table><h3>Envelope inputs</h3><table><thead><tr><th>Space / surface</th><th>Type</th><th>Area ft2</th><th>U</th><th>Partition</th></tr></thead><tbody>${surfaces}</tbody></table>
+ <h3>Assumptions and evidence</h3><table><thead><tr><th>Space</th><th>Input</th><th>Value</th><th>Source</th><th>Review</th></tr></thead><tbody>${assumptions || '<tr><td colspan="5">No inferred inputs declared.</td></tr>'}</tbody></table>
+ <h2>Method</h2><p>Engine ${esc(result.engine_version)}</p><p>${input.procedure === 'commercial' ? 'Commercial: steady-state heating; cooling radiant time series using the entered coefficients.' : 'Residential: component heating and cooling using entered envelope and design solar values.'}</p><p>${esc(result.climate_source)}</p>
+ <h2>Results</h2><div class="result"><div>Heating<strong>${(publicResult.heating_btuh / 1000).toFixed(1)} MBH</strong></div><div>Cooling<strong>${(publicResult.cooling_btuh / 1000).toFixed(1)} MBH</strong></div></div>
+ <table><thead><tr><th>Space</th><th>Indoor heat / cool</th><th>Heating MBH</th><th>Cooling MBH</th></tr></thead><tbody>${rooms}</tbody></table>
+ <h3>Envelope component breakdown (before safety)</h3><table><thead><tr><th>Space / component</th><th>UA Btu/h F</th><th>Heating MBH</th></tr></thead><tbody>${components}</tbody></table>
+ <h3>Air heating (before safety)</h3>${result.spaces.map(s => '<p>' + esc(s.id) + ': ' + (s.air_heating_btuh / 1000).toFixed(2) + ' MBH infiltration + ventilation.</p>').join('')}
+ <p>Equipment selection requires verified manufacturer capacity at these conditions; no unsourced size range is inferred.</p>
+ <h3>Review before using</h3>${(variant === 'lite' ? publicResult.warnings : result.warnings).map(w => '<p class="warning">' + esc(w) + '</p>').join('')}<p>${input.mode === 'A' ? 'Address-only ESTIMATE. An estimator must confirm this result before transfer to a bid.' : 'Estimator review required before equipment selection.'}</p>
+ <h2>Next step</h2><p>Confirm the building envelope, full heated volume, ventilation and indoor design temperatures. Review address-specific incentives in the shared rebates service.</p>
+ <footer>${esc(publicResult.attribution)}<br>Omni Mechanical | Omni Design Load | ${variant === 'lite' ? 'Public estimate' : 'Internal engineering review'}</footer></body></html>`;
+}
+
+})(report,()=>core);window.OmniLoadcalcCore={...core,...report};})();

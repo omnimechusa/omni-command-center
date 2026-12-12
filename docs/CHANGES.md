@@ -55,3 +55,17 @@ Shared phone/desktop Lead Times can confirm, dismiss, or correct the numbered jo
 
 ## ORG-049 finish roll-up (2026-12-08)
 PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-job correction and provenance coexist with existing manual complete/cancel controls. npm test now includes the Needs review model. Cache v46. The private PC scanner uses100 sources per nightly batch; Rev H/H2 mail/vendor/non-billable rules and Tom-only recipients are preserved. Private acceptance: leadtime-send/shots-finish-1208.
+
+
+## 2026-12-10 ? R21 candidate, not released
+Added source-based regression inventory, primary-open native UI repairs, shared tools, exception ownership, same-app team configurations and C dispatch/metrics/timecards. Existing report content retained in documented homes. No new scheduled Claude run or production task/file change. Full acceptance limitations are in REPORT-21.md.
+
+22:15: applied Tom's drift-port withdrawal, verified existing-client current class margins, staged existing exporter patches, and tightened team Metrics to the Scorecard/Payment Mix allowlist. 25 PC contracts pass. No production deployment or added Claude schedule.
+
+22:50: implemented job-based week grids, whole-card jobs/hours and explicit margin/source limits. Stopped further BuildOps investigation and withdrew the wider Maintenance candidate. Regenerated shared engineering bundle from canonical core; private immutable-result milestone verified with 121 repository tests (one skip), 25 PC tests, HTTP and visual PDF checks. No production rollout/new Claude run.
+
+Added push/PR Board guards workflow (no cron, no Claude) so next-refresh, naming/catalog, team scope and existing board contracts are exercised in CI as well as locally.
+
+Main badge availability now follows the person's actual counter source: team Finance (Scorecard/Payment Mix only) has no misleading aggregate zero bubble. Browser checks cover all four identities at desktop/mobile, and the portable role guard covers this policy in CI.
+
+2026-12-11 checkpoint: unknown badge counts show ? rather than a fabricated zero; identity changes clear old counts and late old-identity badge refreshes are discarded. Job Board next-refresh labels now select a future occurrence relative to both source time and the current clock, with a regression guard.

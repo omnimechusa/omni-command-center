@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const ctx={toolCatalog:[],TABS:{service:[['field','Field Reports'],['reports','Job reports']],construction:[['field','Field Reports'],['checkins','Daily Check-Ins']]},V:{},W:{},L:{},DYN:{},window:{},toolInline:null};
+const ctx={toolCatalog:[],salesNeeds1204:async()=>'',TABS:{service:[['field','Field Reports'],['reports','Job reports']],construction:[['field','Field Reports'],['checkins','Daily Check-Ins']]},V:{},W:{},L:{},DYN:{},window:{},toolInline:null};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('app17.js','utf8'),ctx);
 assert.deepEqual(JSON.parse(JSON.stringify(ctx.TABS.service)),[['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]);
 assert(ctx.TABS.construction.some(([k,n])=>k==='visits'&&n==='Job/Visit Reports'));
