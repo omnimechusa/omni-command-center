@@ -3,3 +3,9 @@
 /docs/parity-1206/private/
 
 __pycache__/
+.env
+.env.*
+# Obsolete workspace-only mirror; canonical source is omni-builds/packages/incentives.
+/packages/incentives/
+# PC source is maintained in omni-builds/tools/pc21; old local working copy is not shipped.
+/tools/pc21/

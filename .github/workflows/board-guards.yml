@@ -1,0 +1,20 @@
+name: Board guards
+on:
+  push:
+    paths: ['**/*.js', '**/*.cjs', '**/*.py', '**/*.json', '**/*.html', '**/*.css', '.github/workflows/board-guards.yml']
+  pull_request:
+    paths: ['**/*.js', '**/*.cjs', '**/*.py', '**/*.json', '**/*.html', '**/*.css', '.github/workflows/board-guards.yml']
+jobs:
+  board-contracts:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install tzdata
+      - run: npm test

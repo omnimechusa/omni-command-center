@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
+const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All', 'Mail.ReadWrite.Shared', 'Calendars.Read.Shared'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -39,7 +39,7 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
+const err = e => e?.mailboxGrant22 ? CCOwner22.grantCard() : `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
 const store = {
   get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
   set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
@@ -52,6 +52,7 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = t
 /* ---------------- auth ---------------- */
 let pca = null, account = null;
 let authFailure = null, signInBusy = false;
+let profileLoadFailure22 = null;
 function clientId() { return C.clientId || store.get('clientId', ''); }
 function authRedirectUri() {
   // Entra registers the app directory, not index.html or the legacy next entry.
@@ -66,6 +67,7 @@ function signInError(error) {
   failure.needsSignIn = true;
   return failure;
 }
+function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
 window.CCSignIn = async function () {
   if (signInBusy) return;
   signInBusy = true;
@@ -93,9 +95,14 @@ async function initAuth() {
   account = (r && r.account) || pca.getActiveAccount() || pca.getAllAccounts()[0] || null;
   if (account) pca.setActiveAccount(account);
   if (account) {
+    profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
-    try { const profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); CCProfiles.set(profile,account.username); }
-    catch (_) { CCProfiles.set(null,account.username); }
+    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
+    catch (error) {
+      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
+      console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
+      CCProfiles.set(null,account.username);
+    }
     Object.keys(mem).forEach(key=>delete mem[key]);
     if(CCProfiles.profile?.todoList)C.todoMain=CCProfiles.profile.todoList;
   }
@@ -113,6 +120,8 @@ async function token() {
 
 /* ---------------- graph ---------------- */
 async function g(path, opt = {}) {
+  path=CCOwner22.graphPath(CCOwner22.filePath(path));
+  if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt);
   const identity=CCProfiles.epoch;
   CCProfiles.assertRead(path,opt);
   if (DEMO) return window.MOCK.graph(path, opt);
@@ -125,7 +134,7 @@ async function g(path, opt = {}) {
     if (r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
-  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw new Error('Microsoft 365: ' + m); }
+  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,'Microsoft 365: '+m); }
   CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
@@ -199,7 +208,7 @@ const L = {
       Number.isFinite(live.ar && live.ar.netBookTotal) && Number.isFinite(live.ar && live.ar.unappliedTotal) &&
       Number.isFinite(live.ar && live.ar.retainage) && Number.isFinite(live.ap && live.ap.total) &&
       Number.isFinite(live.cashTotal) && Number.isFinite(live.paymentsToDeposit) && Array.isArray(live.cash) && live.cash.length; // KEEP: never show a half-parsed API snapshot
-    if (usable && live.source === 'qbo-api' && age >= 0 && age < 2 * 60 * 60 * 1000) { live.sourceLabel = 'QuickBooks live API'; return live; }
+    if (usable && live.source === 'qbo-api' && age >= 0) { live.sourceLabel = 'QuickBooks API'; if(age>=2*60*60*1000)live.__stale=when(live.asOf); return live; }
     try { const reports = await qboFromMail(); reports.source = 'QuickBooks 5 AM report emails'; return reports; }
     catch (e) { if (live && live.source !== 'qbo-api' && live.status !== 'needs setup') return live; throw e; }
   }, 30),
@@ -309,7 +318,7 @@ const TABS = {
   construction: [['act', 'Needs you'], ['kpis', 'KPIs'], ['reports', 'Job KPI reports'], ['jobs', 'Job Board'], ['service', 'Service'], ['review', 'Review'], ['permits', 'Permits'], ['insp', 'Inspections'], ['leadtime', 'Lead Times'], ['field', 'Field Reports'], ['checkins', 'Daily Check-Ins'], ['thursday', 'Thursday Reports'], ['permitdesk', 'Permit Desk']],
   service: [['leadtime', 'Lead Times']],
   sales: [['act', 'Needs you'], ['due', 'Pending'], ['submitted', 'Submitted'], ['followups', 'Follow-ups'], ['crm', 'CRM queue'], ['hold', 'On hold'], ['jobs', 'Open jobs'], ['filing', 'Filing log'], ['bidboard', 'Bid Board']],
-  finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
+  finance: [['act', 'Needs you'], ['cash', 'Cash'], ['cf', 'Cashflow'], ['ar', 'A/R'], ['ap', 'A/P'], ['pl', 'P&L'], ['plan', '2027 Plan'], ['score', 'Scorecard'], ['paymix', 'Payment Mix'], ['log', 'QBO change log'], ['tools', 'Tool Accounts']],
   tools: [['pipe', 'Pipe'], ['plumb', 'Plumbing'], ['duct', 'Duct'], ['electrical', 'Electrical'], ['credits', 'Energy Credits'], ['hpwh', 'HPWH'], ['proposal', 'Bid Board'], ['permits', 'Permit Desk'], ['dash', 'Dashboards']],
   marketing: [['act', 'Needs you'], ['content', 'Content queue'], ['site', 'Site health'], ['leads', 'Leads'], ['reviews', 'Review emails'], ['ideas', 'Ideas'], ['systems', 'Systems'], ['standout', 'How We Stand Out'], ['uniforms', 'Uniforms']]
 };
@@ -344,7 +353,7 @@ function scheduleRouteRefresh12(key, reads) {
   },delay);
 }
 async function render() {
-  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p></div>'; return; }
+  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p>'+profileDiagnostic22()+'</div>'; return; }
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -381,8 +390,8 @@ function showRouteFreshness(key, reads) {
   const stale = items.some(([,m]) => m.v?.__stale || (Number.isFinite(m.maxAgeMin) && Date.now()-m.t > m.maxAgeMin*60000));
   const line = document.createElement('div'); line.className = 'cc-route-asof'+(stale?' is-stale':'');
   line.setAttribute('role','status');
-  line.innerHTML = (stale?'<b class="cc-stale-tag">STALE</b> · ':'')+'As of '+esc(new Date(latest).toLocaleString())+
-    (items.length?' · '+items.length+' source'+(items.length===1?'':'s'):' · source checked now')+
+  line.innerHTML = (stale?'<b class="cc-stale-tag">STALE</b> · ':'')+'Read '+esc(new Date(latest).toLocaleString())+
+    (items.length?' · '+items.length+' source'+(items.length===1?'':'s')+' read; feed timestamps shown separately':' · source checked now')+
     (items.length||direct.length?'<details><summary>Sources and refresh cadence</summary><ul>'+items.map(([name,m])=>'<li>'+esc(name.replace(/[._-]+/g,' '))+' · '+esc(new Date(m.t).toLocaleString())+' · refresh every '+esc(String(m.maxAgeMin))+' min'+(m.v?.__stale?' · <b>offline copy</b>':'')+'</li>').join('')+direct.map(name=>'<li>'+esc(name)+' · checked during this view · refresh every 2 min while open</li>').join('')+'</ul></details>':'');
   const old=view.querySelector('.cc-route-asof'); if(old)old.remove(); view.prepend(line);
 }
@@ -677,6 +686,7 @@ async function writeToken() {
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
 async function rpcOp(op, a) {
+  if(!CCProfiles.owner()&&!['read','list','readUri','write'].includes(op))throw Error('Team boards cannot copy, move or delete shared data.');
   if(a.path)CCProfiles.assertRead(ROOT+'/'+a.path,{method:op==='write'?'PUT':'GET'});
   if(a.uri)CCProfiles.assertRead(a.uri);
   if (op === 'read') { try { return await spText(ROOT + '/' + a.path); } catch (e) { if (/404|itemNotFound/i.test(e.message)) return null; throw e; } }
@@ -737,18 +747,21 @@ V.marketing_standout = async () => {
 };
 
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
-const MAIL_SCOPES = ['Mail.ReadWrite'];
+const MAIL_SCOPES = ['Mail.ReadWrite', 'Mail.ReadWrite.Shared'];
 async function scopedToken(scopes, what) {
   try { return (await pca.acquireTokenSilent({scopes, account})).accessToken; }
   catch (e) { throw new Error(what + ' needs one more Microsoft approval. Ask your Microsoft admin to approve it, then try again.'); }
 }
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
+  path=CCOwner22.graphPath(CCOwner22.filePath(path));
+  if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST'});
   if (DEMO) return {};
-  const tok = await scopedToken(scopes, what); const h = {Authorization: 'Bearer ' + tok};
+  const requestedScopes=CCOwner22.backup()&&/^\/users\//.test(path)?[...new Set([...scopes,'Mail.ReadWrite.Shared','Calendars.Read.Shared'])]:scopes;
+  const tok = await scopedToken(requestedScopes, what); const h = {Authorization: 'Bearer ' + tok};
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
-  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw new Error(m); }
+  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
   try { return await r.json(); } catch (_) { return {}; }
 }
 const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], ['Proposal Engine', ''], ['General HVAC or Other Business Advice', ''], ['Reports & KPIs', ''], ['AI Branding/Online Presence Optimization', ''], ['Construction Weekly Wrap-Up', ''], ['BuildOps Entry & Admin', ''], ['Personal Command', '']];
@@ -837,7 +850,7 @@ V.command_systems = async () => {
 };
 const DASHES = {
   'Construction': [['Job Board', 'UREWSNqroZwEJbZ3bQengX', 'Weekly job board, KPIs, Review tab'], ['Omni Lead-Time Log (old doc)', '9byfp1ihp7yxbHtoYkZuTm', 'Frozen 10/9; live log is Construction > Lead Times'], ['The Monroe Hub', 'GvQsbD6iJ3iuJ6SdHvNZBY', 'Monroe job hub'], ['Construction Wrap-Up (page)', 'AqGuDhSzWcWfodSUXTNTSh', 'Older wrap-up page']],
-  'Sales & Bidding': [['Proposal Engine', '1KjFibJnA9wChDTxSX54yH', 'Bid board, CRM queue, filing, catalog, rebates'], ['Plumbing Pricer', 'F2yNKJeEM4fGZTYRMB97YK', 'Sub price range'], ['Duct Pricer', 'R5LuNWXNvoAP7k975G6nhC', 'QuickTin-based duct cost'], ['Electrical Pricer', 'BzzNWWVARUM3rtn9D1JLTm', 'Apex-based electrical cost']],
+  'Sales & Bidding': [['Plumbing Pricer', 'F2yNKJeEM4fGZTYRMB97YK', 'Sub price range'], ['Duct Pricer', 'R5LuNWXNvoAP7k975G6nhC', 'QuickTin-based duct cost'], ['Electrical Pricer', 'BzzNWWVARUM3rtn9D1JLTm', 'Apex-based electrical cost']],
   'Finance': [['Omni Department Scorecard', 'Ufoo4dhbbBEGJ3VsNspyuv', 'Department metrics'], ['2027 Revenue Plan', '5CBBdBHQT3muxTCpXd5dho', 'Plan sheet'], ['2027 Business Plan', '772hxWaJn6mjoW3CaFSzEV', 'Plan doc']],
   'Other': [['Desktop Command Center', 'Ni1J4DsD6J2it5XdBC1Epi', 'Full board on claude.ai'], ['Uniform Order', 'DmjEGWzYQApfNVmiU3Tfws', 'Uniform ordering'], ['BuildOps Entry Desk', 'NHGSPaFamtjWMqRdbTVNMf', 'Job/project setup queue'], ['QBO Change Log', 'VdFfd5pLWTSE6Zhc9xB7X7', 'QuickBooks change batches']]
 };

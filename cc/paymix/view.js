@@ -3,7 +3,7 @@
 CCV.define("paymix",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LOC=ENV.LOC,dash=ENV.dash,d3=ENV.d3,whenSPDB=function(cb){cb(SPDB)};
 
 dash.calc('rates', {
-  title: 'Payment mix and cost by department',
+  title: 'Payment Mix and cost by department',
   description: 'Shares of dollars collected by payment method, fee rates, and blended cost per department and company-wide.',
   inputs: ['mix'],
   fn: (mix) => {

@@ -1,0 +1,36 @@
+# Shared change ledger — Round 21 final + B, 2026-12-10
+
+All lines below are **candidate-only**, not deployment claims. Published private board links remain pending the kit export and verified identities.
+
+| Date | Shared change | Source / destination | Validation |
+|---|---|---|---|
+| 2026-12-10 | Primary-open hierarchy; preserve finished cards; complete Inbox | app18.js, lib/layout21.js | Browser defaults and uncapped pagination tests |
+| 2026-12-10 | Desktop icon/label sidebar; distinct levels; wrap long evidence/portal text | app21.js, round21.css | Desktop/mobile checks; two overflow routes repaired |
+| 2026-12-10 | Per-job KPIs, latest run, Construction/Service Review, two Bonus tabs | app3.js, app21.js, cc/jobboard/view.js | 78-job source check; private persistence test |
+| 2026-12-10 | Uniforms remains under HR; final allocation all operating areas | lib/teams21.js, lib/profiles18.js | Four profile-boundary tests |
+| 2026-12-10 | Team Finance limited to Scorecard + Payment Mix; no shared writes | profiles18.js, app18.js, app.js | Guard tests; explicit dated override |
+| 2026-12-10 | Exception requests own folder; one PC aggregation; Tom grants after save | app21.js, jobboard view, tools/pc21/exception_requests.py | Dry-run/idempotence/ownership tests; live release pending |
+| 2026-12-10 | Remove retired tools from active catalog, preserve proposal data | shared21/boards/cc/tools/catalog.json, shared tools.txt | Syntax/catalog checks; deletion candidates only |
+| 2026-12-10 | One native tool shell, no tool-owned frames/CSS, own-area audit writes | lib/tool-shell21.js, lib/native-tools.js → native-tools21.txt | Nine real sources mount; no iframe/nested card checks |
+| 2026-12-10 | Native Rebates and Omni Design Load pages for every board | shared21/boards/cc/tools/{rebates,loadcalc}/ | Candidate browser checks; full Phase 1 acceptance pending |
+| 2026-12-10 | Shared incentive implementation; optional server-only DSIRE key | omni-builds/packages/incentives; generated CC bundle | Missing-key/owner/auth/ended-credit tests |
+| 2026-12-10 | Honest next-refresh arithmetic and permit next-run explanation | lib/schedule21.js, app3.js, jobboard view | Source-before-next invariant and DST tests |
+| 2026-12-10 | One dayplan/journal/shared PC tick; Sunday Pricer inside Evening | tools/pc21 | Anchoring/gate/retry tests; not scheduled |
+
+No individual board receives a tool-only patch. The release payload targets the shared tools.txt, shared runtime and shared tool folders. Team boards must read those common files after publication.
+
+| 2026-12-10 C | Dispatch week matrices + Service Today; Finance-backed Metrics; Time Cards replacing Reports with documented retained report homes | app21c.js, lib/operations21.js; omni-builds/tools/pc21/board_views.py | Seven desktop/mobile routes passed; missing source fields explicit; no new pull/run |
+| 2026-12-10 D | Same app, four exact identity configurations; no kit copies; Systems Tuesday Evening | lib/teams21.js, app.js; omni-builds/tools/pc21/shifts-config.json | Identity mismatch fails closed; dated team Finance guard retained; Tuesday shift guard passes |
+
+| 2026-12-10 22:15 | Team Metrics projection restricted to Scorecard + Payment Mix; owner projection can use P&L margins | app21c.js, profiles18.js; omni-builds/tools/pc21/board_views.py | Full-feed team GET denied; unexpected/P&L fields stripped and tested |
+
+| 2026-12-10 22:50 | Jobs-by-day dispatch default with verified-person flag; full Time Cards and total hours; current margins withheld until published | app21c.js, operations21.js, board_views.py | Real-source desktop/mobile checks; no API/export route built or new schedule |
+| 2026-12-10 | Canonical core/report bundle regenerated with engine version and complete PDF input tables | shared loadcalc/core.js.txt from omni-builds | Nine native tool checks passed; server persistence remains private preview |
+
+| 2026-12-10 | Aggregate badges respect configured counter sources; team Finance is informational | layout21.js, app21.js | Four-identity desktop/mobile checks and role-policy guard passed |
+
+| 2026-12-10 23:05 | Person dispatch restored; Sunday?Saturday Pacific week; unknown assignments explicitly unavailable pending UI-source proof | app21c.js, operations21.js, board_views.py | Supersedes the by-job fallback; no new schedule or production deployment |
+
+| 2026-12-11 | Verified person dispatch and initial/updated Time Cards; allocated-hours variance, event schedule, manager lookup; source labels updated | app21.js, app21c.js, buildops_ui.py, board_views.py | 71 assigned events; 14 people; real examples reproduced; desktop/mobile pass; no new schedule |
+
+| 2026-12-11 work order | Live shared Dispatch/Time Cards/department Metrics feeds; file-only dayplan refresh and Feature Watch; no team P&L exposure | Existing Maintenance/QBO plus PC dayplan/feature-watch jobs | Guarded owner/team projections; zero new Claude runs; native app release still pending |

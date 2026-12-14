@@ -1,0 +1,9 @@
+{
+  "reason": "Retired tool pages; proposal/catalog.json is DATA and excluded.",
+  "candidates": [
+    "boards/cc/apptools/round11/proposal.html",
+    "boards/cc/tools/catalog/",
+    "boards/cc/tools/quotes/"
+  ],
+  "delete": false
+}

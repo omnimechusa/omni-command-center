@@ -118,3 +118,57 @@ PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-jo
 Round 17 (v49): `node tools/parity-round17.cjs` compares current-source framed/native defaults and saved runs at 390/1440; `node tools/board-round17.cjs` checks real board routes, scrolling, runtime refresh and run audit writes. Set `CC_PARITY_OUTPUT=cc-fixes-1204/shots-17`. `parity-tools` and `parity-native-tools` use the same comprehensive gate. Screenshots and real data stay in synced SharePoint or TEMP.
 
 `tools/service-jobs-index.py` uses the existing GET-only `C:/OmniAgent/common/bo.py` helper. Install with `tools/install-service-jobs-index.ps1`; the PC task runs at 6:10 AM. It exports the job index and visit report links, never photo copies. Report ownership uses exact job identifiers and the scorecard's department/maintenance classification. Ambiguous identities stay unmatched. `tools/shared-tools-17.patch` records the shared team-board loader change; `lib/native-tools.js` is its host source.
+
+
+## Round 21 candidate
+
+Candidate details, limits and acceptance are in REPORT-21.md; source-based view inventory is REGRESSIONS-21.md. The same app selects four team configurations by verified Microsoft identity (optional ?person= entry link); no artifact kit copies. Add-on C dispatch, metrics and Time Cards read three projections from the existing PC exports. Canonical PC sources live in omni-builds/tools/pc21. Generate private previews there before running tools/audit-routes21.cjs; that manual audit reads C:/OmniAgent/round21-proof/views for these feeds. `npm test` includes the model, identity and Finance guards; browser checks require Playwright via NODE_PATH pointing to the isolated round21-builds/node_modules.
+
+No production rollout, new Claude schedule or task retirement is represented by the candidate tests. Missing bid skills, BuildOps source verification and remaining load-calc Phase 1 work are explicit in the report and handover.
+# Round 22 restore (v55)
+
+`round22-restore` starts at `cf6876c` (Round 21 v54, including login recovery #28).
+The v49 sidebar, compact safe-area phone header and scrollable icon/label bottom
+bar are restored. Source timestamps and writer names appear in the view.
+Owner navigation follows the registered routes, rather than a saved tab whitelist.
+
+Tom's two seats share one board. The signed-in identity remains the author of
+actions. For an owner profile, `boardOf` selects the board data identity and
+`mailbox` selects the shared mailbox/calendar. Engineering's current profile has
+`boardOf` and `mailbox` set to `tcm@omnimechusa.com`, with `todoList` set to
+`Tom Current To Do`. Missing owner profiles fall back to that board, so either
+owner can recover access. Existing profiles take precedence over fallbacks.
+
+To assign engineering@ to a future engineer, edit only
+`boards/people/engineering@omnimechusa.com.json` in SharePoint: set `boardOf` to
+`engineering@omnimechusa.com`, `mailbox` to `self`, `todoList` to the engineer's
+list, and `role` to the intended non-owner role. The selected role supplies the
+restricted tab/finance/department preset when engineering owns its own board.
+Non-owner guards then apply, including own mailbox/To Do and the normal finance
+restrictions. No code change is needed. Do not delete that profile during
+the handover: a missing profile intentionally activates the owner recovery default.
+Lucas, Josh, Jack and Tim retain their R21 profiles, guards and paths.
+
+Engineering mail/calendar calls use `/users/tcm@omnimechusa.com/…` and delegated
+`Mail.ReadWrite.Shared` / `Calendars.Read.Shared`. A mailbox 403 shows the Exchange
+FullAccess and calendar Reviewer commands. The app never runs them and continues
+to refuse sending endpoints. Engineering's direct drafts target Tom's Drafts.
+Tom's R19 draft-queue path remains in place.
+
+To Do has no delegated cross-user API. Engineering reads `boards/cc/todo-mirror.json`
+and submits the existing `add`, `update`, `complete` JSON schema under
+`assistant/todo-actions/`; tcm keeps live Graph reads and writes. The existing
+nightly PC job publishes the mirror from the 30-minute Power Automate snapshot.
+The mirror preserves the snapshot's `asOf`, and displays its age. For a backup-seat
+move, the existing flow first adds the Waiting task; after the mirror confirms the
+new item, click Move again to queue completion of the retained original. The old
+task retains details/checklists/links in completed history. The existing flow only
+supports title and due date on creation, so those details are not copied to the new
+Waiting task by the backup transport. Tom's direct move retains its full R18 copy.
+
+Run `npm test`. With Playwright available, run `npm run test:r22-browser` for owner,
+team-isolation, backup 403, To Do transport and layout tests. The read-only live
+audit is `npm run audit:r22-live`; it needs the detached `4eaa82f` checkout and the
+local read-only mailbox broker described in REPORT-22. It writes private screenshots
+and field-level evidence under SharePoint `Claude outputs/cc-fixes-1204/shots-22/`.
+Adapter tests are not evidence of interactive Microsoft sign-in or an installed app.

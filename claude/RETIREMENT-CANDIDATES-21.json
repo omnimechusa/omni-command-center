@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-12-11",
+  "deletions_performed": false,
+  "safe_to_retire": [
+    {
+      "kind": "Claude task",
+      "id": "trig_01TZrpXfC1NNB7JeYCzNBo3T",
+      "name": "Claude Feature Watch",
+      "proof": "C:/OmniAgent/feature-watch/log.md; two real runs 17 then 0 matches; scheduled action result 0",
+      "replacement": "Omni Claude Feature Watch PC; Monday 11:17; file/board only"
+    }
+  ],
+  "not_safe_to_retire": [
+    {
+      "name": "Chat list",
+      "reason": "auth_expired; seat cookies absent; no two good files"
+    },
+    {
+      "name": "Tool Purchase",
+      "reason": "authoritative runbook missing"
+    },
+    {
+      "name": "Olympus",
+      "reason": "auth_expired; unresolved items"
+    },
+    {
+      "name": "Folder Sync uploads",
+      "reason": "unverified API transport; no completed upload"
+    },
+    {
+      "name": "Tom/Lucas Bid refresh",
+      "reason": "exact skills not exported; port not implemented"
+    },
+    {
+      "name": "Individual gated jobs and standalone Pricer",
+      "reason": "shift execution/journal handshake not installed"
+    },
+    {
+      "name": "Permit and engineering Job Board artifact publishers",
+      "reason": "production consumer parity not complete"
+    },
+    {
+      "name": "HeatWise",
+      "reason": "five-project parity not complete"
+    },
+    {
+      "name": "LeadTime one-off",
+      "reason": "scheduled future Dec14; no real switch yet"
+    }
+  ],
+  "must_keep": [
+    "Queue runner judgment kinds",
+    "Manual change watch",
+    "Proposal Engine drift in Tuesday Morning",
+    "PC KPI data writer",
+    "Wrap-up emails and HTML"
+  ]
+}

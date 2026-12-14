@@ -1,5 +1,12 @@
 # Omni Command Center
 
+2026-12-13 — Round 22 v55 candidate restores v49 navigation/header and old route
+homes over R21, adds owner recovery and Tom's two-seat data identity, source
+freshness, profile diagnostics and the existing-job To Do mirror hook. See
+[REPORT-22](../REPORT-22.md) and [restore matrix](restore-22.md). Real-owner
+sign-in/installed-app proof and exact-text review remain open; R21 blockers are
+unchanged. This branch is review-only, not a production deployment.
+
 ORG-059 (2026-12-08): Work/Personal merge deterministic inbox runner results by UUID and poll every 15 seconds while idle. Shared desktop deployment updates the existing `boards/cc/code/addons/ui.txt` via `tools/deploy-chats059.py`. Refresh uses the signed-in Claude Code Remote connector once per 10-minute browser cooldown, then polls metadata every 30 seconds for six minutes. Pages cannot call that connector directly and shows the desktop requirement. Run `npm test` and `npm run dev`; see REPORT-1208.md for evidence and outstanding live acceptance.
 
 Round 12 v39 was merged to main after integrating SPEND-01. Current changes target freshness, photo viewing, Service job reports, Lead Times completion, Follow-up decisions, live Outlook bid-folder state, and Content Queue count consistency. Round 12 Lighthouse, screenshot, test, and remaining-input evidence is in the SharePoint closeout report at Claude outputs/cc-fixes-1204/REPORT-12.md.
@@ -58,3 +65,13 @@ Shared phone/desktop Lead Times can confirm, dismiss, or correct the numbered jo
 
 ## ORG-049 finish roll-up (2026-12-08)
 PR13 rebased onto current main; Needs confirmation, dismissal, exact numbered-job correction and provenance coexist with existing manual complete/cancel controls. npm test now includes the Needs review model. Cache v46. The private PC scanner uses100 sources per nightly batch; Rev H/H2 mail/vendor/non-billable rules and Tom-only recipients are preserved. Private acceptance: leadtime-send/shots-finish-1208.
+
+
+## Round 21 candidate index
+REPORT-21.md, REGRESSIONS-21.md, CLAUDE-TODO-21.md and TEAM-BOARD-CHANGES.md track this unreleased candidate. app21.js/app21c.js and shared libraries implement native UI; same-app team configuration is lib/teams21.js. Canonical engineering/incentive/PC code is in omni-builds, not per-board copies.
+
+22:15 follow-up: drift remains a Tuesday Morning Claude job; no PC port or source exports. Existing-writer QBO margin retrieval is proved privately; BuildOps assignment/manual-audit verification remains pending. Team Metrics cannot fetch the owner P&L projection.
+
+22:50 degraded board: jobs down the left until verified people arrive; Time Cards retains full cards and totals; current margins stay unavailable until an actual department export exists. Route A/B waits for Tom without blocking these views. R21-STORE private API persistence/confirmation is verified; native-board integration is still pending.
+
+Board guards now run on Windows CI on source/contract changes, including the strict next-refresh invariant and team boundaries. Draft review: https://github.com/omnimechusa/omni-command-center/pull/27; companion https://github.com/omnimechusa/omni-builds/pull/1.
