@@ -1,0 +1,946 @@
+{
+  "at": "2026-12-14T07:01:28.333Z",
+  "reference": "4eaa82f",
+  "candidate": "v55",
+  "session": "Read-only current synced files and tcm delegated mailbox GETs; browser accounts in this audit are adapters, not real sign-in",
+  "totals": {
+    "routes": 100,
+    "observations": 84663,
+    "distinctFields": 27236,
+    "PRESENT": 17055,
+    "MOVED": 9719,
+    "REFORMATTED": 161,
+    "CHANGED": 185,
+    "REVIEW": 116,
+    "matrixRows": 27342
+  },
+  "routes": [
+    {
+      "route": "command/work",
+      "clickable": true,
+      "fields": 676,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/personal",
+      "clickable": true,
+      "fields": 13,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/incidents",
+      "clickable": true,
+      "fields": 826,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/admin",
+      "clickable": true,
+      "fields": 52,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/queue",
+      "clickable": true,
+      "fields": 170,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/timecards",
+      "clickable": true,
+      "fields": 49,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/daily",
+      "clickable": true,
+      "fields": 240,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/systems",
+      "clickable": true,
+      "fields": 1058,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/dash",
+      "clickable": true,
+      "fields": 76,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/seats",
+      "clickable": true,
+      "fields": 10,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/myweek",
+      "clickable": true,
+      "fields": 2147,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/al-josh",
+      "clickable": true,
+      "fields": 349,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/al-tom",
+      "clickable": true,
+      "fields": 369,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/al-lucas",
+      "clickable": true,
+      "fields": 199,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/al-crew-follow-ups",
+      "clickable": true,
+      "fields": 229,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/next-week-on-the-board",
+      "clickable": true,
+      "fields": 133,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/who-is-where",
+      "clickable": true,
+      "fields": 119,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/coming-up",
+      "clickable": true,
+      "fields": 111,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/site-readiness",
+      "clickable": true,
+      "fields": 203,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/equipment-and-material-needs",
+      "clickable": true,
+      "fields": 159,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/orders-and-requests",
+      "clickable": true,
+      "fields": 460,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/permits",
+      "clickable": true,
+      "fields": 102,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/lead-times",
+      "clickable": true,
+      "fields": 78,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/heads-up",
+      "clickable": true,
+      "fields": 15,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/team-score",
+      "clickable": true,
+      "fields": 56,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/how-we-re-scored",
+      "clickable": true,
+      "fields": 36,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "wrap/full",
+      "clickable": true,
+      "fields": 1448,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/act",
+      "clickable": true,
+      "fields": 303,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/kpis",
+      "clickable": true,
+      "fields": 2646,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/reports",
+      "clickable": true,
+      "fields": 400,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/jobs",
+      "clickable": true,
+      "fields": 400,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "permits/permits",
+      "clickable": true,
+      "fields": 263,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "permits/insp",
+      "clickable": true,
+      "fields": 431,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/leadtime",
+      "clickable": true,
+      "fields": 23243,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/field",
+      "clickable": true,
+      "fields": 313,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/checkins",
+      "clickable": true,
+      "fields": 240,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/thursday",
+      "clickable": true,
+      "fields": 36,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "permits/portals",
+      "clickable": true,
+      "fields": 2265,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/spend",
+      "clickable": true,
+      "fields": 3577,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/visits",
+      "clickable": true,
+      "fields": 375,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/act",
+      "clickable": true,
+      "fields": 1239,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/jobs",
+      "clickable": true,
+      "fields": 8026,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/materials",
+      "clickable": true,
+      "fields": 5304,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/spend",
+      "clickable": true,
+      "fields": 2019,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/due",
+      "clickable": true,
+      "fields": 317,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/submitted",
+      "clickable": true,
+      "fields": 2742,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/followups",
+      "clickable": true,
+      "fields": 1772,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/crm",
+      "clickable": true,
+      "fields": 250,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/jobs",
+      "clickable": true,
+      "fields": 98,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/act",
+      "clickable": true,
+      "fields": 142,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/cash",
+      "clickable": true,
+      "fields": 86,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/cf",
+      "clickable": true,
+      "fields": 64,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/ar",
+      "clickable": true,
+      "fields": 904,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/ap",
+      "clickable": true,
+      "fields": 279,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/pl",
+      "clickable": true,
+      "fields": 835,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/plan",
+      "clickable": true,
+      "fields": 207,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/score",
+      "clickable": true,
+      "fields": 7114,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/paymix",
+      "clickable": true,
+      "fields": 110,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "finance/log",
+      "clickable": true,
+      "fields": 1940,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "hr/tools",
+      "clickable": true,
+      "fields": 69,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/hpwh",
+      "clickable": true,
+      "fields": 1219,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/pipe",
+      "clickable": true,
+      "fields": 268,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/plumb",
+      "clickable": true,
+      "fields": 311,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/duct",
+      "clickable": true,
+      "fields": 278,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/elec",
+      "clickable": true,
+      "fields": 158,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/credits",
+      "clickable": true,
+      "fields": 207,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/heatwise",
+      "clickable": true,
+      "fields": 6,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/codes",
+      "clickable": true,
+      "fields": 1219,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/qr",
+      "clickable": true,
+      "fields": 110,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/act",
+      "clickable": true,
+      "fields": 588,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/content",
+      "clickable": true,
+      "fields": 752,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/site",
+      "clickable": true,
+      "fields": 849,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/leads",
+      "clickable": true,
+      "fields": 3,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/reviews",
+      "clickable": true,
+      "fields": 910,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/ideas",
+      "clickable": true,
+      "fields": 208,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/systems",
+      "clickable": true,
+      "fields": 1813,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "marketing/standout",
+      "clickable": true,
+      "fields": 714,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "hr/uniforms",
+      "clickable": true,
+      "fields": 15,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/parking",
+      "clickable": true,
+      "fields": 25,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/week",
+      "clickable": true,
+      "fields": 3234,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/todo",
+      "clickable": true,
+      "fields": 1173,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/review",
+      "clickable": true,
+      "fields": 5076,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/metrics",
+      "clickable": true,
+      "fields": 102,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "construction/timecards",
+      "clickable": true,
+      "fields": 2429,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/dispatch",
+      "clickable": true,
+      "fields": 55,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/agreements",
+      "clickable": true,
+      "fields": 2489,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/quotes",
+      "clickable": true,
+      "fields": 147,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/callbacks",
+      "clickable": true,
+      "fields": 1128,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/review",
+      "clickable": true,
+      "fields": 3133,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/metrics",
+      "clickable": true,
+      "fields": 102,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "service/timecards",
+      "clickable": true,
+      "fields": 2247,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "permits/review",
+      "clickable": true,
+      "fields": 35,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/permits",
+      "clickable": true,
+      "fields": 2265,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/dash",
+      "clickable": true,
+      "fields": 76,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/hold",
+      "clickable": true,
+      "fields": 32,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/mightbid",
+      "clickable": true,
+      "fields": 6,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/rebates",
+      "clickable": true,
+      "fields": 30,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "tools/loadcalc",
+      "clickable": true,
+      "fields": 39,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "bonus/service",
+      "clickable": true,
+      "fields": 3145,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/act",
+      "clickable": true,
+      "fields": 1467,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "bonus/construction",
+      "clickable": true,
+      "fields": 5119,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/catalog",
+      "clickable": true,
+      "fields": 22716,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/today",
+      "clickable": true,
+      "fields": 863,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/email",
+      "clickable": true,
+      "fields": 41394,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "command/todo",
+      "clickable": true,
+      "fields": 343,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/filing",
+      "clickable": true,
+      "fields": 1665,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    },
+    {
+      "route": "sales/sources",
+      "clickable": true,
+      "fields": 1386,
+      "errors": 0,
+      "overflow1440": false,
+      "overflow390": false
+    }
+  ],
+  "screenshots": [
+    {
+      "build": "v49",
+      "width": 390,
+      "height": 844,
+      "file": "v49-390x844.png",
+      "overflow": false,
+      "tabDirection": "row"
+    },
+    {
+      "build": "v49",
+      "width": 430,
+      "height": 932,
+      "file": "v49-430x932.png",
+      "overflow": false,
+      "tabDirection": "row"
+    },
+    {
+      "build": "v49",
+      "width": 1440,
+      "height": 900,
+      "file": "v49-1440x900.png",
+      "overflow": false,
+      "tabDirection": "column"
+    },
+    {
+      "build": "v55",
+      "width": 390,
+      "height": 844,
+      "file": "v55-390x844.png",
+      "overflow": false,
+      "tabDirection": "row"
+    },
+    {
+      "build": "v55",
+      "width": 430,
+      "height": 932,
+      "file": "v55-430x932.png",
+      "overflow": false,
+      "tabDirection": "row"
+    },
+    {
+      "build": "v55",
+      "width": 1440,
+      "height": 900,
+      "file": "v55-1440x900.png",
+      "overflow": false,
+      "tabDirection": "column"
+    }
+  ],
+  "sourceHashes": {
+    "index.html": "6ba0fc4cc88b830bd7106936ec2c66a790f0aecdf57c1cf2ad9fe0d0ef1a2938",
+    "sw.js": "c7bdc4a9b386676eca147d0ae2489ed761993149dafc2d72162652a4948a60a2",
+    "app.js": "b1c5af90f862b66fa79116ed7950a21349d33cffea690fed65d9805d39dec60f",
+    "app4.js": "f510961c15d728e723bd9add2bfaa796f896e2fc8fa97efc968ad1bb571e90c6",
+    "app17.js": "0b9ea4f2be405b73e36fd90061d126ddb060cb63bb6afeff2b6950130a7ef0ad",
+    "app18.js": "54afcf747d3c1632d8cbcdd1e5ffdbde3671640e4690243ce1dcdccbd6e49f96",
+    "app22.js": "948d060233882a9beb54e6ceeeb120366f4e53828e786432d7e489ae37dfbeff",
+    "lib/profiles18.js": "6da417c50a27c4e2114da27e77ddaea7737eb4ca5c7d409952218014d9abc6b2",
+    "lib/teams21.js": "961541afcca14644d42d4011880aa2ffd262681110be272960cf84e8071c52a9",
+    "lib/owner22.js": "4478fefad242073b19f8b0764e4bfee340195eeeddf9ccd597de0ecb869ffabf",
+    "lib/feeds22.js": "6f438dff093f04252e7307010b0d268b9d12221d55be92799a8855ede6154cef",
+    "lib/sales-restore22.js": "c56bc0f909bbd08901e582d24967c2dbd5d96350c2eda37c7066ffe95c69710b",
+    "round18.css": "a558cc4f63daab82ef22619ad68af8d96584900a27df3690c45afec44202950d",
+    "round21.css": "e74dd9fb32dd413e8c23be2ac11943a036185b5a150e97317178587274a167fa",
+    "round22.css": "edb9a406b6a88b8a9e5e3b906e403d63064aad4d0bb2a50ef172f2feba5e82cd"
+  },
+  "feedTotals": {
+    "observed": 105,
+    "stale": 46
+  }
+}

@@ -1,5 +1,12 @@
 # Omni Command Center
 
+2026-12-13 — Round 22 v55 candidate restores v49 navigation/header and old route
+homes over R21, adds owner recovery and Tom's two-seat data identity, source
+freshness, profile diagnostics and the existing-job To Do mirror hook. See
+[REPORT-22](../REPORT-22.md) and [restore matrix](restore-22.md). Real-owner
+sign-in/installed-app proof and exact-text review remain open; R21 blockers are
+unchanged. This branch is review-only, not a production deployment.
+
 ORG-059 (2026-12-08): Work/Personal merge deterministic inbox runner results by UUID and poll every 15 seconds while idle. Shared desktop deployment updates the existing `boards/cc/code/addons/ui.txt` via `tools/deploy-chats059.py`. Refresh uses the signed-in Claude Code Remote connector once per 10-minute browser cooldown, then polls metadata every 30 seconds for six minutes. Pages cannot call that connector directly and shows the desktop requirement. Run `npm test` and `npm run dev`; see REPORT-1208.md for evidence and outstanding live acceptance.
 
 Round 12 v39 was merged to main after integrating SPEND-01. Current changes target freshness, photo viewing, Service job reports, Lead Times completion, Follow-up decisions, live Outlook bid-folder state, and Content Queue count consistency. Round 12 Lighthouse, screenshot, test, and remaining-input evidence is in the SharePoint closeout report at Claude outputs/cc-fixes-1204/REPORT-12.md.

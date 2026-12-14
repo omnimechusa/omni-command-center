@@ -8,7 +8,8 @@ const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
 const report=path.join(synced,root,process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-11');
 const privateDir=path.join(os.tmpdir(),'omni-parity-final-'+Date.now());
-const privateJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
+const archivedJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
+const privateJobboard=!process.env.CC_LIVE_SYNC&&require('node:fs').existsSync(archivedJobboard)?archivedJobboard:path.join(synced,'Accounting/Tom/JobBoard/publish');
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
 const events=[], pages=[], seeds=new Map(),jobboardReads=[];
 let mailAttachmentFixture=null;
@@ -22,7 +23,7 @@ async function actual(surface,relative){
  if(frozen){try{return await fs.readFile(frozen)}catch{}}
  const job=relative.replace(/\/+$/,'').match(/^Accounting\/Tom\/JobBoard\/publish\/([^/]+)\/(.+)$/i);
  let bytes;
- if(job){try{bytes=await fs.readFile(safe(privateJobboard,job[1]+'/'+job[2]));jobboardReads.push({surface,relative});}catch{}}
+ if(job&&!process.env.CC_LIVE_SYNC){try{bytes=await fs.readFile(safe(privateJobboard,job[1]+'/'+job[2]));jobboardReads.push({surface,relative});}catch{}}
  if(!bytes){if(!seeds.has(relative))seeds.set(relative,await fs.readFile(safe(synced,relative)));bytes=seeds.get(relative);}
  if(frozen){await fs.mkdir(path.dirname(frozen),{recursive:true});await fs.writeFile(frozen,bytes);}
  return bytes;
@@ -33,7 +34,7 @@ try{let previous;try{previous=JSON.parse((await actual(surface,relative)).toStri
 const a=previous.docs||previous,b=next.docs||next;changes={};for(const key of new Set([...Object.keys(a),...Object.keys(b)])){if(JSON.stringify(a[key])!==JSON.stringify(b[key]))changes[key]={before:a[key],after:b[key]};}
 }catch{}
 const file=safe(path.join(privateDir,surface),relative);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,typeof content==='string'?content:JSON.stringify(content));events.push({surface,op:'write',path:relative,content,changes});return true;}
-async function list(surface,relative){const clean=relative.replace(/\/+$/,'');const parent='Accounting/Tom/JobBoard/publish';let folder,base;if(clean===parent){folder=privateJobboard;base=parent;}else if(/^Accounting\/Tom\/JobBoard\/publish\/\d{4}-\d{2}-\d{2}$/.test(clean)){folder=safe(privateJobboard,clean.slice(parent.length+1));base=clean;}else{folder=safe(synced,clean);base=clean;}const entries=await fs.readdir(folder,{withFileTypes:true});return Promise.all(entries.map(async e=>{const rel=base+'/'+e.name;const stat=await fs.stat(safe(folder,e.name));return {name:e.name,id:id(rel),size:stat.size,type:e.isDirectory()?'folder':'file',folder:e.isDirectory()?{}:undefined,file:e.isFile()?{}:undefined};}));}
+async function list(surface,relative){const clean=relative.replace(/\/+$/,'');const parent='Accounting/Tom/JobBoard/publish';let folder,base;if(clean===parent){folder=process.env.CC_LIVE_SYNC?safe(synced,parent):privateJobboard;base=parent;}else if(/^Accounting\/Tom\/JobBoard\/publish\/\d{4}-\d{2}-\d{2}$/.test(clean)){folder=process.env.CC_LIVE_SYNC?safe(synced,clean):safe(privateJobboard,clean.slice(parent.length+1));base=clean;}else{folder=safe(synced,clean);base=clean;}const entries=await fs.readdir(folder,{withFileTypes:true});return Promise.all(entries.map(async e=>{const rel=base+'/'+e.name;const stat=await fs.stat(safe(folder,e.name));return {name:e.name,id:id(rel),size:stat.size,type:e.isDirectory()?'folder':'file',folder:e.isDirectory()?{}:undefined,file:e.isFile()?{}:undefined};}));}
 function locationOf(value){value=decodeURIComponent(String(value));const uri=value.match(/^file:\/\/\/[^/]+\/(.*)$/);if(uri)value=uri[1];if(registry.has(value))return registry.get(value);return value.replace(/^\/+/, '');}
 async function mailIO(surface,args={}){
  const relative=root+'/cc-fixes-1204/shots-11/mail-private.json';
@@ -148,7 +149,7 @@ const bootstrap=()=>{
   }
   const itemPath=decoded.match(/\/drives\/[^/]+\/items\/([^/?]+)(?:\/(content|children))?(?:\?|$)/);
   if(itemPath)return window.__localIO({op:'item',relative:itemPath[1],args:{action:itemPath[2]}});
-  if(/^\/me\/(?:mailFolders|messages)(?:[/?]|$)/.test(p)){const value=await window.__localIO({op:'mail',args:{p:decoded,method:opt.method||'GET',body:opt.body}});return value?.__binary?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}
+  if(/^\/me\/(?:mailFolders|messages)(?:[/(?]|$)/.test(p)){const value=await window.__localIO({op:'mail',args:{p:decoded,method:opt.method||'GET',body:opt.body}});return value?.__binary?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}
   if(p.startsWith('/me/calendarView'))return window.__localIO({op:'calendar',args:{p:decoded}});
   if(p.startsWith('/me/todo/lists'))return window.__localIO({op:'todo',args:{p:decoded,method:opt.method||'GET',body:opt.body}});
   if(p.startsWith('/sites/')){

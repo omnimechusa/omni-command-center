@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
+const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All', 'Mail.ReadWrite.Shared', 'Calendars.Read.Shared'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -39,7 +39,7 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
+const err = e => e?.mailboxGrant22 ? CCOwner22.grantCard() : `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
 const store = {
   get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
   set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
@@ -52,6 +52,7 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = t
 /* ---------------- auth ---------------- */
 let pca = null, account = null;
 let authFailure = null, signInBusy = false;
+let profileLoadFailure22 = null;
 function clientId() { return C.clientId || store.get('clientId', ''); }
 function authRedirectUri() {
   // Entra registers the app directory, not index.html or the legacy next entry.
@@ -66,6 +67,7 @@ function signInError(error) {
   failure.needsSignIn = true;
   return failure;
 }
+function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
 window.CCSignIn = async function () {
   if (signInBusy) return;
   signInBusy = true;
@@ -93,9 +95,14 @@ async function initAuth() {
   account = (r && r.account) || pca.getActiveAccount() || pca.getAllAccounts()[0] || null;
   if (account) pca.setActiveAccount(account);
   if (account) {
+    profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
-    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); CCProfiles.set(profile,account.username); }
-    catch (_) { CCProfiles.set(null,account.username); }
+    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
+    catch (error) {
+      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
+      console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
+      CCProfiles.set(null,account.username);
+    }
     Object.keys(mem).forEach(key=>delete mem[key]);
     if(CCProfiles.profile?.todoList)C.todoMain=CCProfiles.profile.todoList;
   }
@@ -113,6 +120,8 @@ async function token() {
 
 /* ---------------- graph ---------------- */
 async function g(path, opt = {}) {
+  path=CCOwner22.graphPath(CCOwner22.filePath(path));
+  if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt);
   const identity=CCProfiles.epoch;
   CCProfiles.assertRead(path,opt);
   if (DEMO) return window.MOCK.graph(path, opt);
@@ -125,7 +134,7 @@ async function g(path, opt = {}) {
     if (r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
-  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw new Error('Microsoft 365: ' + m); }
+  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,'Microsoft 365: '+m); }
   CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
@@ -199,7 +208,7 @@ const L = {
       Number.isFinite(live.ar && live.ar.netBookTotal) && Number.isFinite(live.ar && live.ar.unappliedTotal) &&
       Number.isFinite(live.ar && live.ar.retainage) && Number.isFinite(live.ap && live.ap.total) &&
       Number.isFinite(live.cashTotal) && Number.isFinite(live.paymentsToDeposit) && Array.isArray(live.cash) && live.cash.length; // KEEP: never show a half-parsed API snapshot
-    if (usable && live.source === 'qbo-api' && age >= 0 && age < 2 * 60 * 60 * 1000) { live.sourceLabel = 'QuickBooks live API'; return live; }
+    if (usable && live.source === 'qbo-api' && age >= 0) { live.sourceLabel = 'QuickBooks API'; if(age>=2*60*60*1000)live.__stale=when(live.asOf); return live; }
     try { const reports = await qboFromMail(); reports.source = 'QuickBooks 5 AM report emails'; return reports; }
     catch (e) { if (live && live.source !== 'qbo-api' && live.status !== 'needs setup') return live; throw e; }
   }, 30),
@@ -344,7 +353,7 @@ function scheduleRouteRefresh12(key, reads) {
   },delay);
 }
 async function render() {
-  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p></div>'; return; }
+  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p>'+profileDiagnostic22()+'</div>'; return; }
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -738,18 +747,21 @@ V.marketing_standout = async () => {
 };
 
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
-const MAIL_SCOPES = ['Mail.ReadWrite'];
+const MAIL_SCOPES = ['Mail.ReadWrite', 'Mail.ReadWrite.Shared'];
 async function scopedToken(scopes, what) {
   try { return (await pca.acquireTokenSilent({scopes, account})).accessToken; }
   catch (e) { throw new Error(what + ' needs one more Microsoft approval. Ask your Microsoft admin to approve it, then try again.'); }
 }
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
+  path=CCOwner22.graphPath(CCOwner22.filePath(path));
+  if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST'});
   if (DEMO) return {};
-  const tok = await scopedToken(scopes, what); const h = {Authorization: 'Bearer ' + tok};
+  const requestedScopes=CCOwner22.backup()&&/^\/users\//.test(path)?[...new Set([...scopes,'Mail.ReadWrite.Shared','Calendars.Read.Shared'])]:scopes;
+  const tok = await scopedToken(requestedScopes, what); const h = {Authorization: 'Bearer ' + tok};
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
-  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw new Error(m); }
+  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
   try { return await r.json(); } catch (_) { return {}; }
 }
 const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], ['Proposal Engine', ''], ['General HVAC or Other Business Advice', ''], ['Reports & KPIs', ''], ['AI Branding/Online Presence Optimization', ''], ['Construction Weekly Wrap-Up', ''], ['BuildOps Entry & Admin', ''], ['Personal Command', '']];

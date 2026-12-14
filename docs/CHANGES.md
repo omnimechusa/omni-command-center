@@ -1,5 +1,12 @@
 # Command Center changes
 
+- 2026-12-13 | Round 22 / v55 | Restored v49 shell/owner route visibility, old
+  Finance/Sales/Command/Wrap-Up/report entry points, Sales alerts/catalog/source
+  dates, two-seat owner data identity, shared mailbox grant diagnostics, queued
+  backup To Do and file-only mirror publication. Added per-feed stale labels,
+  390/430/1440 evidence and restore matrix. See REPORT-22 for unresolved acceptance;
+  no merge, business-system writes or schedule changes.
+
 - 2026-12-08 | ORG-059-J1 | Added UUID-based inbox chat merging, 15-second idle Work/Personal reads, one-shot desktop chat refresh with persistent cooldown and bounded metadata polling; updated the existing shared desktop add-on and v41 shell. Synthetic transport tests pass; actual Claude task-fire acceptance is pending authenticated access.
 
 - 2026-12-06 | ORG-054 Round 9. Unified the Pages layout for phones and desktops, extended shared board actions, made queue writes conflict-aware, and refreshed the install shell and lion artwork.

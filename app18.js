@@ -223,7 +223,7 @@ for(const tab of ['sales','service'])for(const [key] of TABS[tab]){const origina
 V.marketing_leads=async()=>'<h2>Sales + Service leads</h2>'+split18(fold18('construction-leads','Construction', (await leads18('construction')).map(leadCard).join('')),fold18('service-leads','Service',(await leads18('service')).map(leadCard).join('')));
 
 L.calendar=()=>data('cal',()=>{const start=new Date();start.setHours(0,0,0,0);const end=new Date(start);end.setDate(end.getDate()+2);return g('/me/calendarView?startDateTime='+start.toISOString()+'&endDateTime='+end.toISOString()+'&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus',{headers:{Prefer:'outlook.timezone="UTC"'}});},2);
-const following18=e=>{const me=account?.username?.toLowerCase(),mine=(e.attendees||[]).filter(a=>a.emailAddress?.address?.toLowerCase()===me);if(e.isOrganizer||e.organizer?.emailAddress?.address?.toLowerCase()===me||mine.some(a=>a.type==='required'))return false;return ['none','notResponded'].includes(e.responseStatus?.response)||mine.some(a=>a.type==='optional');};
+const following18=e=>{const me=CCProfiles.owner()?CCOwner22.boardIdentity():account?.username?.toLowerCase(),mine=(e.attendees||[]).filter(a=>a.emailAddress?.address?.toLowerCase()===me);if(e.isOrganizer||e.organizer?.emailAddress?.address?.toLowerCase()===me||mine.some(a=>a.type==='required'))return false;return ['none','notResponded'].includes(e.responseStatus?.response)||mine.some(a=>a.type==='optional');};
 async function needsRows18(){
  const rows=[];
  for(const tab of ['construction','service','permits','sales','finance','marketing']){
