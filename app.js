@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All', 'Mail.ReadWrite.Shared', 'Calendars.Read.Shared'];
+const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -99,6 +99,7 @@ async function initAuth() {
     CCProfiles.set(null,account.username);
     try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
     catch (error) {
+      if(error?.redirectPending23)throw error;
       profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
       console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
       CCProfiles.set(null,account.username);
@@ -108,14 +109,10 @@ async function initAuth() {
   }
   return true;
 }
-async function token() {
-  try { return (await pca.acquireTokenSilent({scopes: SCOPES, account})).accessToken; }
-  catch (e) {
-    authFailure = e;
-    if (e instanceof window.msal.InteractionRequiredAuthError || ['interaction_required','login_required','consent_required','no_account_error','interaction_in_progress'].includes(e.errorCode)) throw signInError(e);
-    // Network/server failures stay on the page; redirecting cannot repair them.
-    throw e;
-  }
+function tokenScopes23(base=SCOPES,shared=false){return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+async function token(path='') {
+ try{return await CCAuth23.acquire(pca,account,tokenScopes23(SCOPES,/\/users\//.test(path)),sessionStorage,authRedirectUri());}
+ catch(e){authFailure=e;if(e.redirectPending23)throw e;if(e instanceof window.msal.InteractionRequiredAuthError||['login_required','no_account_error','interaction_in_progress'].includes(e.errorCode))throw signInError(e);throw e;}
 }
 
 /* ---------------- graph ---------------- */
@@ -125,7 +122,7 @@ async function g(path, opt = {}) {
   const identity=CCProfiles.epoch;
   CCProfiles.assertRead(path,opt);
   if (DEMO) return window.MOCK.graph(path, opt);
-  const h = Object.assign({Authorization: 'Bearer ' + await token()}, opt.headers || {});
+  const h = Object.assign({Authorization: 'Bearer ' + await token(path)}, opt.headers || {});
   CCProfiles.stable(identity);
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
@@ -378,7 +375,7 @@ async function render() {
     showRouteFreshness(key, reads);
     if (same) window.scrollTo(0, y);
     paintNav();
-  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = err(e); } }
+  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = e.redirectPending23?'<p role="status">Completing Microsoft permission approval?</p>':err(e); } }
   finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
   if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
 }
@@ -747,17 +744,17 @@ V.marketing_standout = async () => {
 };
 
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
-const MAIL_SCOPES = ['Mail.ReadWrite', 'Mail.ReadWrite.Shared'];
+const MAIL_SCOPES = ['Mail.ReadWrite'];
 async function scopedToken(scopes, what) {
-  try { return (await pca.acquireTokenSilent({scopes, account})).accessToken; }
-  catch (e) { throw new Error(what + ' needs one more Microsoft approval. Ask your Microsoft admin to approve it, then try again.'); }
+ return CCAuth23.acquire(pca,account,tokenScopes23(scopes),sessionStorage,authRedirectUri());
 }
+
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST'});
   if (DEMO) return {};
-  const requestedScopes=CCOwner22.backup()&&/^\/users\//.test(path)?[...new Set([...scopes,'Mail.ReadWrite.Shared','Calendars.Read.Shared'])]:scopes;
+  const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
   const tok = await scopedToken(requestedScopes, what); const h = {Authorization: 'Bearer ' + tok};
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
@@ -1186,7 +1183,7 @@ async function boot() {
     void syncToolCatalog();
     if (isTomMailbox()) void tomSignature.load().catch(() => {});
     if (!useLeadLink()) render();
-  } catch (e) { authFailure = e; if (pca && !account) signInScreen(e); else view.innerHTML = err(e); }
+  } catch (e) { authFailure = e; if(e.redirectPending23){paintNav();view.innerHTML='<p role="status">Completing Microsoft permission approval?</p>';}else if (pca && !account) signInScreen(e); else {paintNav();view.innerHTML = err(e);} }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });
 /* LIVE REFRESH (ORG-044, Tom 12/2 "the command center, today isn't live updating which it should be"): before this the app only reloaded

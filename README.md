@@ -172,3 +172,9 @@ audit is `npm run audit:r22-live`; it needs the detached `4eaa82f` checkout and 
 local read-only mailbox broker described in REPORT-22. It writes private screenshots
 and field-level evidence under SharePoint `Claude outputs/cc-fixes-1204/shots-22/`.
 Adapter tests are not evidence of interactive Microsoft sign-in or an installed app.
+
+
+Round 23 v56: shared mailbox scopes are requested only for backup-seat mailbox/calendar access; consent redirects once per scope set/session. Backup To Do reads assistant/todo-snapshot.json. Ideas is a main tab. Command > Systems > Feeds reports source timestamps and writer receipts. See REPORT-23.md for acceptance limits and PC changes.
+
+
+Round 23 v56: shared mailbox scopes are requested only for backup-seat mailbox/calendar access; consent redirects once per scope set/session. Backup To Do reads assistant/todo-snapshot.json. Ideas is a main tab. Command > Systems > Feeds reports source timestamps and writer receipts. See REPORT-23.md for acceptance limits and PC changes.

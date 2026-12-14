@@ -1,0 +1,71 @@
+[
+  {
+    "procedure": "bid-builder.txt",
+    "job": "bidboard-builder",
+    "feeds": [
+      "proposal/bids.json",
+      "proposal/jobs.json",
+      "proposal/crm.json",
+      "proposal/filing.json",
+      "proposal/followups.json",
+      "proposal/meta.json",
+      "proposal/catalog.json"
+    ]
+  },
+  {
+    "procedure": "content-nightly.txt",
+    "job": "content-nightly",
+    "feeds": [
+      "content/ideas.json",
+      "content/posts.json",
+      "content/questions.json",
+      "marketing/ref.json",
+      "marketing/reviews.json"
+    ]
+  },
+  {
+    "procedure": "systems-cards.txt",
+    "job": "systems-review",
+    "feeds": [
+      "cc/replymeta.json",
+      "cc/rlearn.json",
+      "cc/work.json",
+      "cc/chatnames.json",
+      "cc/SIG-BLOCK.html",
+      "cc/chats.json",
+      "cc/chats-meta.json",
+      "cc/lastreplies.json",
+      "qbo/batches.json",
+      "reports/items.json",
+      "content/phototrace.json"
+    ]
+  },
+  {
+    "procedure": "permit-check.txt",
+    "job": "permit-check",
+    "feeds": [
+      "permits/desk-data.json"
+    ]
+  },
+  {
+    "procedure": "wrapup-mtw.txt",
+    "job": "wrapup-mon-wed",
+    "feeds": [
+      "wrapup/wrapup.html"
+    ]
+  },
+  {
+    "procedure": "wrapup-thu.txt",
+    "job": "wrapup-thursday",
+    "feeds": [
+      "wrapup/wrapup.html"
+    ]
+  },
+  {
+    "procedure": "wrapup-fri.txt",
+    "job": "wrapup-friday",
+    "feeds": [
+      "wrapup/wrapup.html"
+    ]
+  }
+]

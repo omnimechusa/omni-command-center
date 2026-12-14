@@ -1,0 +1,8 @@
+{
+  "manualMainAt": "2026-12-14T23:19:34Z",
+  "mainResult": "read-only plan write succeeded",
+  "followOn": "entered bidmail APPLY; terminated own child 44780 / parent 33520",
+  "mutationReceipts": "no created/moved log entry or new bidmail state/status found; absence of a mutation cannot be proved from these logs alone",
+  "sends": "bidmail has no message-send operation",
+  "fix": "--read-only now exits before bidmail follow-on; scheduled actions unchanged"
+}

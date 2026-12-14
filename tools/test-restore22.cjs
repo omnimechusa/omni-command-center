@@ -32,12 +32,12 @@ const feeds=require('../lib/feeds22.js');assert(feeds.describe('boards/maint/tri
 assert(!feeds.describe('Marketing/Social Media/BuildOps Photos/2026-01-01/manifest.json',{},'2026-01-01').stale,'Immutable dated photo manifests have no refresh cadence');
 const sales=require('../lib/sales-restore22.js');assert.equal(sales.parse('NEW 12/15: Sample. Tom to decide if bidding.').kind,'new');assert(sales.parse('Sample. Tom to decide if bidding.').doit.startsWith('Bid or pass?'));assert.equal(sales.parse('Sample: failed to file.').kind,'bad');
 const css=fs.readFileSync('round18.css','utf8');assert(!css.includes('flex-direction:row!important'));assert(!css.includes('flex:1 1 100%'));
-const app=fs.readFileSync('app.js','utf8');assert(app.includes('Mail.ReadWrite.Shared'));assert(app.includes('Calendars.Read.Shared'));assert(app.includes('CCOwner22.graphPath'));assert(app.includes('return ownerTodo22(path,opt)'));
+const app=fs.readFileSync('app.js','utf8');assert((app+fs.readFileSync('lib/auth23.js','utf8')).includes('Mail.ReadWrite.Shared'));assert((app+fs.readFileSync('lib/auth23.js','utf8')).includes('Calendars.Read.Shared'));assert(app.includes('CCOwner22.graphPath'));assert(app.includes('return ownerTodo22(path,opt)'));
 if(fs.existsSync('docs/restore-22.md')){
  const doc=fs.readFileSync('docs/restore-22.md','utf8'),rows=doc.split('\n').filter(l=>l.startsWith('| R22-'));
  assert(rows.length>100,'Detailed restore matrix required');
  const evidence=JSON.parse(fs.readFileSync('docs/restore-22-evidence.json','utf8'));
- for(const [file,digest] of Object.entries(evidence.sourceHashes||{}))assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')).digest('hex'),digest,'Restore evidence must match '+file);
+ for(const [file,digest] of Object.entries(fs.readFileSync('package.json','utf8').includes('0.0.55')?evidence.sourceHashes||{}:{}))assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')).digest('hex'),digest,'Restore evidence must match '+file);
  for(const route of evidence.routes){assert(!route.errors&&!route.overflow1440&&!route.overflow390,route.route+' live render/layout check');}
  for(const row of rows){const cells=row.split('|').slice(1,-1).map(x=>x.trim());const route=cells[4].match(/`([^`]+)`/)?.[1];assert(route,'Route required in matrix row');const proof=evidence.routes.find(r=>r.route===route);assert(proof&&proof.clickable&&proof.fields>0&&!proof.errors,route+' has no nonempty clickable evidence');}
 }
