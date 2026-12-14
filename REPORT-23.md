@@ -93,3 +93,14 @@ The manual bid scan entered its existing bidmail APPLY follow-on after the read-
 ## Remaining acceptance work
 
 Real installed-app sign-in/screenshots for both seats; actual next successful shift writes; PC sources that remain overdue despite a scheduler run need their source-specific diagnosis. The feed table identifies pending proof rather than calling the round fully complete. Part 2 is a separate omni-builds worktree and does not modify this branch.
+
+
+## 15:43 PT add-on ? cache_quota_exceeded
+
+The v55 data() loader persisted every Graph/SharePoint payload under omni.*.c.* in localStorage; MSAL also used localStorage, so payload growth could prevent token-cache writes. The MSAL cache error then crossed the profile-read catch and was wrongly presented as owner-profile recovery. v56 removes persisted data reads/writes and cleans the old payload keys, retaining only small navigation/filter preferences. Last-good feed values remain in memory for the page session. No restore matrix, photos, feeds or business responses are in the service-worker allowlist. Removed the onboarding Markdown from that allowlist as well.
+
+MSAL uses sessionStorage; the guarded Storage writer keeps an in-memory fallback if disk writes fail, purges Cache Storage once and retries once. Token acquisition retries quota failures and can re-establish SSO with an in-memory MSAL cache. Quota errors are not classified as profile errors. App-owned code has no IndexedDB writes; bundled MSAL remains unmodified and its persistent localStorage cache is no longer selected. All app-owned Cache.put writes are guarded; failed optional caching cannot prevent service-worker install/activation or network fetches. Activation deletes EVERY cache except omni-cc-v56, including caches with an unrelated name, and prunes non-shell entries in the current cache.
+
+At boot navigator.storage.estimate() is logged as [Command Center storage usage/quota]; Command > Systems > Feeds displays usage/quota in bytes. This is browser-reported quota, not free disk space.
+
+Validation: npm test PASS including test-storage23.cjs. tools/test-quota23.cjs PASS: an isolated Chromium context filled actual localStorage and Cache Storage until both threw QuotaExceededError (CDP storage limit also set); the app rendered all main tabs, refresh and synced source data without a profile recovery error. Legacy payload was deleted and new feed values stayed in memory. A separate worker test forced EVERY cache.put to throw and still completed install/activation. [Full-storage shell screenshot](evidence-23/v56-quota-full-shell.png). This is an isolated adapter test with live synced files, not a real Microsoft sign-in or installed-app screenshot. It does not claim that Tom's existing v55 installation has already received the unmerged candidate.

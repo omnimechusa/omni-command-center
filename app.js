@@ -41,8 +41,8 @@ const kpi = (v, l, cls = '') => {
 };
 const err = e => e?.mailboxGrant22 ? CCOwner22.grantCard() : `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
 const store = {
-  get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
-  set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
+  get(k, d) { const key=CCProfiles.cacheKey+'.'+k;if(CCStorage23.memory.has(key))return CCStorage23.memory.get(key);if(!CCStorage23.preference(k))return d;try{const v=localStorage.getItem('omni.'+k);return v==null?d:JSON.parse(v);}catch{return d;} },
+  set(k, v) { CCStorage23.memory.set(CCProfiles.cacheKey+'.'+k,v);if(CCStorage23.preference(k))try{localStorage.setItem('omni.'+k,JSON.stringify(v));}catch(e){if(CCStorage23.isQuota(e))void CCStorage23.purgeOnce();} }
 };
 function toast(msg) { const d = document.createElement('div'); d.className = 'card good'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; window.CCPresentation?.present(); }
@@ -87,7 +87,7 @@ async function initAuth() {
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
     auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: authRedirectUri()},
-    cache: {cacheLocation: 'localStorage'}
+    cache: {cacheLocation: 'sessionStorage', temporaryCacheLocation:'sessionStorage', cacheMigrationEnabled:false}
   });
   await pca.initialize();
   // A failed return must not silently reuse an old account and redirect again.
@@ -100,6 +100,7 @@ async function initAuth() {
     try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
     catch (error) {
       if(error?.redirectPending23)throw error;
+      if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
       profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
       console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
       CCProfiles.set(null,account.username);
@@ -110,6 +111,12 @@ async function initAuth() {
   return true;
 }
 function tokenScopes23(base=SCOPES,shared=false){return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+let quotaMemoryAuth23=null;
+window.CCQuotaToken23=async requested=>{
+ if(!quotaMemoryAuth23)quotaMemoryAuth23=(async()=>{await CCStorage23.purgeOnce();const next=new window.msal.PublicClientApplication({auth:{clientId:clientId(),authority:'https://login.microsoftonline.com/'+C.tenant,redirectUri:authRedirectUri()},cache:{cacheLocation:'memoryStorage',temporaryCacheLocation:'sessionStorage'}});await next.initialize();next.setActiveAccount(account);pca=next;return next;})();
+ const next=await quotaMemoryAuth23;
+ return CCAuth23.acquire({acquireTokenSilent:r=>next.ssoSilent({...r,loginHint:account.username}),acquireTokenRedirect:r=>next.acquireTokenRedirect(r)},account,requested,sessionStorage,authRedirectUri());
+};
 async function token(path='') {
  try{return await CCAuth23.acquire(pca,account,tokenScopes23(SCOPES,/\/users\//.test(path)),sessionStorage,authRedirectUri());}
  catch(e){authFailure=e;if(e.redirectPending23)throw e;if(e instanceof window.msal.InteractionRequiredAuthError||['login_required','no_account_error','interaction_in_progress'].includes(e.errorCode))throw signInError(e);throw e;}
@@ -148,7 +155,7 @@ function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.par
 async function spJSON(p, cache) { return safeJSON(await spText(p, cache)); }
 const board = f => C.paths.boards + '/' + CCProfiles.scoped(f);
 
-/* cache: memory for this session, last good copy kept for offline */
+/* Feed values and their last-good copies stay in memory; HTTP handles revalidation. */
 const mem = {}, routeReads1204 = new Map();
 let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
@@ -156,8 +163,8 @@ async function data(key, fn, maxAgeMin = 5) {
   activeReads1204?.add(key);
   const m = mem[key];
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
-  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; store.set('c.' + key, {v, t: Date.now(), maxAgeMin}); return v; }
-  catch (e) { CCProfiles.stable(identity);const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); mem[key] = old; return old.v; } throw e; }
+  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
+  catch (e) { CCProfiles.stable(identity);if(m){if(m.v&&typeof m.v==='object')m.v.__stale=when(m.t);return m.v;}throw e; }
 }
 
 /* ---------------- loaders ---------------- */

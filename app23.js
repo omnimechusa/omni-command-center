@@ -27,7 +27,7 @@ TABS.command.push(['feeds','Feeds']);
 const systemsBefore23=V.command_systems;
 V.command_systems=async()=>'<button class="btn" data-x="go" data-tab="command" data-s="feeds">Feeds</button>'+await systemsBefore23();
 V.command_feeds=async()=>{
- const registry=await registry23();return '<h2>Feeds</h2><p>Checked '+esc(registry.updatedAt)+'</p>'+tbl(['Feed','As of','Cadence','Writer','Last result'],registry.feeds.map(f=>[esc(f.path),'<span class="'+(f.overdue?'feed-stale22':'')+'">'+esc(f.asOf||'Never readable')+(f.overdue?' · OVERDUE':'')+'</span>',esc(f.cadence),esc(f.writer),esc(f.result||'No writer receipt')]));
+ const registry=await registry23(),storage=await CCStorage23.measure();return '<h2>Feeds</h2><p>Browser storage usage: '+esc(storage.usage??'unavailable')+' bytes / quota: '+esc(storage.quota??'unavailable')+' bytes. Feed data stays in memory.</p><p>Checked '+esc(registry.updatedAt)+'</p>'+tbl(['Feed','As of','Cadence','Writer','Last result'],registry.feeds.map(f=>[esc(f.path),'<span class="'+(f.overdue?'feed-stale22':'')+'">'+esc(f.asOf||'Never readable')+(f.overdue?' · OVERDUE':'')+'</span>',esc(f.cadence),esc(f.writer),esc(f.result||'No writer receipt')]));
 };
 const todayBefore23=V.command_today;
 V.command_today=async()=>{

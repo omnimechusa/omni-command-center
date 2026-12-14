@@ -1,7 +1,7 @@
 // Versioned Pages shell. SharePoint data always uses the network.
 const SHELL = 'omni-cc-v56';
 const FILES = [
-  'lib/auth23.js?v=56','app23.js?v=56','round23.css?v=56',
+  'lib/storage23.js?v=56','lib/auth23.js?v=56','app23.js?v=56','round23.css?v=56',
   'shared21/boards/cc/tools/rebates/index.html.txt?v=56','shared21/boards/cc/tools/loadcalc/index.html.txt?v=56','shared21/boards/cc/tools/loadcalc/core.js.txt?v=56',
   'lib/sales-restore22.js?v=56','lib/feeds22.js?v=56','lib/owner22.js?v=56','app22.js?v=56','round22.css?v=56',
   'lib/operations21.js?v=56','app21c.js?v=56',
@@ -10,7 +10,7 @@ const FILES = [
   'lib/incentives21.js?v=56','lib/teams21.js?v=56',
   'app21.js?v=56','round21.css?v=56','lib/layout21.js?v=56','lib/tool-shell21.js?v=56',
   'app19.js?v=56',
-  'app18.js?v=56','round18.css?v=56','lib/profiles18.js?v=56','lib/maint.js?v=56','docs/ONBOARD-TEMPLATE.md',
+  'app18.js?v=56','round18.css?v=56','lib/profiles18.js?v=56','lib/maint.js?v=56',
   'lib/native-tools.js?v=56', 'app17.js?v=56',
   'lib/spend-core.js?v=56', 'spend.js?v=56',
   'index.html', 'round11.css?v=56', 'styles.css?v=56', 'round6.css?v=56', 'round9.css?v=56', 'config.js?v=56',
@@ -25,14 +25,26 @@ const FILES = [
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 const entry = new URL('index.html', self.registration.scope).href;
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(
-    [...shellUrls].map(url => new Request(url, {cache:'reload'}))
-  )).then(() => self.skipWaiting()));
+  event.waitUntil((async()=>{
+    await removeOld();
+    await Promise.all([...shellUrls].map(async url=>{
+      try{const response=await fetch(new Request(url,{cache:'reload'}));if(response.ok)await optionalPut(url,response);}catch{/* Shell can still install and run over the network. */}
+    }));
+    await self.skipWaiting();
+  })());
 });
+async function removeOld(){try{await Promise.all((await caches.keys()).filter(key=>key!==SHELL).map(key=>caches.delete(key)));}catch{/* Cache Storage is optional. */}}
+let purged=false;
+async function optionalPut(key,response){
+  for(let attempt=0;attempt<2;attempt++)try{const cache=await caches.open(SHELL);await cache.put(key,response.clone());return;}
+  catch(error){
+    const quota=/QuotaExceeded|cache_quota_exceeded|quota|storage capacity/i.test([error?.name,error?.message].join(' '));
+    if(attempt||!quota)return;
+    if(!purged){purged=true;try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Retry once, then continue without caching. */}}
+  }
+}
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('omni-cc-') && key !== SHELL).map(key => caches.delete(key))
-  )).then(() => self.clients.claim()));
+  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();})());
 });
 self.addEventListener('fetch', event => {
   const {request} = event;
@@ -43,13 +55,13 @@ self.addEventListener('fetch', event => {
   const navigation = request.mode === 'navigate' && [base.pathname, new URL(entry).pathname].includes(url.pathname);
   if (!navigation && !shellUrls.has(url.href)) return;
   event.respondWith((async () => {
-    const cache = await caches.open(SHELL);
     const key = navigation ? entry : request;
-    if (!navigation) return (await cache.match(key)) || fetch(request);
+    let saved;try{saved=await (await caches.open(SHELL)).match(key);}catch{/* Network remains available when disk is full. */}
+    if (!navigation) return saved || fetch(request);
     try {
       const result = await fetch(request, {cache:'no-store'});
       if (result.ok) return result;
     } catch (_) { /* Use this version's shell during an offline launch. */ }
-    return (await cache.match(key)) || Response.error();
+    return saved || Response.error();
   })());
 });
