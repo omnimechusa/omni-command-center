@@ -2,7 +2,7 @@
 
 2026-12-13, DESKTOP-8GPDPU7. Branch `round22-restore`, based on `cf6876c`
 (`task/round21-final`, v54, including login recovery #28). Reference shell:
-`4eaa82f` (v49). This is an unmerged review candidate, not a production deployment.
+`4eaa82f` (v49). Draft PR: [#29](https://github.com/omnimechusa/omni-command-center/pull/29). This is an unmerged review candidate, not a production deployment.
 
 **Acceptance remains open:** real Microsoft browser sign-in as both owners, a
 capture from the existing installed desktop app/real installed phone, the precise
@@ -214,3 +214,7 @@ scheduled run was added, enabled, fired, disabled, retired or deleted. No live
 team profile, Exchange permission or Entra registration was changed. The one
 installed PC code change is the authorized file-only To Do mirror hook. The v55
 PR is for Claude's review; it is not merged or deployed.
+
+Delivery receipt: the dated shared-code line was appended once to synced
+`Claude outputs/claude/TEAM-BOARD-CHANGES.md` for PR #29. This report and final
+`npm test` output were copied to `Claude outputs/cc-fixes-1204/` and `shots-22/`.
