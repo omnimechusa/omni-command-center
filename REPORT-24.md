@@ -1,6 +1,6 @@
 # Round 24 — v57 candidate
 
-Branch `round24`, based on main `d5ee357` (v56). Built on **DESKTOP-8GPDPU7**, December 14, 2026 PT. **Not merged or deployed.** This report distinguishes software verification from authenticated acceptance. Remaining live acceptance failures are listed below; this is not a claim that every Tom rule passed.
+Draft PR [#31](https://github.com/omnimechusa/omni-command-center/pull/31). Branch `round24`, based on main `d5ee357` (v56). Built on **DESKTOP-8GPDPU7**, December 14, 2026 PT. **Not merged or deployed.** This report distinguishes software verification from authenticated acceptance. Remaining live acceptance failures are listed below; this is not a claim that every Tom rule passed.
 
 ## What changed
 
@@ -107,7 +107,7 @@ No unknown-value question-mark bubble is rendered. Ideas has no badge. Admin fee
 
 PASS means the stated implementation/evidence below was verified; FAIL explicitly includes an unavailable live dependency or required acceptance proof. Passing software checks do not turn the separate real sign-in requirement into a PASS.
 
-**Totals: 67 rules ? 54 PASS / 13 FAIL.**
+**Totals: 67 rules; 54 PASS / 13 FAIL.**
 
 | Rule | Status | Where / requirement | Evidence or blocker |
 |---|---|---|---|

@@ -7,5 +7,7 @@
   "toolParityCases": 18,
   "leadOverlayCases": 9,
   "installedAppAcceptance": "NOT PERFORMED",
-  "realTeamTokenAcceptance": "NOT PERFORMED"
+  "realTeamTokenAcceptance": "NOT PERFORMED",
+  "pullRequest": "https://github.com/omnimechusa/omni-command-center/pull/31",
+  "sourceCommitChecks": "491f207: Board guards push and PR workflows passed"
 }
