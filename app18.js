@@ -333,8 +333,13 @@ refreshSeat=async function(){await seatRefresh18();if(!CCProfiles.owner()&&CCPro
 X.seatSwitch18=async()=>{if(!CCProfiles.owner())return;const next=/engineering/.test(SEAT.primary)?'tcm@':'engineering@';await rpcOp('write',{path:'boards/cc/active.json',content:JSON.stringify({...SEAT,primary:next,since:new Date().toISOString(),by:account?.username})});delete mem.seat;document.getElementById('seat-switch18')?.remove();await refreshSeat();render();};
 const renderBase18=render;
 render=async function(){
+ // Tom 12/15 (Lucas bug): a sub saved from an older layout (e.g. Construction > Review) must not
+ // redirect the whole tab away. Drop a saved sub that is no longer on this tab before redirecting.
+ const want18=cur.tab,saved18=cur.sub[want18];
+ if(CCProfiles.profile&&!CCProfiles.owner()&&saved18&&TABS[want18]&&!(subsOf(want18)||[]).some(([k])=>k===saved18))delete cur.sub[want18];
  const [tab,key]=home18(cur.tab,cur.sub[cur.tab]||'');cur.tab=tab;if(key)cur.sub[tab]=key;
  if(!CCProfiles.profile)return renderBase18();
+ if(!CCProfiles.allowedTab(tab,key||undefined)&&tab!==want18&&CCProfiles.allowedTab(want18)&&subsOf(want18)?.length){cur.tab=want18;cur.sub[want18]=subsOf(want18)[0][0];return render();}
  if(!CCProfiles.allowedTab(tab,key||undefined)){const first=main18.find(t=>CCProfiles.allowedTab(t));if(!first){view.innerHTML='<div class="empty">No tabs are enabled. Ask Tom to update your profile.</div>';return;}cur.tab=first;cur.sub[first]=subsOf(first)[0]?.[0]||'';return render();}
  sourceTop18.innerHTML='';CCProfiles.setRoute(tab,key||undefined);await renderBase18();moveSources18();present18();
 };
