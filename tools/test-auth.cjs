@@ -43,7 +43,7 @@ function fixture(options = {}) {
   await assert.rejects(f.run('token()'), error => error.redirectPending23 === true);
   for (let i = 0; i < 4; i++) await assert.rejects(f.run('token()'), error => error.needsSignIn === true);
   assert.equal(f.state.redirects, 1, 'one consent redirect per scope set; repeated reads cannot loop');
-  await f.run('window.CCSignIn()'); assert.equal(f.state.redirects, 2); assert.equal(f.state.clears, 0);
+  await f.run('window.CCSignIn()'); assert.equal(f.state.redirects, 2); assert.equal(f.state.request.prompt,'select_account'); assert.equal(f.state.clears, 0);
   f = fixture({loginError: Object.assign(new Error('Unfinished sign-in'), {errorCode: 'interaction_in_progress'})});
   await f.run('initAuth()'); await f.run('window.CCSignIn()'); assert.equal(f.state.screens.length, 1);
   await f.run('window.CCSignIn()'); assert.equal(f.state.clears, 1, 'explicit retry clears only this app cache');

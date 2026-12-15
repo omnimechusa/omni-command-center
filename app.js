@@ -39,7 +39,20 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => e?.mailboxGrant22 ? CCOwner22.grantCard() : `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
+const err = e => `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
+const requestFailures23=[];window.CCRequestFailures23=requestFailures23;
+function sourceName23(path){return /\/calendar|\/events/.test(path)?'Calendar':/\/messages|\/mailFolders/.test(path)?'Email':/assistant\/todo-snapshot/.test(decodeURIComponent(path))?'To Do snapshot':/boards\/people\/[^/]+\.json/.test(decodeURIComponent(path))?'Board profile':'SharePoint feed';}
+function requestFailure23(method,path,status,cause,alreadyLogged=false){
+ const url=path.startsWith('http')?path:GRAPH+path,record={at:new Date().toISOString(),method,path:url,status,account:account?.username||CCProfiles.email,source:sourceName23(path)};
+ if(!alreadyLogged){requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
+ return Object.assign(CCOwner22.mailError(path,status,'Microsoft 365: '+status+' '+String(cause||'')),{status,requestPath:url,requestMethod:method,sourceName:record.source});
+}
+const fetchBefore23=window.fetch.bind(window);
+window.fetch=async function(input,options={}){
+ const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
+ try{const result=await fetchBefore23(input,options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
+ catch(error){if(tracked){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,0,error?.message);error.__ccFailureLogged23=true;}throw error;}
+};
 const store = {
   get(k, d) { const key=CCProfiles.cacheKey+'.'+k;if(CCStorage23.memory.has(key))return CCStorage23.memory.get(key);if(!CCStorage23.preference(k))return d;try{const v=localStorage.getItem('omni.'+k);return v==null?d:JSON.parse(v);}catch{return d;} },
   set(k, v) { CCStorage23.memory.set(CCProfiles.cacheKey+'.'+k,v);if(CCStorage23.preference(k))try{localStorage.setItem('omni.'+k,JSON.stringify(v));}catch(e){if(CCStorage23.isQuota(e))void CCStorage23.purgeOnce();} }
@@ -67,7 +80,7 @@ function signInError(error) {
   failure.needsSignIn = true;
   return failure;
 }
-function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
+function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Request: '+esc(profileLoadFailure22.request||'Profile validation; no failed HTTP request')+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
 window.CCSignIn = async function () {
   if (signInBusy) return;
   signInBusy = true;
@@ -76,12 +89,30 @@ window.CCSignIn = async function () {
   try {
     // Only an explicit retry clears an unfinished interaction for this app.
     if (authFailure?.errorCode === 'interaction_in_progress') await pca.clearCache();
-    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri()});
+    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri(),prompt:'select_account'});
   } catch (error) {
     authFailure = error;
     signInScreen(error);
   } finally { signInBusy = false; }
 };
+window.CCSwitchAccount23=()=>window.CCSignIn();
+window.CCLogout23=async()=>{
+ ++seq;clearTimeout(routeRefreshTimer12);
+ const selected=account;
+ const cleanup=async url=>{
+  try{await pca.clearCache({account:selected});}catch(e){console.warn('[Sign out cache cleanup]',e?.name);}
+  try{sessionStorage.clear();}catch{/* Optional storage. */}
+  try{for(const key of Object.keys(localStorage))if(key.startsWith('omni.')||key.includes(clientId())||selected?.homeAccountId&&key.includes(selected.homeAccountId))localStorage.removeItem(key);}catch{/* Optional storage. */}
+  try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Optional cache. */}
+  window.CCStorage23?.resetMemory();requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
+ };
+ await pca.logoutRedirect({account:selected,postLogoutRedirectUri:authRedirectUri()+'?signedout=1',onRedirectNavigate:url=>{void cleanup(url);return false;}});
+};
+function notSetupScreen23(){
+ document.body.classList.add('account-blocked23');document.getElementById('backup-seat22')?.remove();
+ view.innerHTML='<div class="setup center"><h2>This account ('+esc(account?.username||CCProfiles.email)+') isn’t set up for the Command Center</h2><p><button class="btn pri big" id="switch-not-setup23">Switch account</button></p></div>';
+ document.getElementById('switch-not-setup23').onclick=window.CCSwitchAccount23;window.CCAccountMenu23?.();
+}
 async function initAuth() {
   if (DEMO) { CCProfiles.set({...CCProfiles.roles.owner,role:'owner',name:'Tom',email:'tcm@omnimechusa.com',todoList:C.todoMain},'tcm@omnimechusa.com'); return true; }
   if (!clientId()) return false;
@@ -101,7 +132,7 @@ async function initAuth() {
     catch (error) {
       if(error?.redirectPending23)throw error;
       if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
-      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
+      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',request:error?.requestPath||null,status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
       console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
       CCProfiles.set(null,account.username);
     }
@@ -134,11 +165,11 @@ async function g(path, opt = {}) {
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
   for (let i = 0; i < 3; i++) {
-    r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});
+    try{r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});}catch(e){throw requestFailure23(opt.method||'GET',path,0,e?.message,e?.__ccFailureLogged23);}
     if (r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
-  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,'Microsoft 365: '+m); }
+  if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error?.message||''; } catch (_) {} throw requestFailure23(opt.method||'GET',path,r.status,m,r.__ccFailureLogged23); }
   CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
@@ -357,7 +388,9 @@ function scheduleRouteRefresh12(key, reads) {
   },delay);
 }
 async function render() {
-  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p>'+profileDiagnostic22()+'</div>'; return; }
+  if(!DEMO&&!account)return signInScreen();
+  if (!CCProfiles.profile) { notSetupScreen23(); return; }
+  document.body.classList.remove('account-blocked23');
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -1175,6 +1208,7 @@ function setupScreen() {
   $('#savecid').onclick = () => { const v = $('#cid').value.trim(); if (!/^[0-9a-f-]{36}$/i.test(v)) return toast('That isn\'t a client ID'); store.set('clientId', v); location.reload(); };
 }
 function signInScreen(error) {
+  document.body.classList.remove('account-blocked23');
   view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
   ${error ? '<div class="err" role="alert">'+esc(signInError(error).message)+'</div>' : ''}
   <p><button class="btn pri big" id="signin">${error ? 'Try sign-in again' : 'Sign in'}</button></p></div>`;
@@ -1187,6 +1221,7 @@ async function boot() {
   try {
     if (!(await initAuth())) return setupScreen();
     if (!DEMO && !account) return signInScreen();
+    if (!CCProfiles.profile)return notSetupScreen23();
     void syncToolCatalog();
     if (isTomMailbox()) void tomSignature.load().catch(() => {});
     if (!useLeadLink()) render();

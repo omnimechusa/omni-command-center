@@ -168,7 +168,6 @@ render=async function(){
  if(CCOwner22.backup()){
   if(!tag){tag=document.createElement('small');tag.id='backup-seat22';document.getElementById('top').after(tag);}
   tag.textContent='engineering@ (backup) — viewing Tom’s board';
-  if(CCOwner22.denied&&!view.querySelector('.mailbox-grant22'))view.insertAdjacentHTML('afterbegin',CCOwner22.grantCard());
  }else tag?.remove();
 };
 

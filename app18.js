@@ -218,22 +218,22 @@ X.moveWaiting18=async d=>{const main=await mainList(),waiting=await waiting18(tr
  await g(origin,{method:'PATCH',body:{status:'completed'}});delete mem['tasks.'+main.id];delete mem['tasks.'+waiting.id];delete mem.todoBoard1204;toast('Moved to Waiting on others. Original retained in completed tasks.');render();
 };
 async function leads18(dept){const rows=await L.leads();return rows.filter(m=>{const text=[m.subject,m.bodyPreview].join(' ');return dept==='service'?/\bservice|repair|maintenance|diagnos/i.test(text):!/\bservice|repair|maintenance|diagnos/i.test(text);});}
-async function leadDrawer18(dept,main){const rows=await leads18(dept);return drawer18(dept+'-leads','Leads',rows.length,rows.map(leadCard).join(''),main);}
+async function leadDrawer18(dept,main){try{const rows=await leads18(dept);return drawer18(dept+'-leads','Leads',rows.length,rows.map(leadCard).join(''),main);}catch(e){return drawer18(dept+'-leads','Leads',0,err(e),main);}}
 for(const tab of ['sales','service'])for(const [key] of TABS[tab]){const original=V[tab+'_'+key];if(original)V[tab+'_'+key]=async()=>leadDrawer18(tab==='sales'?'construction':'service',await original());}
 V.marketing_leads=async()=>'<h2>Sales + Service leads</h2>'+split18(fold18('construction-leads','Construction', (await leads18('construction')).map(leadCard).join('')),fold18('service-leads','Service',(await leads18('service')).map(leadCard).join('')));
 
 L.calendar=()=>data('cal',()=>{const start=new Date();start.setHours(0,0,0,0);const end=new Date(start);end.setDate(end.getDate()+2);return g('/me/calendarView?startDateTime='+start.toISOString()+'&endDateTime='+end.toISOString()+'&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus',{headers:{Prefer:'outlook.timezone="UTC"'}});},2);
 const following18=e=>{const me=CCProfiles.owner()?CCOwner22.boardIdentity():account?.username?.toLowerCase(),mine=(e.attendees||[]).filter(a=>a.emailAddress?.address?.toLowerCase()===me);if(e.isOrganizer||e.organizer?.emailAddress?.address?.toLowerCase()===me||mine.some(a=>a.type==='required'))return false;return ['none','notResponded'].includes(e.responseStatus?.response)||mine.some(a=>a.type==='optional');};
 async function needsRows18(){
- const rows=[];
+ const rows=[];rows.errors=[];
  for(const tab of ['construction','service','permits','sales','finance','marketing']){
   if(!CCProfiles.allowedTab(tab))continue;
   const key=tab==='permits'?'permits':'act';
-  const raw=tab==='permits'?await V.permits_permits():await safe18(tab+'_act');
+  let raw;try{raw=tab==='permits'?await V.permits_permits():await safe18(tab+'_act');}catch(error){rows.errors.push(error);continue;}
   const doc=new DOMParser().parseFromString(raw,'text/html'),cards=[...doc.querySelectorAll('.card.flag,.card.bad,.card.you,.glance6')],unique=cards.filter(c=>!cards.some(p=>p!==c&&p.contains(c)));
   if(unique.length)rows.push({sec:tab,sub:key,t:unique.length+' '+names18[tab]+' items need you',why:unique.slice(0,2).map(c=>c.querySelector('.t')?.textContent||'').join(' · '),lvl:'',tag:'Needs you'});
  }
- if(CCProfiles.allowedTab('service')){const m=await maint18(),f=CCMaint.flags(m.trips,m.agreements);for(const [key,list] of Object.entries(f))if(list.length)rows.push({sec:'service',sub:key==='sold'?'agreements':key==='ordering'?'materials':'jobs',t:list.length+' maintenance '+({late:'late trips',ordering:'orders to place',sold:'agreements without visits'}[key]),lvl:key==='late'?'late':'hold',tag:'Maintenance'});}
+ if(CCProfiles.allowedTab('service'))try{const m=await maint18(),f=CCMaint.flags(m.trips,m.agreements);for(const [key,list] of Object.entries(f))if(list.length)rows.push({sec:'service',sub:key==='sold'?'agreements':key==='ordering'?'materials':'jobs',t:list.length+' maintenance '+({late:'late trips',ordering:'orders to place',sold:'agreements without visits'}[key]),lvl:key==='late'?'late':'hold',tag:'Maintenance'});}catch(error){rows.errors.push(error);}
  return rows;
 }
 async function today18(){
@@ -254,16 +254,16 @@ async function today18(){
   if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r);
  }
  const unique=[...grouped.values()].map(group=>group.length===1?group[0]:({...group[0],t:group.length+' '+(TABS[group[0].sec]?.find(([k])=>k===group[0].sub)?.[1]||names18[group[0].sec])+' actions',why:group.map(x=>x.t).slice(0,3).join(' · ')+(group.length>3?' · +'+(group.length-3)+' more':'')}));
- const calendar=(await L.calendar().catch(()=>({value:[]}))).value||[],events=calendar.sort((a,b)=>Number(following18(a))-Number(following18(b))||String(a.start?.dateTime).localeCompare(String(b.start?.dateTime)));
+ let calendarError23;const calendar=(await L.calendar().catch(error=>{calendarError23=error;return {value:[]};})).value||[],events=calendar.sort((a,b)=>Number(following18(a))-Number(following18(b))||String(a.start?.dateTime).localeCompare(String(b.start?.dateTime)));
  const eventCard18=e=>`<a class="card ${following18(e)?'following18':''}" href="${esc(e.webLink||'#')}" target="_blank" rel="noopener"><div class="t">${esc(e.subject)}</div>${fact18(e.isAllDay?'All day':'Time',e.isAllDay?dayS(evStart(e)):day(utc(e.start?.dateTime))+' '+time(utc(e.start?.dateTime)))}${fact18('Location',e.location?.displayName)}${following18(e)?'<span class="s">Following / optional</span>':''}</a>`;
  const cal=events.filter(e=>evOn(e,todayYMD())).map(eventCard18).join(''),tomorrowCal=events.filter(e=>evOn(e,tmrw6())&&!evOn(e,todayYMD())).map(eventCard18).join('');
  BADGE.command_today=unique.filter(r=>['hold','late','today'].includes(r.lvl)).length;
  return '<div class="today18">'+fold18('today-plate','On my plate',unique.filter(r=>r.lvl==='today').map(row6).join('')||'<div class="empty">Nothing due now.</div>',true)+
  fold18('today-hold','Holding things up',unique.filter(r=>r.lvl==='hold').map(row6).join('')||'<div class="empty">Nothing held up.</div>',true)+
  fold18('today-late','Late',unique.filter(r=>r.lvl==='late').map(row6).join('')||'<div class="empty">No late items.</div>',true)+
- fold18('today-calendar','Today / Calendar',cal||'<div class="empty">No events.</div>',true)+
+ fold18('today-calendar','Today / Calendar',calendarError23?err(calendarError23):cal||'<div class="empty">No events.</div>',true)+
  fold18('today-tomorrow','Tomorrow',(tomorrowCal+unique.filter(r=>r.lvl==='tom').map(row6).join(''))||'<div class="empty">Nothing due tomorrow.</div>',true)+
- fold18('today-other','Across the business',unique.filter(r=>!r.lvl).map(row6).join('')||'<div class="empty">All clear.</div>',true)+'</div>';
+ fold18('today-other','Across the business',(extra.errors||[]).map(err).join('')+(unique.filter(r=>!r.lvl).map(row6).join('')||'<div class="empty">All clear.</div>'),true)+'</div>';
 }
 V.command_today=today18;
 

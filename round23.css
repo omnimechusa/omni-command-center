@@ -1,3 +1,9 @@
 .cc-nav .n[data-stale23]{font-size:9px;max-width:80px;white-space:normal;background:#8c2937;color:white}
 #view button.card[data-x=jobsite23]{display:block;width:100%;text-align:left;padding:14px}
 #view :is(td,th){overflow-wrap:anywhere}
+#account-chip23{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-size:12px;min-height:32px;padding:4px 7px;border:1px solid #57866b;border-radius:6px;background:#173c29;color:white}
+#account-menu23{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:1500;width:270px;max-width:calc(100vw - 24px);padding:12px;background:#163625;color:white;border:1px solid #39ff14;border-radius:8px}
+#account-menu23[hidden]{display:none}#account-menu23 p{overflow-wrap:anywhere}#account-menu23 .btn{display:block;width:100%;margin-top:8px}
+.account-blocked23 #tabs,.account-blocked23 #sub{display:none!important}.account-blocked23 #view{grid-column:1/-1}
+.source-error23{overflow-wrap:anywhere}
+@media(max-width:899px){#account-chip23{max-width:96px;font-size:10px;padding:4px;min-width:44px}body.cc-design #top .brand{flex-shrink:1}body.cc-design #top .cc-brand-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
