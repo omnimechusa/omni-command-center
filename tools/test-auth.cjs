@@ -17,7 +17,8 @@ function fixture(options = {}) {
     loginRedirect: async request => { state.redirects++; state.request = request; if (options.loginError) throw options.loginError; },
     clearCache: async () => { state.clears++; }
   };
-  const ctx = {window: {msal: {PublicClientApplication: function(config) {state.config = config; return pca;}, InteractionRequiredAuthError}},
+  const session=new Map();
+  const ctx = {CCAuth23:require('../lib/auth23.js'),CCOwner22:{backup:()=>false},sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v)},window: {msal: {PublicClientApplication: function(config) {state.config = config; return pca;}, InteractionRequiredAuthError}},
     C: {clientId: 'test-client', tenant: 'example.invalid', paths: {boards: 'boards'}}, DEMO: false,
     SCOPES: ['User.Read'], location: {origin: 'https://example.invalid', pathname: options.path || '/omni-command-center/'},
     store: {get: () => ''}, $: () => null, mem: {}, CCProfiles: {set: () => {}, profile: null},
@@ -38,10 +39,11 @@ function fixture(options = {}) {
   await assert.rejects(f.run('initAuth()'), /Return failed/); assert.equal(f.state.reads, 0); assert.equal(f.state.redirects, 0);
   f = fixture({tokenError: new Error('Network unavailable')}); await f.run('initAuth()');
   await assert.rejects(f.run('token()'), /Network unavailable/); assert.equal(f.state.redirects, 0);
-  f = fixture({tokenError: new InteractionRequiredAuthError('Sign-in expired')}); await f.run('initAuth()');
-  for (let i = 0; i < 5; i++) await assert.rejects(f.run('token()'), error => error.needsSignIn === true);
-  assert.equal(f.state.redirects, 0, 'parallel reads must never start redirects');
-  await f.run('window.CCSignIn()'); assert.equal(f.state.redirects, 1); assert.equal(f.state.clears, 0);
+  f = fixture({tokenError: Object.assign(new InteractionRequiredAuthError('Sign-in expired'),{errorCode:'interaction_required'})}); await f.run('initAuth()');
+  await assert.rejects(f.run('token()'), error => error.redirectPending23 === true);
+  for (let i = 0; i < 4; i++) await assert.rejects(f.run('token()'), error => error.needsSignIn === true);
+  assert.equal(f.state.redirects, 1, 'one consent redirect per scope set; repeated reads cannot loop');
+  await f.run('window.CCSignIn()'); assert.equal(f.state.redirects, 2); assert.equal(f.state.request.prompt,'select_account'); assert.equal(f.state.clears, 0);
   f = fixture({loginError: Object.assign(new Error('Unfinished sign-in'), {errorCode: 'interaction_in_progress'})});
   await f.run('initAuth()'); await f.run('window.CCSignIn()'); assert.equal(f.state.screens.length, 1);
   await f.run('window.CCSignIn()'); assert.equal(f.state.clears, 1, 'explicit retry clears only this app cache');

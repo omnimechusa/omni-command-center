@@ -1,0 +1,62 @@
+﻿[
+    {
+        "name":  "OmniAgent scorecard",
+        "ok":  true
+    },
+    {
+        "name":  "OmniAgent paymix",
+        "ok":  true
+    },
+    {
+        "name":  "OmniAgent P\u0026L by class",
+        "ok":  true
+    },
+    {
+        "name":  "Omni AR Latest",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Field Reports",
+        "ok":  true
+    },
+    {
+        "name":  "Omni field report media",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Maintenance Pull",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Spend Watch",
+        "ok":  true
+    },
+    {
+        "name":  "Omni incidents pull",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Parking Ingest",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Lead Times",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Lead Times - Afternoon",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Lead Times - Needs",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Bid Board scan - AM",
+        "ok":  true
+    },
+    {
+        "name":  "Omni Bid Board scan - PM",
+        "ok":  true
+    }
+]

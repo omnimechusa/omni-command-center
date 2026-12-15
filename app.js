@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All', 'Mail.ReadWrite.Shared', 'Calendars.Read.Shared'];
+const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -39,10 +39,23 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => e?.mailboxGrant22 ? CCOwner22.grantCard() : `<div class="err">${esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`;
+const err = e => `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
+const requestFailures23=[];window.CCRequestFailures23=requestFailures23;
+function sourceName23(path){return /\/calendar|\/events/.test(path)?'Calendar':/\/messages|\/mailFolders/.test(path)?'Email':/assistant\/todo-snapshot/.test(decodeURIComponent(path))?'To Do snapshot':/boards\/people\/[^/]+\.json/.test(decodeURIComponent(path))?'Board profile':'SharePoint feed';}
+function requestFailure23(method,path,status,cause,alreadyLogged=false){
+ const url=path.startsWith('http')?path:GRAPH+path,record={at:new Date().toISOString(),method,path:url,status,account:account?.username||CCProfiles.email,source:sourceName23(path)};
+ if(!alreadyLogged){requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
+ return Object.assign(CCOwner22.mailError(path,status,'Microsoft 365: '+status+' '+String(cause||'')),{status,requestPath:url,requestMethod:method,sourceName:record.source});
+}
+const fetchBefore23=window.fetch.bind(window);
+window.fetch=async function(input,options={}){
+ const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
+ try{const result=await fetchBefore23(input,options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
+ catch(error){if(tracked){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,0,error?.message);error.__ccFailureLogged23=true;}throw error;}
+};
 const store = {
-  get(k, d) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';const v = localStorage.getItem('omni.'+prefix+k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
-  set(k, v) { try { const prefix=/^(c\.|sunk$|seat$|allf$|chatRefresh059$)/.test(k)?CCProfiles.cacheKey+'.':'';localStorage.setItem('omni.'+prefix+k, JSON.stringify(v)); } catch (_) {} }
+  get(k, d) { const key=CCProfiles.cacheKey+'.'+k;if(CCStorage23.memory.has(key))return CCStorage23.memory.get(key);if(!CCStorage23.preference(k))return d;try{const v=localStorage.getItem('omni.'+k);return v==null?d:JSON.parse(v);}catch{return d;} },
+  set(k, v) { CCStorage23.memory.set(CCProfiles.cacheKey+'.'+k,v);if(CCStorage23.preference(k))try{localStorage.setItem('omni.'+k,JSON.stringify(v));}catch(e){if(CCStorage23.isQuota(e))void CCStorage23.purgeOnce();} }
 };
 function toast(msg) { const d = document.createElement('div'); d.className = 'card good'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; window.CCPresentation?.present(); }
@@ -67,7 +80,7 @@ function signInError(error) {
   failure.needsSignIn = true;
   return failure;
 }
-function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
+function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Request: '+esc(profileLoadFailure22.request||'Profile validation; no failed HTTP request')+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
 window.CCSignIn = async function () {
   if (signInBusy) return;
   signInBusy = true;
@@ -76,18 +89,36 @@ window.CCSignIn = async function () {
   try {
     // Only an explicit retry clears an unfinished interaction for this app.
     if (authFailure?.errorCode === 'interaction_in_progress') await pca.clearCache();
-    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri()});
+    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri(),prompt:'select_account'});
   } catch (error) {
     authFailure = error;
     signInScreen(error);
   } finally { signInBusy = false; }
 };
+window.CCSwitchAccount23=()=>window.CCSignIn();
+window.CCLogout23=async()=>{
+ ++seq;clearTimeout(routeRefreshTimer12);
+ const selected=account;
+ const cleanup=async url=>{
+  try{await pca.clearCache({account:selected});}catch(e){console.warn('[Sign out cache cleanup]',e?.name);}
+  try{sessionStorage.clear();}catch{/* Optional storage. */}
+  try{for(const key of Object.keys(localStorage))if(key.startsWith('omni.')||key.includes(clientId())||selected?.homeAccountId&&key.includes(selected.homeAccountId))localStorage.removeItem(key);}catch{/* Optional storage. */}
+  try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Optional cache. */}
+  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
+ };
+ await pca.logoutRedirect({account:selected,postLogoutRedirectUri:authRedirectUri()+'?signedout=1',onRedirectNavigate:url=>{void cleanup(url);return false;}});
+};
+function notSetupScreen23(){
+ document.body.classList.add('account-blocked23');document.getElementById('backup-seat22')?.remove();
+ view.innerHTML='<div class="setup center"><h2>This account ('+esc(account?.username||CCProfiles.email)+') isn’t set up for the Command Center</h2><p><button class="btn pri big" id="switch-not-setup23">Switch account</button></p></div>';
+ document.getElementById('switch-not-setup23').onclick=window.CCSwitchAccount23;window.CCAccountMenu23?.();
+}
 async function initAuth() {
   if (DEMO) { CCProfiles.set({...CCProfiles.roles.owner,role:'owner',name:'Tom',email:'tcm@omnimechusa.com',todoList:C.todoMain},'tcm@omnimechusa.com'); return true; }
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
     auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: authRedirectUri()},
-    cache: {cacheLocation: 'localStorage'}
+    cache: {cacheLocation: 'sessionStorage', temporaryCacheLocation:'sessionStorage', cacheMigrationEnabled:false}
   });
   await pca.initialize();
   // A failed return must not silently reuse an old account and redirect again.
@@ -99,7 +130,9 @@ async function initAuth() {
     CCProfiles.set(null,account.username);
     try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
     catch (error) {
-      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
+      if(error?.redirectPending23)throw error;
+      if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
+      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',request:error?.requestPath||null,status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
       console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
       CCProfiles.set(null,account.username);
     }
@@ -108,14 +141,16 @@ async function initAuth() {
   }
   return true;
 }
-async function token() {
-  try { return (await pca.acquireTokenSilent({scopes: SCOPES, account})).accessToken; }
-  catch (e) {
-    authFailure = e;
-    if (e instanceof window.msal.InteractionRequiredAuthError || ['interaction_required','login_required','consent_required','no_account_error','interaction_in_progress'].includes(e.errorCode)) throw signInError(e);
-    // Network/server failures stay on the page; redirecting cannot repair them.
-    throw e;
-  }
+function tokenScopes23(base=SCOPES,shared=false){return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+let quotaMemoryAuth23=null;
+window.CCQuotaToken23=async requested=>{
+ if(!quotaMemoryAuth23)quotaMemoryAuth23=(async()=>{await CCStorage23.purgeOnce();const next=new window.msal.PublicClientApplication({auth:{clientId:clientId(),authority:'https://login.microsoftonline.com/'+C.tenant,redirectUri:authRedirectUri()},cache:{cacheLocation:'memoryStorage',temporaryCacheLocation:'sessionStorage'}});await next.initialize();next.setActiveAccount(account);pca=next;return next;})();
+ const next=await quotaMemoryAuth23;
+ return CCAuth23.acquire({acquireTokenSilent:r=>next.ssoSilent({...r,loginHint:account.username}),acquireTokenRedirect:r=>next.acquireTokenRedirect(r)},account,requested,sessionStorage,authRedirectUri());
+};
+async function token(path='') {
+ try{return await CCAuth23.acquire(pca,account,tokenScopes23(SCOPES,/\/users\//.test(path)),sessionStorage,authRedirectUri());}
+ catch(e){authFailure=e;if(e.redirectPending23)throw e;if(e instanceof window.msal.InteractionRequiredAuthError||['login_required','no_account_error','interaction_in_progress'].includes(e.errorCode))throw signInError(e);throw e;}
 }
 
 /* ---------------- graph ---------------- */
@@ -125,16 +160,16 @@ async function g(path, opt = {}) {
   const identity=CCProfiles.epoch;
   CCProfiles.assertRead(path,opt);
   if (DEMO) return window.MOCK.graph(path, opt);
-  const h = Object.assign({Authorization: 'Bearer ' + await token()}, opt.headers || {});
+  const h = Object.assign({Authorization: 'Bearer ' + await token(path)}, opt.headers || {});
   CCProfiles.stable(identity);
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
   for (let i = 0; i < 3; i++) {
-    r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});
+    try{r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});}catch(e){throw requestFailure23(opt.method||'GET',path,0,e?.message,e?.__ccFailureLogged23);}
     if (r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
-  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m += ' ' + (j.error && j.error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,'Microsoft 365: '+m); }
+  if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error?.message||''; } catch (_) {} throw requestFailure23(opt.method||'GET',path,r.status,m,r.__ccFailureLogged23); }
   CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
@@ -151,7 +186,7 @@ function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.par
 async function spJSON(p, cache) { return safeJSON(await spText(p, cache)); }
 const board = f => C.paths.boards + '/' + CCProfiles.scoped(f);
 
-/* cache: memory for this session, last good copy kept for offline */
+/* Feed values and their last-good copies stay in memory; HTTP handles revalidation. */
 const mem = {}, routeReads1204 = new Map();
 let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
@@ -159,8 +194,8 @@ async function data(key, fn, maxAgeMin = 5) {
   activeReads1204?.add(key);
   const m = mem[key];
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
-  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; store.set('c.' + key, {v, t: Date.now(), maxAgeMin}); return v; }
-  catch (e) { CCProfiles.stable(identity);const old = store.get('c.' + key); if (old) { old.v.__stale = when(old.t); mem[key] = old; return old.v; } throw e; }
+  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
+  catch (e) { CCProfiles.stable(identity);if(m){if(m.v&&typeof m.v==='object')m.v.__stale=when(m.t);return m.v;}throw e; }
 }
 
 /* ---------------- loaders ---------------- */
@@ -353,7 +388,9 @@ function scheduleRouteRefresh12(key, reads) {
   },delay);
 }
 async function render() {
-  if (!CCProfiles.profile) { view.innerHTML='<div class="card"><h2>Not set up yet</h2><p>Ask Tom to set up your board.</p>'+profileDiagnostic22()+'</div>'; return; }
+  if(!DEMO&&!account)return signInScreen();
+  if (!CCProfiles.profile) { notSetupScreen23(); return; }
+  document.body.classList.remove('account-blocked23');
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -378,7 +415,7 @@ async function render() {
     showRouteFreshness(key, reads);
     if (same) window.scrollTo(0, y);
     paintNav();
-  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = err(e); } }
+  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = e.redirectPending23?'<p role="status">Completing Microsoft permission approval?</p>':err(e); } }
   finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
   if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
 }
@@ -747,17 +784,17 @@ V.marketing_standout = async () => {
 };
 
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
-const MAIL_SCOPES = ['Mail.ReadWrite', 'Mail.ReadWrite.Shared'];
+const MAIL_SCOPES = ['Mail.ReadWrite'];
 async function scopedToken(scopes, what) {
-  try { return (await pca.acquireTokenSilent({scopes, account})).accessToken; }
-  catch (e) { throw new Error(what + ' needs one more Microsoft approval. Ask your Microsoft admin to approve it, then try again.'); }
+ return CCAuth23.acquire(pca,account,tokenScopes23(scopes),sessionStorage,authRedirectUri());
 }
+
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST'});
   if (DEMO) return {};
-  const requestedScopes=CCOwner22.backup()&&/^\/users\//.test(path)?[...new Set([...scopes,'Mail.ReadWrite.Shared','Calendars.Read.Shared'])]:scopes;
+  const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
   const tok = await scopedToken(requestedScopes, what); const h = {Authorization: 'Bearer ' + tok};
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
@@ -1171,6 +1208,7 @@ function setupScreen() {
   $('#savecid').onclick = () => { const v = $('#cid').value.trim(); if (!/^[0-9a-f-]{36}$/i.test(v)) return toast('That isn\'t a client ID'); store.set('clientId', v); location.reload(); };
 }
 function signInScreen(error) {
+  document.body.classList.remove('account-blocked23');
   view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
   ${error ? '<div class="err" role="alert">'+esc(signInError(error).message)+'</div>' : ''}
   <p><button class="btn pri big" id="signin">${error ? 'Try sign-in again' : 'Sign in'}</button></p></div>`;
@@ -1183,10 +1221,11 @@ async function boot() {
   try {
     if (!(await initAuth())) return setupScreen();
     if (!DEMO && !account) return signInScreen();
+    if (!CCProfiles.profile)return notSetupScreen23();
     void syncToolCatalog();
     if (isTomMailbox()) void tomSignature.load().catch(() => {});
     if (!useLeadLink()) render();
-  } catch (e) { authFailure = e; if (pca && !account) signInScreen(e); else view.innerHTML = err(e); }
+  } catch (e) { authFailure = e; if(e.redirectPending23){paintNav();view.innerHTML='<p role="status">Completing Microsoft permission approval?</p>';}else if (pca && !account) signInScreen(e); else {paintNav();view.innerHTML = err(e);} }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });
 /* LIVE REFRESH (ORG-044, Tom 12/2 "the command center, today isn't live updating which it should be"): before this the app only reloaded

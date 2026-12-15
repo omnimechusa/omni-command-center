@@ -117,8 +117,8 @@ paintNav();
 
 async function todoMirror22(){
  return data('owner22.todo',async()=>{
-  const mirror=await spJSON(board('cc/todo-mirror.json'),'no-store');
-  if(!Array.isArray(mirror.lists)||!mirror.lists.some(r=>r.list?.displayName==='Tom Current To Do'))throw Error('Tom’s To Do mirror is unavailable. Last good data is retained; writer: OmniAgent nightly To Do rollover.');
+  const mirror=await spJSON(ROOT+'/assistant/todo-snapshot.json','no-store');
+  if(!Array.isArray(mirror.lists)||!mirror.lists.some(r=>r.list?.displayName==='Tom Current To Do'))throw Error('Tom’s To Do mirror is unavailable. Last good data is retained; writer: Power Automate Assistant - To Do snapshot (30 min).');
   return mirror;
  },2);
 }
@@ -168,7 +168,6 @@ render=async function(){
  if(CCOwner22.backup()){
   if(!tag){tag=document.createElement('small');tag.id='backup-seat22';document.getElementById('top').after(tag);}
   tag.textContent='engineering@ (backup) — viewing Tom’s board';
-  if(CCOwner22.denied&&!view.querySelector('.mailbox-grant22'))view.insertAdjacentHTML('afterbegin',CCOwner22.grantCard());
  }else tag?.remove();
 };
 

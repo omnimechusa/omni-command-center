@@ -1,0 +1,632 @@
+[
+ {
+  "path": "boards/proposal/bids.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/proposal/followups.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/leadtime/items.json",
+  "hours": 12,
+  "writer": "PC Lead Times",
+  "task": "Omni Lead Times"
+ },
+ {
+  "path": "boards/leadtime/alerts.json",
+  "hours": 12,
+  "writer": "PC Lead Times",
+  "task": "Omni Lead Times"
+ },
+ {
+  "path": "permits/desk-data.json",
+  "hours": 24,
+  "writer": "Morning permit-check ? gate/procedures/permit-check.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/incidents-feed.json",
+  "hours": 1,
+  "writer": "PC Incidents",
+  "task": "Omni incidents pull"
+ },
+ {
+  "path": "boards/cc/incidents-decisions.json",
+  "hours": 1,
+  "writer": "PC Incidents",
+  "task": "Omni incidents pull"
+ },
+ {
+  "path": "boards/cc/inbox.json",
+  "hours": 1,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/work.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/chatnames.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/chats-meta.json",
+  "hours": 13,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/sunk.json",
+  "hours": null,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/content/posts.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/marketing/reviews.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/marketing/settings.json",
+  "hours": null,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/finance/ar-latest.json",
+  "hours": 24,
+  "writer": "PC AR report ingestion",
+  "task": "Omni AR Latest"
+ },
+ {
+  "path": "boards/cc/active.json",
+  "hours": null,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/chats.json",
+  "hours": 13,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "wrapup/wrapup.html",
+  "hours": 24,
+  "writer": "Mon-Wed / Thu / Fri wrap-up task",
+  "task": null
+ },
+ {
+  "path": "boards/content/siteChecks.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/content/findings.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/proposal/filing.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/proposal/crm.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/mgmt/todos.json",
+  "hours": null,
+  "writer": "On change: source owner / existing application actions",
+  "task": null
+ },
+ {
+  "path": "boards/reports/items.json",
+  "hours": 24,
+  "writer": "Existing report-mail importer (saved Daily / Thursday / Timecard reports)",
+  "task": null
+ },
+ {
+  "path": "boards/finance/qbo/live.json",
+  "hours": 2,
+  "writer": "PC QBO live",
+  "task": "Omni QBO live"
+ },
+ {
+  "path": "boards/finance/pl_class.json",
+  "hours": 24,
+  "writer": "PC P&L report ingestion",
+  "task": "OmniAgent P&L by class"
+ },
+ {
+  "path": "boards/content/questions.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/content/ideas.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/replyq.json",
+  "hours": null,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/finance/plan.json",
+  "hours": null,
+  "writer": "On change: source owner / existing application actions",
+  "task": null
+ },
+ {
+  "path": "boards/maint/status.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/maint/trips.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/maint/parts.json",
+  "hours": null,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/maint/agreements.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "assistant/todo-snapshot.json",
+  "hours": 0.5,
+  "writer": "Power Automate: Assistant - To Do snapshot",
+  "task": null
+ },
+ {
+  "path": "boards/cc/filing-map.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/replymeta.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/rlearn.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "assistant/mail-folders.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "assistant/mail-folders-2.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "assistant/mail-folders-3.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "assistant/mail-folders-4.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "assistant/mail-folders-5.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/spend/recs.json",
+  "hours": 24,
+  "writer": "PC Spend Watch",
+  "task": "Omni Spend Watch"
+ },
+ {
+  "path": "boards/spend/decisions.json",
+  "hours": null,
+  "writer": "PC Spend Watch",
+  "task": "Omni Spend Watch"
+ },
+ {
+  "path": "boards/spend/status.json",
+  "hours": 24,
+  "writer": "PC Spend Watch",
+  "task": "Omni Spend Watch"
+ },
+ {
+  "path": "boards/spend/flags.json",
+  "hours": 24,
+  "writer": "PC Spend Watch",
+  "task": "Omni Spend Watch"
+ },
+ {
+  "path": "boards/spend/overhead-vendors.json",
+  "hours": null,
+  "writer": "PC Spend Watch",
+  "task": "Omni Spend Watch"
+ },
+ {
+  "path": "boards/field/reports.json",
+  "hours": 1,
+  "writer": "PC Field Reports",
+  "task": "Omni Field Reports"
+ },
+ {
+  "path": "boards/cc/fieldreports-media.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-11/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-07/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-10/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-09/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-04/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-08/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-30/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-02/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-03/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-12-01/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-20/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-23/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-24/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-25/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/permits/runs.json",
+  "hours": 24,
+  "writer": "Morning permit-check ? gate/procedures/permit-check.txt",
+  "task": null
+ },
+ {
+  "path": "boards/service/jobs-index.json",
+  "hours": 1,
+  "writer": "PC Field report media",
+  "task": "Omni field report media"
+ },
+ {
+  "path": "boards/maint/service-jobs.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "Marketing/Social Media/BuildOps Photos/2026-11-27/manifest.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/jobboard/exclusions.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/proposal/jobs.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/maint/quotes.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/finance/scorecard/summary.csv",
+  "hours": 24,
+  "writer": "PC OmniAgent scorecard",
+  "task": "OmniAgent scorecard"
+ },
+ {
+  "path": "boards/finance/scorecard/nonbilled.csv",
+  "hours": 24,
+  "writer": "PC OmniAgent scorecard",
+  "task": "OmniAgent scorecard"
+ },
+ {
+  "path": "boards/finance/scorecard/projects.csv",
+  "hours": 24,
+  "writer": "PC OmniAgent scorecard",
+  "task": "OmniAgent scorecard"
+ },
+ {
+  "path": "boards/finance/scorecard/openwork.csv",
+  "hours": 24,
+  "writer": "PC OmniAgent scorecard",
+  "task": "OmniAgent scorecard"
+ },
+ {
+  "path": "boards/finance/scorecard/jobs.csv",
+  "hours": 24,
+  "writer": "PC OmniAgent scorecard",
+  "task": "OmniAgent scorecard"
+ },
+ {
+  "path": "boards/finance/paymix-pc.json",
+  "hours": 24,
+  "writer": "PC OmniAgent paymix",
+  "task": "OmniAgent paymix"
+ },
+ {
+  "path": "boards/qbo/batches.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/uniform/lines.json",
+  "hours": null,
+  "writer": "On change: source owner / existing application actions",
+  "task": null
+ },
+ {
+  "path": "boards/uniform/archive.json",
+  "hours": null,
+  "writer": "On change: source owner / existing application actions",
+  "task": null
+ },
+ {
+  "path": "boards/hpwh/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/pipe/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/pipe/config.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/plumb/config.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/duct/config.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/duct/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/elec/config.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/elec/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/credits/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/qr/agent.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/qr/codes.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/qr/jobs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/qr/runs.json",
+  "hours": 24,
+  "writer": "Producer unverified \u2014 inspect source writer log; daily freshness check",
+  "task": null
+ },
+ {
+  "path": "boards/content/phototrace.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/marketing/ref.json",
+  "hours": 24,
+  "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/sig.json",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/cc/SIG-BLOCK.html",
+  "hours": 24,
+  "writer": "Evening systems-review ? gate/procedures/systems-cards.txt",
+  "task": null
+ },
+ {
+  "path": "boards/parking/items.json",
+  "hours": 1,
+  "writer": "PC Parking Ingest",
+  "task": "Omni Parking Ingest"
+ },
+ {
+  "path": "boards/dispatch/week.json",
+  "hours": 1,
+  "writer": "PC Maintenance Dispatch/Labor",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/metrics/departments.json",
+  "hours": 24,
+  "writer": "PC Maintenance + Scorecard",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/timecards/people.json",
+  "hours": 1,
+  "writer": "PC Maintenance Dispatch/Labor",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/maint/callbacks.json",
+  "hours": 1,
+  "writer": "PC Maintenance Pull",
+  "task": "Omni Maintenance Pull"
+ },
+ {
+  "path": "boards/proposal/meta.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ },
+ {
+  "path": "boards/proposal/catalog.json",
+  "hours": 24,
+  "writer": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+  "task": null
+ }
+]
