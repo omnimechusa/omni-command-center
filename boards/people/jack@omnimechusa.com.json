@@ -1,0 +1,65 @@
+{
+  "name": "Jack",
+  "email": "jack@omnimechusa.com",
+  "role": "service",
+  "dataRoot": "jack",
+  "tabs": {
+    "command": [
+      "today",
+      "email",
+      "work",
+      "todo",
+      "calendar",
+      "parking"
+    ],
+    "finance": [
+      "score",
+      "paymix"
+    ],
+    "tools": [
+      "*"
+    ],
+    "hr": [
+      "uniforms"
+    ],
+    "construction": [
+      "act",
+      "week",
+      "todo",
+      "kpis",
+      "field",
+      "visits",
+      "checkins",
+      "leadtime",
+      "reports",
+      "metrics",
+      "timecards"
+    ],
+    "service": [
+      "act",
+      "dispatch",
+      "jobs",
+      "agreements",
+      "materials",
+      "quotes",
+      "callbacks",
+      "leadtime",
+      "metrics",
+      "timecards"
+    ],
+    "permits": [
+      "permits",
+      "insp",
+      "review",
+      "portals"
+    ]
+  },
+  "finance": "scorecard-payment-mix",
+  "mailbox": "self",
+  "todoList": "",
+  "claudeSeat": "jack@omnimechusa.com",
+  "dataScope": {
+    "departments": []
+  },
+  "policyDate": "2026-12-14-R24-access-lock"
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-15T05:48:57.839897+00:00",
+  "repaired": 181,
+  "remainingPlaceholders": 0,
+  "target": "Construction > To Do, exact original row id",
+  "getMutatesData": false,
+  "sourceWeekUnchanged": true,
+  "writerProcedureFiles": [
+    "wrapup-mtw.txt",
+    "wrapup-thu.txt",
+    "wrapup-fri.txt"
+  ]
+}

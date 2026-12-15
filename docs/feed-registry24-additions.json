@@ -1,0 +1,68 @@
+[
+  {
+    "path": "boards/cc/chat-status24.json",
+    "hours": 12,
+    "writer": "PC: Omni Parking Ingest / chat_export24.py",
+    "task": "Omni Parking Ingest"
+  },
+  {
+    "path": "boards/cc/projects.json",
+    "hours": 12,
+    "writer": "PC: two-seat project exporter; requires both Claude credentials",
+    "task": "Omni Parking Ingest"
+  },
+  {
+    "path": "boards/cc/pc-status24.json",
+    "hours": 0.5,
+    "writer": "PC: Omni Parking Ingest / pc24.py",
+    "task": "Omni Parking Ingest"
+  },
+  {
+    "path": "boards/cc/publisher-status24.json",
+    "hours": null,
+    "writer": "On configuration check: existing Meta publisher",
+    "task": "Omni content push"
+  },
+  {
+    "path": "boards/operations/wrapup-team.html",
+    "hours": 12,
+    "writer": "PC: bonus-free operating wrap-up projection",
+    "task": "Omni Parking Ingest"
+  },
+  {
+    "path": "boards/operations/wrapup-team-status.json",
+    "hours": 12,
+    "writer": "PC: wrap-up projection source receipt",
+    "task": "Omni Parking Ingest"
+  },
+  {
+    "path": "boards/people/roles.json",
+    "hours": null,
+    "writer": "On role-policy change: owner configuration",
+    "task": null
+  },
+  {
+    "path": "boards/people/lucas.barker@omnimechusa.com.json",
+    "hours": null,
+    "writer": "On owner profile change: locked team configuration",
+    "task": null
+  },
+  {
+    "path": "boards/people/josh.beggs@omnimechusa.com.json",
+    "hours": null,
+    "writer": "On owner profile change: locked team configuration",
+    "task": null
+  },
+  {
+    "path": "boards/people/jack@omnimechusa.com.json",
+    "hours": null,
+    "writer": "On owner profile change: locked team configuration",
+    "task": null
+  },
+  {
+    "path": "boards/people/timmitchell@omnimechusa.com.json",
+    "hours": null,
+    "writer": "On owner profile change: locked team configuration",
+    "task": null
+  }
+]

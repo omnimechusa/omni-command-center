@@ -1,0 +1,10 @@
+{
+ "requestId": "reply-1797313187586-e221cd37-ce34-4ea3-b842-20936e73f5df",
+ "status": "drafted",
+ "receiptAt": "2026-12-15T05:40:36.2585264Z",
+ "selfRecipientsVerified": true,
+ "isDraft": true,
+ "fullSignaturePresent": true,
+ "mailSendsByAgent": 0,
+ "note": "Existing self-only Inbox message used; no new CC draft test email was sent. Installed-app button acceptance remains separate."
+}

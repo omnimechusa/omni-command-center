@@ -1,0 +1,134 @@
+[
+  {
+    "file": "boards/cc/replyq.json",
+    "beforeMtime": "2026-12-08T05:25:03+00:00",
+    "beforeSource": "2026-12-08T05:24:51Z",
+    "afterMtime": "2026-12-15T05:40:40.444044+00:00",
+    "afterSource": "2026-12-15T05:40:40.426070+00:00",
+    "status": "PARTIAL",
+    "writer": "Morning/Midday/Evening Reply drafts; PC queue watch on click",
+    "proof": "One grounded bootstrap reply added; full backlog not drafted yet",
+    "next": "Tue 12/15 05:30 PT, then 12:50 / 19:00"
+  },
+  {
+    "file": "boards/cc/replymeta.json",
+    "beforeMtime": "2026-12-08T05:26:02+00:00",
+    "beforeSource": "2026-12-08T05:25:58Z",
+    "afterMtime": "2026-12-15T05:40:40.457099+00:00",
+    "afterSource": "2026-12-15T05:40:40.426070+00:00",
+    "status": "PARTIAL",
+    "writer": "Same Reply drafts job",
+    "proof": "complete=false; one thread checked, no fake completed shift",
+    "next": "Tue 12/15 05:30 PT"
+  },
+  {
+    "file": "boards/cc/chats.json",
+    "beforeMtime": "2026-12-11T02:54:19+00:00",
+    "beforeSource": null,
+    "afterMtime": "2026-12-15T08:29:39.823369+00:00",
+    "afterSource": "2026-12-15T08:29:39.823369+00:00",
+    "status": "VERIFIED_MANUAL",
+    "writer": "Omni Parking Ingest / chat_export24.py, both seats",
+    "proof": "63 chats (18 tcm, 45 engineering); 63 human / 61 assistant messages; two human-only latest exchanges; both credentials unchanged",
+    "next": "Existing PC schedule completion remains unproved; no task changes this add-on"
+  },
+  {
+    "file": "boards/cc/chats-meta.json",
+    "beforeMtime": "2026-12-11T02:54:18+00:00",
+    "beforeSource": "2026-12-11T02:53:49.392624+00:00",
+    "afterMtime": "2026-12-15T08:29:39.823369+00:00",
+    "afterSource": "2026-12-15T08:29:39.823369+00:00",
+    "status": "VERIFIED_MANUAL",
+    "writer": "Same PC two-seat exporter",
+    "proof": "63 chats (18 tcm, 45 engineering); 63 human / 61 assistant messages; two human-only latest exchanges; both credentials unchanged",
+    "next": "Existing PC schedule completion remains unproved; no task changes this add-on"
+  },
+  {
+    "file": "boards/reports/items.json",
+    "beforeMtime": "2026-11-26T06:54:07+00:00",
+    "beforeSource": "2026-11-26T06:54:06Z",
+    "afterMtime": "2026-12-15T07:01:55.212898+00:00",
+    "afterSource": "2026-12-15T07:01:55.205816+00:00",
+    "status": "VERIFIED_MANUAL",
+    "writer": "Omni Parking Ingest / pc24.py Outlook GET importer",
+    "proof": "73 matching messages / 81 rows; repeat run added zero. Scheduled completion still unproved",
+    "next": "Manual real GET + read-back at 2026-12-15 07:01Z; scheduled five-minute hook after credential repair"
+  },
+  {
+    "file": "boards/qbo/batches.json",
+    "beforeMtime": "2026-11-26T04:26:22.065650+00:00",
+    "beforeSource": "2026-11-26T04:23:34Z",
+    "afterMtime": "2026-11-26T04:26:22.065650+00:00",
+    "afterSource": "2026-11-26T04:23:34Z",
+    "status": "EVENT_LOG",
+    "writer": "omni-common-db authorized batch journal; Tuesday systems-review audit",
+    "proof": "No new authorized QBO batch. Corrected cadence to on change; original event date retained",
+    "next": "Tue 12/15 19:00 PT audit; actual write only on a legitimate batch, no QBO write by agent"
+  },
+  {
+    "file": "boards/content/findings.json",
+    "beforeMtime": "2026-12-10T08:14:58+00:00",
+    "beforeSource": "2026-12-10T08:14:44Z",
+    "afterMtime": "2026-12-10T08:14:58+00:00",
+    "afterSource": "2026-12-10T08:14:44Z",
+    "status": "PENDING",
+    "writer": "Existing systems-review / systems-cards.txt and source drift checks",
+    "proof": "No new approved-finding execution performed; existing source timestamp retained",
+    "next": "Tue 12/15 19:00 PT, existing gate applies"
+  },
+  {
+    "file": "boards/content/posts.json",
+    "beforeMtime": "2026-12-15T02:41:12+00:00",
+    "beforeSource": "2026-12-15T02:41:00.000Z",
+    "afterMtime": "2026-12-15T02:41:12+00:00",
+    "afterSource": "2026-12-15T02:41:00.000Z",
+    "status": "CURRENT",
+    "writer": "Existing content-nightly / content-nightly.txt; Meta adapter for approved posts",
+    "proof": "Already wrote 12/14 18:41 PT before this round; Meta settings missing, no publishing test",
+    "next": "Tue 12/15 19:00 PT content check; publisher remains blocked until configured"
+  },
+  {
+    "file": "boards/content/ideas.json",
+    "beforeMtime": "2026-12-09T23:55:07+00:00",
+    "beforeSource": "2026-12-09T23:54:51.000Z",
+    "afterMtime": "2026-12-09T23:55:07+00:00",
+    "afterSource": "2026-12-09T23:54:51.000Z",
+    "status": "PENDING",
+    "writer": "Existing content-nightly / content-nightly.txt",
+    "proof": "Last-good ideas retained, no new Claude run fired",
+    "next": "Tue 12/15 19:00 PT, existing content gate applies"
+  },
+  {
+    "file": "permits/desk-data.json",
+    "beforeMtime": "2026-12-04T22:16:22+00:00",
+    "beforeSource": "2026-12-04T22:20:00Z",
+    "afterMtime": "2026-12-04T22:16:22+00:00",
+    "afterSource": "2026-12-04T22:20:00Z",
+    "status": "PENDING",
+    "writer": "Morning permit-check / permit-check.txt",
+    "proof": "Portal source remains old; no unverified scheduled/passed inspection date published",
+    "next": "Tue 12/15 05:30 PT; reconcile Mohammad calendar/portal evidence"
+  },
+  {
+    "file": "wrapup/wrapup.html",
+    "beforeMtime": "2026-12-07T18:37:34.703242+00:00",
+    "beforeSource": null,
+    "afterMtime": "2026-12-15T05:48:57.834658+00:00",
+    "afterSource": "Business week Dec7; link repair only",
+    "status": "PARTIAL",
+    "writer": "Midday wrapup-mon-wed / wrapup-mtw.txt (Thu/Fri variants preserved)",
+    "proof": "181 real action-link repairs; business week remains Dec7. Team-safe projection has no scoring tail",
+    "next": "Tue 12/15 12:50 PT eligible publication"
+  },
+  {
+    "file": "boards/parking/items.json",
+    "beforeMtime": "2026-12-15T03:37:43.430114+00:00",
+    "beforeSource": "2026-12-15T03:37:43.426108+00:00",
+    "afterMtime": "2026-12-15T07:01:55.811548+00:00",
+    "afterSource": "2026-12-15T07:01:55.809536+00:00",
+    "status": "VERIFIED_MANUAL",
+    "writer": "Existing Omni Parking Ingest, R23 doc sync + R24 idea sources",
+    "proof": "Two eligible ideas; original records retained. Scheduled completion still unproved",
+    "next": "Manual GET/ingest/read-back 2026-12-15 07:01Z; then existing five-minute task after credential repair"
+  }
+]

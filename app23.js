@@ -13,8 +13,8 @@ main18.splice(main18.indexOf('command')+1,0,'ideas');names18.ideas='Ideas';icons
 TABS.ideas=[['parking','Parking lot / Ideas']];V.ideas_parking=V.command_parking;
 TABS.command=TABS.command.filter(([key])=>key!=='parking');redirects18.command.parking=['ideas','parking'];
 const profileSet23=CCProfiles.set;
-CCProfiles.set=function(p,email){if(p?.tabs?.command?.includes('parking'))p={...p,tabs:{...p.tabs,command:p.tabs.command.filter(k=>k!=='parking'),ideas:['parking']}};return profileSet23(p,email);};
-for(const role of Object.values(CCProfiles.roles))if(role.tabs.command?.includes('parking')){role.tabs.command=role.tabs.command.filter(k=>k!=='parking');role.tabs.ideas=['parking'];}
+CCProfiles.set=function(p,email){if(p?.role==='owner'&&p?.tabs?.command?.includes('parking'))p={...p,tabs:{...p.tabs,command:p.tabs.command.filter(k=>k!=='parking'),ideas:['parking']}};return profileSet23(p,email);};
+for(const role of Object.values(CCProfiles.roles))if(role===CCProfiles.roles.owner&&role.tabs.command?.includes('parking')){role.tabs.command=role.tabs.command.filter(k=>k!=='parking');role.tabs.ideas=['parking'];}
 const badgeStore23=()=> 'badges23.'+(CCProfiles.owner()?CCOwner22.boardIdentity():CCProfiles.cacheKey);
 const navBefore23=paintNav;
 const staleBadges23=new Set();

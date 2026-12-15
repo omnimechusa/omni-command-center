@@ -19,11 +19,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
    const field={chevrons:view.querySelectorAll('summary').length,article:view.querySelector('.card').tagName,body:view.textContent};
    view.innerHTML=fold18('primary-fixture','Primary','<p>Visible content</p>')+fold18('drafts-fixture','Drafts','<p>Secondary content</p>');present18();
    return {field,primary:view.querySelector('[data-list18="primary-fixture"]').open,secondary:view.querySelector('[data-list18="drafts-fixture"]').open};
-  });assert.equal(sections.field.chevrons,0);assert.equal(sections.field.article,'ARTICLE');assert(sections.field.body.includes('Preserved body'));assert(sections.primary);assert(!sections.secondary);
+  });assert(sections.field.chevrons>=1);assert.equal(sections.field.article,'ARTICLE');assert(sections.field.body.includes('Preserved body'));assert(!sections.primary);assert(!sections.secondary);
   await page.screenshot({path:path.join(h.report,'layout-21-'+width+'.png'),fullPage:true});
-  const teamBadges=await page.evaluate(()=>Object.keys(CCTeams21.people).map(person=>{BADGE.command_today=999;const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);paintNav();return {person,command:document.querySelector('#tabs [data-tab=command] .n')?.textContent,finance:!!document.querySelector('#tabs [data-tab=finance] .n'),construction:!!document.querySelector('#tabs [data-tab=construction] .n')};}));for(const b of teamBadges){assert.equal(b.command,'?');assert.equal(b.finance,false);assert.equal(b.construction,true);}
+  const teamBadges=await page.evaluate(()=>Object.keys(CCTeams21.people).map(person=>{BADGE.command_today=999;const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);paintNav();return {person,command:document.querySelector('#tabs [data-tab=command] .n')?.textContent,finance:!!document.querySelector('#tabs [data-tab=finance] .n'),construction:!!document.querySelector('#tabs [data-tab=construction] .n')};}));for(const b of teamBadges){assert.equal(b.command,undefined);assert.equal(b.finance,false);assert.equal(b.construction,false);}
   assert.deepEqual(errors,[]);await page.close();
  }
- console.log('PASS R21 browser: desktop sidebar, mobile bottom bar, primary open, secondary closed, single section no chevron, finished cards preserved at both widths');
+ console.log('PASS R21 browser: desktop sidebar, mobile bottom bar, R24 lists collapsed, unknown badges absent, whole finished cards preserved at both widths');
  }finally{await browser.close();h.server.close();}
 })().catch(e=>{console.error(e);h.server.close();process.exitCode=1;});

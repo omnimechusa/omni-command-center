@@ -20,7 +20,7 @@ const missing = e => /404|itemNotFound/i.test(String(e && e.message || e));
 const dbLoad = (key, col, mins = 5) => data('db.' + key + '.' + col, () => spJSON(board(key + '/' + col + '.json')).catch(e => { if (missing(e)) return {docs: {}, __missing: true}; throw e; }), mins);
 const docsOf = j => Object.entries((j && j.docs) || {}).map(([id, v]) => Object.assign({}, v, {id})).filter(v => !v._deleted && v.id[0] !== '_');
 async function dbWrite(key, col, fn) {
-  const path = board(key + '/' + col + '.json'); let j;
+  const path = board(key + '/' + col + '.json'); await window.CCEnsurePersonal24?.(path);let j;
   try { j = safeJSON(await spText(path)); } catch (e) { if (!missing(e)) throw e; j = {docs: {}}; }
   j.docs = j.docs || {}; const now = new Date().toISOString(); fn(j.docs, now); j.updatedAt = now;
   await gw(spItem(path) + '/content', {method: 'PUT', body: JSON.stringify(j)}, WRITE_SCOPES, 'Saving');
@@ -70,6 +70,7 @@ X.todo = async d => { await todoAdd(d.t, d.due); return 'handled'; };
 /* The queue runner starts a new chat in the item's project for kind "newchat" and sends into the chat for items that carry a chat id.
    Anything else it parks as "needs you", so work requests with no chat go in as newchat (the board's original kind is kept in "was"). */
 async function qAdd(kind, ref, title, text, extra) { const e = Object.assign({}, extra || {}); const pn = PALIAS[e.proj] || e.proj; if (pn) { e.proj = pn; e.project = pn; e.projectId = PROJ[pn] || ''; }
+  if(window.CCProfiles?.owner()&&e.chat){const source=mem.chats?.v?.chats?.find(r=>r[0]===e.chat);if(source?.[4])e.seat=source[4];}
   if (isTomMailbox() && /^(email|reply)$/.test(kind)) text = (text || '') + '\n\nIf drafting mail as Tom, use the shared HTML signature in boards/cc/sig.json or the exact boards/cc/SIG-BLOCK.html fallback. Keep the sign-off in the signature.';
   if (!e.chat && /^(fix|email|buildops|ask|reply|approve|reject|done|seat)$/.test(kind)) { e.was = kind; kind = 'newchat'; if (!e.projectId) { e.project = 'Org Instructions'; e.projectId = PROJ['Org Instructions']; } }
   await queueAdd(Object.assign({kind, ref, title, text: text || ''}, e)); toast("Sent to Claude's queue"); return true; }
@@ -220,9 +221,9 @@ async function rqFileTo(key, f, b) { const gp = RQ.groups[key]; if (!gp || !f ||
     await gw(`/me/messages/${c.gid}/move`, {body: {destinationId: f.id}}, MAIL_SCOPES, 'Filing'); n++; }
   await dbWrite('cc', 'replyq', dd => { cards.forEach(c => { let id = c.rqid && dd[c.rqid] ? c.rqid : Object.keys(dd).find(k => dd[k].imid && dd[k].imid === c.imid);
     if (!id) { id = 'p' + Date.now() + Math.random().toString(36).slice(2, 5); dd[id] = {imid: c.imid || '', msgId: c.gid || '', subject: c.subject || '', from: c.from || '', fromName: c.fromName || '', received: c.received || '', summary: c.preview || '', webLink: c.webLink || '', createdAt: now}; }
-    Object.assign(dd[id], {status: dd[id].status === 'sent' ? 'sentfiled' : 'filed', filedTo: f.path || f.name, handledAt: now, err: '', updatedAt: now, _at: now}); }); });
-  const top = gp.top; if (top.from) { const k = 's_' + top.from.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 80); dbWrite('cc', 'rlearn', dd => { dd[k] = {sender: top.from.toLowerCase(), folderId: f.id, folderName: f.path || f.name, at: now, _at: now}; }).catch(() => {}); }
-  delete mem.inboxFull; toast('Filed ' + n + ' to ' + (f.path || f.name)); render(); }
+    Object.assign(dd[id], {status: dd[id].status === 'sent' ? 'sentfiled' : 'filed', filedTo: f.path || f.name, folder:{id:f.id,name:f.path||f.name},conversationId:c.conversationId||'', handledAt: now, err: '', updatedAt: now, _at: now}); }); });
+  let learningError;const top = gp.top; if (top.from) { const k = 's_' + top.from.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 80);try{await dbWrite('cc', 'rlearn', dd => { dd[k] = {sender: top.from.toLowerCase(), folderId: f.id, folderName: f.path || f.name, at: now, _at: now}; });}catch(error){learningError=error;} }
+  delete mem.inboxFull;delete mem.filingHistory24;delete mem['db.cc.rlearn'];toast('Filed ' + n + ' to ' + (f.path || f.name));await render();if(learningError)sheet('<h2>Filed; filing history needs repair</h2>'+err(learningError)); }
 X.rqfile = async (d, b) => { const c = RQ.cards[d.c]; if (c && c.folder) await rqFileTo(d.c, c.folder, b); };
 X.rqpick = async (d, b) => { const f = (RQ.folders || []).find(x => x.id === d.fid); if (f) await rqFileTo(d.c, f, b); };
 X.rqelse = async d => { const c = RQ.cards[d.c]; if (!c) return; RQ.fe[c.imid] = !RQ.fe[c.imid]; const box = document.querySelector(`[data-fe="${d.c}"]`); if (box) { box.hidden = !RQ.fe[c.imid]; if (RQ.fe[c.imid]) { const i = box.querySelector('input'); i && i.focus(); } }
@@ -319,7 +320,7 @@ X.refreshChats = async () => {
 };
 setInterval(() => { void chatRefresh.poll();
   const button = document.querySelector('[data-x="refreshChats"]');
-  if (button) { button.disabled = chatRefresh.disabled(); button.textContent = chatRefresh.label(); }
+  if (button&&!window.CCCommand24) { button.disabled = chatRefresh.disabled(); button.textContent = chatRefresh.label(); }
 }, 30000);
 let workQueuePoll059 = false;
 setInterval(async () => {

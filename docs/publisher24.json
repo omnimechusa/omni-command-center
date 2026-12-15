@@ -1,0 +1,8 @@
+{
+  "updatedAt": "2026-12-15T06:25:17.598459+00:00",
+  "writer": "Omni content push",
+  "route": "Meta Business Suite",
+  "metaConfigured": false,
+  "providerRequestsThisRun": 0,
+  "pending": "Existing META_PAGE_ID / META_PAGE_TOKEN settings are missing; use Planner manually or configure the existing Meta adapter. No Buffer dispatch from the scheduled entry."
+}

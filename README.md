@@ -1,10 +1,21 @@
 # Omni Command Center (phone app)
 
+## R24 / v57 current behavior and access lock
+
+Tom's Command pages are Today, Email (reply queue), Work, Personal, To Do and Mgmt To Do. Ideas is a main tab; Wrap-Up content has operating homes in Construction, Permits and Bonus. Owner Admin contains Feeds, Seats, Dashboards and systems logs. Source freshness is a compact header line.
+
+Lucas, Josh, Jack and Tim have exactly Command, Construction, Service, Permits, Finance, Tools and HR; Lucas additionally has Sales and Marketing. Finance is only Scorecard and Payment Mix; HR is only Uniforms. Bonus, scoring Review and exception actions are owner-only. `lib/teams21.js`, `boards/people/roles.json` and the four email-named profiles carry the lock. Old profiles cannot elevate or remove the locked access. Team mail/calendar/To Do use `/me`; personal files are under `boards/<person>/`, created on first write with that person's token. Shared field reports, photos and tool sources are readable; shared writes, Tom's mailbox/lists, assistant files and other people's folders remain refused. Lucas uses Tasks; other team lists use their configured name if found, then Microsoft's default. The list picker persists to the person's settings file.
+
+Refresh chats now writes a PC request, never fires a Claude task. `tools/chat_export24.py` reads both owner seats using their own Windows Credential Manager sessions, includes full last-message exchanges and preserves last-good data on expiry. Both writers use ctypes `CredWriteW` with UTF-8 bytes. Existing credentials are retained by default; renew intentionally with `save-claude-session24.ps1 -Seat <email> -Replace`; do not store cookies in git, logs or task arguments. `tools/pc24.py` extends the existing Parking Ingest task with GET-only report/idea imports and a bonus-free operating wrap-up projection for teammates. Chat expiry is shown plainly; team Work is unavailable until a per-person exporter is connected.
+
+`npm test` includes per-profile exact-tab and guard tests. `npm run test:r24-browser` requires Playwright and the private synced test data on Tom's PC. These software checks are separate from real installed-app sign-in acceptance. See `REPORT-24.md` for evidence and remaining blockers. This candidate must be reviewed before merge.
+
+
 ORG-059 local checks: `npm test` runs the dependency-free board guards. `npm run dev` serves the static app on http://127.0.0.1:8765 (Python 3 required). Use the deployed registered redirect URI for Microsoft sign-in.
 
 Work and Personal merge `chats.json` with nondeleted inbox results carrying a valid `newChat` UUID, using `title`, `project` (or `proj`), and `doneAt` (or `finishedAt`). UUIDs are unique; names are not identifiers. Idle Work/Personal views check inbox results every 15 seconds without starting Claude.
 
-Work's Refresh chats control uses the desktop board's signed-in `Claude Code Remote.fire_trigger` connector for `trig_017XtbvGC8xWuFnj38jSLu8v`. It reserves a 10-minute browser cooldown before firing once, then checks `chats-meta.json.updated` every 30 seconds for at most six minutes. Reopening the page preserves cooldown. Standalone Pages has no Claude connector and explicitly directs users to the desktop board. No routine secret is embedded in browser code. `python tools/deploy-chats059.py` updates the existing shared SharePoint `ui.txt` add-on for every copy loading it, with a private backup under C:/OmniAgent/gate-backups.
+Historical behavior before v57: Work's Refresh chats control used the desktop board's signed-in `Claude Code Remote.fire_trigger` connector for `trig_017XtbvGC8xWuFnj38jSLu8v`. It reserves a 10-minute browser cooldown before firing once, then checks `chats-meta.json.updated` every 30 seconds for at most six minutes. Reopening the page preserves cooldown. Standalone Pages has no Claude connector and explicitly directs users to the desktop board. No routine secret is embedded in browser code. `python tools/deploy-chats059.py` updates the existing shared SharePoint `ui.txt` add-on for every copy loading it, with a private backup under C:/OmniAgent/gate-backups.
 
 Installable home-screen app (PWA) for Tom's Command Center. Plain HTML/JS, no server, no build step.
 Every read uses the signed-in person's own Microsoft 365 login (Microsoft Graph, delegated).
@@ -178,3 +189,5 @@ Round 23 v56: shared mailbox scopes are requested only for backup-seat mailbox/c
 
 
 Round 23 v56: shared mailbox scopes are requested only for backup-seat mailbox/calendar access; consent redirects once per scope set/session. Backup To Do reads assistant/todo-snapshot.json. Ideas is a main tab. Command > Systems > Feeds reports source timestamps and writer receipts. See REPORT-23.md for acceptance limits and PC changes.
+
+R24 add-ons: desktop navigation has a remembered collapse toggle (optional storage). Team operating To Do changes use only `boards/construction/todo-state.json` or `boards/service/todo-state.json`, with status/date/assignee validation, actor attribution, ETag conflict handling and read-back. These overlays survive feed refreshes; they do not write BuildOps or the original SharePoint task list. Other shared writes remain denied.

@@ -1,7 +1,7 @@
 /* Round 19: Tom's draft replies use the existing, draft-only Mail actions flow. */
 'use strict';
 const replyDirect19=X.rqreply;
-const isTom19=()=>CCProfiles.owner()&&account?.username?.toLowerCase()==='tcm@omnimechusa.com';
+const isTom19=()=>CCProfiles.owner()&&['tcm@omnimechusa.com','engineering@omnimechusa.com'].includes(account?.username?.toLowerCase())&&(!globalThis.CCOwner22||CCOwner22.boardIdentity()==='tcm@omnimechusa.com');
 const pendingReplies19=new Set();
 X.rqreply=async(d,button)=>{
  if(!isTom19())return replyDirect19(d,button);

@@ -1,0 +1,6 @@
+{
+  "path": "boards/qbo/batches.json",
+  "cadence": "on authorized batch",
+  "businessTimestampUnchanged": true,
+  "reason": "Event journal, not a periodic snapshot; never invent a batch to refresh it"
+}

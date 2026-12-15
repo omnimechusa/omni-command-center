@@ -1,0 +1,83 @@
+{
+  "name": "Lucas",
+  "email": "lucas.barker@omnimechusa.com",
+  "role": "sales",
+  "dataRoot": "lucas",
+  "tabs": {
+    "command": [
+      "today",
+      "email",
+      "work",
+      "todo",
+      "calendar",
+      "parking"
+    ],
+    "finance": [
+      "score",
+      "paymix"
+    ],
+    "tools": [
+      "*"
+    ],
+    "hr": [
+      "uniforms"
+    ],
+    "construction": [
+      "act",
+      "week",
+      "todo",
+      "kpis",
+      "field",
+      "visits",
+      "checkins",
+      "leadtime",
+      "reports",
+      "metrics",
+      "timecards"
+    ],
+    "service": [
+      "act",
+      "dispatch",
+      "jobs",
+      "agreements",
+      "materials",
+      "quotes",
+      "callbacks",
+      "leadtime",
+      "metrics",
+      "timecards"
+    ],
+    "permits": [
+      "permits",
+      "insp",
+      "review",
+      "portals"
+    ],
+    "sales": [
+      "act",
+      "due",
+      "mightbid",
+      "followups",
+      "submitted",
+      "jobs",
+      "hold"
+    ],
+    "marketing": [
+      "act",
+      "content",
+      "site",
+      "reviews",
+      "ideas",
+      "systems",
+      "leads"
+    ]
+  },
+  "finance": "scorecard-payment-mix",
+  "mailbox": "self",
+  "todoList": "Tasks",
+  "claudeSeat": "lucas.barker@omnimechusa.com",
+  "dataScope": {
+    "departments": []
+  },
+  "policyDate": "2026-12-14-R24-access-lock"
+}

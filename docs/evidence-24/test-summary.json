@@ -1,0 +1,37 @@
+{
+  "npmTest": "PASS",
+  "ownerCases": 23,
+  "teamCases": 40,
+  "guardAssertions": 340,
+  "pcUnitTests": 10,
+  "toolParityCases": 18,
+  "leadOverlayCases": 9,
+  "installedAppAcceptance": "NOT PERFORMED",
+  "realTeamTokenAcceptance": "NOT PERFORMED",
+  "pullRequest": "https://github.com/omnimechusa/omni-command-center/pull/31",
+  "sourceCommitChecks": "491f207: Board guards push and PR workflows passed",
+  "sidebarLayoutCases": 36,
+  "chatExport": {
+    "at": "2026-12-15T08:29:39.823369+00:00",
+    "chats": 63,
+    "seats": {
+      "tcm@omnimechusa.com": {
+        "chats": 18,
+        "bothMessages": 17,
+        "credentialUnchanged": true
+      },
+      "engineering@omnimechusa.com": {
+        "chats": 45,
+        "bothMessages": 44,
+        "credentialUnchanged": true
+      }
+    },
+    "credentialsUnchanged": true,
+    "nonemptyHuman": 63,
+    "nonemptyAssistant": 61,
+    "bothMessages": 61,
+    "longestReplyChars": 11905
+  },
+  "sharedDoneReload": "PASS synthetic Lucas, TEMP writes; actor lucas",
+  "addon34": "PASS software tests; native sign-in and tenant consent inspection unavailable"
+}

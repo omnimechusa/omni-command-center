@@ -1,0 +1,434 @@
+[
+  {
+    "id": "G1",
+    "status": "PASS",
+    "rule": "Freshness/source boxes and identity plumbing leave tab tops",
+    "evidence": "Compact header stamp; source banners removed by app24/team24."
+  },
+  {
+    "id": "G2",
+    "status": "PASS",
+    "rule": "Collapsible lists; Today open; finished whole cards",
+    "evidence": "R24 collapse browser regression; Email explicitly stays open under B1."
+  },
+  {
+    "id": "G3",
+    "status": "PASS",
+    "rule": "Action badges only; no unknown bubbles",
+    "evidence": "Numeric/unknown cleanup plus captured criteria/count audit; stale backlog retained."
+  },
+  {
+    "id": "G4",
+    "status": "PASS",
+    "rule": "White entry boxes, red badges, blocks/ovals, blue refresh, bright green shell and logo",
+    "evidence": "390/1440 software screenshots; numeric tool gate unchanged."
+  },
+  {
+    "id": "G5",
+    "status": "PASS",
+    "rule": "Plain-English findings with Fix, Dismiss, Snooze, source and folded diagnostics",
+    "evidence": "app24 error/system/card actions; project routing retains source context."
+  },
+  {
+    "id": "G6",
+    "status": "FAIL",
+    "rule": "In-place actions on every list item",
+    "evidence": "Mail/To Do/chat/lead actions implemented; comprehensive live action acceptance unavailable, not claimed."
+  },
+  {
+    "id": "G7",
+    "status": "PASS",
+    "rule": "Feeds, Seats, Dashboards, Systems logs in owner Admin",
+    "evidence": "Command and Tools plumbing routes removed from visible navigation; exact team main-tab tests."
+  },
+  {
+    "id": "COMMAND",
+    "status": "PASS",
+    "rule": "Today, Email, Work, Personal, To Do, Mgmt To Do in order",
+    "evidence": "Owner registered navigation in app24; team own-calendar access is the explicit add-on exception."
+  },
+  {
+    "id": "A1",
+    "status": "PASS",
+    "rule": "Today box grid and all named categories",
+    "evidence": "Desktop/mobile dashboard renders; optional calendar entries faded/last; Systems only when needed."
+  },
+  {
+    "id": "A2",
+    "status": "PASS",
+    "rule": "Top four visible; internal scrolling; exact item navigation",
+    "evidence": "Fixed-height boxes and openItem24 item/deep-link highlighting; software views."
+  },
+  {
+    "id": "A3",
+    "status": "PASS",
+    "rule": "Department Needs you remains and rolls into Today",
+    "evidence": "Existing department renderers plus needs24 and Sales rollup."
+  },
+  {
+    "id": "A4",
+    "status": "PASS",
+    "rule": "Today badge counts due/late/needs-you, never feeds",
+    "evidence": "Unique action union; overdue-feed headline absent; badge audit."
+  },
+  {
+    "id": "B1",
+    "status": "PASS",
+    "rule": "Reply queue is Email body; All inbox chip; Drafts button/14 days",
+    "evidence": "34 reply fields and 34 signatures in software export; uncapped Inbox retained."
+  },
+  {
+    "id": "B2",
+    "status": "PASS",
+    "rule": "Thread cards, neon day breaks, day/order rules, body and prior Inbox rows",
+    "evidence": "Conversation-ID groups; newest days, ascending time inside each day; single prior-message controls."
+  },
+  {
+    "id": "B3",
+    "status": "PASS",
+    "rule": "Suggested text/options/questions, signature, draft-only two-tap Reply/Reply all and Save draft",
+    "evidence": "Live self-only R19 drafted receipt and signature GET proof; no sends. Installed-app click acceptance remains TEST2 FAIL."
+  },
+  {
+    "id": "B4",
+    "status": "FAIL",
+    "rule": "Empty reply field plus Have Claude draft it and response polling",
+    "evidence": "Request and poll are implemented; first new Claude response after this round is not yet verified."
+  },
+  {
+    "id": "B5",
+    "status": "PASS",
+    "rule": "Drop to bottom resurfaces on newer mail; two-tap Delete",
+    "evidence": "Existing sunk/date and armed delete handlers retained in the restored cards."
+  },
+  {
+    "id": "B6",
+    "status": "PASS",
+    "rule": "Suggested filing + full picker; mark-read/thread move; precedence; rlearn",
+    "evidence": "Pure precedence tests, Inbox excluded as a filing suggestion, original predictor restored; no customer mail filing was executed."
+  },
+  {
+    "id": "B7",
+    "status": "PASS",
+    "rule": "Email To Do action, no weekend date",
+    "evidence": "Existing in-card task action and tested workday normalization retained."
+  },
+  {
+    "id": "B8",
+    "status": "PASS",
+    "rule": "Email badge counts actionable threads, not unread messages",
+    "evidence": "Thread grouping/sunk predicate; count evidence and criterion audit."
+  },
+  {
+    "id": "W1",
+    "status": "PASS",
+    "rule": "Full last human/assistant bubbles and all reply/decision/archive/drop actions",
+    "evidence": "Live two-seat exporter plus Work/Personal browser bubbles: 63 human / 61 assistant messages, no truncation; two human-only exchanges."
+  },
+  {
+    "id": "W2",
+    "status": "FAIL",
+    "rule": "PC two-seat chat export, Credential Manager, schedule/refresh and expiry card",
+    "evidence": "Both saved sessions now read successfully and full messages export; existing task scheduled completion and daily trigger registration remain unproved; no task changes allowed this add-on."
+  },
+  {
+    "id": "W3",
+    "status": "FAIL",
+    "rule": "New-chat drawer, actual projects, now/next-desk and per-card status",
+    "evidence": "Real projects now export from both seats; drawer and requests work in software. Logged-off return/desk release remains unverified."
+  },
+  {
+    "id": "W4",
+    "status": "PASS",
+    "rule": "Current seat wherever a seat is shown",
+    "evidence": "Seat preserved on exported projects, new requests and existing-chat replies; team chip uses current Microsoft identity."
+  },
+  {
+    "id": "T1",
+    "status": "PASS",
+    "rule": "Own due/late first, upcoming after; Waiting on others drawer; no source headline",
+    "evidence": "Owner To Do grouping and live-action handlers; software render, source cleanup."
+  },
+  {
+    "id": "T2",
+    "status": "FAIL",
+    "rule": "Persistent live tcm@ To Do edits; Mgmt assignee sort/chips",
+    "evidence": "Existing Graph actions and assignee presentation retained; no real Tasks token/write acceptance in this session."
+  },
+  {
+    "id": "I1",
+    "status": "PASS",
+    "rule": "Ideas project picker for existing/new ideas, deferred desk queue",
+    "evidence": "Picker screenshot and queue schema; explicit Start now available while automatic release is blocked."
+  },
+  {
+    "id": "I2",
+    "status": "PASS",
+    "rule": "Parking doc, phone notes, tagged To Do, self/flagged idea mail, self-texts; source labels",
+    "evidence": "Existing ingest extended, exact self-text matching tests, two verified email ideas; persistent task issue separately D3/W2."
+  },
+  {
+    "id": "WRAP-HOMES",
+    "status": "PASS",
+    "rule": "Remove Wrap-Up main; one home for actions/week/orders/permits/score; Full wrap-up link",
+    "evidence": "R24 section-filtered fold-out tables; actions/person chips in Construction To Do; score only in Bonus."
+  },
+  {
+    "id": "WRAP-LINKS",
+    "status": "PASS",
+    "rule": "Repair 181 placeholders and keep real row actions",
+    "evidence": "181 prefixes repaired with original IDs/fields/values intact; zero placeholders; GET never mutates."
+  },
+  {
+    "id": "C1",
+    "status": "PASS",
+    "rule": "Exact 13 Construction sub-tabs and report moves",
+    "evidence": "app24 navigation; daily check-ins/exception reports in Construction; legacy aliases retained."
+  },
+  {
+    "id": "C2",
+    "status": "FAIL",
+    "rule": "All Lead Times edits save for tcm@ with valid consent and read-back",
+    "evidence": "9 isolated upload/read-back cases pass; actual installed-app Files token/write acceptance unavailable."
+  },
+  {
+    "id": "C3",
+    "status": "PASS",
+    "rule": "KPIs cards/list; bonus review in Bonus; Spend flags/recommendations one view",
+    "evidence": "Existing shared KPI/spend renderers retained; layout/software and regression checks."
+  },
+  {
+    "id": "S1",
+    "status": "PASS",
+    "rule": "Preserve maintenance/dispatch/jobs/agreement/material/quote/callback/spend/metrics/cards/review; add Lead Times/Leads",
+    "evidence": "Owner routes retained; native Service lead and existing drawer; team scoring Review removed by explicit add-on."
+  },
+  {
+    "id": "S2",
+    "status": "PASS",
+    "rule": "Fix Bonus Service Job Board not_found",
+    "evidence": "All publish folders searched for actual nonempty board-data; status-only Dec14 folder skipped; real-source software render."
+  },
+  {
+    "id": "P1",
+    "status": "PASS",
+    "rule": "Permits/Inspections/Review/Portals; chronological inspections; readable portal refresh controls",
+    "evidence": "Original permit actions plus date-priority fix, no expiry-as-inspection-date; software source render."
+  },
+  {
+    "id": "P2",
+    "status": "FAIL",
+    "rule": "Resolve Mohammad final date",
+    "evidence": "False permit-expiry deadline removed. Aug31 calendar and later not-finaled permit evidence conflict; next permit writer must reconcile, no date invented."
+  },
+  {
+    "id": "P3",
+    "status": "PASS",
+    "rule": "Refresh button per portal card",
+    "evidence": "Existing portalRefresh18 retained and visible; it reloads the published portal feed, not an unauthorized portal submission."
+  },
+  {
+    "id": "SL1",
+    "status": "PASS",
+    "rule": "Sales order/Needs/Pending/Might bid/Follow-ups/Submitted/Open jobs/On hold; Leads drawer",
+    "evidence": "Owner route order plus restored jobs route; source render and badge audit."
+  },
+  {
+    "id": "SL2",
+    "status": "PASS",
+    "rule": "Bellevue sent detection; CRM queue/Filing buttons at Submitted end",
+    "evidence": "Verified _sent proposal takes priority; stale matching meta alerts excluded; CRM/Filing/Catalog/source controls kept."
+  },
+  {
+    "id": "F",
+    "status": "PASS",
+    "rule": "Keep Finance, drop nothing",
+    "evidence": "Existing Cash/A-P/Plan views and aliases retained; restricted team boundary tests remain closed."
+  },
+  {
+    "id": "M1",
+    "status": "PASS",
+    "rule": "Marketing order, content photo fix and Site/Stand Out highlights",
+    "evidence": "Owner order; authenticated photo path repair; existing Stand Out in Site."
+  },
+  {
+    "id": "M2",
+    "status": "PASS",
+    "rule": "Review emails Delay 2 weeks; Ideas/Systems/Leads last; action-only site badge",
+    "evidence": "R18 delay handler retained; marketing-only Systems findings; no global internal log tab here."
+  },
+  {
+    "id": "M3",
+    "status": "PASS",
+    "rule": "Social workflow uses Meta Business Suite, no new Buffer build",
+    "evidence": "Planner button and existing task --schedule to Meta adapter; no provider call in this run; missing Meta config remains a blocker."
+  },
+  {
+    "id": "TL",
+    "status": "PASS",
+    "rule": "One native tool style; numeric gate unchanged",
+    "evidence": "18/18 native tool comparisons, scoped overflow fix; all current tool asset paths allowed to every profile."
+  },
+  {
+    "id": "HR-BONUS",
+    "status": "PASS",
+    "rule": "Preserve owner HR/Bonus with action badges",
+    "evidence": "Owner exception save/reopen passes; no team Bonus/scoring data or controls."
+  },
+  {
+    "id": "D1",
+    "status": "FAIL",
+    "rule": "Reply drafts flow in all three shifts, Tom voice, schemas and existing queue watch",
+    "evidence": "Procedure/job hooks saved, one real bootstrap suggestion and draft receipt; full missing-Inbox drafting awaits next shift."
+  },
+  {
+    "id": "D2",
+    "status": "PASS",
+    "rule": "Fresh chat list plus complete last messages",
+    "evidence": "2026-12-15 08:29:39Z manual two-seat export; 18 tcm + 45 engineering, UTF-8 credentials unchanged."
+  },
+  {
+    "id": "D3",
+    "status": "FAIL",
+    "rule": "Saved-report importer running and scheduled logged-off",
+    "evidence": "73 real messages imported, 81 rows, XLSX tables and repeat dedup verified; existing task hook deployed, next scheduled completion not proved."
+  },
+  {
+    "id": "D4",
+    "status": "PASS",
+    "rule": "Identify/confirm QBO/content/permit/wrap writers; prove write or report timed pending",
+    "evidence": "Full before/after and next-window table below; none of the pending source writes falsely marked complete."
+  },
+  {
+    "id": "D5",
+    "status": "PASS",
+    "rule": "No 49-feeds-overdue Today line; owner Admin only",
+    "evidence": "Today and exact team Admin denial tests; Admin Feeds retained."
+  },
+  {
+    "id": "TEST1",
+    "status": "PASS",
+    "rule": "npm test on Windows; update obsolete tab expectations",
+    "evidence": "Full suite plus exact team policy tests; R21 layout expectations updated for R24 rules."
+  },
+  {
+    "id": "TEST2",
+    "status": "FAIL",
+    "rule": "Real installed-app tcm@ desktop/phone and real Lead Times write screenshots",
+    "evidence": "20+ software route captures are separate evidence; native sign-in/control tool unavailable, Files/Tasks token unavailable."
+  },
+  {
+    "id": "TEST3",
+    "status": "PASS",
+    "rule": "Every Tom rule with location, PASS/FAIL and evidence",
+    "evidence": "This 67-row matrix plus source/evidence tables; failures explicit."
+  },
+  {
+    "id": "TEST4",
+    "status": "PASS",
+    "rule": "v57, shell-only FILES and shared change notice",
+    "evidence": "All shell query/native versions aligned; four new shell assets only; dated SharePoint notice."
+  },
+  {
+    "id": "SHIP1",
+    "status": "PASS",
+    "rule": "Branch round24 from d5ee357; v57 output",
+    "evidence": "Git base and version checks; no merge."
+  },
+  {
+    "id": "SHIP2",
+    "status": "PASS",
+    "rule": "Root REPORT-24.md, evidence and source continuity",
+    "evidence": "This report, authenticated SharePoint captures and committed test metadata."
+  },
+  {
+    "id": "SHIP3",
+    "status": "PASS",
+    "rule": "Preserve R17-R23 guards/features and open blockers",
+    "evidence": "Existing npm/regression suites; no source-dependent R21 blocker relabeled done."
+  },
+  {
+    "id": "SHIP4",
+    "status": "PASS",
+    "rule": "No BuildOps/QBO/mail send writes or scheduled Claude task changes",
+    "evidence": "GET-only PC importer; draft-only Mail actions; procedure/job-list edits only; no run fired by agent."
+  },
+  {
+    "id": "TEAM1",
+    "status": "PASS",
+    "rule": "Each team mailbox uses /me and same reply queue; Tom paths blocked",
+    "evidence": "Per-person boundary tests and synthetic-own-mail browser cards; real team token acceptance separately FAIL."
+  },
+  {
+    "id": "TEAM2",
+    "status": "PASS",
+    "rule": "Shared Field Reports/service index/photos for operating roles",
+    "evidence": "All four guard tests; four real shared Field Reports software views."
+  },
+  {
+    "id": "TEAM3",
+    "status": "PASS",
+    "rule": "Inline shared tools and add-on source paths allowed for every person",
+    "evidence": "All named tool guards, shared21 path tests, four native Pipe views; shared writes still refused."
+  },
+  {
+    "id": "TEAM4",
+    "status": "PASS",
+    "rule": "Owner-only Bonus, scoring Review, exceptions and team-score data",
+    "evidence": "Exact main sets, path denials, recursive native projection and team-safe wrap-up; owner regression retained."
+  },
+  {
+    "id": "TEAM5",
+    "status": "PASS",
+    "rule": "Configured/default To Do list, persisted own picker; Lucas Tasks",
+    "evidence": "Four list-selection cases; all four first-write/list-choice browser cases."
+  },
+  {
+    "id": "TEAM6",
+    "status": "PASS",
+    "rule": "Create personal folders with own token on first write; Work says unavailable plainly",
+    "evidence": "Narrow folder-create guard and four software first writes; no new per-person Claude writer."
+  },
+  {
+    "id": "TEAM7",
+    "status": "PASS",
+    "rule": "Exact locked tabs/presets/four profiles/setup checklists",
+    "evidence": "340 boundary assertions; roles.json and all four real SharePoint profiles updated with backups; Lucas alone Sales/Marketing."
+  },
+  {
+    "id": "TEAM-TEST",
+    "status": "FAIL",
+    "rule": "Real team sign-in or recorded-token screenshots",
+    "evidence": "Only tcm@ recorded PC Graph account available; software team screenshots are labeled synthetic-personal-data evidence."
+  },
+  {
+    "id": "ADD3-CRED",
+    "status": "PASS",
+    "rule": "UTF-8 native credential writers, unchanged saved credentials, fresh two-seat full-message export",
+    "evidence": "10 PC tests, native read-only credential comparison and metadata proof."
+  },
+  {
+    "id": "ADD3-HEADER",
+    "status": "PASS",
+    "rule": "Newest successful fetch in header; stale dates/reasons only on source cards",
+    "evidence": "Controlled 2019/2020 source dates with newer fetch timestamps; Today live header and card footers."
+  },
+  {
+    "id": "ADD3-HOLD",
+    "status": "PASS",
+    "rule": "Holding things up titles do not overlap at 1440/390",
+    "evidence": "All Holding rows fixed-height with 18px title line-height, two title lines and separate reason/source tracks; screenshots."
+  },
+  {
+    "id": "ADD4-OPS",
+    "status": "PASS",
+    "rule": "Lucas shared operating To Do Done/date/assignment persist and retain guards",
+    "evidence": "340 boundary checks; Lucas Done survives browser reload and records actor lucas; Service state contract; isolated TEMP writes, not real sign-in."
+  },
+  {
+    "id": "ADD4-SIDEBAR",
+    "status": "PASS",
+    "rule": "Collapse/expand navigation; content/toasts clear sidebar at desktop widths and zoom",
+    "evidence": "36 owner/Lucas layouts at 1280/1440/1700, zoom 100/125/150 emulated; remembered rail and blocked-storage handling."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "boards/cc/replyq.json",
+    "beforeMtime": "2026-12-08T05:25:03+00:00",
+    "beforeSource": "2026-12-08T05:24:51Z"
+  },
+  {
+    "file": "boards/cc/replymeta.json",
+    "beforeMtime": "2026-12-08T05:26:02+00:00",
+    "beforeSource": "2026-12-08T05:25:58Z"
+  },
+  {
+    "file": "boards/cc/chats.json",
+    "beforeMtime": "2026-12-11T02:54:19+00:00",
+    "beforeSource": null
+  },
+  {
+    "file": "boards/cc/chats-meta.json",
+    "beforeMtime": "2026-12-11T02:54:18+00:00",
+    "beforeSource": "2026-12-11T02:53:49.392624+00:00"
+  },
+  {
+    "file": "boards/reports/items.json",
+    "beforeMtime": "2026-11-26T06:54:07+00:00",
+    "beforeSource": "2026-11-26T06:54:06Z"
+  },
+  {
+    "file": "boards/qbo/batches.json",
+    "beforeMtime": "2026-11-26T04:26:22.065650+00:00",
+    "beforeSource": "2026-11-26T04:23:34Z"
+  },
+  {
+    "file": "boards/content/findings.json",
+    "beforeMtime": "2026-12-10T08:14:58+00:00",
+    "beforeSource": "2026-12-10T08:14:44Z"
+  },
+  {
+    "file": "boards/content/posts.json",
+    "beforeMtime": "2026-12-15T02:41:12+00:00",
+    "beforeSource": "2026-12-15T02:41:00.000Z"
+  },
+  {
+    "file": "boards/content/ideas.json",
+    "beforeMtime": "2026-12-09T23:55:07+00:00",
+    "beforeSource": "2026-12-09T23:54:51.000Z"
+  },
+  {
+    "file": "permits/desk-data.json",
+    "beforeMtime": "2026-12-04T22:16:22+00:00",
+    "beforeSource": "2026-12-04T22:20:00Z"
+  },
+  {
+    "file": "wrapup/wrapup.html",
+    "beforeMtime": "2026-12-07T18:37:34.703242+00:00",
+    "beforeSource": null
+  },
+  {
+    "file": "boards/parking/items.json",
+    "beforeMtime": "2026-12-15T03:37:43.430114+00:00",
+    "beforeSource": "2026-12-15T03:37:43.426108+00:00"
+  }
+]

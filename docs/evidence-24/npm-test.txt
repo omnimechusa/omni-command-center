@@ -1,0 +1,58 @@
+> omni-command-center@0.0.57 test
+> node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p "test_*.py" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs && node tools/test-restore22.cjs && python -m unittest discover -s tools -p test_todo_mirror22.py && node tools/test-round23.cjs && node tools/test-storage23.cjs && node tools/test-round24.cjs && node tools/test-team-access24.cjs && python -m unittest discover -s tools -p test_pc24.py
+
+PASS auth: canonical return URLs, active account selection, failed-return isolation, no automatic redirect loops, explicit recovery
+PASS: runner-result chat merge; UUID dedup; same-title distinct chats; metadata completion; one fire; persistent 10-minute lock; six-minute polling; uncertain-fire suppression.
+PASS v57 shell: 92 cache files exist, entry URL valid, obsolete Omni cache removed, visible version matches
+PASS: 78 live sub-tabs inventoried (43 actionable badge sources, 10 Tools entries); dynamic Wrap-Up, Service and Bonus routes covered.
+PASS parity inventory: 381 user-facing action rows; all SAME or DIFFERENT with a reason; no source-symbol index
+PASS CCV subscriptions: immediate cross-view updates, document updates, tombstone filtering, unsubscribe
+PASS Spend Watch: Tom-only gating, expiring snooze, recommendation dismissal, draft-only UI
+PASS Round 2: per-key history decisions, doubtful-match isolation, overhead exemption and both savings scenarios
+PASS Round 2c: department scope, collapsed Unassigned, shared decisions/recommendations, independent badges, no storage
+PASS Round 2d: parent decision keys preserved and Unassigned recommendations visible in both departments
+PASS: review isolation, source escaping, confirm, dismiss, exact job correction, board filtering
+node.exe : ..................
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.304s
+
+OK
+PASS R17: exclusive report routes, exact/unique job join, exact job-number + date photos, no partial or date-only match
+PASS profiles: default deny, self mailbox, finance and Tom file isolation, traversal, opaque IDs, route denial, GET-only business data and drafts only.
+PASS maintenance: item-level parts, annual deduplication, 21-day order date, missing-list verification, ordered/done exclusions and explicit callback IDs.
+PASS R19 app: actual draft-only queue schema/signature, duplicate guard, own-account routing and matching receipt reconciliation.
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+PASS R21: all four team scopes, exact finance boundary, no shared writes, own chats, all tools, permits, owner stripping, merge freshness, conditional eligibility and uncapped inbox
+PASS: next_refresh strictly follows source, including PST/PDT boundaries
+PASS C: weighted metrics, missing-period safety, people/day placement, unassigned retention and timecard scope
+PASS R22: both owner fallbacks, unrestricted owner registry, backup mailbox/calendar and file identity, mirror-only To Do, explicit 403 grant card, data-only future-engineer switch, four team isolation boundaries, stale-feed policy and restore matrix
+PASS R22 profile diagnostics: signed-in engineering username, exact profile read, successful identity validation, visible/logged 403 and identity mismatch, owner recovery after both failures
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+OK
+PASS R23: original tcm scopes, shared backup scopes, one redirect per scope/session, post-consent silent success, direct snapshot and required navigation contracts
+PASS storage: throwing writes fall back to memory, purge once, token retry, no persisted feed data, session token cache
+PASS R24: folder precedence/fantasy, full chat exchange, owner action badges, wrap homes, weekend protection, draft-only actions, consent path and complete publish selection
+PASS R24 file writes: existing consent reused, narrow delegated fallback, one account-picker redirect, no consent loop
+PASS lucas: exact tabs, own Microsoft data, shared operations/tools, no Bonus or private/other-person reads.
+PASS josh: exact tabs, own Microsoft data, shared operations/tools, no Bonus or private/other-person reads.
+PASS jack: exact tabs, own Microsoft data, shared operations/tools, no Bonus or private/other-person reads.
+PASS tim: exact tabs, own Microsoft data, shared operations/tools, no Bonus or private/other-person reads.
+PASS R24 team access lock: 340 boundary assertions, persisted profiles, three role presets and four To Do selection cases.
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.744s
+
+OK

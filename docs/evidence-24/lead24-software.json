@@ -1,0 +1,49 @@
+{
+  "kind": "software upload-session/write/read-back over isolated temporary overlay, NOT a live SharePoint write",
+  "checks": [
+    {
+      "action": "eta",
+      "value": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "action": "push",
+      "value": 1,
+      "confirmed": true
+    },
+    {
+      "action": "push",
+      "value": 7,
+      "confirmed": true
+    },
+    {
+      "action": "push",
+      "value": 14,
+      "confirmed": true
+    },
+    {
+      "action": "push",
+      "value": 30,
+      "confirmed": true
+    },
+    {
+      "action": "field",
+      "key": "owner",
+      "value": "R24 software verification",
+      "confirmed": true
+    },
+    {
+      "action": "status",
+      "value": "CONFIRMED",
+      "confirmed": true
+    },
+    {
+      "action": "complete",
+      "confirmed": true
+    },
+    {
+      "action": "cancelled",
+      "confirmed": true
+    }
+  ]
+}

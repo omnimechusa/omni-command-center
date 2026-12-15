@@ -553,10 +553,13 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry", action="store_true", help="Plan with read-only channel discovery and no uploads, schedules or queue writes.")
     mode.add_argument("--check-config", action="store_true", help="Check environment variables without requests.")
-    mode.add_argument("--schedule", action="store_true", help="Create future Buffer schedules after Tom approves activation.")
+    mode.add_argument("--schedule", action="store_true", help="Schedule approved posts through Meta Business Suite (legacy task flag).")
     mode.add_argument("--schedule-meta", action="store_true", help="Schedule approved Facebook posts via Meta; report unsupported media/Instagram explicitly.")
     mode.add_argument("--draft-website", action="store_true", help="Create WordPress drafts for approved website content.")
     options = parser.parse_args()
+    # R24: the existing Task Scheduler --schedule entry is Meta-only.
+    if options.schedule:
+        options.schedule_meta, options.schedule = True, False
     status = {"at":stamp(now()), "ok":False, "mode":"dry" if options.dry else "config" if options.check_config else "website" if options.draft_website else "meta" if options.schedule_meta else "schedule"}
     try:
         with exclusive_run():

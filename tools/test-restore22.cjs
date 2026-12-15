@@ -41,7 +41,7 @@ if(fs.existsSync('docs/restore-22.md')){
  for(const route of evidence.routes){assert(!route.errors&&!route.overflow1440&&!route.overflow390,route.route+' live render/layout check');}
  for(const row of rows){const cells=row.split('|').slice(1,-1).map(x=>x.trim());const route=cells[4].match(/`([^`]+)`/)?.[1];assert(route,'Route required in matrix row');const proof=evidence.routes.find(r=>r.route===route);assert(proof&&proof.clickable&&proof.fields>0&&!proof.errors,route+' has no nonempty clickable evidence');}
 }
-console.log('PASS R22: both owner fallbacks, unrestricted owner registry, backup mailbox/calendar and file identity, mirror-only To Do, explicit 403 grant card, data-only future-engineer switch, four unchanged team guards, stale-feed policy and restore matrix');
+console.log('PASS R22: both owner fallbacks, unrestricted owner registry, backup mailbox/calendar and file identity, mirror-only To Do, explicit 403 grant card, data-only future-engineer switch, four team isolation boundaries, stale-feed policy and restore matrix');
 diagnostics().catch(e=>{console.error(e);process.exitCode=1});
 if(process.argv.includes('--browser'))browser().catch(e=>{console.error(e);process.exitCode=1});
 async function diagnostics(){

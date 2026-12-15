@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-15T08:29:39.823369+00:00",
+  "chats": 63,
+  "seats": {
+    "tcm@omnimechusa.com": {
+      "chats": 18,
+      "bothMessages": 17,
+      "credentialUnchanged": true
+    },
+    "engineering@omnimechusa.com": {
+      "chats": 45,
+      "bothMessages": 44,
+      "credentialUnchanged": true
+    }
+  },
+  "credentialsUnchanged": true,
+  "nonemptyHuman": 63,
+  "nonemptyAssistant": 61,
+  "bothMessages": 61,
+  "longestReplyChars": 11905
+}
