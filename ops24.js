@@ -24,7 +24,7 @@
   throw Error('Another person changed this list. Refresh and try again.');
  }
  const originalModel=wrapModel;
- wrapModel=async()=>{const model=await originalModel();if(!model)return model;const state=await read('construction');return {...model,actions:CCOpsTodo24.apply(model.actions,state).filter(a=>a.opsState24?.status!=='done')};};
+ wrapModel=async()=>{const model=await originalModel();if(!model)return model;const state=await read(cur.tab==='service'?'service':'construction');return {...model,actions:CCOpsTodo24.apply(model.actions,state).filter(a=>a.opsState24?.status!=='done')};};
  const originalTodo=V.construction_todo;
  V.construction_todo=async()=>{
   await loadSunk();const html=await originalTodo(),doc=new DOMParser().parseFromString(html,'text/html'),model=await wrapModel();

@@ -37,8 +37,8 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   await page.reload();await page.waitForFunction(()=>window.CCSidebar24);await configure(page,'lucas');
   assert.equal(await page.locator('.ops-open24 [data-ops-todo-id24="'+item.id+'"]').count(),0,'Done persists after reload');
   await page.screenshot({path:path.join(h.report,'software-addon4-lucas-done.png')});
-  await page.evaluate(async()=>{await CCOperatingTodo24.save('service','synthetic-service-state-contract',{status:'done'});});
-  assert([...state.values()].map(JSON.parse).some(d=>d.docs['synthetic-service-state-contract']?.actor==='lucas'));
+  await page.evaluate(async id=>{cur.tab='service';const before=await wrapModel();if(!before.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Construction completion leaked into Service operating state');await CCOperatingTodo24.save('service',id,{status:'done'});const after=await wrapModel();if(after.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Service completion not applied');},item.id);
+  assert([...state.entries()].filter(([p])=>p.includes('/service/')).some(([,raw])=>JSON.parse(raw).docs[item.id]?.actor==='lucas'));
   // Explicit old source dates versus successful fetch timestamps.
   const header=await page.evaluate(()=>{mem.proofOld24={t:1000,v:{asOf:'2020-01-01'}};mem.proofNew24={t:2000,v:{asOf:'2019-01-01'}};showRouteFreshness('proof',new Set(['proofOld24','proofNew24']));return document.querySelector('#freshness24').dataset.refreshedAt;});assert.equal(header,new Date(2000).toISOString());
   await page.close();
