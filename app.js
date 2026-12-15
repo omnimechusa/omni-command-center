@@ -39,7 +39,7 @@ const kpi = (v, l, cls = '') => {
   const value = unavailable ? '<span class="cc-stat-unavailable">Unavailable</span>' : v;
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
-const err = e => `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
+const err = e => window.CCError24 ? window.CCError24(e) : `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
 const requestFailures23=[];window.CCRequestFailures23=requestFailures23;
 function sourceName23(path){return /\/calendar|\/events/.test(path)?'Calendar':/\/messages|\/mailFolders/.test(path)?'Email':/assistant\/todo-snapshot/.test(decodeURIComponent(path))?'To Do snapshot':/boards\/people\/[^/]+\.json/.test(decodeURIComponent(path))?'Board profile':'SharePoint feed';}
 function requestFailure23(method,path,status,cause,alreadyLogged=false){
@@ -128,7 +128,7 @@ async function initAuth() {
   if (account) {
     profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
-    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person')); const profile=CCTeams21.owners.includes(account.username.toLowerCase())?await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'):configured||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'); if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object'); CCProfiles.set(profile,account.username); }
+    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person'));let profile;try{profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store');}catch(error){if(!configured||configured.role==='owner')throw error;console.warn('[Team profile fallback]',account.username,error.status||'',error.message);profile=configured;}if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object');CCProfiles.set(profile,account.username); }
     catch (error) {
       if(error?.redirectPending23)throw error;
       if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
@@ -718,8 +718,7 @@ async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {
-  try { return (await pca.acquireTokenSilent({scopes: WRITE_SCOPES, account})).accessToken; }
-  catch (e) { throw new Error('Saving needs one more Microsoft approval (Files.ReadWrite.All). Ask your Microsoft admin to approve it, then try again.'); }
+  return CCAuth23.fileWrite(pca,account,sessionStorage,authRedirectUri());
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
 async function rpcOp(op, a) {
@@ -738,6 +737,7 @@ async function rpcOp(op, a) {
     const r = await g(base + '/content', {raw: true}); return CCProfiles.projectText(rest,DEMO ? r : await r.text());
   }
   if (op === 'write') {
+    await window.CCEnsurePersonal24?.(ROOT+'/'+a.path);
     const tok = await writeToken();
     const r = await fetch(GRAPH + spItem(ROOT + '/' + a.path) + '/content', {method: 'PUT', headers: {Authorization: 'Bearer ' + tok, 'Content-Type': 'text/plain'}, body: a.content});
     if (!r.ok) throw new Error('Save failed: ' + r.status); Object.keys(mem).forEach(k => delete mem[k]); return true;
@@ -786,16 +786,17 @@ V.marketing_standout = async () => {
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
 const MAIL_SCOPES = ['Mail.ReadWrite'];
 async function scopedToken(scopes, what) {
+ if(scopes.length===1&&scopes[0]==='Files.ReadWrite.All')return writeToken();
  return CCAuth23.acquire(pca,account,tokenScopes23(scopes),sessionStorage,authRedirectUri());
 }
 
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
-  CCProfiles.assertRead(path,{method:opt?.method||'POST'});
+  CCProfiles.assertRead(path,{method:opt?.method||'POST',body:opt?.body});
   if (DEMO) return {};
   const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
-  const tok = await scopedToken(requestedScopes, what); const h = {Authorization: 'Bearer ' + tok};
+  const tok = await scopedToken(requestedScopes, what); const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
   if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
@@ -805,6 +806,8 @@ const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], 
 async function queueWrite(mutate) {
   if (DEMO) throw new Error('Queue writes require a signed-in Microsoft account.');
   const path = board('cc/inbox.json');
+  await window.CCEnsurePersonal24?.(path);
+  if(!CCProfiles.owner()){try{await g(spItem(path)+'?$select=id');}catch(error){if(!/404|itemNotFound/.test(error.message))throw error;await gw(spItem(path)+'/content',{method:'PUT',headers:{'If-None-Match':'*','Content-Type':'application/json'},body:JSON.stringify({docs:{}})},WRITE_SCOPES,'Creating your queue').catch(e=>{if(!/409|412/.test(e.message))throw e;});}}
   const tok = await writeToken();
   const sessionRoot = GRAPH + '/drives/' + C.driveId + '/items/';
   let itemId;
@@ -840,7 +843,9 @@ async function queueAdd(item) {
   const id = 'i' + Date.now() + Math.random().toString(36).slice(2, 8);
   const now = new Date().toISOString();
   await queueWrite(docs => {
-    docs[id] = CCQueue.request(item, SEAT.primary, now);
+    const requested=String(item.seat||'').toLowerCase();
+    const seat24=CCProfiles.owner()&&/^(?:tcm|engineering)@(?:omnimechusa\.com)?$/.test(requested)?requested.replace('omnimechusa.com',''):SEAT.primary;
+    docs[id] = CCQueue.request(item, seat24, now);
     return id;
   });
   return id;
@@ -1007,7 +1012,7 @@ async function saveLeadTime(id, action) {
     const previous = data.docs[id];
     if (action.action === 'add' ? previous : !previous || previous._deleted) throw new Error('This row has changed. Refresh and try again.');
     const next = leadTimes.change(previous || {}, action, who);
-    if (next._at === previous?._at) return;
+    if (JSON.stringify(next) === JSON.stringify(leadTimes.normalize(previous || {}))) return;
     data.docs[id] = next;
     data.updatedAt = next._at;
     const endpoint = GRAPH + '/drives/' + C.driveId + '/items/' + encodeURIComponent(metadata.id) + '/createUploadSession';

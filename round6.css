@@ -96,8 +96,8 @@ body.cc-design :is(.kpis,.metrics,.stats){
 }
 body.cc-design :is(.kpis,.metrics,.stats) > *{margin:0}
 body.cc-design :is(input,textarea,select):not([type=checkbox],[type=radio]){
-  box-sizing:border-box;color:var(--cc-text);background:var(--cc-raised);border:1px solid var(--cc-faint);
-  box-shadow:none;color-scheme:dark;font-size:16px;border-radius:8px
+  box-sizing:border-box;color:#063e27;background:#fff;border:1px solid var(--cc-faint);
+  box-shadow:none;color-scheme:light;font-size:16px;border-radius:8px
 }
 body.cc-design :is(input,textarea)::placeholder{color:var(--cc-muted)}
 body.cc-design :is(th,td){border-color:var(--cc-line)}

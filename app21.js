@@ -4,12 +4,13 @@ const icons21={command:'◎',construction:'⚒',service:'🔧',permits:'▣',sal
 names18.hr='HR'; // B0: Uniforms already lives here. Do not invent a Uniforms main tab.
 window.CCCanGrantException21=()=>CCProfiles.owner()&&cur.tab==='bonus';
 window.CCSubmitLoadCalc21=async text=>queueAdd({kind:'ask',title:'Omni Design Load',text,project:'Org Instructions',projectId:PROJ['Org Instructions']});
-window.CCExceptionRequests21=async()=>{const value=await spJSON(board('jobboard/exception-requests.json'));const rows=(value.requests||[]).filter(r=>CCProfiles.owner()||r.source_person===CCProfiles.profile?.dataRoot);for(const area of ['construction','service'])BADGE['bonus_'+area]=BADGE[area+'_review']=rows.filter(r=>r.status==='pending'&&String(r.review_area||'').toLowerCase()===area).length;BADGE.bonus_act=rows.filter(r=>r.status==='pending').length;paintNav();return rows;};
+window.CCExceptionRequests21=async()=>{if(!CCProfiles.owner())throw Error('Bonus is owner-only');const value=await spJSON(board('jobboard/exception-requests.json'));const rows=(value.requests||[]).filter(r=>CCProfiles.owner()||r.source_person===CCProfiles.profile?.dataRoot);for(const area of ['construction','service'])BADGE['bonus_'+area]=BADGE[area+'_review']=rows.filter(r=>r.status==='pending'&&String(r.review_area||'').toLowerCase()===area).length;BADGE.bonus_act=rows.filter(r=>r.status==='pending').length;paintNav();return rows;};
 window.CCExceptionDecision21=async(id,status)=>{
  if(!window.CCCanGrantException21()||!['approved','denied'].includes(status)||!/^[-a-f0-9]{36}$/.test(id))throw Error('Exception decision denied');
  await rpcOp('write',{path:'boards/cc/exception-decisions/'+id+'.json',content:JSON.stringify({id,status,decided_at:new Date().toISOString(),decided_by:CCProfiles.email})});
 };
 window.CCRequestException21=async detail=>{
+ if(!CCProfiles.owner())throw Error('Bonus is owner-only');
  const note=prompt('Note for Tom (optional):','');if(note===null)return;
  const id=crypto.randomUUID(),person=CCProfiles.profile?.dataRoot;
  if(!person&&!CCProfiles.owner())throw Error('Own board identity is not configured');
@@ -22,7 +23,7 @@ window.CCRequestException21=async detail=>{
 for(const role of Object.values(CCProfiles.roles))for(const area of ['construction','service']){
  const tabs=role.tabs?.[area];if(!tabs)continue;
  role.tabs[area]=tabs.map(k=>k==='actions'?'todo':k);
- if(!role.tabs[area].includes('review'))role.tabs[area].push('review');
+ if(role===CCProfiles.roles.owner){if(!role.tabs[area].includes('review'))role.tabs[area].push('review');}else role.tabs[area]=role.tabs[area].filter(k=>k!=='review');
 }
 for(const area of ['construction','service']){
  TABS[area]=TABS[area].map(([k,label])=>[k==='actions'?'todo':k,k==='actions'?'To Do':label]);
@@ -32,7 +33,7 @@ V.construction_actions=V.construction_todo;W.construction_actions=W.construction
 if(cur.sub?.construction==='actions')cur.sub.construction='todo';
 for(const tabs of Object.values(TABS))for(const entry of tabs)if(entry[1]==='Payment mix')entry[1]='Payment Mix';
 const profileSet21=CCProfiles.set;
-CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat('review'))];if(p.role==='owner')tabs.bonus=['construction','service'];p={...p,tabs};}return profileSet21(p,identity);};
+CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat(p.role==='owner'?['review']:[]))].filter(k=>p.role==='owner'||k!=='review');if(p.role==='owner')tabs.bonus=['construction','service'];else delete tabs.bonus;p={...p,tabs};}return profileSet21(p,identity);};
 if(CCProfiles.profile?.role==='owner')CCProfiles.set(CCProfiles.profile,CCProfiles.email);
 TABS.bonus=[['construction','Construction'],['service','Service']];
 if(cur.sub?.bonus==='review')cur.sub.bonus='construction';

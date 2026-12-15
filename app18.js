@@ -161,7 +161,7 @@ X.mrevsend=async d=>{const {reviews,delayed,link}=await mRev(),r=[...reviews,...
 X.reviewDelay18=async d=>{const until=new Date(Date.now()+14*864e5).toISOString();await dbUpdate('marketing','reviews',d.id,{delayUntil:until});render();};
 V.marketing_reviews=async()=>{const {delayed,link}=await mRev(),html=await safe18('marketing_reviews')+(delayed.length?fold18('delayed-reviews18','Delayed review emails',delayed.map(r=>fact18('Delayed until',dayS(r.delayUntil))+revCard(r,link)).join('')):'');return html.replace(/(<button[^>]+data-x="mrevcancel"[^>]+data-id="([^"]+)"[^>]*>)/g,`<button class="btn" data-x="reviewDelay18" data-id="$2">Delay 2 weeks</button>$1`);};
 
-L.inboxFull=()=>data('inboxFull',()=>CCLayout21.allPages('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,webLink,hasAttachments',g),2);
+L.inboxFull=()=>data('inboxFull',()=>CCLayout21.allPages('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments',g),2);
 L.drafts=()=>data('drafts',()=>g('/me/mailFolders/drafts/messages?$filter=createdDateTime ge '+new Date(Date.now()-14*864e5).toISOString()+'&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)'),2);
 const cleanMail=html=>sanitize(html);
 async function drafts18(){const d=await L.drafts();return (d.value||[]).filter(m=>Date.parse(m.createdDateTime||m.lastModifiedDateTime||m.receivedDateTime)>=Date.now()-14*864e5).map(m=>`<article class="card"><div class="t">${esc(m.subject)}</div>${fact18('To:',(m.toRecipients||[]).map(x=>x.emailAddress?.name&&x.emailAddress?.address?x.emailAddress.name+' <'+x.emailAddress.address+'>':x.emailAddress?.name||x.emailAddress?.address).join(', '))}${fact18("Preview",m.bodyPreview)}<div class="mailbody">${cleanMail(m.body?.content||'')}</div>${(m.attachments||[]).map(a=>`<a class="btn" target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose/${encodeURIComponent(m.id)}">${esc(a.name)}</a>`).join('')}${source1204(m.webLink,'Open draft')}</article>`).join('')||'<div class="empty">No drafts in the last 14 days.</div>';}
@@ -174,6 +174,7 @@ V.command_email=async()=>{
  return fold18('inbox21','Inbox ('+messages.length+')',inbox,true)+fold18('drafts18','Drafts · last 14 days',drafts,false)+fold18('reply-queue21','Reply work',doc.body.innerHTML,false);
 };
 let filingMap18=null;
+window.CCOriginalPredictor24=fpPredict;
 fpPredict=function(folders,subject,from){
  const model=filingMap18?.mapping;if(!model)return null;
  const sender=String(from||'').toLowerCase(),features=['sender:'+sender,'domain:'+sender.split('@').pop(),...fpWords(subject).map(w=>'keyword:'+w)];
@@ -186,7 +187,7 @@ fpPredict=function(folders,subject,from){
  return {folder:{id:best.hit.folderId,name:best.hit.folderName},why:best.hit.reason+' ('+best.key+')',close:false,alts:hits.slice(1,3).map(x=>({id:x.hit.folderId,name:x.hit.folderName,path:x.hit.folderName}))};
 };
 const rqCard18=rqCard;
-rqCard=function(c,key,rest){const learned=fpPredict(FOLDERS_NOW(),c.subject,c.from);c.folder=learned?.folder||{};c.folderWhy=learned?.why||'';c.alts=learned?.alts||[];return rqCard18(c,key,rest).replace('Suggested folder:','<span data-file-suggestion18>Learned from your filing:</span>');};
+rqCard=function(c,key,rest){const learned=fpPredict(FOLDERS_NOW(),c.subject,c.from);if(!c.folder?.id){c.folder=learned?.folder||{};c.folderWhy=learned?.why||'';}c.alts=c.alts?.length?c.alts:learned?.alts||[];return rqCard18(c,key,rest);};
 
 // A distinct waiting list; others' actions never become Tom's work rows.
 const otherAction18=t=>/^(?:Jack|Josh|Lucas|Tim|Liz|Crew|Paul|Dillon|Brian|Kaydin|Quentin|Roland)\b\s+(?:to\b|needs? to\b|will\b|must\b)/i.test(t||'');
@@ -277,11 +278,11 @@ L.bids=async()=>{const payload=await bids18();for(const b of Object.values(paylo
  }if(!CCProfiles.owner())payload.docs=Object.fromEntries(CCProfiles.filter(Object.entries(payload.docs||{}).map(([id,b])=>({id,...b}))).map(b=>[b.id,b]));return payload;};
 const openBid18=openBid1204;
 openBid1204=b=>!b._sent&&openBid18(b);
-const inspectionDate18=(i,p)=>({date:i.requiredBy||i.requiredByDate||i.neededBy||i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate||p.expiresDate||'',
- source:i.requiredBy||i.requiredByDate||i.neededBy?'required by':i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate?'scheduled milestone':'permit expiry'});
-V.permits_insp=async()=>{const {P,insp}=await cPermits();return '<h2>Inspections</h2><div class="kpis">'+kpi(insp.filter(i=>/required/.test(i.status||'')).length,'To book')+kpi(insp.filter(i=>/scheduled/.test(i.status||'')).length,'Scheduled')+kpi(insp.length,'All inspections')+'</div>'+insp.map(i=>({...i,when18:inspectionDate18(i,P.permits?.[i.permitId]||{})})).sort((a,b)=>String(a.when18.date||'9999').localeCompare(String(b.when18.date||'9999'))).map(i=>`<article class="card ${/required/.test(i.status)?'flag':''}"><div class="t">${esc(i.type||i.milestone||'')}</div>${fact18('Jurisdiction',i.jurisdiction)}${fact18('Permit',i.permitNumber)}${fact18('Milestone',i.milestone)}${fact18('Status',i.status)}${fact18('Date',i.date)}${fact18(i.when18.source,i.when18.date)}${i.when18.source==='permit expiry'&&i.status==='required'?'<b>Required · inspection deadline not supplied</b>':''}${fact18('Notes',i.notes)}<button class="btn" data-x="todo" data-t="${esc('Inspection '+(i.type||i.milestone)+' '+i.permitNumber)}">To Do</button></article>`).join('');};
+const inspectionDate18=(i,p)=>({date:i.requiredBy||i.requiredByDate||i.neededBy||i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate||(/scheduled|completed/i.test(i.status||'')?i.date:'')||'',
+ source:i.requiredBy||i.requiredByDate||i.neededBy?'required by':i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate?'scheduled milestone':/scheduled|completed/i.test(i.status||'')&&i.date?'booked inspection':'not scheduled'});
+V.permits_insp=async()=>{const {P,insp}=await cPermits();return '<h2>Inspections</h2><div class="kpis">'+kpi(insp.filter(i=>/required/.test(i.status||'')).length,'To book')+kpi(insp.filter(i=>/scheduled/.test(i.status||'')).length,'Scheduled')+kpi(insp.length,'All inspections')+'</div>'+insp.map(i=>({...i,when18:inspectionDate18(i,P.permits?.[i.permitId]||{})})).sort((a,b)=>String(a.when18.date||'9999').localeCompare(String(b.when18.date||'9999'))).map(i=>`<article class="card ${/required/.test(i.status)?'flag':''}"><div class="t">${esc(i.type||i.milestone||'')}</div>${fact18('Jurisdiction',i.jurisdiction)}${fact18('Permit',i.permitNumber)}${fact18('Milestone',i.milestone)}${fact18('Status',i.status)}${/scheduled|completed/i.test(i.status||'')?fact18('Date',i.date):''}${fact18(i.when18.source,i.when18.date||'No confirmed inspection date')}${i.when18.source==='permit expiry'&&i.status==='required'?'<b>Required · inspection deadline not supplied</b>':''}${fact18('Notes',i.notes)}<button class="btn" data-x="todo" data-t="${esc('Inspection '+(i.type||i.milestone)+' '+i.permitNumber)}">To Do</button></article>`).join('');};
 
-const parkedCard18=c=>`<article class="card"><div class="t">${esc(c.title||c.name||'Idea')}</div>${fact18('Added',c.createdAt||c.updatedAt)}<div class="p">${esc(c.text||c.body||'')}</div><button class="btn" data-x="parkChat18" data-id="${esc(c.id)}">Open chat in Claude</button>${c.chat?source1204(CHAT(c.chat),'Existing chat'):''}</article>`;
+const parkedCard18=c=>`<article class="card"><div class="t">${esc(c.title||c.name||'Idea')}</div>${fact18('Added',c.createdAt||c.updatedAt)}${fact18('Source',c.source||(c.chat?'Claude chat':'Saved idea'))}<div class="p">${esc(c.text||c.body||'')}</div><button class="btn" data-x="parkChat18" data-id="${esc(c.id)}">Open chat in Claude</button>${c.chat?source1204(CHAT(c.chat),'Existing chat'):''}</article>`;
 let parkingRows18=[];
 V.command_parking=async()=>{
  const personal=store.get('parkingKind18','business')==='personal',items=CCMaint.docs(await boardRead18(CCProfiles.owner()?'parking/items.json':'cc/parking.json').catch(()=>({docs:{}}))),chats=(await L.chats().catch(()=>({chats:[]}))).chats;
@@ -312,7 +313,7 @@ paintNav=function(){
  if(nav.nextElementSibling?.id!=='sub')document.getElementById('sub').before(nav);
  if(nav.dataset.layout!=='18-'+tabs.join(',')){nav.dataset.layout='18-'+tabs.join(',');nav.innerHTML=tabs.map(tab=>`<button data-tab="${tab}" data-cc-section="${tab}">${names18[tab]}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.tab));}
  for(const b of nav.querySelectorAll('button')){b.classList.toggle('on',b.dataset.tab===cur.tab);const key=b.dataset.tab==='command'?'command_today':b.dataset.tab+'_act';CCPresentation.badge(b,BADGE[key]||0,true);}
- if(!tabs.includes(cur.tab)){cur.tab=tabs[0]||'command';}
+ if(!tabs.includes(cur.tab)&&!(CCProfiles.owner()&&cur.tab==='admin')){cur.tab=tabs[0]||'command';}
  const items=subsOf(cur.tab);if(!items.length)return;const selected=sub();
  document.getElementById('sub').innerHTML=items.map(([key,label])=>`<button data-s="${key}" class="${key===selected?'on':''}" data-badge-source="${cur.tab}_${key}">${esc(label)}${BADGE[cur.tab+'_'+key]>0&&key!=='parking'?`<span class="n">${BADGE[cur.tab+'_'+key]}</span>`:''}</button>`).join('');
  document.getElementById('sub').querySelectorAll('button').forEach(b=>b.onclick=()=>go(cur.tab,b.dataset.s));
@@ -338,6 +339,7 @@ render=async function(){
  sourceTop18.innerHTML='';CCProfiles.setRoute(tab,key||undefined);await renderBase18();moveSources18();present18();
 };
 function present18(){
+ if(CCProfiles.owner()&&window.CCPresent24)return window.CCPresent24();
  view.classList.toggle('permit18',cur.tab==='permits');
  // Tom 2026-12-10 supersedes ORG-062 A.2: finished primary cards remain cards.
  const headings=[...view.querySelectorAll('h2,h3')].filter(h=>!h.closest('.list18,.list21-static,aside,.card,summary,.today18'));
@@ -400,10 +402,14 @@ X.copySetup18=async()=>{await navigator.clipboard.writeText(document.getElementB
 const network18=window.fetch.bind(window);
 window.fetch=async(input,options={})=>{const url=String(typeof input==='string'?input:input.url);if(url.startsWith(GRAPH)||/public-api.*buildops|quickbooks\.api/i.test(url)){const path=url.startsWith(GRAPH)?url.slice(GRAPH.length):url;CCProfiles.assertRead(path,options);}return network18(input,options);};
 window.CC.contentPhoto=async(id,size)=>{
- const trace=(await phTrace().catch(()=>({}))),record=Object.values(trace).find(r=>r.item===id),base=record?phSrcPath(record):/^[0-9A-Z]{34}$/i.test(id)?'/drives/'+C.driveId+'/items/'+id:null;
- if(!base)return '';
- try{const thumb=await g(base+'/thumbnails/0/'+(size<=420?'medium':'large'));if(/^https:\/\//i.test(thumb?.url||''))return thumb.url;}catch(_){}
- const response=await g(base+'/content',{raw:true});return URL.createObjectURL(await response.blob());
+ const trace=await phTrace().catch(()=>({})),record=Object.values(trace).find(r=>r.item===id),path=CCCommand24.photoPath(record);
+ const bases=[/^[0-9A-Z]{34}$/i.test(id)?'/drives/'+C.driveId+'/items/'+id:null,path?spItem(path):null].filter(Boolean);
+ for(const base of bases)for(const suffix of ['/thumbnails/0/'+(size<=420?'medium':'large')+'/content','/content'])try{
+  const response=await g(base+suffix,{raw:true}),blob=await response.blob();
+  if(!blob.size||/text\/html|application\/json/i.test(blob.type))continue;
+  return URL.createObjectURL(blob);
+ }catch(_){}
+ throw Error('The exact SharePoint photo could not be read. Use Change photo to choose its current source.');
 };
 
 // Older drafts remain reachable separately; the Drafts button stays at 14 days.

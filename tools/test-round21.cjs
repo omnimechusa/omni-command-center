@@ -35,4 +35,4 @@ assert.equal(service.recommend([{...base,amount_max:null,offers:[]}])[0].potenti
  console.log('PASS R21: all four team scopes, exact finance boundary, no shared writes, own chats, all tools, permits, owner stripping, merge freshness, conditional eligibility and uncapped inbox');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
-assert.equal(ctx.CCLayout21.badgeText(undefined),'?');assert.equal(ctx.CCLayout21.badgeText(0),'0');assert.equal(ctx.CCLayout21.badgeText(5),'5');
+assert.equal(ctx.CCLayout21.badgeText(undefined),'');assert.equal(ctx.CCLayout21.badgeText(0),'0');assert.equal(ctx.CCLayout21.badgeText(5),'5');

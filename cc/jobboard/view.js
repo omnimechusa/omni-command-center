@@ -18,7 +18,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   }
   function fmtMoney(n){ if(n===null||n===undefined||isNaN(n)) return "N/A"; if(MONEY_PCT) return n.toFixed(1)+"%"; return "$"+Math.round(n).toLocaleString("en-US"); }
   function fmtMoneySigned(n){ if(n===null||n===undefined||isNaN(n)) return "N/A"; if(MONEY_PCT) return n.toFixed(1)+"%"; var r=Math.round(n); return (r<0?"-":"")+"$"+Math.abs(r).toLocaleString("en-US"); }
-  function bonusTile(label, exp, cur, hasActuals){
+  function bonusTile(label, exp, cur, hasActuals){if(window.CCProfiles&&!CCProfiles.owner())return '';
     var curOk = (cur!==null && cur!==undefined && !isNaN(cur)), expOk = (exp!==null && exp!==undefined && !isNaN(exp));
     var neg = curOk && cur<0;
     return tile({
@@ -429,7 +429,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   var QC_LIVE = true;   // Tom 2026-11-12: QC counts now, as a lead metric (filed or not), not from 2027
   var CONSTRUCTION_MANAGER = 'Joshua Beggs';   // Tom 2026-11-12: Josh is the project manager on every construction job and the only one scored as manager. BuildOps' PM field holds whoever sold it (Tom/Lucas); never scored
   function frac(v){ if(v===null||v===undefined||isNaN(v)) return null; return Math.max(0,Math.min(1,v/100)); }
-  function jobPoints(run){
+  function jobPoints(run){if(window.CCProfiles&&!CCProfiles.owner())return null;
     var T = (run && run.targets) || {}, A = (run && run.actuals) || null;
     if(!A) return null;
     // Tom 2026-11-16: full credit at or under 80% of budget; straight line down to zero at 115% of budget (Tom 11/20).
@@ -491,7 +491,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
       + '<li><strong>Own share (left)</strong>: people who have left carry their own share so the guys still here don\'t. Shown grayed out, no bonus.</li></ul>'
       + '<p><strong>Check-ins</strong> count every day from 10/20/26, when they were made mandatory. Before that, a check-in you did still earns points and a missed one doesn\'t count against you. <strong>Daily reports</strong> count every day you are the lead on site, in the quarter. <strong>A bad job\'s damage is shared, not copied:</strong> each job has a max hit per area (20 days\' worth of that area\'s points, less if the job is smaller or less over). It\'s split across the crew: leads 75%, helpers 25% (less if helpers were under 25% of the hours), weighted by days. Ten guys on a bad job split one hit; they don\'t each take the full one.</p></div>';
   }
-  function pointsHtml(run){
+  function pointsHtml(run){if(window.CCProfiles&&!CCProfiles.owner())return '';
     var P = jobPoints(run); if(!P) return '';
     var provisional = !isDone(CURRENT || {status: JOB && JOB.meta && JOB.meta.status});
     function cell(v,mx){ if(mx===0) return '<td>lead only</td>'; if(v===null||v===undefined) return '<td>n/a</td>'; return '<td>'+Math.round(v)+' / '+mx+'</td>'; }
@@ -534,11 +534,11 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     return h;
   }
   function money(v){ return '$' + Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function poolBanner(){   // Tom 2026-11-16: same pool number on every KPI report, recalculated every board run
+  function poolBanner(){if(window.CCProfiles&&!CCProfiles.owner())return '';   // Tom 2026-11-16: same pool number on every KPI report, recalculated every board run
     var P = (window.__BOARD__ && window.__BOARD__.pool) || (BOARD && BOARD.pool); if(!P || !P.current) return '';
     return '<div class="pool-banner"><div><span class="pool-k">Current pool · '+esc(P.quarter||'')+'</span><span class="pool-v">'+money(P.current.field)+'</span><span class="pool-s">'+P.current.jobs+' jobs over $1,000 moved to Closed this quarter, all departments</span></div><div><span class="pool-k">Projected pool</span><span class="pool-v">'+money(P.projected.field)+'</span><span class="pool-s">current + finished jobs not Closed yet + open jobs on pace to finish this quarter ('+P.projected.jobs+' jobs). On pace = billed at or above a bar that slides from 80% at the start of the quarter to 100% at the end'+(P.bar!=null?' ('+P.bar+'% today)':'')+' and still billing in the last 45 days; their cost is projected to the finish. Jobs paid in an earlier bonus never count again.</span></div><div class="pool-s" style="flex-basis:100%;">Field share = 5% of each job’s margin; a job that misses its budget margin takes the shortfall out instead. Recalculated '+fmtDate(P.asOf)+'.</div></div>';
   }
-  function renderService(){
+  function renderService(){if(window.CCProfiles&&!CCProfiles.owner()){VROOT.getElementById('dyn').innerHTML='';return;}
     var S = BOARD.service || {}, rows = S.rows || [], people = S.people || [], M = S.managers || {field:'Tim Mitchell (VP Service - Technical Manager)', sales:'Jack Tacchi (Service Operations Manager)'};
     function f(v){ return (v===null||v===undefined) ? 'n/a' : Math.round(v)+'%'; }
     var h = '<div class="shell"><h1 style="margin:18px 0 4px;">Service KPIs</h1><div class="section-note">'+esc(S.quarter||'')+' · as of '+esc(S.asOf||'')+'. Every service or maintenance job a tech worked is worth up to 100 points. Service managers: '+esc(M.field)+' and '+esc(M.sales)+'.</div>';
@@ -663,7 +663,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     return h + '</div></div>';
   }
   var FIXED_REVIEW = null;
-  function renderReview(){
+  function renderReview(){if(window.CCProfiles&&!CCProfiles.owner())return '';
     if(!REQUEST_LOADING21 && Date.now()-REQUEST_AT21>=120000 && window.CCExceptionRequests21){
       REQUEST_LOADING21=true;REQUEST_AT21=Date.now();window.CCExceptionRequests21().then(function(rows){REQUEST_LOADING21=false;REQUESTS21=rows;REQUEST_ERROR21='';if(MODE==='review')renderReview();},function(){REQUEST_LOADING21=false;REQUEST_ERROR21='Exception request feed unavailable; requests have not been checked.';if(MODE==='review')renderReview();});
     }
@@ -708,7 +708,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     if(!jobs.length) h += '<div class="section"><div class="panel"><p class="pts-how">No '+L.toLowerCase()+' jobs match.</p></div></div>';
     jobs.forEach(function(j, ji){
       var jid = rvId(j.key, '*', ''), jOn = !!RV.st[jid];
-      var cb = function(emp, ph, on, dis){ if(!grant21)return ph||emp!=='*'?'':'<button class="btn rv-request21" data-job="'+esc(j.key)+'">Request exception</button>'; dis=dis||RV.dbState!=='ok'; return '<input type="checkbox" class="rv-cb" data-job="'+esc(j.key)+'" data-emp="'+esc(emp)+'" data-phase="'+esc(ph)+'"'+(on?' checked':'')+(dis?' disabled':'')+' style="width:18px;height:18px;flex:none;">'; };
+      var cb = function(emp, ph, on, dis){ if(!grant21)return (window.CCProfiles&&!CCProfiles.owner())||ph||emp!=='*'?'':'<button class="btn rv-request21" data-job="'+esc(j.key)+'">Request exception</button>'; dis=dis||RV.dbState!=='ok'; return '<input type="checkbox" class="rv-cb" data-job="'+esc(j.key)+'" data-emp="'+esc(emp)+'" data-phase="'+esc(ph)+'"'+(on?' checked':'')+(dis?' disabled':'')+' style="width:18px;height:18px;flex:none;">'; };
       h += '<div class="rv-card'+(jOn?' rv-off':'')+'">';
       (REQUESTS21||[]).filter(function(r){return String(r.job)===String(j.key);}).forEach(function(r){
         h+='<div class="count-note"><b>Exception '+esc(r.status)+'</b>: '+esc(r.source_person)+' ('+esc(r.requested_by)+') ? '+esc(r.requested_at)+' ? '+esc(r.note||'');
@@ -1539,7 +1539,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     h += '<div class="dir-counts">'+nLive+' in progress · '+nDone+' completed · '+nCom+' commercial / '+nRes+' residential on the board</div></div>';
     var pf = CURRENT.pdf || {};
     var ONCLAUDE = !!window.claude || /(^|\.)claude\.ai$|claudeusercontent|anthropic/i.test(location.hostname);   // Tom 2026-11-12: the claude.ai copy is a backup; PDF buttons only on the web version
-    if(!ONCLAUDE){
+    if(!ONCLAUDE && (!window.CCProfiles || CCProfiles.owner())){
     h += '<div class="share-box"><div class="share-head"><span class="dir-label">Reports for this job (PDF, every run)</span></div>';
     if(pf.field) h += pdfBtn('field','Save PDF to share') + '<div class="share-note">Field Copy: dollars shown as percentages, hours kept. This is the one to send. Prints every run.</div>';
     if(pf.file) h += pdfBtn('file','Save PDF') + '<div class="share-note">File Copy: everything the job report shows, with dollars. To show, not to share. Prints every run.</div>';
@@ -1562,7 +1562,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     if(ua) ua.addEventListener('click', function(){ requestUpdate('all'); });
   }
   var MODE = 'construction'; if(!true) try{ if(/^#service/.test(LOC.hash)) MODE = 'service'; if(/^#review/.test(LOC.hash)) MODE = 'review'; if(/^#permits/.test(LOC.hash)) MODE = 'permits'; }catch(e){}
-  function setMode(m){
+  function setMode(m){if(window.CCProfiles&&!CCProfiles.owner()&&/^review/.test(m))return;
     if(/^review-(construction|service)$/.test(m)){FIXED_REVIEW=m==='review-service'?'Service':'Construction';m='review';}
     ENV.M.mode = m || MODE;
     if(!m || m === MODE) return; if(!BOARD){ MODE = m; return; } MODE = m;
@@ -1571,7 +1571,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     
   }
   function wireModes(){
-    Array.prototype.forEach.call(VROOT.querySelectorAll('.dept-tab[data-mode]'), function(b){ b.addEventListener('click', function(){ var mode=b.getAttribute('data-mode');if(window.CCHomes18){var homes={construction:['construction','kpis'],service:['service','jobs'],review:['bonus','review'],permits:['permits','permits']};if(homes[mode]){window.OMNI.go(homes[mode][0],homes[mode][1]);return;}}setMode(mode); }); });
+    Array.prototype.forEach.call(VROOT.querySelectorAll('.dept-tab[data-mode]'), function(b){if(b.getAttribute('data-mode')==='review'&&window.CCProfiles&&!CCProfiles.owner()){b.remove();return;} b.addEventListener('click', function(){ var mode=b.getAttribute('data-mode');if(mode==='review'&&window.CCProfiles&&!CCProfiles.owner())return;if(window.CCHomes18){var homes={construction:['construction','kpis'],service:['service','jobs'],review:['bonus','review'],permits:['permits','permits']};if(homes[mode]){window.OMNI.go(homes[mode][0],homes[mode][1]);return;}}setMode(mode); }); });
   }
   var TABS_JB = [['construction','Construction'],['service','Service'],['review','Review'],['permits','Permits']];
   function announceJb(){
@@ -1654,12 +1654,16 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     return JBT.readUri(uriOf(''), 0).then(function(t){
       var dirs = parseList(t).filter(function(x){ return x.type === 'folder' && /^\d{4}-\d{2}-\d{2}/.test(x.name); }).map(function(x){ return x.name; }).sort().reverse();
       if(!dirs.length) throw { code: 'no_folder', message: 'no publish folder found' };
-      // newest first; prefer the newest one whose status.json says finished (check the newest 3), else the newest with board-data.js
-      var tries = dirs.slice(0, 3), i = 0;
+      // A new writer may create status.json before board-data exists. Never
+      // choose that directory merely because its status mentions "finished".
+      var tries = dirs, i = 0;
       function next(){
-        if(i >= tries.length) return dirs[0];
+        if(i >= tries.length) throw { code: 'no_complete_publish', message: PUB };
         var d = tries[i++];
-        return JBT.readUri(uriOf(d + '/status.json'), 300000).then(function(st){ return (/finished/i.test(st || '') && !/"finished"\s*:\s*(false|null|0)\b/i.test(st || '')) ? d : next(); }, function(){ return next(); });
+        return listIds(d).then(function(items){
+          var data = items.find(function(x){ return x.type === 'file' && /^board-data\.(?:txt|js)$/.test(x.name) && x.size > 0; });
+          return data ? d : next();
+        }, function(){ return next(); });
       }
       return Promise.resolve(next());
     }).then(function(dir){

@@ -1,0 +1,11 @@
+{
+  "npmTest": "PASS",
+  "ownerCases": 23,
+  "teamCases": 40,
+  "guardAssertions": 308,
+  "pcUnitTests": 7,
+  "toolParityCases": 18,
+  "leadOverlayCases": 9,
+  "installedAppAcceptance": "NOT PERFORMED",
+  "realTeamTokenAcceptance": "NOT PERFORMED"
+}
