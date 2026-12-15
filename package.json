@@ -8,6 +8,6 @@
     "test:r22-browser": "node tools/test-restore22.cjs --browser",
     "audit:r22-live": "node tools/audit-restore22.cjs",
     "test:r21-browser": "node tools/test-ui21.cjs && node tools/test-regressions21.cjs && node tools/test-exceptions21.cjs && node tools/test-native21.cjs",
-    "test:r24-browser": "node tools/test-round24-browser.cjs && node tools/test-team24-browser.cjs"
+    "test:r24-browser": "node tools/test-round24-browser.cjs && node tools/test-team24-browser.cjs && node tools/test-ops-sidebar24-browser.cjs"
   }
 }

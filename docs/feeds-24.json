@@ -25,23 +25,23 @@
     "file": "boards/cc/chats.json",
     "beforeMtime": "2026-12-11T02:54:19+00:00",
     "beforeSource": null,
-    "afterMtime": "2026-12-11T02:54:19+00:00",
-    "afterSource": null,
-    "status": "BLOCKED",
+    "afterMtime": "2026-12-15T08:29:39.823369+00:00",
+    "afterSource": "2026-12-15T08:29:39.823369+00:00",
+    "status": "VERIFIED_MANUAL",
     "writer": "Omni Parking Ingest / chat_export24.py, both seats",
-    "proof": "Both Windows credential targets need renewal; last-good rows unchanged",
-    "next": "After credential renewal + task registration; target Tue 05:52 PT"
+    "proof": "63 chats (18 tcm, 45 engineering); 63 human / 61 assistant messages; two human-only latest exchanges; both credentials unchanged",
+    "next": "Existing PC schedule completion remains unproved; no task changes this add-on"
   },
   {
     "file": "boards/cc/chats-meta.json",
     "beforeMtime": "2026-12-11T02:54:18+00:00",
     "beforeSource": "2026-12-11T02:53:49.392624+00:00",
-    "afterMtime": "2026-12-11T02:54:18+00:00",
-    "afterSource": "2026-12-11T02:53:49.392624+00:00",
-    "status": "BLOCKED",
+    "afterMtime": "2026-12-15T08:29:39.823369+00:00",
+    "afterSource": "2026-12-15T08:29:39.823369+00:00",
+    "status": "VERIFIED_MANUAL",
     "writer": "Same PC two-seat exporter",
-    "proof": "Aggregate source timestamp preserved; separate fresh chat-status24 reports failure",
-    "next": "Same as chats.json"
+    "proof": "63 chats (18 tcm, 45 engineering); 63 human / 61 assistant messages; two human-only latest exchanges; both credentials unchanged",
+    "next": "Existing PC schedule completion remains unproved; no task changes this add-on"
   },
   {
     "file": "boards/reports/items.json",

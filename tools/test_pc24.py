@@ -7,9 +7,42 @@ import io
 import pc24
 import chat_export24
 import desk24
+import credential24
+import ctypes
+from types import SimpleNamespace
 
 
 class PC24Tests(unittest.TestCase):
+    def test_empty_legacy_text_uses_full_live_content_blocks(self):
+        result=chat_export24.exchange([
+            {'sender':'human','text':'','content':[{'type':'text','text':'Full question'}]},
+            {'sender':'assistant','text':'','content':[{'type':'thinking','thinking':'Not a reply'},{'type':'text','text':'First full reply'}]},
+            {'sender':'assistant','text':'','content':[{'type':'text','text':'Second full reply'}]}])
+        self.assertEqual(result['human'],'Full question')
+        self.assertEqual(result['assistants'],['First full reply','Second full reply'])
+
+    def test_credential_writer_passes_raw_utf8_and_retains_existing(self):
+        written=[]
+        def write(pointer,flags):
+            row=ctypes.cast(pointer,ctypes.POINTER(credential24.Credential)).contents
+            written.append(ctypes.string_at(row.CredentialBlob,row.CredentialBlobSize))
+            self.assertEqual(row.Type,1);self.assertEqual(row.Persist,2)
+            return True
+        api=SimpleNamespace(CredReadW=lambda *args:False,CredFree=lambda *args:None,CredWriteW=write)
+        value={'sessionKey':'synthetic-key-λ','organization':'synthetic-org'}
+        with patch.object(credential24.ctypes,'get_last_error',return_value=1168):
+            credential24.write_utf8('synthetic/target',value,'synthetic',api=api)
+        self.assertEqual(json.loads(written[0].decode('utf-8')),value)
+        api.CredReadW=lambda *args:True
+        with self.assertRaises(FileExistsError):credential24.write_utf8('synthetic/target',value,'synthetic',api=api)
+        self.assertEqual(len(written),1)
+
+    def test_existing_invalid_credential_never_falls_back_to_writer(self):
+        fake=SimpleNamespace(CRED_TYPE_GENERIC=1,CredRead=lambda *args:{'CredentialBlob':b'not json'})
+        with patch.dict('sys.modules',{'win32cred':fake}),patch.object(credential24,'write_utf8') as writer:
+            with self.assertRaisesRegex(RuntimeError,'saved_credential_unreadable'):chat_export24.secret('TCM')
+            writer.assert_not_called()
+
     def test_full_selected_conversation_branch(self):
         payload={'current_leaf_message_uuid':'a2','chat_messages':[
             {'uuid':'h','sender':'human','text':'Question'},

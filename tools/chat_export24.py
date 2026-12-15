@@ -31,7 +31,10 @@ def secret(seat):
     try:
         raw = win32cred.CredRead(target, win32cred.CRED_TYPE_GENERIC)['CredentialBlob']
         return json.loads(raw.decode('utf-8') if isinstance(raw, bytes) else raw)
-    except Exception:
+    except Exception as error:
+        if getattr(error, 'winerror', None) != 1168:
+            # An existing credential is never replaced because decoding/access failed.
+            raise RuntimeError('saved_credential_unreadable_' + type(error).__name__) from None
         # Migrate the existing explicitly configured session once. Never discover
         # or extract browser/password-manager cookies.
         legacy = {}
@@ -45,14 +48,13 @@ def secret(seat):
         if not session or not org:
             raise RuntimeError('saved_session_missing') from None
         value = {'sessionKey': session, 'organization': org}
-        win32cred.CredWrite({'Type': win32cred.CRED_TYPE_GENERIC, 'TargetName': target,
-            'UserName': SEATS[seat], 'CredentialBlob': json.dumps(value).encode('utf-8'),
-            'Persist': win32cred.CRED_PERSIST_LOCAL_MACHINE}, 0)
+        from credential24 import write_utf8
+        write_utf8(target, value, SEATS[seat])
         return value
 
 
 def text(message):
-    if isinstance(message.get('text'), str):
+    if isinstance(message.get('text'), str) and message['text'].strip():
         return message['text']
     return '\n\n'.join(c.get('text', '') for c in message.get('content', [])
                        if c.get('type') == 'text')
@@ -127,9 +129,16 @@ def fetch_seat(seat):
             project = chat.get('project') or detail.get('project') or {}
             name = project.get('name', '') if isinstance(project, dict) else project_names.get(project, '')
             name = name or project_names.get(chat.get('project_uuid'), '')
+            selected = branch(detail)
+            last = exchange(selected)
+            if selected and not (last['human'] or last['assistant']):
+                raise RuntimeError('conversation_messages_unreadable')
+            if any(m.get('truncated') or any(b.get('truncated') for b in m.get('content', [])
+                                           if b.get('type') == 'text') for m in selected[-2:]):
+                raise RuntimeError('conversation_messages_truncated')
             result.append([chat['uuid'], chat.get('name', ''), name, updated,
                            SEATS[seat], 'personal' if name == 'Personal Command' else '',
-                           [SEATS[seat]], exchange(branch(detail))])
+                           [SEATS[seat]], last])
         return result, [{'name': p.get('name'), 'id': p.get('uuid'), 'seat': SEATS[seat]}
                         for p in projects if p.get('name') and p.get('uuid')]
 

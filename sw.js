@@ -1,6 +1,7 @@
 // Versioned Pages shell. SharePoint data always uses the network.
 const SHELL = 'omni-cc-v57';
 const FILES = [
+  'lib/ops-todo24.js?v=57','ops24.js?v=57','sidebar24.js?v=57',
   'lib/command24.js?v=57','app24.js?v=57','team24.js?v=57','round24.css?v=57',
   'lib/storage23.js?v=57','lib/auth23.js?v=57','app23.js?v=57','round23.css?v=57',
   'shared21/boards/cc/tools/rebates/index.html.txt?v=57','shared21/boards/cc/tools/loadcalc/index.html.txt?v=57','shared21/boards/cc/tools/loadcalc/core.js.txt?v=57',

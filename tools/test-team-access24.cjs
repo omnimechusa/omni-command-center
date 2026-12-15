@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const c={};vm.createContext(c);
-for(const file of ['lib/teams21.js','lib/profiles18.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+for(const file of ['lib/teams21.js','lib/ops-todo24.js','lib/profiles18.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
 const guard=c.CCProfiles,teams=c.CCTeams21,base='Open Construction Projects/Claude outputs/',b=base+'boards/';
 const main=['command','construction','service','permits','finance','tools','hr'];
 const all=['command','ideas','wrap','construction','service','permits','sales','finance','marketing','tools','hr','bonus','admin'];
@@ -25,6 +25,13 @@ for(const person of ['lucas','josh','jack','tim']){
   'Accounting/Tom/JobBoard/publish/current/file-copy.pdf','/users/tcm@omnimechusa.com/messages',b+'cc/inbox.json',b+'cc/replyq.json',b+'cc/chats.json',base+'assistant/todo-snapshot.json',
   b+'finance/ar-latest.json',b+'finance/pl_class.json',b+'finance/scorecard/private.xlsx',b+'finance/cash.json',base+'wrapup/wrapup.html',
   ...['lucas','josh','jack','tim'].filter(id=>id!==person).map(id=>b+id+'/settings.json')]){assert.throws(()=>guard.assertRead(path),/permit/,person+': '+path);checks++;}
+ for(const area of ['construction','service']){
+  const doc=c.CCOpsTodo24.change({docs:{}},'398',{status:'done'},{email:p.email,actor:person,at:'2026-12-15T08:00:00Z',revision:'test-revision'});
+  assert.doesNotThrow(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:doc}));checks++;
+  assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:{...doc,finance:{private:true}}}));checks++;
+  assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:{...doc,actor:'tcm'}}));checks++;
+  assert.throws(()=>guard.assertRead(b+area+'/jobs-index.json',{method:'PUT',body:doc}));checks++;
+ }
  assert.throws(()=>guard.assertRead('/me/messages/m/send',{method:'POST'}),/Sending|Drafts only/);checks++;
  assert.doesNotThrow(()=>guard.assertRead('/me/messages/m/createReply',{method:'POST'}));checks++;
  assert.doesNotThrow(()=>guard.assertRead(b+person+'/settings.json',{method:'PUT'}));checks++;

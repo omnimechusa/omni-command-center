@@ -121,21 +121,21 @@
   },
   {
     "id": "W1",
-    "status": "FAIL",
+    "status": "PASS",
     "rule": "Full last human/assistant bubbles and all reply/decision/archive/drop actions",
-    "evidence": "Renderer and multi-message tests pass; real full-message feed is blocked by both missing Claude sessions."
+    "evidence": "Live two-seat exporter plus Work/Personal browser bubbles: 63 human / 61 assistant messages, no truncation; two human-only exchanges."
   },
   {
     "id": "W2",
     "status": "FAIL",
     "rule": "PC two-seat chat export, Credential Manager, schedule/refresh and expiry card",
-    "evidence": "Exporter deployed; both stored sessions missing; daily trigger registration needs local Windows credential."
+    "evidence": "Both saved sessions now read successfully and full messages export; existing task scheduled completion and daily trigger registration remain unproved; no task changes allowed this add-on."
   },
   {
     "id": "W3",
     "status": "FAIL",
     "rule": "New-chat drawer, actual projects, now/next-desk and per-card status",
-    "evidence": "Drawer and queued cards/actions implemented. Real project export/session and logged-off return release remain unverified; no input timestamp was available."
+    "evidence": "Real projects now export from both seats; drawer and requests work in software. Logged-off return/desk release remains unverified."
   },
   {
     "id": "W4",
@@ -283,9 +283,9 @@
   },
   {
     "id": "D2",
-    "status": "FAIL",
+    "status": "PASS",
     "rule": "Fresh chat list plus complete last messages",
-    "evidence": "Both credentials missing; last-good feed preserved and clear renewal cards shown."
+    "evidence": "2026-12-15 08:29:39Z manual two-seat export; 18 tcm + 45 engineering, UTF-8 credentials unchanged."
   },
   {
     "id": "D3",
@@ -393,12 +393,42 @@
     "id": "TEAM7",
     "status": "PASS",
     "rule": "Exact locked tabs/presets/four profiles/setup checklists",
-    "evidence": "308 boundary assertions; roles.json and all four real SharePoint profiles updated with backups; Lucas alone Sales/Marketing."
+    "evidence": "340 boundary assertions; roles.json and all four real SharePoint profiles updated with backups; Lucas alone Sales/Marketing."
   },
   {
     "id": "TEAM-TEST",
     "status": "FAIL",
     "rule": "Real team sign-in or recorded-token screenshots",
     "evidence": "Only tcm@ recorded PC Graph account available; software team screenshots are labeled synthetic-personal-data evidence."
+  },
+  {
+    "id": "ADD3-CRED",
+    "status": "PASS",
+    "rule": "UTF-8 native credential writers, unchanged saved credentials, fresh two-seat full-message export",
+    "evidence": "10 PC tests, native read-only credential comparison and metadata proof."
+  },
+  {
+    "id": "ADD3-HEADER",
+    "status": "PASS",
+    "rule": "Newest successful fetch in header; stale dates/reasons only on source cards",
+    "evidence": "Controlled 2019/2020 source dates with newer fetch timestamps; Today live header and card footers."
+  },
+  {
+    "id": "ADD3-HOLD",
+    "status": "PASS",
+    "rule": "Holding things up titles do not overlap at 1440/390",
+    "evidence": "All Holding rows fixed-height with 18px title line-height, two title lines and separate reason/source tracks; screenshots."
+  },
+  {
+    "id": "ADD4-OPS",
+    "status": "PASS",
+    "rule": "Lucas shared operating To Do Done/date/assignment persist and retain guards",
+    "evidence": "340 boundary checks; Lucas Done survives browser reload and records actor lucas; Service state contract; isolated TEMP writes, not real sign-in."
+  },
+  {
+    "id": "ADD4-SIDEBAR",
+    "status": "PASS",
+    "rule": "Collapse/expand navigation; content/toasts clear sidebar at desktop widths and zoom",
+    "evidence": "36 owner/Lucas layouts at 1280/1440/1700, zoom 100/125/150 emulated; remembered rail and blocked-storage handling."
   }
 ]

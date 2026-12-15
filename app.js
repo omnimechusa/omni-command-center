@@ -57,7 +57,7 @@ const store = {
   get(k, d) { const key=CCProfiles.cacheKey+'.'+k;if(CCStorage23.memory.has(key))return CCStorage23.memory.get(key);if(!CCStorage23.preference(k))return d;try{const v=localStorage.getItem('omni.'+k);return v==null?d:JSON.parse(v);}catch{return d;} },
   set(k, v) { CCStorage23.memory.set(CCProfiles.cacheKey+'.'+k,v);if(CCStorage23.preference(k))try{localStorage.setItem('omni.'+k,JSON.stringify(v));}catch(e){if(CCStorage23.isQuota(e))void CCStorage23.purgeOnce();} }
 };
-function toast(msg) { const d = document.createElement('div'); d.className = 'card good'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function toast(msg) { const d = document.createElement('div'); d.className = 'card good toast24'; d.textContent = msg; document.body.appendChild(d);window.CCSidebar24?.placeToasts(); setTimeout(() => d.remove(), 3500); }
 function sheet(html) { $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; window.CCPresentation?.present(); }
 $('#sheetclose').onclick = () => { $('#sheet').hidden = true; };
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').hidden = true; };
@@ -791,12 +791,13 @@ async function scopedToken(scopes, what) {
 }
 
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
+  const writeEpoch24=CCProfiles.epoch;
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST',body:opt?.body});
   if (DEMO) return {};
   const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
-  const tok = await scopedToken(requestedScopes, what); const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
+  const tok = await scopedToken(requestedScopes, what); CCProfiles.stable(writeEpoch24);const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
   if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
