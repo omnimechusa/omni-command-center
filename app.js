@@ -104,7 +104,7 @@ window.CCLogout23=async()=>{
   try{sessionStorage.clear();}catch{/* Optional storage. */}
   try{for(const key of Object.keys(localStorage))if(key.startsWith('omni.')||key.includes(clientId())||selected?.homeAccountId&&key.includes(selected.homeAccountId))localStorage.removeItem(key);}catch{/* Optional storage. */}
   try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Optional cache. */}
-  window.CCStorage23?.resetMemory();requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
+  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
  };
  await pca.logoutRedirect({account:selected,postLogoutRedirectUri:authRedirectUri()+'?signedout=1',onRedirectNavigate:url=>{void cleanup(url);return false;}});
 };
