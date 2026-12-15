@@ -1,6 +1,6 @@
 // Software acceptance of real team guards and shared files. Personal Graph rows
 // are synthetic; this test does not claim a team member authenticated here.
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const errors=[],results=[],writes=[],folders=new Set(),personal=new Map();
@@ -8,6 +8,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  async function io(request){
   const relative=request.relative||'';
   if(request.op==='write'&&relative.endsWith('/boards')){const body=typeof request.content==='string'?JSON.parse(request.content):request.content;if(body.folder){folders.add(relative+'/'+body.name);writes.push({folder:relative+'/'+body.name});return {id:'test-folder'};}}
+  if(request.op==='write'&&/\/boards\/(lucas|josh|jack|tim)(?:\/[^/]+)*$/.test(relative)){let b;try{b=typeof request.content==='string'?JSON.parse(request.content):request.content;}catch{}if(b?.folder){folders.add(relative+'/'+b.name);writes.push({folder:relative+'/'+b.name});return {id:'test-nested-folder'};}}
   if(request.op==='stat'&&folders.has(relative))return {id:relative,folder:{},eTag:'"test"'};
   if(/\/boards\/(lucas|josh|jack|tim)\//.test(relative)){
    if(request.op==='write'){personal.set(relative,request.content);writes.push({file:relative});return {};}
@@ -28,7 +29,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   return h.io('team24',request);
  }
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1440,height:900}});page.on('pageerror',e=>errors.push(e.message));
   await page.exposeFunction('__localIO',io);await page.addInitScript(h.bootstrap);await page.addInitScript(()=>window.__parityAutoExpand18=false);
   await page.context().route('**/*',r=>r.request().url().startsWith(origin)||/^(blob:|data:)/.test(r.request().url())?r.continue():r.abort());
   await page.goto(origin+'/app/?demo');await page.waitForFunction(()=>window.CCTeamConfigure24);
@@ -47,7 +48,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    await page.selectOption('#team-todo-list24','chosen-list');await page.waitForTimeout(200);
    const chosen=await page.evaluate(async()=>{delete mem['db.cc.settings'];return (await mainList())?.id;});assert.equal(chosen,'chosen-list',person+' persisted choice');
   }
-  assert.deepEqual(errors,[]);assert.equal(writes.filter(w=>w.folder).length,4);assert.equal(writes.filter(w=>w.file?.endsWith('/settings.json')).length,4);
+  assert.deepEqual(errors,[]);assert.equal(writes.filter(w=>w.folder&&/\/boards\/(lucas|josh|jack|tim)$/.test(w.folder)).length,4);assert.equal(writes.filter(w=>w.file?.endsWith('/settings.json')).length,4);
   await fs.writeFile(path.join(h.report,'team24-software.json'),JSON.stringify({kind:'software test; synthetic own Microsoft data, real shared files, NOT real sign-in',results,errors,writes},null,2));
   console.log('PASS team browser: '+results.length+' views across four actual policy profiles, exact navigation, own reply queue, field reports, native tool, persisted list choice and first-write folders; no errors/overflow.');
  }finally{await browser.close();h.server.close();}

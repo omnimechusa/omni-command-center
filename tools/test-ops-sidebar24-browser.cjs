@@ -1,6 +1,6 @@
 // Software acceptance: real policies/published operating items, synthetic Lucas
 // identity, isolated writes. Zoom uses CSS viewport / device scale emulation.
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const errors=[],layouts=[],state=new Map(),folders=new Set(),writes=[];
@@ -19,7 +19,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  }
  await new Promise(r=>h.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+h.server.address().port,browser=await chromium.launch();
  async function open(person,width=1440,zoom=1){
-  const page=await browser.newPage({viewport:{width:Math.round(width/zoom),height:Math.round(1000/zoom)},deviceScaleFactor:zoom});page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:Math.round(width/zoom),height:Math.round(1000/zoom)},deviceScaleFactor:zoom});page.on('pageerror',e=>errors.push(e.message));
   await page.exposeFunction('__localIO',io);await page.addInitScript(h.bootstrap);await page.addInitScript(()=>window.__parityAutoExpand18=false);
   await page.context().route('**/*',r=>r.request().url().startsWith(origin)||/^(blob:|data:)/.test(r.request().url())?r.continue():r.abort());
   await page.goto(origin+'/app/?demo');await page.waitForFunction(()=>window.CCSidebar24&&window.CCOperatingTodo24);

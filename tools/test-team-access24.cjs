@@ -37,6 +37,10 @@ for(const person of ['lucas','josh','jack','tim']){
  assert.doesNotThrow(()=>guard.assertRead(b+person+'/settings.json',{method:'PUT'}));checks++;
  const children='/drives/d/root:/'+b.slice(0,-1)+':/children';
  assert.doesNotThrow(()=>guard.assertRead(children,{method:'POST',body:{name:person,folder:{},'@microsoft.graph.conflictBehavior':'fail'}}));checks++;
+ const ownChildren='/drives/d/root:/'+b+person+':/children';
+ assert.doesNotThrow(()=>guard.assertRead(ownChildren,{method:'POST',body:{name:'tools',folder:{},'@microsoft.graph.conflictBehavior':'fail'}}));checks++;
+ for(const name of ['..','../cc','/cc']){assert.throws(()=>guard.assertRead(ownChildren,{method:'POST',body:{name,folder:{},'@microsoft.graph.conflictBehavior':'fail'}}));checks++;}
+ for(const file of ['pages','needs','agent']){assert.throws(()=>guard.assertRead(b+'jobsite/'+file+'.json'));checks++;}
  assert.throws(()=>guard.assertRead(children,{method:'POST',body:{name:'cc',folder:{},'@microsoft.graph.conflictBehavior':'fail'}}));checks++;
  for(const path of [b+'field/index.json',b+'finance/paymix.json',b+'cc/tools/pipe/view.js']){assert.throws(()=>guard.assertRead(path,{method:'PUT'}));checks++;}
  const projected=JSON.parse(guard.projectText('Accounting/Tom/JobBoard/publish/current/board-data.txt',JSON.stringify({jobs:[{id:1,bonus:999,pdf:{file:'private-copy.pdf'},nested:{teamScore:42,operating:'keep'}}],pool:{private:true},review:{private:true},service:{people:[{score:99,points:44}]}})));

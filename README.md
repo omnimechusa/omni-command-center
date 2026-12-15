@@ -1,3 +1,7 @@
+Round 25 v59 is based on main v58 (`b2e39d7`), retaining its stale saved-sub-tab fix. `version.json` is checked without HTTP caching on load/focus; the worker activates immediately, removes old caches and moves older app windows to the current shell. ?Updated to vNN? appears once. Only shell assets use Cache Storage. `npm run test:r25-browser` includes a real temporary installed Edge PWA (removed afterward) and local shared-data/role tests; it does not authenticate a teammate. See [REPORT-25.md](REPORT-25.md) for live acceptance limits and the exact catalog inventory.
+
+Team Command remains Today, Email, To Do, Calendar. Routes are checked before legacy aliases. First-use tool subfolders are created only inside the signed-in person's own board; QR publishing/PIN administration remains owner-only. The displayed tool count follows registered routes rather than retired catalog entries.
+
 # Omni Command Center (phone app)
 
 ## R24 / v57 current behavior and access lock

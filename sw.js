@@ -1,27 +1,29 @@
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v58';
+const SHELL = 'omni-cc-v59';
+const VERSION = 59;
 const FILES = [
-  'lib/ops-todo24.js?v=58','ops24.js?v=58','sidebar24.js?v=58',
-  'lib/command24.js?v=58','app24.js?v=58','team24.js?v=58','round24.css?v=58',
-  'lib/storage23.js?v=58','lib/auth23.js?v=58','app23.js?v=58','round23.css?v=58',
-  'shared21/boards/cc/tools/rebates/index.html.txt?v=58','shared21/boards/cc/tools/loadcalc/index.html.txt?v=58','shared21/boards/cc/tools/loadcalc/core.js.txt?v=58',
-  'lib/sales-restore22.js?v=58','lib/feeds22.js?v=58','lib/owner22.js?v=58','app22.js?v=58','round22.css?v=58',
-  'lib/operations21.js?v=58','app21c.js?v=58',
-  'lib/cadence21.js?v=58',
-  'lib/schedule21.js?v=58',
-  'lib/incentives21.js?v=58','lib/teams21.js?v=58',
-  'app21.js?v=58','round21.css?v=58','lib/layout21.js?v=58','lib/tool-shell21.js?v=58',
-  'app19.js?v=58',
-  'app18.js?v=58','round18.css?v=58','lib/profiles18.js?v=58','lib/maint.js?v=58',
-  'lib/native-tools.js?v=58', 'app17.js?v=58',
-  'lib/spend-core.js?v=58', 'spend.js?v=58',
-  'index.html', 'round11.css?v=58', 'styles.css?v=58', 'round6.css?v=58', 'round9.css?v=58', 'config.js?v=58',
-  'app.js?v=58', 'app2.js?v=58', 'app3.js?v=58', 'app4.js?v=58', 'app5.js?v=58', 'app7.js?v=58', 'app8.js?v=58', 'lib/lightbox.js?v=58',  'lib/tool-catalog.js?v=58', 'lib/signature.js?v=58', 'lib/presentation.js?v=58', 'lib/round9.js?v=58',
-  'lib/freshness.js?v=58', 'lib/leadtime.js?v=58', 'lib/badge-inventory.js?v=58', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=58', 'manifest.webmanifest?v=58', 'round10.css?v=58', 'app6.js?v=58', 'cc/lib/dash.js?v=58', 'cc/lib/ccv.js?v=58', 'lib/ccv-host.js?v=58',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=58')),
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=58'),
-  'icons/icon-maskable-512.png?v=58', 'icons/icon-32.png?v=58', 'icons/brand/omni-mark-hd.png',
+  'lib/update25.js?v=59','app25.js?v=59',
+  'lib/ops-todo24.js?v=59','ops24.js?v=59','sidebar24.js?v=59',
+  'lib/command24.js?v=59','app24.js?v=59','team24.js?v=59','round24.css?v=59',
+  'lib/storage23.js?v=59','lib/auth23.js?v=59','app23.js?v=59','round23.css?v=59',
+  'shared21/boards/cc/tools/rebates/index.html.txt?v=59','shared21/boards/cc/tools/loadcalc/index.html.txt?v=59','shared21/boards/cc/tools/loadcalc/core.js.txt?v=59',
+  'lib/sales-restore22.js?v=59','lib/feeds22.js?v=59','lib/owner22.js?v=59','app22.js?v=59','round22.css?v=59',
+  'lib/operations21.js?v=59','app21c.js?v=59',
+  'lib/cadence21.js?v=59',
+  'lib/schedule21.js?v=59',
+  'lib/incentives21.js?v=59','lib/teams21.js?v=59',
+  'app21.js?v=59','round21.css?v=59','lib/layout21.js?v=59','lib/tool-shell21.js?v=59',
+  'app19.js?v=59',
+  'app18.js?v=59','round18.css?v=59','lib/profiles18.js?v=59','lib/maint.js?v=59',
+  'lib/native-tools.js?v=59', 'app17.js?v=59',
+  'lib/spend-core.js?v=59', 'spend.js?v=59',
+  'index.html', 'round11.css?v=59', 'styles.css?v=59', 'round6.css?v=59', 'round9.css?v=59', 'config.js?v=59',
+  'app.js?v=59', 'app2.js?v=59', 'app3.js?v=59', 'app4.js?v=59', 'app5.js?v=59', 'app7.js?v=59', 'app8.js?v=59', 'lib/lightbox.js?v=59',  'lib/tool-catalog.js?v=59', 'lib/signature.js?v=59', 'lib/presentation.js?v=59', 'lib/round9.js?v=59',
+  'lib/freshness.js?v=59', 'lib/leadtime.js?v=59', 'lib/badge-inventory.js?v=59', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=59', 'manifest.webmanifest?v=59', 'round10.css?v=59', 'app6.js?v=59', 'cc/lib/dash.js?v=59', 'cc/lib/ccv.js?v=59', 'lib/ccv-host.js?v=59',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=59')),
+  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=59'),
+  'icons/icon-maskable-512.png?v=59', 'icons/icon-32.png?v=59', 'icons/brand/omni-mark-hd.png',
   ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
@@ -46,7 +48,37 @@ async function optionalPut(key,response){
   }
 }
 self.addEventListener('activate', event => {
-  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();})());
+  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();await upgradeClients();})());
+});
+function clientBuild(client){return new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(0);},800);channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(Number(event.data?.version)||0);};try{client.postMessage({type:'OMNI_BUILD_QUERY'},[channel.port2]);}catch{clearTimeout(timer);resolve(0);}});}
+async function upgradeClients(only){
+  if(!self.clients.matchAll)return;
+  for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
+    if(only&&client.id!==only)continue;
+    const url=new URL(client.url),scope=new URL(self.registration.scope);
+    if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname)||!/(?:\/|\/index\.html)$/.test(url.pathname)||url.searchParams.has('code')||url.searchParams.has('state')||/\b(?:code|id_token|access_token)=/.test(url.hash))continue;
+    if(await clientBuild(client)>=VERSION)continue;
+    if(url.searchParams.get('ccUpdated')===String(VERSION))continue;
+    url.searchParams.set('v',String(VERSION));url.searchParams.set('ccUpdated',String(VERSION));
+    // Do not await navigation inside activate: its fetch waits for activation
+    // to finish. Waiting here deadlocks an installed app on its next load.
+    try{void client.navigate(url.href).catch(()=>{});}catch{/* Closed tab. */}
+  }
+}
+let checkingVersion=null;
+function checkVersion(clientId){
+  if(checkingVersion)return checkingVersion;
+  checkingVersion=(async()=>{try{
+    const url=new URL('version.json',self.registration.scope);url.searchParams.set('check',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store'});if(!response.ok)return;const latest=await response.json();
+    if(!Number.isInteger(latest.version))return;
+    if(latest.version>VERSION){await self.registration.update();self.registration.waiting?.postMessage({type:'SKIP_WAITING'});}
+    else if(latest.version===VERSION&&clientId)await upgradeClients(clientId);
+  }catch{/* Keep the last good shell offline. */}})().finally(()=>checkingVersion=null);return checkingVersion;
+}
+self.addEventListener('message',event=>{
+  if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting());
+  if(event.data?.type==='CHECK_VERSION')event.waitUntil(checkVersion(event.source?.id));
 });
 self.addEventListener('fetch', event => {
   const {request} = event;
@@ -54,14 +86,17 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const base = new URL(self.registration.scope);
   if (url.origin !== base.origin) return;
+  if(url.pathname===new URL('version.json',base).pathname){event.respondWith(fetch(request,{cache:'no-store'}));return;}
   const navigation = request.mode === 'navigate' && [base.pathname, new URL(entry).pathname].includes(url.pathname);
   if (!navigation && !shellUrls.has(url.href)) return;
+  if(navigation&&event.waitUntil)event.waitUntil(checkVersion());
   event.respondWith((async () => {
     const key = navigation ? entry : request;
     let saved;try{saved=await (await caches.open(SHELL)).match(key);}catch{/* Network remains available when disk is full. */}
     if (!navigation) return saved || fetch(request);
     try {
-      const result = await fetch(request, {cache:'no-store'});
+      const freshURL=new URL(request.url);freshURL.searchParams.set('v',String(VERSION));freshURL.searchParams.set('ccShell',String(Date.now()));
+      const result = await fetch(freshURL,{cache:'no-store',credentials:'same-origin'});
       if (result.ok) return result;
     } catch (_) { /* Use this version's shell during an offline launch. */ }
     return saved || Response.error();
