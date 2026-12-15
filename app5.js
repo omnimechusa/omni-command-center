@@ -236,7 +236,7 @@ VD.tools = async id => {
   if (!tool) return '';
   const href = tool.ext || tool.full;
   const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
-  return '<div class="kpis">' + kpi(toolCatalog.length, 'Bidding tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
+  return '<div class="kpis">' + kpi((DYN.tools?.()||[]).length, 'Tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
     (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>` : '');
 };
 W.tools = () => mountNative17(sub());

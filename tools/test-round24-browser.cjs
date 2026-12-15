@@ -1,6 +1,6 @@
 // Software test using live synced files plus a bounded, read-only Graph export.
 // This deliberately does not claim installed-app/MSAL sign-in acceptance.
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-24';process.env.CC_LIVE_SYNC='1';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const mail=JSON.parse(await fs.readFile(path.join(h.report,'mail-private24.json'),'utf8'));
@@ -24,7 +24,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  }
  try{
   for(const width of [1440,390]){
-   const page=await browser.newPage({viewport:{width,height:width===390?844:900}});page.on('pageerror',e=>errors.push(e.message));
+   const page=await browser.newPage({serviceWorkers:'block',viewport:{width,height:width===390?844:900}});page.on('pageerror',e=>errors.push(e.message));
    await page.exposeFunction('__localIO',io);await page.addInitScript(h.bootstrap);await page.addInitScript(()=>window.__parityAutoExpand18=false);
    await page.context().route('**/*',r=>r.request().url().startsWith(origin)||/^(blob:|data:)/.test(r.request().url())?r.continue():r.abort());
    await page.goto(origin+'/app/?demo');await page.waitForFunction(()=>window.CCCommand24&&typeof X.idea24==='function');

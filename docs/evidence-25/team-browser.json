@@ -1,0 +1,1515 @@
+{
+  "kind": "Real synced operating sources; personal Microsoft rows and account are synthetic. NOT live team-token acceptance.",
+  "navigation": [
+    {
+      "person": "lucas",
+      "nav": [
+        "command",
+        "construction",
+        "service",
+        "sales",
+        "finance",
+        "marketing",
+        "tools",
+        "permits",
+        "hr"
+      ],
+      "profileTabs": [
+        "command",
+        "construction",
+        "finance",
+        "hr",
+        "marketing",
+        "permits",
+        "sales",
+        "service",
+        "tools"
+      ],
+      "seen": [
+        {
+          "tab": "command",
+          "subs": [
+            "today",
+            "email",
+            "todo",
+            "calendar"
+          ]
+        },
+        {
+          "tab": "construction",
+          "subs": [
+            "act",
+            "week",
+            "todo",
+            "kpis",
+            "field",
+            "visits",
+            "checkins",
+            "leadtime",
+            "metrics",
+            "timecards",
+            "reports"
+          ]
+        },
+        {
+          "tab": "service",
+          "subs": [
+            "act",
+            "dispatch",
+            "jobs",
+            "agreements",
+            "materials",
+            "quotes",
+            "callbacks",
+            "metrics",
+            "timecards",
+            "leadtime"
+          ]
+        },
+        {
+          "tab": "sales",
+          "subs": [
+            "act",
+            "due",
+            "mightbid",
+            "followups",
+            "submitted",
+            "hold",
+            "jobs"
+          ]
+        },
+        {
+          "tab": "finance",
+          "subs": [
+            "score",
+            "paymix"
+          ]
+        },
+        {
+          "tab": "marketing",
+          "subs": [
+            "act",
+            "content",
+            "site",
+            "reviews",
+            "ideas",
+            "systems",
+            "leads"
+          ]
+        },
+        {
+          "tab": "tools",
+          "subs": [
+            "hpwh",
+            "pipe",
+            "plumb",
+            "duct",
+            "elec",
+            "credits",
+            "heatwise",
+            "codes",
+            "rebates",
+            "qr",
+            "loadcalc",
+            "permits"
+          ]
+        },
+        {
+          "tab": "permits",
+          "subs": [
+            "permits",
+            "insp",
+            "review",
+            "portals"
+          ]
+        },
+        {
+          "tab": "hr",
+          "subs": [
+            "uniforms"
+          ]
+        }
+      ],
+      "boxes": [
+        {
+          "title": "On my plate",
+          "routes": [
+            [
+              "command",
+              "todo"
+            ],
+            [
+              "command",
+              "todo"
+            ]
+          ]
+        },
+        {
+          "title": "Email",
+          "routes": [
+            [
+              "command",
+              "email"
+            ]
+          ]
+        },
+        {
+          "title": "Calendar",
+          "routes": [
+            [
+              "command",
+              "calendar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "person": "josh",
+      "nav": [
+        "command",
+        "construction",
+        "service",
+        "finance",
+        "tools",
+        "permits",
+        "hr"
+      ],
+      "profileTabs": [
+        "command",
+        "construction",
+        "finance",
+        "hr",
+        "permits",
+        "service",
+        "tools"
+      ],
+      "seen": [
+        {
+          "tab": "command",
+          "subs": [
+            "today",
+            "email",
+            "todo",
+            "calendar"
+          ]
+        },
+        {
+          "tab": "construction",
+          "subs": [
+            "act",
+            "week",
+            "todo",
+            "kpis",
+            "field",
+            "visits",
+            "checkins",
+            "leadtime",
+            "metrics",
+            "timecards",
+            "reports"
+          ]
+        },
+        {
+          "tab": "service",
+          "subs": [
+            "act",
+            "dispatch",
+            "jobs",
+            "agreements",
+            "materials",
+            "quotes",
+            "callbacks",
+            "metrics",
+            "timecards",
+            "leadtime"
+          ]
+        },
+        {
+          "tab": "finance",
+          "subs": [
+            "score",
+            "paymix"
+          ]
+        },
+        {
+          "tab": "tools",
+          "subs": [
+            "hpwh",
+            "pipe",
+            "plumb",
+            "duct",
+            "elec",
+            "credits",
+            "heatwise",
+            "codes",
+            "rebates",
+            "qr",
+            "loadcalc",
+            "permits"
+          ]
+        },
+        {
+          "tab": "permits",
+          "subs": [
+            "permits",
+            "insp",
+            "review",
+            "portals"
+          ]
+        },
+        {
+          "tab": "hr",
+          "subs": [
+            "uniforms"
+          ]
+        }
+      ],
+      "boxes": [
+        {
+          "title": "On my plate",
+          "routes": [
+            [
+              "command",
+              "todo"
+            ],
+            [
+              "command",
+              "todo"
+            ]
+          ]
+        },
+        {
+          "title": "Email",
+          "routes": [
+            [
+              "command",
+              "email"
+            ]
+          ]
+        },
+        {
+          "title": "Calendar",
+          "routes": [
+            [
+              "command",
+              "calendar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "person": "jack",
+      "nav": [
+        "command",
+        "construction",
+        "service",
+        "finance",
+        "tools",
+        "permits",
+        "hr"
+      ],
+      "profileTabs": [
+        "command",
+        "construction",
+        "finance",
+        "hr",
+        "permits",
+        "service",
+        "tools"
+      ],
+      "seen": [
+        {
+          "tab": "command",
+          "subs": [
+            "today",
+            "email",
+            "todo",
+            "calendar"
+          ]
+        },
+        {
+          "tab": "construction",
+          "subs": [
+            "act",
+            "week",
+            "todo",
+            "kpis",
+            "field",
+            "visits",
+            "checkins",
+            "leadtime",
+            "metrics",
+            "timecards",
+            "reports"
+          ]
+        },
+        {
+          "tab": "service",
+          "subs": [
+            "act",
+            "dispatch",
+            "jobs",
+            "agreements",
+            "materials",
+            "quotes",
+            "callbacks",
+            "metrics",
+            "timecards",
+            "leadtime"
+          ]
+        },
+        {
+          "tab": "finance",
+          "subs": [
+            "score",
+            "paymix"
+          ]
+        },
+        {
+          "tab": "tools",
+          "subs": [
+            "hpwh",
+            "pipe",
+            "plumb",
+            "duct",
+            "elec",
+            "credits",
+            "heatwise",
+            "codes",
+            "rebates",
+            "qr",
+            "loadcalc",
+            "permits"
+          ]
+        },
+        {
+          "tab": "permits",
+          "subs": [
+            "permits",
+            "insp",
+            "review",
+            "portals"
+          ]
+        },
+        {
+          "tab": "hr",
+          "subs": [
+            "uniforms"
+          ]
+        }
+      ],
+      "boxes": [
+        {
+          "title": "On my plate",
+          "routes": [
+            [
+              "command",
+              "todo"
+            ],
+            [
+              "command",
+              "todo"
+            ]
+          ]
+        },
+        {
+          "title": "Email",
+          "routes": [
+            [
+              "command",
+              "email"
+            ]
+          ]
+        },
+        {
+          "title": "Calendar",
+          "routes": [
+            [
+              "command",
+              "calendar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "person": "tim",
+      "nav": [
+        "command",
+        "construction",
+        "service",
+        "finance",
+        "tools",
+        "permits",
+        "hr"
+      ],
+      "profileTabs": [
+        "command",
+        "construction",
+        "finance",
+        "hr",
+        "permits",
+        "service",
+        "tools"
+      ],
+      "seen": [
+        {
+          "tab": "command",
+          "subs": [
+            "today",
+            "email",
+            "todo",
+            "calendar"
+          ]
+        },
+        {
+          "tab": "construction",
+          "subs": [
+            "act",
+            "week",
+            "todo",
+            "kpis",
+            "field",
+            "visits",
+            "checkins",
+            "leadtime",
+            "metrics",
+            "timecards",
+            "reports"
+          ]
+        },
+        {
+          "tab": "service",
+          "subs": [
+            "act",
+            "dispatch",
+            "jobs",
+            "agreements",
+            "materials",
+            "quotes",
+            "callbacks",
+            "metrics",
+            "timecards",
+            "leadtime"
+          ]
+        },
+        {
+          "tab": "finance",
+          "subs": [
+            "score",
+            "paymix"
+          ]
+        },
+        {
+          "tab": "tools",
+          "subs": [
+            "hpwh",
+            "pipe",
+            "plumb",
+            "duct",
+            "elec",
+            "credits",
+            "heatwise",
+            "codes",
+            "rebates",
+            "qr",
+            "loadcalc",
+            "permits"
+          ]
+        },
+        {
+          "tab": "permits",
+          "subs": [
+            "permits",
+            "insp",
+            "review",
+            "portals"
+          ]
+        },
+        {
+          "tab": "hr",
+          "subs": [
+            "uniforms"
+          ]
+        }
+      ],
+      "boxes": [
+        {
+          "title": "On my plate",
+          "routes": [
+            [
+              "command",
+              "todo"
+            ],
+            [
+              "command",
+              "todo"
+            ]
+          ]
+        },
+        {
+          "title": "Email",
+          "routes": [
+            [
+              "command",
+              "email"
+            ]
+          ]
+        },
+        {
+          "title": "Calendar",
+          "routes": [
+            [
+              "command",
+              "calendar"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "id": "hpwh",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/hpwh",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "pipe",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/pipe",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "plumb",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/plumb",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "duct",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/duct",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "elec",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/elec",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "credits",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/credits",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "heatwise",
+      "registered": true,
+      "native": false,
+      "external": true,
+      "actualRoute": "tools/heatwise",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "codes",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/codes",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "rebates",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/rebates",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "qr",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/qr",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "loadcalc",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "tools/loadcalc",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "permits",
+      "registered": true,
+      "native": true,
+      "external": false,
+      "actualRoute": "permits/portals",
+      "status": "PASS shared-source software render"
+    },
+    {
+      "id": "proposal",
+      "registered": false,
+      "status": "NOT AVAILABLE: retired by R21; no native tool sources in current publish",
+      "page": "runtime"
+    },
+    {
+      "id": "catalog",
+      "registered": false,
+      "status": "NOT AVAILABLE: retired by R21; no native tool sources in current publish"
+    },
+    {
+      "id": "quotes",
+      "registered": false,
+      "status": "NOT AVAILABLE: retired by R21; no native tool sources in current publish"
+    }
+  ],
+  "results": [
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "josh",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "jack",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "tim",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/email",
+      "tab": "command",
+      "sub": "email",
+      "length": 464,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/todo",
+      "tab": "command",
+      "sub": "todo",
+      "length": 100,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/field",
+      "tab": "construction",
+      "sub": "field",
+      "length": 36600,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 18,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/agreements",
+      "tab": "service",
+      "sub": "agreements",
+      "length": 25458,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 66,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/materials",
+      "tab": "service",
+      "sub": "materials",
+      "length": 60694,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 73,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/metrics",
+      "tab": "service",
+      "sub": "metrics",
+      "length": 2196,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/kpis",
+      "tab": "construction",
+      "sub": "kpis",
+      "length": 39385,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 156,
+      "nativeText": 11307
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/quotes",
+      "tab": "service",
+      "sub": "quotes",
+      "length": 3740,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/portals",
+      "tab": "permits",
+      "sub": "portals",
+      "length": 12918,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 16,
+      "nativeText": 67130
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/hpwh",
+      "tab": "tools",
+      "sub": "hpwh",
+      "length": 84,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 35221
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/pipe",
+      "tab": "tools",
+      "sub": "pipe",
+      "length": 129,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 4632
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/plumb",
+      "tab": "tools",
+      "sub": "plumb",
+      "length": 46,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 55119
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/duct",
+      "tab": "tools",
+      "sub": "duct",
+      "length": 42,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 89939
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/elec",
+      "tab": "tools",
+      "sub": "elec",
+      "length": 48,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 51738
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/credits",
+      "tab": "tools",
+      "sub": "credits",
+      "length": 45,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 6634
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/heatwise",
+      "tab": "tools",
+      "sub": "heatwise",
+      "length": 80,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/codes",
+      "tab": "tools",
+      "sub": "codes",
+      "length": 106,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 35221
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/rebates",
+      "tab": "tools",
+      "sub": "rebates",
+      "length": 46,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 398
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/qr",
+      "tab": "tools",
+      "sub": "qr",
+      "length": 66,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 2572
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/loadcalc",
+      "tab": "tools",
+      "sub": "loadcalc",
+      "length": 33,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 1003
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/permits",
+      "tab": "permits",
+      "sub": "portals",
+      "length": 12918,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 16,
+      "nativeText": 67130
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 33947,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/construction",
+      "tab": "bonus",
+      "sub": "construction",
+      "length": 7832,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 5,
+      "nativeText": 99432
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/service",
+      "tab": "bonus",
+      "sub": "service",
+      "length": 2761,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 5,
+      "nativeText": 49459
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/review",
+      "tab": "construction",
+      "sub": "review",
+      "length": 0,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 100457
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/review",
+      "tab": "service",
+      "sub": "review",
+      "length": 0,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 51011
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/email",
+      "tab": "command",
+      "sub": "email",
+      "length": 464,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/todo",
+      "tab": "command",
+      "sub": "todo",
+      "length": 100,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/field",
+      "tab": "construction",
+      "sub": "field",
+      "length": 36600,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 18,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/agreements",
+      "tab": "service",
+      "sub": "agreements",
+      "length": 25458,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 66,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/materials",
+      "tab": "service",
+      "sub": "materials",
+      "length": 60694,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 73,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/metrics",
+      "tab": "service",
+      "sub": "metrics",
+      "length": 2196,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/kpis",
+      "tab": "construction",
+      "sub": "kpis",
+      "length": 39385,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 156,
+      "nativeText": 11307
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/quotes",
+      "tab": "service",
+      "sub": "quotes",
+      "length": 3740,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/portals",
+      "tab": "permits",
+      "sub": "portals",
+      "length": 12918,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 16,
+      "nativeText": 67130
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 33947,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/construction",
+      "tab": "bonus",
+      "sub": "construction",
+      "length": 7832,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 5,
+      "nativeText": 99432
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/service",
+      "tab": "bonus",
+      "sub": "service",
+      "length": 2761,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 5,
+      "nativeText": 49459
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/review",
+      "tab": "construction",
+      "sub": "review",
+      "length": 0,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 100457
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/review",
+      "tab": "service",
+      "sub": "review",
+      "length": 0,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 0,
+      "nativeText": 51011
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/today",
+      "tab": "command",
+      "sub": "today",
+      "length": 139,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 1,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/email",
+      "tab": "command",
+      "sub": "email",
+      "length": 464,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/todo",
+      "tab": "command",
+      "sub": "todo",
+      "length": 100,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/field",
+      "tab": "construction",
+      "sub": "field",
+      "length": 36600,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 18,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/agreements",
+      "tab": "service",
+      "sub": "agreements",
+      "length": 25458,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 66,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/materials",
+      "tab": "service",
+      "sub": "materials",
+      "length": 60694,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 73,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/metrics",
+      "tab": "service",
+      "sub": "metrics",
+      "length": 2196,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/kpis",
+      "tab": "construction",
+      "sub": "kpis",
+      "length": 39385,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 156,
+      "nativeText": 11307
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/quotes",
+      "tab": "service",
+      "sub": "quotes",
+      "length": 3740,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 2,
+      "nativeText": 0
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/portals",
+      "tab": "permits",
+      "sub": "portals",
+      "length": 12918,
+      "denied": false,
+      "writerPlaceholder": false,
+      "error": null,
+      "toolError": "",
+      "overflow": false,
+      "cards": 16,
+      "nativeText": 67130
+    }
+  ],
+  "errors": []
+}

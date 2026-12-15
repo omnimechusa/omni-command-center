@@ -1,0 +1,63 @@
+{
+  "asOf": "2026-12-15T16:38:34.516278+00:00",
+  "feeds": [
+    {
+      "file": "boards/maint/agreements.json",
+      "rows": 29,
+      "asOf": "2026-12-15T02:55:31+00:00",
+      "modifiedAt": "2026-12-15T02:55:31.140026+00:00",
+      "writer": "C:/OmniAgent/maint/pull.py",
+      "task": "Omni Maintenance Pull",
+      "exists": true
+    },
+    {
+      "file": "boards/maint/trips.json",
+      "rows": 211,
+      "asOf": "2026-12-15T02:55:31+00:00",
+      "modifiedAt": "2026-12-15T02:55:31.139028+00:00",
+      "writer": "C:/OmniAgent/maint/pull.py",
+      "task": "Omni Maintenance Pull",
+      "exists": true
+    },
+    {
+      "file": "boards/maint/parts.json",
+      "rows": 27,
+      "asOf": "2026-12-10T07:34:49+00:00",
+      "modifiedAt": "2026-12-10T07:34:54+00:00",
+      "writer": "Legacy parts publication; not written by current maint/pull.py",
+      "task": "No current PC writer found; retained last-good legacy parts snapshot",
+      "exists": true
+    },
+    {
+      "file": "boards/maint/quotes.json",
+      "rows": 2,
+      "asOf": "2026-12-15T02:55:31+00:00",
+      "modifiedAt": "2026-12-15T02:55:34.053847+00:00",
+      "writer": "C:/OmniAgent/maint/pull.py",
+      "task": "Omni Maintenance Pull",
+      "exists": true
+    },
+    {
+      "file": "boards/metrics/team-departments.json",
+      "rows": 4,
+      "asOf": "2026-12-14T23:15:11.819261Z",
+      "modifiedAt": "2026-12-14T23:20:03.276395+00:00",
+      "writer": "C:/OmniAgent/maint/board_views.py",
+      "task": "Omni Maintenance Pull; Scorecard upstream",
+      "exists": true
+    }
+  ],
+  "ownerJobBoard": {
+    "file": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+    "jobs": 78,
+    "sourceDate": "2026-12-07"
+  },
+  "latestPublication": {
+    "date": "2026-12-14",
+    "ok": false,
+    "error": "BuildOps is signed out in the runner profile: run \"py runner.py --login\" and sign in once.",
+    "writer": "Omni Job Board weekly / OmniJobBoard/runner.py"
+  },
+  "scheduleMetadataExists": false,
+  "changes": "None: audit only; existing data and business-source dates preserved"
+}

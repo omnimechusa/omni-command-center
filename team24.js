@@ -102,7 +102,7 @@
  X.idea18=async()=>{if(!team())return oldIdea();const text=prompt('New idea');if(!text?.trim())return;await dbUpdate('cc','parking','idea-'+crypto.randomUUID(),{title:text.split('\n')[0],text,kind:store.get('parkingKind18','business'),lane:'idea',createdAt:new Date().toISOString(),by:CCProfiles.email});render();};
  window.CCTeamConfigure24=()=>{
   if(!team())return;
-  TABS.command=[['today','Today'],['email','Email'],['work','Work'],['todo','To Do'],['calendar','Calendar'],['parking','Parking lot']];
+  TABS.command=[['today','Today'],['email','Email'],['todo','To Do'],['calendar','Calendar']];
   for(const area of ['construction','service']){
    TABS[area]=TABS[area].filter(([k])=>k!=='review');
    if(!TABS[area].some(([k])=>k==='leadtime'))TABS[area].push(['leadtime','Lead Times']);

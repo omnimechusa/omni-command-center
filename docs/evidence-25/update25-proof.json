@@ -1,0 +1,20 @@
+{
+  "kind": "actual temporary Edge PWA, real v58 SW \u00e2\u2020\u2019 v59, normal load then focus; no manual cache clear",
+  "standalone": true,
+  "notice": "Updated to v59",
+  "caches": [
+    "omni-cc-v59"
+  ],
+  "version": 59,
+  "cachesBefore": [
+    "omni-cc-v58"
+  ],
+  "noticeOnce": true,
+  "focusCheck": true,
+  "focusOnlyUpgrade": {
+    "from": 59,
+    "to": 60,
+    "fixtureOnly": true
+  },
+  "noDataCached": true
+}

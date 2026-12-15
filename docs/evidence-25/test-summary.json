@@ -1,0 +1,17 @@
+{
+  "version": 59,
+  "base": "b2e39d7 (main v58)",
+  "npm": "PASS Windows",
+  "profileGuardAssertions": 368,
+  "routeAssertions25": 206,
+  "pcUnitTests": 10,
+  "r25Views": 55,
+  "ownerRegressionViews": 23,
+  "teamRegressionViews": 40,
+  "opsSidebarLayouts": 36,
+  "numericComparisons": 18,
+  "actualLocalPWA": "PASS v58 ? v59 on normal installed-app load; synthetic next version on focus alone; temporary Edge app, not a Microsoft sign-in",
+  "liveLucas": "NOT PERFORMED: no recorded team token or supported real Microsoft sign-in control",
+  "liveOwnerFilesToken": "NOT PERFORMED: recorded PC token has no valid access token and is a separate Mail/Calendar registration; credentials untouched",
+  "liveProfiles": "Unchanged: four Command arrays remain today/email/todo/calendar"
+}

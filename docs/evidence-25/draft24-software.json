@@ -1,0 +1,8 @@
+{
+  "kind": "actual browser two-tap handler; request/receipt in isolated TEMP overlay, NOT a live mailbox write",
+  "firstTapWrote": false,
+  "secondTapDraftRequest": true,
+  "replyAll": true,
+  "signature": true,
+  "sends": 0
+}

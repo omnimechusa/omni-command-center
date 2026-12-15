@@ -1,0 +1,184 @@
+{
+  "results": [
+    {
+      "tool": "duct",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "duct",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "elec",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "elec",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "plumb",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "plumb",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "pipe",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 2,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "pipe",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 2,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "credits",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "credits",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "hpwh",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "hpwh",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "qr",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "qr",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "rebates",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "rebates",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "loadcalc",
+      "width": 390,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    },
+    {
+      "tool": "loadcalc",
+      "width": 1440,
+      "same": true,
+      "inputSame": true,
+      "overflow": false,
+      "savedCount": 0,
+      "savedSame": true,
+      "errors": []
+    }
+  ]
+}
