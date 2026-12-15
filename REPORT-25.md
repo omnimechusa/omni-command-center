@@ -1,6 +1,6 @@
 # Round 25 ? v59 candidate
 
-Branch `round25`, rebased on **main `b2e39d7` (v58, PR #33)** after Tom's add-on. The v58 `app18.js` saved-sub-tab fix is unchanged. Built on **DESKTOP-8GPDPU7**, December 15, 2026 PT. This is a PR candidate, not merged or deployed to main. PR link will be recorded after creation.
+Branch `round25`, rebased on **main `b2e39d7` (v58, PR #33)** after Tom's add-on. The v58 `app18.js` saved-sub-tab fix is unchanged. Built on **DESKTOP-8GPDPU7**, December 15, 2026 PT. This is a PR candidate, not merged or deployed to main. Draft PR [#34](https://github.com/omnimechusa/omni-command-center/pull/34), into main; not merged.
 
 **Local tests pass. Live Microsoft acceptance is incomplete.** The installed-mode update proof uses a real, temporary, anonymous Edge PWA with a simplified shell and the real v58 service worker. Board screenshots use the real synced operating files with explicitly synthetic account/personal Graph rows, except the separately labeled owner regression uses a bounded read-only tcm@ mailbox export. None is mislabeled as a live Lucas token session.
 
