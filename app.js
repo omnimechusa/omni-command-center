@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
+const SCOPES = ['User.Read', 'Mail.ReadWrite', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.ReadWrite.All', 'Files.Read.All', 'Sites.Read.All', 'offline_access'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -40,18 +40,23 @@ const kpi = (v, l, cls = '') => {
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
 const err = e => window.CCError24 ? window.CCError24(e) : `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
+const failureKeys27=new Set(),sourceBackoff27=new Map(),sourceInflight27=new Map();
 const requestFailures23=[];window.CCRequestFailures23=requestFailures23;
 function sourceName23(path){return /\/calendar|\/events/.test(path)?'Calendar':/\/messages|\/mailFolders/.test(path)?'Email':/assistant\/todo-snapshot/.test(decodeURIComponent(path))?'To Do snapshot':/boards\/people\/[^/]+\.json/.test(decodeURIComponent(path))?'Board profile':'SharePoint feed';}
 function requestFailure23(method,path,status,cause,alreadyLogged=false){
  const url=path.startsWith('http')?path:GRAPH+path,record={at:new Date().toISOString(),method,path:url,status,account:account?.username||CCProfiles.email,source:sourceName23(path)};
- if(!alreadyLogged){requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
+ const failureKey=[record.account,method,url,status].join('|');
+ if(!alreadyLogged&&!failureKeys27.has(failureKey)){failureKeys27.add(failureKey);requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
  return Object.assign(CCOwner22.mailError(path,status,'Microsoft 365: '+status+' '+String(cause||'')),{status,requestPath:url,requestMethod:method,sourceName:record.source});
 }
 const fetchBefore23=window.fetch.bind(window);
 window.fetch=async function(input,options={}){
  const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
- try{const result=await fetchBefore23(input,options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
+ const controller27=tracked&&!options.signal&&!input?.signal?new AbortController():null;
+ const deadline27=controller27?setTimeout(()=>controller27.abort(),30000):null;
+ try{const result=await fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
  catch(error){if(tracked){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,0,error?.message);error.__ccFailureLogged23=true;}throw error;}
+ finally{if(deadline27)clearTimeout(deadline27);}
 };
 const store = {
   get(k, d) { const key=CCProfiles.cacheKey+'.'+k;if(CCStorage23.memory.has(key))return CCStorage23.memory.get(key);if(!CCStorage23.preference(k))return d;try{const v=localStorage.getItem('omni.'+k);return v==null?d:JSON.parse(v);}catch{return d;} },
@@ -89,7 +94,7 @@ window.CCSignIn = async function () {
   try {
     // Only an explicit retry clears an unfinished interaction for this app.
     if (authFailure?.errorCode === 'interaction_in_progress') await pca.clearCache();
-    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri(),prompt:'select_account'});
+    await pca.loginRedirect({scopes: ['User.Read','offline_access'], redirectUri: authRedirectUri(),prompt:'select_account'});
   } catch (error) {
     authFailure = error;
     signInScreen(error);
@@ -104,7 +109,7 @@ window.CCLogout23=async()=>{
   try{sessionStorage.clear();}catch{/* Optional storage. */}
   try{for(const key of Object.keys(localStorage))if(key.startsWith('omni.')||key.includes(clientId())||selected?.homeAccountId&&key.includes(selected.homeAccountId))localStorage.removeItem(key);}catch{/* Optional storage. */}
   try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Optional cache. */}
-  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
+  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;failureKeys27.clear();sourceBackoff27.clear();sourceInflight27.clear();Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
  };
  await pca.logoutRedirect({account:selected,postLogoutRedirectUri:authRedirectUri()+'?signedout=1',onRedirectNavigate:url=>{void cleanup(url);return false;}});
 };
@@ -142,7 +147,14 @@ async function initAuth() {
   return true;
 }
 function teamSeat26(){return CCProfiles.profile?!CCProfiles.owner():typeof CCTeams21!=='undefined'&&Object.values(CCTeams21.people).some(p=>p.email===String(account?.username||'').toLowerCase());}
-function tokenScopes23(base=SCOPES,shared=false,path=''){if(teamSeat26()&&base===SCOPES)return CCAuth23.teamReadScopes(path);return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+function tokenScopes23(base=SCOPES,shared=false,path=''){
+ if(base===SCOPES){if(teamSeat26()||(typeof CCTeams21!=='undefined'&&!CCTeams21.ownerProfile(account?.username||''))){const needed=CCAuth23.teamReadScopes(path).filter(s=>s!=='User.Read');return needed.length?needed:['User.Read'];}return CCAuth23.ownerReadScopes(path,CCOwner22.backup());}
+ if(shared&&CCOwner22.backup()){
+  if(/\/(?:messages|mailFolders|drafts)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Mail.ReadWrite'?'Mail.ReadWrite.Shared':s))];
+  if(/\/(?:calendar|calendarView|calendars|events)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Calendars.Read'?'Calendars.Read.Shared':s))];
+ }
+ return [...base];
+}
 let quotaMemoryAuth23=null;
 window.CCQuotaToken23=async requested=>{
  if(!quotaMemoryAuth23)quotaMemoryAuth23=(async()=>{await CCStorage23.purgeOnce();const next=new window.msal.PublicClientApplication({auth:{clientId:clientId(),authority:'https://login.microsoftonline.com/'+C.tenant,redirectUri:authRedirectUri()},cache:{cacheLocation:'memoryStorage',temporaryCacheLocation:'sessionStorage'}});await next.initialize();next.setActiveAccount(account);pca=next;return next;})();
@@ -159,9 +171,10 @@ async function g(path, opt = {}) {
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt);
   const identity=CCProfiles.epoch;
-  CCProfiles.assertRead(path,opt);
+  try{CCProfiles.assertRead(path,opt);}catch(error){Object.assign(error,{requestPath:path.startsWith('http')?path:GRAPH+path,requestMethod:opt.method||'GET',sourceName:sourceName23(path)});throw error;}
   if (DEMO) return window.MOCK.graph(path, opt);
-  const h = Object.assign({Authorization: 'Bearer ' + await token(path)}, opt.headers || {});
+  let accessToken27;try{accessToken27=await token(path);}catch(error){Object.assign(error,{requestPath:path.startsWith('http')?path:GRAPH+path,requestMethod:opt.method||'GET',sourceName:sourceName23(path)});throw error;}
+  const h = Object.assign({Authorization: 'Bearer ' + accessToken27}, opt.headers || {});
   CCProfiles.stable(identity);
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
@@ -184,7 +197,7 @@ const spItem = p => `/drives/${C.driveId}/root:/${enc(p)}:`;
 async function spText(p, cache) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true, cache}); return CCProfiles.projectText(p,CCProfiles.stable(identity,DEMO ? r : await r.text())); }
 async function spBuf(p) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true}); return CCProfiles.stable(identity,DEMO ? r : await r.arrayBuffer()); }
 function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.parse(t.replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\\n' : c === '\t' ? '\\t' : ' ')); } }
-async function spJSON(p, cache) { return safeJSON(await spText(p, cache)); }
+async function spJSON(p, cache) { try{return safeJSON(await spText(p, cache));}catch(error){if(error&&typeof error==='object'){error.requestPath=error.requestPath||GRAPH+spItem(p)+'/content';error.sourceName=error.sourceName||p;}throw error;} }
 const board = f => C.paths.boards + '/' + CCProfiles.scoped(f);
 
 /* Feed values and their last-good copies stay in memory; HTTP handles revalidation. */
@@ -193,10 +206,17 @@ let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
   const identity=CCProfiles.epoch;
   activeReads1204?.add(key);
-  const m = mem[key];
-  if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
-  try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
-  catch (e) { CCProfiles.stable(identity);if(m){if(m.v&&typeof m.v==='object')m.v.__stale=when(m.t);return m.v;}throw e; }
+  const m = mem[key],backoff=sourceBackoff27.get(CCProfiles.cacheKey+'|'+key);
+  if(backoff&&Date.now()<backoff.until){if(m)return m.v;throw backoff.error;}
+  if (m && !m.forceRefresh27 && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
+  const pendingKey27=identity+'|'+CCProfiles.cacheKey+'|'+key;
+  if(sourceInflight27.has(pendingKey27))return sourceInflight27.get(pendingKey27);
+  const pending27=(async()=>{
+    try { const v = CCProfiles.stable(identity,await fn()); sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
+    catch (e) { CCProfiles.stable(identity);if(e&&typeof e==='object'){e.sourceKey27=key;e.lastGoodAt27=m?.t||null;}if([403,404].includes(e.status))sourceBackoff27.set(CCProfiles.cacheKey+'|'+key,{until:Number.POSITIVE_INFINITY,error:e});if(m){if(m.v&&typeof m.v==='object'){m.v.__stale=when(m.t);m.v.__sourceFailure={source:key,date:new Date(m.t).toISOString(),why:e.message,path:e.requestPath};}return m.v;}throw e; }
+  })();
+  sourceInflight27.set(pendingKey27,pending27);
+  try{return await pending27;}finally{if(sourceInflight27.get(pendingKey27)===pending27)sourceInflight27.delete(pendingKey27);}
 }
 
 /* ---------------- loaders ---------------- */
@@ -365,7 +385,7 @@ function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } cat
 function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
 function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
-$('#refresh').onclick = () => { Object.keys(mem).forEach(k => delete mem[k]); render(); if (typeof bgBadges === 'function') void bgBadges(); };
+$('#refresh').onclick = () => { Object.values(mem).forEach(m => {m.forceRefresh27=true;});return render().finally(()=>{if(typeof bgBadges==='function')void bgBadges();}); };
 function paintNav() {
   document.body.dataset.ccSection = cur.tab;
   const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
@@ -380,11 +400,13 @@ function paintNav() {
 let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
 function scheduleRouteRefresh12(key, reads) {
   clearTimeout(routeRefreshTimer12);
+  // A failed source waits for an explicit Retry/refresh instead of a silent loop.
+  if(view.querySelector('.actionable-error24')||[...reads].some(name=>mem[name]?.v?.__sourceFailure||sourceBackoff27.has(CCProfiles.cacheKey+'|'+name)))return;
   const ages=[...reads].map(name=>mem[name]?.maxAgeMin).filter(Number.isFinite);
   const delay=Math.max(30000,Math.min(ages.length?Math.min(...ages)*60000:120000,30*60000));
   routeRefreshTimer12=setTimeout(()=>{
     if(document.hidden||cur.tab+'_'+sub()!==key){scheduleRouteRefresh12(key,reads);return;}
-    for(const name of reads)if(!String(name).startsWith('Graph:'))delete mem[name];
+    for(const name of reads)if(!String(name).startsWith('Graph:')&&mem[name])mem[name].forceRefresh27=true;
     void render();
   },delay);
 }
@@ -416,9 +438,15 @@ async function render() {
     showRouteFreshness(key, reads);
     if (same) window.scrollTo(0, y);
     paintNav();
-  } catch (e) { if (my === seq) { lastPaintedHtml = ''; view.innerHTML = e.redirectPending23?'<p role="status">Completing Microsoft permission approval?</p>':err(e); } }
-  finally { if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; } }
-  if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
+  } catch (e) { if (my === seq) {
+    lastPaintedHtml = '';
+    try{view.innerHTML=e.redirectPending23?'<p role="status">Completing Microsoft permission approval?</p>':err(e);}
+    catch(displayError){console.error('[Source error display failed]',displayError?.message);view.innerHTML='<article class="card bad source-error-fallback27"><h2>This source could not refresh</h2><p class="source-failure27">Source: '+esc(e.requestPath||e.sourceKey27||cur.tab+'/'+sub())+'<br>Last good: not recorded<br>Reason: the source problem could not be displayed. Your saved information is kept.</p><button class="btn pri" onclick="document.getElementById(\'refresh\').click()">Retry</button><details><summary>Details</summary><p>'+esc(e.message||String(e))+'</p></details></article>';}
+  } }
+  finally {
+    if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; }
+    if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
+  }
 }
 const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy from ${esc(d.__stale)}</div>` : '';
 function showRouteFreshness(key, reads) {
@@ -719,7 +747,7 @@ async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {
-  if(teamSeat26())return CCAuth23.teamFileWrite(pca,account);
+  if(teamSeat26())return CCAuth23.teamFileWrite(pca,account,sessionStorage,authRedirectUri());
   return CCAuth23.fileWrite(pca,account,sessionStorage,authRedirectUri());
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
@@ -742,7 +770,7 @@ async function rpcOp(op, a) {
     await window.CCEnsurePersonal24?.(ROOT+'/'+a.path);
     const tok = await writeToken();
     const r = await fetch(GRAPH + spItem(ROOT + '/' + a.path) + '/content', {method: 'PUT', headers: {Authorization: 'Bearer ' + tok, 'Content-Type': 'text/plain'}, body: a.content});
-    if (!r.ok) throw new Error('Save failed: ' + r.status); Object.keys(mem).forEach(k => delete mem[k]); return true;
+    if (!r.ok) throw requestFailure23('PUT',spItem(ROOT+'/'+a.path)+'/content',r.status,'Saving this shared file needs Files.ReadWrite.All for an owner, or write access to your own drive.',r.__ccFailureLogged23); Object.keys(mem).forEach(k => delete mem[k]); return true;
   }
   if (op === 'copy') {
     const tok = await writeToken();
@@ -800,9 +828,9 @@ async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   if (DEMO) return {};
   const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
   const tok = await scopedToken(requestedScopes, what); CCProfiles.stable(writeEpoch24);const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
-  let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
+  let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body&&!h['Content-Type']) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
-  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
+  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw requestFailure23(opt.method||'POST',path,r.status,m,r.__ccFailureLogged23); }
   try { return await r.json(); } catch (_) { return {}; }
 }
 const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], ['Proposal Engine', ''], ['General HVAC or Other Business Advice', ''], ['Reports & KPIs', ''], ['AI Branding/Online Presence Optimization', ''], ['Construction Weekly Wrap-Up', ''], ['BuildOps Entry & Admin', ''], ['Personal Command', '']];
@@ -1005,12 +1033,15 @@ L.leadAlerts = () => data('leadAlerts', () => spJSON(board('leadtime/alerts.json
 
 async function saveLeadTime(id, action) {
   if (DEMO) throw new Error('Saving is unavailable in demo mode.');
+  const writeEpoch27=CCProfiles.epoch;
   const [tok, me] = await Promise.all([writeToken(), L.me().catch(() => null)]);
-  const who = me?.displayName || account?.name || 'Tom';
+  CCProfiles.stable(writeEpoch27);
+  const who = CCProfiles.email || me?.mail || me?.displayName || account?.name || 'Tom';
   for (let attempt = 0; attempt < 3; attempt++) {
     const metadata = await g(spItem(leadPath) + '?$select=id,eTag');
     if (!metadata?.id || !metadata.eTag) throw new Error('SharePoint could not identify the current board version.');
     const data = await spJSON(leadPath);
+    CCProfiles.stable(writeEpoch27);
     if (!data.docs || typeof data.docs !== 'object') throw new Error('Lead Times data is unavailable.');
     const previous = data.docs[id];
     if (action.action === 'add' ? previous : !previous || previous._deleted) throw new Error('This row has changed. Refresh and try again.');
@@ -1024,6 +1055,7 @@ async function saveLeadTime(id, action) {
       body: JSON.stringify({item: {'@microsoft.graph.conflictBehavior': 'replace'}})
     });
     if (session.status === 412) continue;
+    CCProfiles.stable(writeEpoch27);
     if (!session.ok) throw new Error('SharePoint could not start the save (' + session.status + ').');
     const {uploadUrl} = await session.json();
     const body = new TextEncoder().encode(JSON.stringify(data, null, 1));

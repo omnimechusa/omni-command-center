@@ -34,7 +34,10 @@
  wrapModel=async()=>{const model=await originalModel();if(!model)return model;const state=await read(cur.tab==='service'?'service':'construction');return {...model,actions:CCOpsTodo24.apply(model.actions,state).filter(a=>a.opsState24?.status!=='done')};};
  const originalTodo=V.construction_todo;
  V.construction_todo=async()=>{
-  await loadSunk();const html=await originalTodo(),doc=new DOMParser().parseFromString(html,'text/html'),model=await wrapModel();
+  await loadSunk();return decorate(await originalTodo(),await wrapModel());
+ };
+ function decorate(html,model){
+  const doc=new DOMParser().parseFromString(html,'text/html');
   const dropped=doc.createElement('details');dropped.className='r24-list';dropped.innerHTML='<summary>Dropped to bottom</summary>';
   for(const card of doc.querySelectorAll('.card')){
    const done=card.querySelector('[data-x="wdone"]');if(!done)continue;
@@ -45,7 +48,7 @@
    if(item.opsState24)card.insertAdjacentHTML('beforeend','<small>Updated by '+esc(item.opsState24.actor)+' Â· '+esc(dts(item.opsState24._at))+'</small>');
   }
   return '<div class="ops-open24">'+doc.body.innerHTML+'</div>'+(dropped.children.length>1?dropped.outerHTML:'');
- };
+ }
  async function act(d,patch){
   const area=d.area||(['construction','service'].includes(cur.tab)?cur.tab:'construction');
   const model=await originalModel(),item=model?.actions.find(a=>d.opsKey?CCOpsTodo24.key(a)===d.opsKey:d.id?String(a.id)===d.id:a.text===d.t);
@@ -55,5 +58,5 @@
  X.wdone=d=>act(d,{status:'done'});
  X.wdate=async d=>{let date;if(d.next){const value=new Date(todayYMD()+'T12:00:00Z');value.setUTCDate(value.getUTCDate()+((8-value.getUTCDay())%7||7));date=value.toISOString().slice(0,10);}else date=document.querySelector('[data-wd="'+CSS.escape(d.k||d.id)+'"]')?.value;if(!date)return toast('Pick a date first');return act(d,{due:noWeekend(date)});};
  X.wassign=d=>act(d,{assignee:d.p});
- window.CCOperatingTodo24={read,save};
+ window.CCOperatingTodo24={read,save,decorate,rawModel:originalModel};
 })();

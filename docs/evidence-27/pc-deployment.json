@@ -1,0 +1,119 @@
+{
+  "existingFiles": [
+    {
+      "file": "C:/OmniAgent/command-center24/pc24.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\pc24.py.before27",
+      "beforeSha256": "c2e19719edce5b4a22bda21f25a5bbd9451d377f4835b4087fe73b35d1ccbe5d",
+      "afterSha256": "5523381c8120105db56dd18e1117f6aa762c1680a63e9bdbb788e2f02e8ab34e"
+    },
+    {
+      "file": "C:/OmniAgent/maint/board_views.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\board_views.py.before27",
+      "beforeSha256": "73182f08cbcd31dfb9e0000fb54590599930c89c956341c4bd4251e3578500e7",
+      "afterSha256": "8ea1c2c582cae3008fd96fa16e16647974d43c53ddba37eaf6384c08f287c639"
+    },
+    {
+      "file": "C:/OmniAgent/maint/buildops_ui.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\buildops_ui.py.before27",
+      "beforeSha256": "be2e78dbd218e844cf1c27ebc901c4a7500c6bf28268c129b46cbc3e2d57282f",
+      "afterSha256": "1550cb7494a72279f953d1de9fae26efbb49ea54b5506cce8e471f287570b2fd"
+    },
+    {
+      "file": "C:/OmniAgent/leadtime/leadtime.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\leadtime.py.before27",
+      "beforeSha256": "841ae8b9c248eca33975df3f45b6d11725b1e210ef96db7372427b7a34c96f3c",
+      "afterSha256": "befd66d9560811d2ac204f826f2b826bd2aef090b8b423cce31aa3ce7a82fd10"
+    },
+    {
+      "file": "C:/OmniAgent/texts/texts_extract.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\texts_extract.py.before27",
+      "beforeSha256": "689ce3f3f1862321eea17c9b32e8f8425ee06050a222ff391e728c09d2ea44f8",
+      "afterSha256": "ecfce096241f2bd98010721523deb91b39130e6998cbe89c685f668f56ffcf12"
+    },
+    {
+      "file": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\gate\\procedures\\shift-rules.txt",
+      "backup": "C:\\OmniAgent\\round27-backups\\shift-rules.txt.before27",
+      "beforeSha256": "bc8c6b65fedeeb8d100cd4b5f58b2d94a496afc924e1b399490ee1cce8fd94ce",
+      "afterSha256": "8411f655c30dc432cbc6622a8c502608ac93b4ed0987843d242c38b8672afa48"
+    }
+  ],
+  "pythonFunctions": [
+    {
+      "file": "C:/OmniAgent/command-center24/pc24.py",
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:/OmniAgent/maint/board_views.py",
+      "removed": [],
+      "added": [
+        "readable_dispatch27"
+      ]
+    },
+    {
+      "file": "C:/OmniAgent/maint/buildops_ui.py",
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:/OmniAgent/leadtime/leadtime.py",
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:/OmniAgent/texts/texts_extract.py",
+      "removed": [],
+      "added": []
+    }
+  ],
+  "removedFunctions": 0,
+  "taskDefinitionChanges": 0,
+  "credentialChanges": 0,
+  "existingParkingTaskRestarted": true,
+  "parkingDocument": "Exact private project document restored; original test stub backed up; private text excluded from public patch.",
+  "newModules": [
+    {
+      "source": "tools\\pc27\\notes27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\notes27.py",
+      "sha256": "cc5f3ee9b6cb4e6aff1125fed2cff7a4b5fe98ee34ba792d4ef0086b83d6c1cb",
+      "updatedNow": false
+    },
+    {
+      "source": "tools\\pc27\\full_history27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\full_history27.py",
+      "sha256": "fc0f8374d086800e63008a24564af9d3cc7b786f6d766a713a95395221d0d4e9",
+      "updatedNow": false
+    },
+    {
+      "source": "tools\\pc27\\idea_sources27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\idea_sources27.py",
+      "sha256": "a5be78dee5b0283d2ffb6a315a4bc7e4c7e2bf8c20bee97cebf728ac3f97951b",
+      "updatedNow": false
+    },
+    {
+      "source": "tools\\pc27\\raw_state27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\raw_state27.py",
+      "sha256": "c42bde2e11283573d40433984ee70d7a2613fc5933a03dc96d570c3058f7064f",
+      "updatedNow": false
+    },
+    {
+      "source": "tools\\pc27\\operating_sources27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\operating_sources27.py",
+      "sha256": "7091e202b97dac945aa23eda6f8cbbbce8657a7b5b2f70cd744e565439fd7c41",
+      "updatedNow": false
+    },
+    {
+      "source": "tools\\pc27\\team_requests27.py",
+      "installed": "C:\\OmniAgent\\command-center24\\team_requests27.py",
+      "sha256": "4911ce63b635c54b594ec8ab595b3161a98aa8b7c65dd7e0670e132aba53352d",
+      "updatedNow": false
+    },
+    {
+      "source": "lib\\leadtime.js",
+      "installed": "C:\\OmniAgent\\command-center24\\leadtime-model27.cjs",
+      "sha256": "f56e9fd194ae77a3a476267c1c84a41510463a5b1d6ec32815feeda704059496",
+      "updatedNow": false
+    }
+  ],
+  "patchFormat": "Exact unified zero-context diff (git apply --unidiff-zero); backup and after hashes recorded above."
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-16T21:12:51.307383+00:00",
+  "authorization": "Two-file deployment selected by the coordinating agent within the requested compatibility repair; backups/hashes retained; no task changes.",
+  "files": [
+    {
+      "file": "C:\\OmniAgent\\maint\\board_views.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\compatibility-20261216T211251307383Z\\board_views.py",
+      "beforeSha256": "4710213b22add5af4284d6370d88d191db0a97a2855a41fcf67ea7342d4b97b1",
+      "afterSha256": "b86d2964caf9815057c23d62aa9f3fe285742a8b2b70e58a83fc1b60ec52761a"
+    },
+    {
+      "file": "C:\\OmniAgent\\maint\\buildops_ui.py",
+      "backup": "C:\\OmniAgent\\round27-backups\\compatibility-20261216T211251307383Z\\buildops_ui.py",
+      "beforeSha256": "51e2de51f958bbb807bb55355dd1972c97f9702411ae521cf05079e089df911f",
+      "afterSha256": "200fe5bc168df94db927dd2f8fecf1ee3aa31f2ec11ef882a1b2faad388faf25"
+    }
+  ]
+}

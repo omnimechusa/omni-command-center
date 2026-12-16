@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-16T19:48:45.093886+00:00",
+  "rawManifestAt": "2026-12-16T19:44:54.829815+00:00",
+  "schema": 2,
+  "rawRecords": 475888,
+  "sources": {
+    "Parking lot": {
+      "staged": 1,
+      "complete": true
+    },
+    "iPhone texts": {
+      "staged": 196,
+      "complete": true
+    },
+    "Teams": {
+      "complete": false,
+      "reason": "Source file is not available: assistant/teams-new.json",
+      "staged": 0
+    },
+    "Apple Notes": {
+      "staged": 365,
+      "complete": false
+    },
+    "Full iPhone texts": {
+      "staged": 437872,
+      "complete": true,
+      "backupAsOf": "2026-12-05T04:53:05.317516+00:00",
+      "reason": null,
+      "unchangedBackup": true
+    },
+    "Full chat history": {
+      "staged": 624,
+      "complete": true
+    },
+    "Shared project documents": {
+      "staged": 1987,
+      "complete": true
+    },
+    "Email Inbox": {
+      "staged": 96,
+      "complete": true,
+      "fullPassInProgress": false,
+      "reason": null
+    },
+    "Email Sent": {
+      "staged": 16198,
+      "complete": false,
+      "fullPassInProgress": true,
+      "reason": "Raw mail scan continues on the next existing PC pass"
+    },
+    "Email all folders": {
+      "staged": 15955,
+      "complete": false,
+      "fullPassInProgress": true,
+      "reason": "Raw mail scan continues on the next existing PC pass"
+    },
+    "Calendar": {
+      "staged": 1623,
+      "complete": true
+    },
+    "All To Do lists": {
+      "staged": 936,
+      "complete": true,
+      "lists": 21,
+      "asOf": "2026-12-16T19:30:11.5372003Z",
+      "writer": "Existing 30-minute Assistant - To Do snapshot; all published lists"
+    }
+  },
+  "judgmentDue": "2026-12-16 19:00 America/Los_Angeles",
+  "unattendedTeamOutbox": "blocked: no silent Files.Read.All token on existing PC registration; owner-app processor requires owner board open"
+}

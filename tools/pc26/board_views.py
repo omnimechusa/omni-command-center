@@ -53,7 +53,7 @@ def dispatch_projection(visits,index,jobs,today):
   linked=jobs_by_id.get(str(visit.get('jobId')),{});raw=raw_jobs.get(str(visit.get('jobId')),{});people=assignments(visit)
   if not people and visit.get('assignmentStatus')!='unassigned':unknown+=1
   report_links=[{'id':r.get('id'),'date':r.get('date'),'author':r.get('author'),'url':r.get('url'),'text':r.get('text')} for r in index.get('reports',[]) if str(r.get('jobId'))==str(visit.get('jobId')) and str(r.get('date',''))[:10]==when.date().isoformat()]
-  records.append({'id':visit['id'],'job_id':visit.get('jobId'),'visit_number':visit.get('visitNumber'),'job_number':linked.get('jobNumber') or raw.get('customIdentifier'),'job_name':raw.get('jobName') or raw.get('issueDescription'),'property':linked.get('property') or raw.get('customerPropertyName'),'customer':linked.get('customer') or raw.get('customerName'),'department':department(visit.get('departmentName')) or department(linked.get('department')),'scheduled_local':when.isoformat(),'people':people,'assignment_status':visit.get('assignmentStatus') or ('assigned' if people else 'unknown'),'assignment_source':visit.get('assignmentSource',''),'status':visit.get('status'),'description':visit.get('description'),'on_route':visit.get('onRoute'),'delayed':visit.get('delayed'),'delay_reason':visit.get('delayedReason'),'on_hold':visit.get('onHold'),'hold_reason':visit.get('onHoldReason'),'start':visit.get('startTime'),'end':visit.get('endTime'),'tech_report':visit.get('techReport'),'minimum_duration_raw':visit.get('minimumDuration'),'actual_duration_raw':visit.get('actualDuration'),'report_links':report_links})
+  records.append({'id':visit['id'],'job_id':visit.get('jobId'),'visit_number':visit.get('visitNumber'),'job_number':linked.get('jobNumber') or raw.get('customIdentifier'),'job_name':raw.get('jobName') or linked.get('property') or raw.get('customerPropertyName'),'job_scope':raw.get('issueDescription'),'property':linked.get('property') or raw.get('customerPropertyName'),'customer':linked.get('customer') or raw.get('customerName'),'department':department(visit.get('departmentName')) or department(linked.get('department')),'scheduled_local':when.isoformat(),'people':people,'assignment_status':visit.get('assignmentStatus') or ('assigned' if people else 'unknown'),'assignment_source':visit.get('assignmentSource',''),'status':visit.get('status'),'description':'\n\n'.join(dict.fromkeys(x for x in [visit.get('description'),raw.get('issueDescription')] if x)),'on_route':visit.get('onRoute'),'delayed':visit.get('delayed'),'delay_reason':visit.get('delayedReason'),'on_hold':visit.get('onHold'),'hold_reason':visit.get('onHoldReason'),'start':visit.get('startTime'),'end':visit.get('endTime'),'tech_report':visit.get('techReport'),'minimum_duration_raw':visit.get('minimumDuration'),'actual_duration_raw':visit.get('actualDuration'),'report_links':report_links})
  return {'version':1,'person_layout_ready':visits.get('assignment_verified') is True and any(v['people'] for v in records),'week_start':start.isoformat(),'week_end':(end-timedelta(days=1)).isoformat(),'source_updated_at':visits.get('updatedAt'),'visits':records,'unknown_assignments':unknown,'source':'Existing maint/visits.json + service/jobs-index.json + maint/service-jobs.json; no new pull'}
 def metrics_projection(summary,pl,paymix,status,today,margins=None):
  result={'version':1,'scorecard_as_of':status.get('at') or status.get('ranAt'),'departments':{},'missing':[]}
@@ -134,8 +134,22 @@ def timecard_projection(items,index,sync):
    people.setdefault(ident,{'id':ident,'name':group['name'],'cards':[]})['cards'].append(card)
  for person in people.values():person['cards'].sort(key=lambda c:(c.get('period_end') or '',c.get('received') or ''),reverse=True)
  return {'version':1,'source_updated_at':items.get('updatedAt'),'source_reports':files,'people':sorted(people.values(),key=lambda p:p['name']),'limitations':['Original clock punches and manual-edit audit history are not included in the saved reports.','Per-person scheduled hours are not included in the saved reports.','Visit links require an exact job, work date and author match; unmatched rows retain their source workbook link.']}
+def readable_dispatch27(event, metadata, index):
+ linked=next((j for j in index.get('jobs',[]) if str(j.get('jobId'))==str(event.get('job_id'))),{})
+ event['property']=event.get('property') or metadata.get('property') or linked.get('property')
+ event['customer']=event.get('customer') or metadata.get('customer') or linked.get('customer')
+ title=event.get('job_name') or '';scope=metadata.get('job_scope') or ''
+ if title and (title==scope or len(title)>120 or '\n' in title or re.search(r'\bNTE\b',title,re.I)):
+  event['source_job_name']=title
+  event['job_name']=event.get('property') or metadata.get('job_name') or ('Job #'+str(event.get('job_number') or 'unavailable'))
+  event['description']='\n\n'.join(dict.fromkeys(x for x in [event.get('description'),scope,title] if x))
+ elif scope and scope!=event.get('description'):
+  event['description']='\n\n'.join(dict.fromkeys(x for x in [event.get('description'),scope] if x))
+ return event
+
 def apply_ui_fields(dispatch,timecards,ui,index):
  start=date.fromisoformat(dispatch['week_start']);end=date.fromisoformat(dispatch['week_end'])
+ metadata={str(v['id']):v for v in dispatch['visits']}
  events=[dict(v) for v in ui['events'] if start<=date.fromisoformat(v['scheduled_local'][:10])<=end]
  canonical={str(v['id']):v for v in dispatch['visits'] if v.get('assignment_source','').startswith('GET /v1/visits/{id}?include=technicians')}
  for event in events:
@@ -143,6 +157,7 @@ def apply_ui_fields(dispatch,timecards,ui,index):
   if match:
    event['people']=match['people'];event['assignment_status']=match['assignment_status'];event['assignment_source']='GET /v1/visits/{id}?include=technicians'
  for event in events:
+  readable_dispatch27(event,metadata.get(str(event['id']),{}),index)
   event['report_links']=[{'id':r.get('id'),'date':r.get('date'),'author':r.get('author'),'url':r.get('url'),'text':r.get('text')} for r in index.get('reports',[]) if event.get('job_id') and r.get('jobId')==event['job_id'] and str(r.get('date',''))[:10]==event['scheduled_local'][:10]]
  dispatch.update(visits=events,person_layout_ready=True,unknown_assignments=sum(not v['people'] and v.get('assignment_status')!='unassigned' for v in events),source_updated_at=ui['source_updated_at'],source=ui['source'])
  # Keep original report access and older saved cards; do not add their hours to live entries.

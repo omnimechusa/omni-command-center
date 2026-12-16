@@ -25,7 +25,7 @@ for(const key of Object.keys(TABS))delete TABS[key];
 for(const tab of main18)TABS[tab]=(nav18[tab]||[]).map((key,i)=>[key,labels18[tab]?.[i]||toolCatalog.find(t=>t.id===key)?.name||key]);
 for(const tab of Object.keys(DYN))delete DYN[tab];
 const removedTools18=new Set(['permits','leadtime','jobboard','dash']);
-const cleanCatalog18=rows=>rows.filter(x=>!removedTools18.has(x.id));
+const cleanCatalog18=rows=>CCProfiles.profile&&!CCProfiles.owner()?rows.filter(x=>!x.ownerOnly):rows.filter(x=>!removedTools18.has(x.id));
 toolCatalog=cleanCatalog18(toolCatalog);
 const syncCatalog18=syncToolCatalog;
 syncToolCatalog=async()=>{await syncCatalog18();toolCatalog=cleanCatalog18(toolCatalog);};
@@ -58,7 +58,7 @@ ccvSlot=(name,tab,opt)=>{const html=nativeSlot18(name,tab,opt);if(name==='jobboa
 const split18=(left,right)=>`<div class="split18"><section>${left}</section><section>${right}</section></div>`;
 function drawer18(id,label,count,body,main){
  const open=store.get('drawer18.'+id,false);
- return `<div class="drawer-shell18 ${open?'drawer-open18':''}" data-drawer18="${id}"><div class="drawer-main18">${main}</div><button class="drawer-edge18 btn" data-x="drawer18" data-id="${id}" aria-expanded="${open}">${esc(label)} <b>${count}</b> ${open?'▸':'◂'}</button><aside class="drawer-panel18"${open?'':' hidden'} aria-label="${esc(label)}"><h2>${esc(label)}</h2>${body}</aside></div>`;
+ return `<div class="drawer-shell18 ${open?'drawer-open18':''}" data-drawer18="${id}"><div class="drawer-main18">${main}</div><button class="drawer-edge18 btn" data-x="drawer18" data-id="${id}" aria-expanded="${open}">${esc(label)} ${label==='Leads'?'':'<b>'+count+'</b>'} ${open?'▸':'◂'}</button><aside class="drawer-panel18"${open?'':' hidden'} aria-label="${esc(label)}"><h2>${esc(label)}</h2>${body}</aside></div>`;
 }
 X.drawer18=({id},button)=>{const host=button.closest('[data-drawer18]'),open=!host.classList.contains('drawer-open18');host.classList.toggle('drawer-open18',open);host.querySelector('aside').hidden=!open;button.setAttribute('aria-expanded',open);store.set('drawer18.'+id,open);};
 const boardRead18=(path,key=path)=>data('r18.'+key,()=>spJSON(board(path),'no-store'),2);
@@ -297,7 +297,8 @@ V.command_parking=async()=>{
  const personal=store.get('parkingKind18','business')==='personal',items=CCMaint.docs(await boardRead18(CCProfiles.owner()?'parking/items.json':'cc/parking.json').catch(()=>({docs:{}}))),chats=(await L.chats().catch(()=>({chats:[]}))).chats;
  parkingRows18=[...items,...chats.filter(c=>c[5]==='parked'||c[7]?.parked).map(c=>({id:c[0],chat:c[0],title:c[1],createdAt:c[3],kind:isPersonalChat(c[1],c[2],c[5])?'personal':'business',lane:'parked',text:c[7]?.human||''}))];
  const rows=parkingRows18.filter(c=>(c.kind==='personal')===personal).sort((a,b)=>String(b.createdAt||b.updatedAt).localeCompare(String(a.createdAt||a.updatedAt)));
- return '<div class="parking18"><div class="seg">'+['business','personal'].map(k=>`<button class="btn" data-x="set" data-k="parkingKind18" data-v="${k}">${k==='business'?'Business':'Personal'}</button>`).join('')+'</div>'+split18('<h2>Parked work</h2>'+rows.filter(c=>c.lane==='parked').map(parkedCard18).join(''),'<h2>Ideas</h2><button class="btn" data-x="idea18">New idea</button>'+rows.filter(c=>c.lane!=='parked').map(parkedCard18).join(''))+'</div>';
+ const finishedParking27=c=>/^(done|closed|completed)\b/i.test(c.status||'')||/^[\s*#>_`]*(done|closed|completed)\b/i.test(c.title||'');
+ return '<div class="parking18"><div class="seg">'+['business','personal'].map(k=>`<button class="btn" data-x="set" data-k="parkingKind18" data-v="${k}">${k==='business'?'Business':'Personal'}</button>`).join('')+'</div>'+split18('<h2>Parked work</h2>'+(rows.filter(c=>c.lane==='parked'&&!finishedParking27(c)).map(parkedCard18).join('')||'<p>No open parked work in this category.</p>'),'<h2>Ideas</h2><button class="btn" data-x="idea18">New idea</button>'+(rows.filter(c=>c.lane!=='parked'&&!finishedParking27(c)).map(parkedCard18).join('')||'<p>No open ideas in this category. Completed items remain in Done below.</p>'))+(rows.some(finishedParking27)?'<details class="reference27"><summary>Done ('+rows.filter(finishedParking27).length+')</summary>'+rows.filter(finishedParking27).map(parkedCard18).join('')+'</details>':'')+'</div>';
 };
 X.idea18=async()=>{const text=prompt('New idea');if(!text?.trim())return;const key=CCProfiles.owner()?'parking':'people/'+CCProfiles.email;await dbUpdate(key,CCProfiles.owner()?'items':'parking','idea-'+crypto.randomUUID(),{title:text.split('\n')[0],text,kind:store.get('parkingKind18','business'),lane:'idea',createdAt:new Date().toISOString(),by:account?.username});render();};
 X.parkChat18=async d=>{const card=parkingRows18.find(c=>c.id===d.id);if(!card)return;await queueAdd({kind:'newchat',title:card.title,text:card.text||card.title,project:card.kind==='personal'?'Personal Assistant':'Org Instructions',projectId:card.kind==='personal'?PCMD:PROJ['Org Instructions'],deferUntilDesk:true,source:'parking',chatContext:card.chat||''});toast('Queued for the next desk session.');};

@@ -24,7 +24,7 @@ for(const [path,wanted] of [['/me/messages',['User.Read','Mail.ReadWrite']],['/m
 (async()=>{
  let redirects=0,calls=[];
  const pca={acquireTokenSilent:async request=>{calls.push(request.scopes);throw Object.assign(Error('Missing optional consent'),{errorCode:'consent_required'});},acquireTokenRedirect:async()=>{redirects++;}};
- await assert.rejects(a.teamFileWrite(pca,{username:'lucas.barker@omnimechusa.com'}),e=>e.teamFilePermission26===true);
- assert.equal(redirects,0);assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['Files.ReadWrite']]);
+ await assert.rejects(a.teamFileWrite(pca,{username:'lucas.barker@omnimechusa.com'}),e=>e.redirectPending23===true);
+ assert.equal(redirects,1);assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['Files.ReadWrite']]);
  console.log('PASS R26 add-on 3: '+(checks+3)+' own-Graph, saved-route, shared-tool, Review, read-only file and scope checks across all four team profiles.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

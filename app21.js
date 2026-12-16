@@ -116,10 +116,10 @@ paintNav=function(){
   }
 };
 const catalog21=syncToolCatalog;
-function catalogFinal21(rows){const result=CCLayout21.visibleTools(rows);if(!result.some(t=>t.id==='loadcalc'))result.push({id:'loadcalc',name:'Omni Design Load',page:'boards/loadcalc/index.html',what:'Native room-by-room engineering review; replaces the legacy HeatWise launcher.'});return result.map(t=>t.id==='rebates'?{...t,page:'boards/rebates/index.html'}:t);}
+function catalogFinal21(rows){const result=CCProfiles.profile&&!CCProfiles.owner()?rows.filter(t=>!t.ownerOnly&&!/^(?:finance|qbo|paymix|scorecard)$/.test(t.id)):CCLayout21.visibleTools(rows);if(!result.some(t=>t.id==='loadcalc'))result.push({id:'loadcalc',name:'Omni Design Load',page:'boards/loadcalc/index.html',what:'Native room-by-room engineering review; replaces the legacy HeatWise launcher.'});return result.map(t=>t.id==='rebates'?{...t,page:'boards/rebates/index.html'}:t);}
 toolCatalog=catalogFinal21(toolCatalog);
 syncToolCatalog=async()=>{await catalog21();toolCatalog=catalogFinal21(toolCatalog);};
-DYN.tools=()=>CCLayout21.visibleTools(toolCatalog).map(t=>[t.id,t.name]);
+DYN.tools=()=>(CCProfiles.profile&&!CCProfiles.owner()?toolCatalog:CCLayout21.visibleTools(toolCatalog)).map(t=>[t.id,t.name]);
 const badgeRefresh21=bgBadges;
 bgBadges=async()=>{const badgeEpoch21=CCProfiles.epoch;await badgeRefresh21();if(badgeEpoch21!==CCProfiles.epoch){Object.keys(BADGE).forEach(k=>delete BADGE[k]);paintNav();return;}
  if(CCProfiles.allowedTab('permits'))try{const {permits,insp}=await cPermits();BADGE.permits_act=BADGE.permits_permits=permits.filter(p=>p.open&&p.flags.length).length;BADGE.permits_insp=insp.filter(i=>/required|scheduled/.test(i.status||'')).length;BADGE.permits_review=permits.filter(p=>/review|correction|resubmi/i.test([p.portalStatus,p.stage,p.lastChangeNote].join(' '))).length;}catch(e){toast('Permit badge source unavailable: '+e.message);}

@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-16T22:12:54.409348+00:00",
+  "kind": "Software and local-source proof; no real Command Center sign-in or real business write acceptance.",
+  "tests": [
+    {
+      "command": "npm test",
+      "privateLog": "C:\\OmniAgent\\round27-addon-npm-ship.log",
+      "observedExitCode": 0,
+      "sha256": "d2ecee34c0fb242f9c68b8648a6a3851c66a8ee0d3d22efaf6ddbd6c89d15d36",
+      "tail": "\nOK\nPASS own-drive tool write/list/reopen, retained legacy files and foreign-seat refusal for four profiles.\nPASS seven production source cases: deadline abort, timer cleanup, caller signal, shell exclusion, concurrent reads, account isolation, denied-source manual retry.\nPASS actual app17 metadata to app5: visit aliases, report scope, unknown-target job/day fallback, conflicts and mismatches"
+    },
+    {
+      "command": "full owner/Lucas 292-route sweep",
+      "privateLog": "C:\\OmniAgent\\round27-addon-browser-final2.log",
+      "observedExitCode": 0,
+      "sha256": "1c9577aa7f3805df47ce37c6f651c2477646aed5142ceebaf1fed09f49bc39b2",
+      "tail": "lucas 390 tools/dash PASS\nlucas 390 permits/permits PASS\nlucas 390 permits/insp PASS\nlucas 390 permits/review PASS\nlucas 390 permits/portals PASS\nlucas 390 hr/uniforms PASS\n{\"pass\":292,\"fail\":0,\"pageErrors\":0}"
+    },
+    {
+      "command": "focused 36-route sweep",
+      "privateLog": "C:\\OmniAgent\\round27-addon-focused.log",
+      "observedExitCode": 0,
+      "sha256": "80c526b6b60de5c49c48404a884501dd53b324f0da4ec2c9b4c26b4666a95c2d",
+      "tail": "lucas 390 construction/field PASS\nlucas 390 construction/visits PASS\nlucas 390 construction/leadtime PASS\nlucas 390 service/dispatch PASS\nlucas 390 service/reports PASS\nlucas 390 service/maintenance PASS\n{\"pass\":36,\"fail\":0,\"pageErrors\":0}"
+    },
+    {
+      "command": "source Retry / source decision reload 16 cases",
+      "privateLog": "C:\\OmniAgent\\round27-addon-retry-final5.log",
+      "observedExitCode": 0,
+      "sha256": "bd13252b4805164107e60bb45bf9b4d63cdf90de03fa543098e14e9796476e2f",
+      "tail": "PASS 16 source-failure/retry/last-good cases; Retry uses taps, no stale backoff loop."
+    },
+    {
+      "command": "Lead Times 23 isolated action/reload cases",
+      "privateLog": "C:\\OmniAgent\\round27-addon-lead-writes.log",
+      "observedExitCode": 0,
+      "sha256": "b2d269a406eeebb3c7ff30a930fa5cd5d80b58fbe56b550df67cfa63603c5eda",
+      "tail": "PERSIST service push 30\nowner 1440 service/leadtime PASS\nPERSIST service note R27 isolated persistence test\nowner 1440 construction/leadtime PASS\nowner 1440 service/leadtime PASS\nowner 1440 service/leadtime PASS\nowner 1440 construction/leadtime PASS"
+    },
+    {
+      "command": "v60 source-recovery recheck",
+      "privateLog": "C:\\OmniAgent\\round27-addon-v60-recovery.log",
+      "observedExitCode": 0,
+      "sha256": "ccfdfbe57baf211cab45ed1d560c5ad1a2f8d34b5ef7bc9d3fa8def33c87ab36",
+      "tail": "owner command/today rendered\nowner command/email rendered\nlucas command/today rendered\nlucas command/email rendered\nOUTPUT C:\\AI\\round27\\docs\\evidence-27\\compatibility-browser-v60-recheck.json"
+    },
+    {
+      "command": "source addon Python seven cases",
+      "privateLog": "C:\\OmniAgent\\round27-addon-source-final.log",
+      "observedExitCode": 0,
+      "sha256": "4d26458d5c2309405e9d0494273dc0476d6d05a3b977e4220f0fd3c908c2d0fc",
+      "tail": "name='C:\\\\Users\\\\TOMMIT~1\\\\AppData\\\\Local\\\\Temp\\\\tmpsye5lem8\\\\manifest.json' mode='w' encoding='utf-8'>\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n....\n----------------------------------------------------------------------\nRan 7 tests in 0.211s\n\nOK"
+    },
+    {
+      "command": "compatibility three cases",
+      "privateLog": "C:\\OmniAgent\\round27-addon-compat-tests.log",
+      "observedExitCode": 0,
+      "sha256": "b1bd78f040131e372e0a2135cd21cf532ad8eeea6683fcbea9fa0ba662485e85",
+      "tail": "    + CategoryInfo          : NotSpecified: (...:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError\n \n----------------------------------------------------------------------\nRan 3 tests in 0.092s\n\nOK"
+    }
+  ],
+  "fullRoutes": {
+    "pass": 292,
+    "fail": 0,
+    "pageErrors": 0
+  },
+  "badges": {
+    "pass": 138,
+    "fail": 0,
+    "referencePolicies": 48,
+    "actionablePredicates": 90,
+    "realMicrosoft": "UNVERIFIED"
+  },
+  "touch": {
+    "pass": 35,
+    "notApplicable": 1,
+    "fail": 0,
+    "exactIsolatedWriteReloadCases": 13,
+    "navigationTaps": 20,
+    "focusedOverlayCases": 8,
+    "installedIos": "UNVERIFIED",
+    "summaryRelativeToShots": "addon-touch/touch-summary.json",
+    "summarySha256": "606845b83189eb308faadf6574d704f28e203ef93d40f9dbd6ebdba948a59f1a"
+  },
+  "history": {
+    "firstAddonRoutes": {
+      "pass": 290,
+      "fail": 2,
+      "reason": "Local reply queue read failed before JSON parsing; later source version readable and rechecked."
+    },
+    "earlyTouch34PassClaim": "WITHDRAWN; corrected exact write/readback assertions and adapter."
+  },
+  "remainingRealAcceptance": [
+    "A5",
+    "E2",
+    "F3",
+    "F4",
+    "I3"
+  ],
+  "functionsRemoved": 0,
+  "sends": 0,
+  "realTestDrafts": 0,
+  "realPoOrSpendDecisionsChanged": 0,
+  "newTasks": 0,
+  "taskDefinitionChangesThisAddon": 0,
+  "credentialStoreChanges": 0,
+  "credentialPatternScan": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "requirements": {
+    "rows": 121,
+    "softwarePass": 84,
+    "priorFailRetained": 36,
+    "explicitToolsOverride": 1
+  },
+  "r27Rules": {
+    "rows": 44,
+    "softwarePass": 34,
+    "fail": 10
+  }
+}

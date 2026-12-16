@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-16T19:48:45.093886+00:00",
+  "tests": [
+    {
+      "command": "npm test",
+      "privateLog": "round27-npm-final9.log",
+      "sha256": "1bb71964eb52894c85e7020ebe986d94b3612b2f89ee8f0e9d540845fa09a524",
+      "tail": "PASS R27: own-drive settings boundaries for four teams, owner shared scope and one consent redirect, real person filters, test/closed PO filtering and three-business-day Asked quiet period.\n.....\n----------------------------------------------------------------------\nRan 5 tests in 0.917s\n\nOK\nPASS own-drive tool write/list/reopen, retained legacy files and foreign-seat refusal for four profiles."
+    },
+    {
+      "command": "R27 full owner/Lucas browser sweep",
+      "privateLog": "round27-browser-final5.log",
+      "sha256": "1c9577aa7f3805df47ce37c6f651c2477646aed5142ceebaf1fed09f49bc39b2",
+      "tail": "lucas 390 tools/dash PASS\nlucas 390 permits/permits PASS\nlucas 390 permits/insp PASS\nlucas 390 permits/review PASS\nlucas 390 permits/portals PASS\nlucas 390 hr/uniforms PASS\n{\"pass\":292,\"fail\":0,\"pageErrors\":0}"
+    },
+    {
+      "command": "R27 final report/Ideas/money correction checks",
+      "privateLog": "round27-final-polish.log",
+      "sha256": "7f1ebf2ef7c6a16b2c42e72389d9b0741108bf5e4e2eaff4835840bf71d2c910",
+      "tail": "owner 390 service/reports PASS\nowner 390 service/maintenance PASS\nowner 390 finance/ar PASS\nlucas 390 construction/visits PASS\nlucas 390 service/reports PASS\nlucas 390 service/maintenance PASS\n{\"pass\":16,\"fail\":0,\"pageErrors\":0}"
+    },
+    {
+      "command": "R27 final Ideas history checks",
+      "privateLog": "round27-ideas-final.log",
+      "sha256": "624a641995b13faf588aea94a915af4e1524cdfe7b0115acbe0c7a29be4a5bd9",
+      "tail": "owner 1440 ideas/parking PASS\nowner 390 ideas/parking PASS\n{\"pass\":2,\"fail\":0,\"pageErrors\":0}"
+    },
+    {
+      "command": "R27 23 Lead Times single/bulk/isolation cases",
+      "privateLog": "round27-lead-writes-final.log",
+      "sha256": "b2d269a406eeebb3c7ff30a930fa5cd5d80b58fbe56b550df67cfa63603c5eda",
+      "tail": "PERSIST service push 30\nowner 1440 service/leadtime PASS\nPERSIST service note R27 isolated persistence test\nowner 1440 construction/leadtime PASS\nowner 1440 service/leadtime PASS\nowner 1440 service/leadtime PASS\nowner 1440 construction/leadtime PASS"
+    },
+    {
+      "command": "R27 Spend OK/Not OK/Snooze + repeated denied write",
+      "privateLog": "round27-spend-writes.log",
+      "sha256": "3ef6071954737988d6498330ef57942323315785b08e405434805d3a1f2702a8",
+      "tail": "owner 1440 construction/spend PASS\nowner 1440 construction/spend PASS\nowner 1440 construction/spend PASS\nPASS Spend OK/Not OK/Snooze survive reload; permission failures are isolated/deduped; team Spend remains absent."
+    },
+    {
+      "command": "R27 personal/decision/filter reload checks",
+      "privateLog": "round27-writes-final.log",
+      "sha256": "2f6249550cc4fed1555e09e12f65b3ac6ce9c104e2e48fde59fc30611e82fb3a",
+      "tail": "owner 1440 service/callbacks PASS\nowner 1440 service/callbacks PASS\nowner 1440 construction/todo PASS\nlucas 1440 service/callbacks PASS\nlucas 1440 service/callbacks PASS\nlucas 1440 construction/todo PASS\nPASS 7 write/filter checks"
+    },
+    {
+      "command": "R27 real JPEG/viewer/report routes",
+      "privateLog": "round27-photos-final.log",
+      "sha256": "b199991677f2881c07fad3f441d73c69ef31034f079a0678fa7ae2b6a97261a0",
+      "tail": "owner 1440 service/reports PASS\nowner 1440 service/maintenance PASS\nowner 390 construction/field PASS\nowner 390 construction/visits PASS\nowner 390 service/reports PASS\nowner 390 service/maintenance PASS\nPASS actual field-photo decode/viewer and all three visit-report pages at both sizes."
+    },
+    {
+      "command": "R27 v50-v58 saved preference migrations",
+      "privateLog": "round27-migrations-final.log",
+      "sha256": "2dbabc9229a091f7295530e4a6bb1146cce2a50bac72862a6a0b33163da38aa5",
+      "tail": "PASS nine browser migrations v50-v58: current Command Today, primary boxes open, old flags reset once"
+    },
+    {
+      "command": "R27 main/sub badge arithmetic",
+      "privateLog": "round27-badges-final3.log",
+      "sha256": "71b7d06fb8c3c60bdf1a1d524dfec0f2dcf0e80e68823928c23c8637635896b1",
+      "tail": "PASS 20 owner/team main-tab sums, numeric-only bubbles and Ideas From others exception."
+    },
+    {
+      "command": "R27 all tools/four profiles",
+      "privateLog": "round27-all-team-tools-final.log",
+      "sha256": "bb36db6fdca4d9858816b401f0092945732719dee7b2d8a20e7b1101133bff5f",
+      "tail": "tim 1440 tools/permits PASS\ntim 1440 tools/qr PASS\ntim 1440 tools/leadtime PASS\ntim 1440 tools/jobboard PASS\ntim 1440 tools/loadcalc PASS\ntim 1440 tools/dash PASS\nPASS every shared Tools row and retained R26 tools for all four profiles."
+    },
+    {
+      "command": "R27 own-drive Ops + 36 sidebar layouts",
+      "privateLog": "round27-ops-sidebar-final.log",
+      "sha256": "82ba8618c010c9fe9d3bbef5f79e27827e08e44089fee1b376c92d14f645640b",
+      "tail": "PASS operating To Do: Lucas date/assignment/Done attributed and reload-persistent; Service state contract; newest fetch header. PASS 36 owner/Lucas sidebar layouts, 100/125/150% zoom, persisted rail and quota failure."
+    },
+    {
+      "command": "R27 installed-mode v60 to v61 update",
+      "privateLog": "round27-update-proof.log",
+      "sha256": "462d65ee49312515d7e46b1308dbece6a94bfe1cd54536968b32450c9185a86a",
+      "tail": "Installing isolated local Edge PWA\nLaunching installed local Edge PWA\nPASS real installed Edge PWA v60 \u2192 v61 on normal load, notice once, old caches purged and focus-only next-version upgrade; metadata stays network-only."
+    },
+    {
+      "command": "R27 draft-only mock requests",
+      "privateLog": "round27-drafts-final.log",
+      "sha256": "2b85eadd62ed320811031524e0ffbe10cdfd6efac5eb6db51053130460d81e1b",
+      "tail": "DENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/wrapup/wrapup.html:?$select=lastModifiedDateTime\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Accounting/AP/INVOICES/AP%20APPROVAL%20REPORT.xlsx:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nPASS three isolated draft-only mocks; own/shared Mail.ReadWrite requests only, no additional send scope, zero real mail requests."
+    },
+    {
+      "command": "R27 foreground Send preservation, intercepted",
+      "privateLog": "round27-send-preservation-final.log",
+      "sha256": "a38af8fd1d9f1aa2b12d08c2cefaa6dc6fea233aa9302ba6d152f686ec6dad5d",
+      "tail": "DENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/wrapup/wrapup.html:?$select=lastModifiedDateTime\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Accounting/AP/INVOICES/AP%20APPROVAL%20REPORT.xlsx:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nPASS three isolated human Send preservation mocks; own/shared Mail.ReadWrite requests only, no additional send scope, zero real mail requests."
+    },
+    {
+      "command": "R27 refused Send keeps Outlook draft, intercepted",
+      "privateLog": "round27-send-denied.log",
+      "sha256": "07b745034ad207d89f823b6beb2f5a93e65550eba15a903b167358888539065b",
+      "tail": "DENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/wrapup/wrapup.html:?$select=lastModifiedDateTime\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Accounting/AP/INVOICES/AP%20APPROVAL%20REPORT.xlsx:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nDENIED_REQUEST25 {\"path\":\"/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/root:/Open%20Construction%20Projects/Claude%20outputs/boards/finance/ar-latest.json:/content\",\"method\":\"GET\",\"tab\":\"command\",\"sub\":\"email\",\"account\":\"lucas.barker@omnimechusa.com\"}\nPASS three isolated denied-send fallback mocks; own/shared Mail.ReadWrite requests only, no additional send scope, zero real mail requests."
+    },
+    {
+      "command": "R27 9 native shared calculators",
+      "privateLog": "round27-native-final.log",
+      "sha256": "69d99838378f9f8425cb92dc77abbe9b3e20e6ff3e0fb41fed107552e6818e00",
+      "tail": "PASS: 9 real shared tool sources mount in one shell, no authored styles/iframes/nested cards; native indoor-temperature calculation changes the result; writes isolated to own team area."
+    },
+    {
+      "command": "R27 independent calculator config",
+      "privateLog": "round27-native-config-final.log",
+      "sha256": "95f0f7e761b5b2363a8a20ac5b3a1c43b5d6e685e889d1015dc662fb2da0bbc4",
+      "tail": "PASS independent config/load order: slow=17, fast=49, no cross-tool state"
+    },
+    {
+      "command": "Jobsite preservation: offline PHP tests",
+      "privateLog": "round27-jobsite-preservation.log",
+      "sha256": "a917cd0b5bd179fffca986f805429fda18a7b0eaabb1330fcbbe929dae30c18d",
+      "tail": "    + CategoryInfo          : NotSpecified: (......:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError\n \n----------------------------------------------------------------------\nRan 6 tests in 0.414s\n\nOK"
+    }
+  ]
+}

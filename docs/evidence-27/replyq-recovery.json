@@ -1,0 +1,39 @@
+{
+  "observed": [
+    {
+      "source": "boards/cc/replyq.json",
+      "checkedAt": "2026-12-16T21:33:03.610650+00:00",
+      "readable": true,
+      "bytes": 426974,
+      "sha256": "58fa40d1e3d6bb33ae3677fbbc6df5b85850c7829073dd75eb56f58c22b5140c",
+      "keys": [
+        "seededFrom",
+        "updatedAt",
+        "docs"
+      ],
+      "updatedAt": "2026-12-16T21:22:55.225996+00:00",
+      "docsCount": 264,
+      "attributes": 32
+    },
+    {
+      "source": "boards/cc/replyq-packets.json",
+      "checkedAt": "2026-12-16T21:33:03.613770+00:00",
+      "readable": true,
+      "bytes": 9155,
+      "sha256": "0d273c26c38e9f85baec8c9e8d33fcde13a746044342e30e6b281ef4ec6db808",
+      "keys": [
+        "updatedAt",
+        "mailbox",
+        "completeInboxRead",
+        "writer",
+        "docs",
+        "waiting",
+        "packetMaxBytes"
+      ],
+      "updatedAt": "2026-12-16T21:22:55.225996+00:00",
+      "docsCount": 7,
+      "attributes": 32
+    }
+  ],
+  "cause": "A later current version became locally readable after the earlier failed reads/pin. Pin success is not proven causal. No conflict content restored and no remote Graph acceptance claimed."
+}

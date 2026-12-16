@@ -9,6 +9,25 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
 
  async function io(r){
   const rel=r.relative||'';
+  if(r.op==='own-root')return {id:'own-root27'};
+  if(r.op==='own-invite'){const b=typeof r.args.body==='string'?JSON.parse(r.args.body):r.args.body;assert.equal(b.sendInvitation,false);assert.deepEqual(b.roles,['read']);assert.equal(b.recipients[0].email,'tcm@omnimechusa.com');return {value:[]};}
+  if(rel.startsWith('Apps/Omni Command Center/')){
+   if(r.op==='write'){
+    const b=typeof r.content==='string'?JSON.parse(r.content):r.content;
+    if(b.folder){folders.add(rel+'/'+b.name);return {id:'own-folder27'};}
+    state.set(rel,typeof r.content==='string'?r.content:JSON.stringify(r.content));
+    if(rel.includes('/Requests/ops-requests/')){
+     const target=path.join(isolated,'boards',b.actor,'ops-requests',b.id+'.json');syncfs.mkdirSync(path.dirname(target),{recursive:true});syncfs.writeFileSync(target,JSON.stringify(b));writes.push({actor:b.actor,transport:'own-drive request'});
+     execFileSync('python',['-c','import sys;sys.path.insert(0,sys.argv[1]);import operating_requests26 as m;m.run(sys.argv[2])',path.resolve('tools/pc26'),isolated],{stdio:'pipe'});
+     for(const area of ['construction','service']){const target=path.join(isolated,'boards',area,'todo-state.json');if(syncfs.existsSync(target))state.set('Open Construction Projects/Claude outputs/boards/'+area+'/todo-state.json',syncfs.readFileSync(target,'utf8'));}
+    }return {id:'own-file27'};
+   }
+   if(r.op==='read'){if(state.has(rel))return state.get(rel);throw Error('404 own file not created');}
+   if(r.op==='stat'){if(folders.has(rel)||state.has(rel))return {id:'own-request-folder27',eTag:'test'};throw Error('404 own folder not created');}
+   if(r.op==='list')return [];
+  }
+  if(r.op==='write'&&['Apps','Apps/Omni Command Center'].includes(rel)){const b=typeof r.content==='string'?JSON.parse(r.content):r.content;folders.add(rel+'/'+b.name);return {id:'own-root27'};}
+
   if(r.op==='write'&&/\/boards\/(lucas|josh|jack|tim)\/ops-requests\/[-a-f0-9]+\.json$/.test(rel)){
    const relative=rel.slice(rel.indexOf('boards/')),file=path.join(isolated,relative);syncfs.mkdirSync(path.dirname(file),{recursive:true});syncfs.writeFileSync(file,r.content);
    execFileSync('python',['-c','import sys;sys.path.insert(0,sys.argv[1]);import operating_requests26 as m;m.run(sys.argv[2])',path.resolve('tools/pc26'),isolated],{stdio:'pipe'});
@@ -40,9 +59,9 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   const page=await open('lucas');
   const item=await page.evaluate(()=>{const c=view.querySelector('[data-ops-todo-id24]');if(!c)throw Error('Published operating item missing');return {id:c.dataset.opsTodoId24,d:{...c.querySelector('[data-x="wdone"]').dataset}};});
   await page.evaluate(async d=>{await X.wdate({...d,next:'1'});await X.wassign({...d,p:'Josh'});},item.d);
-  let saved=[...state.values()].map(JSON.parse)[0].docs[item.id];assert.equal(saved.actor,'lucas');assert.equal(saved.assignee,'Josh');assert(saved.due);
+  let saved=[...state.entries()].filter(([key])=>key.endsWith('/construction/todo-state.json')).map(([,v])=>JSON.parse(v))[0].docs[item.id];assert.equal(saved.actor,'lucas');assert.equal(saved.assignee,'Josh');assert(saved.due);
   await page.evaluate(async d=>{await X.wdone(d);},item.d);
-  saved=[...state.values()].map(JSON.parse)[0].docs[item.id];assert.equal(saved.status,'done');assert.equal(saved.by,'lucas.barker@omnimechusa.com');
+  saved=[...state.entries()].filter(([key])=>key.endsWith('/construction/todo-state.json')).map(([,v])=>JSON.parse(v))[0].docs[item.id];assert.equal(saved.status,'done');assert.equal(saved.by,'lucas.barker@omnimechusa.com');
   assert.equal(await page.locator('.ops-open24 [data-ops-todo-id24="'+item.id+'"]').count(),0);
   await page.reload();await page.waitForFunction(()=>window.CCSidebar24);await configure(page,'lucas');
   assert.equal(await page.locator('.ops-open24 [data-ops-todo-id24="'+item.id+'"]').count(),0,'Done persists after reload');
@@ -67,7 +86,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    await p.close();
   }
   assert.deepEqual(errors,[]);
-  const proof={kind:'software acceptance, synthetic identity, team-owned requests and the real Python shared-state projector in TEMP; zoom emulated, NOT native installed-app sign-in',doneReload:{actor:saved.actor,status:saved.status,persisted:true},dateAndAssignment:true,serviceStateContract:true,headerNewestFetch:true,storageFailureSurvived:true,layouts,errors};
+  const proof={kind:'software acceptance, synthetic identity, own-drive requests (reader simulated) and the real Python shared-state projector in TEMP; zoom emulated, NOT native installed-app sign-in',doneReload:{actor:saved.actor,status:saved.status,persisted:true},dateAndAssignment:true,serviceStateContract:true,headerNewestFetch:true,storageFailureSurvived:true,layouts,errors};
   await fs.writeFile(path.join(h.report,'ops-sidebar24-software.json'),JSON.stringify(proof,null,2));
   console.log('PASS operating To Do: Lucas date/assignment/Done attributed and reload-persistent; Service state contract; newest fetch header. PASS '+layouts.length+' owner/Lucas sidebar layouts, 100/125/150% zoom, persisted rail and quota failure.');
  }finally{await browser.close();h.server.close();}

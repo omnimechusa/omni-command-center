@@ -1,0 +1,3228 @@
+{
+  "baseline": "5edb09b",
+  "appRoot": "C:\\Users\\TOMMIT~1\\AppData\\Local\\Temp\\round27-compat-base60",
+  "bootstrap": "current tools/parity-local.cjs",
+  "limitations": "Local browser only. Empty synthetic personal mail/calendar/tasks. All mutations blocked. Static optional asset failures are not causal unless a route errors. Feed reads are cached by parity bootstrap on first access; not an atomic feed snapshot.",
+  "results": [
+    {
+      "person": "owner",
+      "route": "command/today",
+      "actual": "command/today",
+      "errors": [],
+      "panels": [],
+      "couldNotRefresh": false,
+      "characters": 26247,
+      "reads": []
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "actual": "command/email",
+      "errors": [],
+      "panels": [],
+      "couldNotRefresh": false,
+      "characters": 442,
+      "reads": [
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/rlearn.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/sig.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/sig.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "mail",
+          "path": "/me/mailFolders/sentitems/messages?$top=1&$orderby=sentDateTime desc&$select=body",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/filing-map.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "stat",
+          "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "read",
+          "path": "Open Construction Projects/Claude outputs/boards/cc/replymeta.json",
+          "method": "GET"
+        },
+        {
+          "person": "owner",
+          "route": "command/email",
+          "op": "mail",
+          "path": "/me/mailFolders/drafts/messages?$filter=createdDateTime ge 2026-12-02T21:33:28.193Z&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "person": "lucas",
+      "route": "command/today",
+      "actual": "command/today",
+      "errors": [],
+      "panels": [],
+      "couldNotRefresh": false,
+      "characters": 127,
+      "reads": []
+    },
+    {
+      "person": "lucas",
+      "route": "command/email",
+      "actual": "command/email",
+      "errors": [],
+      "panels": [],
+      "couldNotRefresh": false,
+      "characters": 118,
+      "reads": [
+        {
+          "person": "lucas",
+          "route": "command/email",
+          "op": "mail",
+          "path": "/me/mailFolders/sentitems/messages?$top=1&$orderby=sentDateTime desc&$select=body",
+          "method": "GET"
+        },
+        {
+          "person": "lucas",
+          "route": "command/email",
+          "op": "mail",
+          "path": "/me/mailFolders?$top=100&includeHiddenFolders=true&$select=id,displayName,childFolderCount",
+          "method": "GET"
+        },
+        {
+          "person": "lucas",
+          "route": "command/email",
+          "op": "mail",
+          "path": "/me/mailFolders/drafts/messages?$filter=createdDateTime ge 2026-12-02T21:33:31.637Z&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "reads": [
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/tools/catalog.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\ui-decisions24.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:24.350Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$filter=receivedDateTime ge 2026-12-02T21:33:24.351Z and from/emailAddress/address eq 'Joyce.Aguilar@omnimechusa.com'&$orderby=receivedDateTime desc&$top=40&$select=subject,receivedDateTime,body,webLink",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/ar-latest.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/needs.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:24.356Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-status24.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/findings.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:24.359Z&endDateTime=2026-12-17T21:33:24.359Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:24.394Z&endDateTime=2026-12-17T21:33:24.394Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"contact form\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/siteChecks.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/mgmt/todos.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/reports/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/reports/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/field-actions.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\field-actions.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/drafts/messages?$top=100&$select=id",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/live.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/pl_class.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/trips.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/agreements.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/status.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/parts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"quote request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"contact form\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"service request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"quote request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"new submission\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"service request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"omnimechusa.com form\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"new submission\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"request a quote\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"omnimechusa.com form\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/quotes.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"request a quote\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/exception-requests.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge 2026-12-16T08:00:00.000Z and receivedDateTime lt 2026-12-17T08:00:00.000Z and from/emailAddress/address ne 'tcm@omnimechusa.com'",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge 2026-12-16T08:00:00.000Z and receivedDateTime lt 2026-12-17T08:00:00.000Z and from/emailAddress/address ne 'tcm@omnimechusa.com'",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/timecards/people.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/exception-requests.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\ui-decisions24.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:26.230Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$filter=receivedDateTime ge 2026-12-02T21:33:26.230Z and from/emailAddress/address eq 'Joyce.Aguilar@omnimechusa.com'&$orderby=receivedDateTime desc&$top=40&$select=subject,receivedDateTime,body,webLink",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/ar-latest.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/needs.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:26.231Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-status24.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/findings.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:26.239Z&endDateTime=2026-12-17T21:33:26.239Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:26.483Z&endDateTime=2026-12-17T21:33:26.483Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/trips.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/agreements.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/status.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/parts.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"contact form\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"quote request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"service request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"new submission\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"omnimechusa.com form\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"request a quote\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/live.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/pl_class.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/siteChecks.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge 2026-12-16T08:00:00.000Z and receivedDateTime lt 2026-12-17T08:00:00.000Z and from/emailAddress/address ne 'tcm@omnimechusa.com'",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/rlearn.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sig.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sig.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$top=1&$orderby=sentDateTime desc&$select=body",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/filing-map.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replymeta.json",
+      "method": "GET"
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "op": "mail",
+      "path": "/me/mailFolders/drafts/messages?$filter=createdDateTime ge 2026-12-02T21:33:28.193Z&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/tools/catalog.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\ui-decisions24.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:28.685Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$filter=receivedDateTime ge 2026-12-02T21:33:28.686Z and from/emailAddress/address eq 'Joyce.Aguilar@omnimechusa.com'&$orderby=receivedDateTime desc&$top=40&$select=subject,receivedDateTime,body,webLink",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/ar-latest.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/needs.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/alerts.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$filter=sentDateTime ge 2026-12-12T21:33:28.691Z and hasAttachments eq true&$top=60&$select=subject,sentDateTime,bodyPreview&$expand=attachments($select=name,contentType,isInline)",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-status24.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/findings.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\lastreplies.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:28.694Z&endDateTime=2026-12-17T21:33:28.694Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-02T21:33:28.822Z&endDateTime=2026-12-17T21:33:28.822Z&$top=200&$select=subject,start",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"contact form\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/siteChecks.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "list",
+      "path": "Accounting/Tom/JobBoard/publish",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/mgmt/todos.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/reports/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/reports/items.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/field-actions.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\field-actions.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/drafts/messages?$top=100&$select=id",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/live.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/pl_class.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/trips.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/agreements.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/status.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/parts.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"quote request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "stat",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.txt",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.txt'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"contact form\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"service request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-14/board-data.js",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Accounting\\Tom\\JobBoard\\publish\\2026-12-14\\board-data.js'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"quote request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"new submission\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"service request\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Accounting/Tom/JobBoard/publish/2026-12-07/board-data.txt",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"omnimechusa.com form\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"new submission\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"request a quote\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"omnimechusa.com form\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/quotes.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$search=\"\\\"request a quote\\\"\"&$top=25&$select=subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId,isRead",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/exception-requests.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "method": "GET",
+      "reason": "ENOENT: no such file or directory, open 'C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\construction\\todo-state.json'"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge 2026-12-16T08:00:00.000Z and receivedDateTime lt 2026-12-17T08:00:00.000Z and from/emailAddress/address ne 'tcm@omnimechusa.com'",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/messages?$count=true&$top=1&$select=id&$filter=receivedDateTime ge 2026-12-16T08:00:00.000Z and receivedDateTime lt 2026-12-17T08:00:00.000Z and from/emailAddress/address ne 'tcm@omnimechusa.com'",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/timecards/people.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "read",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/exception-requests.json",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "mail",
+      "path": "/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "todo",
+      "path": "/me/todo/lists?$top=50",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "boot",
+      "op": "calendar",
+      "path": "/me/calendarView?startDateTime=2026-12-16T08:00:00.000Z&endDateTime=2026-12-18T08:00:00.000Z&$top=200&$orderby=start/dateTime&$select=id,subject,start,end,location,isAllDay,webLink,isOrganizer,organizer,attendees,responseStatus",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "command/email",
+      "op": "mail",
+      "path": "/me/mailFolders/sentitems/messages?$top=1&$orderby=sentDateTime desc&$select=body",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "command/email",
+      "op": "mail",
+      "path": "/me/mailFolders?$top=100&includeHiddenFolders=true&$select=id,displayName,childFolderCount",
+      "method": "GET"
+    },
+    {
+      "person": "lucas",
+      "route": "command/email",
+      "op": "mail",
+      "path": "/me/mailFolders/drafts/messages?$filter=createdDateTime ge 2026-12-02T21:33:31.637Z&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)",
+      "method": "GET"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-16T21:17:36.237045+00:00",
+  "file": "C:\\OmniAgent\\command-center24\\operating_sources27.py",
+  "backup": "C:\\OmniAgent\\round27-backups\\operating_sources27.py.before-addon1",
+  "beforeSha256": "7091e202b97dac945aa23eda6f8cbbbce8657a7b5b2f70cd744e565439fd7c41",
+  "afterSha256": "7dd21474ca0f1d4b32a907ab1ac8eddf72e33523f8808e7ee16fa484d74257f7",
+  "reason": "Read daily pos.items[] as well as legacy docs map; preserve ambiguity rejection and original source timestamps.",
+  "readback": {
+    "poItems": 51,
+    "itemsWithSourceId": 0,
+    "unambiguousLinks": 1956,
+    "sourceAsOf": "2026-12-16T17:16:00.425236+00:00",
+    "checkedAt": "2026-12-16T21:17:36.293728+00:00",
+    "originalFeedIsNotAWriteTarget": true
+  }
+}

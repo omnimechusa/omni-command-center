@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-16T18:54:10.255267+00:00",
+  "methods": [
+    "GET"
+  ],
+  "health": {
+    "ok": true,
+    "version": "1.0.5",
+    "docs_ok": true,
+    "test_mode": true,
+    "storage": "database"
+  },
+  "job26119Published": false,
+  "redirects": [
+    {
+      "job": "26119",
+      "status": 302,
+      "cached": "MISS",
+      "correct": true,
+      "targetHash": "44b95202f8fe4727b7c325b7746de45d6f28ab1b41b913ba6b97b9d8c6ef1e49"
+    },
+    {
+      "job": "26131",
+      "status": 302,
+      "cached": "MISS",
+      "correct": true,
+      "targetHash": "44b95202f8fe4727b7c325b7746de45d6f28ab1b41b913ba6b97b9d8c6ef1e49"
+    },
+    {
+      "job": "26134",
+      "status": 302,
+      "cached": "MISS",
+      "correct": true,
+      "targetHash": "44b95202f8fe4727b7c325b7746de45d6f28ab1b41b913ba6b97b9d8c6ef1e49"
+    },
+    {
+      "job": "26136",
+      "status": 302,
+      "cached": "MISS",
+      "correct": true,
+      "targetHash": "44b95202f8fe4727b7c325b7746de45d6f28ab1b41b913ba6b97b9d8c6ef1e49"
+    }
+  ],
+  "flushPostNotRepeated": true
+}

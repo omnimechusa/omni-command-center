@@ -86,7 +86,7 @@ body.cc-design :is(.kpi.good,.metric.good,.good-number) :is(.v,.value,.amt,.numb
 body.cc-design :is(.kpi.bad,.metric.bad) :is(.v,.value,.amt,.number,b){color:var(--cc-bad)}
 body.cc-design :is(.kpi.warn,.metric.warn) :is(.v,.value,.amt,.number,b){color:var(--cc-warn)}
 body.cc-design .cc-hero{
-  display:block;width:fit-content;max-width:100%;font-size:34px!important;line-height:38px!important;
+  display:block;width:fit-content;max-width:100%;font-size:var(--cc-fit-value27,34px)!important;line-height:38px!important;
   font-weight:800!important;letter-spacing:-.035em;color:var(--cc-text)!important;
   text-shadow:none;background:none!important;padding:0 0 4px;border-bottom:1px solid var(--cc-accent)
 }

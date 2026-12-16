@@ -1,0 +1,1 @@
+Existing pc24.py host: raw-source staging inside its existing GET-only Graph context every four hours; operating projections each run; full accessible chat-history cache every four hours. No scheduled task changes. Full reviewed delta retained in round27-backups.

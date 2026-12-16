@@ -363,12 +363,24 @@ paintNav=function(){
 setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);
 
 let down1204=null, refreshing1204=false;
+function pullBlocked1204(target){
+  return !!target?.closest?.('input,select,textarea,iframe,aside,[role="dialog"],#sheet,#cc-lightbox')||
+    [...document.querySelectorAll('#sheet:not([hidden]),#cc-lightbox:not([hidden]),#toolbox:not([hidden]),.drawer-panel18:not([hidden])')].some(node=>node.getClientRects().length);
+}
 window.addEventListener('touchstart',event=>{
   down1204=null;
-  if(event.touches.length!==1||window.scrollY>1||liveBusy()||event.target.closest('input,select,textarea,iframe'))return;
+  if(event.touches.length!==1||refreshing1204||window.scrollY>1||liveBusy()||pullBlocked1204(event.target))return;
   const {clientX,clientY}=event.touches[0];
   down1204={clientX,clientY};
 },{passive:true});
+
+window.addEventListener('touchmove',event=>{
+  if(!down1204)return;
+  if(event.touches.length!==1||window.scrollY>1||pullBlocked1204(event.target)){down1204=null;return;}
+  const {clientX,clientY}=event.touches[0],dx=Math.abs(clientX-down1204.clientX),dy=clientY-down1204.clientY;
+  if(dx>50||dy<0){down1204=null;return;}
+  if(dy>10&&dy>dx&&event.cancelable)event.preventDefault();
+},{passive:false});
 
 window.addEventListener('touchcancel',()=>{down1204=null;},{passive:true});
 window.addEventListener('touchend',async event=>{
@@ -380,9 +392,7 @@ window.addEventListener('touchend',async event=>{
   const refresh=$('#refresh');
   refresh.classList.add('spin');
   try{
-    const route=cur.tab+'_'+sub();
-    for(const key of routeReads1204.get(route)||[]) delete mem[key];
-    await render();
+    await refresh.onclick?.call(refresh,event);
     $('#stamp').textContent='Updated '+time(new Date());
   } finally {refreshing1204=false;refresh.classList.remove('spin');}
 },{passive:true});
@@ -426,27 +436,52 @@ V.finance_ar=async()=>{
 
 const fieldDropManifests15=new Map();
 async function fieldDropPhotos1204(report,mode='field'){
+  const visitRelation=value=>{
+    const aliases=[value?.visit_id,value?.visitId].filter(id=>typeof id==='string'&&id.trim());
+    return {id:aliases[0],conflict:new Set(aliases).size>1};
+  };
+  const targetVisit=visitRelation(report);
+  if(mode==='service'&&targetVisit.conflict)return [];
+  // Prefer the report's exact exported URLs; no manifest round trip is needed.
+  const direct=(report?.photos||[]).flatMap(photo=>{try{const relation=visitRelation(photo);if(mode==='service'&&(relation.conflict||(targetVisit.id&&relation.id&&targetVisit.id!==relation.id)))return [];const u=new URL(photo.webUrl||photo.url||photo.fullUrl);if(u.hostname!=='omnimechusa.sharepoint.com')return [];const path=decodeURIComponent(u.pathname).split('/Shared Documents/')[1];return path?[{name:photo.name||path.split('/').pop(),reportId:String(report.id),fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:u.href,photoScope:mode==='service'&&targetVisit.id&&relation.id===targetVisit.id?'visit':'report'}]:[];}catch{return [];}});
+  if(direct.length)return direct;
+
   const day=String(report?.date||'').slice(0,10), job=String(report?.job_no||report?.job||'').trim().toUpperCase();
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!job)return [];
-  if(!fieldDropManifests15.has(day))fieldDropManifests15.set(day,spJSON('Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json','no-store').catch(()=>({photos:[]})));
+  if(!fieldDropManifests15.has(day))fieldDropManifests15.set(day,spJSON('Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json','no-store').catch(error=>({photos:[],sourceFailure:error.message||'Photo export is unavailable'})));
   const manifest=await fieldDropManifests15.get(day), id=String(report?.id||'');
-  return (manifest?.photos||[]).flatMap(photo=>{
+  const matched=(manifest?.photos||[]).flatMap(photo=>{
     const file=String(photo.file||'').split(/[\\/]/).pop(), f=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_fr_(.+)_(\d{2})\.jpg$/i), s=file.match(/^(\d{4}-\d{2}-\d{2})_(SA\d+-\d+|\d+)_svc_(\d{2})\.jpg$/i);
     // Daily-drop names retain the first six characters of the full BuildOps report UUID.
-    const match=mode==='service'?!!s&&s[1]===day&&s[2]===job:!!f&&f[1]===day&&f[2]===job&&!!id&&id.toLowerCase().startsWith(f[3].toLowerCase());
-    if(!match)return [];
+    const photoVisit=visitRelation(photo);
+    let photoScope='report';
+    if(mode==='service'){
+      if(photoVisit.conflict)return [];
+      // A report record ID is not a visit ID. Compare only explicit source relations.
+      if(targetVisit.id&&photoVisit.id){
+        if(targetVisit.id!==photoVisit.id)return [];
+        photoScope='visit';
+      }else if(id&&typeof photo.reportId==='string'&&photo.reportId===id){
+        photoScope='report';
+      }else{
+        if(!s||s[1]!==day||s[2]!==job)return [];
+        photoScope='job-day';
+      }
+    }else if(!f||f[1]!==day||f[2]!==job||!id||!id.toLowerCase().startsWith(f[3].toLowerCase()))return [];
     const path='Marketing/Social Media/BuildOps Photos/'+day+'/'+file;
-    return [{name:file,reportId:id,fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:''}];
+    return [{name:file,reportId:id,fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:'',photoScope}];
   });
+  if(manifest.sourceFailure)matched.sourceFailure='Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json: '+manifest.sourceFailure+'; Omni field report media has not supplied a readable manifest.';return matched;
 }
 function fieldMedia1204(day, report, fallback, dropPhotos=null) {
   const texts=(day?.texts||[]).map(m=>'<div class="card"><div class="s">'+esc(m.sender)+' · '+esc(dts(m.time))+'</div><div class="p">'+esc(m.text)+'</div></div>');
-  const photos=(dropPhotos===null?(day?.photos||[]).filter(p=>p.reportId===String(report.id)):dropPhotos).map(p=>
+  const candidates=[...(day?.photos||[]).filter(p=>p.reportId===String(report.id)),...(dropPhotos||[])],seen=new Set(),unique=candidates.filter(p=>{const key=p.fullPath||p.fullUrl||p.name;if(seen.has(key))return false;seen.add(key);return true;});
+  const photos=unique.map(p=>
     '<button class="btn" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
     '" aria-label="Enlarge '+esc(p.name)+'">'+(p.thumbnailPath?'<img data-field-thumb="'+esc(p.thumbnailPath)+'" alt="'+esc(p.name)+
       '" style="display:block;height:80px;max-width:140px;object-fit:cover">':esc(p.name))+'</button>');
   return (texts.length?'<h3>Crew texts</h3>'+texts.join(''):'')+
-    (photos.length?'<div class="seg" style="flex-wrap:nowrap;overflow:auto">'+photos.join('')+'</div>':fallback(report));
+    (photos.length?'<div class="seg" style="flex-wrap:nowrap;overflow:auto">'+photos.join('')+'</div>'+(unique.some(p=>p.photoScope==='job-day')?'<small class="source-age27">Job/day photos from the BuildOps photo export. This source does not identify an individual visit; these are not claimed to belong to this visit alone.</small>':''):(dropPhotos?.sourceFailure?'<small class="source-age27">BuildOps photo export / '+esc(report.date||'date unavailable')+': the report photo manifest could not be read. Existing exported reports remain available.</small><details class="reference27"><summary>Photo source details</summary>'+esc(dropPhotos.sourceFailure)+'</details>':fallback(report)||'<small>No photos exported for this report. Source: Omni field report media / '+esc(report.date||'date unavailable')+'.</small>'));
 }
 const fieldImages1204=new Map();
 const fieldObserver1204=new IntersectionObserver(entries=>{
@@ -455,13 +490,13 @@ const fieldObserver1204=new IntersectionObserver(entries=>{
     fieldObserver1204.unobserve(target);
     const path=target.dataset.fieldThumb;
     if(!fieldImages1204.has(path))fieldImages1204.set(path,spBuf(path).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(()=>null));
-    fieldImages1204.get(path).then(url=>{if(url)target.src=url;});
+    fieldImages1204.get(path).then(url=>{if(url)target.src=url;else{target.hidden=true;target.parentElement.insertAdjacentHTML('beforeend','<small>Photo source unavailable: '+esc(path)+'. Last exported report retained; check Microsoft file permission or the PC photo export.</small>');}});
   }
 });
 W.construction_field=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
 X.fieldPhoto1204=async d=>{
   const buttons=[...view.querySelectorAll('[data-x="fieldPhoto1204"]')],selected=buttons.find(b=>b.dataset.path===d.path&&b.dataset.url===d.url)||buttons.find(b=>b.dataset.path===d.path);
-  const group=selected?.closest('.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
+  const group=selected?.closest('[data-report-key27],.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
   if(!rows.length)rows.push(d);
   const items=rows.map(r=>({alt:'Field report photo',...(r.path?{load:async()=>URL.createObjectURL(new Blob([await spBuf(r.path)]))}:{src:r.url})}));
   CCPhotoLightbox.openGroup(items,Math.max(0,rows.findIndex(r=>r.path===d.path&&r.url===d.url)));

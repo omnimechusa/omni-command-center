@@ -10,7 +10,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#account-chip23,#acc
 window.CCAccountMenu23();
 // A main Ideas area preserves the existing parking renderer and scoped writes.
 main18.splice(main18.indexOf('command')+1,0,'ideas');names18.ideas='Ideas';icons21.ideas='✧';
-TABS.ideas=[['parking','Parking lot / Ideas']];V.ideas_parking=V.command_parking;
+TABS.ideas=[['parking','Parking lot / Ideas'],['others','From others']];V.ideas_parking=V.command_parking;
 TABS.command=TABS.command.filter(([key])=>key!=='parking');redirects18.command.parking=['ideas','parking'];
 const profileSet23=CCProfiles.set;
 CCProfiles.set=function(p,email){if(p?.role==='owner'&&p?.tabs?.command?.includes('parking'))p={...p,tabs:{...p.tabs,command:p.tabs.command.filter(k=>k!=='parking'),ideas:['parking']}};return profileSet23(p,email);};

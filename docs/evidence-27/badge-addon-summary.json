@@ -1,0 +1,2595 @@
+{
+  "audit": "round27 addon badge D",
+  "result": "SOFTWARE_PASS_FAKE_AUTH",
+  "completedAt": "2026-12-16T22:07:13.361Z",
+  "summary": {
+    "rows": 138,
+    "pass": 138,
+    "fail": 0,
+    "blocked": 0,
+    "uncertified": 0
+  },
+  "ownerRoutes": 78,
+  "lucasRoutes": 60,
+  "referencePolicyRoutes": 48,
+  "actionablePredicateRoutes": 90,
+  "authenticationBoundary": {
+    "software": "138 registered routes under explicit fake identity and real synced shared feeds; owner GET snapshot and Lucas Graph fixtures",
+    "realMicrosoftPersonalVerification": "UNVERIFIED",
+    "liveLucasAcceptance": "UNVERIFIED"
+  },
+  "pageErrors": 0,
+  "sourceHashes": {
+    "app.js": "9e6cb688b042cad1539f402edd70492188e436e4b1de7ef1fac381ceebe2b7ae",
+    "app5.js": "962ac9e6bfa7b1266669c92c96a887f564d4b2d672b63aba5ca198d63017e23f",
+    "app27.js": "f937474a24ed30dbdf70f8e8a12ea74d07241928d0f0daaecc121e20fa128fcd",
+    "app24.js": "493bc333d62ef8982fd7141ec413c250eea65b5e024d7c38b013328c7781bbf4",
+    "team24.js": "576178820cd6398f3d5be3d8458633e941bd987042092fe3e81888c6d80bbbe2"
+  },
+  "sourceHashesAfter": {
+    "app.js": "9e6cb688b042cad1539f402edd70492188e436e4b1de7ef1fac381ceebe2b7ae",
+    "app5.js": "962ac9e6bfa7b1266669c92c96a887f564d4b2d672b63aba5ca198d63017e23f",
+    "app27.js": "f937474a24ed30dbdf70f8e8a12ea74d07241928d0f0daaecc121e20fa128fcd",
+    "app24.js": "493bc333d62ef8982fd7141ec413c250eea65b5e024d7c38b013328c7781bbf4",
+    "team24.js": "576178820cd6398f3d5be3d8458633e941bd987042092fe3e81888c6d80bbbe2"
+  },
+  "sourceChangedDuringAudit": [],
+  "privateEvidenceSha256": "7c62363add1b6f88fd22744d4c46667d7deefaa5abbb885f1059420fefedd8ab",
+  "privateOriginalCommandLogSha256": "a1b202e7d565e2951969b6d719a74b638a2c2cc578ef5726f46a10b9e28a9188",
+  "sourceReadProvenance": {
+    "versions": 104,
+    "privateManifestCanonicalJsonSha256": "3c67f49a0e5d18d3b36826171faf9f578fa35895942bf1c2ac0aaafcc3cf456c",
+    "meaning": "SHA-256 of actual successful text source responses served by the read-only local synced-file transport; no invented source rows, no feed edits. Binary/photo responses and synthetic Graph fixtures excluded.",
+    "publicVersionHashes": [
+      {
+        "sha256": "0220004940b99e256658eeda0866c56975abab763279a8d3f14b50b77d54ec85",
+        "bytes": 348115
+      },
+      {
+        "sha256": "039edefe709ca82ae185f3c76b80c6d50726d811ecd87b4168ecfaa343ecd4cf",
+        "bytes": 233
+      },
+      {
+        "sha256": "0ac05947939ac556fbe12c55122561a42ffcbb8be391e066ce99c987bce579ea",
+        "bytes": 392
+      },
+      {
+        "sha256": "0d98f09c433b34cd072e7eebaf349849fbfd8632a58097e5e26f1d9fcd0a30a2",
+        "bytes": 345273
+      },
+      {
+        "sha256": "0dd64f06e7d608b25e686c62577bf976ab07941961e0c76623990a0313a4691a",
+        "bytes": 53062
+      },
+      {
+        "sha256": "0f80cb12c2dc6cf4f251f6726a90e6e9ca7c2ad1590a2554adbfa9b2218a58da",
+        "bytes": 741
+      },
+      {
+        "sha256": "13ccc9197c4412e5361a3d58565c7dc6bd45ae702325fc65e6443de6a7b925ba",
+        "bytes": 8060
+      },
+      {
+        "sha256": "18b7c39e4f8a109494e758a7e9e84c1988462355b59a8396ac64e4eef021f576",
+        "bytes": 2493
+      },
+      {
+        "sha256": "19d82852aaa17b24304084f6dcbd79d1d7249d435b19bfaf1d77bd390e5c9531",
+        "bytes": 478058
+      },
+      {
+        "sha256": "1b230a36fe7d931dd8ce9d724440bf0f38099fce1530023eee396c90d8c28ea1",
+        "bytes": 974
+      },
+      {
+        "sha256": "1bda01f2f8baa2cd105e8882c7e6afee2f9769561c09e8e8f441fa8160cb8c0d",
+        "bytes": 192970
+      },
+      {
+        "sha256": "1da8766582317f2ac1e32807e5dd3c5ff912e82c871e5cd2ef1218779a87c39d",
+        "bytes": 22511
+      },
+      {
+        "sha256": "24994cac61f815fb6f7477297b02d87b5f2db302ca6b5177e9753455cb9efc3d",
+        "bytes": 428553
+      },
+      {
+        "sha256": "26b5c4c2bb238a52527db69b975662cd161c35459655cf62363c07c1b4910ca0",
+        "bytes": 167417
+      },
+      {
+        "sha256": "2837123cbe6b505151f5cf649a6ac32d6fb61b73c19e3d9f52398cc45896018e",
+        "bytes": 66611
+      },
+      {
+        "sha256": "28d6d1c5b3525fcb8a7fd1cf4e2fa608fb178f3c60fd1d8e2b465e86956b30a4",
+        "bytes": 9955
+      },
+      {
+        "sha256": "299383dd979f83a5380da57a483f01eef6c975c7ac108d29ccc7017fb511b0ee",
+        "bytes": 61342
+      },
+      {
+        "sha256": "2b0ff6e5029cd5be20059725e9e306f847d4165897dd78b6c122e3679646d9a4",
+        "bytes": 181
+      },
+      {
+        "sha256": "2bd2c51e1483ef6277641ca554859194b384be848b5c7a0e74fe5c4ae3c40855",
+        "bytes": 193129
+      },
+      {
+        "sha256": "2c9f5e40fd1720dbb3edb8ffb85a87630486d279747e6fb46c44ef7afd12d198",
+        "bytes": 25911
+      },
+      {
+        "sha256": "2d708fcfd2db96ad18a5a4b9e84dac22bd129791901cc9ba6d37d96b94388e5d",
+        "bytes": 1683
+      },
+      {
+        "sha256": "2f29514275807406f4afe206ecd63c3a248b3c3a00cb7cd07c0f4c7c0cf2f367",
+        "bytes": 168
+      },
+      {
+        "sha256": "347a898232e90771bb249aa5ff4111ba86e46b88560474284458de484a3cf67e",
+        "bytes": 139312
+      },
+      {
+        "sha256": "39e9bb5110a58681892bc38de9705de27d3ad81fb225b45cf508231245c5f157",
+        "bytes": 4043798
+      },
+      {
+        "sha256": "3b1fc4c8f9d2afb2751529472b085ac259914cfef97cb19f3a7d2e088d531900",
+        "bytes": 30724
+      },
+      {
+        "sha256": "3bbb5d956b260a9b6f90e477a62a3ad5c678dfb1b1ca19bb91ab77e596e5c998",
+        "bytes": 11932
+      },
+      {
+        "sha256": "3d140430b1ea153dc3a7bbe3e3d8f2c0a1cb98fe9f9999aee08e7df117db3fb6",
+        "bytes": 32915
+      },
+      {
+        "sha256": "3eac939040ca9eab3a70569dc9db45d321a4067e06aafd24caec2275f6e84b93",
+        "bytes": 294391
+      },
+      {
+        "sha256": "3fdcf1d675ca56f01d117358b98b2a894923fc95f4f26adc69417aad80f6e469",
+        "bytes": 77
+      },
+      {
+        "sha256": "46693cb035f93aed54c795e92e7965d31e34766539715c2136a102c2150d008c",
+        "bytes": 229354
+      },
+      {
+        "sha256": "4994c74498da3dad8cd240639af367c27ca23785e70d43d8c20923ba04621f8e",
+        "bytes": 15689
+      },
+      {
+        "sha256": "4d16f6231dccf02f41ed2713f841da1fa11378467df323a70e39c75cf8a17500",
+        "bytes": 5861
+      },
+      {
+        "sha256": "4e3838bfc7d8d75ed9777bb21551ac01bea2503e787da2321980c6a4ffdfcf67",
+        "bytes": 33730
+      },
+      {
+        "sha256": "4fcb8ff791080b5b8a9cd4de339aa19be6695418ea94f3777d75b81b07de8a11",
+        "bytes": 363023
+      },
+      {
+        "sha256": "54c291cc0ecb7d057600a5ca51ade292fd27b3eb359f484eb867bd237daa134e",
+        "bytes": 958802
+      },
+      {
+        "sha256": "55321c910438bbe58397a5a137b65c8ec38135df663edc403534415974113511",
+        "bytes": 5641
+      },
+      {
+        "sha256": "55c21abdca4365b990f25e39ed0d0118fce30ead66dbdefe7c43a2b2b3bd52ea",
+        "bytes": 82032
+      },
+      {
+        "sha256": "561cebf982456d5e913ffcf36920eabd27fa081569193f007ecb1628e6fe12a0",
+        "bytes": 192100
+      },
+      {
+        "sha256": "5803821a6189e9b074bece0de63eca340cc6c7e11bdee3012c8d468e1f6e096b",
+        "bytes": 8931
+      },
+      {
+        "sha256": "5cc337b4884774534ba62f4ea85867b87cf7d109987c4b3694e21805be4c1244",
+        "bytes": 131344
+      },
+      {
+        "sha256": "5cf3c91b27ea4fe7bac608361cef9e5f3fab5ba56261cd9b07315aec9409f437",
+        "bytes": 126596
+      },
+      {
+        "sha256": "62768f665c4caae0c4231c5076598e9b21dbe067411a8c1f10ace8dcfc9f75c7",
+        "bytes": 16384
+      },
+      {
+        "sha256": "69a201350cf1e574cced8d0800e16476b9c5d247c12c3943c6bd341445e3c19c",
+        "bytes": 11948
+      },
+      {
+        "sha256": "710ab6ea09e18ae0cedb6f60056200a6e04ef2bdb52741d085496687c3f5142d",
+        "bytes": 67360
+      },
+      {
+        "sha256": "7266415783e17ea012111c6c7f83bb7762f32e6d607293c1b4d57db7bb572f5a",
+        "bytes": 281
+      },
+      {
+        "sha256": "743a9742550a8bf5f5fff244a5b3ac3268bf6ae9d87510693345818468d9fb3e",
+        "bytes": 46298
+      },
+      {
+        "sha256": "7453470a26cd235600b11a8eed85133e9ea1628b20852f3fa30a607db2d74bbe",
+        "bytes": 177977
+      },
+      {
+        "sha256": "77fbf2178a14744c9f1ff8019794c4f8b5656fb1a199f052202a54502e0058f8",
+        "bytes": 49692
+      },
+      {
+        "sha256": "7a07cb8583df91f4ea9a6415dee18ccd3853b3a7d8fd23943b9b37c91760a8b2",
+        "bytes": 210818
+      },
+      {
+        "sha256": "8345cc79a6fd4d69bcb51c42ab8af949e7e9e634b09730ae729e22c40cf9f93c",
+        "bytes": 61711
+      },
+      {
+        "sha256": "83d9f058d258539877e1a9126ecd4ac7054d3db54f764b86411b412207ab440c",
+        "bytes": 2350
+      },
+      {
+        "sha256": "84f30c4570d7c9c1c780de2d98513672b1301299b05cd76d4dbf9a040d2a779d",
+        "bytes": 21658
+      },
+      {
+        "sha256": "8546e93d44f755ff5a14acb03127bb3fb7038eefa25c000d392cf7a184346b2f",
+        "bytes": 85542
+      },
+      {
+        "sha256": "859241c3a254cb8793963a44961264697bc39bc9479a7bbb87a79584e2573ab1",
+        "bytes": 9492
+      },
+      {
+        "sha256": "8b19971910e5b2bd73a42732a2ce32599eef38d3141c0a940f5251dfab808b44",
+        "bytes": 3102
+      },
+      {
+        "sha256": "93645c575edb13b2f4195d1f8df2bd9fdaed744416b11463993a831de4fc2567",
+        "bytes": 3091
+      },
+      {
+        "sha256": "9493d8e28ce7bec599321e62431121f3d72bc402c24b9dc23f8b63d5cf375ca7",
+        "bytes": 37328
+      },
+      {
+        "sha256": "95e02c4fdf469c04da3d733904e0a29eb88f88c19978ee7172824fb6091ffb83",
+        "bytes": 124514
+      },
+      {
+        "sha256": "971e3714b055641ca22f00c2da36f46ee52e96cd9ce03a63ba32e6c5f1ed227b",
+        "bytes": 179709
+      },
+      {
+        "sha256": "97f25cab2c4d1c0e5893498a866e498fc53754f5bbb6b58f85f0d9e5125d7b65",
+        "bytes": 436719
+      },
+      {
+        "sha256": "99118d6a666b8baa6f191bf1cba4d0c1cb296185236c7d1e5596b1055c281fc5",
+        "bytes": 21959
+      },
+      {
+        "sha256": "9c747e1bc88bae849a60359413950fc69be78f8dd7e9b6a7e723a69ca960bd85",
+        "bytes": 38326
+      },
+      {
+        "sha256": "9edffcc106e0744b158eafbc658c72667bbfcf387afe4fb3ed6e7074770f1fea",
+        "bytes": 180823
+      },
+      {
+        "sha256": "9f07f3fac053797502082ee1e7b18cd2b9774af777f7d9b9a394aa5157f69558",
+        "bytes": 2299
+      },
+      {
+        "sha256": "a16ce1d8a0be771e908a1831ca5910287824ee50762e35b419c415e70ed0e8ca",
+        "bytes": 9050
+      },
+      {
+        "sha256": "a1d3ea629a908ab5eb56f7ce5181aa575d378e09af1cac8558f4797b6495699f",
+        "bytes": 30058
+      },
+      {
+        "sha256": "a259e4b24c4b9b83e85a12a63db5f19ddd2a9257f5399a83d20404d9da5627fc",
+        "bytes": 2729472
+      },
+      {
+        "sha256": "a317bb1e378237b1388d79594060b267e33afc202627273b7b529f9b52a01b85",
+        "bytes": 2039
+      },
+      {
+        "sha256": "a791348c4e93a2f41694c0daa894c146cae1acee71cd7674bcb1311b0d70cde0",
+        "bytes": 775
+      },
+      {
+        "sha256": "ae3f0d404e0500fb533048eefa917141b18eadebdc5c3b9fa1a1c9342fee8d51",
+        "bytes": 133980
+      },
+      {
+        "sha256": "aeb6bd10edb194266d0b437777806909e767652bcc6926ab47e533b4405b45fb",
+        "bytes": 12867
+      },
+      {
+        "sha256": "b1e2045086667e7c40201d0d77ed4112b9bbed40a076ebdcd4b805c2e95b94c9",
+        "bytes": 35301
+      },
+      {
+        "sha256": "b5bade46874626de54dfaa506a7b1f015b411e4ed45f220bf32deb68a7ab741c",
+        "bytes": 5033
+      },
+      {
+        "sha256": "b6a5a666c0ecba41775c36b82ef63c7cbbbe3f035a76488cb79523fab3b40a77",
+        "bytes": 2463
+      },
+      {
+        "sha256": "b74131c7e85a4bc570876fa52bd40626a47729d0ad29a19c989abb5ea6942b3f",
+        "bytes": 180499
+      },
+      {
+        "sha256": "b877e13104b7e96053639817fbda2e742daa4fb9a4ffc91afbc36a32cd9637cc",
+        "bytes": 83436
+      },
+      {
+        "sha256": "ba1f4e489e043567fc1647b31aa319e124dc2ed47b7199bfdf9829831625291a",
+        "bytes": 8056
+      },
+      {
+        "sha256": "bcd52cd44789e3710354d0ba982bc1f9769d9f55252baf978b9c5aab5737aef9",
+        "bytes": 159955
+      },
+      {
+        "sha256": "be04ef6610cd79f142df8490876ca33f30e77196b2960507ec07e805025b010a",
+        "bytes": 258636
+      },
+      {
+        "sha256": "bfb9536c37af23d52467e159f727eb67075c4c6c9f2684dadde82f148d88479f",
+        "bytes": 119544
+      },
+      {
+        "sha256": "c2f589afe484b71165705784f838392c7d1479f0085388254a25caa2f05518cc",
+        "bytes": 839
+      },
+      {
+        "sha256": "c9239b9964e4f7446a369a4e69b05787c5a6ed1bc513a403503520bfc4ec6370",
+        "bytes": 21223
+      },
+      {
+        "sha256": "caf3e78d7e5b3ab9673b225437496d8f9b6053604e829787cc003e01adf5c5dc",
+        "bytes": 8250
+      },
+      {
+        "sha256": "d294f5817ad24bf6f095f731a8dcec150b05e0e338aacc89c7c25722338ac7f1",
+        "bytes": 73003
+      },
+      {
+        "sha256": "d3fffa063948bbc415ba5d4454dd86f4894c4dc737344937e003162992b75fba",
+        "bytes": 570926
+      },
+      {
+        "sha256": "d4f93843bf133f119782687d20f91af560eb90f7fd00967ed9d540b1316812cb",
+        "bytes": 139685
+      },
+      {
+        "sha256": "dbf3ee58157bb27ff2f443de6f40bb89a41c6284122fbf580af59b32dbe84630",
+        "bytes": 15293
+      },
+      {
+        "sha256": "dca24749e070ca6321b0ea648a8c7803c3f669e5adcb93754bba2521595d1850",
+        "bytes": 15430
+      },
+      {
+        "sha256": "dcb5d5db6a088e4ac894c01a3dda32f0006697c2ad3f72e490239ceef5dac31a",
+        "bytes": 657031
+      },
+      {
+        "sha256": "df6b404dcc162e9f19bf0b90db9b1b5364c394a93c79f76d43ffb94feaaf7f1d",
+        "bytes": 10016
+      },
+      {
+        "sha256": "e259123a993ac38ea114ced8e9b72473147f7baa720fcace468991be7c29e1c8",
+        "bytes": 2488361
+      },
+      {
+        "sha256": "e26962c5b6cc5aa54b3b1bcf174522780f1ceb219a52f18de0572d8892a468f7",
+        "bytes": 430
+      },
+      {
+        "sha256": "e475c7feb6769e44218e4814d1336b857e9d1476b66681a4a822c4b01b0c0e7c",
+        "bytes": 96049
+      },
+      {
+        "sha256": "e50bce48c33232eb7c3f7b40f5d83ea365aba1010427d0b850e895af3f6bee2f",
+        "bytes": 400256
+      },
+      {
+        "sha256": "e5b83f682d4925d205b3f1aeffc280ae5f3d1d52ff5968021d8d8d846178ea6c",
+        "bytes": 87660
+      },
+      {
+        "sha256": "e6afd9881784729add25620d3f3c03231b2e04ceab3b44650c2939287ecd943e",
+        "bytes": 53024
+      },
+      {
+        "sha256": "e7048f1957e6d3daf2a438fce1cb7caee37e672cc1545ce98b73ba489e7ada7a",
+        "bytes": 73
+      },
+      {
+        "sha256": "e730e2cc4b6577a2268db2ba0af69b4b22bdc32fa2ba93f435519683330367e3",
+        "bytes": 91801
+      },
+      {
+        "sha256": "e9d15cb8ec140179a6a8692446428fdf84885519322ee4059e00a7001956df63",
+        "bytes": 446
+      },
+      {
+        "sha256": "f0cc98f47fd2c21e879fdf7cb65a0164338845b1080435bf5cf562f31e2faefd",
+        "bytes": 106
+      },
+      {
+        "sha256": "f571ab6b8a65db86b8afa18ccd11f2acabad94eea298cdb0e184881ca60ccd54",
+        "bytes": 589011
+      },
+      {
+        "sha256": "f919b97828cbc990fca8a8e136eb07fe1378a9186b431355f6e7b82ddb84f6b8",
+        "bytes": 178965
+      },
+      {
+        "sha256": "fbd0729c737968e1ca00c761180ed7f5fccda99ceeeb8c52e93561c9a24927cc",
+        "bytes": 92815
+      },
+      {
+        "sha256": "fda9c76545a78b774087d177034e5d2260854a6f3e1cc7467827d90084702440",
+        "bytes": 57387
+      }
+    ]
+  },
+  "privacy": "Allowlisted counts, route predicates, code names and hashes only. No raw source JSON, headings, source paths, card titles, message/thread IDs, account addresses, dashboard rows or bodies.",
+  "rows": [
+    {
+      "person": "owner",
+      "route": "command/today",
+      "actual": "command/today",
+      "before": 306,
+      "badge": 306,
+      "expected": 306,
+      "predicate": "Independent union of rendered actionable dashboard bands keyed by source identity; calendar/upcoming-bid/lead rollup and non-urgent A/R aggregate reference excluded; systems retain source route and jobsite adds published file count",
+      "source": "DOM dashboard source identities + systems decision sources + jobsite count",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 465,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/email",
+      "actual": "command/email",
+      "before": 32,
+      "badge": 32,
+      "expected": 32,
+      "predicate": "Distinct Inbox conversation IDs with any unsunk message needing reply/draft/options/filing; Drafts reference excluded",
+      "source": "Inbox + independent replyq attention flags + sunk timestamps",
+      "status": "PASS",
+      "domCards": 48,
+      "tableRows": 435,
+      "actionButtons": 488,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/work",
+      "actual": "command/work",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Distinct project/title active chat cards waiting on you, excluding moving and sunk",
+      "source": "workItems + chat-card24",
+      "status": "PASS",
+      "domCards": 58,
+      "tableRows": 0,
+      "actionButtons": 351,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/personal",
+      "actual": "command/personal",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Distinct project/title active chat cards waiting on you, excluding moving and sunk",
+      "source": "workItems + chat-card24",
+      "status": "PASS",
+      "domCards": 6,
+      "tableRows": 0,
+      "actionButtons": 39,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/todo",
+      "actual": "command/todo",
+      "before": 47,
+      "badge": 47,
+      "expected": 47,
+      "predicate": "Open selected-list tasks due today/past; owner excludes delegated task titles",
+      "source": "own To Do snapshot/fixture",
+      "status": "PASS",
+      "domCards": 73,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/admin",
+      "actual": "command/admin",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Open management rows assigned to Tom; completed/duplicate/by-design/wont-fix excluded",
+      "source": "L.mgmt",
+      "status": "PASS",
+      "domCards": 7,
+      "tableRows": 0,
+      "actionButtons": 17,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "command/incidents",
+      "actual": "command/incidents",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Rendered incident/finding/session cards carrying an Approve fix control after dismiss/snooze filtering",
+      "source": "DOM system24 fix",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 12,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "ideas/parking",
+      "actual": "ideas/parking",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 9,
+      "tableRows": 0,
+      "actionButtons": 12,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "ideas/others",
+      "actual": "ideas/others",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "From others status New, excluding explicit test verification rows",
+      "source": "parking/from-others27",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/act",
+      "actual": "construction/act",
+      "before": 22,
+      "badge": 22,
+      "expected": 22,
+      "predicate": "Outermost actionable flag/bad/you/glance cards with titles, excluding source error cards; reference and maintenance summary cards excluded from owner Needs-you predicate",
+      "source": "DOM actionable card class flags",
+      "status": "PASS",
+      "domCards": 40,
+      "tableRows": 0,
+      "actionButtons": 120,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/week",
+      "actual": "construction/week",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Today same-family open visits with no assignment or elapsed end and no completion; dismiss/snooze excluded",
+      "source": "dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 47,
+      "actionButtons": 54,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/todo",
+      "actual": "construction/todo",
+      "before": 2,
+      "badge": 2,
+      "expected": 2,
+      "predicate": "Current-person action rows by assignee/owner/group, excluding saved Done and sunk",
+      "source": "wrapModel action rows",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 25,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/kpis",
+      "actual": "construction/kpis",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 156,
+      "tableRows": 0,
+      "actionButtons": 156,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/field",
+      "actual": "construction/field",
+      "before": 15,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 84,
+      "tableRows": 0,
+      "actionButtons": 895,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 15,
+        "expected": 15,
+        "groups": 20,
+        "records": 107
+      }
+    },
+    {
+      "person": "owner",
+      "route": "construction/visits",
+      "actual": "construction/visits",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 48,
+      "tableRows": 0,
+      "actionButtons": 73,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 0,
+        "expected": 0,
+        "groups": 48,
+        "records": 159
+      }
+    },
+    {
+      "person": "owner",
+      "route": "construction/checkins",
+      "actual": "construction/checkins",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Newest per-job check-in across unique subjects, flags/missing/needsTom, excluding saved Done",
+      "source": "L.checkins parsed rows + field-actions",
+      "status": "PASS",
+      "domCards": 47,
+      "tableRows": 0,
+      "actionButtons": 156,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/leadtime",
+      "actual": "construction/leadtime",
+      "before": 89,
+      "badge": 89,
+      "expected": 89,
+      "predicate": "Distinct eligible red/amber item IDs, excluding closed/tests/old inactive jobs and three business days after Asked",
+      "source": "L.lead records; independent calendar/rules, no alertsFor",
+      "status": "PASS",
+      "domCards": 46,
+      "tableRows": 760,
+      "actionButtons": 3941,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/metrics",
+      "actual": "construction/metrics",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 12,
+      "actionButtons": 8,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/timecards",
+      "actual": "construction/timecards",
+      "before": 12,
+      "badge": 12,
+      "expected": 12,
+      "predicate": "People with same-family or unspecified-department timecard rows and newest card not locally reviewed",
+      "source": "timecards/people.json + timecardReviewed10",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 439,
+      "actionButtons": 38,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/review",
+      "actual": "construction/review",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Pending exception requests for this operating area",
+      "source": "jobboard/exception-requests.json",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "construction/spend",
+      "actual": "construction/spend",
+      "before": 25,
+      "badge": 25,
+      "expected": 25,
+      "predicate": "Distinct open spend flag keys with OK control; history, doubtful and handled groups excluded; unassigned flags included",
+      "source": "DOM spendAction OK",
+      "status": "PASS",
+      "domCards": 375,
+      "tableRows": 0,
+      "actionButtons": 1660,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/act",
+      "actual": "service/act",
+      "before": 27,
+      "badge": 27,
+      "expected": 27,
+      "predicate": "Outermost actionable flag/bad/you/glance cards with titles, excluding source error cards; reference and maintenance summary cards excluded from owner Needs-you predicate",
+      "source": "DOM actionable card class flags",
+      "status": "PASS",
+      "domCards": 41,
+      "tableRows": 0,
+      "actionButtons": 176,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/dispatch",
+      "actual": "service/dispatch",
+      "before": 2,
+      "badge": 2,
+      "expected": 2,
+      "predicate": "Today same-family open visits with no assignment or elapsed end and no completion; dismiss/snooze excluded",
+      "source": "dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 4,
+      "actionButtons": 24,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/jobs",
+      "actual": "service/jobs",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Open job records flagged/needsTom or joined to today unassigned/late visit jobs",
+      "source": "maint/service-jobs + dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 564,
+      "tableRows": 0,
+      "actionButtons": 974,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/agreements",
+      "actual": "service/agreements",
+      "before": 5,
+      "badge": 5,
+      "expected": 5,
+      "predicate": "Agreements with noTripsEver; other agreement rows reference",
+      "source": "maint18",
+      "status": "PASS",
+      "domCards": 70,
+      "tableRows": 0,
+      "actionButtons": 282,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/materials",
+      "actual": "service/materials",
+      "before": 62,
+      "badge": 62,
+      "expected": 62,
+      "predicate": "Per-trip unreceived/unordered missing part lines on needs-order active trips; missing agreement list counts one verification card; annual excluded",
+      "source": "maint18 trips + raw parts item lines (no CCMaint.parts)",
+      "status": "PASS",
+      "domCards": 71,
+      "tableRows": 63,
+      "actionButtons": 287,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/quotes",
+      "actual": "service/quotes",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Explicit awaiting/pending/needs approval quote status (independent regex; other statuses need review)",
+      "source": "maint/quotes.json",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 4,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/callbacks",
+      "actual": "service/callbacks",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Open callback records excluding saved dismiss/snooze and terminal statuses; complete/closed history excluded",
+      "source": "maint/callbacks + callback-decisions27",
+      "status": "PASS",
+      "domCards": 172,
+      "tableRows": 8,
+      "actionButtons": 628,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/reports",
+      "actual": "service/reports",
+      "before": 15,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 323,
+      "tableRows": 0,
+      "actionButtons": 536,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 15,
+        "expected": 15,
+        "groups": 323,
+        "records": 578
+      }
+    },
+    {
+      "person": "owner",
+      "route": "service/maintenance",
+      "actual": "service/maintenance",
+      "before": 9,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 158,
+      "tableRows": 0,
+      "actionButtons": 191,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 9,
+        "expected": 9,
+        "groups": 158,
+        "records": 283
+      }
+    },
+    {
+      "person": "owner",
+      "route": "service/leadtime",
+      "actual": "service/leadtime",
+      "before": 11,
+      "badge": 11,
+      "expected": 11,
+      "predicate": "Distinct eligible red/amber item IDs, excluding closed/tests/old inactive jobs and three business days after Asked",
+      "source": "L.lead records; independent calendar/rules, no alertsFor",
+      "status": "PASS",
+      "domCards": 9,
+      "tableRows": 124,
+      "actionButtons": 798,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/metrics",
+      "actual": "service/metrics",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 12,
+      "actionButtons": 9,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/timecards",
+      "actual": "service/timecards",
+      "before": 12,
+      "badge": 12,
+      "expected": 12,
+      "predicate": "People with same-family or unspecified-department timecard rows and newest card not locally reviewed",
+      "source": "timecards/people.json + timecardReviewed10",
+      "status": "PASS",
+      "domCards": 12,
+      "tableRows": 61,
+      "actionButtons": 13,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/review",
+      "actual": "service/review",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Pending exception requests for this operating area",
+      "source": "jobboard/exception-requests.json",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "service/spend",
+      "actual": "service/spend",
+      "before": 11,
+      "badge": 11,
+      "expected": 11,
+      "predicate": "Distinct open spend flag keys with OK control; history, doubtful and handled groups excluded; unassigned flags included",
+      "source": "DOM spendAction OK",
+      "status": "PASS",
+      "domCards": 213,
+      "tableRows": 0,
+      "actionButtons": 913,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "bonus/construction",
+      "actual": "bonus/construction",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 62,
+      "actionButtons": 8,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "bonus/service",
+      "actual": "bonus/service",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 16,
+      "actionButtons": 8,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/act",
+      "actual": "sales/act",
+      "before": 116,
+      "badge": 116,
+      "expected": 116,
+      "predicate": "Distinct due bid/follow-up/decision controls excluding lead drawer; inspect keyed identities if mismatch",
+      "source": "DOM Sales Needs you controls",
+      "status": "PASS",
+      "domCards": 116,
+      "tableRows": 0,
+      "actionButtons": 1040,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/due",
+      "actual": "sales/due",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Tom open unsent bids due or explicitly needsTom; other estimator/upcoming pending cards are reference",
+      "source": "L.bids decision fields (independent salesNeeds predicate)",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 0,
+      "actionButtons": 121,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/mightbid",
+      "actual": "sales/mightbid",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Live folder matched bids excluding sunk; private mailbox fixture/source limitation",
+      "source": "liveBidFolders12",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/followups",
+      "actual": "sales/followups",
+      "before": 113,
+      "badge": 113,
+      "expected": 113,
+      "predicate": "Current estimator due follow-up rows, open relationship/date stages, excluding terminal/snoozed",
+      "source": "followups page model fLive/fDue",
+      "status": "PASS",
+      "domCards": 148,
+      "tableRows": 0,
+      "actionButtons": 1098,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/submitted",
+      "actual": "sales/submitted",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Submitted bid history; active chase dates counted under Follow-ups",
+      "source": "submitted reference policy",
+      "status": "PASS",
+      "domCards": 278,
+      "tableRows": 0,
+      "actionButtons": 1177,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "sales/hold",
+      "actual": "sales/hold",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Live folder matched bids excluding sunk; private mailbox fixture/source limitation",
+      "source": "liveBidFolders12",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/act",
+      "actual": "finance/act",
+      "before": 16,
+      "badge": 16,
+      "expected": 16,
+      "predicate": "Outermost actionable flag/bad/you/glance cards with titles, excluding source error cards; reference and maintenance summary cards excluded from owner Needs-you predicate",
+      "source": "DOM actionable card class flags",
+      "status": "PASS",
+      "domCards": 26,
+      "tableRows": 7,
+      "actionButtons": 64,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/cash",
+      "actual": "finance/cash",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Active account rows with supplied negative numeric balance",
+      "source": "finance/qbo/bank-accounts26.json",
+      "status": "PASS",
+      "domCards": 4,
+      "tableRows": 5,
+      "actionButtons": 5,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/ar",
+      "actual": "finance/ar",
+      "before": 10,
+      "badge": 10,
+      "expected": 10,
+      "predicate": "Customer rows with over60 > 0; full aging table includes reference rows",
+      "source": "finance/qbo",
+      "status": "PASS",
+      "domCards": 36,
+      "tableRows": 161,
+      "actionButtons": 72,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/pl",
+      "actual": "finance/pl",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 17,
+      "tableRows": 277,
+      "actionButtons": 68,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/score",
+      "actual": "finance/score",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/paymix",
+      "actual": "finance/paymix",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/log",
+      "actual": "finance/log",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/cf",
+      "actual": "finance/cf",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 1,
+      "actionButtons": 4,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/ap",
+      "actual": "finance/ap",
+      "before": 11,
+      "badge": 11,
+      "expected": 11,
+      "predicate": "Vendor rows with over30 > 0; full aging table includes reference rows",
+      "source": "finance/qbo",
+      "status": "PASS",
+      "domCards": 36,
+      "tableRows": 2,
+      "actionButtons": 72,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "finance/plan",
+      "actual": "finance/plan",
+      "before": 4,
+      "badge": 4,
+      "expected": 4,
+      "predicate": "Tom get-ready plan rows with deadline before today",
+      "source": "L.plan getReady",
+      "status": "PASS",
+      "domCards": 12,
+      "tableRows": 41,
+      "actionButtons": 48,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/act",
+      "actual": "marketing/act",
+      "before": 37,
+      "badge": 37,
+      "expected": 37,
+      "predicate": "Outermost actionable flag/bad/you/glance cards with titles, excluding source error cards; reference and maintenance summary cards excluded from owner Needs-you predicate",
+      "source": "DOM actionable card class flags",
+      "status": "PASS",
+      "domCards": 43,
+      "tableRows": 0,
+      "actionButtons": 155,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/content",
+      "actual": "marketing/content",
+      "before": 7,
+      "badge": 7,
+      "expected": 7,
+      "predicate": "Needs channel/token or failed Meta plus unsunk new/pending approval cards",
+      "source": "mPosts approval/status flags",
+      "status": "PASS",
+      "domCards": 114,
+      "tableRows": 0,
+      "actionButtons": 379,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/site",
+      "actual": "marketing/site",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Published needsTom site rows excluding settled statuses",
+      "source": "site",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 22,
+      "actionButtons": 117,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/reviews",
+      "actual": "marketing/reviews",
+      "before": 22,
+      "badge": 22,
+      "expected": 22,
+      "predicate": "Proposed review cards excluding sunk records",
+      "source": "content reviews",
+      "status": "PASS",
+      "domCards": 23,
+      "tableRows": 0,
+      "actionButtons": 90,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/ideas",
+      "actual": "marketing/ideas",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "NeedsTom/question idea cards excluding terminal statuses",
+      "source": "content/ideas",
+      "status": "PASS",
+      "domCards": 65,
+      "tableRows": 0,
+      "actionButtons": 260,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/systems",
+      "actual": "marketing/systems",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Findings explicitly awaiting Tom approval; informational marketing finding cards excluded",
+      "source": "review1204 decision rows",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 0,
+      "actionButtons": 20,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "marketing/leads",
+      "actual": "marketing/leads",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Lead directory/reference; open flagged operating work lives in Needs you; no registered pending decision badge",
+      "source": "lead reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/hpwh",
+      "actual": "tools/hpwh",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/pipe",
+      "actual": "tools/pipe",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/plumb",
+      "actual": "tools/plumb",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/duct",
+      "actual": "tools/duct",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/elec",
+      "actual": "tools/elec",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/credits",
+      "actual": "tools/credits",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/codes",
+      "actual": "tools/codes",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/rebates",
+      "actual": "tools/rebates",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/qr",
+      "actual": "tools/qr",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/loadcalc",
+      "actual": "tools/loadcalc",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/permits",
+      "actual": "permits/portals",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Registered Permit Desk alias lands on permits/portals: compare alias bubble with destination actionable portal cards",
+      "source": "L.permits portals needsTom",
+      "status": "PASS",
+      "domCards": 16,
+      "tableRows": 0,
+      "actionButtons": 16,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "tools/dash",
+      "actual": "tools/dash",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 10,
+      "tableRows": 0,
+      "actionButtons": 10,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "permits/permits",
+      "actual": "permits/permits",
+      "before": 7,
+      "badge": 7,
+      "expected": 7,
+      "predicate": "Open permit rows carrying at least one flag",
+      "source": "cPermits page model",
+      "status": "PASS",
+      "domCards": 50,
+      "tableRows": 8,
+      "actionButtons": 188,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "permits/insp",
+      "actual": "permits/insp",
+      "before": 17,
+      "badge": 17,
+      "expected": 17,
+      "predicate": "Inspection cards with required or scheduled status; completed history excluded",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 31,
+      "tableRows": 0,
+      "actionButtons": 31,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "permits/review",
+      "actual": "permits/review",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Plan-review/correction/resubmittal permit cards (app18 V.permits_review)",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 9,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "permits/portals",
+      "actual": "permits/portals",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Portal cards whose published needsTom is true; refresh control alone is not an action predicate",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 16,
+      "tableRows": 0,
+      "actionButtons": 16,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "hr/uniforms",
+      "actual": "hr/uniforms",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "owner",
+      "route": "hr/tools",
+      "actual": "hr/tools",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 19,
+      "tableRows": 0,
+      "actionButtons": 76,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "command/today",
+      "actual": "command/today",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "team24.js On my plate due-task cards only; Email and Calendar are reference. Compare both background pre-visit and page badge",
+      "source": "team24.js V.command_today",
+      "status": "PASS",
+      "domCards": 1,
+      "tableRows": 0,
+      "actionButtons": 5,
+      "reportReadReset": false,
+      "backgroundRefresh": {
+        "offPage": 1,
+        "onPage": 1,
+        "secondBackground": 1,
+        "forcedCollectors": 1
+      }
+    },
+    {
+      "person": "lucas",
+      "route": "command/email",
+      "actual": "command/email",
+      "before": 0,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Distinct Inbox conversation IDs with any unsunk message needing reply/draft/options/filing; Drafts reference excluded",
+      "source": "Inbox + independent replyq attention flags + sunk timestamps",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 0,
+      "actionButtons": 10,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "command/todo",
+      "actual": "command/todo",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Open selected-list tasks due today/past; owner excludes delegated task titles",
+      "source": "own To Do snapshot/fixture",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 0,
+      "actionButtons": 4,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "command/calendar",
+      "actual": "command/calendar",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 1,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/act",
+      "actual": "construction/act",
+      "before": 40,
+      "badge": 40,
+      "expected": 40,
+      "predicate": "Unsunk construction action-card identities (permit/inspection/job), excluding Handled",
+      "source": "DOM sink data-k and data-on",
+      "status": "PASS",
+      "domCards": 40,
+      "tableRows": 0,
+      "actionButtons": 120,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/week",
+      "actual": "construction/week",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Today same-family open visits with no assignment or elapsed end and no completion; dismiss/snooze excluded",
+      "source": "dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 47,
+      "actionButtons": 54,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/todo",
+      "actual": "construction/todo",
+      "before": 2,
+      "badge": 2,
+      "expected": 2,
+      "predicate": "Current-person action rows by assignee/owner/group, excluding saved Done and sunk",
+      "source": "wrapModel action rows",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 21,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/kpis",
+      "actual": "construction/kpis",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 156,
+      "tableRows": 0,
+      "actionButtons": 312,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/field",
+      "actual": "construction/field",
+      "before": 15,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 84,
+      "tableRows": 0,
+      "actionButtons": 844,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 15,
+        "expected": 15,
+        "groups": 20,
+        "records": 107
+      }
+    },
+    {
+      "person": "lucas",
+      "route": "construction/visits",
+      "actual": "construction/visits",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 48,
+      "tableRows": 0,
+      "actionButtons": 5,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 0,
+        "expected": 0,
+        "groups": 48,
+        "records": 159
+      }
+    },
+    {
+      "person": "lucas",
+      "route": "construction/checkins",
+      "actual": "construction/checkins",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Newest per-job check-in across unique subjects, flags/missing/needsTom, excluding saved Done",
+      "source": "L.checkins parsed rows + field-actions",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/leadtime",
+      "actual": "construction/leadtime",
+      "before": 89,
+      "badge": 89,
+      "expected": 89,
+      "predicate": "Distinct eligible red/amber item IDs, excluding closed/tests/old inactive jobs and three business days after Asked",
+      "source": "L.lead records; independent calendar/rules, no alertsFor",
+      "status": "PASS",
+      "domCards": 46,
+      "tableRows": 760,
+      "actionButtons": 3757,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/review",
+      "actual": "construction/review",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Team operating scorecard and request-entry surface; no owner pending-review queue",
+      "source": "team operating review policy",
+      "status": "PASS",
+      "domCards": 78,
+      "tableRows": 0,
+      "actionButtons": 156,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/metrics",
+      "actual": "construction/metrics",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 12,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "construction/timecards",
+      "actual": "construction/timecards",
+      "before": null,
+      "badge": 12,
+      "expected": 12,
+      "predicate": "People with same-family or unspecified-department timecard rows and newest card not locally reviewed",
+      "source": "timecards/people.json + timecardReviewed10",
+      "status": "PASS",
+      "domCards": 12,
+      "tableRows": 60,
+      "actionButtons": 12,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/act",
+      "actual": "service/act",
+      "before": 41,
+      "badge": 41,
+      "expected": 41,
+      "predicate": "Late trips + needs-order trips + no-visit agreements + distinct service lead alerts; lead rule independently audited on leadtime row",
+      "source": "maint18 source flags plus independently checked leadtime subpredicate",
+      "status": "PASS",
+      "domCards": 41,
+      "tableRows": 0,
+      "actionButtons": 12,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/dispatch",
+      "actual": "service/dispatch",
+      "before": 2,
+      "badge": 2,
+      "expected": 2,
+      "predicate": "Today same-family open visits with no assignment or elapsed end and no completion; dismiss/snooze excluded",
+      "source": "dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 4,
+      "actionButtons": 24,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/jobs",
+      "actual": "service/jobs",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "Open job records flagged/needsTom or joined to today unassigned/late visit jobs",
+      "source": "maint/service-jobs + dispatch/week + dispatch-state27",
+      "status": "PASS",
+      "domCards": 564,
+      "tableRows": 0,
+      "actionButtons": 64,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/agreements",
+      "actual": "service/agreements",
+      "before": 5,
+      "badge": 5,
+      "expected": 5,
+      "predicate": "Agreements with noTripsEver; other agreement rows reference",
+      "source": "maint18",
+      "status": "PASS",
+      "domCards": 70,
+      "tableRows": 0,
+      "actionButtons": 2,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/materials",
+      "actual": "service/materials",
+      "before": 62,
+      "badge": 62,
+      "expected": 62,
+      "predicate": "Per-trip unreceived/unordered missing part lines on needs-order active trips; missing agreement list counts one verification card; annual excluded",
+      "source": "maint18 trips + raw parts item lines (no CCMaint.parts)",
+      "status": "PASS",
+      "domCards": 71,
+      "tableRows": 63,
+      "actionButtons": 3,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/quotes",
+      "actual": "service/quotes",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Explicit awaiting/pending/needs approval quote status (independent regex; other statuses need review)",
+      "source": "maint/quotes.json",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 4,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/callbacks",
+      "actual": "service/callbacks",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Open callback records excluding saved dismiss/snooze and terminal statuses; complete/closed history excluded",
+      "source": "maint/callbacks + callback-decisions27",
+      "status": "PASS",
+      "domCards": 172,
+      "tableRows": 8,
+      "actionButtons": 284,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/reports",
+      "actual": "service/reports",
+      "before": 15,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 323,
+      "tableRows": 0,
+      "actionButtons": 78,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 15,
+        "expected": 15,
+        "groups": 323,
+        "records": 578
+      }
+    },
+    {
+      "person": "lucas",
+      "route": "service/maintenance",
+      "actual": "service/maintenance",
+      "before": 9,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Before visit: newest per-job report within ten days excluding viewed IDs and saved dismiss/snooze; after successful page visit: all source IDs marked viewed, unread badge zero",
+      "source": "field/reports.json or serviceIndex17; local viewed27 IDs; field-decisions27",
+      "status": "PASS",
+      "domCards": 158,
+      "tableRows": 0,
+      "actionButtons": 93,
+      "reportReadReset": true,
+      "preVisit": {
+        "badge": 9,
+        "expected": 9,
+        "groups": 158,
+        "records": 283
+      }
+    },
+    {
+      "person": "lucas",
+      "route": "service/review",
+      "actual": "service/review",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Team operating scorecard and request-entry surface; no owner pending-review queue",
+      "source": "team operating review policy",
+      "status": "PASS",
+      "domCards": 626,
+      "tableRows": 0,
+      "actionButtons": 1253,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/metrics",
+      "actual": "service/metrics",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 2,
+      "tableRows": 12,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/timecards",
+      "actual": "service/timecards",
+      "before": null,
+      "badge": 12,
+      "expected": 12,
+      "predicate": "People with same-family or unspecified-department timecard rows and newest card not locally reviewed",
+      "source": "timecards/people.json + timecardReviewed10",
+      "status": "PASS",
+      "domCards": 12,
+      "tableRows": 61,
+      "actionButtons": 13,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "service/leadtime",
+      "actual": "service/leadtime",
+      "before": 11,
+      "badge": 11,
+      "expected": 11,
+      "predicate": "Distinct eligible red/amber item IDs, excluding closed/tests/old inactive jobs and three business days after Asked",
+      "source": "L.lead records; independent calendar/rules, no alertsFor",
+      "status": "PASS",
+      "domCards": 9,
+      "tableRows": 124,
+      "actionButtons": 762,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/act",
+      "actual": "sales/act",
+      "before": 116,
+      "badge": 133,
+      "expected": 133,
+      "predicate": "Distinct due bid/follow-up/decision controls excluding lead drawer; inspect keyed identities if mismatch",
+      "source": "DOM Sales Needs you controls",
+      "status": "PASS",
+      "domCards": 133,
+      "tableRows": 0,
+      "actionButtons": 1086,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/due",
+      "actual": "sales/due",
+      "before": 2,
+      "badge": 2,
+      "expected": 2,
+      "predicate": "Team pending bids overdue or due within seven days",
+      "source": "L.bids team pending page",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 0,
+      "actionButtons": 121,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/mightbid",
+      "actual": "sales/mightbid",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Live folder matched bids excluding sunk; private mailbox fixture/source limitation",
+      "source": "liveBidFolders12",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/followups",
+      "actual": "sales/followups",
+      "before": 113,
+      "badge": 113,
+      "expected": 113,
+      "predicate": "Current estimator due follow-up rows, open relationship/date stages, excluding terminal/snoozed",
+      "source": "followups page model fLive/fDue",
+      "status": "PASS",
+      "domCards": 148,
+      "tableRows": 0,
+      "actionButtons": 1098,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/submitted",
+      "actual": "sales/submitted",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Submitted bid history; active chase dates counted under Follow-ups",
+      "source": "submitted reference policy",
+      "status": "PASS",
+      "domCards": 278,
+      "tableRows": 0,
+      "actionButtons": 361,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "sales/hold",
+      "actual": "sales/hold",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Live folder matched bids excluding sunk; private mailbox fixture/source limitation",
+      "source": "liveBidFolders12",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "finance/score",
+      "actual": "finance/score",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "finance/paymix",
+      "actual": "finance/paymix",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/act",
+      "actual": "marketing/act",
+      "before": 43,
+      "badge": 43,
+      "expected": 43,
+      "predicate": "Unsunk marketing action-card identities; terminal handled section excluded",
+      "source": "DOM sink data-k/data-on",
+      "status": "PASS",
+      "domCards": 43,
+      "tableRows": 0,
+      "actionButtons": 155,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/content",
+      "actual": "marketing/content",
+      "before": 12,
+      "badge": 12,
+      "expected": 12,
+      "predicate": "Needs channel/token or failed Meta plus unsunk new/pending approval cards",
+      "source": "mPosts approval/status flags",
+      "status": "PASS",
+      "domCards": 119,
+      "tableRows": 0,
+      "actionButtons": 216,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/site",
+      "actual": "marketing/site",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Published needsTom site rows excluding settled statuses",
+      "source": "site",
+      "status": "PASS",
+      "domCards": 30,
+      "tableRows": 22,
+      "actionButtons": 1,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/reviews",
+      "actual": "marketing/reviews",
+      "before": 22,
+      "badge": 22,
+      "expected": 22,
+      "predicate": "Proposed review cards excluding sunk records",
+      "source": "content reviews",
+      "status": "PASS",
+      "domCards": 23,
+      "tableRows": 0,
+      "actionButtons": 90,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/ideas",
+      "actual": "marketing/ideas",
+      "before": 1,
+      "badge": 1,
+      "expected": 1,
+      "predicate": "NeedsTom/question idea cards excluding terminal statuses",
+      "source": "content/ideas",
+      "status": "PASS",
+      "domCards": 65,
+      "tableRows": 0,
+      "actionButtons": 4,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/systems",
+      "actual": "marketing/systems",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Findings explicitly awaiting Tom approval; informational marketing finding cards excluded",
+      "source": "review1204 decision rows",
+      "status": "PASS",
+      "domCards": 5,
+      "tableRows": 0,
+      "actionButtons": 20,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "marketing/leads",
+      "actual": "marketing/leads",
+      "before": 0,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Lead directory/reference; open flagged operating work lives in Needs you; no registered pending decision badge",
+      "source": "lead reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/hpwh",
+      "actual": "tools/hpwh",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/pipe",
+      "actual": "tools/pipe",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/plumb",
+      "actual": "tools/plumb",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/duct",
+      "actual": "tools/duct",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/elec",
+      "actual": "tools/elec",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/credits",
+      "actual": "tools/credits",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/codes",
+      "actual": "tools/codes",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/rebates",
+      "actual": "tools/rebates",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/qr",
+      "actual": "tools/qr",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/loadcalc",
+      "actual": "tools/loadcalc",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/permits",
+      "actual": "permits/portals",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Registered Permit Desk alias lands on permits/portals: compare alias bubble with destination actionable portal cards",
+      "source": "L.permits portals needsTom",
+      "status": "PASS",
+      "domCards": 16,
+      "tableRows": 0,
+      "actionButtons": 16,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "tools/dash",
+      "actual": "tools/dash",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 7,
+      "tableRows": 0,
+      "actionButtons": 7,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "permits/permits",
+      "actual": "permits/permits",
+      "before": 7,
+      "badge": 7,
+      "expected": 7,
+      "predicate": "Open permit rows carrying at least one flag",
+      "source": "cPermits page model",
+      "status": "PASS",
+      "domCards": 50,
+      "tableRows": 8,
+      "actionButtons": 0,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "permits/insp",
+      "actual": "permits/insp",
+      "before": 17,
+      "badge": 17,
+      "expected": 17,
+      "predicate": "Inspection cards with required or scheduled status; completed history excluded",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 31,
+      "tableRows": 0,
+      "actionButtons": 31,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "permits/review",
+      "actual": "permits/review",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Plan-review/correction/resubmittal permit cards (app18 V.permits_review)",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 3,
+      "tableRows": 0,
+      "actionButtons": 9,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "permits/portals",
+      "actual": "permits/portals",
+      "before": 3,
+      "badge": 3,
+      "expected": 3,
+      "predicate": "Portal cards whose published needsTom is true; refresh control alone is not an action predicate",
+      "source": "permits",
+      "status": "PASS",
+      "domCards": 16,
+      "tableRows": 0,
+      "actionButtons": 16,
+      "reportReadReset": false
+    },
+    {
+      "person": "lucas",
+      "route": "hr/uniforms",
+      "actual": "hr/uniforms",
+      "before": null,
+      "badge": 0,
+      "expected": 0,
+      "predicate": "Reference/calculator/history page: no pending decision predicate registered",
+      "source": "reference policy",
+      "status": "PASS",
+      "domCards": 0,
+      "tableRows": 0,
+      "actionButtons": 0,
+      "reportReadReset": false
+    }
+  ],
+  "revisionContext": "Final full D rerun after app.js SourceError renderer-throw Retry fallback and app24.js invalid last-good-date guard. No production changes by this audit; fake-auth software verification only.",
+  "excludedAcceptanceClaims": [
+    "Real Microsoft/personal account verification remains UNVERIFIED.",
+    "Live Lucas acceptance remains UNVERIFIED.",
+    "Mobile initial Done claim was withdrawn; this D audit makes no mobile Done certification."
+  ]
+}

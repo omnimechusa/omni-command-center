@@ -4,7 +4,7 @@ for(let version=50;version<=58;version++){
  const localStorage={getItem:k=>values[k]??null,setItem:(k,v)=>values[k]=String(v),removeItem:k=>delete values[k]};
  for(const [k,v] of Object.entries(values))localStorage[k]=v;
  const ctx={console,localStorage,navigator:{},globalThis:null};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync('lib/storage23.js','utf8'),ctx);
- assert.deepEqual(JSON.parse(values['omni.route']).sub,{});assert(!values['omni.list21.main']);assert(!values['omni.drawer18.waiting']);assert.equal(values['omni.layoutSchema'],'60');
+ assert.deepEqual(JSON.parse(values['omni.route']).sub,{});assert(!values['omni.list21.main']);assert(!values['omni.drawer18.waiting']);assert.equal(values['omni.layoutSchema'],'61');
  values['omni.list21.main']='true';vm.runInContext(fs.readFileSync('lib/storage23.js','utf8'),ctx);assert.equal(values['omni.list21.main'],'true');
 }
 require('../lib/layout21.js');const layout=global.CCLayout21;assert(!layout.secondary('main'));assert(!layout.secondary('controls'));assert(layout.secondary('received'));assert(layout.secondary('reference'));

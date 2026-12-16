@@ -1,0 +1,29 @@
+--- before/photo_pull.py
++++ after/photo_pull.py
+@@ -193,7 +193,7 @@
+             got = save_image(data, od, name, st)
+             if not got: continue
+             kept += 1
+-            rows.append({'dir': od, 'file': name, 'src': 'field report', 'job': str(rep['project']), 'jobName': rep['name'], 'city': rep['city'],
++            rows.append({'dir': od, 'file': name, 'src': 'field report', 'visit_id': None, 'job': str(rep['project']), 'jobName': rep['name'], 'city': rep['city'],
+                          'type': rep['type'], 'taken': taken, 'text': rep['text'], 'w': got[1], 'h': got[2], 'sharp': got[3]})
+             if tick: tick()
+     log('  field reports: %d reports with photos, %d new images, %d kept' % (len(res.get('out', [])), seen_n, kept))
+@@ -223,7 +223,7 @@
+         if (a._deleted || !a.fileUrl || !(+a.createdDate > A.since) || (A.until && +a.createdDate > A.until)) continue;
+         if (!/\.(jpe?g|png|heic|heif|webp)$/i.test(a.fileName || a.fileUrl)) continue;
+         if (/signature/i.test(a.type || '')) continue;
+-        out.push({job: jn, url: a.fileUrl, name: a.customFileName || a.fileName || '', date: +a.createdDate, type: a.type || '', by: a.createdBy || '', id: a.id});
++        out.push({job: jn, url: a.fileUrl, name: a.customFileName || a.fileName || '', date: +a.createdDate, type: a.type || '', by: a.createdBy || '', id: a.id, visit_id: (typeof a.visitId === 'string' && a.visitId.trim() && (!a.visit_id || a.visit_id === a.visitId)) ? a.visitId : ((typeof a.visit_id === 'string' && a.visit_id.trim() && !a.visitId) ? a.visit_id : null)});
+       }
+     } catch (e) { errs[jn] = String(e).slice(0, 80); }
+   } }
+@@ -302,7 +302,7 @@
+         kept += 1
+         jid = by_num[a['job']]; j = jobs.get(jid) or {}
+         stage = 'before' if a['type'] == 'before' else ('finished' if a['type'] == 'after' else '')
+-        rows.append({'dir': od, 'file': name, 'src': 'job attachment', 'job': a['job'], 'jobName': j.get('customerPropertyName') or '',
++        rows.append({'dir': od, 'file': name, 'src': 'job attachment', 'visit_id': a.get('visit_id'), 'job': a['job'], 'jobName': j.get('customerPropertyName') or '',
+                      'city': job_city(req, visits_by_job, jid, cache), 'type': j.get('jobTypeName') or '', 'taken': taken, 'stage': stage,
+                      'tech': a['by'], 'text': re.sub(r'\s+', ' ', j.get('issueDescription') or '')[:400],
+                      'w': got[1], 'h': got[2], 'sharp': got[3]})

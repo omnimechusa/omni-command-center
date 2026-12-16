@@ -10,7 +10,7 @@
  }
  const previousHome=home18;
  home18=function(tab,key){
-  if(tab==='tools'&&key==='heatwise'&&CCProfiles.allowedTab('tools','loadcalc'))return ['tools','loadcalc'];
+  if(tab==='tools'&&key==='heatwise'&&!team()&&CCProfiles.allowedTab('tools','loadcalc'))return ['tools','loadcalc'];
   if(!team()){
    if(tab==='tools'&&key==='permits')return ['permits','portals'];
    const current=subsOf(tab)||[];

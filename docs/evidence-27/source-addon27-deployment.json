@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-12-16T21:13:48.496719+00:00",
+  "deployment": "Installed source already patched; checked against reviewed idempotent patch; not re-executed",
+  "files": [
+    {
+      "path": "%LOCALAPPDATA%/OmniJobBoard/photo_pull.py",
+      "sha256": "2f3c5c03766dcd5e276d5c470be5d1a65abf5406e2812fc0c39e7d15f71873ba",
+      "role": "installed patched runner"
+    },
+    {
+      "path": "%LOCALAPPDATA%/OmniJobBoard/backups/source-addon27-20261216T211348Z/photo_pull.installed-patched.py",
+      "sha256": "2f3c5c03766dcd5e276d5c470be5d1a65abf5406e2812fc0c39e7d15f71873ba",
+      "role": "byte-identical snapshot of current installed patched runner"
+    },
+    {
+      "path": "%LOCALAPPDATA%/OmniJobBoard/backups/source-addon27-20261216T211348Z/photo_pull.pre-addon.reconstructed.py",
+      "sha256": "0e0a5fe26838f38287974b2bb0c35f23185f28ca62c5dc082eb4227d436e2408",
+      "role": "reconstructed rollback source; NOT a captured original backup"
+    }
+  ],
+  "rollbackCaveat": "No original pre-edit byte snapshot exists from the initial addon edit. Reconstructed rollback reverses only the three reviewed substitutions; reapplying patch reproduces current installed bytes exactly.",
+  "upstreamScript": "Patched shared self-update source with same three reviewed substitutions; normalized source equals installed runner; original line endings preserved.",
+  "businessWrites": false,
+  "photoPullExecuted": false,
+  "preferredBackupDirectory": "C:/OmniAgent/round27-backups",
+  "requestedDirectoryBackups": [
+    {
+      "path": "C:/OmniAgent/round27-backups/photo_pull.pre-addon27.reconstructed-20261216T211440Z.py",
+      "sha256": "0e0a5fe26838f38287974b2bb0c35f23185f28ca62c5dc082eb4227d436e2408",
+      "role": "reconstructed original by exact reverse of three reviewed replacements; not a captured pre-edit backup"
+    },
+    {
+      "path": "C:/OmniAgent/round27-backups/photo_pull.installed-addon27-20261216T211440Z.py",
+      "sha256": "2f3c5c03766dcd5e276d5c470be5d1a65abf5406e2812fc0c39e7d15f71873ba",
+      "role": "byte-identical snapshot of live patched runner"
+    }
+  ],
+  "upstreamComparison": {
+    "path": "%USERPROFILE%/Omni Mechanical Inc/OmniMech - Documents/Marketing/Social Media/BuildOps Photos/_script/photo_pull.py",
+    "exists": true,
+    "modified": false,
+    "sha256": "7cee2510a42a765ec0f43013a95095dfb78e75d5f991a444337fb2e2aa3327ce",
+    "matchesReconstructedBytes": false,
+    "matchesReconstructedText": true,
+    "when": "Before upstream deployment; historical observation"
+  },
+  "publicDeploymentPatch": {
+    "path": "tools/pc27/photo-provenance27.patch",
+    "sha256": "b9439462fd7f6e00e8f003348be6e663f58fbca6ef30835a62b461971e492c24",
+    "purpose": "Exact LF-preserving upstream three-substitution source diff; installed source is equivalent after CRLF/LF normalization. Use fail-closed patch_source for source-shape validation.",
+    "verification": "git -c core.autocrlf=false apply --check and apply in temporary directory reproduces exact deployed upstream SHA-256. Explicitly disable Git newline conversion for byte identity."
+  },
+  "originalReconstruction": "Original reconstructed by reversing exactly three substitutions, preserving every other current byte. No pre-edit snapshot was captured. Original historical byte identity cannot be independently asserted unless upstream comparison matches. No current runner/upstream bytes overwritten in this follow-up.",
+  "upstreamDeployment": {
+    "deployedAt": "2026-12-16T21:19:14.020022+00:00",
+    "path": "%USERPROFILE%/Omni Mechanical Inc/OmniMech - Documents/Marketing/Social Media/BuildOps Photos/_script/photo_pull.py",
+    "beforeSha256": "7cee2510a42a765ec0f43013a95095dfb78e75d5f991a444337fb2e2aa3327ce",
+    "afterSha256": "fe5de503feaba877ffbd4318667e59415f88f16ceb159a728588a2fff708f70e",
+    "exactBeforeEditBackup": "C:/OmniAgent/round27-backups/photo_pull.upstream-before-addon27-20261216T211914Z.py",
+    "backupSha256": "7cee2510a42a765ec0f43013a95095dfb78e75d5f991a444337fb2e2aa3327ce",
+    "backupKind": "Exact bytes captured BEFORE upstream edit; genuine upstream backup, distinct from reconstructed installed original",
+    "lineEndings": {
+      "crlfBefore": 0,
+      "crlfAfter": 0,
+      "lfBefore": 458,
+      "lfAfter": 458,
+      "preserved": true
+    },
+    "effectiveSourceMatchesInstalled": true,
+    "patchIdempotent": true,
+    "selfUpdateInvoked": false,
+    "photoMainInvoked": false,
+    "sends": false,
+    "taskChanges": false
+  },
+  "readerFix": {
+    "app5": "Explicit target and photo visit aliases only; unknown target uses exact report scope or exact job/day fallback; known visit mismatches and alias conflicts excluded",
+    "app17": "Pass source visit_id and visitId into lazy JSON without inferring either from report.id",
+    "files": [
+      {
+        "path": "app5.js",
+        "sha256": "8026e646c5f44cde5b82565e51e41da1197209c10f5c55e259a78e8714220ebb"
+      },
+      {
+        "path": "app17.js",
+        "sha256": "776db335241b64b2d9bf6e6a0812b8fb7453136c20eef1b725e50deccea8679c"
+      }
+    ],
+    "livePhotoProof": false,
+    "appPublished": false
+  },
+  "lastVerifiedAt": "2026-12-16T21:22:00.605718+00:00"
+}
