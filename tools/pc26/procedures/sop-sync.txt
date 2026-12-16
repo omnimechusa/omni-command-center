@@ -1,0 +1,6 @@
+ROUND 26 ADD-ON 2 - PRIMARY RUNBOOK SOURCE (Tom 2026-12-15)
+The PC mirrors the exact source project documents nightly, GET only, to SharePoint. Read these copies FIRST with Microsoft 365 read_resource; do not fail in seconds because this shift cannot project_read another project:
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/BuildOps Entry & Admin/runbook-sop-sync.md
+Check gate/project-docs/manifest26.json for the actual copy status/hash. Keep every existing approval, ownership, read-only, quiet and output rule below. If a required mirror file is missing or unreadable, name the exact SharePoint path in the journal/final message; do not claim it was read. Any proposed write back into a different Claude project stays in the final message; do not attempt it from this shift.
+
+Deployment note: this is only the R26 addition. The existing SharePoint procedure text is preserved in place after it.

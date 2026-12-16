@@ -4,11 +4,21 @@ process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const errors=[],layouts=[],state=new Map(),folders=new Set(),writes=[];
+ const syncfs=require('node:fs'),{execFileSync}=require('node:child_process');
+ const isolated=syncfs.mkdtempSync(path.join(require('node:os').tmpdir(),'r26-operating-'));
+
  async function io(r){
   const rel=r.relative||'';
+  if(r.op==='write'&&/\/boards\/(lucas|josh|jack|tim)\/ops-requests\/[-a-f0-9]+\.json$/.test(rel)){
+   const relative=rel.slice(rel.indexOf('boards/')),file=path.join(isolated,relative);syncfs.mkdirSync(path.dirname(file),{recursive:true});syncfs.writeFileSync(file,r.content);
+   execFileSync('python',['-c','import sys;sys.path.insert(0,sys.argv[1]);import operating_requests26 as m;m.run(sys.argv[2])',path.resolve('tools/pc26'),isolated],{stdio:'pipe'});
+   for(const area of ['construction','service']){const target=path.join(isolated,'boards',area,'todo-state.json');if(syncfs.existsSync(target))state.set(rel.slice(0,rel.indexOf('boards/'))+'boards/'+area+'/todo-state.json',syncfs.readFileSync(target,'utf8'));}
+   return {};
+  }
   if(r.op==='write'&&rel.endsWith('/boards')){const b=JSON.parse(r.content);folders.add(rel+'/'+b.name);return {id:'isolated-folder'};}
+  if(r.op==='write'&&/\/boards\/(lucas|josh|jack|tim)$/.test(rel)){const b=JSON.parse(r.content);if(b.folder){folders.add(rel+'/'+b.name);return {id:'isolated-own-folder'};}}
   if(/\/boards\/(construction|service)\/todo-state\.json$/.test(rel)){
-   if(r.op==='write'){state.set(rel,r.content);writes.push(JSON.parse(r.content));return {};}
+   if(r.op==='write'){throw Error('Team browser must not PUT shared operating state');}
    if(!state.has(rel))throw Error('404 operating state not created');
    if(r.op==='stat')return {id:rel,eTag:'"isolated-'+writes.length+'"'};
    if(r.op==='read')return state.get(rel);
@@ -37,10 +47,10 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   await page.reload();await page.waitForFunction(()=>window.CCSidebar24);await configure(page,'lucas');
   assert.equal(await page.locator('.ops-open24 [data-ops-todo-id24="'+item.id+'"]').count(),0,'Done persists after reload');
   await page.screenshot({path:path.join(h.report,'software-addon4-lucas-done.png')});
-  await page.evaluate(async id=>{cur.tab='service';const before=await wrapModel();if(!before.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Construction completion leaked into Service operating state');await CCOperatingTodo24.save('service',id,{status:'done'});const after=await wrapModel();if(after.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Service completion not applied');},item.id);
+  await page.evaluate(async id=>{cur.tab='service';const before=await wrapModel();if(!before.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Construction completion leaked into Service operating state');await CCOperatingTodo24.save('service',id,{status:'done'});delete mem['opsTodo24.service'];const after=await wrapModel();if(after.actions.some(a=>CCOpsTodo24.key(a)===id))throw Error('Service completion not applied');},item.id);
   assert([...state.entries()].filter(([p])=>p.includes('/service/')).some(([,raw])=>JSON.parse(raw).docs[item.id]?.actor==='lucas'));
   // Explicit old source dates versus successful fetch timestamps.
-  const header=await page.evaluate(()=>{mem.proofOld24={t:1000,v:{asOf:'2020-01-01'}};mem.proofNew24={t:2000,v:{asOf:'2019-01-01'}};showRouteFreshness('proof',new Set(['proofOld24','proofNew24']));return document.querySelector('#freshness24').dataset.refreshedAt;});assert.equal(header,new Date(2000).toISOString());
+  const header=await page.evaluate(()=>{const newer=Date.now()+1000;mem.proofOld24={t:newer-100,v:{asOf:'2020-01-01'}};mem.proofNew24={t:newer,v:{asOf:'2019-01-01'}};showRouteFreshness('proof',new Set(['proofOld24','proofNew24']));return {actual:document.querySelector('#freshness24').dataset.refreshedAt,expected:new Date(newer).toISOString()};});assert.equal(header.actual,header.expected);
   await page.close();
   for(const person of ['owner','lucas'])for(const width of [1280,1440,1700])for(const zoom of [1,1.25,1.5]){
    const p=await open(person,width,zoom);
@@ -57,7 +67,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    await p.close();
   }
   assert.deepEqual(errors,[]);
-  const proof={kind:'software acceptance, synthetic identity and TEMP writes; zoom emulated, NOT native installed-app sign-in',doneReload:{actor:saved.actor,status:saved.status,persisted:true},dateAndAssignment:true,serviceStateContract:true,headerNewestFetch:true,storageFailureSurvived:true,layouts,errors};
+  const proof={kind:'software acceptance, synthetic identity, team-owned requests and the real Python shared-state projector in TEMP; zoom emulated, NOT native installed-app sign-in',doneReload:{actor:saved.actor,status:saved.status,persisted:true},dateAndAssignment:true,serviceStateContract:true,headerNewestFetch:true,storageFailureSurvived:true,layouts,errors};
   await fs.writeFile(path.join(h.report,'ops-sidebar24-software.json'),JSON.stringify(proof,null,2));
   console.log('PASS operating To Do: Lucas date/assignment/Done attributed and reload-persistent; Service state contract; newest fetch header. PASS '+layouts.length+' owner/Lucas sidebar layouts, 100/125/150% zoom, persisted rail and quota failure.');
  }finally{await browser.close();h.server.close();}

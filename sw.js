@@ -2,7 +2,8 @@
 const SHELL = 'omni-cc-v60';
 const VERSION = 60;
 const FILES = [
-  'lib/compose26.js?v=60',
+  'lib/team-finish26.js?v=60',
+ 'lib/compose26.js?v=60',
   'lib/user-send26.js?v=60',
   'lib/update25.js?v=60','app25.js?v=60',
   'lib/ops-todo24.js?v=60','ops24.js?v=60','sidebar24.js?v=60',

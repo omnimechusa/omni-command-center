@@ -2,18 +2,18 @@
 
 Source precedence: Tom later > earlier; Tom > Claude; Round 26 > older round prompts. Both source transcripts were indexed before edits; hashes/counts are in [source-inventory.json](docs/evidence-26/source-inventory.json). The first-deliverable 2057-clause table is preserved in authenticated SharePoint at cc-fixes-1204/REQUIREMENTS-26-source-inventory.md. It contains private conversation material and is not published in this public repository.
 
-**71 PASS / 31 FAIL across 102 explicit acceptance rows. FAIL includes blocked or unverified requirements; it does not always mean absent code.** These are not claimed to exhaust every uncanceled historical request: G4 remains FAIL. A rendered route alone is never evidence that every action or source is correct.
+**81 PASS / 33 FAIL across 114 explicit acceptance rows. FAIL includes blocked or unverified requirements; it does not always mean absent code.** These are not claimed to exhaust every uncanceled historical request: G4 remains FAIL. A rendered route alone is never evidence that every action or source is correct.
 
 All digest/add-on rows below are dated **2026-12-15**. H rows capture additional historical requests from the private transcripts; exact original dates remain in that clause inventory. Wording is shortened, not a verbatim transcript.
 
 | ID | Date | Tom's words in short | v60 home | PASS/FAIL | Test / screenshot / limitation |
 | --- | --- | --- | --- | --- | --- |
 | A1 | 2026-12-15 | Saved sub-tab not in current list is dropped | All navigation / app18 + app25 | PASS | Nine saved-version browser migrations; invalid owner Command feeds remains Today |
-| A2 | 2026-12-15 | Clicking a sidebar tab never leaves that tab | All registered routes | PASS | 268 route captures; owner alias/registered-route tests |
+| A2 | 2026-12-15 | Clicking a sidebar tab never leaves that tab | All registered routes | PASS | 276 route captures; owner alias/registered-route tests |
 | A3 | 2026-12-15 | Admin opens only from the gear | Owner gear > Admin | PASS | Owner and four-team visible-route walks; owner Admin separately captured |
 | A4 | 2026-12-15 | Reset route subs and old list/drawer preferences once | lib/storage23.js schema 60 | PASS | v50-v58 migration tests and actual browser reloads |
 | A5 | 2026-12-15 | Every future layout change bumps schema | README / storage23.js | PASS | Documented version 60 contract |
-| B1 | 2026-12-15 | Main content opens by default | All main/sub pages | PASS | 268 initial-state captures; primary details assertions |
+| B1 | 2026-12-15 | Main content opens by default | All main/sub pages | PASS | 276 initial-state captures; primary details assertions |
 | B2 | 2026-12-15 | Only drafts, settled, history, archive, CRM, filing, reference start closed | layout21 / app24 folds | PASS | Secondary classification tests and route inspection |
 | B3 | 2026-12-15 | Single-section Field Reports and Bonus have no collapse arrow | Field Reports / Bonus | PASS | Browser captures and single-page presentation code |
 | B4 | 2026-12-15 | Finished and answered cards become a whole-card Done group | Work/Personal; other list families | FAIL | Chat behavior implemented; not uniformly proven for every other list family |
@@ -58,7 +58,7 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | C27 | 2026-12-15 | Incidents approve fix reaches Claude conversation | Queue / PC watcher | FAIL | Request context/routing implemented; background task launcher is not executing, delivery not proven |
 | C28 | 2026-12-15 | Ideas Business/Personal, parked left, ideas right, newest/project picker | Ideas main tab | PASS | Retained R23/R24 layout and project picker; no badge |
 | C29 | 2026-12-15 | Ideas ingest parking doc, To Do, notes, email, texts | Existing Omni Parking Ingest | FAIL | Existing source adapters retained; current manual run reports two readable sources, not proof of all five source families |
-| C30 | 2026-12-15 | Construction exact twelve pages | Construction owner navigation | PASS | 268-route inventory; legacy Reports access preserved inside Time Cards |
+| C30 | 2026-12-15 | Construction exact twelve pages | Construction owner navigation | PASS | 276-route inventory; legacy Reports access preserved inside Time Cards |
 | C31 | 2026-12-15 | This week dispatch above wrap-up planning and full wrap link | Construction > This week | PASS | Dispatch matrix restored above existing planning sections |
 | C32 | 2026-12-15 | Construction To Do Tom/Josh/Lucas/Crew filters | Construction > To Do | PASS | Shared operating projection and visible person chips |
 | C33 | 2026-12-15 | KPIs cards/table and full report/job boards in app | Construction > KPIs | PASS | Inline native report and current list routes render; source itself is old as noted below |
@@ -69,7 +69,7 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | C38 | 2026-12-15 | Spend Watch flags left, recommendations right | Construction/Service > Spend Watch | PASS | Split view and existing numeric/source gates retained; fresh manual Spend run |
 | C39 | 2026-12-15 | Service exact owner pages, enlarged today/week grid | Service owner navigation / Dispatch | PASS | Owner route inventory and screenshots |
 | C40 | 2026-12-15 | Repairs left/maintenance right; Materials lead times/parts split | Service > Jobs / Materials | PASS | Split views; team scoring-derived empty-zero summary removed |
-| C41 | 2026-12-15 | Quotes awaiting approval contain actual pending approvals only | Service > Quotes awaiting approval | FAIL | Existing real quote records load, but legacy renderer exposes raw fields/statuses needing semantic cleanup |
+| C41 | 2026-12-15 | Quotes awaiting approval contain actual pending approvals only | Service > Quotes awaiting approval | PASS | Positive approval predicate shared by view/badge. NoReviewNeeded or sent-only is not pending; other source records preserved in closed Reference. Ten unit cases and actual-source owner/Lucas captures at both widths. |
 | C42 | 2026-12-15 | Service Leads right panel | Service side drawer | PASS | Retained R18 drawer visible in captures |
 | C43 | 2026-12-15 | Permits four pages, inspections soonest, portal Refresh | Permits | PASS | Date sorting and per-card refresh routes retained; live portal logins still needed |
 | C44 | 2026-12-15 | Sales exact owner six pages, no Open jobs/Bid Board | Owner Sales | PASS | Owner route inventory; team existing granted Sales sub-tabs left under D's lock |
@@ -99,7 +99,7 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | F2 | 2026-12-15 | Jobsite pages unpublished and agent disabled | Production/readback | PASS | 26119 published=false; task disabled; five /c/ destinations unchanged |
 | F3 | 2026-12-15 | Native CDN flush and cached-correct redirect exit zero | Jobsite endpoint / redirect-agent probe | PASS | Authenticated flush and read-only installed-sticker probe pass |
 | G1 | 2026-12-15 | npm test on Windows | C:/AI/round26 | PASS | Full chained suite exit 0, including new migration/compose/PC tests |
-| G2 | 2026-12-15 | Owner/Lucas 1440/390 every main/sub screenshot and view | Private shots-26 | PASS | 268 captures plus Admin; contact-sheet review, critical full-size checks; software sessions, not real MSAL |
+| G2 | 2026-12-15 | Owner/Lucas 1440/390 every main/sub screenshot and view | Private shots-26 | PASS | 276 captures including Admin; contact-sheet review, critical full-size checks; software sessions, not real MSAL |
 | G3 | 2026-12-15 | Real installed app signed as tcm/engineering/Lucas | Tom's installed app | FAIL | Isolated Edge PWA update verified; authenticated installed-app acceptance not available through current UI tool |
 | G4 | 2026-12-15 | Every historical request semantically audited, nothing missed | Private source inventory / this matrix | FAIL | 464 human messages, 2057 clauses indexed; exhaustive semantic adjudication of every historical clause remains unfinished |
 | G5 | 2026-12-15 | One PR, report, changes line, no merge | round26 / REPORT-26 | PASS | PR opened as draft because mandatory live gates remain; changes line included for Claude to file |
@@ -110,3 +110,21 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | X5 | 2026-12-15 | Email real draft backlog from replymeta | Email writer receipt | PASS | 25/143 checked; six drafted; complete=false; remaining text preserved |
 | H1 | 2026-12-11T03:35 (H360) | Replace HeatWise with real native load calc | Tools > Omni Design Load | FAIL | Old visible route retired and bookmark routed to native calculator; standards/address-inference acceptance remains pending, explicitly labeled preview |
 | H2 | 2026-11-21T17:12; 11/24T23:12; 12/11T03:35 | Real agency/address rebates search, not invented award values | Tools > Rebates Tracker | FAIL | Existing address/equipment/agency/utility filters and PC request path retained; current award eligibility not independently validated |
+
+
+R26 add-ons 2 and 3 (2026-12-15), with live acceptance and runtime blockers retained:
+
+| ID | Date | Tom's words in short | v60 home | PASS/FAIL | Test / screenshot / limitation |
+| --- | --- | --- | --- | --- | --- |
+| ADD6 | 2026-12-15 | 15-minute GET classifier, compact packets, no draft cap, real counts | Email / existing PC Parking Ingest / reply-drafts24 | FAIL | Manual Graph run: 324 received today, 1 auto-cleared today, 7 current suggested threads, 26 waiting; zero Graph writes. Dec14/15 replay recorded. Runtime cadence blocked by existing PC task launch failure. |
+| ADD7 | 2026-12-15 | Nightly project runbooks in SharePoint, procedure reads those copies | gate/project-docs; permit-check, sop-sync, pe-drift | FAIL | 8 source files copied and local SHA/readback verified. Existing silent Files.Read.All token fails invalid_grant; no new consent attempted. Remote SharePoint landing and nightly logged-off launch remain unproved. |
+| ADD8 | 2026-12-15 | Fresh plan for 12/16 without stale day rules | gate/dayplans/2026-12-16.json linked by current dayplan | PASS | Generated at actual 12/15 time; 14 Wednesday jobs read back. Tonight stays active; future gates explicitly provisional, not falsely checked tomorrow. |
+| ADD9a | 2026-12-15 | Never block own Graph mailbox because of saved route | profiles18 own-resource guard before route validation | PASS | 93 new all-four-profile boundary/scope checks; own /me and exact /users/self allowed on obsolete Admin route; Tom mailbox denied. |
+| ADD9b | 2026-12-15 | Team scopes are personal Microsoft + read-only shared files | auth23 teamReadScopes/teamFileWrite | PASS | Path-specific Mail.ReadWrite, Tasks.ReadWrite, Calendars.Read, Files.Read.All or Sites.Read.All. Optional own-file write is narrow Files.ReadWrite, silent only; no broad write or admin redirect. Shared operating changes use own requests and a PC projector. |
+| ADD9c | 2026-12-15 | Operating Review back for all teams; keep Metrics/Time Cards | Construction / Service > Review | PASS | 276 owner/Lucas page checks; four profiles grant both Review routes. Operating records only; Bonus fields stripped; completed jobs are reference history. |
+| ADD9d | 2026-12-15 | Dashboards back in Tools, no owner finance for teams | Tools > Dashboards | PASS | Internal authorized dashboard links; team gets Scorecard/Payment Mix only. All four profiles retain tools grant. |
+| ADD9e | 2026-12-15 | Shared tool paths; test every active tool for every team | profiles18 scoped path; tools native shell | PASS | 91 owner/team render cases; 12 active routes exercised for each of lucas/josh/jack/tim, 13 catalog entries inventoried. Retired tools remain retired under R26. |
+| ADD9f | 2026-12-15 | Permits stale source/date/why | Permit cards / shared source-status26 | PASS | Journal confirms 12/15 05:54 permit-check failed reading cross-project runbooks. Small card-level status names writer and retained data; no team gate-folder access granted. |
+| ADD9g | 2026-12-15 | Team mail/To Do/calendar load live on open and refresh | team-finish26 personal memory invalidation / Graph loaders | FAIL | Code uses Graph, no per-person feed/schedule, and simulated browser coverage passes. No recorded Lucas token or real installed Microsoft sign-in available; real Graph acceptance is unverified. |
+| ADD9h | 2026-12-15 | No Bonus on any team board | roles / profiles / read guard / navigation | PASS | 376 guard assertions, four exact route/Today walks; no Bonus tab or bonus-data reads. Operating Review is separate from owner scoring. |
+| ADD10 | 2026-12-15 | Dayplan derives jobs/days/order from bottom JOB LIST | shift_rules26 parser / existing PC dayplan writer | PASS | Wednesday exact ordered 4 morning + 5 midday + 5 evening. Includes daily permits/folder watch, midday/evening bid refresh; tests cover Thu pair, quarterly fifth and Sunday range. |

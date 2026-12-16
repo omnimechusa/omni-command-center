@@ -12,8 +12,8 @@ for(const person of ['lucas','josh','jack','tim']){
  assert.deepEqual(all.filter(tab=>guard.allowedTab(tab)).sort(),expected);checks++;
  assert.deepEqual(Object.keys(guard.profile.tabs).sort(),expected);checks++;
  assert.deepEqual(Array.from(guard.profile.tabs.finance),['score','paymix']);checks++;
- assert.deepEqual(Array.from(guard.profile.tabs.hr),['uniforms']);checks++;assert.equal(guard.allowedTab('tools','dash'),false);checks++;
- for(const area of ['construction','service']){assert.equal(guard.allowedTab(area,'review'),false);checks++;}
+ assert.deepEqual(Array.from(guard.profile.tabs.hr),['uniforms']);checks++;assert.equal(guard.allowedTab('tools','dash'),true);checks++;
+ for(const area of ['construction','service']){assert.equal(guard.allowedTab(area,'review'),true);checks++;}
  for(const tool of ['hpwh','pipe','plumb','duct','elec','credits','heatwise','codes','rebates','catalog','quotes','qr','proposal','loadcalc']){assert.equal(guard.allowedTab('tools',tool),true);checks++;}
  const allow=['/me/messages','/me/messages/m/createReply','/me/mailFolders','/me/drafts','/me/todo/lists','/me/calendarView',
   'https://graph.microsoft.com/v1.0/me/messages?$skip=100',b+'field/index.json',b+'field/photos.json',b+'service/jobs-index.json',
@@ -27,7 +27,8 @@ for(const person of ['lucas','josh','jack','tim']){
   ...['lucas','josh','jack','tim'].filter(id=>id!==person).map(id=>b+id+'/settings.json')]){assert.throws(()=>guard.assertRead(path),/permit/,person+': '+path);checks++;}
  for(const area of ['construction','service']){
   const doc=c.CCOpsTodo24.change({docs:{}},'398',{status:'done'},{email:p.email,actor:person,at:'2026-12-15T08:00:00Z',revision:'test-revision'});
-  assert.doesNotThrow(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:doc}));checks++;
+  assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:doc}),/permit/);checks++;
+  assert.doesNotThrow(()=>guard.assertRead(b+area+'/todo-state.json'));checks++;
   assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:{...doc,finance:{private:true}}}));checks++;
   assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:{...doc,actor:'tcm'}}));checks++;
   assert.throws(()=>guard.assertRead(b+area+'/jobs-index.json',{method:'PUT',body:doc}));checks++;

@@ -9,7 +9,7 @@ assert.throws(()=>p.assertRead('/users/tcm@omnimechusa.com/messages'),/permit/);
 assert.throws(()=>p.assertRead('/drives/x/items/unresolved/content'),/permit/);
 assert.doesNotThrow(()=>p.assertRead('/me/messages'));
 assert.throws(()=>p.assertRead(b+'boards/people/jack@omnimechusa.com.json',{method:'PUT'}),/permit/);
-p.setRoute('finance','pl');assert.throws(()=>p.assertRead('/me/messages'),/permit/);
+p.setRoute('finance','pl');assert.doesNotThrow(()=>p.assertRead('/me/messages'));assert.throws(()=>p.assertRead(b+'boards/finance/pl_class.json'),/permit/);
 p.resetRoute();p.set({...p.roles.service,tabs:{...p.roles.service.tabs,finance:['score']},finance:'scorecard',role:'service',email:'jack@omnimechusa.com'},'jack@omnimechusa.com');
 assert.doesNotThrow(()=>p.assertRead(b+'boards/finance/scorecard/summary.csv'));assert.throws(()=>p.assertRead(b+'boards/finance/paymix.json'),/permit/);
 p.set({...p.roles.owner,role:'owner',email:'tcm@omnimechusa.com'},'tcm@omnimechusa.com');

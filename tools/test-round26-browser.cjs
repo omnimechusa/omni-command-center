@@ -54,6 +54,19 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   results.push({person,width,route:tab+'/'+s,...state,image,status:fail.length?'FAIL':'PASS',fail});console.log(person,width,tab+'/'+s,fail.join(',')||'PASS');
  }
  try{
+  if(process.env.CC_R26_TEAM_FINISH_ONLY){
+   for(const width of [1440,390]){
+    const page=await open(width);
+    for(const person of ['owner','lucas']){
+     await seat(page,person);
+     for(const [tab,s] of [['service','quotes'],['construction','review'],['service','review'],['tools','dash'],['permits','permits']])await route(page,tab,s,person,width);
+     await page.evaluate(async()=>{cur.tab='service';cur.sub.service='quotes';await render();const rows=CCMaint.docs(await boardRead18('maint/quotes.json'));if(BADGE.service_quotes!==rows.filter(CCMaint.awaitingApproval).length)throw Error('Quote count differs from actual approval evidence');const reference=view.querySelector('[data-list18="quote-reference26"]');if(reference&&reference.open)throw Error('Quote reference opens expanded');});
+    }
+    await page.close();
+   }
+   await fs.writeFile(path.join(h.report,'team-finish26-private.json'),JSON.stringify({kind:'Simulated accounts, actual shared source data',results,errors},null,2));
+   assert(results.every(r=>r.status==='PASS'));assert.deepEqual(errors,[]);console.log('PASS '+results.length+' final Review, Dashboards, Permits and quote-approval captures; real source approval/count parity');return;
+  }
   if(process.env.CC_R26_EXTRA_PROOF_ONLY){
    const extra=[];
    for(const width of [1440,390]){

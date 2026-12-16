@@ -23,7 +23,7 @@ window.CCRequestException21=async detail=>{
 for(const role of Object.values(CCProfiles.roles))for(const area of ['construction','service']){
  const tabs=role.tabs?.[area];if(!tabs)continue;
  role.tabs[area]=tabs.map(k=>k==='actions'?'todo':k);
- if(role===CCProfiles.roles.owner){if(!role.tabs[area].includes('review'))role.tabs[area].push('review');}else role.tabs[area]=role.tabs[area].filter(k=>k!=='review');
+ if(!role.tabs[area].includes('review'))role.tabs[area].push('review');
 }
 for(const area of ['construction','service']){
  TABS[area]=TABS[area].map(([k,label])=>[k==='actions'?'todo':k,k==='actions'?'To Do':label]);
@@ -33,7 +33,7 @@ V.construction_actions=V.construction_todo;W.construction_actions=W.construction
 if(cur.sub?.construction==='actions')cur.sub.construction='todo';
 for(const tabs of Object.values(TABS))for(const entry of tabs)if(entry[1]==='Payment mix')entry[1]='Payment Mix';
 const profileSet21=CCProfiles.set;
-CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat(p.role==='owner'?['review']:[]))].filter(k=>p.role==='owner'||k!=='review');if(p.role==='owner')tabs.bonus=['construction','service'];else delete tabs.bonus;p={...p,tabs};}return profileSet21(p,identity);};
+CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat(['review']))];if(p.role==='owner')tabs.bonus=['construction','service'];else delete tabs.bonus;p={...p,tabs};}return profileSet21(p,identity);};
 if(CCProfiles.profile?.role==='owner')CCProfiles.set(CCProfiles.profile,CCProfiles.email);
 TABS.bonus=[['construction','Construction'],['service','Service']];
 if(cur.sub?.bonus==='review')cur.sub.bonus='construction';
@@ -123,7 +123,7 @@ DYN.tools=()=>CCLayout21.visibleTools(toolCatalog).map(t=>[t.id,t.name]);
 const badgeRefresh21=bgBadges;
 bgBadges=async()=>{const badgeEpoch21=CCProfiles.epoch;await badgeRefresh21();if(badgeEpoch21!==CCProfiles.epoch){Object.keys(BADGE).forEach(k=>delete BADGE[k]);paintNav();return;}
  if(CCProfiles.allowedTab('permits'))try{const {permits,insp}=await cPermits();BADGE.permits_act=BADGE.permits_permits=permits.filter(p=>p.open&&p.flags.length).length;BADGE.permits_insp=insp.filter(i=>/required|scheduled/.test(i.status||'')).length;BADGE.permits_review=permits.filter(p=>/review|correction|resubmi/i.test([p.portalStatus,p.stage,p.lastChangeNote].join(' '))).length;}catch(e){toast('Permit badge source unavailable: '+e.message);}
- if(CCProfiles.allowedTab('service'))try{BADGE.service_quotes=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/quotes.json')).map(q=>({...q,department:'Service'}))).filter(q=>!q.approvedDate&&!/approved|declined/i.test(q.status||'')).length;}catch(e){toast('Quote badge source unavailable: '+e.message);}
+ if(CCProfiles.allowedTab('service'))try{BADGE.service_quotes=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/quotes.json')).map(q=>({...q,department:'Service'}))).filter(CCMaint.awaitingApproval).length;}catch(e){toast('Quote badge source unavailable: '+e.message);}
  if(CCProfiles.allowedTab('bonus'))try{await window.CCExceptionRequests21();}catch(e){document.body.dataset.exceptionFeed21='unavailable';}
  paintNav();
 };

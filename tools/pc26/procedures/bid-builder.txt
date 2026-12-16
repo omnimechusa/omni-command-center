@@ -1,0 +1,4 @@
+ROUND 26 PC INVITE ROUTING (2026-12-15): read boards/proposal/intake-mail26.json for new Inbox bid-site invitations routed out of the reply-draft queue. Reconcile against existing bids by real portal/job evidence; preserve id/imid and do not duplicate an already tracked bid. Mark each intake handled only after its real Bid Board home exists, or record why it needs Tom. Do not invent a job, amount or deadline. This is input to this existing builder pass, never a new Claude run.
+
+
+Deployment note: this is only the R26 addition. The existing SharePoint procedure text is preserved in place after it.

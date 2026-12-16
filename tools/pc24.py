@@ -298,11 +298,33 @@ def run(force=False):
         from pc26.exception_requests26 import run as aggregate_exception_requests26
     state['exceptionRequests26'] = aggregate_exception_requests26(CO)
     try:
+        try:from permit_status26 import run as publish_permit_status26
+        except ModuleNotFoundError:from pc26.permit_status26 import run as publish_permit_status26
+        state['permitSourceStatus26'] = publish_permit_status26(CO)
+    except Exception as error:
+        state['permitSourceStatus26'] = {'ok':False,'error':type(error).__name__}
+    try:
+        try:from operating_requests26 import run as apply_operating_requests26
+        except ModuleNotFoundError:from pc26.operating_requests26 import run as apply_operating_requests26
+        state['operatingRequests26'] = apply_operating_requests26(CO)
+    except Exception as error:
+        state['operatingRequests26'] = {'ok':False,'error':type(error).__name__}
+    try:
         try:from photo_trace26 import run as index_content_photos26
         except ModuleNotFoundError:from pc26.photo_trace26 import run as index_content_photos26
         state['photoTrace26'] = index_content_photos26(CO)
     except Exception as error:
         state['photoTrace26'] = {'ok':False,'error':type(error).__name__}
+    try:
+        try:from email_classifier26 import due as classifier_due26, main as classify_inbox26
+        except ModuleNotFoundError:from pc26.email_classifier26 import due as classifier_due26, main as classify_inbox26
+        classifier_due, classifier_slot = classifier_due26(at,state.get('classifierSlot26'))
+        if force or classifier_due:
+            state['emailClassifier26'] = classify_inbox26(CO)
+            state['classifierSlot26'] = classifier_slot
+            state['classifierAt26'] = stamp()
+    except Exception as error:
+        state['emailClassifier26'] = {'ok':False,'error':type(error).__name__}
     state['checkedAt'] = stamp()
     state['ok'] = bool(state.get('reportsOk')) and state.get('chatExit', 0) == 0
     write(state_path, state)

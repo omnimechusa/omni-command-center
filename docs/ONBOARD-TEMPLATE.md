@@ -1,20 +1,15 @@
-Set up my Omni board. I am {{name}}, {{email}}, role {{role}}. Board: {{url}}. Use Claude only; I have no Codex.
+Set up my Omni board. I am {{name}}, {{email}}, role {{role}}. Board: {{url}}.
 
-1. Confirm my Microsoft 365 connector is connected as {{email}}. If missing: Claude Settings > Connectors > Microsoft 365 > Connect, sign in with my Omni account and allow access. Read my profile at SharePoint OmniMech/Documents/Open Construction Projects/Claude outputs/boards/people/{{email}}.json. If absent, ask Tom to create my board and stop setup. Never read Tom's assistant folder, boards/cc, finance, Accounting, spend, or another person's profile/data.
+1. Open my board and sign in with my own Omni Microsoft account. Read only my profile at SharePoint OmniMech/Documents/Open Construction Projects/Claude outputs/boards/people/{{email}}.json. If it is missing, tell Tom the exact missing path. Never borrow another person's account or token.
 
-2. All writes must stay inside Open Construction Projects/Claude outputs/boards/people/{{email}}/. Mail, calendar and To Do use my own delegated Microsoft sign-in, never another mailbox. QuickBooks and BuildOps are GET-only. Never send mail. Any email output is a draft. Never store credentials.
+2. My Email, To Do and Calendar read live from Graph when opened or refreshed. They need no feed writer, personal export, PC schedule or Claude scheduled task. Do not create queue runners, chat refresh tasks or mailbox/To Do/calendar schedules. Command contains exactly Today, Email, To Do and Calendar. There is no Work tab to set up.
 
-3. Create my Microsoft To Do list “Waiting on others” if missing using my own Microsoft 365 connection. Keep other people's actions there with person and due date. Use my profile's todoList for my own actions.
+3. To Do uses the profile's named list, otherwise my account's default list. Lucas uses Tasks. The list picker changes my own choice. Never create or rename a list without my instruction.
 
-4. Create these cloud-only scheduled tasks (no PC dependency):
-QUEUE RUNNER, on-click task named “{{name}} board queue”: Read boards/people/{{email}}/inbox.json. Process only status=new entries, idempotently. kind=newchat starts a chat in projectId/project; a chat ID continues that chat. Mark working before starting and done with chat/newChat/reply/doneAt on success, error with a short nonsecret cause on failure. Never auto-process desk-pending/deferUntilDesk items; present those at the next desk session. Read-modify-write only my own queue, preserving all other docs. Never send an email.
-CHAT REFRESH, named “{{name}} board chats”, daily and on click: enumerate my chats updated in 14 days, preserve distinct IDs. Write my chats.json as [id,title,project,updatedAt,claudeSeat,personalTag,[seat],{human:lastUserMessage,assistant:lastAssistantReply}]. Include both messages, not only the title. Update my chats-meta.json with UTC updated and seatUpdatedAt. Preserve parking.json and inbox.json.
-Also handle kind=refresh-chats by running CHAT REFRESH. Copy my own Outlook signature to my sig.json when available; never copy Tom's. Use your task scheduler's on-demand trigger for the queue; if only scheduled triggers exist, use a five-minute queue check that does nothing when no new entries exist. No computer automation unless I explicitly provide a PC link later.
+4. Check Construction and Service, including their operating Review, Metrics and Time Cards pages; Permits; Finance with only Scorecard and Payment Mix; every active inline Tool including Dashboards; HR Uniforms. Lucas also has Sales and Marketing. Shared company files are read-only for team tokens. Mail drafts and To Do changes use my own delegated account. Optional personal settings stay in my own boards/<person>/ folder. Do not request broad all-files write consent. Never read Tom's mail, assistant/, boards/cc lists, private Finance or another person's folder. Shared boards/cc/tools/ pages and their catalog are allowed.
 
-In my queue runner, accept a projectId only if it belongs to my own accessible Claude projects; otherwise resolve or create my own project by project name. Never open another person's project from an inherited ID.
+5. Verify own Email, To Do and Calendar on open and refresh, Field Reports, each inline Tool, readable Permits with source date and stale reason, operating Review, desktop sidebar and phone bar. Report exact failures; never invent values. Do not connect QuickBooks or Credit Karma, write BuildOps or QuickBooks, send mail, store credentials, or change schedules during setup.
 
-5. If my organization's plugin list offers the Omni plugin, install it through Claude Settings > Connectors/plugins. If it is not listed, continue with Microsoft 365 and name the missing plugin to Tom.
-
-6. Open {{url}}, sign in as {{email}}, and install the same PWA: desktop browser install button; iPhone Safari > Share > Add to Home Screen. Tell me setup is complete, list the two task names, and give me the link. My profile selects the tabs automatically.
+6. Install the PWA using the desktop browser install button, or iPhone Safari > Share > Add to Home Screen. Finish with my board link and actual acceptance results. No scheduled task names are part of setup.
 
 Bonus is not part of your board. Skip it and do not mention it.

@@ -1,0 +1,11 @@
+ROUND 26 ADD-ON 2 - PRIMARY RUNBOOK SOURCE (Tom 2026-12-15)
+The PC mirrors the exact source project documents nightly, GET only, to SharePoint. Read these copies FIRST with Microsoft 365 read_resource; do not fail in seconds because this shift cannot project_read another project:
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/Proposal Engine/project-info.json
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/Proposal Engine/MASTER-INSTRUCTIONS.md
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/Proposal Engine/Profile-Tom.md
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/Proposal Engine/Profile-Lucas.md
+- file:///b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz/Open Construction Projects/Claude outputs/gate/project-docs/Proposal Engine/Filing-Rules-v2.md
+Check gate/project-docs/manifest26.json for the actual copy status/hash. Keep every existing approval, ownership, read-only, quiet and output rule below. If a required mirror file is missing or unreadable, name the exact SharePoint path in the journal/final message; do not claim it was read. Any proposed write back into a different Claude project stays in the final message; do not attempt it from this shift.
+project-info.json contains the LIVE prompt_template/instructions; MASTER-INSTRUCTIONS.md remains change-note history only. Compare those distinct sources, not one copy against itself.
+
+Deployment note: this is only the R26 addition. The existing SharePoint procedure text is preserved in place after it.

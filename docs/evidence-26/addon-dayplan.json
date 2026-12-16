@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-16T03:08:46.338642+00:00",
+  "date": "2026-12-16",
+  "jobs": {
+    "morning": [
+      "field-knowledge-sync",
+      "todo-done-check-judgment",
+      "reply-drafts-morning",
+      "permit-check"
+    ],
+    "midday": [
+      "wrapup-mon-wed",
+      "bid-refresh",
+      "bidboard-builder",
+      "reply-drafts-midday",
+      "city-pages"
+    ],
+    "evening": [
+      "bid-refresh-evening",
+      "reply-drafts-evening",
+      "content-nightly",
+      "folder-manual-watch",
+      "site-check-chrome"
+    ]
+  },
+  "count": 14,
+  "generatedAt": "2026-12-16T02:41:50.496328+00:00",
+  "checked_at": "2026-12-15T18:41:50.486189-08:00",
+  "provisional": true,
+  "activeDate": "2026-12-15",
+  "jobListSHA256": "54bcb3dc097f7bdfc98bea206f93b8cc3b29513db8be9ea9ca6d1a1e92a9ba90",
+  "proof": "Read back local SharePoint sync files; remote Graph confirmation blocked by existing PC token grant."
+}

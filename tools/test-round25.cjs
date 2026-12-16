@@ -21,7 +21,7 @@ for(const person of ['lucas','josh','jack','tim']){
  assert.deepEqual(Array.from(p.tabs.command),['today','email','todo','calendar']);
  for(const tab of Object.keys(p.tabs))for(const key of tab==='tools'?['hpwh','pipe','permits']:p.tabs[tab]){assert(c.CCTeamRoutes25.allowed(tab,key));checked++;}
  for(const [tab,key] of [['bonus','construction'],['ideas','parking'],['admin','feeds'],['command','work'],['command','parking'],['command','systems'],['command','seats'],['command','feeds']]){assert(!c.CCTeamRoutes25.allowed(tab,key));const home=Array.from(c.home18(tab,key));assert.deepEqual(home,['command','today']);checked++;}
- for(const tab of ['construction','service']){assert.deepEqual(Array.from(c.home18(tab,'review')),[tab,'act']);checked++;}
+ for(const tab of ['construction','service']){assert.deepEqual(Array.from(c.home18(tab,'review')),[tab,'review']);checked++;}
  assert.deepEqual(Array.from(c.home18('service','leadtime')),['service','leadtime']);checked++;
  assert.deepEqual(Array.from(c.home18('tools','permits')),['permits','portals']);checked++;
  const saved=JSON.parse(fs.readFileSync('boards/people/'+p.email+'.json','utf8'));assert.deepEqual(saved.tabs.command,['today','email','todo','calendar']);checked++;

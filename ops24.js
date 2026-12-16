@@ -7,6 +7,13 @@
  async function save(area,id,patch){
   if(!['construction','service'].includes(area)||!CCProfiles.allowedTab(area))throw Error('Operating To Do access denied.');
   const epoch=CCProfiles.epoch,identity={email:CCProfiles.email,actor:actor()};
+  if(!CCProfiles.owner()){
+   const at=new Date().toISOString(),requestId=crypto.randomUUID();
+   const checked=CCOpsTodo24.change({docs:{}},id,patch,{...identity,at,revision:requestId});
+   const request={id:requestId,area,itemId:id,patch,by:identity.email,actor:identity.actor,requestedAt:at,status:'pending'};
+   await rpcOp('write',{path:'boards/'+identity.actor+'/ops-requests/'+requestId+'.json',content:JSON.stringify(request)});
+   CCProfiles.stable(epoch);delete mem['opsTodo24.'+area];return {...checked.docs[id],pending:true};
+  }
   for(let attempt=0;attempt<3;attempt++){
    let meta=null,doc={docs:{}};
    try{meta=await g(spItem(path(area))+'?$select=id,eTag',{cache:'no-store'});doc=await spJSON(path(area),'no-store');}catch(e){if(!missing(e))throw e;}
@@ -35,7 +42,7 @@
    card.dataset.opsTodoArea24='construction';card.dataset.opsTodoId24=CCOpsTodo24.key(item);
    for(const b of card.querySelectorAll('[data-x="wdone"],[data-x="wdate"],[data-x="wassign"]')){b.dataset.area='construction';b.dataset.opsKey=CCOpsTodo24.key(item);}
    if(isSunk(wKey(item)))dropped.append(card);
-   if(item.opsState24)card.insertAdjacentHTML('beforeend','<small>Updated by '+esc(item.opsState24.actor)+' · '+esc(dts(item.opsState24._at))+'</small>');
+   if(item.opsState24)card.insertAdjacentHTML('beforeend','<small>Updated by '+esc(item.opsState24.actor)+' Â· '+esc(dts(item.opsState24._at))+'</small>');
   }
   return '<div class="ops-open24">'+doc.body.innerHTML+'</div>'+(dropped.children.length>1?dropped.outerHTML:'');
  };
@@ -43,7 +50,7 @@
   const area=d.area||(['construction','service'].includes(cur.tab)?cur.tab:'construction');
   const model=await originalModel(),item=model?.actions.find(a=>d.opsKey?CCOpsTodo24.key(a)===d.opsKey:d.id?String(a.id)===d.id:a.text===d.t);
   if(!item)throw Error('This operating item is no longer in the published list. Refresh first.');
-  const result=await save(area,CCOpsTodo24.key(item),patch);toast('Saved by '+result.actor);await render();return 'handled';
+  const result=await save(area,CCOpsTodo24.key(item),patch);toast(result.pending?'Change queued for the shared writer. It is not applied yet.':'Saved by '+result.actor);await render();return 'handled';
  }
  X.wdone=d=>act(d,{status:'done'});
  X.wdate=async d=>{let date;if(d.next){const value=new Date(todayYMD()+'T12:00:00Z');value.setUTCDate(value.getUTCDate()+((8-value.getUTCDay())%7||7));date=value.toISOString().slice(0,10);}else date=document.querySelector('[data-wd="'+CSS.escape(d.k||d.id)+'"]')?.value;if(!date)return toast('Pick a date first');return act(d,{due:noWeekend(date)});};

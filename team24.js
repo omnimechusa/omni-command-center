@@ -104,7 +104,8 @@
   if(!team())return;
   TABS.command=[['today','Today'],['email','Email'],['todo','To Do'],['calendar','Calendar']];
   for(const area of ['construction','service']){
-   TABS[area]=TABS[area].filter(([k])=>!['review','reports','reports18'].includes(k));
+   TABS[area]=TABS[area].filter(([k])=>!['reports','reports18'].includes(k));
+   if(!TABS[area].some(([k])=>k==='review'))TABS[area].push(['review','Review']);
    if(!TABS[area].some(([k])=>k==='leadtime'))TABS[area].push(['leadtime','Lead Times']);
   }
  };
