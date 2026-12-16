@@ -1,0 +1,1 @@
+Existing buildops_ui.py: title uses actual jobName then actual property; issueDescription remains in the body alongside the visit description. board_views.readable_dispatch27 preserves the original long/scope title in source_job_name and description. No API/business write or schedule change.

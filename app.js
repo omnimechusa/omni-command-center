@@ -5,7 +5,7 @@
 const C = window.OMNI_CONFIG;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SCOPES = ['User.Read', 'Mail.Read', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.Read.All', 'Sites.Read.All'];
+const SCOPES = ['User.Read', 'Mail.ReadWrite', 'Calendars.Read', 'Tasks.ReadWrite', 'Files.ReadWrite.All', 'Files.Read.All', 'Sites.Read.All', 'offline_access'];
 const $ = s => document.querySelector(s);
 const view = $('#view');
 
@@ -40,11 +40,13 @@ const kpi = (v, l, cls = '') => {
   return `<div class="kpi ${cls}"><div class="v">${value}</div><div class="l">${esc(l)}</div></div>`;
 };
 const err = e => window.CCError24 ? window.CCError24(e) : `<div class="err source-error23">${e?.requestPath?esc(e.sourceName+': '+([403,404].includes(e.status)?'access denied ('+e.status+')':e.status?'request failed ('+e.status+')':'network unavailable')+' — '+e.requestPath):esc(e && e.message || e)}${e?.needsSignIn ? '<p><button class="btn pri" onclick="CCSignIn()">Sign in again</button></p>' : ''}</div>`+(e?.mailboxGrant22?CCOwner22.grantCard():'');
+const failureKeys27=new Set(),sourceBackoff27=new Map();
 const requestFailures23=[];window.CCRequestFailures23=requestFailures23;
 function sourceName23(path){return /\/calendar|\/events/.test(path)?'Calendar':/\/messages|\/mailFolders/.test(path)?'Email':/assistant\/todo-snapshot/.test(decodeURIComponent(path))?'To Do snapshot':/boards\/people\/[^/]+\.json/.test(decodeURIComponent(path))?'Board profile':'SharePoint feed';}
 function requestFailure23(method,path,status,cause,alreadyLogged=false){
  const url=path.startsWith('http')?path:GRAPH+path,record={at:new Date().toISOString(),method,path:url,status,account:account?.username||CCProfiles.email,source:sourceName23(path)};
- if(!alreadyLogged){requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
+ const failureKey=[record.account,method,url,status].join('|');
+ if(!alreadyLogged&&!failureKeys27.has(failureKey)){failureKeys27.add(failureKey);requestFailures23.push(record);if(requestFailures23.length>250)requestFailures23.shift();console.error('[Graph/SharePoint request failed]',record);}
  return Object.assign(CCOwner22.mailError(path,status,'Microsoft 365: '+status+' '+String(cause||'')),{status,requestPath:url,requestMethod:method,sourceName:record.source});
 }
 const fetchBefore23=window.fetch.bind(window);
@@ -89,7 +91,7 @@ window.CCSignIn = async function () {
   try {
     // Only an explicit retry clears an unfinished interaction for this app.
     if (authFailure?.errorCode === 'interaction_in_progress') await pca.clearCache();
-    await pca.loginRedirect({scopes: SCOPES, redirectUri: authRedirectUri(),prompt:'select_account'});
+    await pca.loginRedirect({scopes: ['User.Read','offline_access'], redirectUri: authRedirectUri(),prompt:'select_account'});
   } catch (error) {
     authFailure = error;
     signInScreen(error);
@@ -104,7 +106,7 @@ window.CCLogout23=async()=>{
   try{sessionStorage.clear();}catch{/* Optional storage. */}
   try{for(const key of Object.keys(localStorage))if(key.startsWith('omni.')||key.includes(clientId())||selected?.homeAccountId&&key.includes(selected.homeAccountId))localStorage.removeItem(key);}catch{/* Optional storage. */}
   try{await Promise.all((await caches.keys()).map(key=>caches.delete(key)));}catch{/* Optional cache. */}
-  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
+  window.CCStorage23?.resetMemory();CCAuth23.reset();quotaMemoryAuth23=null;requestFailures23.length=0;failureKeys27.clear();sourceBackoff27.clear();Object.keys(mem).forEach(k=>delete mem[k]);account=null;CCProfiles.set(null,'');profileLoadFailure22=null;signInScreen();window.CCAccountMenu23?.();if(url)location.assign(url);
  };
  await pca.logoutRedirect({account:selected,postLogoutRedirectUri:authRedirectUri()+'?signedout=1',onRedirectNavigate:url=>{void cleanup(url);return false;}});
 };
@@ -142,7 +144,14 @@ async function initAuth() {
   return true;
 }
 function teamSeat26(){return CCProfiles.profile?!CCProfiles.owner():typeof CCTeams21!=='undefined'&&Object.values(CCTeams21.people).some(p=>p.email===String(account?.username||'').toLowerCase());}
-function tokenScopes23(base=SCOPES,shared=false,path=''){if(teamSeat26()&&base===SCOPES)return CCAuth23.teamReadScopes(path);return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+function tokenScopes23(base=SCOPES,shared=false,path=''){
+ if(base===SCOPES){if(teamSeat26()||(typeof CCTeams21!=='undefined'&&!CCTeams21.ownerProfile(account?.username||''))){const needed=CCAuth23.teamReadScopes(path).filter(s=>s!=='User.Read');return needed.length?needed:['User.Read'];}return CCAuth23.ownerReadScopes(path,CCOwner22.backup());}
+ if(shared&&CCOwner22.backup()){
+  if(/\/(?:messages|mailFolders|drafts)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Mail.ReadWrite'?'Mail.ReadWrite.Shared':s))];
+  if(/\/(?:calendar|calendarView|calendars|events)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Calendars.Read'?'Calendars.Read.Shared':s))];
+ }
+ return [...base];
+}
 let quotaMemoryAuth23=null;
 window.CCQuotaToken23=async requested=>{
  if(!quotaMemoryAuth23)quotaMemoryAuth23=(async()=>{await CCStorage23.purgeOnce();const next=new window.msal.PublicClientApplication({auth:{clientId:clientId(),authority:'https://login.microsoftonline.com/'+C.tenant,redirectUri:authRedirectUri()},cache:{cacheLocation:'memoryStorage',temporaryCacheLocation:'sessionStorage'}});await next.initialize();next.setActiveAccount(account);pca=next;return next;})();
@@ -193,10 +202,11 @@ let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
   const identity=CCProfiles.epoch;
   activeReads1204?.add(key);
-  const m = mem[key];
+  const m = mem[key],backoff=sourceBackoff27.get(CCProfiles.cacheKey+'|'+key);
+  if(backoff&&Date.now()<backoff.until){if(m)return m.v;throw backoff.error;}
   if (m && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
   try { const v = CCProfiles.stable(identity,await fn()); mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
-  catch (e) { CCProfiles.stable(identity);if(m){if(m.v&&typeof m.v==='object')m.v.__stale=when(m.t);return m.v;}throw e; }
+  catch (e) { CCProfiles.stable(identity);if([403,404].includes(e.status))sourceBackoff27.set(CCProfiles.cacheKey+'|'+key,{until:Date.now()+300000,error:e});if(m){if(m.v&&typeof m.v==='object'){m.v.__stale=when(m.t);m.v.__sourceFailure={source:key,date:new Date(m.t).toISOString(),why:e.message,path:e.requestPath};}return m.v;}throw e; }
 }
 
 /* ---------------- loaders ---------------- */
@@ -719,7 +729,7 @@ async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {
-  if(teamSeat26())return CCAuth23.teamFileWrite(pca,account);
+  if(teamSeat26())return CCAuth23.teamFileWrite(pca,account,sessionStorage,authRedirectUri());
   return CCAuth23.fileWrite(pca,account,sessionStorage,authRedirectUri());
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }
@@ -742,7 +752,7 @@ async function rpcOp(op, a) {
     await window.CCEnsurePersonal24?.(ROOT+'/'+a.path);
     const tok = await writeToken();
     const r = await fetch(GRAPH + spItem(ROOT + '/' + a.path) + '/content', {method: 'PUT', headers: {Authorization: 'Bearer ' + tok, 'Content-Type': 'text/plain'}, body: a.content});
-    if (!r.ok) throw new Error('Save failed: ' + r.status); Object.keys(mem).forEach(k => delete mem[k]); return true;
+    if (!r.ok) throw requestFailure23('PUT',spItem(ROOT+'/'+a.path)+'/content',r.status,'Saving this shared file needs Files.ReadWrite.All for an owner, or write access to your own drive.',r.__ccFailureLogged23); Object.keys(mem).forEach(k => delete mem[k]); return true;
   }
   if (op === 'copy') {
     const tok = await writeToken();
@@ -800,9 +810,9 @@ async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   if (DEMO) return {};
   const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
   const tok = await scopedToken(requestedScopes, what); CCProfiles.stable(writeEpoch24);const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
-  let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body) h['Content-Type'] = 'text/plain';
+  let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body&&!h['Content-Type']) h['Content-Type'] = 'text/plain';
   const r = await fetch(GRAPH + path, {method: opt.method || 'POST', headers: h, body});
-  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw CCOwner22.mailError(path,r.status,m); }
+  if (!r.ok && r.status !== 202) { let m = r.status + ''; try { m += ' ' + ((await r.json()).error.message || ''); } catch (_) {} throw requestFailure23(opt.method||'POST',path,r.status,m,r.__ccFailureLogged23); }
   try { return await r.json(); } catch (_) { return {}; }
 }
 const PROJECTS = [['Org Instructions', '01a123f3-23f0-74f4-ba0d-6982b034e16d'], ['Proposal Engine', ''], ['General HVAC or Other Business Advice', ''], ['Reports & KPIs', ''], ['AI Branding/Online Presence Optimization', ''], ['Construction Weekly Wrap-Up', ''], ['BuildOps Entry & Admin', ''], ['Personal Command', '']];
@@ -1005,12 +1015,15 @@ L.leadAlerts = () => data('leadAlerts', () => spJSON(board('leadtime/alerts.json
 
 async function saveLeadTime(id, action) {
   if (DEMO) throw new Error('Saving is unavailable in demo mode.');
+  const writeEpoch27=CCProfiles.epoch;
   const [tok, me] = await Promise.all([writeToken(), L.me().catch(() => null)]);
-  const who = me?.displayName || account?.name || 'Tom';
+  CCProfiles.stable(writeEpoch27);
+  const who = CCProfiles.email || me?.mail || me?.displayName || account?.name || 'Tom';
   for (let attempt = 0; attempt < 3; attempt++) {
     const metadata = await g(spItem(leadPath) + '?$select=id,eTag');
     if (!metadata?.id || !metadata.eTag) throw new Error('SharePoint could not identify the current board version.');
     const data = await spJSON(leadPath);
+    CCProfiles.stable(writeEpoch27);
     if (!data.docs || typeof data.docs !== 'object') throw new Error('Lead Times data is unavailable.');
     const previous = data.docs[id];
     if (action.action === 'add' ? previous : !previous || previous._deleted) throw new Error('This row has changed. Refresh and try again.');
@@ -1024,6 +1037,7 @@ async function saveLeadTime(id, action) {
       body: JSON.stringify({item: {'@microsoft.graph.conflictBehavior': 'replace'}})
     });
     if (session.status === 412) continue;
+    CCProfiles.stable(writeEpoch27);
     if (!session.ok) throw new Error('SharePoint could not start the save (' + session.status + ').');
     const {uploadUrl} = await session.json();
     const body = new TextEncoder().encode(JSON.stringify(data, null, 1));

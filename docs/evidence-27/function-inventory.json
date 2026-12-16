@@ -1,0 +1,160 @@
+{
+  "base": "5edb09b",
+  "kind": "TypeScript AST: named production declarations, methods/accessors and function-valued variables; anonymous callback edits are not public API removals",
+  "files": [
+    {
+      "file": "app.js",
+      "previous": 133,
+      "current": 133,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app17.js",
+      "previous": 4,
+      "current": 4,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app18.js",
+      "previous": 40,
+      "current": 41,
+      "removed": [],
+      "added": [
+        "finishedParking27"
+      ]
+    },
+    {
+      "file": "app21.js",
+      "previous": 1,
+      "current": 1,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app23.js",
+      "previous": 2,
+      "current": 2,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app24.js",
+      "previous": 26,
+      "current": 26,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app25.js",
+      "previous": 4,
+      "current": 4,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app3.js",
+      "previous": 37,
+      "current": 37,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app4.js",
+      "previous": 81,
+      "current": 81,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "app5.js",
+      "previous": 34,
+      "current": 34,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "cc/lib/ccv.js",
+      "previous": 14,
+      "current": 14,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/auth23.js",
+      "previous": 8,
+      "current": 9,
+      "removed": [],
+      "added": [
+        "ownerReadScopes"
+      ]
+    },
+    {
+      "file": "lib/leadtime.js",
+      "previous": 51,
+      "current": 51,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/lightbox.js",
+      "previous": 9,
+      "current": 9,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/profiles18.js",
+      "previous": 18,
+      "current": 18,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/storage23.js",
+      "previous": 6,
+      "current": 6,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/update25.js",
+      "previous": 3,
+      "current": 3,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "lib/user-send26.js",
+      "previous": 5,
+      "current": 5,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "ops24.js",
+      "previous": 6,
+      "current": 7,
+      "removed": [],
+      "added": [
+        "decorate"
+      ]
+    },
+    {
+      "file": "spend.js",
+      "previous": 12,
+      "current": 12,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "sw.js",
+      "previous": 5,
+      "current": 5,
+      "removed": [],
+      "added": []
+    }
+  ],
+  "removed": []
+}

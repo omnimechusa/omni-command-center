@@ -197,8 +197,8 @@
   const health=CCFeeds22.describe(path,value,stamp),failed=!!(value?.__stale||record?.v?.__stale);
   if(!health.stale&&!failed)return '';
   const date=health.asOf?dfmt(health.asOf,{month:'numeric',day:'numeric'}):'date unavailable';
-  const reason=failed?'last refresh failed':'update overdue';
-  return '<small class="source-age24" data-source24="'+esc(path)+'" title="'+esc(health.writer+'; '+reason+'; last-good source '+(health.asOf||'unknown'))+'">Stale '+esc(date)+' - '+reason+'</small>';
+  const reason=value?.__sourceFailure?.why||value?.__staleReason||(failed?'last refresh failed; last good data retained':'the source writer has not published within its cadence');
+  return '<small class="source-age24" data-source24="'+esc(path)+'" title="'+esc(health.writer+'; '+reason+'; last-good source '+(health.asOf||'unknown'))+'">'+esc(path)+' · '+esc(date)+' · '+esc(health.writer||'Source writer')+' · '+esc(reason)+'</small>';
  }
  // Dashboard rows retain an exact item target; source counts are not action counts.
  const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${sourceAge24(r.sec,r.sub)}</button>`;

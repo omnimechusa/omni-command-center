@@ -1,6 +1,6 @@
 /* Spend Watch is explicitly restricted to Tom's board/account. No remote mail sends. */
 'use strict';
-const spendAllowed=()=>OmniSpend.allowed('8ef19b64',account?.username);
+const spendAllowed=()=>OmniSpend.allowed('8ef19b64',CCProfiles.owner()?CCOwner22.boardIdentity():account?.username);
 const spendPaths=name=>board('spend/'+name+'.json');
 async function spendLoad(){
   if(!spendAllowed())throw new Error('Spend Watch is available only on Tom’s board.');
@@ -23,7 +23,7 @@ function spendHistory(state,dept,unassigned=false){
 }
 async function spendFlagsView(dept){
   const state=OmniSpend.department(await spendLoad(),dept);
-  return report1204(state.status.updatedAt,'Spend Watch')+((state.overhead.newSinceConfirmation||[]).length?'<details><summary>Recurring overhead awaiting confirmation ('+state.overhead.newSinceConfirmation.length+')</summary>'+state.overhead.newSinceConfirmation.map(vendor=>'<div class="card">'+esc(vendor)+'<button class="btn" data-x="spendOverhead" data-vendor="'+esc(vendor)+'">Confirm recurring overhead</button></div>').join('')+'</details>':'')+'<h2>'+esc(dept)+' Spend Watch - Flags ('+(state.flags.length+state.unassigned.flags.length)+')</h2>'+['Overcost','Waste','Employee purchase'].map(category=>{const rows=state.flags.filter(f=>f.category===category);return '<h3>'+esc(category)+' ('+rows.length+')</h3>'+(rows.map(spendFlagCard).join('')||'<div class="empty">All clear.</div>');}).join('')+spendHistory(state,dept)+spendUnassigned(state,dept)+(state.doubtful.length?'<details data-spend-doubtful><summary>Match doubtful - check the doc ('+state.doubtful.length+')</summary>'+state.doubtful.map(spendFlagCard).join('')+'</details>':'')+(state.handled.length?'<details class="handled"><summary>Handled ('+state.handled.length+')</summary>'+state.handled.map(f=>'<article class="card"><div class="t">'+esc(f.ruleId+' - '+f.vendor+' - '+f.docNo)+'</div><p>'+esc(f.arithmetic)+'</p></article>').join('')+'</details>':'');
+  return report1204(state.status.updatedAt,'Spend Watch')+((state.overhead.newSinceConfirmation||[]).length?'<details><summary>Recurring overhead awaiting confirmation ('+state.overhead.newSinceConfirmation.length+')</summary>'+state.overhead.newSinceConfirmation.map(vendor=>'<div class="card">'+esc(vendor)+'<button class="btn" data-x="spendOverhead" data-vendor="'+esc(vendor)+'">Confirm recurring overhead</button></div>').join('')+'</details>':'')+'<h2>'+esc(dept)+' Spend Watch - Flags ('+(state.flags.length+state.unassigned.flags.length)+')</h2>'+['Overcost','Waste','Employee purchase'].map(category=>{const rows=state.flags.filter(f=>f.category===category);return '<h3>'+esc(category)+' ('+rows.length+')</h3>'+(rows.map(spendFlagCard).join('')||'<div class="empty">All clear.</div>');}).join('')+spendHistory(state,dept)+spendUnassigned(state,dept)+(state.doubtful.length?'<details data-spend-doubtful><summary>Match doubtful - check the doc ('+state.doubtful.length+')</summary>'+state.doubtful.map(spendFlagCard).join('')+'</details>':'')+(state.handled.length?'<details class="handled"><summary>Done / handled ('+state.handled.length+')</summary>'+state.handled.map(f=>'<article class="card"><div class="t">'+esc(f.ruleId+' - '+f.vendor+' - '+f.docNo)+'</div><p>'+esc(f.arithmetic)+'</p></article>').join('')+'</details>':'');
 };
 X.spendHistory=async d=>{
   const state=OmniSpend.department(await spendLoad(),d.dept),rows=(d.unassigned==='true'?state.unassigned.history:state.history).filter(row=>row.ruleId===d.rule);
@@ -44,6 +44,8 @@ async function spendWrite(name,mutate){
   let document;try{document=await spJSON(spendPaths(name),'no-store');}catch(error){if(!missing(error))throw error;document={docs:{}};}
   mutate(document);document.updatedAt=new Date().toISOString();
   await gw(spItem(spendPaths(name))+'/content',{method:'PUT',body:JSON.stringify(document)},WRITE_SCOPES,'Saving Spend Watch');
+  const confirmed=await spJSON(spendPaths(name),'no-store');
+  if(JSON.stringify(confirmed)!==JSON.stringify(document))throw Error('SharePoint has not confirmed this Spend Watch change. Refresh before retrying.');
   delete mem.spendWatch;await spendBadges();render();
 }
 X.spendSource=async d=>{
@@ -87,7 +89,7 @@ async function spendBadges(){
 function spendUnassigned(state,dept){
   const u=state.unassigned,total=['flags','history','doubtful','handled'].reduce((n,key)=>n+u[key].length,0);
   if(!total)return '';
-  return '<details data-spend-unassigned><summary>Unassigned ('+u.flags.length+' current; '+total+' total)</summary><p class="s">Shared on both departments. A decision here applies everywhere.</p>'+u.flags.map(spendFlagCard).join('')+spendHistory({...u,historyLabel:state.historyLabel},dept,true)+(u.doubtful.length?'<details><summary>Match doubtful ('+u.doubtful.length+')</summary>'+u.doubtful.map(spendFlagCard).join('')+'</details>':'')+(u.handled.length?'<details><summary>Handled ('+u.handled.length+')</summary>'+u.handled.map(spendFlagCard).join('')+'</details>':'')+'</details>';
+  return '<details data-spend-unassigned><summary>Unassigned ('+u.flags.length+' current; '+total+' total)</summary><p class="s">Shared on both departments. A decision here applies everywhere.</p>'+u.flags.map(spendFlagCard).join('')+spendHistory({...u,historyLabel:state.historyLabel},dept,true)+(u.doubtful.length?'<details><summary>Match doubtful ('+u.doubtful.length+')</summary>'+u.doubtful.map(spendFlagCard).join('')+'</details>':'')+(u.handled.length?'<details><summary>Done / handled ('+u.handled.length+')</summary>'+u.handled.map(spendFlagCard).join('')+'</details>':'')+'</details>';
 }
 const spendOriginalTabs={},spendOriginalDynamic={};
 for(const [section,dept] of [['construction','Construction'],['service','Service']]){

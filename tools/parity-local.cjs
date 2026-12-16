@@ -78,7 +78,7 @@ async function io(surface,{op,relative,content,tool,args={}}){
   return io(surface,{op:'stat',relative:rel});
  }
  if(op==='mail')return mailIO(surface,args);
- if(op==='read'){const bytes=await actual(surface,locationOf(relative));return /\.xlsx?$/i.test(relative)?{base64:bytes.toString('base64')}:bytes.toString('utf8').replace(/^\uFEFF/,'');}
+ if(op==='read'){const bytes=await actual(surface,locationOf(relative));return /\.(?:xlsx?|jpe?g|png|gif|webp|heic)$/i.test(relative)?{base64:bytes.toString('base64')}:bytes.toString('utf8').replace(/^\uFEFF/,'');}
  if(op==='write')return write(surface,locationOf(relative),content);
  if(op==='list')return list(surface,locationOf(relative));
  if(op==='photo'){await photoRegistry();return {base64:(await actual(surface,locationOf(relative))).toString('base64')};}
@@ -142,11 +142,16 @@ const bootstrap=()=>{
  window.claude={use:async cap=>cap==='mcp'?mcp:cap==='user'?{id:async()=>({id:'local-parity',name:'Local parity'})}:null};
  window.MOCK={graph:async(p,opt={})=>{
   const decoded=decodeURIComponent(p);const m=decoded.match(/root:\/([^?]+)/);
+  if(/^\/me\/drive\/items\/[^/]+\/invite$/.test(decoded))return window.__localIO({op:'own-invite',args:{p:decoded,body:opt.body}});
+  if(decoded==='/me/drive/root/children')return window.__localIO({op:'own-root',args:{p:decoded,body:opt.body}});
+  if(m&&decoded.includes(':/thumbnails/')){const relative=m[1].split(':/thumbnails/')[0],value=await window.__localIO({op:'read',relative});return value?.base64?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}
   if(m){const relative=m[1].replace(/:\/(content|children)$/,'').replace(/:$/,'');if(opt.method&&opt.method!=='GET')return window.__localIO({op:'write',relative,content:opt.body});
    if(decoded.includes(':/children'))return {value:await window.__localIO({op:'list',relative})};
    if(decoded.includes(':/content')){const value=await window.__localIO({op:'read',relative});return value?.base64?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}
    return window.__localIO({op:'stat',relative});
   }
+  const thumbnail=decoded.match(/\/items\/([^/]+)\/thumbnails\/0\/[^/]+\/content$/);
+  if(thumbnail){const bytes=await window.__localIO({op:'photo',relative:thumbnail[1]});return Uint8Array.from(atob(bytes.base64),c=>c.charCodeAt(0)).buffer;}
   const itemPath=decoded.match(/\/drives\/[^/]+\/items\/([^/?]+)(?:\/(content|children))?(?:\?|$)/);
   if(itemPath)return window.__localIO({op:'item',relative:itemPath[1],args:{action:itemPath[2]}});
   if(/^\/me\/(?:mailFolders|messages)(?:[/(?]|$)/.test(p)){const value=await window.__localIO({op:'mail',args:{p:decoded,method:opt.method||'GET',body:opt.body}});return value?.__binary?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}

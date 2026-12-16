@@ -1,0 +1,99 @@
+--- before/pc24.py
++++ after/pc24.py
+@@ -244,0 +245,5 @@
++                try:
++                    from team_requests27 import run as collect_team_requests27
++                    state['teamDriveRequests27']=collect_team_requests27(CO,graph)
++                except Exception as error:state['teamDriveRequests27']={'ok':False,'error':type(error).__name__}
++
+@@ -246,0 +252,7 @@
++                if force or read(CO/'boards/parking/raw27/index.json',{}).get('continuationPending') or not state.get('ideaSourcesAt27') or (at-datetime.fromisoformat(state['ideaSourcesAt27'])).total_seconds()>=14400:
++                    try:
++                        from idea_sources27 import run as stage_ideas27
++                        state['ideaSources27']=stage_ideas27(CO,graph)
++                        state['ideaSourcesAt27']=stamp()
++                    except Exception as error:state['ideaSources27']={'ok':False,'error':type(error).__name__}
++
+@@ -327,0 +340,22 @@
++    # Continue initial raw mail backfill on the existing five-minute task, not a new schedule.
++    try:
++        pending_ideas27=read(CO/'boards/parking/raw27/index.json',{}).get('continuationPending')
++        last_ideas27=datetime.fromisoformat(state.get('ideaSourcesAt27','2000-01-01T00:00:00+00:00'))
++        if pending_ideas27 and (at-last_ideas27).total_seconds()>=300:
++            sys.path.insert(0,'C:/OmniAgent/common')
++            from mailgraph import open_graph
++            from idea_sources27 import run as stage_ideas27
++            with open_graph(dry_run=True,job='R27 raw source backfill; GET only') as graph:
++                state['ideaSources27']=stage_ideas27(CO,graph)
++                state['ideaSourcesAt27']=stamp()
++    except Exception as error:state['ideaSources27']={'ok':False,'error':type(error).__name__}
++    try:
++        from operating_sources27 import run as operating_sources27
++        state['operatingSources27']=operating_sources27(CO)
++    except Exception as error:state['operatingSources27']={'ok':False,'error':type(error).__name__}
++    if force or not state.get('fullHistoryAt27') or (at-datetime.fromisoformat(state['fullHistoryAt27'])).total_seconds()>=14400:
++        try:
++            from full_history27 import run as full_history27
++            state['fullHistory27']=full_history27(CO)
++            state['fullHistoryAt27']=stamp()
++        except Exception as error:state['fullHistory27']={'ok':False,'error':type(error).__name__}
+--- before/board_views.py
++++ after/board_views.py
+@@ -56 +56 @@
+-  records.append({'id':visit['id'],'job_id':visit.get('jobId'),'visit_number':visit.get('visitNumber'),'job_number':linked.get('jobNumber') or raw.get('customIdentifier'),'job_name':raw.get('jobName') or raw.get('issueDescription'),'property':linked.get('property') or raw.get('customerPropertyName'),'customer':linked.get('customer') or raw.get('customerName'),'department':department(visit.get('departmentName')) or department(linked.get('department')),'scheduled_local':when.isoformat(),'people':people,'assignment_status':visit.get('assignmentStatus') or ('assigned' if people else 'unknown'),'assignment_source':visit.get('assignmentSource',''),'status':visit.get('status'),'description':visit.get('description'),'on_route':visit.get('onRoute'),'delayed':visit.get('delayed'),'delay_reason':visit.get('delayedReason'),'on_hold':visit.get('onHold'),'hold_reason':visit.get('onHoldReason'),'start':visit.get('startTime'),'end':visit.get('endTime'),'tech_report':visit.get('techReport'),'minimum_duration_raw':visit.get('minimumDuration'),'actual_duration_raw':visit.get('actualDuration'),'report_links':report_links})
++  records.append({'id':visit['id'],'job_id':visit.get('jobId'),'visit_number':visit.get('visitNumber'),'job_number':linked.get('jobNumber') or raw.get('customIdentifier'),'job_name':raw.get('jobName') or linked.get('property') or raw.get('customerPropertyName'),'job_scope':raw.get('issueDescription'),'property':linked.get('property') or raw.get('customerPropertyName'),'customer':linked.get('customer') or raw.get('customerName'),'department':department(visit.get('departmentName')) or department(linked.get('department')),'scheduled_local':when.isoformat(),'people':people,'assignment_status':visit.get('assignmentStatus') or ('assigned' if people else 'unknown'),'assignment_source':visit.get('assignmentSource',''),'status':visit.get('status'),'description':visit.get('description'),'on_route':visit.get('onRoute'),'delayed':visit.get('delayed'),'delay_reason':visit.get('delayedReason'),'on_hold':visit.get('onHold'),'hold_reason':visit.get('onHoldReason'),'start':visit.get('startTime'),'end':visit.get('endTime'),'tech_report':visit.get('techReport'),'minimum_duration_raw':visit.get('minimumDuration'),'actual_duration_raw':visit.get('actualDuration'),'report_links':report_links})
+@@ -136,0 +137,13 @@
++def readable_dispatch27(event, metadata, index):
++ linked=next((j for j in index.get('jobs',[]) if str(j.get('jobId'))==str(event.get('job_id'))),{})
++ event['property']=event.get('property') or metadata.get('property') or linked.get('property')
++ event['customer']=event.get('customer') or metadata.get('customer') or linked.get('customer')
++ title=event.get('job_name') or '';scope=metadata.get('job_scope') or ''
++ if title and (title==scope or len(title)>120 or '\n' in title or re.search(r'\bNTE\b',title,re.I)):
++  event['source_job_name']=title
++  event['job_name']=event.get('property') or metadata.get('job_name') or ('Job #'+str(event.get('job_number') or 'unavailable'))
++  event['description']='\n\n'.join(dict.fromkeys(x for x in [event.get('description'),scope,title] if x))
++ elif scope and scope!=event.get('description'):
++  event['description']='\n\n'.join(dict.fromkeys(x for x in [event.get('description'),scope] if x))
++ return event
++
+@@ -138,0 +152 @@
++ metadata={str(v['id']):v for v in dispatch['visits']}
+@@ -145,0 +160 @@
++  readable_dispatch27(event,metadata.get(str(event['id']),{}),index)
+--- before/buildops_ui.py
++++ after/buildops_ui.py
+@@ -71 +71 @@
+-    number=job.get('jobNumber') or job.get('customIdentifier');title=job.get('jobName') or job.get('issueDescription') or job.get('property',{}).get('companyName');dep=row.get('departmentName') or departments.get(row.get('departmentId'))
++    number=job.get('jobNumber') or job.get('customIdentifier');title=job.get('jobName') or job.get('customerPropertyName') or job.get('property',{}).get('companyName') or ('Job #'+str(number or 'unavailable'));dep=row.get('departmentName') or departments.get(row.get('departmentId'))
+@@ -75 +75 @@
+-   result.append({'id':row['id'],'event_type':'ProjectVisit' if kind=='manDays' else 'JobVisit','job_id':job.get('id'),'project_id':row.get('projectId'),'job_number':number,'job_name':title,'department':dept(dep),'scheduled_local':iso(start),'scheduled_end_local':iso(end),'scheduled_hours':(epoch(end)-epoch(start))/3600 if end is not None else None,'people':[{'id':i,'name':names.get(i,i)} for i in sorted(ids)],'description':row.get('description'),'status':row.get('status'),'visit_number':row.get('visitNumber'),'customer':job.get('customerName'),'property':(job.get('property') or {}).get('companyName'),'on_route':row.get('onRoute'),'delayed':row.get('delayed'),'delay_reason':row.get('delayedReason'),'on_hold':row.get('onHold'),'hold_reason':row.get('onHoldReason'),'start':row.get('startTime'),'end':row.get('endTime'),'tech_report':row.get('techReport'),'minimum_duration_raw':row.get('minimumDuration'),'actual_duration_raw':row.get('actualDuration'),'report_links':[]})
++   result.append({'id':row['id'],'event_type':'ProjectVisit' if kind=='manDays' else 'JobVisit','job_id':job.get('id'),'project_id':row.get('projectId'),'job_number':number,'job_name':title,'department':dept(dep),'scheduled_local':iso(start),'scheduled_end_local':iso(end),'scheduled_hours':(epoch(end)-epoch(start))/3600 if end is not None else None,'people':[{'id':i,'name':names.get(i,i)} for i in sorted(ids)],'description':'\n\n'.join(dict.fromkeys(x for x in [row.get('description'),job.get('issueDescription')] if x)),'status':row.get('status'),'visit_number':row.get('visitNumber'),'customer':job.get('customerName'),'property':(job.get('property') or {}).get('companyName'),'on_route':row.get('onRoute'),'delayed':row.get('delayed'),'delay_reason':row.get('delayedReason'),'on_hold':row.get('onHold'),'hold_reason':row.get('onHoldReason'),'start':row.get('startTime'),'end':row.get('endTime'),'tech_report':row.get('techReport'),'minimum_duration_raw':row.get('minimumDuration'),'actual_duration_raw':row.get('actualDuration'),'report_links':[]})
+--- before/leadtime.py
++++ after/leadtime.py
+@@ -612,0 +613,2 @@
++    from leadtime_asked27 import preserve_asked
++    previous_asked = {field: winner.get(field) for field in ("etaAskedAt", "etaAskedBy", "etaAskedDay")}
+@@ -623,2 +625 @@
+-    if loser.get("etaAskedAt"):
+-        winner["etaAskedAt"] = max(loser["etaAskedAt"], winner.get("etaAskedAt") or "")
++    preserve_asked(winner, loser, previous_asked)
+@@ -793 +794 @@
+-            "po": number,
++            "po": number, "sourcePoId": row.get("id"),
+--- before/texts_extract.py
++++ after/texts_extract.py
+@@ -65,0 +66,9 @@
++    # R27 Notes backup: read only; keep the actual backup date and per-note failures.
++    try:
++        from notes27 import run as notes27
++        result27=notes27(BACKUP)
++        save(os.path.join(ASSISTANT,'notes-new27.json'),result27)
++        log('Notes read: %d; complete=%s' % (len(result27['notes']),result27['complete']))
++    except Exception as error:
++        save(os.path.join(ASSISTANT,'notes-new27.json'),{'complete':False,'notes':[],'reason':type(error).__name__})
++
+--- before/shift-rules.txt
++++ after/shift-rules.txt
+@@ -59,0 +60,2 @@
++  10. Mon-Sun  ideas-judgment-r27 ............. ideas27.txt (ONE raw-source judgment step; no separate run)
++

@@ -21,9 +21,8 @@ console.log('PASS R24: folder precedence/fantasy, full chat exchange, owner acti
  let redirects=0;const attempts=[];
  const pca={acquireTokenSilent:async({scopes})=>{attempts.push(scopes[0]);return {accessToken:'already-granted'};},acquireTokenRedirect:async()=>{redirects++;}};
  assert.equal(await auth.fileWrite(pca,account,storage,'https://example.test/'),'already-granted');assert.deepEqual(attempts,['Files.ReadWrite.All']);assert.equal(redirects,0);
- attempts.length=0;pca.acquireTokenSilent=async({scopes})=>{attempts.push(scopes[0]);if(scopes[0].endsWith('.All'))throw Object.assign(new Error('consent'),{errorCode:'consent_required'});return {accessToken:'narrow-grant'};};
- assert.equal(await auth.fileWrite(pca,account,storage,'https://example.test/'),'narrow-grant');assert.deepEqual(attempts,['Files.ReadWrite.All','Files.ReadWrite']);assert.equal(redirects,0);
- auth.reset();pca.acquireTokenSilent=async()=>{throw Object.assign(new Error('consent'),{errorCode:'consent_required'});};pca.acquireTokenRedirect=async request=>{redirects++;assert.deepEqual(request.scopes,['Files.ReadWrite']);assert.equal(request.prompt,'select_account');};
+ // R27: own-drive Files.ReadWrite is never a fallback for shared owner files.
+ auth.reset();pca.acquireTokenSilent=async()=>{throw Object.assign(new Error('consent'),{errorCode:'consent_required'});};pca.acquireTokenRedirect=async request=>{redirects++;assert.deepEqual(request.scopes,['Files.ReadWrite.All']);assert.equal(request.prompt,'select_account');};
  await assert.rejects(()=>auth.fileWrite(pca,account,storage,'https://example.test/'),e=>e.redirectPending23);await assert.rejects(()=>auth.fileWrite(pca,account,storage,'https://example.test/'),e=>e.needsSignIn);assert.equal(redirects,1);
- console.log('PASS R24 file writes: existing consent reused, narrow delegated fallback, one account-picker redirect, no consent loop');
+ console.log('PASS R24 file writes: existing consent reused, shared-owner scope (R27 overrides narrow fallback), one account-picker redirect, no consent loop');
 })().catch(e=>{console.error(e);process.exitCode=1});

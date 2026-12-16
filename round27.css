@@ -1,0 +1,25 @@
+/* R27 keeps the R26 shell and applies only readability/interaction repairs. */
+.short27{white-space:nowrap;min-width:max-content}.source-age27{display:block;margin:8px 0;font-size:11px;color:#e9f8ef;line-height:1.4}.dispatch-scroll21{width:100%;max-width:none;overflow:auto;max-height:75vh;isolation:isolate}.dispatch-matrix21{table-layout:fixed;min-width:1180px;width:100%;border-collapse:separate;border-spacing:0}.dispatch-matrix21 th:first-child{position:sticky;left:0;z-index:2;width:135px;min-width:135px;background:#104e33}.dispatch-matrix21 thead th{position:sticky;top:0;z-index:3;background:#104e33;white-space:nowrap}.dispatch-matrix21 thead th:first-child{z-index:4}.dispatch-matrix21 td{padding:4px;vertical-align:top;min-width:145px}.dispatch-visit27{position:relative;display:grid;gap:4px;width:100%;min-width:0;margin:3px 0;padding:7px 14px 7px 7px;background:#206245;color:white;border:1px solid #43bb79;border-radius:7px;text-align:left;cursor:pointer}.dispatch-visit27>b,.dispatch-visit27>span,.dispatch-visit27>small{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.visit-status27{position:absolute;right:4px;top:8px;width:6px;height:6px;border-radius:50%;background:#52ff4c}.visit-status27.bad{background:#ff4958}.description27 summary span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.description27[open] summary span{display:none}.description27 summary b{font-size:12px;color:#9eff83}.todo-chips27 .n{display:inline-block;background:#d91e34;color:#fff;font-weight:800;border-radius:20px;padding:1px 6px}.stack-table27 th{white-space:nowrap;min-width:max-content}.photo-strip27{display:flex;gap:6px;overflow-x:auto;max-width:100%}.photo-strip27 img{width:100px;height:80px;object-fit:cover}.photo-strip27 button{flex:0 0 auto}.lead-controls27{display:flex;flex-wrap:wrap;gap:8px}.lead-controls27 input,.lead-controls27 select{background:#fff;color:#063b24;max-width:100%}
+@media(min-width:900px){#view:has(.dispatch-matrix21){max-width:none;width:auto}.dispatch-scroll21 .dispatch-matrix21{min-width:1180px}}
+@media(max-width:599px){.stack-table27,.stack-table27 tbody,.stack-table27 tr,.stack-table27 td{display:block;max-width:100%;width:auto;box-sizing:border-box}.stack-table27 thead{display:none}.stack-table27 tr{background:#1b563e;border:1px solid #3dba78;border-radius:10px;margin:10px 0;padding:10px}.stack-table27 td{border:0;padding:5px 0;min-width:0;white-space:normal}.stack-table27 td::before{content:attr(data-label27) ': ';font-weight:800;color:#a5ffbd}.stack-table27 td:first-child{font-size:17px;font-weight:800}.stack-table27 td.short27{white-space:nowrap}.dispatch-matrix21{min-width:1260px}.dispatch-matrix21 th:first-child{width:105px;min-width:105px}#sheet{align-items:end}#sheet>.modal,#sheet>.sheet{max-height:88dvh;width:100%;margin:0;border-radius:16px 16px 0 0}}
+
+@media(max-width:599px){#sheet>.sheetbox{max-height:88dvh;width:100%;margin:0;border-radius:16px 16px 0 0}}
+.dispatch-today27 h3{font-size:18px;line-height:1.35;overflow-wrap:normal}.dispatch-today27{min-width:0}
+
+.stack-table27{table-layout:auto}.short27{overflow-wrap:normal;word-break:normal}
+
+td.long-cell27{max-width:38ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}td.long-cell27.expanded27{white-space:normal;overflow-wrap:anywhere}
+
+.stack-table27 th button,.stack-table27 td .btn{white-space:nowrap;min-width:max-content}
+.lead-group27{min-width:0;max-width:100%;overflow:auto}
+@media(min-width:600px){.lead-group27>.stack-table27{min-width:1200px}.lead-group27 th:nth-child(4){min-width:150px}}
+
+.dispatch-matrix21 tbody th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;max-width:135px}
+
+.pill{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:normal;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;max-width:100%}
+@media(max-width:599px){.stack-table27 tr:has(>th):not(:has(td)){display:none}}
+
+.card:has([data-visit-photos27])>.row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.seg[data-visit-photos27]{display:block;min-width:0}
+
+body.cc-design #view [data-visit-photos27]{display:block;min-width:0}
