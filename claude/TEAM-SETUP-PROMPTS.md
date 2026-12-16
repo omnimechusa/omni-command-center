@@ -51,3 +51,5 @@ Verify the exact main-tab checklist: Command, Construction, Service, Permits, Fi
 Finish with my app link, the checks actually performed and any setup Tom still needs to resolve. No internal trigger IDs, Codex installation or copied board files are needed.
 
 Bonus is not part of your board. Skip it and do not mention it.
+
+If a Command Center check fails, keep its screenshot, device/browser, app version and exact tab/action. Report it in an email whose subject begins CC bug - (or use the existing CC bug category); do not send automatically. Tom's existing owner triage reads those reports without moving the original mail.

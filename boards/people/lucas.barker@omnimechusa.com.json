@@ -42,6 +42,8 @@
       "materials",
       "quotes",
       "callbacks",
+      "reports",
+      "maintenance",
       "leadtime",
       "metrics",
       "timecards",
@@ -59,7 +61,6 @@
       "mightbid",
       "followups",
       "submitted",
-      "jobs",
       "hold"
     ],
     "marketing": [

@@ -724,5 +724,11 @@
   "hours": 0.5,
   "writer": "Existing Omni Parking Ingest / permit_status26.py",
   "task": "Omni Parking Ingest"
+ },
+ {
+  "path": "boards/cc/bug-reports26.json",
+  "hours": 0.5,
+  "writer": "PC: existing Omni Parking Ingest / reply_input26.py; tagged CC bug messages only",
+  "task": "Omni Parking Ingest"
  }
 ]

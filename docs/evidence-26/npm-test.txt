@@ -1,6 +1,6 @@
 
 > omni-command-center@0.0.60 test
-> node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p "test_*.py" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs && node tools/test-restore22.cjs && python -m unittest discover -s tools -p test_todo_mirror22.py && node tools/test-round23.cjs && node tools/test-storage23.cjs && node tools/test-round24.cjs && node tools/test-team-access24.cjs && python -m unittest discover -s tools -p test_pc24.py && node tools/test-round25.cjs && node tools/test-preferences26.cjs && node tools/test-round26.cjs && node tools/test-compose26.cjs && python -m unittest discover -s tools -p test_notifications26.py && python -m unittest discover -s tools -p test_problem_filing26.py && python -m unittest discover -s tools -p test_exception_requests26.py && python -m unittest discover -s tools -p test_chat_reconcile26.py && python -m unittest discover -s tools -p test_mailstats26.py && python -m unittest discover -s tools -p test_reply_input26.py && python -m unittest discover -s tools -p test_photo_trace26.py && python -m unittest discover -s tools -p test_dispatch_projection26.py && node tools/test-team-finish26.cjs && python -m unittest discover -s tools -p test_email_classifier26.py && python -m unittest discover -s tools -p test_project_docs26.py && python -m unittest discover -s tools -p test_dayplan26.py && python -m unittest discover -s tools -p test_shift_rules26.py && python -m unittest discover -s tools -p test_operating_requests26.py && node tools/test-bank26.cjs
+> node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p "test_*.py" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs && node tools/test-restore22.cjs && python -m unittest discover -s tools -p test_todo_mirror22.py && node tools/test-round23.cjs && node tools/test-storage23.cjs && node tools/test-round24.cjs && node tools/test-team-access24.cjs && python -m unittest discover -s tools -p test_pc24.py && node tools/test-round25.cjs && node tools/test-preferences26.cjs && node tools/test-round26.cjs && node tools/test-compose26.cjs && python -m unittest discover -s tools -p test_notifications26.py && python -m unittest discover -s tools -p test_problem_filing26.py && python -m unittest discover -s tools -p test_exception_requests26.py && python -m unittest discover -s tools -p test_chat_reconcile26.py && python -m unittest discover -s tools -p test_mailstats26.py && python -m unittest discover -s tools -p test_reply_input26.py && python -m unittest discover -s tools -p test_photo_trace26.py && python -m unittest discover -s tools -p test_dispatch_projection26.py && node tools/test-team-finish26.cjs && python -m unittest discover -s tools -p test_email_classifier26.py && python -m unittest discover -s tools -p test_project_docs26.py && python -m unittest discover -s tools -p test_dayplan26.py && python -m unittest discover -s tools -p test_shift_rules26.py && python -m unittest discover -s tools -p test_operating_requests26.py && node tools/test-bank26.cjs && python -m unittest discover -s tools -p test_bug_reports26.py && node tools/test-reply-fill26.cjs && python -m unittest discover -s tools -p test_apply_reply_suggestions26.py && node tools/test-followup-snooze26.cjs
 
 PASS auth: canonical return URLs, active account selection, failed-return isolation, no automatic redirect loops, explicit recovery
 PASS: runner-result chat merge; UUID dedup; same-title distinct chats; metadata completion; one fire; persistent 10-minute lock; six-minute polling; uncertain-fire suppression.
@@ -21,7 +21,7 @@ At line:1 char:1
     + FullyQualifiedErrorId : NativeCommandError
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.160s
+Ran 18 tests in 0.200s
 
 OK
 PASS R17: exclusive report routes, exact/unique job join, exact job-number + date photos, no partial or date-only match
@@ -41,7 +41,7 @@ PASS R22: both owner fallbacks, unrestricted owner registry, backup mailbox/cale
 PASS R22 profile diagnostics: signed-in engineering username, exact profile read, successful identity validation, visible/logged 403 and identity mismatch, owner recovery after both failures
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.008s
+Ran 2 tests in 0.012s
 
 OK
 PASS R23: original tcm scopes, shared backup scopes, one redirect per scope/session, post-consent silent success, direct snapshot and required navigation contracts
@@ -55,10 +55,10 @@ PASS tim: exact tabs, own Microsoft data, shared operations/tools, no Bonus or p
 PASS R24 team access lock: 376 boundary assertions, persisted profiles, three role presets and four To Do selection cases.
 ..........
 ----------------------------------------------------------------------
-Ran 10 tests in 0.186s
+Ran 10 tests in 0.205s
 
 OK
-PASS R25: 214 exact team route/deep-link checks, four Command trims, v58 stale-sub fix, current shell/version alignment and non-blocking SW activation.
+PASS R25: 221 exact team route/deep-link checks, four Command trims, v58 stale-sub fix, current shell/version alignment and non-blocking SW activation.
 PASS v50-v58 preference migration, once-only schema reset and secondary-only collapse defaults
 [Command Center storage usage/quota] { unavailable: true }
 [Command Center storage usage/quota] { unavailable: true }
@@ -83,7 +83,7 @@ PASS newest chat per thing within its own project, without cross-project dedupli
 PASS typed-text reload keys: stable message identity, Inbox reorder isolation, signed-seat isolation, lead item fields, native shadow scope, optional storage failure and secret-input exclusion
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.024s
+Ran 3 tests in 0.027s
 
 OK
 ...
@@ -93,7 +93,7 @@ Ran 3 tests in 0.001s
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.011s
+Ran 1 test in 0.013s
 
 OK
 ..
@@ -108,28 +108,28 @@ Ran 3 tests in 0.007s
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.006s
+Ran 1 test in 0.016s
 
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.010s
+Ran 1 test in 0.047s
 
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.181s
+Ran 1 test in 0.177s
 
 OK
-PASS R26 add-on 3: 93 own-Graph, saved-route, shared-tool, Review, read-only file and scope checks across all four team profiles.
-.......
+PASS R26 add-on 3: 106 own-Graph, saved-route, shared-tool, Review, read-only file and scope checks across all four team profiles.
+........
 ----------------------------------------------------------------------
-Ran 7 tests in 0.025s
+Ran 8 tests in 0.032s
 
 OK
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.025s
+Ran 2 tests in 0.028s
 
 OK
 .
@@ -144,7 +144,19 @@ Ran 3 tests in 0.001s
 OK
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.021s
+Ran 2 tests in 0.027s
 
 OK
 PASS Checking/Savings use explicit QBO subtype and actual numeric balance; no account-name guessing, closed accounts or null-to-zero invention.
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+OK
+PASS reply fill: a readable unknown-fact fallback is prefilled; typed answer and IDK swap complete text without brackets or blanks.
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.019s
+
+OK
+PASS ten follow-up cases: due/ask-next/lost-note respect snooze before badge and list inclusion; expired snoozes resurface, won/future remain out.

@@ -62,3 +62,8 @@ body.cc-design.cc-phone #top .brand .cc-brand-mark{background-image:var(--cc-loc
 
 .bank-accounts26 .bank-good26{color:var(--good)}
 .bank-accounts26 .bank-bad26{color:var(--bad)}
+
+/* Reply status keeps its own readable line instead of squeezing the subject. */
+.reply-heading26{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.reply-heading26>div:first-child{flex:1 1 16rem;min-width:0}
+.reply-heading26>.pill{flex:0 0 auto;white-space:nowrap;max-width:100%}

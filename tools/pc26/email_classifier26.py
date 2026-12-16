@@ -54,11 +54,12 @@ def newest_text(message):
   # Outlook's reply header begins quoted history without enclosing it in blockquote.
   content=re.split(r'<div\b[^>]*\bid=["\']divRplyFwdMsg["\']',content,maxsplit=1,flags=re.I)[0]
   parser=Text();parser.feed(content);content=''.join(parser.parts)
- lines=[]
+ lines=[];sender_name=str((message.get('from') or {}).get('emailAddress',{}).get('name') or '').strip()
  for line in content.replace('\r','').split('\n'):
   line=re.sub(r'[\t \xa0]+',' ',line).strip()
   if re.match(r'^(?:On .{4,180} wrote:|From:\s|Sent from my (?:iPhone|iPad)|Get Outlook for|--\s*$|Unsubscribe\b|Manage (?:your )?(?:preferences|subscription))',line,re.I):break
-  if len(lines)>=2 and re.fullmatch(r'(?:Thanks|Thank you|Best regards|Kind regards|Regards|Sincerely)[,!]?',line,re.I):break
+  if lines and re.fullmatch(r'(?:Thanks|Thank you|Best regards|Kind regards|Regards|Sincerely)[,!]?',line,re.I):break
+  if sender_name and re.fullmatch(re.escape(sender_name)+r'(?:\s*[-–—|,]\s*.*)?',line,re.I):break
   if line:lines.append(line)
  return '\n'.join(lines).strip()
 
@@ -142,7 +143,7 @@ def run(mail,root,at=None):
   message=max(group,key=lambda m:m.get('receivedDateTime',''));info=classified[message['id']];record=current_by.get(message.get('internetMessageId'),{})
   if has_draft(record):drafted+=1;continue
   if info['needsReply'] is False or record.get('needsReply') is False:continue
-  ident=key(message);fingerprint=sha256(json.dumps(message,sort_keys=True).encode()).hexdigest();old=prior_packets.get(ident)
+  ident=key(message);fingerprint=sha256(('packet-schema-2|'+json.dumps(message,sort_keys=True)).encode()).hexdigest();old=prior_packets.get(ident)
   if old and old.get('sourceHash')==fingerprint:packets[ident]={**old,'status':'waiting'};continue
   turns=[]
   if message.get('conversationId'):
@@ -153,6 +154,10 @@ def run(mail,root,at=None):
   attachments=[]
   if message.get('hasAttachments'):attachments=[str(a.get('name','')) for a in mail.pages('/me/messages/'+message['id']+'/attachments',{'$select':'name,isInline','$top':100}) if not a.get('isInline')]
   full=packet(message,info,turns,attachments);full['sourceHash']=fingerprint
+  if re.match(r'^(?:fw|fwd):',message.get('subject') or '',re.I) or re.search(r'\b(?:inline|red marks|in red|answers below|responses below)\b',full['body'],re.I):
+   source='boards/cc/replyq-source-details26/'+ident+'.json'
+   write(root/source,{k:message.get(k) for k in ['id','internetMessageId','conversationId','receivedDateTime','subject','from','body','webLink']})
+   full.update(sourceDetailPath=source,contextRequired='Read the forwarded or inline-edited material before drafting; do not infer missing changes from the excerpt.')
   relative='boards/cc/replyq-packet-details26/'+ident+'.json';small=compact(full,relative)
   if small.get('abridged'):write(root/relative,full)
   packets[ident]=small

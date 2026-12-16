@@ -15,7 +15,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    if(request.op==='todo'){const id=p.match(/\/lists\/([^/?]+)\/tasks/)?.[1];return {value:id?(ownerLists.find(l=>l.id===id)?.tasks||[]):ownerLists};}
    if(u.searchParams.get('$count')==='true'){const date=u.searchParams.get('$filter')?.match(/receivedDateTime ge (\d{4}-\d{2}-\d{2})/)?.[1];if(!Number.isInteger(ownerMail.dayCounts?.[date]))throw Error('No verified day count in owner GET export');return {value:[],'@odata.count':ownerMail.dayCounts[date]};}
    if(/\/mailFolders(?:\?|$)/.test(p))return {value:ownerMail.folders};
-   if(p.includes('/childFolders'))return {value:[]};
+   if(p.includes('/childFolders')){const parent=decodeURIComponent(p.match(/\/mailFolders\/([^/]+)\/childFolders/)?.[1]||'');return {value:(ownerMail.folderIndex||[]).filter(row=>row.parentFolderId===parent)};}
    const history=u.searchParams.get('$filter')?.match(/conversationId eq '([^']+)'/);if(history)return {value:ownerMail.history[history[1]]||[]};
    const rows=p.toLowerCase().includes('/drafts/')?ownerMail.drafts:ownerMail.inbox;
    const id=p.match(/\/messages\/([^/?]+)/)?.[1];if(id)return rows.find(m=>m.id===id)||{};
@@ -54,6 +54,29 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   results.push({person,width,route:tab+'/'+s,...state,image,status:fail.length?'FAIL':'PASS',fail});console.log(person,width,tab+'/'+s,fail.join(',')||'PASS');
  }
  try{
+  if(process.env.CC_R26_BADGE_AUDIT_ONLY){
+   const page=await open(1440);await seat(page,'owner');
+   await page.evaluate(async()=>{cur.tab='command';cur.sub.command='today';await render();});
+   await page.evaluate(async()=>{cur.tab='sales';cur.sub.sales='act';await render();});
+   const audit=await page.evaluate(()=>CCBadgeAudit24());
+   assert.equal(audit.counts.sales_act>=audit.counts.sales_due+audit.counts.sales_followups,true);
+   await fs.writeFile(path.join(h.report,'badge-audit26.json'),JSON.stringify({at:new Date().toISOString(),kind:'Actual shared source, simulated owner browser; no writes',...audit},null,2));
+   console.log('PASS badge breakdown '+JSON.stringify(audit.counts));await page.close();return;
+  }
+  if(process.env.CC_R26_REPLY_REVIEW_ONLY){
+   const proof=[];
+   for(const width of [1440,390]){
+    const page=await open(width);await seat(page,'owner');await route(page,'command','email','owner',width);
+    const state=await page.evaluate(()=>{
+     const records=Object.entries(RQ.cards).map(([key,row])=>({row,text:view.querySelector('[data-rqt="'+key+'"]')?.value||''})),needed=records.filter(r=>r.row.needsReply!==false);
+     return {replyCards:needed.length,empty:needed.filter(r=>!r.text.trim()).length,unfinished:needed.filter(r=>/___|\{\{|\[[^\]]+\]/.test(r.text)).length,signatures:view.querySelectorAll('.signature24').length,receipt:view.querySelector('[data-reply-backlog26]')?.textContent,missingFacts:records.filter(r=>r.row.questions?.length).length};
+    });
+    assert.equal(state.empty,0);assert.equal(state.unfinished,0);assert(state.replyCards>20);assert(state.signatures>=state.replyCards);assert(state.receipt.includes('40 of 40'));assert(state.missingFacts>0);
+    const filled=page.locator('#view textarea').filter({visible:true});const first=page.locator('#view [data-rqt]').first();await first.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(h.report,'r26-owner-'+width+'-email-filled.png')});
+    proof.push({width,...state,source:'Current verified tcm Inbox GET; actual stored suggestions. Browser sign-in simulated; no Graph writes.'});await page.close();
+   }
+   await fs.writeFile(path.join(h.report,'reply-review26.json'),JSON.stringify({proof,errors},null,2));assert.deepEqual(errors,[]);console.log('PASS all current reply-needed cards filled with no blanks, full signature markup, missing-fact controls and 40/40 source receipt at 1440/390; no mail writes.');return;
+  }
   if(process.env.CC_R26_TEAM_FINISH_ONLY){
    for(const width of [1440,390]){
     const page=await open(width);

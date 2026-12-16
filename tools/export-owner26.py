@@ -30,6 +30,13 @@ def main():
   result['history']={}
   for conversation in dict.fromkeys(r.get('conversationId') for r in result['inbox'] if r.get('conversationId')):
    result['history'][conversation]=list(mail.pages('/me/messages',{'$filter':"conversationId eq '"+conversation.replace("'","''")+"'",'$top':100,'$select':'parentFolderId,receivedDateTime'}))
+ root=OUT.parents[2]
+ counts=json.loads((root/'boards/cc/mailstats.json').read_text(encoding='utf-8-sig')).get('docs',{}).get('days',{})
+ result['dayCounts']=counts.get('days',{});result['dayCountsAsOf']=counts.get('checkedAt')
+ index={}
+ for file in (root/'assistant').glob('mail-folders*.json'):
+  for row in json.loads(file.read_text(encoding='utf-8-sig')).get('value',[]):index[row['id']]=row
+ result['folderIndex']=list(index.values());result['folderIndexKind']='Existing private Outlook-folder export; live root folders above. Not a live recursive-folder acceptance claim.'
  OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(result,ensure_ascii=False),encoding='utf-8')
  print('Verified own account; private export complete. No mailbox writes.',flush=True)
 if __name__=='__main__':main()

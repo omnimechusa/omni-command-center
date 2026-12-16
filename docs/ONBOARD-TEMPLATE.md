@@ -13,3 +13,5 @@ Set up my Omni board. I am {{name}}, {{email}}, role {{role}}. Board: {{url}}.
 6. Install the PWA using the desktop browser install button, or iPhone Safari > Share > Add to Home Screen. Finish with my board link and actual acceptance results. No scheduled task names are part of setup.
 
 Bonus is not part of your board. Skip it and do not mention it.
+
+If a Command Center check fails, keep its screenshot, device/browser, app version and exact tab/action. Report it in an email whose subject begins CC bug - (or use the existing CC bug category); do not send automatically. Tom's existing owner triage reads those reports without moving the original mail.

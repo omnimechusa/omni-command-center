@@ -42,6 +42,8 @@
       "materials",
       "quotes",
       "callbacks",
+      "reports",
+      "maintenance",
       "leadtime",
       "metrics",
       "timecards",

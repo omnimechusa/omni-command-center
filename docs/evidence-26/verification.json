@@ -1,12 +1,12 @@
 {
-  "npmTest": "PASS",
+  "npmTest": "PASS; latest full Windows run after final code changes",
   "windows": true,
   "routeCaptures": {
-    "pass": 276,
+    "pass": 278,
     "fail": 0,
     "pageErrors": 0
   },
-  "fourTeamRouteWalks": "PASS; personal Graph rows synthetic",
+  "fourTeamRouteWalks": "91 PASS, 4 inventories; twelve active tools each; personal Graph/accounts synthetic",
   "sidebarLayouts": 36,
   "nativeNumericCases": 18,
   "installedPwaUpdate": "PASS v59 to v60; isolated temporary Edge PWA, no Microsoft sign-in",
@@ -26,8 +26,11 @@
   "qrInteractions": "PASS real shared source; decoded PNG downloads, isolated synthetic code writes only",
   "pullRefresh": "PASS 390px owner/team touch input, software session",
   "feedAudit": {
-    "overdue": 28,
-    "total": 121,
-    "asOf": "2026-12-16T03:18:47.387581+00:00"
-  }
+    "overdue": 19,
+    "total": 122,
+    "asOf": "2026-12-16T04:13:00.636427+00:00"
+  },
+  "currentReplyReview": "PASS 1440/390; real source 41 messages/40 threads, 29 suggestions +11 explicit no-reply; no Graph/mail writes",
+  "teamBoundaryScopeAssertions": 106,
+  "historicalFullRead": "447 Tom +17 other human messages; independent clause acceptance unfinished"
 }

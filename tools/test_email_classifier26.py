@@ -36,6 +36,10 @@ class Classifier(unittest.TestCase):
   self.assertEqual(c.newest_text(m),'Question?\nSecond line.')
   m['body']={'contentType':'html','content':'<div>Current question?</div><div class="gmail_signature">Signature</div><blockquote>Old history</blockquote>'}
   self.assertEqual(c.newest_text(m),'Current question?')
+  m=message(body='Understood!\nThanks,\nSender signature')
+  self.assertEqual(c.newest_text(m),'Understood!')
+  m=message(body='Here are the files.\nJane Example\nPresident\nPhone');m['from']={'emailAddress':{'address':'jane@example.test','name':'Jane Example'}}
+  self.assertEqual(c.newest_text(m),'Here are the files.')
 
  def test_multibyte_packet_budget_has_lossless_detail_reference(self):
   m=message(body='工程🙂'*3000);m['toRecipients']*=30
@@ -71,3 +75,15 @@ class Classifier(unittest.TestCase):
   self.assertFalse(c.due(at('2026-12-15T05:59:00-08:00'))[0]);self.assertTrue(c.due(at('2026-12-15T06:00:00-08:00'))[0])
   self.assertTrue(c.due(at('2026-12-15T19:00:00-08:00'))[0]);self.assertFalse(c.due(at('2026-12-15T19:01:00-08:00'))[0])
   self.assertFalse(c.due(at('2026-12-19T12:00:00-08:00'))[0]);slot=c.due(at('2026-12-15T12:00:00-08:00'))[1];self.assertFalse(c.due(at('2026-12-15T12:05:00-08:00'),slot)[0])
+
+ def test_forwarded_and_inline_context_has_exact_source_not_a_guessed_empty_body(self):
+  with tempfile.TemporaryDirectory() as temp:
+   forwarded=message('forward',subject='Fw: plans',body='FYI\nFrom: Original sender\nActual forwarded request')
+   inline=message('inline',body='My red marks are below.\nFrom: Previous sender\nNew inline response')
+   c.run(Mail([forwarded,inline]),temp);root=Path(temp);packets=json.loads((root/'boards/cc/replyq-packets.json').read_text())['docs']
+   for small in packets.values():
+    self.assertLessEqual(len(json.dumps(small,ensure_ascii=False,separators=(',',':')).encode()),1500)
+    full=json.loads((root/small['detailPath']).read_text()) if small.get('detailPath') else small
+    self.assertTrue(full['contextRequired']);source=json.loads((root/full['sourceDetailPath']).read_text())
+    expected=forwarded if source['id']=='forward' else inline
+    self.assertEqual(source['body'],expected['body'])
