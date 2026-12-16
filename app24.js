@@ -76,11 +76,28 @@
 
  };
  window.CCError24=function(error){
-  const key=String(++errorId);errors.set(key,{error,tab:cur?.tab||'command',sub:cur?.sub?.[cur?.tab]||'today'});
+  const key=String(++errorId),record={error,tab:cur?.tab||'command',sub:cur?.sub?.[cur?.tab]||'today'};record.context=record.tab+'/'+record.sub+': '+String(error?.message||error)+'\nSource: '+(error?.requestPath||'Current board view');record.decisionKey=sunkKey(record.context);errors.set(key,record);
   const source=error?.sourceName||names18[cur?.tab]||'This view';
-  return `<article class="card bad actionable-error24"><div class="t">${esc(source)} could not refresh</div><p>Your last saved information is kept. This source's actions may be unavailable until access or its writer is repaired.</p><p>Ask Claude to diagnose the source, or open it directly.</p><div class="acts">${button('Fix it','error24',`data-id="${key}" data-action="fix"`,true)}${button('Dismiss','error24',`data-id="${key}" data-action="dismiss"`)}${button('Snooze','error24',`data-id="${key}" data-action="snooze"`)}${button('Open source','error24',`data-id="${key}" data-action="open"`)}</div><details><summary>Details</summary><pre>${esc(error?.message||error)}${error?.requestPath?'\n'+esc(error.requestPath):''}</pre></details></article>`+(error?.mailboxGrant22?CCOwner22.grantCard():'');
+  const path=error?.requestPath||error?.sourceKey27||source,rawLastGood=CCFeeds22.stamp(mem[error?.sourceKey27]?.v)||error?.lastGoodAt27||mem[error?.sourceKey27]?.t,lastGood=rawLastGood&&Number.isFinite(+new Date(rawLastGood))?rawLastGood:null;
+  const reason=error?.status===403?'Microsoft denied this source (403). Refresh your sign-in; if it still fails, the file or mailbox needs access.':error?.status===404?'The source file or item was not found (404). Its writer must publish it at this path.':error?.status===401||error?.needsSignIn?'Microsoft sign-in expired. Sign in again, then Retry.':error?.status===0?'The source could not be reached or the request timed out. Check the connection, then Retry.':error instanceof SyntaxError?'The source returned invalid JSON; its writer must publish valid JSON.':error instanceof TypeError?'The source data does not match this view. Its writer or reader needs repair; Details shows the exact failure.':String(error?.message||error||'The source did not respond.');
+  const card=`<article class="card bad actionable-error24" data-error27="${key}"><div class="t">${esc(source)} could not refresh</div><p class="source-failure27">Source: ${esc(path)}<br>Last good: ${lastGood?esc(new Date(lastGood).toISOString()):'not available in this session'}<br>Reason: ${esc(reason)}</p><p>Your last saved information is kept. This source's actions may be unavailable until access or its writer is repaired.</p><div class="acts">${button('Retry','error24',`data-id="${key}" data-action="retry"`,true)}${error?.needsSignIn?'<button class="btn" onclick="CCSignIn()">Sign in again</button>':''}${button('Fix it','error24',`data-id="${key}" data-action="fix"`)}${button('Dismiss','error24',`data-id="${key}" data-action="dismiss"`)}${button('Snooze','error24',`data-id="${key}" data-action="snooze"`)}${button('Open source','error24',`data-id="${key}" data-action="open"`)}</div><details><summary>Details</summary><pre>${esc(error?.message||error)}${error?.requestPath?'\n'+esc(error.requestPath):''}</pre></details></article>`+(error?.mailboxGrant22?CCOwner22.grantCard():'');
+  const decision=uiDecisions24.docs?.[record.decisionKey],quiet=decision&&(decision.action==='dismiss'||decision.action==='snooze'&&Date.parse(decision.until)>Date.now());
+  return quiet?'<details class="reference27 source-muted27"><summary>'+esc(decision.action==='snooze'?'Snoozed source problem':'Dismissed source problem')+' - '+esc(source)+'</summary>'+card+'</details>':card;
  };
- X.error24=async(d,b)=>{const r=errors.get(d.id);if(!r)return;const context=r.tab+'/'+r.sub+': '+String(r.error?.message||r.error)+'\nSource: '+(r.error?.requestPath||'Current board view');if(d.action==='fix'){const project=owner()?core.projectFor(context,await projects()):{name:'My Command Center',id:''};await qAdd('fix','repair24-'+d.id,'Repair '+r.tab+' '+r.sub,context+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:project.name,projectId:project.id});}if(d.action==='open'){if(r.error?.requestPath?.startsWith('https://'))window.open(r.error.requestPath,'_blank','noopener');else go('admin','feeds');return;}if(['dismiss','snooze'].includes(d.action))await dbUpdate('cc','ui-decisions24',sunkKey(context),{action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null});b.closest('.card')?.remove();};
+ X.error24=async(d,b)=>{const r=errors.get(d.id);if(!r)return;const context=r.tab+'/'+r.sub+': '+String(r.error?.message||r.error)+'\nSource: '+(r.error?.requestPath||'Current board view');if(d.action==='fix'){const project=owner()?core.projectFor(context,await projects()):{name:'My Command Center',id:''};await qAdd('fix','repair24-'+d.id,'Repair '+r.tab+' '+r.sub,context+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:project.name,projectId:project.id});}if(d.action==='open'){if(r.error?.requestPath?.startsWith('https://'))window.open(r.error.requestPath,'_blank','noopener');else go('admin','feeds');return;}if(['dismiss','snooze'].includes(d.action)){const decision={action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null};await dbUpdate('cc','ui-decisions24',r.decisionKey||sunkKey(context),decision);uiDecisions24.docs||={};uiDecisions24.docs[r.decisionKey||sunkKey(context)]=decision;await render();return;}b.closest('.card')?.remove();};
+ const errorAction27=X.error24;
+ X.error24=async(d,b)=>{
+  if(!['retry','open'].includes(d.action))return errorAction27(d,b);
+  const r=errors.get(d.id);if(!r||b?.disabled)return;
+  if(d.action==='open'){
+   const raw=r.error?.requestPath||'',match=raw.match(/\/drives\/([^/]+)\/root:\/(.+):\/content(?:\?|$)/);
+   if(match&&decodeURIComponent(match[1])===C.driveId){const relative=decodeURIComponent(match[2]);if(!relative.split('/').includes('..'))return window.open('https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc(relative),'_blank','noopener');}
+   if(/\/(?:messages|mailFolders)/.test(raw))return window.open('https://outlook.office.com/mail/','_blank','noopener');
+   if(/\/(?:calendar|calendarView|events)/.test(raw))return window.open('https://outlook.office.com/calendar/','_blank','noopener');
+   return sheet('<h2>Source details</h2><p>'+esc(raw||r.error?.sourceKey27||'No source URL was supplied by this view.')+'</p><p>'+esc(r.error?.message||'Use Retry on the source card, or Fix it to queue its repair.')+'</p>');
+  }
+  const epoch=CCProfiles.epoch;const keys=new Set([...(routeReads1204.get(r.tab+'_'+r.sub)||[]),r.error?.sourceKey27].filter(Boolean));for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}if(b){b.disabled=true;b.textContent='Retrying…';}try{if(cur.tab===r.tab&&sub()===r.sub)await render();}finally{if(epoch===CCProfiles.epoch&&b?.isConnected){b.disabled=false;b.textContent='Retry';}}
+ };
  // R18 used to discard the drafter's folder; the original predictor remains available.
  let folderHistory={},senderLearn=[];
  const teamPredictor24=fpPredict,originalPredictor=window.CCOriginalPredictor24||fpPredict;
@@ -220,10 +237,10 @@
   for(const tab of ['construction','service','permits','finance','marketing']){
    const s=tab==='permits'?'permits':'act',html=await original[tab+'_'+s]();
    const doc=new DOMParser().parseFromString(html,'text/html');
-   const cards=[...doc.querySelectorAll('.card.flag,.card.bad,.card.you,.glance6')].filter(n=>!n.closest('.actionable-error24')&&!n.querySelector('.actionable-error24'));
+   const cards=[...doc.querySelectorAll('.card.flag,.card.bad,.card.you,.glance6')].filter(n=>!n.closest('.handled,.actionable-error24')&&!n.querySelector('.actionable-error24'));
    for(const card of cards.filter(n=>!cards.some(p=>p!==n&&p.contains(n)))){
     const t=card.querySelector('.t')?.textContent||card.querySelector('h3')?.textContent;if(!t)continue;
-    const control=card.querySelector('[data-id],[data-ref],[data-t]'),ref=control?.dataset.id||control?.dataset.ref||t;
+    const control=card.querySelector('[data-id],[data-ref],[data-t]'),ref=card.querySelector('[data-x="sink"]')?.dataset.k||card.dataset.id||control?.dataset.id||t;
     rows.push({sec:tab,sub:control?.dataset.s||s,ref,t,why:card.querySelector('.s')?.textContent||'',key:tab+':'+ref,lvl:/late|past due|overdue/i.test(card.textContent)?'late':/hold|blocked/i.test(card.textContent)?'hold':'needs-you'});
    }
   }
@@ -342,7 +359,7 @@
    cardContexts.set(key,{title,text:card.textContent,tab:cur.tab,sub:sub()});
    card.insertAdjacentHTML('beforeend','<div class="acts">'+button(card.matches('.bad,.flag')?'Fix it':'Ask Claude','cardContext24',`data-key="${esc(key)}" data-action="fix"`)+button('Dismiss','cardContext24',`data-key="${esc(key)}" data-action="dismiss"`)+button('Snooze','cardContext24',`data-key="${esc(key)}" data-action="snooze"`)+button('Open source','cardContext24',`data-key="${esc(key)}" data-action="source"`)+'</div>');
   }
-  const target=window.__item24;if(target){const node=[...view.querySelectorAll('[data-item24],[data-id],[id]')].find(n=>n.dataset.item24===target||n.dataset.id===target||n.id===target)||[...view.querySelectorAll('.card,.glance6')].find(n=>n.textContent.includes(target));if(node){let parent=node.closest('details');while(parent){parent.open=true;parent=parent.parentElement?.closest('details');}node.classList.add('selected-item24');node.scrollIntoView({block:'center'});window.__item24=null;}}
+  const target=window.__item24;if(target){const node=[...view.querySelectorAll('[data-item24],[data-id],[data-k],[id]')].find(n=>n.dataset.item24===target||n.dataset.id===target||n.dataset.k===target||n.id===target)||[...view.querySelectorAll('.card,.glance6')].find(n=>n.textContent.includes(target));if(node){let parent=node.closest('details');while(parent){parent.open=true;parent=parent.parentElement?.closest('details');}node.classList.add('selected-item24');node.scrollIntoView({block:'center'});window.__item24=null;}}
  };
  X.cardContext24=async(d,b)=>{const c=cardContexts.get(d.key);if(!c)return;if(d.action==='source'){const source=routeSources[c.tab]?.[1];if(source)sheet('<h2>Source</h2><a class="btn" target="_blank" rel="noopener" href="https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc(source)+'">Open '+esc(c.tab)+' source</a>');else go('admin','feeds');return;}if(d.action==='fix'){const p=core.projectFor(c.title+' '+c.tab,await projects());await qAdd('fix',d.key,c.title,c.tab+'/'+c.sub+'\n'+c.text+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:p.name,projectId:p.id});}else{const decision={action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null};await dbUpdate('cc','ui-decisions24',d.key,decision);uiDecisions24.docs[d.key]=decision;}b.closest('.card')?.remove();};
  const badgesBefore24=bgBadges;
@@ -356,7 +373,7 @@
   paintNav();
  }};
  const toastBefore24=toast;toast=function(message){if(owner()&&/AADSTS|invalid_grant|consent_required|interaction_required|access denied|HTTP [45]\d\d|Microsoft 365: [45]\d\d/.test(String(message))){sheet(err(new Error(String(message))));return;}toastBefore24(message);};
- render=async function(){configure();if(owner())uiDecisions24=await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
+ render=async function(){configure();uiDecisions24=await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
  document.addEventListener('toggle',e=>{const id=e.target.dataset?.fold24||e.target.dataset?.list18;if(id)store.set('fold24.'+id,e.target.open);},true);
  document.addEventListener('change',e=>{if(e.target.matches('#project24,#idea-project24'))e.target.dataset.picked24='true';});
  document.addEventListener('input',e=>{if(!e.target.matches('#new-chat24,#idea-text24')||sub()==='personal')return;const sel=document.getElementById(e.target.id==='new-chat24'?'project24':'idea-project24');if(!sel||sel.dataset.picked24)return;const list=[...sel.options].map(o=>({name:o.dataset.name||o.textContent,id:o.value})),pick=core.projectFor(e.target.value,list);if(pick)sel.value=pick.id;});

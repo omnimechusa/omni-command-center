@@ -23,3 +23,7 @@ td.long-cell27{max-width:38ch;white-space:nowrap;overflow:hidden;text-overflow:e
 .seg[data-visit-photos27]{display:block;min-width:0}
 
 body.cc-design #view [data-visit-photos27]{display:block;min-width:0}
+/* Source errors retain full encoded Graph paths on phones. */
+.source-failure27{overflow-wrap:anywhere;word-break:break-word}
+/* Transient notifications must not intercept the next touch action. */
+.toast24{pointer-events:none}

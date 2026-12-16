@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-16T21:34:58.775568+00:00",
+  "note": "Photo baseline is explicitly reconstructed, not a captured original; upstream source text equivalence is separately verified.",
+  "files": [
+    {
+      "file": "C:\\OmniAgent\\command-center24\\pc24.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\pc24.py.before27",
+      "previous": 11,
+      "current": 11,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:\\OmniAgent\\maint\\board_views.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\board_views.py.before27",
+      "previous": 13,
+      "current": 14,
+      "removed": [],
+      "added": [
+        "readable_dispatch27"
+      ]
+    },
+    {
+      "file": "C:\\OmniAgent\\maint\\buildops_ui.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\buildops_ui.py.before27",
+      "previous": 10,
+      "current": 10,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:\\OmniAgent\\leadtime\\leadtime.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\leadtime.py.before27",
+      "previous": 61,
+      "current": 61,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:\\OmniAgent\\texts\\texts_extract.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\texts_extract.py.before27",
+      "previous": 6,
+      "current": 6,
+      "removed": [],
+      "added": []
+    },
+    {
+      "file": "C:\\Users\\Tom Mitchell\\AppData\\Local\\OmniJobBoard\\photo_pull.py",
+      "baseline": "C:\\OmniAgent\\round27-backups\\photo_pull.pre-addon27.reconstructed-20261216T211440Z.py",
+      "baselineReconstructed": true,
+      "previous": 25,
+      "current": 25,
+      "removed": [],
+      "added": []
+    }
+  ],
+  "removed": []
+}

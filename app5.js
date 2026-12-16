@@ -363,12 +363,24 @@ paintNav=function(){
 setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);
 
 let down1204=null, refreshing1204=false;
+function pullBlocked1204(target){
+  return !!target?.closest?.('input,select,textarea,iframe,aside,[role="dialog"],#sheet,#cc-lightbox')||
+    [...document.querySelectorAll('#sheet:not([hidden]),#cc-lightbox:not([hidden]),#toolbox:not([hidden]),.drawer-panel18:not([hidden])')].some(node=>node.getClientRects().length);
+}
 window.addEventListener('touchstart',event=>{
   down1204=null;
-  if(event.touches.length!==1||window.scrollY>1||liveBusy()||event.target.closest('input,select,textarea,iframe'))return;
+  if(event.touches.length!==1||refreshing1204||window.scrollY>1||liveBusy()||pullBlocked1204(event.target))return;
   const {clientX,clientY}=event.touches[0];
   down1204={clientX,clientY};
 },{passive:true});
+
+window.addEventListener('touchmove',event=>{
+  if(!down1204)return;
+  if(event.touches.length!==1||window.scrollY>1||pullBlocked1204(event.target)){down1204=null;return;}
+  const {clientX,clientY}=event.touches[0],dx=Math.abs(clientX-down1204.clientX),dy=clientY-down1204.clientY;
+  if(dx>50||dy<0){down1204=null;return;}
+  if(dy>10&&dy>dx&&event.cancelable)event.preventDefault();
+},{passive:false});
 
 window.addEventListener('touchcancel',()=>{down1204=null;},{passive:true});
 window.addEventListener('touchend',async event=>{
@@ -380,9 +392,7 @@ window.addEventListener('touchend',async event=>{
   const refresh=$('#refresh');
   refresh.classList.add('spin');
   try{
-    const route=cur.tab+'_'+sub();
-    for(const key of routeReads1204.get(route)||[]) delete mem[key];
-    await render();
+    await refresh.onclick?.call(refresh,event);
     $('#stamp').textContent='Updated '+time(new Date());
   } finally {refreshing1204=false;refresh.classList.remove('spin');}
 },{passive:true});
@@ -426,8 +436,14 @@ V.finance_ar=async()=>{
 
 const fieldDropManifests15=new Map();
 async function fieldDropPhotos1204(report,mode='field'){
+  const visitRelation=value=>{
+    const aliases=[value?.visit_id,value?.visitId].filter(id=>typeof id==='string'&&id.trim());
+    return {id:aliases[0],conflict:new Set(aliases).size>1};
+  };
+  const targetVisit=visitRelation(report);
+  if(mode==='service'&&targetVisit.conflict)return [];
   // Prefer the report's exact exported URLs; no manifest round trip is needed.
-  const direct=(report?.photos||[]).flatMap(photo=>{try{const u=new URL(photo.webUrl||photo.url||photo.fullUrl);if(u.hostname!=='omnimechusa.sharepoint.com')return [];const path=decodeURIComponent(u.pathname).split('/Shared Documents/')[1];return path?[{name:photo.name||path.split('/').pop(),reportId:String(report.id),fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:u.href}]:[];}catch{return [];}});
+  const direct=(report?.photos||[]).flatMap(photo=>{try{const relation=visitRelation(photo);if(mode==='service'&&(relation.conflict||(targetVisit.id&&relation.id&&targetVisit.id!==relation.id)))return [];const u=new URL(photo.webUrl||photo.url||photo.fullUrl);if(u.hostname!=='omnimechusa.sharepoint.com')return [];const path=decodeURIComponent(u.pathname).split('/Shared Documents/')[1];return path?[{name:photo.name||path.split('/').pop(),reportId:String(report.id),fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:u.href,photoScope:mode==='service'&&targetVisit.id&&relation.id===targetVisit.id?'visit':'report'}]:[];}catch{return [];}});
   if(direct.length)return direct;
 
   const day=String(report?.date||'').slice(0,10), job=String(report?.job_no||report?.job||'').trim().toUpperCase();
@@ -437,11 +453,23 @@ async function fieldDropPhotos1204(report,mode='field'){
   const matched=(manifest?.photos||[]).flatMap(photo=>{
     const file=String(photo.file||'').split(/[\\/]/).pop(), f=file.match(/^(\d{4}-\d{2}-\d{2})_(\d+)_fr_(.+)_(\d{2})\.jpg$/i), s=file.match(/^(\d{4}-\d{2}-\d{2})_(SA\d+-\d+|\d+)_svc_(\d{2})\.jpg$/i);
     // Daily-drop names retain the first six characters of the full BuildOps report UUID.
-    const explicit=photo.visitId||photo.reportId;
-    const match=mode==='service'?(explicit?String(explicit)===id:!!s&&s[1]===day&&s[2]===job):!!f&&f[1]===day&&f[2]===job&&!!id&&id.toLowerCase().startsWith(f[3].toLowerCase());
-    if(!match)return [];
+    const photoVisit=visitRelation(photo);
+    let photoScope='report';
+    if(mode==='service'){
+      if(photoVisit.conflict)return [];
+      // A report record ID is not a visit ID. Compare only explicit source relations.
+      if(targetVisit.id&&photoVisit.id){
+        if(targetVisit.id!==photoVisit.id)return [];
+        photoScope='visit';
+      }else if(id&&typeof photo.reportId==='string'&&photo.reportId===id){
+        photoScope='report';
+      }else{
+        if(!s||s[1]!==day||s[2]!==job)return [];
+        photoScope='job-day';
+      }
+    }else if(!f||f[1]!==day||f[2]!==job||!id||!id.toLowerCase().startsWith(f[3].toLowerCase()))return [];
     const path='Marketing/Social Media/BuildOps Photos/'+day+'/'+file;
-    return [{name:file,reportId:id,fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:'',photoScope:mode==='service'&&!explicit?'job-day':'report'}];
+    return [{name:file,reportId:id,fullPath:path,thumbnailPath:path,fullUrl:'',webUrl:'',photoScope}];
   });
   if(manifest.sourceFailure)matched.sourceFailure='Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json: '+manifest.sourceFailure+'; Omni field report media has not supplied a readable manifest.';return matched;
 }

@@ -41,7 +41,7 @@ async function visitReports17(kind){
   const cards=new Map();
   for(const report of reports){const job=reportJob17(report,index);if(!job){unmatched++;continue;}if(job.jobType!==kind)continue;
     const photos=[]; // R27 loads photo manifests only when this report becomes visible.
-    const content=`<div class="s">${esc(dayS(report.date))} · ${esc(report.author||'Technician unavailable')}</div>${report.text?`<div class="p">${esc(report.text)}</div>`:''}${report.url?source1204(report.url,'Open visit report'):''}<div data-visit-photos27="${esc(JSON.stringify({id:report.id,date:report.date,job_no:job.jobNumber,photoMode:kind==='construction'?'field':'service'}))}" class="photo-strip27"></div>`;
+    const content=`<div class="s">${esc(dayS(report.date))} · ${esc(report.author||'Technician unavailable')}</div>${report.text?`<div class="p">${esc(report.text)}</div>`:''}${report.url?source1204(report.url,'Open visit report'):''}<div data-visit-photos27="${esc(JSON.stringify({id:report.id,visit_id:report.visit_id,visitId:report.visitId,date:report.date,job_no:job.jobNumber,photoMode:kind==='construction'?'field':'service'}))}" class="photo-strip27"></div>`;
     cards.set(report,content);if(!groups.has(job.jobId))groups.set(job.jobId,{job,reports:[]});groups.get(job.jobId).reports.push(report);
   }
   window.CC_REPORT_AUDIT17=window.CC_REPORT_AUDIT17||{};window.CC_REPORT_AUDIT17[kind]={unmatched,total:[...groups.values()].reduce((n,g)=>n+g.reports.length,0)};

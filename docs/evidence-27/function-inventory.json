@@ -70,9 +70,12 @@
     {
       "file": "app5.js",
       "previous": 34,
-      "current": 34,
+      "current": 36,
       "removed": [],
-      "added": []
+      "added": [
+        "pullBlocked1204",
+        "visitRelation"
+      ]
     },
     {
       "file": "cc/lib/ccv.js",

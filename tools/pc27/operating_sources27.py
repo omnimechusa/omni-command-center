@@ -43,7 +43,9 @@ def run(root, agent=Path('C:/OmniAgent')):
     candidates={}
     for row in cached_ids.get('items',[]):
         if row.get('po') and row.get('id'):candidates.setdefault(str(row['po']),set()).add(str(row['id']))
-    for row in pos.get('docs',{}).values():
+    # The daily exporter publishes items[]; also accept the legacy docs map.
+    # Keep both read contracts, and refuse ambiguous PO-number -> source-ID links.
+    for row in list(pos.get('docs',{}).values())+pos.get('items',[]):
         if row.get('po') and row.get('sourcePoId'):candidates.setdefault(str(row['po']),set()).add(str(row['sourcePoId']))
     po_links={number:{'id':next(iter(ids)),'url':'https://live.buildops.com/procurement/purchaseorders/view/'+next(iter(ids))} for number,ids in candidates.items() if len(ids)==1}
     write(root/'boards/leadtime/po-links27.json',{'checkedAt':now,'asOf':max(pos.get('updatedAt') or '',cached_ids.get('updatedAt') or ''),'writer':'Existing daily Lead Times PO IDs; projected by Parking Ingest','docs':po_links})

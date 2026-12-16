@@ -15,6 +15,15 @@ def chunk(number,data):
     return bytes([number*8+2]+encoded+[value])+data
 
 class Sources27(unittest.TestCase):
+    def test_po_links_read_current_items_and_legacy_docs_without_ambiguous_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'outputs';agent=Path(temp)/'agent'
+            write(root/'boards/leadtime/pos.json',{'updatedAt':'2026-12-16T14:10:00Z','items':[{'po':'100','sourcePoId':'current-id'},{'po':'ambiguous','sourcePoId':'id-one'}],'docs':{'old':{'po':'99','sourcePoId':'legacy-id'}}})
+            write(agent/'leadtime/po-ids27.json',{'items':[{'po':'ambiguous','id':'id-two'}]})
+            run(root,agent)
+            docs=json.loads((root/'boards/leadtime/po-links27.json').read_text())['docs']
+            self.assertEqual(docs['100']['id'],'current-id');self.assertEqual(docs['99']['id'],'legacy-id')
+            self.assertNotIn('ambiguous',docs)
     def test_daily_merge_keeps_asked_actor_and_local_business_day_with_latest_stamp(self):
         old={'etaAskedAt':'2026-12-11T05:00:00Z','etaAskedBy':'Tom','etaAskedDay':'2026-12-10'}
         newer={'etaAskedAt':'2026-12-12T04:00:00Z','etaAskedBy':'engineering@omnimechusa.com','etaAskedDay':'2026-12-11'}

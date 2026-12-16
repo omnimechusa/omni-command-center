@@ -1,0 +1,80 @@
+{
+  "authorization": "Agent-selected reversible local hydration within requested refresh diagnosis; no content restore. Pin suggested by coordinating agent; not an explicit user pin instruction.",
+  "before": [
+    {
+      "path": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq.json",
+      "at": "2026-12-16T21:12:12.774610+00:00",
+      "bytes": 395880,
+      "mtimeNs": 1797455054000000000,
+      "attributes": 4194336,
+      "attributesHex": "0x400020",
+      "readable": false,
+      "errorType": "OSError",
+      "errno": 22,
+      "winerror": null,
+      "reason": "[Errno 22] Invalid argument"
+    },
+    {
+      "path": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq-packets.json",
+      "at": "2026-12-16T21:12:34.542902+00:00",
+      "bytes": 13196,
+      "mtimeNs": 1797455055000000000,
+      "attributes": 4194336,
+      "attributesHex": "0x400020",
+      "readable": false,
+      "errorType": "OSError",
+      "errno": 22,
+      "winerror": null,
+      "reason": "[Errno 22] Invalid argument"
+    }
+  ],
+  "conflictMetadata": [
+    {
+      "path": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq-DESKTOP-8GPDPU7.json",
+      "at": "2026-12-16T21:12:39.108460+00:00",
+      "bytes": 310784,
+      "mtimeNs": 1797454974004234000,
+      "attributes": 32,
+      "attributesHex": "0x20"
+    }
+  ],
+  "pin": {
+    "command": [
+      "attrib",
+      "+p",
+      "-u",
+      "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq.json"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "after": [
+    {
+      "path": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq.json",
+      "at": "2026-12-16T21:12:39.150125+00:00",
+      "bytes": 395880,
+      "mtimeNs": 1797455054000000000,
+      "attributes": 4718624,
+      "attributesHex": "0x480020",
+      "readable": false,
+      "errorType": "OSError",
+      "errno": 22,
+      "winerror": null,
+      "reason": "[Errno 22] Invalid argument"
+    },
+    {
+      "path": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\boards\\cc\\replyq.json",
+      "at": "2026-12-16T21:12:39.393635+00:00",
+      "bytes": 395880,
+      "mtimeNs": 1797455054000000000,
+      "attributes": 4718624,
+      "attributesHex": "0x480020",
+      "readable": false,
+      "errorType": "OSError",
+      "errno": 22,
+      "winerror": null,
+      "reason": "[Errno 22] Invalid argument"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-16T21:16:13.390025+00:00",
+  "tests": {
+    "command": "python -B tools/test_compatibility27.py",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_asked_merge_retains_v60_timestamp (__main__.Compatibility27.test_asked_merge_retains_v60_timestamp) ... ok\ntest_fallback_scope_remains_visible_to_v60 (__main__.Compatibility27.test_fallback_scope_remains_visible_to_v60) ... ok\ntest_null_property_does_not_abort_ui_collection (__main__.Compatibility27.test_null_property_does_not_abort_ui_collection) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.139s\n\nOK\n"
+  },
+  "liveDeploymentChecks": [
+    {
+      "file": "C:\\OmniAgent\\maint\\board_views.py",
+      "expected": "b86d2964caf9815057c23d62aa9f3fe285742a8b2b70e58a83fc1b60ec52761a",
+      "actual": "b86d2964caf9815057c23d62aa9f3fe285742a8b2b70e58a83fc1b60ec52761a",
+      "matches": true
+    },
+    {
+      "file": "C:\\OmniAgent\\maint\\buildops_ui.py",
+      "expected": "200fe5bc168df94db927dd2f8fecf1ee3aa31f2ec11ef882a1b2faad388faf25",
+      "actual": "200fe5bc168df94db927dd2f8fecf1ee3aa31f2ec11ef882a1b2faad388faf25",
+      "matches": true
+    }
+  ],
+  "maintenance": {
+    "command": "python -B C:/OmniAgent/maint/pull.py --tick",
+    "exitCode": 0,
+    "observedAt": "2026-12-16T21:13:23+00:00",
+    "output": "projected 4 shared views from existing files; 0 changed; 0 API pulls; skipped_fresh; verified Dispatch/Labor and shared views; no new schedule"
+  }
+}

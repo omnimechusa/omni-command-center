@@ -1,0 +1,63 @@
+{
+  "kind": "Read-only provenance receipt for final D rerun after defensive SourceError changes",
+  "auditCompletedAt": "2026-12-16T22:07:13.361Z",
+  "receiptCreatedAt": "2026-12-16T22:08:32.140766+00:00",
+  "exactPowerShellCommand": "$env:NODE_PATH=\"$env:TEMP\\round27-badge-deps\\node_modules\"; $env:CC_BROWSER_EXECUTABLE=\"$env:LOCALAPPDATA\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe\"; node tools/test-round27-badge-cards.cjs > \"$env:TEMP\\round27-badge-defensive-final.log\" 2>&1",
+  "workingDirectory": "C:\\AI\\round27",
+  "executionEvidence": {
+    "toolSessionId": 79604,
+    "observedExitCode": 0,
+    "result": "138 PASS / 0 FAIL / 0 BLOCKED_SOURCE / 0 UNCERTIFIED",
+    "source": "Observed completed exec session and original unmodified command log; public log is a sanitized projection."
+  },
+  "auditScript": {
+    "file": "tools/test-round27-badge-cards.cjs",
+    "sha256AtPackaging": "8b3da3553dd2c992b97b2cf8fd840561f6a380818a7d6edb2a6fb914edf03a31"
+  },
+  "sourceCodeHashes": {
+    "app.js": "9e6cb688b042cad1539f402edd70492188e436e4b1de7ef1fac381ceebe2b7ae",
+    "app5.js": "962ac9e6bfa7b1266669c92c96a887f564d4b2d672b63aba5ca198d63017e23f",
+    "app27.js": "f937474a24ed30dbdf70f8e8a12ea74d07241928d0f0daaecc121e20fa128fcd",
+    "app24.js": "493bc333d62ef8982fd7141ec413c250eea65b5e024d7c38b013328c7781bbf4",
+    "team24.js": "576178820cd6398f3d5be3d8458633e941bd987042092fe3e81888c6d80bbbe2"
+  },
+  "codeUnchangedDuringAudit": true,
+  "currentCodeMatchesTestedHashesAtPackaging": true,
+  "publicArtifacts": [
+    {
+      "file": "badge-addon-summary.json",
+      "bytes": 79524,
+      "sha256": "d574282b52bd8d4890be989167c55d05b3e750bc144042bcd713e52ad1d4c0c3"
+    },
+    {
+      "file": "badge-addon-command.log",
+      "bytes": 8523,
+      "sha256": "815ab6368602f367f1f85e3f76e58253989500974de265a8f1f59e4c8d59713f"
+    }
+  ],
+  "privateArtifacts": [
+    {
+      "file": "badge-cards27-certified-20261216T220713Z.json",
+      "bytes": 920049,
+      "sha256": "7c62363add1b6f88fd22744d4c46667d7deefaa5abbb885f1059420fefedd8ab"
+    },
+    {
+      "file": "badge-cards27-certified-20261216T220713Z.command.log",
+      "bytes": 18730,
+      "sha256": "a1b202e7d565e2951969b6d719a74b638a2c2cc578ef5726f46a10b9e28a9188"
+    }
+  ],
+  "privateLocationRelativeToShots27": "addon-badge-evidence/private",
+  "originalPrivateLogEncoding": "UTF-16 with BOM; original bytes preserved",
+  "acceptance": {
+    "DSoftware": "PASS_FAKE_AUTH",
+    "realMicrosoftPersonal": "UNVERIFIED",
+    "liveLucas": "UNVERIFIED"
+  },
+  "noApplicationOrSourceDataEdits": true,
+  "excludedAcceptanceClaims": [
+    "Real Microsoft/personal account verification remains UNVERIFIED.",
+    "Live Lucas acceptance remains UNVERIFIED.",
+    "Mobile initial Done claim was withdrawn; this D audit makes no mobile Done certification."
+  ]
+}
