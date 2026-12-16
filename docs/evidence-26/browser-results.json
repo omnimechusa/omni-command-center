@@ -6196,6 +6196,24 @@
         "fail": []
       },
       {
+        "person": "owner",
+        "width": 1440,
+        "route": "finance/cash",
+        "tab": "finance",
+        "sub": "cash",
+        "text": 827,
+        "overflow": false,
+        "closed": [],
+        "errors": [],
+        "unknown": false,
+        "panel": false,
+        "toolError": "",
+        "denied": false,
+        "image": "r26-owner-1440-finance-cash.png",
+        "status": "PASS",
+        "fail": []
+      },
+      {
         "person": "lucas",
         "width": 1440,
         "route": "service/quotes",
@@ -6376,6 +6394,24 @@
         "fail": []
       },
       {
+        "person": "owner",
+        "width": 390,
+        "route": "finance/cash",
+        "tab": "finance",
+        "sub": "cash",
+        "text": 827,
+        "overflow": false,
+        "closed": [],
+        "errors": [],
+        "unknown": false,
+        "panel": false,
+        "toolError": "",
+        "denied": false,
+        "image": "r26-owner-390-finance-cash.png",
+        "status": "PASS",
+        "fail": []
+      },
+      {
         "person": "lucas",
         "width": 390,
         "route": "service/quotes",
@@ -6466,6 +6502,18 @@
         "fail": []
       }
     ],
+    "errors": []
+  },
+  "qrInteractions": {
+    "at": "2026-12-16T03:14:25.236Z",
+    "kind": "Actual shared QR tool/job names; synthetic identity and isolated writes. No codes/redirects published.",
+    "pickerRows": 250,
+    "nameAndNumberTypeahead": true,
+    "constructionBeforeService": true,
+    "downloadCount": 2,
+    "decodedByTool": true,
+    "noApprovalPrompt": true,
+    "realBusinessWrites": 0,
     "errors": []
   }
 }

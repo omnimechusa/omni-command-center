@@ -700,5 +700,29 @@
   "hours": 0.5,
   "writer": "PC: existing Omni Parking Ingest / reply_input26.py GET-only complete Inbox input",
   "task": "Omni Parking Ingest"
+ },
+ {
+  "path": "boards/finance/qbo/bank-accounts26.json",
+  "hours": 2,
+  "writer": "PC QBO live / bank_accounts26 metadata GET",
+  "task": "Omni QBO live"
+ },
+ {
+  "path": "gate/project-docs/last-success26.json",
+  "hours": 26,
+  "writer": "Existing PC dayplan host / project_docs26.py nightly",
+  "task": "Omni shift dayplan"
+ },
+ {
+  "path": "boards/operations/request-receipts26.json",
+  "hours": null,
+  "writer": "Existing Omni Parking Ingest / operating_requests26.py; on request",
+  "task": "Omni Parking Ingest"
+ },
+ {
+  "path": "boards/permits/source-status26.json",
+  "hours": 0.5,
+  "writer": "Existing Omni Parking Ingest / permit_status26.py",
+  "task": "Omni Parking Ingest"
  }
 ]

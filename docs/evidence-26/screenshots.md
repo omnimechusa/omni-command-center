@@ -280,3 +280,5 @@ Simulated account contexts, actual shared source files; no real installed-app Mi
 | owner | 1440 | tools/plumb | PASS | [view](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/cc-fixes-1204/shots-26/r26-owner-1440-tools-plumb.png) |
 | owner | 1440 | tools/qr | PASS | [view](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/cc-fixes-1204/shots-26/r26-owner-1440-tools-qr.png) |
 | owner | 1440 | tools/rebates | PASS | [view](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/cc-fixes-1204/shots-26/r26-owner-1440-tools-rebates.png) |
+
+Final finance-source captures: [1440](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/cc-fixes-1204/shots-26/r26-owner-1440-finance-cash.png) and [390](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/cc-fixes-1204/shots-26/r26-owner-390-finance-cash.png). Both were inspected at full size.

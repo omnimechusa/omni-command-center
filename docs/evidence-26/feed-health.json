@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:03:00.909109+00:00",
+  "updatedAt": "2026-12-16T03:18:47.387581+00:00",
   "feeds": [
     {
       "path": "boards/proposal/bids.json",
@@ -57,7 +57,7 @@
       "writer": "PC Incidents",
       "task": "Omni incidents pull",
       "asOf": "2026-12-16T01:39:02+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:30:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -127,7 +127,7 @@
       "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
       "task": null,
       "asOf": "2026-12-15T02:41:00+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Existing Evening content-nightly ? gate/procedures/content-nightly.txt; next source publication pending",
       "cadence": "24 hours"
     },
@@ -197,7 +197,7 @@
       "writer": "Evening content-nightly ? gate/procedures/content-nightly.txt",
       "task": null,
       "asOf": "2026-12-15T02:43:42+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Existing Evening content-nightly ? gate/procedures/content-nightly.txt; next source publication pending",
       "cadence": "24 hours"
     },
@@ -236,7 +236,7 @@
       "hours": null,
       "writer": "On change: source owner / existing application actions",
       "task": null,
-      "asOf": "2026-12-16T02:00:17+00:00",
+      "asOf": "2026-12-16T03:10:18+00:00",
       "overdue": false,
       "result": "Existing On change: source owner / existing application actions; next source publication pending",
       "cadence": "on change"
@@ -256,7 +256,7 @@
       "hours": 2,
       "writer": "PC QBO live",
       "task": "Omni QBO live",
-      "asOf": "2026-12-16T01:39:16+00:00",
+      "asOf": "2026-12-16T03:17:26+00:00",
       "overdue": false,
       "result": "Scheduler 0 at 2026-12-15T03:30:00.0000000Z",
       "cadence": "2 hours"
@@ -296,7 +296,7 @@
       "hours": 12,
       "writer": "Claude: Reply drafts in Morning 05:30 / Midday 12:50 / Evening 19:00 PT; gate/procedures/reply-drafts24.txt",
       "task": null,
-      "asOf": "2026-12-15T21:17:00+00:00",
+      "asOf": "2026-12-16T02:30:35.704934+00:00",
       "overdue": false,
       "result": "Existing Claude: Reply drafts in Morning 05:30 / Midday 12:50 / Evening 19:00 PT; gate/procedures/reply-drafts24.txt; next source publication pending",
       "cadence": "12 hours"
@@ -317,7 +317,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -327,7 +327,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -347,7 +347,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -356,7 +356,7 @@
       "hours": 0.5,
       "writer": "Power Automate: Assistant - To Do snapshot",
       "task": null,
-      "asOf": "2026-12-16T02:00:10.784980+00:00",
+      "asOf": "2026-12-16T03:00:10.188452+00:00",
       "overdue": false,
       "result": "Existing Power Automate: Assistant - To Do snapshot; next source publication pending",
       "cadence": "0.5 hours"
@@ -376,7 +376,7 @@
       "hours": 12,
       "writer": "Claude: Reply drafts in Morning 05:30 / Midday 12:50 / Evening 19:00 PT; gate/procedures/reply-drafts24.txt",
       "task": null,
-      "asOf": "2026-12-15T21:17:00+00:00",
+      "asOf": "2026-12-16T03:05:59.355689+00:00",
       "overdue": false,
       "result": "Existing Claude: Reply drafts in Morning 05:30 / Midday 12:50 / Evening 19:00 PT; gate/procedures/reply-drafts24.txt; next source publication pending",
       "cadence": "12 hours"
@@ -497,7 +497,7 @@
       "writer": "PC Field Reports",
       "task": "Omni Field Reports",
       "asOf": "2026-12-16T01:40:29+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T01:30:02.0000000Z",
       "cadence": "1 hours"
     },
@@ -667,7 +667,7 @@
       "writer": "PC Field report media",
       "task": "Omni field report media",
       "asOf": "2026-12-16T01:49:31.325307+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T02:00:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -677,7 +677,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -717,7 +717,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -796,7 +796,7 @@
       "hours": null,
       "writer": "On change: source owner / existing application actions",
       "task": null,
-      "asOf": "2026-12-16T02:00:18+00:00",
+      "asOf": "2026-12-16T03:10:20+00:00",
       "overdue": false,
       "result": "Existing On change: source owner / existing application actions; next source publication pending",
       "cadence": "on change"
@@ -806,7 +806,7 @@
       "hours": null,
       "writer": "On change: source owner / existing application actions",
       "task": null,
-      "asOf": "2026-12-16T02:00:19+00:00",
+      "asOf": "2026-12-16T03:10:21+00:00",
       "overdue": false,
       "result": "Existing On change: source owner / existing application actions; next source publication pending",
       "cadence": "on change"
@@ -987,7 +987,7 @@
       "writer": "PC Parking Ingest",
       "task": "Omni Parking Ingest",
       "asOf": "2026-12-16T01:49:29.794922+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:37:43.0000000Z",
       "cadence": "1 hours"
     },
@@ -997,7 +997,7 @@
       "writer": "PC Maintenance Dispatch/Labor",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-15T17:49:33.521580-08:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -1017,7 +1017,7 @@
       "writer": "PC Maintenance Dispatch/Labor",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-15T17:49:33.521580-08:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -1027,7 +1027,7 @@
       "writer": "PC Maintenance Pull",
       "task": "Omni Maintenance Pull",
       "asOf": "2026-12-16T01:49:31+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:05:00.0000000Z",
       "cadence": "1 hours"
     },
@@ -1077,7 +1077,7 @@
       "writer": "PC: Omni Parking Ingest / pc24.py",
       "task": "Omni Parking Ingest",
       "asOf": "2026-12-16T01:49:31.608935+00:00",
-      "overdue": false,
+      "overdue": true,
       "result": "Scheduler 0 at 2026-12-15T03:37:43.0000000Z",
       "cadence": "0.5 hours"
     },
@@ -1126,7 +1126,7 @@
       "hours": null,
       "writer": "On owner profile change: locked team configuration",
       "task": null,
-      "asOf": "2026-12-15T09:15:27+00:00",
+      "asOf": "2026-12-16T03:07:10.230778+00:00",
       "overdue": false,
       "result": "Existing On owner profile change: locked team configuration; next source publication pending",
       "cadence": "on change"
@@ -1136,7 +1136,7 @@
       "hours": null,
       "writer": "On owner profile change: locked team configuration",
       "task": null,
-      "asOf": "2026-12-15T09:15:29+00:00",
+      "asOf": "2026-12-16T03:07:10.232774+00:00",
       "overdue": false,
       "result": "Existing On owner profile change: locked team configuration; next source publication pending",
       "cadence": "on change"
@@ -1146,7 +1146,7 @@
       "hours": null,
       "writer": "On owner profile change: locked team configuration",
       "task": null,
-      "asOf": "2026-12-15T09:15:31+00:00",
+      "asOf": "2026-12-16T03:07:10.234772+00:00",
       "overdue": false,
       "result": "Existing On owner profile change: locked team configuration; next source publication pending",
       "cadence": "on change"
@@ -1156,7 +1156,7 @@
       "hours": null,
       "writer": "On owner profile change: locked team configuration",
       "task": null,
-      "asOf": "2026-12-15T09:15:33+00:00",
+      "asOf": "2026-12-16T03:07:10.236766+00:00",
       "overdue": false,
       "result": "Existing On owner profile change: locked team configuration; next source publication pending",
       "cadence": "on change"
@@ -1167,6 +1167,46 @@
       "writer": "PC: existing Omni Parking Ingest / reply_input26.py GET-only complete Inbox input",
       "task": "Omni Parking Ingest",
       "asOf": "2026-12-16T01:49:30.325525+00:00",
+      "overdue": true,
+      "result": "Scheduler 0 at 2026-12-15T03:37:43.0000000Z",
+      "cadence": "0.5 hours"
+    },
+    {
+      "path": "boards/finance/qbo/bank-accounts26.json",
+      "hours": 2,
+      "writer": "PC QBO live / bank_accounts26 metadata GET",
+      "task": "Omni QBO live",
+      "asOf": "2026-12-16T03:17:19+00:00",
+      "overdue": false,
+      "result": "Scheduler 0 at 2026-12-15T03:30:00.0000000Z",
+      "cadence": "2 hours"
+    },
+    {
+      "path": "gate/project-docs/last-success26.json",
+      "hours": 26,
+      "writer": "Existing PC dayplan host / project_docs26.py nightly",
+      "task": "Omni shift dayplan",
+      "asOf": "2026-12-16T02:24:14.874460+00:00",
+      "overdue": false,
+      "result": "Scheduler 0 at 2026-12-15T02:55:01.0000000Z",
+      "cadence": "26 hours"
+    },
+    {
+      "path": "boards/operations/request-receipts26.json",
+      "hours": null,
+      "writer": "Existing Omni Parking Ingest / operating_requests26.py; on request",
+      "task": "Omni Parking Ingest",
+      "asOf": "2026-12-16T03:07:10.241771+00:00",
+      "overdue": false,
+      "result": "Scheduler 0 at 2026-12-15T03:37:43.0000000Z",
+      "cadence": "on change"
+    },
+    {
+      "path": "boards/permits/source-status26.json",
+      "hours": 0.5,
+      "writer": "Existing Omni Parking Ingest / permit_status26.py",
+      "task": "Omni Parking Ingest",
+      "asOf": "2026-12-16T03:07:10.242770+00:00",
       "overdue": false,
       "result": "Scheduler 0 at 2026-12-15T03:37:43.0000000Z",
       "cadence": "0.5 hours"

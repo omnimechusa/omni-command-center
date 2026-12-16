@@ -1,10 +1,10 @@
 
 > omni-command-center@0.0.60 test
-> node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p "test_*.py" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs && node tools/test-restore22.cjs && python -m unittest discover -s tools -p test_todo_mirror22.py && node tools/test-round23.cjs && node tools/test-storage23.cjs && node tools/test-round24.cjs && node tools/test-team-access24.cjs && python -m unittest discover -s tools -p test_pc24.py && node tools/test-round25.cjs && node tools/test-preferences26.cjs && node tools/test-round26.cjs && node tools/test-compose26.cjs && python -m unittest discover -s tools -p test_notifications26.py && python -m unittest discover -s tools -p test_problem_filing26.py && python -m unittest discover -s tools -p test_exception_requests26.py && python -m unittest discover -s tools -p test_chat_reconcile26.py && python -m unittest discover -s tools -p test_mailstats26.py && python -m unittest discover -s tools -p test_reply_input26.py && python -m unittest discover -s tools -p test_photo_trace26.py && python -m unittest discover -s tools -p test_dispatch_projection26.py && node tools/test-team-finish26.cjs && python -m unittest discover -s tools -p test_email_classifier26.py && python -m unittest discover -s tools -p test_project_docs26.py && python -m unittest discover -s tools -p test_dayplan26.py && python -m unittest discover -s tools -p test_shift_rules26.py && python -m unittest discover -s tools -p test_operating_requests26.py
+> node tools/test-auth.cjs && node tools/test-chats.cjs && node tools/test-shell.cjs && node tools/test-badge-inventory.cjs && node tools/test-parity-inventory.cjs && node tools/test-ccv-host.cjs && node tools/test-spend.cjs && node tools/test-leadtime-needs.cjs && python -m unittest discover -s tools/gate -p "test_*.py" && node tools/test-round17.cjs && node tools/test-profiles18.cjs && node tools/test-maint18.cjs && node tools/test-app19.cjs && python -m unittest discover -s tools -p test_round19.py && node tools/test-round21.cjs && node tools/test-schedule21.cjs && node tools/test-operations21.cjs && node tools/test-restore22.cjs && python -m unittest discover -s tools -p test_todo_mirror22.py && node tools/test-round23.cjs && node tools/test-storage23.cjs && node tools/test-round24.cjs && node tools/test-team-access24.cjs && python -m unittest discover -s tools -p test_pc24.py && node tools/test-round25.cjs && node tools/test-preferences26.cjs && node tools/test-round26.cjs && node tools/test-compose26.cjs && python -m unittest discover -s tools -p test_notifications26.py && python -m unittest discover -s tools -p test_problem_filing26.py && python -m unittest discover -s tools -p test_exception_requests26.py && python -m unittest discover -s tools -p test_chat_reconcile26.py && python -m unittest discover -s tools -p test_mailstats26.py && python -m unittest discover -s tools -p test_reply_input26.py && python -m unittest discover -s tools -p test_photo_trace26.py && python -m unittest discover -s tools -p test_dispatch_projection26.py && node tools/test-team-finish26.cjs && python -m unittest discover -s tools -p test_email_classifier26.py && python -m unittest discover -s tools -p test_project_docs26.py && python -m unittest discover -s tools -p test_dayplan26.py && python -m unittest discover -s tools -p test_shift_rules26.py && python -m unittest discover -s tools -p test_operating_requests26.py && node tools/test-bank26.cjs
 
 PASS auth: canonical return URLs, active account selection, failed-return isolation, no automatic redirect loops, explicit recovery
 PASS: runner-result chat merge; UUID dedup; same-title distinct chats; metadata completion; one fire; persistent 10-minute lock; six-minute polling; uncertain-fire suppression.
-PASS v60 shell: 97 cache files exist, entry URL valid, obsolete Omni cache removed, visible version matches
+PASS v60 shell: 98 cache files exist, entry URL valid, obsolete Omni cache removed, visible version matches
 PASS: 78 live sub-tabs inventoried (43 actionable badge sources, 10 Tools entries); dynamic Wrap-Up, Service and Bonus routes covered.
 PASS parity inventory: 381 user-facing action rows; all SAME or DIFFERENT with a reason; no source-symbol index
 PASS CCV subscriptions: immediate cross-view updates, document updates, tombstone filtering, unsubscribe
@@ -21,7 +21,7 @@ At line:1 char:1
     + FullyQualifiedErrorId : NativeCommandError
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.153s
+Ran 18 tests in 0.160s
 
 OK
 PASS R17: exclusive report routes, exact/unique job join, exact job-number + date photos, no partial or date-only match
@@ -41,7 +41,7 @@ PASS R22: both owner fallbacks, unrestricted owner registry, backup mailbox/cale
 PASS R22 profile diagnostics: signed-in engineering username, exact profile read, successful identity validation, visible/logged 403 and identity mismatch, owner recovery after both failures
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.014s
+Ran 2 tests in 0.008s
 
 OK
 PASS R23: original tcm scopes, shared backup scopes, one redirect per scope/session, post-consent silent success, direct snapshot and required navigation contracts
@@ -55,7 +55,7 @@ PASS tim: exact tabs, own Microsoft data, shared operations/tools, no Bonus or p
 PASS R24 team access lock: 376 boundary assertions, persisted profiles, three role presets and four To Do selection cases.
 ..........
 ----------------------------------------------------------------------
-Ran 10 tests in 0.262s
+Ran 10 tests in 0.186s
 
 OK
 PASS R25: 214 exact team route/deep-link checks, four Command trims, v58 stale-sub fix, current shell/version alignment and non-blocking SW activation.
@@ -83,7 +83,7 @@ PASS newest chat per thing within its own project, without cross-project dedupli
 PASS typed-text reload keys: stable message identity, Inbox reorder isolation, signed-seat isolation, lead item fields, native shadow scope, optional storage failure and secret-input exclusion
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.044s
+Ran 3 tests in 0.024s
 
 OK
 ...
@@ -93,7 +93,7 @@ Ran 3 tests in 0.001s
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.013s
+Ran 1 test in 0.011s
 
 OK
 ..
@@ -103,7 +103,7 @@ Ran 2 tests in 0.000s
 OK
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.006s
+Ran 3 tests in 0.007s
 
 OK
 .
@@ -113,7 +113,7 @@ Ran 1 test in 0.006s
 OK
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.007s
+Ran 1 test in 0.010s
 
 OK
 .
@@ -124,12 +124,12 @@ OK
 PASS R26 add-on 3: 93 own-Graph, saved-route, shared-tool, Review, read-only file and scope checks across all four team profiles.
 .......
 ----------------------------------------------------------------------
-Ran 7 tests in 0.030s
+Ran 7 tests in 0.025s
 
 OK
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.039s
+Ran 2 tests in 0.025s
 
 OK
 .
@@ -144,6 +144,7 @@ Ran 3 tests in 0.001s
 OK
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.022s
+Ran 2 tests in 0.021s
 
 OK
+PASS Checking/Savings use explicit QBO subtype and actual numeric balance; no account-name guessing, closed accounts or null-to-zero invention.

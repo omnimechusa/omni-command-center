@@ -2,7 +2,7 @@
   "npmTest": "PASS",
   "windows": true,
   "routeCaptures": {
-    "pass": 268,
+    "pass": 276,
     "fail": 0,
     "pageErrors": 0
   },
@@ -20,5 +20,14 @@
   "realInstalledMicrosoftAcceptance": "NOT PERFORMED",
   "writesForbiddenByUser": "No real sends, BuildOps or QuickBooks writes; no public job pages or changed redirects",
   "extraProof": "Stored real owner suggested reply and signature, Ideas project picker; four additional private shots",
-  "runtimeAuthCache": "Existing QBO read job persisted its normally rotated OAuth refresh token; no Windows/Claude credential replacement or new scopes"
+  "runtimeAuthCache": "Existing QBO read job persisted its normally rotated OAuth refresh token; no Windows/Claude credential replacement or new scopes",
+  "focusedFinalCaptures": 22,
+  "fourTeamTools": "PASS 12 active routes for each of lucas/josh/jack/tim; actual shared sources, synthetic personal accounts",
+  "qrInteractions": "PASS real shared source; decoded PNG downloads, isolated synthetic code writes only",
+  "pullRefresh": "PASS 390px owner/team touch input, software session",
+  "feedAudit": {
+    "overdue": 28,
+    "total": 121,
+    "asOf": "2026-12-16T03:18:47.387581+00:00"
+  }
 }

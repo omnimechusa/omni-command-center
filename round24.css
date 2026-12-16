@@ -59,3 +59,6 @@ body.cc-design.cc-phone #top .brand{display:grid;grid-template-columns:72px minm
 body.cc-design.cc-phone #top .brand .cc-brand-mark{background-image:var(--cc-lockup);width:72px;height:56px;inline-size:72px;block-size:56px}
 @media(max-width:899px){body.cc-design.cc-phone #top .brand{grid-template-columns:54px minmax(0,1fr) auto;gap:0 5px}body.cc-design.cc-phone #top .brand .cc-brand-mark{width:54px;height:44px;inline-size:54px;block-size:44px}}
 .send-preview26{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#06452b;padding:14px;border-radius:8px;max-height:45vh;overflow:auto}
+
+.bank-accounts26 .bank-good26{color:var(--good)}
+.bank-accounts26 .bank-bad26{color:var(--bad)}

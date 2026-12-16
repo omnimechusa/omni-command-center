@@ -2,7 +2,7 @@
 
 Source precedence: Tom later > earlier; Tom > Claude; Round 26 > older round prompts. Both source transcripts were indexed before edits; hashes/counts are in [source-inventory.json](docs/evidence-26/source-inventory.json). The first-deliverable 2057-clause table is preserved in authenticated SharePoint at cc-fixes-1204/REQUIREMENTS-26-source-inventory.md. It contains private conversation material and is not published in this public repository.
 
-**81 PASS / 33 FAIL across 114 explicit acceptance rows. FAIL includes blocked or unverified requirements; it does not always mean absent code.** These are not claimed to exhaust every uncanceled historical request: G4 remains FAIL. A rendered route alone is never evidence that every action or source is correct.
+**83 PASS / 31 FAIL across 114 explicit acceptance rows. FAIL includes blocked or unverified requirements; it does not always mean absent code.** These are not claimed to exhaust every uncanceled historical request: G4 remains FAIL. A rendered route alone is never evidence that every action or source is correct.
 
 All digest/add-on rows below are dated **2026-12-15**. H rows capture additional historical requests from the private transcripts; exact original dates remain in that clause inventory. Wording is shortened, not a verbatim transcript.
 
@@ -24,7 +24,7 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | B9 | 2026-12-15 | Larger desktop sidebar labels and icons | round24.css | PASS | 17px labels / 25px icons; desktop layout proof |
 | B10 | 2026-12-15 | 3-24 full lion logo, OMNI MECHANICAL and faint watermark | Header brand lockup / existing watermark | PASS | Full lockup asset, desktop/phone captures |
 | B11 | 2026-12-15 | Phone header, bottom icon bar and same pages | Responsive shell | PASS | 390 route sweep; 1440 parity |
-| B12 | 2026-12-15 | Pull down to refresh | Existing phone shell | FAIL | Retained; not exercised in a real installed phone session in R26 |
+| B12 | 2026-12-15 | Pull down to refresh | Existing phone shell | PASS | 390px owner/team touch sequence clears route reads, renders once, stops spinner and ignores horizontal swipe. Physical installed-phone session is not claimed. |
 | B13 | 2026-12-15 | Photos open in one viewer with arrows/swipe | lib/lightbox.js / Field photo loader | PASS | Browser arrow/swipe/Escape test; zero additional windows; synthetic PNG transport fixture |
 | B14 | 2026-12-15 | Typing in any box survives refresh | lib/compose26.js | PASS | Stable message-ID and seat/route keys, page reload, native Shadow scope, quota and sensitive-field tests |
 | B15 | 2026-12-15 | Show current Claude seat; account switch in two clicks | Header account menu / chat cards | PASS | Source seat labels and retained R23 account menu; screenshots are software sessions |
@@ -76,10 +76,10 @@ All digest/add-on rows below are dated **2026-12-15**. H rows capture additional
 | C45 | 2026-12-15 | Sent by anyone removes Pending; Sold action | Sales > Pending | FAIL | R18 sent-proof logic and Sold retained; uncapped live cross-mailbox sent detection not proved |
 | C46 | 2026-12-15 | Follow-ups all actions, reason to CRM, back to January | Sales > Follow-ups | FAIL | Existing controls preserved; live CRM outcome write intentionally not performed under no BuildOps writes |
 | C47 | 2026-12-15 | Submitted CRM/Filing buttons; On hold current only/Not bidding | Sales > Submitted / On hold | PASS | Retained buttons and live-folder filter; empty On hold gives stated reason |
-| C48 | 2026-12-15 | Finance full Scorecard/Payment Mix/Cash/Savings/ARAP/PL/plan | Finance all original/restored pages | FAIL | All full pages and real cash/AR/PL/paymix reads pass; the requested dedicated Savings account card was not verified |
+| C48 | 2026-12-15 | Finance full Scorecard/Payment Mix/Cash/Savings/ARAP/PL/plan | Finance all original/restored pages | FAIL | Real Checking and Savings account subtypes/balances now load via QBO Account GET and display separately; AR/AP/PL/full pages retained. Historical detailed 2027 target and period assumptions still being reconciled, so aggregate Finance acceptance remains unverified. |
 | C49 | 2026-12-15 | Marketing seven pages, photos/count/site fixes/delay/Meta | Marketing | FAIL | All pages retained, Meta link and 52 missing trace mappings fixed; real end-to-end photo and all action acceptance incomplete |
 | C50 | 2026-12-15 | Tools native/unified; remove Proposal/Catalog/Quote Request | Tools | PASS | Eleven active routes; retired catalog preserved but hidden; native numeric gate 18/18 |
-| C51 | 2026-12-15 | Job QR typeahead, construction before service, no download approval | Tools > Job QR Codes | FAIL | Existing shared tool preserved and 517 real names refreshed; every requested picker/download interaction not verified |
+| C51 | 2026-12-15 | Job QR typeahead, construction before service, no download approval | Tools > Job QR Codes | PASS | Actual shared QR source/job names: name/number filtering, Construction before Service, both tool-decoded PNG sizes download without approval. Synthetic code stays in isolated own-folder memory; no redirects or public codes changed. |
 | C52 | 2026-12-15 | HR Uniforms and Tool accounts | Owner HR | PASS | Both routes render; team has Uniforms only |
 | C53 | 2026-12-15 | Bonus owner two tabs, no outer collapse, exceptions persist | Bonus | FAIL | Owner-only tabs/source render and own team request schema/aggregation tested; live owner exception save not exercised |
 | D1 | 2026-12-15 | Four team grants exactly 12/15 lock, Lucas Sales/Marketing extra | roles/teams/profiles and guards | PASS | All four exact top/sub/Today route walks; owner-only data refusals |

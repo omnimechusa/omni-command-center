@@ -59,8 +59,21 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
     const page=await open(width);
     for(const person of ['owner','lucas']){
      await seat(page,person);
-     for(const [tab,s] of [['service','quotes'],['construction','review'],['service','review'],['tools','dash'],['permits','permits']])await route(page,tab,s,person,width);
+     for(const [tab,s] of [['service','quotes'],['construction','review'],['service','review'],['tools','dash'],['permits','permits'],...(person==='owner'?[['finance','cash']]:[])])await route(page,tab,s,person,width);
+     if(person==='owner')await page.evaluate(async()=>{const source=await spJSON(board('finance/qbo/bank-accounts26.json'),'no-store');for(const [type,title] of [['Checking','Checking account'],['Savings','Savings account']]){const rows=CCBank26.accounts(source,type),card=[...view.querySelectorAll('.bank-accounts26 .card')].find(node=>node.querySelector('h3')?.textContent===title);if(!card||!rows.length)throw Error('Verified '+title+' missing');for(const row of rows)if(!card.textContent.includes(row.name)||!card.textContent.includes(money(row.amount,2)))throw Error('Bank source/display mismatch');}});
      await page.evaluate(async()=>{cur.tab='service';cur.sub.service='quotes';await render();const rows=CCMaint.docs(await boardRead18('maint/quotes.json'));if(BADGE.service_quotes!==rows.filter(CCMaint.awaitingApproval).length)throw Error('Quote count differs from actual approval evidence');const reference=view.querySelector('[data-list18="quote-reference26"]');if(reference&&reference.open)throw Error('Quote reference opens expanded');});
+     if(width===390)await page.evaluate(async()=>{
+      window.scrollTo(0,0);document.activeElement?.blur();const prior=render;let calls=0;
+      render=async()=>{calls++;return prior();};
+      try{
+       const key=cur.tab+'_'+sub();routeReads1204.set(key,new Set(['pull-proof26']));mem['pull-proof26']={t:1,v:{fixture:true}};
+       const touch=(type,x,y,target=document.body)=>{const event=new Event(type,{bubbles:true});Object.defineProperty(event,type==='touchstart'?'touches':'changedTouches',{value:[{clientX:x,clientY:y}]});target.dispatchEvent(event);};
+       touch('touchstart',30,130);touch('touchend',35,240);
+       for(let turn=0;turn<100&&refreshing1204;turn++)await new Promise(resolve=>setTimeout(resolve,20));
+       if(calls!==1||mem['pull-proof26']||refreshing1204||document.querySelector('#refresh').classList.contains('spin'))throw Error('Pull refresh failed');
+       touch('touchstart',30,130);touch('touchend',140,240);if(calls!==1)throw Error('Horizontal swipe refreshed');
+      }finally{render=prior;}
+     });
     }
     await page.close();
    }
