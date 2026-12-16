@@ -1,0 +1,3253 @@
+{
+  "at": "2026-12-16T01:57:09.810Z",
+  "kind": "Real synced company sources. Owner mail/calendar use verified tcm delegated GET export; owner To Do uses the actual Power Automate snapshot (PC proof registration lacks Tasks scope). Lucas personal rows and both browser account contexts are synthetic. Not installed-app MSAL sign-in.",
+  "counts": {
+    "PASS": 268,
+    "FAIL": 0,
+    "pageErrors": 0
+  },
+  "navigation": [
+    {
+      "person": "owner",
+      "width": 1440,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "work"
+        ],
+        [
+          "command",
+          "personal"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "admin"
+        ],
+        [
+          "command",
+          "incidents"
+        ],
+        [
+          "ideas",
+          "parking"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "spend"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "spend"
+        ],
+        [
+          "bonus",
+          "construction"
+        ],
+        [
+          "bonus",
+          "service"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "act"
+        ],
+        [
+          "finance",
+          "cash"
+        ],
+        [
+          "finance",
+          "ar"
+        ],
+        [
+          "finance",
+          "pl"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "finance",
+          "log"
+        ],
+        [
+          "finance",
+          "cf"
+        ],
+        [
+          "finance",
+          "ap"
+        ],
+        [
+          "finance",
+          "plan"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ],
+        [
+          "hr",
+          "tools"
+        ],
+        [
+          "admin",
+          "feeds"
+        ],
+        [
+          "admin",
+          "boards"
+        ]
+      ]
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "calendar"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "sales",
+          "jobs"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ]
+      ]
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "work"
+        ],
+        [
+          "command",
+          "personal"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "admin"
+        ],
+        [
+          "command",
+          "incidents"
+        ],
+        [
+          "ideas",
+          "parking"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "spend"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "spend"
+        ],
+        [
+          "bonus",
+          "construction"
+        ],
+        [
+          "bonus",
+          "service"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "act"
+        ],
+        [
+          "finance",
+          "cash"
+        ],
+        [
+          "finance",
+          "ar"
+        ],
+        [
+          "finance",
+          "pl"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "finance",
+          "log"
+        ],
+        [
+          "finance",
+          "cf"
+        ],
+        [
+          "finance",
+          "ap"
+        ],
+        [
+          "finance",
+          "plan"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ],
+        [
+          "hr",
+          "tools"
+        ],
+        [
+          "admin",
+          "feeds"
+        ],
+        [
+          "admin",
+          "boards"
+        ]
+      ]
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "calendar"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "sales",
+          "jobs"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/today",
+      "image": "r26-owner-1440-command-today.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/email",
+      "image": "r26-owner-1440-command-email.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/work",
+      "image": "r26-owner-1440-command-work.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/personal",
+      "image": "r26-owner-1440-command-personal.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/todo",
+      "image": "r26-owner-1440-command-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/admin",
+      "image": "r26-owner-1440-command-admin.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/incidents",
+      "image": "r26-owner-1440-command-incidents.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "ideas/parking",
+      "image": "r26-owner-1440-ideas-parking.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/act",
+      "image": "r26-owner-1440-construction-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/week",
+      "image": "r26-owner-1440-construction-week.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/todo",
+      "image": "r26-owner-1440-construction-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/kpis",
+      "image": "r26-owner-1440-construction-kpis.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/field",
+      "image": "r26-owner-1440-construction-field.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/visits",
+      "image": "r26-owner-1440-construction-visits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/checkins",
+      "image": "r26-owner-1440-construction-checkins.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/leadtime",
+      "image": "r26-owner-1440-construction-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/metrics",
+      "image": "r26-owner-1440-construction-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/timecards",
+      "image": "r26-owner-1440-construction-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/review",
+      "image": "r26-owner-1440-construction-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/spend",
+      "image": "r26-owner-1440-construction-spend.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/act",
+      "image": "r26-owner-1440-service-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/dispatch",
+      "image": "r26-owner-1440-service-dispatch.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/jobs",
+      "image": "r26-owner-1440-service-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/agreements",
+      "image": "r26-owner-1440-service-agreements.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/materials",
+      "image": "r26-owner-1440-service-materials.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/quotes",
+      "image": "r26-owner-1440-service-quotes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/callbacks",
+      "image": "r26-owner-1440-service-callbacks.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/reports",
+      "image": "r26-owner-1440-service-reports.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/maintenance",
+      "image": "r26-owner-1440-service-maintenance.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/leadtime",
+      "image": "r26-owner-1440-service-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/metrics",
+      "image": "r26-owner-1440-service-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/timecards",
+      "image": "r26-owner-1440-service-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/review",
+      "image": "r26-owner-1440-service-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/spend",
+      "image": "r26-owner-1440-service-spend.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/construction",
+      "image": "r26-owner-1440-bonus-construction.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/service",
+      "image": "r26-owner-1440-bonus-service.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/act",
+      "image": "r26-owner-1440-sales-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/due",
+      "image": "r26-owner-1440-sales-due.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/mightbid",
+      "image": "r26-owner-1440-sales-mightbid.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/followups",
+      "image": "r26-owner-1440-sales-followups.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/submitted",
+      "image": "r26-owner-1440-sales-submitted.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/hold",
+      "image": "r26-owner-1440-sales-hold.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/act",
+      "image": "r26-owner-1440-finance-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/cash",
+      "image": "r26-owner-1440-finance-cash.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/ar",
+      "image": "r26-owner-1440-finance-ar.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/pl",
+      "image": "r26-owner-1440-finance-pl.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/score",
+      "image": "r26-owner-1440-finance-score.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/paymix",
+      "image": "r26-owner-1440-finance-paymix.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/log",
+      "image": "r26-owner-1440-finance-log.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/cf",
+      "image": "r26-owner-1440-finance-cf.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/ap",
+      "image": "r26-owner-1440-finance-ap.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/plan",
+      "image": "r26-owner-1440-finance-plan.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/act",
+      "image": "r26-owner-1440-marketing-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/content",
+      "image": "r26-owner-1440-marketing-content.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/site",
+      "image": "r26-owner-1440-marketing-site.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/reviews",
+      "image": "r26-owner-1440-marketing-reviews.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/ideas",
+      "image": "r26-owner-1440-marketing-ideas.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/systems",
+      "image": "r26-owner-1440-marketing-systems.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/leads",
+      "image": "r26-owner-1440-marketing-leads.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/hpwh",
+      "image": "r26-owner-1440-tools-hpwh.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/pipe",
+      "image": "r26-owner-1440-tools-pipe.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/plumb",
+      "image": "r26-owner-1440-tools-plumb.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/duct",
+      "image": "r26-owner-1440-tools-duct.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/elec",
+      "image": "r26-owner-1440-tools-elec.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/credits",
+      "image": "r26-owner-1440-tools-credits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/codes",
+      "image": "r26-owner-1440-tools-codes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/rebates",
+      "image": "r26-owner-1440-tools-rebates.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/qr",
+      "image": "r26-owner-1440-tools-qr.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/loadcalc",
+      "image": "r26-owner-1440-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/permits",
+      "image": "r26-owner-1440-tools-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/permits",
+      "image": "r26-owner-1440-permits-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/insp",
+      "image": "r26-owner-1440-permits-insp.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/review",
+      "image": "r26-owner-1440-permits-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/portals",
+      "image": "r26-owner-1440-permits-portals.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "hr/uniforms",
+      "image": "r26-owner-1440-hr-uniforms.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "hr/tools",
+      "image": "r26-owner-1440-hr-tools.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "admin/feeds",
+      "image": "r26-owner-1440-admin-feeds.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "admin/boards",
+      "image": "r26-owner-1440-admin-boards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/today",
+      "image": "r26-lucas-1440-command-today.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/email",
+      "image": "r26-lucas-1440-command-email.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/todo",
+      "image": "r26-lucas-1440-command-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/calendar",
+      "image": "r26-lucas-1440-command-calendar.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/act",
+      "image": "r26-lucas-1440-construction-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/week",
+      "image": "r26-lucas-1440-construction-week.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/todo",
+      "image": "r26-lucas-1440-construction-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/kpis",
+      "image": "r26-lucas-1440-construction-kpis.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/field",
+      "image": "r26-lucas-1440-construction-field.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/visits",
+      "image": "r26-lucas-1440-construction-visits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/checkins",
+      "image": "r26-lucas-1440-construction-checkins.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/leadtime",
+      "image": "r26-lucas-1440-construction-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/metrics",
+      "image": "r26-lucas-1440-construction-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/timecards",
+      "image": "r26-lucas-1440-construction-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/act",
+      "image": "r26-lucas-1440-service-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/dispatch",
+      "image": "r26-lucas-1440-service-dispatch.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/jobs",
+      "image": "r26-lucas-1440-service-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/agreements",
+      "image": "r26-lucas-1440-service-agreements.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/materials",
+      "image": "r26-lucas-1440-service-materials.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/quotes",
+      "image": "r26-lucas-1440-service-quotes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/callbacks",
+      "image": "r26-lucas-1440-service-callbacks.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/metrics",
+      "image": "r26-lucas-1440-service-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/timecards",
+      "image": "r26-lucas-1440-service-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/leadtime",
+      "image": "r26-lucas-1440-service-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/act",
+      "image": "r26-lucas-1440-sales-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/due",
+      "image": "r26-lucas-1440-sales-due.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/mightbid",
+      "image": "r26-lucas-1440-sales-mightbid.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/followups",
+      "image": "r26-lucas-1440-sales-followups.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/submitted",
+      "image": "r26-lucas-1440-sales-submitted.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/hold",
+      "image": "r26-lucas-1440-sales-hold.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/jobs",
+      "image": "r26-lucas-1440-sales-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "finance/score",
+      "image": "r26-lucas-1440-finance-score.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "finance/paymix",
+      "image": "r26-lucas-1440-finance-paymix.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/act",
+      "image": "r26-lucas-1440-marketing-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/content",
+      "image": "r26-lucas-1440-marketing-content.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/site",
+      "image": "r26-lucas-1440-marketing-site.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/reviews",
+      "image": "r26-lucas-1440-marketing-reviews.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/ideas",
+      "image": "r26-lucas-1440-marketing-ideas.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/systems",
+      "image": "r26-lucas-1440-marketing-systems.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/leads",
+      "image": "r26-lucas-1440-marketing-leads.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/hpwh",
+      "image": "r26-lucas-1440-tools-hpwh.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/pipe",
+      "image": "r26-lucas-1440-tools-pipe.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/plumb",
+      "image": "r26-lucas-1440-tools-plumb.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/duct",
+      "image": "r26-lucas-1440-tools-duct.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/elec",
+      "image": "r26-lucas-1440-tools-elec.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/credits",
+      "image": "r26-lucas-1440-tools-credits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/codes",
+      "image": "r26-lucas-1440-tools-codes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/rebates",
+      "image": "r26-lucas-1440-tools-rebates.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/qr",
+      "image": "r26-lucas-1440-tools-qr.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/loadcalc",
+      "image": "r26-lucas-1440-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/permits",
+      "image": "r26-lucas-1440-tools-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/permits",
+      "image": "r26-lucas-1440-permits-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/insp",
+      "image": "r26-lucas-1440-permits-insp.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/review",
+      "image": "r26-lucas-1440-permits-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/portals",
+      "image": "r26-lucas-1440-permits-portals.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "hr/uniforms",
+      "image": "r26-lucas-1440-hr-uniforms.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/today",
+      "image": "r26-owner-390-command-today.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/email",
+      "image": "r26-owner-390-command-email.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/work",
+      "image": "r26-owner-390-command-work.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/personal",
+      "image": "r26-owner-390-command-personal.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/todo",
+      "image": "r26-owner-390-command-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/admin",
+      "image": "r26-owner-390-command-admin.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/incidents",
+      "image": "r26-owner-390-command-incidents.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "ideas/parking",
+      "image": "r26-owner-390-ideas-parking.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/act",
+      "image": "r26-owner-390-construction-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/week",
+      "image": "r26-owner-390-construction-week.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/todo",
+      "image": "r26-owner-390-construction-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/kpis",
+      "image": "r26-owner-390-construction-kpis.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/field",
+      "image": "r26-owner-390-construction-field.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/visits",
+      "image": "r26-owner-390-construction-visits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/checkins",
+      "image": "r26-owner-390-construction-checkins.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/leadtime",
+      "image": "r26-owner-390-construction-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/metrics",
+      "image": "r26-owner-390-construction-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/timecards",
+      "image": "r26-owner-390-construction-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/review",
+      "image": "r26-owner-390-construction-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/spend",
+      "image": "r26-owner-390-construction-spend.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/act",
+      "image": "r26-owner-390-service-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/dispatch",
+      "image": "r26-owner-390-service-dispatch.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/jobs",
+      "image": "r26-owner-390-service-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/agreements",
+      "image": "r26-owner-390-service-agreements.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/materials",
+      "image": "r26-owner-390-service-materials.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/quotes",
+      "image": "r26-owner-390-service-quotes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/callbacks",
+      "image": "r26-owner-390-service-callbacks.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/reports",
+      "image": "r26-owner-390-service-reports.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/maintenance",
+      "image": "r26-owner-390-service-maintenance.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/leadtime",
+      "image": "r26-owner-390-service-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/metrics",
+      "image": "r26-owner-390-service-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/timecards",
+      "image": "r26-owner-390-service-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/review",
+      "image": "r26-owner-390-service-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/spend",
+      "image": "r26-owner-390-service-spend.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/construction",
+      "image": "r26-owner-390-bonus-construction.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/service",
+      "image": "r26-owner-390-bonus-service.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/act",
+      "image": "r26-owner-390-sales-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/due",
+      "image": "r26-owner-390-sales-due.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/mightbid",
+      "image": "r26-owner-390-sales-mightbid.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/followups",
+      "image": "r26-owner-390-sales-followups.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/submitted",
+      "image": "r26-owner-390-sales-submitted.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/hold",
+      "image": "r26-owner-390-sales-hold.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/act",
+      "image": "r26-owner-390-finance-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/cash",
+      "image": "r26-owner-390-finance-cash.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/ar",
+      "image": "r26-owner-390-finance-ar.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/pl",
+      "image": "r26-owner-390-finance-pl.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/score",
+      "image": "r26-owner-390-finance-score.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/paymix",
+      "image": "r26-owner-390-finance-paymix.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/log",
+      "image": "r26-owner-390-finance-log.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/cf",
+      "image": "r26-owner-390-finance-cf.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/ap",
+      "image": "r26-owner-390-finance-ap.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/plan",
+      "image": "r26-owner-390-finance-plan.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/act",
+      "image": "r26-owner-390-marketing-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/content",
+      "image": "r26-owner-390-marketing-content.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/site",
+      "image": "r26-owner-390-marketing-site.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/reviews",
+      "image": "r26-owner-390-marketing-reviews.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/ideas",
+      "image": "r26-owner-390-marketing-ideas.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/systems",
+      "image": "r26-owner-390-marketing-systems.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/leads",
+      "image": "r26-owner-390-marketing-leads.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/hpwh",
+      "image": "r26-owner-390-tools-hpwh.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/pipe",
+      "image": "r26-owner-390-tools-pipe.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/plumb",
+      "image": "r26-owner-390-tools-plumb.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/duct",
+      "image": "r26-owner-390-tools-duct.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/elec",
+      "image": "r26-owner-390-tools-elec.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/credits",
+      "image": "r26-owner-390-tools-credits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/codes",
+      "image": "r26-owner-390-tools-codes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/rebates",
+      "image": "r26-owner-390-tools-rebates.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/qr",
+      "image": "r26-owner-390-tools-qr.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/loadcalc",
+      "image": "r26-owner-390-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/permits",
+      "image": "r26-owner-390-tools-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/permits",
+      "image": "r26-owner-390-permits-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/insp",
+      "image": "r26-owner-390-permits-insp.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/review",
+      "image": "r26-owner-390-permits-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/portals",
+      "image": "r26-owner-390-permits-portals.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "hr/uniforms",
+      "image": "r26-owner-390-hr-uniforms.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "hr/tools",
+      "image": "r26-owner-390-hr-tools.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "admin/feeds",
+      "image": "r26-owner-390-admin-feeds.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "admin/boards",
+      "image": "r26-owner-390-admin-boards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/today",
+      "image": "r26-lucas-390-command-today.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/email",
+      "image": "r26-lucas-390-command-email.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/todo",
+      "image": "r26-lucas-390-command-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/calendar",
+      "image": "r26-lucas-390-command-calendar.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/act",
+      "image": "r26-lucas-390-construction-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/week",
+      "image": "r26-lucas-390-construction-week.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/todo",
+      "image": "r26-lucas-390-construction-todo.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/kpis",
+      "image": "r26-lucas-390-construction-kpis.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/field",
+      "image": "r26-lucas-390-construction-field.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/visits",
+      "image": "r26-lucas-390-construction-visits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/checkins",
+      "image": "r26-lucas-390-construction-checkins.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/leadtime",
+      "image": "r26-lucas-390-construction-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/metrics",
+      "image": "r26-lucas-390-construction-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/timecards",
+      "image": "r26-lucas-390-construction-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/act",
+      "image": "r26-lucas-390-service-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/dispatch",
+      "image": "r26-lucas-390-service-dispatch.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/jobs",
+      "image": "r26-lucas-390-service-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/agreements",
+      "image": "r26-lucas-390-service-agreements.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/materials",
+      "image": "r26-lucas-390-service-materials.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/quotes",
+      "image": "r26-lucas-390-service-quotes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/callbacks",
+      "image": "r26-lucas-390-service-callbacks.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/metrics",
+      "image": "r26-lucas-390-service-metrics.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/timecards",
+      "image": "r26-lucas-390-service-timecards.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/leadtime",
+      "image": "r26-lucas-390-service-leadtime.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/act",
+      "image": "r26-lucas-390-sales-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/due",
+      "image": "r26-lucas-390-sales-due.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/mightbid",
+      "image": "r26-lucas-390-sales-mightbid.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/followups",
+      "image": "r26-lucas-390-sales-followups.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/submitted",
+      "image": "r26-lucas-390-sales-submitted.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/hold",
+      "image": "r26-lucas-390-sales-hold.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/jobs",
+      "image": "r26-lucas-390-sales-jobs.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "finance/score",
+      "image": "r26-lucas-390-finance-score.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "finance/paymix",
+      "image": "r26-lucas-390-finance-paymix.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/act",
+      "image": "r26-lucas-390-marketing-act.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/content",
+      "image": "r26-lucas-390-marketing-content.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/site",
+      "image": "r26-lucas-390-marketing-site.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/reviews",
+      "image": "r26-lucas-390-marketing-reviews.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/ideas",
+      "image": "r26-lucas-390-marketing-ideas.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/systems",
+      "image": "r26-lucas-390-marketing-systems.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/leads",
+      "image": "r26-lucas-390-marketing-leads.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/hpwh",
+      "image": "r26-lucas-390-tools-hpwh.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/pipe",
+      "image": "r26-lucas-390-tools-pipe.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/plumb",
+      "image": "r26-lucas-390-tools-plumb.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/duct",
+      "image": "r26-lucas-390-tools-duct.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/elec",
+      "image": "r26-lucas-390-tools-elec.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/credits",
+      "image": "r26-lucas-390-tools-credits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/codes",
+      "image": "r26-lucas-390-tools-codes.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/rebates",
+      "image": "r26-lucas-390-tools-rebates.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/qr",
+      "image": "r26-lucas-390-tools-qr.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/loadcalc",
+      "image": "r26-lucas-390-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/permits",
+      "image": "r26-lucas-390-tools-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/permits",
+      "image": "r26-lucas-390-permits-permits.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/insp",
+      "image": "r26-lucas-390-permits-insp.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/review",
+      "image": "r26-lucas-390-permits-review.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/portals",
+      "image": "r26-lucas-390-permits-portals.png",
+      "status": "PASS",
+      "fail": []
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "hr/uniforms",
+      "image": "r26-lucas-390-hr-uniforms.png",
+      "status": "PASS",
+      "fail": []
+    }
+  ]
+}

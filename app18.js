@@ -93,7 +93,7 @@ W.service_reports=()=>{wire18.service_reports?.();wire18.service_maintenance?.()
 async function metricSections18(){const doc=new DOMParser().parseFromString(await safe18('construction_kpis'),'text/html'),parts={construction:'',service:'',bonus:''};let kind='construction';for(const n of [...doc.body.childNodes]){if(n.nodeName==='H2'){if(/^Service/.test(n.textContent))kind='service';else if(/Quarterly review/.test(n.textContent))kind='bonus';}parts[kind]+=n.outerHTML||esc(n.textContent);}return parts;}
 V.construction_kpis=async()=>{const p=await metricSections18();return p.construction+await safe18('construction_jobs')+fold18('sales-job-status18','Proposal / job records',await safe18('sales_jobs'));};
 W.construction_kpis=()=>wire18.construction_jobs?.();
-V.service_jobs=async()=>{const m=await maint18(),p=await metricSections18(),jobs=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/service-jobs.json')).map(j=>({...j,department:j.departments?.[0]?.name||'Service'}))).filter(j=>!/complete|closed|cancel/i.test(j.status||'')&&!j.serviceAgreementId&&!/maintenance|membership/i.test(j.jobTypeName||'')),active=m.trips.filter(t=>t.inThisQ&&['late','unscheduled','scheduled'].includes(t.lane));return split18(p.service+fold18('service-active18','Service jobs · repairs & diagnostics ('+jobs.length+')',jobs.map(j=>`<article class="card"><div class="t">${esc(j.customIdentifier||j.id)} · ${esc(j.jobName||j.issueDescription||j.customerPropertyName||'')}</div>${['status','customerName','customerPropertyName','jobTypeName','issueDescription'].map(k=>fact18(k,j[k])).join('')}<button class="btn" data-x="jobReports18" data-id="${esc(j.id)}">Job / visit reports</button></article>`).join(''))+await safe18('service_jobs'),
+V.service_jobs=async()=>{const m=await maint18(),p=CCProfiles.owner()?await metricSections18():{service:''},jobs=CCProfiles.filter(CCMaint.docs(await boardRead18('maint/service-jobs.json')).map(j=>({...j,department:j.departments?.[0]?.name||'Service'}))).filter(j=>!/complete|closed|cancel/i.test(j.status||'')&&!j.serviceAgreementId&&!/maintenance|membership/i.test(j.jobTypeName||'')),active=m.trips.filter(t=>t.inThisQ&&['late','unscheduled','scheduled'].includes(t.lane));return split18(p.service+fold18('service-active18','Service jobs · repairs & diagnostics ('+jobs.length+')',jobs.map(j=>`<article class="card"><div class="t">${esc(j.customIdentifier||j.id)} · ${esc(j.jobName||j.issueDescription||j.customerPropertyName||'')}</div>${['status','customerName','customerPropertyName','jobTypeName','issueDescription'].map(k=>fact18(k,j[k])).join('')}<button class="btn" data-x="jobReports18" data-id="${esc(j.id)}">Job / visit reports</button>${!CCProfiles.owner()?`<button class="btn" data-x="requestException26" data-job="${esc(j.customIdentifier||j.id)}">Request exception</button>`:''}</article>`).join(''))+await safe18('service_jobs'),
  '<h2>Maintenance trips this quarter</h2>'+['late','unscheduled','scheduled'].map(l=>fold18('trips-'+l,l.charAt(0).toUpperCase()+l.slice(1)+' ('+active.filter(t=>t.lane===l).length+')',active.filter(t=>t.lane===l).map(trip18).join(''))).join('')+fold18('trips-skipped','Skipped ('+m.trips.filter(t=>t.lane==='skipped').length+')',m.trips.filter(t=>t.lane==='skipped').map(trip18).join('')));};
 W.service_jobs=wire18.service_jobs;
 V.bonus_review=async()=>{const p=await metricSections18();return '<p>Pick <b>Service</b> in the list switch to see the service techs.</p>'+await safe18('bonus_review')+p.bonus+await wrap18(/TEAM SCORE|HOW WE.RE SCORED/);};
@@ -120,7 +120,11 @@ async function groupedLead18(dept){
  const nodes=[...doc.querySelectorAll('tr[id]')].filter(n=>!n.id.startsWith('olt-today-'));
  if(!nodes.length)return fold18('lead-'+dept,'Lead times by job',all);
  const summaryDoc=doc.cloneNode(true);summaryDoc.querySelectorAll('tr[id]').forEach(n=>n.remove());
- return fold18('lead-controls-'+dept,'Lead-time controls and source status',summaryDoc.body.innerHTML)+[...groups].map(([job,items])=>{
+ // Item rows belong to their job below. Do not leave empty source tables and
+ // orphaned job headings ahead of the real, actionable groups.
+ summaryDoc.querySelectorAll('tr.olt-group').forEach(n=>n.remove());
+ for(const table of summaryDoc.querySelectorAll('table'))if(!table.querySelector('tbody tr')){const wrapper=table.closest('.olt-scroll')||table,heading=wrapper.previousElementSibling;if(heading?.matches('h2,h3'))heading.remove();wrapper.remove();}
+ return fold18('lead-controls-'+dept,'Lead Times filters',summaryDoc.body.innerHTML)+[...groups].map(([job,items])=>{
   const issues=leadTimes.alertsFor(items,alerts),worst=issues.some(a=>a.severity==='red')?'Late':issues.length?'Needs attention':'On track',dates=items.map(x=>x.eta||x.neededBy).filter(Boolean).sort();
   const body=items.map(r=>{const row=nodes.find(n=>n.querySelector('[data-id]')?.dataset.id===r.id);return row?'<div class="olt-scroll"><table>'+row.outerHTML+'</table></div>':`<article class="card"><div class="t">${esc(r.item)}</div>${Object.entries(r).map(([k,v])=>fact18(k,v)).join('')}</article>`;});
   const settled=items.map((r,i)=>({r,h:body[i]})).filter(x=>/delivered|closed|cancel|settled/i.test(x.r.status||x.r.stage||''));
@@ -336,7 +340,7 @@ render=async function(){
  // Tom 12/15 (Lucas bug): a sub saved from an older layout (e.g. Construction > Review) must not
  // redirect the whole tab away. Drop a saved sub that is no longer on this tab before redirecting.
  const want18=cur.tab,saved18=cur.sub[want18];
- if(CCProfiles.profile&&!CCProfiles.owner()&&saved18&&TABS[want18]&&!(subsOf(want18)||[]).some(([k])=>k===saved18))delete cur.sub[want18];
+ if(CCProfiles.profile&&saved18&&TABS[want18]&&!(subsOf(want18)||[]).some(([k])=>k===saved18))delete cur.sub[want18];
  const [tab,key]=home18(cur.tab,cur.sub[cur.tab]||'');cur.tab=tab;if(key)cur.sub[tab]=key;
  if(!CCProfiles.profile)return renderBase18();
  if(!CCProfiles.allowedTab(tab,key||undefined)&&tab!==want18&&CCProfiles.allowedTab(want18)&&subsOf(want18)?.length){cur.tab=want18;cur.sub[want18]=subsOf(want18)[0][0];return render();}
@@ -403,7 +407,7 @@ X.createBoard18=async()=>{
  sheet('<h2>'+esc(name)+' board</h2><p>'+esc(location.origin+location.pathname)+'</p><textarea id="setup-prompt18" rows="16">'+esc(prompt)+'</textarea><button class="btn" data-x="copySetup18">Copy setup prompt</button>');
 };
 X.copySetup18=async()=>{await navigator.clipboard.writeText(document.getElementById('setup-prompt18').value);toast('Copied.');};
-// Enforce drafts-only even for a legacy view using fetch directly.
+// Block background/legacy sends; only a foreground one-use lease can authorize Send.
 const network18=window.fetch.bind(window);
 window.fetch=async(input,options={})=>{const url=String(typeof input==='string'?input:input.url);if(url.startsWith(GRAPH)||/public-api.*buildops|quickbooks\.api/i.test(url)){const path=url.startsWith(GRAPH)?url.slice(GRAPH.length):url;CCProfiles.assertRead(path,options);}return network18(input,options);};
 window.CC.contentPhoto=async(id,size)=>{
@@ -435,7 +439,7 @@ V.finance_act=async()=>await financeNeeds18()+fold18('finance-source-history18',
 const todoView21=V.construction_todo;
 V.construction_todo=async()=>{const stamp=await wrapStamp1204().catch(()=>null);return (stamp?.lastModifiedDateTime?report1204(stamp.lastModifiedDateTime,'SharePoint wrap-up'):'')+await todoView21();};
 const originalRow18=row6;
-const jobRows18=jobs=>'<div class="job-list18">'+jobs.map(j=>`<article class="card"><div class="row"><div class="t">#${esc(j.key)} · ${esc(j.name)}</div><span class="pill">${esc(j.status)}</span></div>${fact18('Customer',j.customer)}${fact18('Crew',j.crew)}${fact18('Hours / budget',[j.hrs,j.hrsB].filter(x=>x!=null).join(' / '))}${fact18('Cost / budget',[j.cost,j.costB].filter(x=>x!=null).map(x=>money(x)).join(' / '))}${fact18('Target',j.target)}${fact18('Last report',j.lastReport)}${fact18('Flags',(j.flags||[]).join(' · '))}<button class="btn" data-x="kpiPick6" data-k="${esc(j.key)}">Job KPI report</button></article>`).join('')+'</div>';
+const jobRows18=jobs=>'<div class="job-list18">'+jobs.map(j=>`<article class="card"><div class="row"><div class="t">#${esc(j.key)} · ${esc(j.name)}</div><span class="pill">${esc(j.status)}</span></div>${fact18('Customer',j.customer)}${fact18('Crew',j.crew)}${fact18('Hours / budget',[j.hrs,j.hrsB].filter(x=>x!=null).join(' / '))}${fact18('Cost / budget',[j.cost,j.costB].filter(x=>x!=null).map(x=>money(x)).join(' / '))}${fact18('Target',j.target)}${fact18('Last report',j.lastReport)}${fact18('Flags',(j.flags||[]).join(' · '))}<button class="btn" data-x="kpiPick6" data-k="${esc(j.key)}">Job KPI report</button>${!CCProfiles.owner()?`<button class="btn" data-x="requestException26" data-job="${esc(j.key)}">Request exception</button>`:''}</article>`).join('')+'</div>';
 V.construction_kpis=async()=>{const p=await metricSections18(),{jobs}=await cJobs();return p.construction+fold18('construction-job-list18','Jobs ('+jobs.length+')',jobRows18(jobs))+fold18('selected-job-report18','Selected job KPI report',await safe18('construction_jobs'))+fold18('sales-job-status18','Proposal / job records',await safe18('sales_jobs'))+source1204('https://claude.ai/artifact/UREWSNqroZwEJbZ3bQengX','Open full page');};
 const pickJob18=X.kpiPick6;
 X.kpiPick6=d=>{const report=view.querySelector('[data-list18="selected-job-report18"]');if(report)report.open=true;return pickJob18(d);};

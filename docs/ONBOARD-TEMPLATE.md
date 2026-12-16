@@ -16,3 +16,5 @@ In my queue runner, accept a projectId only if it belongs to my own accessible C
 5. If my organization's plugin list offers the Omni plugin, install it through Claude Settings > Connectors/plugins. If it is not listed, continue with Microsoft 365 and name the missing plugin to Tom.
 
 6. Open {{url}}, sign in as {{email}}, and install the same PWA: desktop browser install button; iPhone Safari > Share > Add to Home Screen. Tell me setup is complete, list the two task names, and give me the link. My profile selects the tabs automatically.
+
+Bonus is not part of your board. Skip it and do not mention it.

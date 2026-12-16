@@ -82,7 +82,7 @@
   const tasks=((await L.tasks(list.id)).value||[]).filter(CCCommand24.open),now=todayYMD(),urgent=tasks.filter(t=>CCCommand24.due(t,now));
   BADGE.command_todo=urgent.length;
   const one=t=>{const due=t.dueDateTime?.dateTime?.slice(0,10)||'';return `<article class="card todo${due&&due<now?' bad':''}"><button class="check" aria-label="Done" onclick="OMNI.done(this,'${esc(list.id)}','${esc(t.id)}')"></button><div class="grow"><div class="t">${esc(t.title)}</div><div class="acts"><input type="date" data-td="${esc(t.id)}" value="${esc(due)}"><button class="btn" data-x="tdate" data-list="${esc(list.id)}" data-id="${esc(t.id)}">Set date</button><button class="btn" data-x="tpush" data-list="${esc(list.id)}" data-id="${esc(t.id)}" data-n="1">+1 day</button><button class="btn" data-x="tpush" data-list="${esc(list.id)}" data-id="${esc(t.id)}" data-n="7">+1 week</button></div></div></article>`;};
-  return '<label>Your list <select id="team-todo-list24">'+lists.map(l=>'<option value="'+esc(l.id)+'"'+(l.id===list.id?' selected':'')+'>'+esc(l.displayName)+'</option>').join('')+'</select></label><div class="card addrow"><input id="newTask" placeholder="Add a task"><input id="newDue" type="date" value="'+noWeekend(now)+'"><button class="btn pri" data-x="tadd" data-list="'+esc(list.id)+'">Add</button></div><details class="r24-list"><summary>Due today / late ('+urgent.length+')</summary>'+urgent.map(one).join('')+'</details><details class="r24-list"><summary>Upcoming</summary>'+tasks.filter(t=>!urgent.includes(t)).map(one).join('')+'</details>';
+  return '<label>Your list <select id="team-todo-list24">'+lists.map(l=>'<option value="'+esc(l.id)+'"'+(l.id===list.id?' selected':'')+'>'+esc(l.displayName)+'</option>').join('')+'</select></label><div class="card addrow"><input id="newTask" placeholder="Add a task"><input id="newDue" type="date" value="'+noWeekend(now)+'"><button class="btn pri" data-x="tadd" data-list="'+esc(list.id)+'">Add</button></div><details class="r24-list" open><summary>Due today / late ('+urgent.length+')</summary>'+urgent.map(one).join('')+'</details><details class="r24-list" open><summary>Upcoming</summary>'+tasks.filter(t=>!urgent.includes(t)).map(one).join('')+'</details>';
  };
  document.addEventListener('change',e=>{if(e.target.id==='team-todo-list24')OMNI.pickList('todoList',e.target.value).catch(error=>sheet(err(error)));});
  const ownWork=V.command_work,oldDraft=X.rqdraft,oldRefresh=X.refreshChats;
@@ -104,7 +104,7 @@
   if(!team())return;
   TABS.command=[['today','Today'],['email','Email'],['todo','To Do'],['calendar','Calendar']];
   for(const area of ['construction','service']){
-   TABS[area]=TABS[area].filter(([k])=>k!=='review');
+   TABS[area]=TABS[area].filter(([k])=>!['review','reports','reports18'].includes(k));
    if(!TABS[area].some(([k])=>k==='leadtime'))TABS[area].push(['leadtime','Lead Times']);
   }
  };
@@ -113,6 +113,6 @@
  const oldSeat24=refreshSeat;refreshSeat=async function(){if(!team())return oldSeat24();SEAT={primary:CCProfiles.email};const chip=document.getElementById('seatbadge');if(chip){chip.textContent=CCProfiles.email;chip.onclick=null;}return SEAT;};
  const changed=window.CCProfileChanged;
  window.CCProfileChanged=()=>{ready.clear();changed?.();};
- const renderTeam24=render;render=async function(){await renderTeam24();if(team()){sourceTop18.replaceChildren();view.querySelectorAll('.cc-route-asof,.cc-route-source,.cc-source-status,.account-source22,.feed-schedule21').forEach(n=>n.remove());for(const d of view.querySelectorAll('details.list18'))d.open=store.get('fold24.'+(d.dataset.list18||''),false);}};
+ const renderTeam24=render;render=async function(){await renderTeam24();if(team()){sourceTop18.replaceChildren();view.querySelectorAll('.cc-route-asof,.cc-route-source,.cc-source-status,.account-source22,.feed-schedule21').forEach(n=>n.remove());for(const d of view.querySelectorAll('details.list18'))d.open=store.get('fold24.'+(d.dataset.list18||''),!CCLayout21.secondary(d.dataset.list18||''));}};
  CCTeamConfigure24();paintNav();
 })();

@@ -244,6 +244,24 @@ def run(force=False):
             with open_graph(dry_run=True, job='R24 reports/ideas GET importer') as graph:
                 state['reports'] = import_reports(graph)
                 state['parking'] = parking(graph)
+                try:
+                    try:
+                        from reply_input26 import run as collect_reply_input26
+                    except ModuleNotFoundError:
+                        from pc26.reply_input26 import run as collect_reply_input26
+                    state['replyInput26'] = collect_reply_input26(graph, CO)
+                except Exception as error:
+                    state['replyInput26'] = {'ok': False, 'error': type(error).__name__}
+
+                try:
+                    try:
+                        from mailstats26 import run as collect_mailstats26
+                    except ModuleNotFoundError:
+                        from pc26.mailstats26 import run as collect_mailstats26
+                    state['mailStats26'] = collect_mailstats26(graph, CO)
+                except Exception as error:
+                    state['mailStats26'] = {'ok': False, 'error': type(error).__name__}
+
             state['reportsAt'], state['reportsOk'] = stamp(), True
             state.pop('error',None)
         except Exception as error:
@@ -264,6 +282,27 @@ def run(force=False):
         write(queue_path, latest)
     state['desk'] = {'active': observed.get('active', False), 'released': len(updates), 'reason': observed.get('reason', '')}
     state['teamWrap'] = team_wrap_projection()
+    # R26: existing PC cadence; no new task, sends or deletes.
+    if force or (at - datetime.fromisoformat(state.get('problemFilingAt', '2000-01-01T00:00:00+00:00'))).total_seconds() >= 1800:
+        try:
+            from problem_filing26 import run as file_problem_notices26
+            state['problemFiling'] = file_problem_notices26(apply=True)
+            state['problemFilingOk'] = True
+        except Exception as error:
+            state['problemFilingOk'] = False
+            state['problemFilingError'] = type(error).__name__
+        state['problemFilingAt'] = stamp()
+    try:
+        from exception_requests26 import run as aggregate_exception_requests26
+    except ModuleNotFoundError:
+        from pc26.exception_requests26 import run as aggregate_exception_requests26
+    state['exceptionRequests26'] = aggregate_exception_requests26(CO)
+    try:
+        try:from photo_trace26 import run as index_content_photos26
+        except ModuleNotFoundError:from pc26.photo_trace26 import run as index_content_photos26
+        state['photoTrace26'] = index_content_photos26(CO)
+    except Exception as error:
+        state['photoTrace26'] = {'ok':False,'error':type(error).__name__}
     state['checkedAt'] = stamp()
     state['ok'] = bool(state.get('reportsOk')) and state.get('chatExit', 0) == 0
     write(state_path, state)

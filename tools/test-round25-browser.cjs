@@ -1,5 +1,5 @@
 // R25: live synced shared data, synthetic personal Graph data; no team-token claim.
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-25';process.env.CC_LIVE_SYNC='1';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-25';process.env.CC_LIVE_SYNC='1';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const errors=[],results=[],navigation=[],inventory=[],writes=[],folders=new Set(),personal=new Map();

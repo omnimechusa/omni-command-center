@@ -10,12 +10,12 @@ window.CCExceptionDecision21=async(id,status)=>{
  await rpcOp('write',{path:'boards/cc/exception-decisions/'+id+'.json',content:JSON.stringify({id,status,decided_at:new Date().toISOString(),decided_by:CCProfiles.email})});
 };
 window.CCRequestException21=async detail=>{
- if(!CCProfiles.owner())throw Error('Bonus is owner-only');
+ if(!CCProfiles.owner()&&!CCProfiles.allowedTab(String(detail.area||'Construction').toLowerCase()))throw Error('This operating area is not on your board');
  const note=prompt('Note for Tom (optional):','');if(note===null)return;
  const id=crypto.randomUUID(),person=CCProfiles.profile?.dataRoot;
  if(!person&&!CCProfiles.owner())throw Error('Own board identity is not configured');
  const path='boards/'+(person||'cc')+'/exception-requests/'+id+'.json';
- const record={id,job:String(detail.job),employee:detail.emp||'*',phase:detail.phase||'',review_area:detail.area||'Construction',requested_by:CCProfiles.email,requested_at:new Date().toISOString(),note,status:'pending'};
+ const record={id,job:String(detail.job),employee:detail.emp||'*',phase:detail.phase||'',review_area:detail.area||'Construction',requested_by:CCProfiles.email,requested_at:new Date().toISOString(),note:note.slice(0,4000),status:'pending'};
  await rpcOp('write',{path,content:JSON.stringify(record)});
  toast('Exception requested. Tom will review it in Bonus.');
 };
@@ -116,7 +116,7 @@ paintNav=function(){
   }
 };
 const catalog21=syncToolCatalog;
-function catalogFinal21(rows){const result=CCLayout21.visibleTools(rows);if(!result.some(t=>t.id==='loadcalc'))result.push({id:'loadcalc',name:'Omni Design Load',page:'boards/loadcalc/index.html',what:'Native room-by-room engineering review. HeatWise remains for legacy parity.'});return result.map(t=>t.id==='rebates'?{...t,page:'boards/rebates/index.html'}:t);}
+function catalogFinal21(rows){const result=CCLayout21.visibleTools(rows);if(!result.some(t=>t.id==='loadcalc'))result.push({id:'loadcalc',name:'Omni Design Load',page:'boards/loadcalc/index.html',what:'Native room-by-room engineering review; replaces the legacy HeatWise launcher.'});return result.map(t=>t.id==='rebates'?{...t,page:'boards/rebates/index.html'}:t);}
 toolCatalog=catalogFinal21(toolCatalog);
 syncToolCatalog=async()=>{await catalog21();toolCatalog=catalogFinal21(toolCatalog);};
 DYN.tools=()=>CCLayout21.visibleTools(toolCatalog).map(t=>[t.id,t.name]);

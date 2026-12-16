@@ -1,0 +1,23 @@
+{
+  "npmTest": "PASS",
+  "windows": true,
+  "routeCaptures": {
+    "pass": 268,
+    "fail": 0,
+    "pageErrors": 0
+  },
+  "fourTeamRouteWalks": "PASS; personal Graph rows synthetic",
+  "sidebarLayouts": 36,
+  "nativeNumericCases": 18,
+  "installedPwaUpdate": "PASS v59 to v60; isolated temporary Edge PWA, no Microsoft sign-in",
+  "foregroundSendMocks": "3 PASS; zero real mail sends",
+  "jobsiteUnitMethods": 44,
+  "jobsitePhase2": {
+    "PASS": 18,
+    "FAIL": 2,
+    "BLOCKED": 9
+  },
+  "realInstalledMicrosoftAcceptance": "NOT PERFORMED",
+  "writesForbiddenByUser": "No real sends, BuildOps or QuickBooks writes; no public job pages or changed redirects",
+  "extraProof": "Stored real owner suggested reply and signature, Ideas project picker; four additional private shots"
+}

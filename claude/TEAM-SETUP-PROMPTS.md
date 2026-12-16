@@ -10,7 +10,7 @@ Connect my own Microsoft 365 account and select my own existing To Do list (use 
 
 My Microsoft token reads my own mailbox, To Do and calendar. The app creates Claude outputs/boards/lucas/ on first personal write; no Claude writer or scheduled Claude run is needed. My Work tab says plainly when no per-person chat exporter is connected. Do not scan or rewrite shared BuildOps, Bid Board, permits, Finance, tools or job data.
 
-Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Lucas also has Sales and Marketing. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review or exception actions are visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
+Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Lucas also has Sales and Marketing. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review is visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
 
 Finish with my app link, the checks actually performed and any setup Tom still needs to resolve. No internal trigger IDs, Codex installation or copied board files are needed.
 
@@ -22,7 +22,7 @@ Connect my own Microsoft 365 account and select my own existing To Do list (use 
 
 My Microsoft token reads my own mailbox, To Do and calendar. The app creates Claude outputs/boards/josh/ on first personal write; no Claude writer or scheduled Claude run is needed. My Work tab says plainly when no per-person chat exporter is connected. Do not scan or rewrite shared BuildOps, Bid Board, permits, Finance, tools or job data.
 
-Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review or exception actions are visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
+Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review is visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
 
 Finish with my app link, the checks actually performed and any setup Tom still needs to resolve. No internal trigger IDs, Codex installation or copied board files are needed.
 
@@ -34,7 +34,7 @@ Connect my own Microsoft 365 account and select my own existing To Do list (use 
 
 My Microsoft token reads my own mailbox, To Do and calendar. The app creates Claude outputs/boards/jack/ on first personal write; no Claude writer or scheduled Claude run is needed. My Work tab says plainly when no per-person chat exporter is connected. Do not scan or rewrite shared BuildOps, Bid Board, permits, Finance, tools or job data.
 
-Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review or exception actions are visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
+Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review is visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
 
 Finish with my app link, the checks actually performed and any setup Tom still needs to resolve. No internal trigger IDs, Codex installation or copied board files are needed.
 
@@ -46,6 +46,8 @@ Connect my own Microsoft 365 account and select my own existing To Do list (use 
 
 My Microsoft token reads my own mailbox, To Do and calendar. The app creates Claude outputs/boards/tim/ on first personal write; no Claude writer or scheduled Claude run is needed. My Work tab says plainly when no per-person chat exporter is connected. Do not scan or rewrite shared BuildOps, Bid Board, permits, Finance, tools or job data.
 
-Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review or exception actions are visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
+Verify the exact main-tab checklist: Command, Construction, Service, Permits, Finance, Tools, HR. Command uses my own mail, To Do and calendar; Field Reports and every tool load inline; Finance has exactly Scorecard and Payment Mix; HR has only Uniforms; no scoring Review is visible. Tom-only data and other people's folders are refused. Verify desktop sidebar and phone navigation. Preserve source dates and last-good data. Some dispatch/time comparisons and margins remain unavailable until their real source exists. Never connect QuickBooks or Credit Karma.
 
 Finish with my app link, the checks actually performed and any setup Tom still needs to resolve. No internal trigger IDs, Codex installation or copied board files are needed.
+
+Bonus is not part of your board. Skip it and do not mention it.
