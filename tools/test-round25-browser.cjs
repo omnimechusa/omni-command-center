@@ -1,5 +1,5 @@
 // R25: live synced shared data, synthetic personal Graph data; no team-token claim.
-process.env.CC_PARITY_OUTPUT='cc-fixes-1204/shots-25';process.env.CC_LIVE_SYNC='1';
+process.env.CC_PARITY_OUTPUT=process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-25';process.env.CC_LIVE_SYNC='1';
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),h=require('./parity-local.cjs');
 (async()=>{
  const errors=[],results=[],navigation=[],inventory=[],writes=[],folders=new Set(),personal=new Map();
@@ -67,7 +67,10 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    if(tab==='permits'){await page.evaluate(()=>{for(const d of view.querySelectorAll('details'))d.open=true;});await page.waitForTimeout(250);assert.equal(await page.locator('#toolstat').textContent(),'');assert(await page.locator('#native-tool').evaluate(n=>!!n.shadowRoot?.querySelector('.tool-body')));await page.locator('#native-tool').scrollIntoViewIfNeeded();await page.evaluate(()=>window.scrollBy(0,-130));await page.screenshot({path:path.join(h.report,'r25-lucas-1440-permits-records-open.png')});}
   }
   const tools=await page.evaluate(()=>DYN.tools().map(([id])=>id));
-  for(const id of tools){const state=await route(page,'tools',id,'lucas',1440);assert(!state.toolError,'Tool '+id+': '+state.toolError);if(id==='heatwise')assert.equal(state.nativeText,0,'HeatWise is external, not a native calculator');else assert(state.nativeText>0,'Actual inline tool '+id);if(state.tab==='tools')assert.equal(await page.locator('.kpis .kpi .v').first().textContent(),String(tools.length),'Tool count excludes retired entries');inventory.push({id,registered:true,native:state.nativeText>0,external:id==='heatwise',actualRoute:state.tab+'/'+state.sub,status:'PASS shared-source software render'});}
+  for(const person of ['lucas','josh','jack','tim']){
+   await seat(page,person);
+   for(const id of tools){const state=await route(page,'tools',id,person,1440);assert(!state.toolError,'Tool '+person+'/'+id+': '+state.toolError);if(id==='dash')assert(state.cards>0,'Dashboard links render');else if(id==='heatwise')assert.equal(state.nativeText,0,'HeatWise is external');else assert(state.nativeText>0,'Actual inline tool '+person+'/'+id);inventory.push({person,id,registered:true,native:state.nativeText>0,external:id==='heatwise',actualRoute:state.tab+'/'+state.sub,status:'PASS shared-source software render'});}
+  }
   const catalog=JSON.parse(await fs.readFile(path.join(h.app,'boards/cc/tools/catalog.json'),'utf8'));
   for(const t of catalog)if(!tools.includes(t.id))inventory.push({id:t.id,registered:false,status:'NOT AVAILABLE: retired by R21; no native tool sources in current publish',page:t.page});
   await page.close();

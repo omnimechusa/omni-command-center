@@ -141,7 +141,8 @@ async function initAuth() {
   }
   return true;
 }
-function tokenScopes23(base=SCOPES,shared=false){return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
+function teamSeat26(){return CCProfiles.profile?!CCProfiles.owner():typeof CCTeams21!=='undefined'&&Object.values(CCTeams21.people).some(p=>p.email===String(account?.username||'').toLowerCase());}
+function tokenScopes23(base=SCOPES,shared=false,path=''){if(teamSeat26()&&base===SCOPES)return CCAuth23.teamReadScopes(path);return CCAuth23.scopes(base,shared&&CCOwner22.backup());}
 let quotaMemoryAuth23=null;
 window.CCQuotaToken23=async requested=>{
  if(!quotaMemoryAuth23)quotaMemoryAuth23=(async()=>{await CCStorage23.purgeOnce();const next=new window.msal.PublicClientApplication({auth:{clientId:clientId(),authority:'https://login.microsoftonline.com/'+C.tenant,redirectUri:authRedirectUri()},cache:{cacheLocation:'memoryStorage',temporaryCacheLocation:'sessionStorage'}});await next.initialize();next.setActiveAccount(account);pca=next;return next;})();
@@ -149,7 +150,7 @@ window.CCQuotaToken23=async requested=>{
  return CCAuth23.acquire({acquireTokenSilent:r=>next.ssoSilent({...r,loginHint:account.username}),acquireTokenRedirect:r=>next.acquireTokenRedirect(r)},account,requested,sessionStorage,authRedirectUri());
 };
 async function token(path='') {
- try{return await CCAuth23.acquire(pca,account,tokenScopes23(SCOPES,/\/users\//.test(path)),sessionStorage,authRedirectUri());}
+ try{return await CCAuth23.acquire(pca,account,tokenScopes23(SCOPES,/\/users\//.test(path),path),sessionStorage,authRedirectUri());}
  catch(e){authFailure=e;if(e.redirectPending23)throw e;if(e instanceof window.msal.InteractionRequiredAuthError||['login_required','no_account_error','interaction_in_progress'].includes(e.errorCode))throw signInError(e);throw e;}
 }
 
@@ -718,6 +719,7 @@ async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {
+  if(teamSeat26())return CCAuth23.teamFileWrite(pca,account);
   return CCAuth23.fileWrite(pca,account,sessionStorage,authRedirectUri());
 }
 function listingLine(x) { return `${x.name} (${x.folder ? 'folder' : 'file'}, ${x.size || 0} bytes) file:///${C.driveId}/${x.id}`; }

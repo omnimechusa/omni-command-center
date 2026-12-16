@@ -123,7 +123,8 @@
           "leadtime",
           "reports",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "service": [
           "act",
@@ -133,9 +134,12 @@
           "materials",
           "quotes",
           "callbacks",
+          "reports",
+          "maintenance",
           "leadtime",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "permits": [
           "permits",
@@ -175,7 +179,8 @@
           "leadtime",
           "reports",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "service": [
           "act",
@@ -185,9 +190,12 @@
           "materials",
           "quotes",
           "callbacks",
+          "reports",
+          "maintenance",
           "leadtime",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "permits": [
           "permits",
@@ -227,7 +235,8 @@
           "leadtime",
           "reports",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "service": [
           "act",
@@ -237,9 +246,12 @@
           "materials",
           "quotes",
           "callbacks",
+          "reports",
+          "maintenance",
           "leadtime",
           "metrics",
-          "timecards"
+          "timecards",
+          "review"
         ],
         "permits": [
           "permits",
@@ -253,7 +265,6 @@
           "mightbid",
           "followups",
           "submitted",
-          "jobs",
           "hold"
         ],
         "marketing": [

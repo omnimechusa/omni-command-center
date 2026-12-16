@@ -1,0 +1,10 @@
+In the existing qbolive.snapshot, after sheet = extract_balance_sheet(balance), add:
+
+    try:
+        from bank_accounts26 import snapshot as bank_metadata26
+        write_snapshot(bank_metadata26(query_entities(access, realm, 'Account', "AccountType = 'Bank'", query_get=query_get), now_iso()), OUTPUT.parent / 'bank-accounts26.json')
+    except Exception as error:
+        log_error('bank account metadata retained last-good: ' + type(error).__name__)
+
+
+Deploy bank_accounts26.py beside qbolive.py. Existing GET session only; no schedule or auth changes. Preserve all other writer logic.

@@ -127,10 +127,11 @@ const RQ = {opt: {}, ans: {}, edit: {}, cards: {}, groups: {}, folders: null, fe
 const FOLDERS_NOW = () => { if (RQ.folders) return RQ.folders; const c = store.get('allf', null); return c && c.day === todayYMD() && c.list && c.list.length ? (RQ.folders = c.list) : null; };
 function rqTpl(c) { const o = (c.options || [])[RQ.opt[c.imid] || 0]; return o ? o.text : (c.draft || ''); }
 function rqFill(c) { let t = rqTpl(c); const A = RQ.ans[c.imid] || {};
-  (c.questions || []).forEach(q => { const a = A[q.id]; let rep = '___';
+  (c.questions || []).forEach(q => { const a = A[q.id]; let rep = q.idk || 'Let me check on that and get back to you!';
     if (a && a.idk) rep = q.idk || 'Let me check on that and get back to you!';
     else if (a && a.v && a.v.trim()) rep = (q.fill && q.fill.includes('{a}')) ? q.fill.replace('{a}', a.v.trim()) : a.v.trim();
-    t = t.split('{{' + q.id + '}}').join(rep); });
+    t = t.split('{{' + q.id + '}}').join(rep);
+    if(q.anchorText)t=t.split(q.anchorText).join(rep); });
   return t; }
 function rqDraft(c) { return RQ.edit[c.imid] != null ? RQ.edit[c.imid] : rqFill(c); }
 async function rqSave(c, patch) { const now = new Date().toISOString();
@@ -141,7 +142,7 @@ function rqCard(c, key, rest) {
   const f = c.folder || {}; const qs = c.questions || [], A = RQ.ans[c.imid] || {}; const draft = rqDraft(c);
   const sent = c.status === 'sent';
   const pill = sent ? ['Replied, not filed', 'g'] : c.status === 'new' ? ['Not drafted yet', ''] : c.needsReply === false && !c.draft ? ['FYI, no reply needed', 'g'] : c.status === 'error' ? ['Last try failed', 'r'] : ['Reply drafted', 'y'];
-  let h = `<div class="card ${c.status === 'error' ? 'bad' : c.isRead === false ? 'good' : ''}" data-card="${key}"><div class="row"><div><div class="t">${esc(c.subject || '(no subject)')}</div><div class="s">${esc(c.fromName || c.from)} · ${esc(dts(c.received))}${c.isRead === false ? ' · <b style="color:var(--warn)">unread</b>' : ''}</div></div><span class="pill ${pill[1]}">${pill[0]}</span></div>`;
+  let h = `<div class="card ${c.status === 'error' ? 'bad' : c.isRead === false ? 'good' : ''}" data-card="${key}"><div class="row reply-heading26"><div><div class="t">${esc(c.subject || '(no subject)')}</div><div class="s">${esc(c.fromName || c.from)} · ${esc(dts(c.received))}${c.isRead === false ? ' · <b style="color:var(--warn)">unread</b>' : ''}</div></div><span class="pill ${pill[1]}">${pill[0]}</span></div>`;
   if (c.err) h += `<div class="p" style="color:var(--bad)">Last try failed: ${esc(c.err)}</div>`;
   if (c.gist) h += `<div class="p"><b style="color:var(--text)">Gist</b> ${esc(c.gist)}</div>`;
   h += `<details class="fold"><summary>${sent ? 'What you sent' : 'The email'}</summary><div class="p quote">${esc(sent ? (c.sentText || '') : (c.body || c.summary || c.preview || ''))}</div><div class="acts"><button class="btn" data-x="mail" data-id="${esc(c.gid)}">Open full email</button></div></details>`;

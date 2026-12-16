@@ -1,0 +1,3651 @@
+{
+  "at": "2026-12-16T04:16:42.587Z",
+  "kind": "Real synced company sources. Owner mail/calendar use verified tcm delegated GET export; owner To Do uses the actual Power Automate snapshot (PC proof registration lacks Tasks scope). Lucas personal rows and both browser account contexts are synthetic. Not installed-app MSAL sign-in.",
+  "counts": {
+    "PASS": 278,
+    "FAIL": 0,
+    "pageErrors": 0
+  },
+  "navigation": [
+    {
+      "person": "owner",
+      "width": 1440,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "work"
+        ],
+        [
+          "command",
+          "personal"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "admin"
+        ],
+        [
+          "command",
+          "incidents"
+        ],
+        [
+          "ideas",
+          "parking"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "spend"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "spend"
+        ],
+        [
+          "bonus",
+          "construction"
+        ],
+        [
+          "bonus",
+          "service"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "act"
+        ],
+        [
+          "finance",
+          "cash"
+        ],
+        [
+          "finance",
+          "ar"
+        ],
+        [
+          "finance",
+          "pl"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "finance",
+          "log"
+        ],
+        [
+          "finance",
+          "cf"
+        ],
+        [
+          "finance",
+          "ap"
+        ],
+        [
+          "finance",
+          "plan"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "tools",
+          "dash"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ],
+        [
+          "hr",
+          "tools"
+        ],
+        [
+          "admin",
+          "feeds"
+        ],
+        [
+          "admin",
+          "boards"
+        ]
+      ]
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "calendar"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "tools",
+          "dash"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ]
+      ]
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "work"
+        ],
+        [
+          "command",
+          "personal"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "admin"
+        ],
+        [
+          "command",
+          "incidents"
+        ],
+        [
+          "ideas",
+          "parking"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "spend"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "spend"
+        ],
+        [
+          "bonus",
+          "construction"
+        ],
+        [
+          "bonus",
+          "service"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "act"
+        ],
+        [
+          "finance",
+          "cash"
+        ],
+        [
+          "finance",
+          "ar"
+        ],
+        [
+          "finance",
+          "pl"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "finance",
+          "log"
+        ],
+        [
+          "finance",
+          "cf"
+        ],
+        [
+          "finance",
+          "ap"
+        ],
+        [
+          "finance",
+          "plan"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "tools",
+          "dash"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ],
+        [
+          "hr",
+          "tools"
+        ],
+        [
+          "admin",
+          "feeds"
+        ],
+        [
+          "admin",
+          "boards"
+        ]
+      ]
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "routes": [
+        [
+          "command",
+          "today"
+        ],
+        [
+          "command",
+          "email"
+        ],
+        [
+          "command",
+          "todo"
+        ],
+        [
+          "command",
+          "calendar"
+        ],
+        [
+          "construction",
+          "act"
+        ],
+        [
+          "construction",
+          "week"
+        ],
+        [
+          "construction",
+          "todo"
+        ],
+        [
+          "construction",
+          "kpis"
+        ],
+        [
+          "construction",
+          "field"
+        ],
+        [
+          "construction",
+          "visits"
+        ],
+        [
+          "construction",
+          "checkins"
+        ],
+        [
+          "construction",
+          "leadtime"
+        ],
+        [
+          "construction",
+          "review"
+        ],
+        [
+          "construction",
+          "metrics"
+        ],
+        [
+          "construction",
+          "timecards"
+        ],
+        [
+          "service",
+          "act"
+        ],
+        [
+          "service",
+          "dispatch"
+        ],
+        [
+          "service",
+          "jobs"
+        ],
+        [
+          "service",
+          "agreements"
+        ],
+        [
+          "service",
+          "materials"
+        ],
+        [
+          "service",
+          "quotes"
+        ],
+        [
+          "service",
+          "callbacks"
+        ],
+        [
+          "service",
+          "reports"
+        ],
+        [
+          "service",
+          "maintenance"
+        ],
+        [
+          "service",
+          "review"
+        ],
+        [
+          "service",
+          "metrics"
+        ],
+        [
+          "service",
+          "timecards"
+        ],
+        [
+          "service",
+          "leadtime"
+        ],
+        [
+          "sales",
+          "act"
+        ],
+        [
+          "sales",
+          "due"
+        ],
+        [
+          "sales",
+          "mightbid"
+        ],
+        [
+          "sales",
+          "followups"
+        ],
+        [
+          "sales",
+          "submitted"
+        ],
+        [
+          "sales",
+          "hold"
+        ],
+        [
+          "finance",
+          "score"
+        ],
+        [
+          "finance",
+          "paymix"
+        ],
+        [
+          "marketing",
+          "act"
+        ],
+        [
+          "marketing",
+          "content"
+        ],
+        [
+          "marketing",
+          "site"
+        ],
+        [
+          "marketing",
+          "reviews"
+        ],
+        [
+          "marketing",
+          "ideas"
+        ],
+        [
+          "marketing",
+          "systems"
+        ],
+        [
+          "marketing",
+          "leads"
+        ],
+        [
+          "tools",
+          "hpwh"
+        ],
+        [
+          "tools",
+          "pipe"
+        ],
+        [
+          "tools",
+          "plumb"
+        ],
+        [
+          "tools",
+          "duct"
+        ],
+        [
+          "tools",
+          "elec"
+        ],
+        [
+          "tools",
+          "credits"
+        ],
+        [
+          "tools",
+          "codes"
+        ],
+        [
+          "tools",
+          "rebates"
+        ],
+        [
+          "tools",
+          "qr"
+        ],
+        [
+          "tools",
+          "loadcalc"
+        ],
+        [
+          "tools",
+          "permits"
+        ],
+        [
+          "tools",
+          "dash"
+        ],
+        [
+          "permits",
+          "permits"
+        ],
+        [
+          "permits",
+          "insp"
+        ],
+        [
+          "permits",
+          "review"
+        ],
+        [
+          "permits",
+          "portals"
+        ],
+        [
+          "hr",
+          "uniforms"
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/today",
+      "image": "r26-owner-1440-command-today.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ad1cb50e3546a77095d97c97c26389a1a8156e3c2088ad788fa5c47d3a4a5abd"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/email",
+      "image": "r26-owner-1440-command-email.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "20664b9b94ae0a5e2a557611185ed9bba98be337830b7791569e5678b3f2f403"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/work",
+      "image": "r26-owner-1440-command-work.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9a043ddc00bb64e25e7584f7213f4f6a5c473dc02f17f79bfd51d4234a983499"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/personal",
+      "image": "r26-owner-1440-command-personal.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0e8e35a2473b9fd0f2f75f68ffc26f7ffe4cefb37148f37882369a2a8602d78a"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/todo",
+      "image": "r26-owner-1440-command-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b0e2f94bcdc603129b3bc010a597f4ba6b492a5e40746c79ec49e6d032903876"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/admin",
+      "image": "r26-owner-1440-command-admin.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "632e5076ac94aeceb5a581bdccea50e72e6b103f6ce29469c4d46ad6778e9852"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "command/incidents",
+      "image": "r26-owner-1440-command-incidents.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3770f269a7adde89a758cdffe695833313b6c2abb5d4b4e76e5e90c2e60391a1"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "ideas/parking",
+      "image": "r26-owner-1440-ideas-parking.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a734835bb375b846477aa66e74fef9c991ef6535b17eafaa8c79287bb5d2fc84"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/act",
+      "image": "r26-owner-1440-construction-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a5f8e1a70ab0e307e19e4dd819b990d6f1dda45ab3feb6cf3f9fafb285759a67"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/week",
+      "image": "r26-owner-1440-construction-week.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e8b9deffa23f22c35c4129fb7b648e7e25eb896d99c61c39b78a2d9510eebf6c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/todo",
+      "image": "r26-owner-1440-construction-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "eeca4f0035c4a4de5c01b03eff8e6aac349c3dc8d2863e13e6fee72bea737b41"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/kpis",
+      "image": "r26-owner-1440-construction-kpis.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "53c4f4818fd397787a4acfb69fe6590a6ca737ade3a495dd6cb2c61940357659"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/field",
+      "image": "r26-owner-1440-construction-field.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "df0f982cfb4e7e62da35b8258088206abe31348cd5b0217b97087a3c2cc68b4c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/visits",
+      "image": "r26-owner-1440-construction-visits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a6c9d517cdecebf1cbe012441b73078549ba507a3c2488c0dd7c3abc2af0d731"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/checkins",
+      "image": "r26-owner-1440-construction-checkins.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "982b0ca86e2e6ae4ea224303c1614fa33b45a535e186df9057b6c4bd68d5df69"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/leadtime",
+      "image": "r26-owner-1440-construction-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "773da71eb4886d091ae381ee8aa4bdbaf7cfa7cd3b4be48a60b1ce4aa43c6b16"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/metrics",
+      "image": "r26-owner-1440-construction-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "2e7e266d083047e105eff07c2dbe601b6700521659f9cdd19dd6af691489e5ef"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/timecards",
+      "image": "r26-owner-1440-construction-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "75aaac1aab2d94d7b5b4cfd4736f6a89f2e9ae6f85c24470bff6d3397bf0cb89"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/review",
+      "image": "r26-owner-1440-construction-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e949a99723fa8a0f6f1726a1d06f5a26d89de69e5b5bd675c20a6b081b75521c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "construction/spend",
+      "image": "r26-owner-1440-construction-spend.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c1dead984ec7899079895ad1d0325b0ba493c14eb7126990555beae4e86a1b7a"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/act",
+      "image": "r26-owner-1440-service-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "02ae54b029af895180b67ab1915e47ce5e29001eaa12557284ba741c4282a1f7"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/dispatch",
+      "image": "r26-owner-1440-service-dispatch.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c09e9b106c4e8568927a2e418a0ca08cc8a2110ba1174ace0ab65619331d18cb"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/jobs",
+      "image": "r26-owner-1440-service-jobs.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "42a9ed7860b37a4fd84fff72f7298f7f6d59c2c29beda8a49733858a2ee1fd25"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/agreements",
+      "image": "r26-owner-1440-service-agreements.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fe5ad1dec953356abd99ec7a5bf29ea376f0018349b71f1eeb751d29f37d88ed"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/materials",
+      "image": "r26-owner-1440-service-materials.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "56f1258a4e342259096a7940d38e8e818119ced556832d98e5b63ea78fa508ac"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/quotes",
+      "image": "r26-owner-1440-service-quotes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b2b12bf0c2ffe13dbe8b32db1d17321f639a73bfaccabee12f781700b868afc7"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/callbacks",
+      "image": "r26-owner-1440-service-callbacks.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ff2d7123089d256dca3ca8fd0eae624f5eb6ec852d987841e6aa533b5bcffcbf"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/reports",
+      "image": "r26-owner-1440-service-reports.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d4c5ce1ae40a7c3aa4bfdc0929fe88f77163c40af35fe54448de6baf95aa567c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/maintenance",
+      "image": "r26-owner-1440-service-maintenance.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "bf5168b6b547d9eaba4afde8ef7dbdd1ae8da05af69a3f65a90a26f2fb84c14d"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/leadtime",
+      "image": "r26-owner-1440-service-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a44e27fccc11eef9222263ef618da4d6d2fca2497afaaa53e9c5892b6ab70ed5"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/metrics",
+      "image": "r26-owner-1440-service-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "42c84e5dcf4fab3bc323558458d614937ab261aa5aa261de1bf6115f74ea5397"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/timecards",
+      "image": "r26-owner-1440-service-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "133d71f9492989aa9c9d11b856a4a0499ccf163e1b429cbbbf1dd5bbf09e4b87"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/review",
+      "image": "r26-owner-1440-service-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0d8a77855bebaafbe4af3d7d825e75ee7d66cb133d52e9624ff98093e34cdcd5"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "service/spend",
+      "image": "r26-owner-1440-service-spend.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "cbbb9a028c3fe280813d14db97224d7715d72f50f33e50d93dd1fec522ad3813"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/construction",
+      "image": "r26-owner-1440-bonus-construction.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f1e3689a00197baaab4985006c08d02f30dcf025b1ed1eeba2216322abaec023"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "bonus/service",
+      "image": "r26-owner-1440-bonus-service.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "103c71850e118def406b15714da38236a87df9710b6a6b3b0c305cde4ff2a46c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/act",
+      "image": "r26-owner-1440-sales-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "cf75fecb596d05b4f1504b6b02ff0305f0c0deb843549ac8dfc3e6bf9445ade6"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/due",
+      "image": "r26-owner-1440-sales-due.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6ce759faf901d1957bbab83984a4879696de6851ab7df005cfccfaae0b952921"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/mightbid",
+      "image": "r26-owner-1440-sales-mightbid.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d8118ceb7bf2edd8fae605e535efcccf3e546e26bad7635646f2e4a528f7859e"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/followups",
+      "image": "r26-owner-1440-sales-followups.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f90adedcb9ae491ad1bdc28f33fe0da8be961f43a7c47ead8f35af47e89bf6b0"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/submitted",
+      "image": "r26-owner-1440-sales-submitted.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "95f7ade201fb69f893cc154386a5496498a7a4bf837ffbba189d696a3f8aef10"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "sales/hold",
+      "image": "r26-owner-1440-sales-hold.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5e38067914c4aafad76dc5210048b5dcd19f80ec24fe541728ecb9c6c33c8f55"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/act",
+      "image": "r26-owner-1440-finance-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6dba576e4791596bff82a8d6facdb89d124999c8790594b96354fef65148b549"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/cash",
+      "image": "r26-owner-1440-finance-cash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d105a0e52bbbafc78e960a9d46f3ae52f555ffca67ba7cb3b272ced2a2651447"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/ar",
+      "image": "r26-owner-1440-finance-ar.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "12da24097edd90aaec733ba2edba676b8ca1e3e9aa82ba7be0d837220d3a5c12"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/pl",
+      "image": "r26-owner-1440-finance-pl.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8d0fd281efc6f5be31df779cdcb8c670c0b4c0d7f2148ecab12c7c6371ecafa5"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/score",
+      "image": "r26-owner-1440-finance-score.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "90179cee65c10e8aff192b20f0c3b61a899115027808b7d934ef29cfbb9691dd"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/paymix",
+      "image": "r26-owner-1440-finance-paymix.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "1ce1b6d91f3a4b55538a663bc0614602e19e66fe64fc31a111dbcd0a33827c46"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/log",
+      "image": "r26-owner-1440-finance-log.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b23e1f77d226552121581ed7a991c9152bb06c90d448734b26062509e8573cac"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/cf",
+      "image": "r26-owner-1440-finance-cf.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "333e58a3ef7a720814ecb77feec658733a96e9dbbc48024c160542a22a64ad86"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/ap",
+      "image": "r26-owner-1440-finance-ap.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a39c751594ec7ba4fe8de568c0bc7583fad3add0aec2ba014185d69e4ae64ce1"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "finance/plan",
+      "image": "r26-owner-1440-finance-plan.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "61372de0e721c978136ca306dd303f2e006363e8f51eb2d9443aa7bfbe80c074"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/act",
+      "image": "r26-owner-1440-marketing-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d32a3f51a86736dee857e8279d470a3183fc457509508781ec9de8cfcc817350"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/content",
+      "image": "r26-owner-1440-marketing-content.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "39ba7bdcadaeba97caa4c599c333d3affe6821cb8c805825ce7764d4ddc1ad7e"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/site",
+      "image": "r26-owner-1440-marketing-site.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "511387c5544b1e8cd9f03b7c3d7d209d6a047b93d86438543dbef5bd482b859e"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/reviews",
+      "image": "r26-owner-1440-marketing-reviews.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "549ea32c2385f03ee1aafe130b0831f88a73af22ef037e075bea45c2ab8d8fd0"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/ideas",
+      "image": "r26-owner-1440-marketing-ideas.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6d1a80d26334706e17ce81f25275403d06f36f4c416197278d226209bad09cfc"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/systems",
+      "image": "r26-owner-1440-marketing-systems.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b8c737d8c5ec4e66383001b5ea0efe0671460e2f53fe1f8d045128102b3e3fa8"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "marketing/leads",
+      "image": "r26-owner-1440-marketing-leads.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "bc6cd765f4ea97f55c414e62dc6a1371608f35443f0937115081c26245f124a5"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/hpwh",
+      "image": "r26-owner-1440-tools-hpwh.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3c02581cc9c2ad1a5006ae6c99d1f4ce2c4291f2cd3d8e3fcf147749982e292c"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/pipe",
+      "image": "r26-owner-1440-tools-pipe.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9b0e538a87c808d4fcc3cb4b22c5da5b0bbc3a0c2da204c7bae6aafcf1f02aa2"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/plumb",
+      "image": "r26-owner-1440-tools-plumb.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "1e4ac7468b17ffd25385301a33de1f69091d6ed3c5d04320fda4780dcf80141d"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/duct",
+      "image": "r26-owner-1440-tools-duct.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d1084ff447bb48c6def3aef4f15f31c721d0563f92d136082d2ac08dba459541"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/elec",
+      "image": "r26-owner-1440-tools-elec.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fffff2ebc506f7b6bc53e769232b82dfa9537db9440b4f153d5a963e6f1187e0"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/credits",
+      "image": "r26-owner-1440-tools-credits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6029ed39294348833e3785222ab3a5bcbcd15a52c1d57ff31e46a9ac3c2dca53"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/codes",
+      "image": "r26-owner-1440-tools-codes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "1bbb37ce1c57ba0bbe0fd3b4ab655811de66f92a6374831a5a5ae1c09e3614ef"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/rebates",
+      "image": "r26-owner-1440-tools-rebates.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f9a2d42e15a694745bb7ee7d1b3c0b91b8993d5955a94a498ea811b7b2805501"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/qr",
+      "image": "r26-owner-1440-tools-qr.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ae83264fa47b56571feab018e25853b41c83b5b47b2ed724ffd90897bcb441c2"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/loadcalc",
+      "image": "r26-owner-1440-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5f27359f8ebd0aa395b7d18334344d79bf10d2800056331d0cfc4b6607ae91f6"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/permits",
+      "image": "r26-owner-1440-tools-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0e8e8f0c6a08717dacf21f425b1661c0e39f67d81bbadeba6b5bcb922d84a8f8"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "tools/dash",
+      "image": "r26-owner-1440-tools-dash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "73182923668f63fd750f333c96302c0e34e6e642ef9f1b9524d7df056bc06036"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/permits",
+      "image": "r26-owner-1440-permits-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8bc44013b4438cc866aa3e0059b7cb357b23a240b03867f29ffbf434b58b6545"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/insp",
+      "image": "r26-owner-1440-permits-insp.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "654ee6f2bd2f91b8f57df9a96fe4908db097d5b4360defa15e793874eadf637b"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/review",
+      "image": "r26-owner-1440-permits-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "36ff996f3f89069a4a3bb758e892b7aad4f438548a3c6fe72c5283e0c8e742e6"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "permits/portals",
+      "image": "r26-owner-1440-permits-portals.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6625dabb69c2d3e9c739a18d3129f28a9200ad46cd606840f7000ec54a98feaa"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "hr/uniforms",
+      "image": "r26-owner-1440-hr-uniforms.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5bb4ac8420a2ad8338d87f0a02795bc123ee2bcdc7fc4d6c7506b5720956beef"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "hr/tools",
+      "image": "r26-owner-1440-hr-tools.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3acc2a9f1d62b42da8a99117895e4540cd1e6990d601eef02a57b0126b08fe57"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "admin/feeds",
+      "image": "r26-owner-1440-admin-feeds.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fe9077207779734bfd505944e14de25ba7935bfda5b442244e1be0818f7fafa7"
+    },
+    {
+      "person": "owner",
+      "width": 1440,
+      "route": "admin/boards",
+      "image": "r26-owner-1440-admin-boards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4e945119d57efc31620770a44478ede3309892479d09b6052ab0963455252eeb"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/today",
+      "image": "r26-lucas-1440-command-today.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "255445426aa6d890c5ae1d4ce3f06ce04a257596d23338d6b04f0bbc45c4c6c6"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/email",
+      "image": "r26-lucas-1440-command-email.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e94cae001bbc5f078a5cdeebf70903d5f08ca4e237d44e62f6a171da57ef5dc8"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/todo",
+      "image": "r26-lucas-1440-command-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "cd600ab33fa5e032aeae542f1ec19534cc716df75d58014956ea8fd3eabcfab5"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "command/calendar",
+      "image": "r26-lucas-1440-command-calendar.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ea4092b63446a4f33bb48caa5a58fc655bbf631b30b0df4cc316d6f4c1a46517"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/act",
+      "image": "r26-lucas-1440-construction-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "02216a9c47552d701be327b9c0caf99cb20a6fdcad98773da7c048b8150e5e40"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/week",
+      "image": "r26-lucas-1440-construction-week.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "910ecd8abf96ab86cc0d5b2f703e7cb896ed553242660b78c4c49185bbdc3cf5"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/todo",
+      "image": "r26-lucas-1440-construction-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "42ef360f0df8e7e480acbb0f9bffa1e3f66a46fe979867944a2f0636019524d9"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/kpis",
+      "image": "r26-lucas-1440-construction-kpis.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "005930605fcef904a2d4c2c67945ef04faca20b3a262daf7f021bf7ed88731fc"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/field",
+      "image": "r26-lucas-1440-construction-field.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4b8b83647e40bcdc1b4ce9820b4b5db134fe2a881d486b1375ebae1792a723a1"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/visits",
+      "image": "r26-lucas-1440-construction-visits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a226462c47a58da389cb006c636fe9023b6f37e67b6e219c1db6c418bdad3762"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/checkins",
+      "image": "r26-lucas-1440-construction-checkins.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9f7c2c5f41fc3a7d38146b2c6641d0fa6d9345ebc348fcdcb0f9e167797ecc8f"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/leadtime",
+      "image": "r26-lucas-1440-construction-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "99798049d0292e6860817b0b27636fcd966e1659f48f78124c266d0562556d23"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/review",
+      "image": "r26-lucas-1440-construction-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e6e2982a77945498bb0e461ffa75662060bf82b0f54febf9d6b81923f5c142ad"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/metrics",
+      "image": "r26-lucas-1440-construction-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6f4620aaaf695949b1580a9239a02a43749bd09668df553788c9ce488a782680"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "construction/timecards",
+      "image": "r26-lucas-1440-construction-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fd3a220a75e3671cb0595221a143087af78a2e7d778318ff27b8db67c362d8fc"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/act",
+      "image": "r26-lucas-1440-service-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "df7eac597059641166a6bdf4208d07657fae3a0b93a2ad5129b432c92de7e0cc"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/dispatch",
+      "image": "r26-lucas-1440-service-dispatch.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "383936ca20def4757d82c36b4286a84ffaf378288ba3a840bbbef54d51b3bdb1"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/jobs",
+      "image": "r26-lucas-1440-service-jobs.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "143e2c95494b5de62aea1f39f996da5d982fb540f856c9cfa37f280c01a1fa72"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/agreements",
+      "image": "r26-lucas-1440-service-agreements.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9264b7ce70d9113223b0553ec11bb01872cb7383ecb39000a098fc12b248fadd"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/materials",
+      "image": "r26-lucas-1440-service-materials.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "415152252545119b4b633c7afe099bf1c8d0abf801e8af4f0e60479215182280"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/quotes",
+      "image": "r26-lucas-1440-service-quotes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "67ea5fb8b5cd6fc30e0f564f40ada79bf9db6185ea46a72cf7ef12dd9e4f42a9"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/callbacks",
+      "image": "r26-lucas-1440-service-callbacks.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e9e5a1d9c5412e5d908d68ec42bae40b4ad13631b9914d4bf30e9e072e90c656"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/reports",
+      "image": "r26-lucas-1440-service-reports.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6ac2363defc46d8275f1648abe3377da2ec7647921590500c1bacc5005c944f0"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/maintenance",
+      "image": "r26-lucas-1440-service-maintenance.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6271b84334876cc1aac01f0f7ef646fe1f3ee5054428e81424147fd932ffeb91"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/review",
+      "image": "r26-lucas-1440-service-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ca20e6e1eaeaa1d53e67e5130d33f64919e21b1c9a4c7ce8a8429ec5f91275bb"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/metrics",
+      "image": "r26-lucas-1440-service-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f65d4f52ef2ef398167c3d1a9d3480ae6fb994257254b6e22896bf23d3d89fe5"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/timecards",
+      "image": "r26-lucas-1440-service-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "222838e4cd944fcee61f9a1ba1ae07bda7f89d21c3ba2bde9d9f0939e13a9028"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "service/leadtime",
+      "image": "r26-lucas-1440-service-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c4fbfe0c1e095df3e831ad9418b2f81fbda64928af543ccd28e38ffa232992e1"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/act",
+      "image": "r26-lucas-1440-sales-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d1c09f74b8f902449dda3f57c6ef917b348bf30035bb7f111d0d7beca15f4d1b"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/due",
+      "image": "r26-lucas-1440-sales-due.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "cc35448aaa4a6945db87c5caeca6cf3641cad3c4ab379f37f76a290309d2f973"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/mightbid",
+      "image": "r26-lucas-1440-sales-mightbid.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "55c75426007f1b1917b1a1b6206004c3e14ec060f88c1412cbad78c5f72a063b"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/followups",
+      "image": "r26-lucas-1440-sales-followups.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b22b7fbe3f978c00702f45fcfeee275dc47499d81f8a38f4625388d760b909ba"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/submitted",
+      "image": "r26-lucas-1440-sales-submitted.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3fa0a9bad94f6a23845aab77f254594dad357209b730afbc6c849f024911a930"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "sales/hold",
+      "image": "r26-lucas-1440-sales-hold.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d969593b7ff70c1faf5b7bce00c927355fb2620e27b46475cb9e2d0f4b7beaa8"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "finance/score",
+      "image": "r26-lucas-1440-finance-score.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9de695a4da6d4943d08f48d0f16de7e7935f6f6d8462cef8a3c3eb88b75f2119"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "finance/paymix",
+      "image": "r26-lucas-1440-finance-paymix.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "495f3b34a9e30d0420047987d34c6e192f62bd3796840d36a7b4fa71ccf21531"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/act",
+      "image": "r26-lucas-1440-marketing-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "281b405d8e4b07453b45725eea28af1c5cc8ea3e4624aa0ba6e9151f277f24ca"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/content",
+      "image": "r26-lucas-1440-marketing-content.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3936b944746e37d0735940e2634dbb19e0059cca0c39a15cb72326f2ee2052cc"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/site",
+      "image": "r26-lucas-1440-marketing-site.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "37933f9cc847d15c5ca2eea1f1ad27e2b9b2498d4694ca050cb1fd87f9fdea99"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/reviews",
+      "image": "r26-lucas-1440-marketing-reviews.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "107f925327131a2cea47b2732c5510f11a7254b3987efc372e5e9a3a9deed4dd"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/ideas",
+      "image": "r26-lucas-1440-marketing-ideas.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5308b1105f066a3bad88c04de45e0e3796bd1c9c28b8ce05c4cf17be117ee612"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/systems",
+      "image": "r26-lucas-1440-marketing-systems.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fc743a6f26b9d2e7bb874e4d5179bf5dcef8859ec1b3007153b16c7d72393ba8"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "marketing/leads",
+      "image": "r26-lucas-1440-marketing-leads.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "18aaf212f6538d0cf4825fda96037831103def819fa6121b5c50f2447af26732"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/hpwh",
+      "image": "r26-lucas-1440-tools-hpwh.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "64a86df192c7296f9e1d09cb09578b022ebdebbf177d2835ae88bfdc1a2d189c"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/pipe",
+      "image": "r26-lucas-1440-tools-pipe.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9823edafb4d03e120d18d348a206f60c5bb27f19aeeefa5f278a3ee54b642a71"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/plumb",
+      "image": "r26-lucas-1440-tools-plumb.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e96f997be6d4fe56639bee06d0f4b214f1294d10d6e8f9011219024be38e0220"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/duct",
+      "image": "r26-lucas-1440-tools-duct.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c88aafd6b7d61dac0e19e56e24a3646d85d85ca3aa99a3b21ede8d34dfa26bbf"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/elec",
+      "image": "r26-lucas-1440-tools-elec.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d147e7286e1fd1597ea17ddae05d4f1e8907504b71f76879695bf18644e77519"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/credits",
+      "image": "r26-lucas-1440-tools-credits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "892797422f2f108373da1c28312dad120154d9cff71ab2208979ca69ef8d24eb"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/codes",
+      "image": "r26-lucas-1440-tools-codes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "da021f4963d68fc579546d55037435f9e181c4a9bb02292fe9a6feb2a84d7c3b"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/rebates",
+      "image": "r26-lucas-1440-tools-rebates.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c7eaf183efd6d773cf84c98ef9c51906549b3352044b917ebad36c8678f37e7e"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/qr",
+      "image": "r26-lucas-1440-tools-qr.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c6c3e14c7b1525bdb758318315f1ea3e5ad3b16227aa9084903556a76a134195"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/loadcalc",
+      "image": "r26-lucas-1440-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b0d71284b8e956fb37e4ef09e13fdbd967c63a3e695e111dec9bab938138e8fa"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/permits",
+      "image": "r26-lucas-1440-tools-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a2330745ba9bdfc0a3fc4773e88a64c833cc80f849aaf90ac3b19eb0a4fdd8b7"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "tools/dash",
+      "image": "r26-lucas-1440-tools-dash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "771851dc6de6e4da476b5e95b15ad96b1540edb47645b318b598926c9ba4be00"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/permits",
+      "image": "r26-lucas-1440-permits-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5e4fe42d39c875619c630663cd2e78ab705551b73de6ac7878333028ba4d7225"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/insp",
+      "image": "r26-lucas-1440-permits-insp.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "7364be714638e88381dfbf3c8cc94b36cc233257990d1387dd69bf8bc2c078b8"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/review",
+      "image": "r26-lucas-1440-permits-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "014f2b25e4821d0ce9b224ab9ebd77526f7b3fe324ca2b75afad26ed97a52e18"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "permits/portals",
+      "image": "r26-lucas-1440-permits-portals.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a2330745ba9bdfc0a3fc4773e88a64c833cc80f849aaf90ac3b19eb0a4fdd8b7"
+    },
+    {
+      "person": "lucas",
+      "width": 1440,
+      "route": "hr/uniforms",
+      "image": "r26-lucas-1440-hr-uniforms.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3148c586c5e232015b7dbcfca7a2d7d02715ebc2504655259ab6b0d11801b4f4"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/today",
+      "image": "r26-owner-390-command-today.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "bcf1472bd3eaac34a38a111b848c7cde65aa1eb5dcfb2378cd67cbcca6e2c4a1"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/email",
+      "image": "r26-owner-390-command-email.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6f8bf7b3f6d6d0603551e418ba75d5cbf9f6f00c000d9b0c1a9d1ad77956c03f"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/work",
+      "image": "r26-owner-390-command-work.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c0442c6348883f0032439dde564a06edf6f5ad1e23dd6ed3c7df0da8e0792460"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/personal",
+      "image": "r26-owner-390-command-personal.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d09e33bd7c36ed5445c9396d52cb70dc0e9014e6636685a93df5319cf4101b76"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/todo",
+      "image": "r26-owner-390-command-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6ba21d0e24d7c16ad08b6b0a2ea9657834114f99d314594051b3bca0f7be8d9c"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/admin",
+      "image": "r26-owner-390-command-admin.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3dc309b64035d626df4566d4b73bdf4073b0b2ae197b563124ed276d15553137"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "command/incidents",
+      "image": "r26-owner-390-command-incidents.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "846660a58405de4fa05aef6df67fb3a4aec0485e018f3dc370a65de08a8ab443"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "ideas/parking",
+      "image": "r26-owner-390-ideas-parking.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "643c146cfe1e6fbd57ec91121dd485e3638740de185befb648c4650acab4ff7b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/act",
+      "image": "r26-owner-390-construction-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "acca569207be8ee8af5ce4fb964ad157f44848fdb83c46e1b164e52a87b153cb"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/week",
+      "image": "r26-owner-390-construction-week.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "eb39e42c2ff4242be1fc9f6ad81f92ef3c8659bde8fa9726ae6e7696630a2d3e"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/todo",
+      "image": "r26-owner-390-construction-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "62a4234e7eb5606ae025f87ef085bcc0d10c2bba3510f5f52a8bdf146f0d31fa"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/kpis",
+      "image": "r26-owner-390-construction-kpis.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "1c0944139ac3d99e40be74d8d0028fc15232885175f774766c7c457e6bb02668"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/field",
+      "image": "r26-owner-390-construction-field.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "d21959a7496c090cd74d9ff28d274a397004194ca8ea329acc1c76c328ab13ce"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/visits",
+      "image": "r26-owner-390-construction-visits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "67b92eed88ccbe23e5c2bd3807c8219af04ab92db26ddac2ead422c63c627da5"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/checkins",
+      "image": "r26-owner-390-construction-checkins.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "392c3df45edd2f1538d17e1ee1a17156acb4514adc3304dca8d7ba1a3a6a54c5"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/leadtime",
+      "image": "r26-owner-390-construction-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "84e3d1685d8271013caa96ecedb5e202d85cdb4d925fc68c7c1bc3099d907a49"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/metrics",
+      "image": "r26-owner-390-construction-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ab73ad207350c2caa3448961d4ad82f549bf7e48ae0c19b22c3dba3856643ff0"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/timecards",
+      "image": "r26-owner-390-construction-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b604ed7d1972a3053e88e82caca16fe37415dc3e7f625b6e06f6e8fe17287830"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/review",
+      "image": "r26-owner-390-construction-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3a5e9ee3b0179a4c250fbbbdc71e0de9e12695e2b7358c79f1b2ac6361a095dd"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "construction/spend",
+      "image": "r26-owner-390-construction-spend.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "351b0ee5882f32038022e5f669986b5f469437826610b8a639813c764499a097"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/act",
+      "image": "r26-owner-390-service-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e232b1b840428a49b4185d360ff79830e97382514160850150e0e26f829f6516"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/dispatch",
+      "image": "r26-owner-390-service-dispatch.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "48fafb1f6b753891b7685168095d6e21b8623627c247410dc47eb6e553825d3c"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/jobs",
+      "image": "r26-owner-390-service-jobs.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6ff81dbc20cd0bad2f5dbd342d0cac8dfe54f2205ed2fc44bba56a39fd4c83c8"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/agreements",
+      "image": "r26-owner-390-service-agreements.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4d43e6a235bd25969d38e80c785d7d2654796f5d5c5c3fc4d2ea10fd5cdff8df"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/materials",
+      "image": "r26-owner-390-service-materials.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "824176c8c89c5f1733e521f769a720eadc0fe3dbafe94fdc51174171274a7b2f"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/quotes",
+      "image": "r26-owner-390-service-quotes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4465e4da0ccaeffabcbecfd13b7666d86e06e8bd8dd63d6cffbadb51830d11ef"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/callbacks",
+      "image": "r26-owner-390-service-callbacks.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "26071be18380d696671c109966f3f3a5b1d6f9efdfd2b3cf4156499372fb6153"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/reports",
+      "image": "r26-owner-390-service-reports.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8b17f1de32331472656bdfb3fefda255dd04976d2400cd582b595fe2d2ea9a71"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/maintenance",
+      "image": "r26-owner-390-service-maintenance.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "60c0e52a96196309cb1defc5f9f20a02b255579102437bdf4c5659b0f19fdba4"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/leadtime",
+      "image": "r26-owner-390-service-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "899ca6f97ffa9940f7b8366206c46e2b05d2aac355aa01c06d26a38eddd83fb8"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/metrics",
+      "image": "r26-owner-390-service-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "2ace0845994a1cb7ae1907f1dc40ce5d97bcc641f1e4afe48373fb0425925bdf"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/timecards",
+      "image": "r26-owner-390-service-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a71f0a682972e52d297b34c1cc08a01d8f0ce168a9ba86f8f5873bf0cc676a07"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/review",
+      "image": "r26-owner-390-service-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "60857393d7e76be22f0ed15add174477d9618fa58d11792d107f21ac2637ed4b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "service/spend",
+      "image": "r26-owner-390-service-spend.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6d36e42d32c74bc77f2359f61d430864c79c45f0a4538d163ed812cc07ef3c62"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/construction",
+      "image": "r26-owner-390-bonus-construction.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6ce14d8be653fbf96f6e32cae2764c89744f1f0815a8229cca18c3b4d635f964"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "bonus/service",
+      "image": "r26-owner-390-bonus-service.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ee8b2c4b77d1fb0ba744287fb66b07602952b744aee4f1b57b6ee70a5316683b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/act",
+      "image": "r26-owner-390-sales-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a31d0e8a33a51b5fcb723b6d93e0d14d21156a308d765c1e56a067873a971617"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/due",
+      "image": "r26-owner-390-sales-due.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "481f19d54685d6ed99549b8381fa73451fb4e9fe121f3a1ad8fc6749740c90cb"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/mightbid",
+      "image": "r26-owner-390-sales-mightbid.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "7aa5a1a4b9e72baa473777dd2522dcd30c180edc3a0eda4151047ac8d8877161"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/followups",
+      "image": "r26-owner-390-sales-followups.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "15a693bc7f81c7470cf09a1b466592cf3771417e45cacdfc3d882a887e2f5813"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/submitted",
+      "image": "r26-owner-390-sales-submitted.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a5f7a4613c6d5d73f39c67c7667b076a1da4ef79c4c9f212b248da55ab58ac17"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "sales/hold",
+      "image": "r26-owner-390-sales-hold.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6dc16a3fa2cb1bd609dc637b05305576f55f86bdd669c2579d6f82227258ba96"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/act",
+      "image": "r26-owner-390-finance-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "99cdf6ef4d828f78d38ae546c8ba6de89482572d098cf4ed7955864c25f79902"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/cash",
+      "image": "r26-owner-390-finance-cash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0e61e65d5ebfa90e2468281f4e1513af08127f9b619131120697eb63515eb8d1"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/ar",
+      "image": "r26-owner-390-finance-ar.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fb2f6183578885094d509bc3ae7bf5966ede8d0480d5d4d97c5e4fdce496ca16"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/pl",
+      "image": "r26-owner-390-finance-pl.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6f48adc73465d42065eeb25a156a0d98f8ddf59b6f59435f3bc1e592792041a8"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/score",
+      "image": "r26-owner-390-finance-score.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6eb04c9e154d2cfb2b79326b16891d529bd057ae91a87355cca295d8b2722b8b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/paymix",
+      "image": "r26-owner-390-finance-paymix.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "93338da806e09dbe2b444c7884707493169f3b9b371b52c6ffc293d270dc8eca"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/log",
+      "image": "r26-owner-390-finance-log.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "16ef2271a96301f987d58156345665886cf316b7aaba016f3eb3cad74c20ee51"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/cf",
+      "image": "r26-owner-390-finance-cf.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "78ca2f87ab231579d1b431b915965cef1d0111eefcb106efe0ef498a51ec74b4"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/ap",
+      "image": "r26-owner-390-finance-ap.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "7faf08e96b0b738e8047254b68885a09a4262ba99769ba4978c053e39d739883"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "finance/plan",
+      "image": "r26-owner-390-finance-plan.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4c5a8c99cf53638770f736a879d0cc9201a2a3a1266c246e68cd977b0d5fb25c"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/act",
+      "image": "r26-owner-390-marketing-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8a9848d8a5598d4310bc736af3f978c053613393ded74f2a3a02cf33c1fc6b83"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/content",
+      "image": "r26-owner-390-marketing-content.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0058b5421629bfeb73f9bfd7a7fefbed97f7d17b92e699e6e2bfabf226409f20"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/site",
+      "image": "r26-owner-390-marketing-site.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "236982e28d8b103c2cd0156f55f948d0a35a8c5e24098bf117d30a0e10476ed7"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/reviews",
+      "image": "r26-owner-390-marketing-reviews.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "95de664cef7c2d67066845b7d478496b80edc63451778fddd59369243dc275b8"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/ideas",
+      "image": "r26-owner-390-marketing-ideas.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "26a0008dc1181d6df786ebf31271c8b360adc4413c3a4b3e70038bc9872294d7"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/systems",
+      "image": "r26-owner-390-marketing-systems.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4fdd50cf59610ce5cc2a4f546496dd3f2022207e042ac56de5d9837f12b91785"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "marketing/leads",
+      "image": "r26-owner-390-marketing-leads.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ddeb6166be260bcf5b2e72558c0e842dedb0b3da7c76b4997f961e0eb728b24b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/hpwh",
+      "image": "r26-owner-390-tools-hpwh.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9a9998734d11ca6b0d70699e6164ecc5ad2ac5fe54070c8e726365d44c19a781"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/pipe",
+      "image": "r26-owner-390-tools-pipe.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f4c76e4fd5dbe24e434cf1b9d78fff4c31735e1f71a3faddfa8c77433f1a7b60"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/plumb",
+      "image": "r26-owner-390-tools-plumb.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9500d83d8276ed33d9fd0d4d7643f64adc6e036b29fbc72b4efda4915b61943d"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/duct",
+      "image": "r26-owner-390-tools-duct.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "72139c78a0fad6afcb7622ec9cb4656833087dacd2e7f31ef8ad50d539989801"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/elec",
+      "image": "r26-owner-390-tools-elec.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c6dcf6e2d0508b6566d4db2bc763de47122b863e62d025a352c786472b649390"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/credits",
+      "image": "r26-owner-390-tools-credits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "95c18463ed35d7623f7bbabc3c2d2e6f9032a25fb605b9410195a814f7d2ac5b"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/codes",
+      "image": "r26-owner-390-tools-codes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "52cab4e497ee703dd972a75f61e3bd2b18b438a9bc08e6423d9ad686395d014d"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/rebates",
+      "image": "r26-owner-390-tools-rebates.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "34d3ae63384caa1cb01d65188ab96e5dbdac24bba0588cea1a3e21c0f29e7504"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/qr",
+      "image": "r26-owner-390-tools-qr.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b470aa382dce83eb8e5260f499a382fed4271a15cb33348a8b93165352a62533"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/loadcalc",
+      "image": "r26-owner-390-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "da038fd320231c4cb9489fd4a069d6282b332218adaa29941ae592523b064e7d"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/permits",
+      "image": "r26-owner-390-tools-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "400d8d743bb07d68a2b186437a901856843e23de188a963ecc4570563c4ddf44"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "tools/dash",
+      "image": "r26-owner-390-tools-dash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "dd35af9e12ebf6ad7581d83f5eab277619489d75c9adc986b29f8636dce0de92"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/permits",
+      "image": "r26-owner-390-permits-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8b2ae16e0d323dfe7b0c8aa2a34c2ed1d386eb4eac76e572a82757ecce848cc4"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/insp",
+      "image": "r26-owner-390-permits-insp.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6cf630dee8bf1668c9427793154caa8192057c18788db691ec24d1c06250afe1"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/review",
+      "image": "r26-owner-390-permits-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4613421d8d0a11ef662416c46c43f1acaebe2698e796994fa0885a64c010526a"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "permits/portals",
+      "image": "r26-owner-390-permits-portals.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3d91b7d85bbe99a93e19d4a6934f6f557927d3b95088067a8580a370d8d55a48"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "hr/uniforms",
+      "image": "r26-owner-390-hr-uniforms.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "58a0dc2459047aa0d5330b939f85c53108704eab4231bcd544709abc32a6d100"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "hr/tools",
+      "image": "r26-owner-390-hr-tools.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fd8cc0520b5d4db6691169ea6b74d42dbc5f0f63511cb7b93ce8180d61ba675a"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "admin/feeds",
+      "image": "r26-owner-390-admin-feeds.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ae1e38c6b0f255cc0299598e4a51a0c953aeccb0b3ba4c138652ce9423fda0ee"
+    },
+    {
+      "person": "owner",
+      "width": 390,
+      "route": "admin/boards",
+      "image": "r26-owner-390-admin-boards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "aca18301140c6549b92a0851b13d0e60faa63fc38c3847db429cba59748a2312"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/today",
+      "image": "r26-lucas-390-command-today.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8c84beed02c14e24998f67c7a3a48d0e572106eb8603cca822848c868b0110d9"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/email",
+      "image": "r26-lucas-390-command-email.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "dfc8450be3d40874783426041d30e6c330cdc815b13552864d6b20eb8dcc4ee1"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/todo",
+      "image": "r26-lucas-390-command-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "7e1bedf10ccc0a0b7b471204d7b709ec7c63ae9092d80efc4a30191e47b333b8"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "command/calendar",
+      "image": "r26-lucas-390-command-calendar.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "07e3cb34dd92d659392de687cd87c208314ad8caf2cf3dbe922227c600038364"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/act",
+      "image": "r26-lucas-390-construction-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "26a787301c1ebd7637a9e4cbeffaa5a31ac1eeee55ef0ee2c1dfa4222af3a541"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/week",
+      "image": "r26-lucas-390-construction-week.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5041652f668b58eb71e8720d0eb5e1c35ce012894e5b5d1ab9770c9a9493d071"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/todo",
+      "image": "r26-lucas-390-construction-todo.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6d976f420997c6b67347bd0d6535bc3d632c0b5b8aeadafedcb9c357ddaf5999"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/kpis",
+      "image": "r26-lucas-390-construction-kpis.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f7e8acafc0d1363a85ff87c353d6aa1f865ec55b564b5c4457f375f7803be4b1"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/field",
+      "image": "r26-lucas-390-construction-field.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5e0dde55f350d2d67d8ea3e6369670845fd615d566f3efd788fb122e961b4684"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/visits",
+      "image": "r26-lucas-390-construction-visits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "de83c652b459eae060e779f1e5749186332b6176cd4be2c6d7ee3523a7d1d806"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/checkins",
+      "image": "r26-lucas-390-construction-checkins.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "db0bfb9e5c7a9f01f896c02746ab2bfe1b7ae85008be059e2608478340b19824"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/leadtime",
+      "image": "r26-lucas-390-construction-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "7e3cd446cb3cc499cef8e63b2358575ce63275926d124bc669941a5abd3823c0"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/review",
+      "image": "r26-lucas-390-construction-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f237833272fe77293c003736c1df43e29922f8ead47cd79685089f6ad32e8458"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/metrics",
+      "image": "r26-lucas-390-construction-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "be0352bf6f759ca469e05bc522278f84f5e51b83eed45a5256e9874c3081d03c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "construction/timecards",
+      "image": "r26-lucas-390-construction-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "99f829a0f2c80eacbe1c930892d813eb714dbddeebe802668397057e0c564377"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/act",
+      "image": "r26-lucas-390-service-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "6b39c93706eeeaa42fa797b5153f0a4bf79af8d6c6d6deeb45596fad168781f0"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/dispatch",
+      "image": "r26-lucas-390-service-dispatch.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "882ea6b72fc78dd868a80dba39913e71603619bad50300a2e3a93ee4bdd43b95"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/jobs",
+      "image": "r26-lucas-390-service-jobs.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "820df8f55bd1b9078218eea9ac12bd327f42935f877a33baddfad48be89d062c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/agreements",
+      "image": "r26-lucas-390-service-agreements.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "a88a369b5de82e13dd019b9193e2a23366425a544cc734d4447cababc90c6f9c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/materials",
+      "image": "r26-lucas-390-service-materials.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "19ba6620b6ffbef850b7ce7140855508858ba52c12b11e2b68a01ba236dcc2a4"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/quotes",
+      "image": "r26-lucas-390-service-quotes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5bcc3a8f255a6f85e122175116110f15c42145019b8c6fc97b388ad4f4deec8e"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/callbacks",
+      "image": "r26-lucas-390-service-callbacks.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fee6190f9527f471bcb849f64ad8151de9f4aae7d2fa984450ea2420eef9ad7e"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/reports",
+      "image": "r26-lucas-390-service-reports.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "24b07cb4a6703f873712fc5fad99021c26edff9b7fe20286935a7db4ffd53acc"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/maintenance",
+      "image": "r26-lucas-390-service-maintenance.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "2e644226003e7bbf4acaebb4504b072b112249c14326426db94e26d63a01e1cb"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/review",
+      "image": "r26-lucas-390-service-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f59a6547917a8ff8bc162617028da02ee7599325d81551fd32cd2d3ae10f5f28"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/metrics",
+      "image": "r26-lucas-390-service-metrics.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "1439e96541a9b1b785efd080083fc8897d0d5dd2508bd441dfdbdb07fbf7862c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/timecards",
+      "image": "r26-lucas-390-service-timecards.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b7f76b2ae6e10cf0bc5d9747339638d509aac3431cabe861e8a8d6e3903aa041"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "service/leadtime",
+      "image": "r26-lucas-390-service-leadtime.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e2b398736752ba1d51bf22af2475efcc7295e5665edd29d2b05a4b2a6e7ca73f"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/act",
+      "image": "r26-lucas-390-sales-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "945be3bddd36b7e7f56ecd671d3d52d05fff444d488d9a8d095fa896d8c35957"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/due",
+      "image": "r26-lucas-390-sales-due.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "8b916b0be875464d57874bcc42be1418f85b4776acc0f6aa52aec758ed4c8a65"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/mightbid",
+      "image": "r26-lucas-390-sales-mightbid.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4c05418890143af952182ef196cad3b7cdc9b9233980b176e7d97a8444048ba5"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/followups",
+      "image": "r26-lucas-390-sales-followups.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5c495e94e547c8c3d6a3a9b6f205c2160ca293a4acdfc334c637a25ac638a43c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/submitted",
+      "image": "r26-lucas-390-sales-submitted.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "baffaf3ae78e0ffdcdf4038ee2ffde566ef30775d9f6addf57823e0fd46cc16c"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "sales/hold",
+      "image": "r26-lucas-390-sales-hold.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4e020816db3c48d675c513197ccfa39e8200265e6dc1be10ade952703040dae9"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "finance/score",
+      "image": "r26-lucas-390-finance-score.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "396d3e4b09be2399539ca5472998ad83eae5a6094bd69e198aaebd1d959211fd"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "finance/paymix",
+      "image": "r26-lucas-390-finance-paymix.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "882de0ec17cdf29f144e520c62b30b37e809271529f75c284745a367a35f6eec"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/act",
+      "image": "r26-lucas-390-marketing-act.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "5dafbdad7c0d17cb721d16f3fe4bf1fb96f71b2a4eb4c9558c62d3e81dbb646d"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/content",
+      "image": "r26-lucas-390-marketing-content.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "4c75aa4e7a3244b1d8bb0796f2af87e7df0ba4b13744aa44f067c13c94d3e8bb"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/site",
+      "image": "r26-lucas-390-marketing-site.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "53e63f1ac3d366e54faee44ee99ea751c0a4becb8c719c70110306ecb49a65d3"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/reviews",
+      "image": "r26-lucas-390-marketing-reviews.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "0b2c0d16812128dd2645065e1b71410eb600633b8484b9fab98cd88d46884698"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/ideas",
+      "image": "r26-lucas-390-marketing-ideas.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "f8f8b96b4af39fd66bb0e78e485e2ac7a92b87dbe9c409142dbb99da867923c3"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/systems",
+      "image": "r26-lucas-390-marketing-systems.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "514fd5155e1f6ed4c482c1e701d64834a35550569c6c03b305c0efcc9769e2ae"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "marketing/leads",
+      "image": "r26-lucas-390-marketing-leads.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "171545b2df15d0bc904b2291c7513d32fb9f6487277369a9b8860510bdb4517d"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/hpwh",
+      "image": "r26-lucas-390-tools-hpwh.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3fb1b0661a6b8af08b33f32b24839d7bb1145077e78826e91bb9fe014a745eb5"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/pipe",
+      "image": "r26-lucas-390-tools-pipe.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "022929211c85d49a73c104c4deacb89216c6f2226200625dfd2f03537c6acbd4"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/plumb",
+      "image": "r26-lucas-390-tools-plumb.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "cfd9235a48eaf126075c4d83fc73befcd749823dc40645c6c9a9b65280f08a8f"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/duct",
+      "image": "r26-lucas-390-tools-duct.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "b84f396b26642f52d8035d5db46947bc1cc27dd8d379640db4fedc3952673cc4"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/elec",
+      "image": "r26-lucas-390-tools-elec.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "3949860383037b76913e344426fcb27f7ab0f34104c951eac522caa3ea849db6"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/credits",
+      "image": "r26-lucas-390-tools-credits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "42a171bf0126818d6476fdaaf83e21ee6a97ea430c2f46223ce651b39c3d8474"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/codes",
+      "image": "r26-lucas-390-tools-codes.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "eaf28d1b5fb9f7d191145c45a0a1df5e3f77dc25f32d96e2152645710107054f"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/rebates",
+      "image": "r26-lucas-390-tools-rebates.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "44b34a540f115a1284baac88dbdac4d12d5ff8dac280b9021b5d6454cd7288f8"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/qr",
+      "image": "r26-lucas-390-tools-qr.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "e6b05425b681509af8a3e619e6680bb9c00ce3296317644d6a9c00737a7a86f1"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/loadcalc",
+      "image": "r26-lucas-390-tools-loadcalc.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "30c17ba06f52c1a6b98d3705db998098289627409ac32de01ade4b5b97ee7f6a"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/permits",
+      "image": "r26-lucas-390-tools-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ebe4a1f72fbac55a0ede1d478162dcb71a30b76c59adf49ff5b672e8afd5781d"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "tools/dash",
+      "image": "r26-lucas-390-tools-dash.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "c957dd35961864162c7a18f1fcf40226ebc41bcdaa6d7e988ab13e0da04c5d65"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/permits",
+      "image": "r26-lucas-390-permits-permits.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "9406d4191821c4c661c979360c29543c5906ebad4cf731ba27be2d2074b30a7a"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/insp",
+      "image": "r26-lucas-390-permits-insp.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "94f6b2b96ce71734ca727bfea418f5eaede4293ab03d229fe6715e8308d42c7f"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/review",
+      "image": "r26-lucas-390-permits-review.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "129114da7fd6523cd35dd95fcc22e3ea4610e41f4ffa52f0b018433d0a868ef2"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "permits/portals",
+      "image": "r26-lucas-390-permits-portals.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "ebe4a1f72fbac55a0ede1d478162dcb71a30b76c59adf49ff5b672e8afd5781d"
+    },
+    {
+      "person": "lucas",
+      "width": 390,
+      "route": "hr/uniforms",
+      "image": "r26-lucas-390-hr-uniforms.png",
+      "status": "PASS",
+      "fail": [],
+      "sha256": "fd29344c51d48fba633980e43352ec94eed3505b775a17e8a3583d4de3918cb5"
+    }
+  ]
+}

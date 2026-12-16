@@ -14,17 +14,17 @@ def stamp(value):
 
 def publish(root=ROOT):
     root=Path(root);catalog=json.loads((Path(__file__).with_name('feed-catalog23.json')).read_text(encoding='utf-8-sig'))
-    script="Get-ScheduledTask | Where-Object {$_.TaskName -match 'Omni'} | ForEach-Object {$t=$_;$i=Get-ScheduledTaskInfo -TaskName $t.TaskName;[pscustomobject]@{name=$t.TaskName;last=[string]$i.LastRunTime;result=$i.LastTaskResult;state=[string]$t.State}} | ConvertTo-Json -Compress"
+    script="Get-ScheduledTask | Where-Object {$_.TaskName -match 'Omni'} | ForEach-Object {$t=$_;$i=Get-ScheduledTaskInfo -TaskName $t.TaskName -TaskPath $t.TaskPath;[pscustomobject]@{name=$t.TaskName;path=$t.TaskPath;last=$i.LastRunTime.ToUniversalTime().ToString('o');result=$i.LastTaskResult;state=[string]$t.State}} | ConvertTo-Json -Compress"
     result=subprocess.run(['powershell','-NoProfile','-Command',script],capture_output=True,text=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    tasks={r['name']:r for r in json.loads(result.stdout or '[]')};now=datetime.now(timezone.utc);rows=[]
+    tasks={(r.get('path','\\'),r['name']):r for r in json.loads(result.stdout or '[]')};now=datetime.now(timezone.utc);rows=[]
     for item in catalog:
-        p=root/item['path'];asof=None;reason=''
+        p=(root.parent.parent if item['path'].startswith('Marketing/') else root)/item['path'];asof=None;reason=''
         try:
             value=json.loads(p.read_text(encoding='utf-8-sig')) if p.suffix=='.json' else None
             asof=stamp(value) or datetime.fromtimestamp(p.stat().st_mtime,timezone.utc)
             if asof.tzinfo is None:asof=asof.replace(tzinfo=timezone.utc)
         except (OSError,ValueError):reason='Source not readable; last-good data must be retained'
-        task=tasks.get(item.get('task'));receipt=('Scheduler '+str(task['result'])+' at '+task['last']) if task else 'Existing '+item['writer']+'; next source publication pending'
+        task=tasks.get((item.get('taskPath','\\'),item.get('task')));receipt=('Scheduler '+str(task['result'])+' at '+task['last']) if task else 'Existing '+item['writer']+'; next source publication pending'
         overdue=not asof or (item['hours'] is not None and (now-asof).total_seconds()>item['hours']*3600)
         rows.append({**item,'asOf':asof.isoformat() if asof else None,'overdue':bool(overdue),'result':reason or receipt,'cadence':'on change' if item['hours'] is None else str(item['hours'])+' hours'})
     target=root/'boards/infrastructure/feeds23.json';target.parent.mkdir(parents=True,exist_ok=True)

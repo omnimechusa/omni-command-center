@@ -8,10 +8,18 @@ class DispatchTests(unittest.TestCase):
   rows=[{'id':'today','scheduledFor':'2026-12-10T16:00:00Z'},{'id':'tomorrow','scheduledFor':'2026-12-12T07:59:00Z'},{'id':'later','scheduledFor':'2026-12-12T08:00:00Z'},{'id':'before','scheduledFor':'2026-12-10T07:59:00Z'}];calls=[]
   def get(path):calls.append(path);return 200,{'submittedBy':{'name':'Author'},'audit':{'createdBy':'Office'}}
   audit=enrich_visits(rows,get,dt.date(2026,12,10))
-  self.assertEqual(calls,['/v1/visits/today','/v1/visits/tomorrow']);self.assertEqual(audit['unknown'],2);self.assertEqual(rows[0]['technicianName'],'unknown');self.assertTrue(rows[1]['scheduledLocal'].startswith('2026-12-11'))
+  self.assertEqual(calls,['/v1/visits/today?include=technicians','/v1/visits/tomorrow?include=technicians']);self.assertEqual(audit['unknown'],2);self.assertEqual(rows[0]['technicianName'],'unknown');self.assertTrue(rows[1]['scheduledLocal'].startswith('2026-12-11'))
  def test_explicit_assignment_and_failed_read(self):
-  self.assertEqual(assignment({'assignedTechnicians':[{'id':'a','name':'Jack'}]})[0],'Jack');self.assertEqual(assignment({'assignedTechnicians':[]})[2],'unassigned')
+  self.assertEqual(assignment({'primaryTechnician':{'id':'a','name':'Jack'},'extraTechnicians':[]})[0],'Jack');self.assertEqual(assignment({'primaryTechnician':None,'extraTechnicians':[]})[2],'unassigned')
   rows=[{'id':'x','scheduledFor':'2026-12-10T12:00:00-08:00'}];audit=enrich_visits(rows,lambda _: (403,{}),dt.date(2026,12,10));self.assertEqual(audit['failedReads'],1);self.assertEqual(rows[0]['assignmentStatus'],'unknown')
+
+class DispatchAddon26(unittest.TestCase):
+ def test_primary_then_extras_and_absent_keys_are_not_unassigned(self):
+  self.assertEqual(assignment({'primaryTechnician':{'id':'p','firstName':'Primary','lastName':'Tech'},'extraTechnicians':[{'id':'e','name':'Extra Tech'}]}),('Primary Tech; Extra Tech','p;e','assigned'))
+  self.assertEqual(assignment({'primaryTechnician':None,'extraTechnicians':[]})[2],'unassigned')
+  self.assertEqual(assignment({'primaryTechnician':None})[2],'unknown')
+  self.assertEqual(assignment({'extraTechnicians':[]})[2],'unknown')
+  self.assertEqual(assignment({'submittedBy':{'name':'Author'},'audit':{'name':'Office'},'timesheets':[{'name':'Not an assignment'}],'assignedTechnicians':[{'name':'Legacy'}]})[2],'unknown')
 
 class FlowTests(unittest.TestCase):
  def test_rollover_math_and_schedule_remain_exact(self):

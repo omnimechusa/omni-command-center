@@ -57,7 +57,7 @@ def text(message):
     if isinstance(message.get('text'), str) and message['text'].strip():
         return message['text']
     return '\n\n'.join(c.get('text', '') for c in message.get('content', [])
-                       if c.get('type') == 'text')
+                       if c.get('type') == 'text' and not (message.get('sender') == 'assistant' and not c.get('start_timestamp') and c.get('text', '').strip().strip('`').strip() == 'This block is not supported on your current device yet.'))
 
 
 def exchange(messages):
@@ -143,6 +143,29 @@ def fetch_seat(seat):
                         for p in projects if p.get('name') and p.get('uuid')]
 
 
+def reconcile(previous, previous_projects, previous_meta, current, projects, states):
+    # A failed backup seat must not freeze a successful seat or erase its history.
+    failed = {seat for seat, state in states.items() if not state['ok']}
+    retained = [r for r in previous if len(r) > 4 and r[4] in failed]
+    combined = {r[0]: r for r in sorted(retained + current, key=lambda r: r[3])}
+    stamps = {seat: state['at'] if state['ok'] else previous_meta.get('seatUpdatedAt', {}).get(seat) or previous_meta.get('updated') for seat, state in states.items()}
+    for seat, state in states.items():
+        state['sourceAsOf'] = stamps[seat]
+    source_stamps = [at for at in stamps.values() if at]
+    metadata = {'updated': min(source_stamps) if source_stamps else None, 'seatUpdatedAt': stamps,
+                'seatStatus': states, 'complete': not failed, 'lastSuccessfulRefresh': max((s['at'] for s in states.values() if s['ok']), default=None),
+                'by': 'PC two-seat GET exporter; failed seats retain last-good rows'}
+    merged_projects = projects + [p for p in previous_projects if p.get('seat') in failed]
+    return sorted(combined.values(), key=lambda r: r[3], reverse=True), merged_projects, metadata
+
+
+def saved_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return default
+
+
 def run():
     results, projects, states = [], [], {}
     for seat, email in SEATS.items():
@@ -155,16 +178,14 @@ def run():
             reason = str(error) if isinstance(error, RuntimeError) else type(error).__name__
             states[email] = {'ok': False, 'at': now(), 'reason': reason,
                 'action': 'Sign in to claude.ai as ' + email + '; refresh its Omni/Claude credential using save-claude-session24.ps1.'}
+    rows, projects, meta = reconcile(saved_json(CO / 'boards/cc/chats.json', []),
+        saved_json(CO / 'boards/cc/projects.json', {}).get('projects', []),
+        saved_json(CO / 'boards/cc/chats-meta.json', {}), results, projects, states)
     status = {'updatedAt': now(), 'seats': states, 'writer': 'PC chat_export24.py'}
     atomic(CO / 'boards/cc/chat-status24.json', status)
-    # Never stamp a stale aggregate as fresh when either seat failed.
-    if not all(s['ok'] for s in states.values()):
-        print('Chats preserved; seats needing re-login: ' + ', '.join(e for e, s in states.items() if not s['ok']))
+    if not any(state['ok'] for state in states.values()):
+        print('Both seats failed; all last-good chat/project data preserved.')
         return 2
-    by_id = {}
-    for row in sorted(results, key=lambda r: r[3], reverse=True):
-        by_id.setdefault(row[0], row)
-    rows = sorted(by_id.values(), key=lambda r: r[3], reverse=True)
     for name in ['chats.json', 'chats-meta.json']:
         p = CO / 'boards/cc' / name
         backup = HOME / (name + '.bak-r24')
@@ -172,10 +193,10 @@ def run():
             backup.write_bytes(p.read_bytes())
     atomic(CO / 'boards/cc/chats.json', rows)
     atomic(CO / 'boards/cc/projects.json', {'updatedAt': now(), 'projects': projects})
-    atomic(CO / 'boards/cc/chats-meta.json', {'updated': now(), 'chats': len(rows),
-        'seatUpdatedAt': {e: s['at'] for e, s in states.items()}, 'by': 'PC two-seat GET exporter'})
-    print('Chat GET export verified: ' + str(len(rows)) + ' conversations with messages')
-    return 0
+    atomic(CO / 'boards/cc/chats-meta.json', {**meta, 'chats': len(rows)})
+    complete = all(state['ok'] for state in states.values())
+    print('Chat GET export: ' + str(len(rows)) + ' conversations; ' + ('both seats current' if complete else 'failed seat retained with its original source date'))
+    return 0 if complete else 2
 
 
 if __name__ == '__main__':

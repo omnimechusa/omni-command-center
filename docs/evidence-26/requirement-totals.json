@@ -1,0 +1,9 @@
+{
+  "rows": 121,
+  "PASS": 85,
+  "FAIL": 36,
+  "historicalClausesIndexed": 2057,
+  "historicalSemanticAuditComplete": false,
+  "fullTomMessagesRead": 447,
+  "fullOtherHumanMessagesRead": 17
+}

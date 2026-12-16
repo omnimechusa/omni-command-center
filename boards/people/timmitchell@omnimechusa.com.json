@@ -31,7 +31,8 @@
       "leadtime",
       "reports",
       "metrics",
-      "timecards"
+      "timecards",
+      "review"
     ],
     "service": [
       "act",
@@ -41,9 +42,12 @@
       "materials",
       "quotes",
       "callbacks",
+      "reports",
+      "maintenance",
       "leadtime",
       "metrics",
-      "timecards"
+      "timecards",
+      "review"
     ],
     "permits": [
       "permits",
@@ -59,5 +63,5 @@
   "dataScope": {
     "departments": []
   },
-  "policyDate": "2026-12-15-team-command-trim"
+  "policyDate": "2026-12-15-R26-addon3"
 }

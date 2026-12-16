@@ -460,15 +460,11 @@ const fieldObserver1204=new IntersectionObserver(entries=>{
 });
 W.construction_field=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
 X.fieldPhoto1204=async d=>{
-  if(!d.path){sheet(source1204(d.url,'Open full photo'));return;}
-  sheet('<div class="loading">Loading photo…</div>');
-  try{
-    const bytes=await spBuf(d.path);
-    const url=URL.createObjectURL(new Blob([bytes]));
-    sheet('<img src="'+url+'" alt="Field report photo" style="width:100%;height:auto">'+source1204(d.url,'Open in SharePoint'));
-    const close=$('#sheetclose');
-    close.addEventListener('click',()=>URL.revokeObjectURL(url),{once:true});
-  }catch(_){sheet(source1204(d.url,'Open full photo')||'<div class="empty">Photo unavailable.</div>');}
+  const buttons=[...view.querySelectorAll('[data-x="fieldPhoto1204"]')],selected=buttons.find(b=>b.dataset.path===d.path&&b.dataset.url===d.url)||buttons.find(b=>b.dataset.path===d.path);
+  const group=selected?.closest('.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
+  if(!rows.length)rows.push(d);
+  const items=rows.map(r=>({alt:'Field report photo',...(r.path?{load:async()=>URL.createObjectURL(new Blob([await spBuf(r.path)]))}:{src:r.url})}));
+  CCPhotoLightbox.openGroup(items,Math.max(0,rows.findIndex(r=>r.path===d.path&&r.url===d.url)));
 };
 
 boot().then(()=>{if(account||DEMO)void bgBadges();});

@@ -107,7 +107,7 @@ const FSTEP = {'3': '3-day', '7': '7-day', '14': '14-day', pick: 'your pick', lo
 const fAdd = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const fDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
 const fLive = d => !/^(won|lost_done|replied|closed|done)$/.test(d.status || '');
-function fDue(d) { const t = todayYMD(); if (!fLive(d)) return false; if (d.status === 'lost_note' || d.status === 'ask_next' || d.status === 'due') return true; if (d.snooze_until && d.snooze_until > t) return false; return !!d.next_date && d.next_date <= t && d.status !== 'lost'; }
+function fDue(d) { const t = todayYMD(); if (!fLive(d)) return false; if (d.snooze_until && d.snooze_until > t) return false; if (d.status === 'lost_note' || d.status === 'ask_next' || d.status === 'due') return true; return !!d.next_date && d.next_date <= t && d.status !== 'lost'; }
 function fuLists(docs, est) { const all = docs.filter(d => est === 'All' || String(d.estimator || '') === est);
   return {all, due: all.filter(fDue).sort((a, b) => String(a.next_date || '').localeCompare(String(b.next_date || ''))), up: all.filter(d => fLive(d) && !fDue(d) && d.status !== 'lost').sort((a, b) => String(a.next_date || '9').localeCompare(String(b.next_date || '9'))), done: all.filter(d => !fLive(d)).sort((a, b) => String(b._at || '').localeCompare(String(a._at || ''))).slice(0, 25)}; }
 function fuCard(d, est) { const t = todayYMD(), note = d.status === 'lost_note', dr = note ? (d.relationship || {}) : (d.draft || {}), body = dr.body || '';

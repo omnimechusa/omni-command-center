@@ -1,0 +1,36 @@
+{
+  "npmTest": "PASS; latest full Windows run after final code changes",
+  "windows": true,
+  "routeCaptures": {
+    "pass": 278,
+    "fail": 0,
+    "pageErrors": 0
+  },
+  "fourTeamRouteWalks": "91 PASS, 4 inventories; twelve active tools each; personal Graph/accounts synthetic",
+  "sidebarLayouts": 36,
+  "nativeNumericCases": 18,
+  "installedPwaUpdate": "PASS v59 to v60; isolated temporary Edge PWA, no Microsoft sign-in",
+  "foregroundSendMocks": "3 PASS; zero real mail sends",
+  "jobsiteUnitMethods": 44,
+  "jobsitePhase2": {
+    "PASS": 18,
+    "FAIL": 2,
+    "BLOCKED": 9
+  },
+  "realInstalledMicrosoftAcceptance": "NOT PERFORMED",
+  "writesForbiddenByUser": "No real sends, BuildOps or QuickBooks writes; no public job pages or changed redirects",
+  "extraProof": "Stored real owner suggested reply and signature, Ideas project picker; four additional private shots",
+  "runtimeAuthCache": "Existing QBO read job persisted its normally rotated OAuth refresh token; no Windows/Claude credential replacement or new scopes",
+  "focusedFinalCaptures": 22,
+  "fourTeamTools": "PASS 12 active routes for each of lucas/josh/jack/tim; actual shared sources, synthetic personal accounts",
+  "qrInteractions": "PASS real shared source; decoded PNG downloads, isolated synthetic code writes only",
+  "pullRefresh": "PASS 390px owner/team touch input, software session",
+  "feedAudit": {
+    "overdue": 19,
+    "total": 122,
+    "asOf": "2026-12-16T04:13:00.636427+00:00"
+  },
+  "currentReplyReview": "PASS 1440/390; real source 41 messages/40 threads, 29 suggestions +11 explicit no-reply; no Graph/mail writes",
+  "teamBoundaryScopeAssertions": 106,
+  "historicalFullRead": "447 Tom +17 other human messages; independent clause acceptance unfinished"
+}

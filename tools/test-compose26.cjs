@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const stored=new Map(),events={},fields=[];
+const c={console,account:{username:'tcm@omnimechusa.com'},cur:{tab:'command'},sub:()=> 'email',RQ:{cards:{e0:{imid:'message-one'}}},render:async()=>{},window:null,MutationObserver:class{observe(){}disconnect(){}},document:{addEventListener:(name,fn)=>events[name]=fn},view:{querySelectorAll:selector=>selector==='textarea,input'?fields:[]},sessionStorage:{getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v)}};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync('lib/compose26.js','utf8'),c);
+const node={id:'',name:'',dataset:{rqt:'e0'},value:'My typed reply!',matches:()=>true,getRootNode:()=>({}),getAttribute:()=>null};fields.push(node);
+const first=c.CCCompose26.keyFor(node);events.input({target:node});
+c.RQ.cards.e0={imid:'different-message'};node.value='New message suggested reply!';c.CCCompose26.restore();assert.equal(node.value,'New message suggested reply!','Reordered Inbox must not transfer text to another email');
+c.RQ.cards.e5={imid:'message-one'};node.dataset.rqt='e5';fields[0]={...node};assert.equal(c.CCCompose26.keyFor(node),first);c.CCCompose26.restore();assert.equal(fields[0].value,'My typed reply!');
+c.account.username='lucas.barker@omnimechusa.com';node.value='Own reply';fields[0]={...node};c.CCCompose26.restore();assert.equal(fields[0].value,'Own reply');assert.notEqual(c.CCCompose26.keyFor(node),first);
+c.sessionStorage.setItem=()=>{throw Error('QuotaExceededError');};node.value='Survives quota';events.input({composedPath:()=>[node]});node.value='';fields[0]={...node};c.CCCompose26.restore();assert.equal(fields[0].value,'Survives quota');fields[0].value='Calculated unit conversion';c.CCCompose26.restore();assert.equal(fields[0].value,'Calculated unit conversion','Never overwrite a live calculator DOM update');
+const date={...node,dataset:{olt:'eta',id:'item-one'},getRootNode:()=>({host:{id:'native-tool'}})};assert(c.CCCompose26.keyFor(date).includes('lead:item-one:eta'));
+assert.equal(c.CCCompose26.keyFor({...date,id:'api-key',dataset:{}}),null);
+console.log('PASS typed-text reload keys: stable message identity, Inbox reorder isolation, signed-seat isolation, lead item fields, native shadow scope, optional storage failure and secret-input exclusion');
