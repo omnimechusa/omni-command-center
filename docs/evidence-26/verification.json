@@ -19,5 +19,6 @@
   },
   "realInstalledMicrosoftAcceptance": "NOT PERFORMED",
   "writesForbiddenByUser": "No real sends, BuildOps or QuickBooks writes; no public job pages or changed redirects",
-  "extraProof": "Stored real owner suggested reply and signature, Ideas project picker; four additional private shots"
+  "extraProof": "Stored real owner suggested reply and signature, Ideas project picker; four additional private shots",
+  "runtimeAuthCache": "Existing QBO read job persisted its normally rotated OAuth refresh token; no Windows/Claude credential replacement or new scopes"
 }

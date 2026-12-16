@@ -1,7 +1,6 @@
 {
   "capturedAt": "2026-12-16T01:44Z",
   "definitionChanges": [],
-  "credentialChanges": [],
   "tasks": [
     {
       "name": "Omni AI Agents",
@@ -641,5 +640,7 @@
       "next": "2026-12-16T09:50:00.0000000Z",
       "missed": 4
     }
-  ]
+  ],
+  "taskAndClaudeCredentialChanges": [],
+  "runtimeAuthCache": "Existing QBO job normal OAuth token rotation; separate from task/Claude credentials"
 }
