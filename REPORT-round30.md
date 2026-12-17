@@ -26,4 +26,6 @@ An actual read of the Engineering account discovered an enabled `[eng] COO dispa
 
 Full private report: `Claude outputs/dispatch/REPORT-round30.md`. Private receipts, task XML, safe config, original failures and amendment evidence remain on the PC/SharePoint.
 
+Hosted Windows CI exposed a fixture clock race: a just-written NTFS file could be fractionally newer than Python's wall clock even with the test age set to zero. Ordinary test tickets now receive explicit old timestamps; the young-file test explicitly sets its fresh timestamp. The production ten-second synchronization guard is unchanged. All20 offline tests pass after this test-only correction.
+
 READY TO MERGE

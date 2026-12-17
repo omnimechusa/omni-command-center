@@ -1,4 +1,4 @@
-import copy,json,os,tempfile,unittest
+import copy,json,os,tempfile,time,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -77,7 +77,11 @@ class EngineTests(unittest.TestCase):
         for p in outputs:Path(p).write_text('FAKE draft')
         return {'id':j['id'],'status':'done','summary':'FAKE complete','outputs':outputs,'worker':'FAKE','model':'FAKE','minutes':0,'at':now()}
     def put(self,j,name=None):
-        p=self.engine.queue/'inbox'/(name or '20261217-0000-'+j['id']+'.json');p.write_text(json.dumps(j));return p
+        p=self.engine.queue/'inbox'/(name or '20261217-0000-'+j['id']+'.json');p.write_text(json.dumps(j))
+        # NTFS timestamps can be fractionally ahead of Python's wall clock on
+        # hosted Windows. Ordinary fixtures are stable/old; age tests set fresh
+        # timestamps explicitly instead of relying on this clock race.
+        stamp=int(time.time())-60;os.utime(p,(stamp,stamp));return p
     def test_actual_source_moves_and_done_model_log_started(self):
         j=job();p=self.put(j);raw=p.read_bytes();r=self.engine.lane('codex')[0]
         self.assertEqual(r['model'],'FAKE-codex');self.assertFalse(p.exists());self.assertNotIn('needs_tom',r)
@@ -94,11 +98,13 @@ class EngineTests(unittest.TestCase):
         self.assertTrue(any(x.read_bytes()==raw for x in paths))
     def test_malformed_goes_failed_with_reason(self):
         p=self.engine.queue/'inbox'/'20261217-0000-malformed.json';p.write_text('{bad')
+        stamp=int(time.time())-60;os.utime(p,(stamp,stamp))
         r=self.engine.lane('codex')[0]
         self.assertEqual(r['status'],'failed');self.assertIn('Invalid job',r['summary']);self.assertFalse(p.exists())
         self.assertEqual(len(list((self.engine.queue/'failed').glob('*.json'))),1)
     def test_young_and_changed_files_stay_inbox(self):
         j=job();p=self.put(j);self.engine.cfg['minimum_age_seconds']=10
+        stamp=time.time();os.utime(p,(stamp,stamp))
         self.assertEqual(self.engine.lane('codex'),[]);self.assertTrue(p.exists())
         self.engine.cfg['minimum_age_seconds']=0;raw=p.read_bytes()
         with patch('engine30.snapshot',side_effect=[(raw,digest(raw)),(raw+b' ',digest(raw+b' '))]):self.assertEqual(self.engine.lane('codex'),[])
