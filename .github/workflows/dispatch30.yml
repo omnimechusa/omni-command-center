@@ -1,0 +1,24 @@
+name: Round30 dispatcher contracts
+on:
+  pull_request:
+    paths:
+      - 'tools/dispatch30/**'
+      - 'ROUND30-SPEC.md'
+      - 'REPORT-round30.md'
+      - '.github/workflows/dispatch30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contracts:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/dispatch30/requirements-unit.txt
+      - run: python -B -m unittest discover -s tools/dispatch30 -p test_round30.py
