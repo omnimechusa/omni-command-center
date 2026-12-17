@@ -22,3 +22,11 @@ __pycache__/
 /tools/pc28/codeonly/evidence/
 # Superseded dispatcher prototype; reviewed implementation is on round30-dispatch.
 /tools/dispatch28/
+
+# Round30 private runtime/evidence never committed
+tools/dispatch30/legacy-r28/
+**/__pycache__/
+*.pyc
+*.private.*
+**/vendor30/
+**/.venv30/
