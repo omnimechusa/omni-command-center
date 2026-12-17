@@ -1,7 +1,9 @@
+// Owner chat controls hotfix 2026-12-17; v61 transport retained.
 // Versioned Pages shell. SharePoint data always uses the network.
 const SHELL = 'omni-cc-v61';
 const VERSION = 61;
 const FILES = [
+ 'lib/chat-controls28.js?v=61',
  'lib/owner-requests27.js?v=61','lib/team-drive27.js?v=61','app27.js?v=61','lib/restore27.js?v=61','round27.css?v=61',
   'lib/team-finish26.js?v=61', 'lib/bank26.js?v=61',
  'lib/compose26.js?v=61',
