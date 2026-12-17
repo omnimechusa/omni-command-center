@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-17T15:16:32.805382+00:00",
+  "source": "C:/OmniAgent/shifts/fallback_pc_slots28.py",
+  "repositorySource": "tools/pc28/fallback_pc_slots28.py",
+  "installedRawSHA256": "7e78b33b187b0afc081c150eecb9d786547eb980855460e50f116e5e08f1e772",
+  "canonicalGitLFSHA256": "7e78b33b187b0afc081c150eecb9d786547eb980855460e50f116e5e08f1e772",
+  "moduleASTSHA256": "582b0aca55ea678f403a8cda7bdf9c8dc7ec8f09971bfc7dfe33a6d88714f8fc",
+  "functionsASTSHA256": {
+    "consumer": "3c6b6e2af44c20f1458f97e320ab1bf85ba5a8303c2f7d73cbc209859b1ba9b7",
+    "canonical": "6c1b220c9b821ced5c1f78f7e7fd95f3f673a4daa780c2193a59df83d3b3009c",
+    "healthy_pc": "65e6cef04c4f81b8e1a4895865ef59c252fab8e8ce10608c1a2f0659d88bb679",
+    "load_json": "642c70fad606d42329384b69de4d97cb9a968fd52c8b287cec15db2e29e54b0c",
+    "release_readiness": "66eef3d6ffb09c00a5ec12067a8a99eab69be05f0061714bd0c90d37e0495204",
+    "release_closed": "d64b65aca7cabfeef96432576d4e334537d90462d868372f5bff8e302d0831f4",
+    "snapshot": "1fd4fb87f5192cc7379cd3ed1a902839a2730b339f2e76126b18fe198d2df0df",
+    "routing": "967fc266df5473f2933e5f676137907446c78b84b67b404293cbe893942ed42c",
+    "prepare": "790395e9ed54972d7688c906a8223a6ab26ddbd7ff61ff0d94909e102ccd8626",
+    "remaining": "36d04fadd27b6e3b1630ccc6d6b760bb6b06dd398e81438141dc8934006689c7",
+    "claim_handoff_observation": "d1741ce0221e313d72953312443366e94ec9c3bdf223413b90abfa8ce1f92176",
+    "journal_action": "3a4c750f210977ec2f053b63474238c9fef6ceb5cacc99acf79e8ac8bae06fbd"
+  },
+  "localSourceExactInstalledOrGitLF": true
+}

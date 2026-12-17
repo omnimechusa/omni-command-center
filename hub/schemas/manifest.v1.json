@@ -33704,6 +33704,152 @@
         "productionWriteClaim": false
       },
       "noPrivateGETClaim": true
+    },
+    {
+      "id": "runner-todo-actions28",
+      "pattern": "^Open Construction Projects/Claude outputs/assistant/todo-actions/todo-done-check-[A-Za-z0-9_.-]+-(?:00-add|10-complete)-[a-f0-9]{32}\\.json$",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "required": [
+          "action",
+          "listId"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "add",
+              "complete"
+            ]
+          },
+          "listId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "due": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "const": ""
+              },
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d$"
+              }
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignee": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "person": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "add"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "taskId"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": false
+      },
+      "schemaFile": "feeds-v1/runner-todo-actions28.schema.json",
+      "fixture": {
+        "action": "complete",
+        "listId": "FAKE_LIST_28",
+        "taskId": "FAKE_TASK_28"
+      },
+      "fixtureKind": "Explicit FAKE request fields; no live action file or customer values",
+      "sourceValidated": false,
+      "coverageStatus": "Actual producer + GET-only Flow consumer shape verified; synthetic first-write final-name acceptance required; no live action claim",
+      "producerEvidence": {
+        "source": "runner/src/todo_pipeline.py",
+        "lines": [
+          175,
+          178,
+          179,
+          180
+        ],
+        "publicationPlanner": "runner/src/publish.py:receipt_buffers",
+        "deterministicFilenameOnly": true
+      },
+      "consumerEvidence": {
+        "definitionSnapshotSHA256": "7e7a30e081f335416b59c19dbac42f3263dfeac2473dc52b2e4f9b740f41cb3b",
+        "metadataProjectionSHA256": "bd41bbd886837fdb36504baa13baaa34fd4029e0c90ea96bd2e5f59e312cf4d3",
+        "noParseJSONSchema": true,
+        "dueOptionalBoth": true,
+        "routingAliases": [
+          "owner",
+          "assignee",
+          "person"
+        ],
+        "bodyBytesPreserved": true,
+        "UUIDRequired": false,
+        "sourceFields": [
+          "action",
+          "listId",
+          "title",
+          "taskId",
+          "due",
+          "owner / assignee / person"
+        ]
+      },
+      "cadence": {
+        "kind": "on-qualified-publication",
+        "intervalSeconds": null
+      }
     }
   ],
   "integration": {

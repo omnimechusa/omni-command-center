@@ -59,6 +59,15 @@ class CentralSource(unittest.TestCase):
         self.assertEqual(actual,self.binding['functionsASTSHA256'])
         self.assertIn('dispatch',actual);self.assertIn('remaining',actual)
 
+    def test_repo_fallback_source_matches_installed_byte_and_AST_binding(self):
+        path=RUNNER.parent/'tools/pc28/fallback_pc_slots28.py'
+        raw=path.read_bytes();binding=json.loads((RUNNER/'integration/fallback-pc-slots28-binding.json').read_text('utf-8'))
+        sha=lambda value:hashlib.sha256(value).hexdigest()
+        self.assertIn(sha(raw),(binding['installedRawSHA256'],binding['canonicalGitLFSHA256']))
+        tree=ast.parse(raw.decode('utf-8-sig'))
+        self.assertEqual(sha(ast.dump(tree,include_attributes=False).encode()),binding['moduleASTSHA256'])
+        self.assertEqual({n.name:sha(ast.dump(n,include_attributes=False).encode()) for n in tree.body if isinstance(n,ast.FunctionDef)},binding['functionsASTSHA256'])
+
     def test_no_credential_material_or_stub_consumer_was_added(self):
         self.assertEqual(self.binding['credentialLiteralScanFindings'],[])
         self.assertNotIn(b'-----BEGIN '+b'PRIVATE KEY-----',self.raw)

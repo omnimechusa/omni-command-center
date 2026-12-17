@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import run as controller
 import pipelines,qualification,consumer28
 from storage import encoded,digest
+from ci_contract_fixture28 import bind_ci_runtime,public_document,public_artifact
 
 JOB='ideas-judgment-r27'
 FILES=['boards/parking/'+n for n in ('items.json','from-others27.json','suggested27.json','review27.json')]
@@ -22,16 +23,17 @@ def spawned_fixture_pipeline(job_name,root,workspace,skills,**kwargs):
  after[FILES[-1]].update(examinedIds=['old','actually-reviewed'],remainingCount=99998)
  for p,v in after.items():
   target=candidate/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(encoded(v))
- source='boards/parking/source-details27/actual-chosen-source.html'
- (candidate/source).parent.mkdir(parents=True,exist_ok=True);(candidate/source).write_bytes(b'<html>Selected fixture source only.</html>')
+ source,html=public_artifact('ideas-source-details28')
+ (candidate/source).parent.mkdir(parents=True,exist_ok=True);(candidate/source).write_bytes(html)
  return {'job':JOB,'model':'gpt-6-luna','realInputsReviewed':True,'sourceHashes':control['sourceHashes'],'runtime':[{'toolEvents':0,'exitCode':0,'timedOut':control['failedModel'],'runtimeSeconds':30.157}],'runtimeSeconds':95,'candidateRoot':str(candidate),'diff':{'actualModelRecords':1,'recordsMerged':1,'coverage':{'modelReviewed':1},'complete':False,'remainingCount':99998,'qualityAcceptance':False,'substanceMatch':False,'conflicts':[],'issues':[],'sourceBlockers':['Teams'],'outputPaths':FILES+[source],'fileCAS':{p:digest((Path(root)/p).read_bytes()) for p in FILES}}}
 
 class IdeasController(unittest.TestCase):
+ def setUp(self):self.enterContext(bind_ci_runtime())
  def fixture(self,failed_model=False):
   temporary=tempfile.TemporaryDirectory(dir='C:/OmniAgent/runner/_test');self.addCleanup(temporary.cleanup);base=Path(temporary.name)
   output=base/'business';home=base/'runner';work=base/'private';home.mkdir()
   def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(encoded(value))
-  original={p:({'docs':{'old':{'status':'Doing','userEdit':'keep'}},'metadata':'preserve'} if p!=FILES[-1] else {'examinedIds':['old'],'remainingCount':99999,'complete':False}) for p in FILES}
+  original={p:public_document(p) for p in FILES};original[FILES[-1]].update(examinedIds=['old'],remainingCount=99999,complete=False)
   for p,v in original.items():write(output/p,v)
   write(output/'gate/shift-journal.json',{'events':[]})
   rules=output/'gate/procedures/shift-rules.txt';rules.parent.mkdir(parents=True,exist_ok=True);rules.write_text('R28 PC OCCURRENCE CLAIM V1',encoding='utf-8')
@@ -45,7 +47,7 @@ class IdeasController(unittest.TestCase):
    self.assertEqual(kwargs['chosen_model'],'gpt-6-luna');self.assertEqual(kwargs['budget'],240)
    candidate=workspace/'_test/candidate';after=copy.deepcopy(original);after[FILES[-1]].update(examinedIds=['old','actually-reviewed'],remainingCount=99998)
    for p,v in after.items():write(candidate/p,v)
-   source='boards/parking/source-details27/actual-chosen-source.html';(candidate/source).parent.mkdir(parents=True,exist_ok=True);(candidate/source).write_bytes(b'<html>Selected fixture source only.</html>')
+   source,html=public_artifact('ideas-source-details28');(candidate/source).parent.mkdir(parents=True,exist_ok=True);(candidate/source).write_bytes(html)
    return {'job':JOB,'model':'gpt-6-luna','realInputsReviewed':True,'sourceHashes':proof['sourceHashes'],'runtime':[{'toolEvents':0,'exitCode':0,'timedOut':failed_model,'runtimeSeconds':30.157}],'runtimeSeconds':95,'candidateRoot':str(candidate),'diff':{'actualModelRecords':1,'recordsMerged':1,'coverage':{'modelReviewed':1},'complete':False,'remainingCount':99998,'qualityAcceptance':False,'substanceMatch':False,'conflicts':[],'issues':[],'sourceBlockers':['Teams'],'outputPaths':FILES+[source],'fileCAS':{p:digest((output/p).read_bytes()) for p in FILES}}}
   original_path=controller.Path
   contexts=[patch.object(controller,'HOME',home),patch.object(controller,'WORK',work),patch.object(controller,'OUTPUT',output),patch.object(controller,'Path',side_effect=lambda value:central if str(value)=='C:/OmniAgent/shifts/shifts.py' else original_path(value)),patch('scheduler_budget28.read_actual_limit',return_value={'actualExecutionTimeLimit':'PT420S','actualSchedulerSeconds':420})]

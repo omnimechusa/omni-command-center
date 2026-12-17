@@ -17,7 +17,12 @@ from storage import atomic,digest,encoded
 
 class PublishTests(unittest.TestCase):
     def setUp(self):
-        self.base=ROOT/'_test'/('publish-'+uuid.uuid4().hex)
+        # CAS/WAL unit fixtures are intentionally not business-schema fixtures.
+        # The sealed-runtime boundary is exercised without a mock in
+        # test_feed_contract_publish28.py; no production bypass is installed.
+        contracts=patch('publish.ContractBatch');self.addCleanup(contracts.stop)
+        contracts.start().return_value.ensure.side_effect=lambda d:{k:bytes(v) for k,v in d.items()}
+        self.base=Path('C:/OmniAgent/runner/_test')/('publish-'+uuid.uuid4().hex)
         self.root=self.base/'co';self.work=self.base/'work'
         self.journal=self.root/'gate/shift-journal.json'
         atomic(self.journal,encoded({'events':[],'unrelated':{'keep':True}}))

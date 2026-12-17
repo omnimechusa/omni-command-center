@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '20.20.2'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,7 +39,7 @@ jobs:
           npm install --prefix $tools --no-audit --no-fund playwright@1.65.1 typescript@5.9.3 ajv@8.17.1 ajv-formats@3.0.1 pngjs@7.0.0 pixelmatch@7.1.0 yaml@2.8.2
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "NODE_PATH=$tools/node_modules" >> $env:GITHUB_ENV
-          python -m pip install tzdata openpyxl==3.1.5 -r tools/pc28/requirements-feed-guard28.txt
+          python -m pip install tzdata openpyxl==3.1.5 -r tools/pc28/requirements-feed-guard28.txt -r tools/pc28/requirements-contract-builder28.txt
       - name: Install locked Hub runtime before board guards
         shell: pwsh
         run: |
@@ -48,7 +48,18 @@ jobs:
       - name: Existing npm and R27 guards
         run: npm test
       - name: Runner host, coordination and publication regressions
-        run: python -m unittest discover -s runner/tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $fixtureRoot = 'C:/OmniAgent/runner/_test/ci28-public-contract-runtime'
+          $fixtureMetadata = 'C:/OmniAgent/runner/_test/ci28-public-contract-metadata.json'
+          $nodeBinary = (Get-Command node.exe).Source
+          python -B tools/pc28/deploy_contract_runtime28.py --ci-fixture --node $nodeBinary --output-root $fixtureRoot --receipt $fixtureMetadata
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:R28_TEST_CONTRACT_METADATA = $fixtureMetadata
+          python runner/tests/run_portable_suite28.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Inventory size and public evidence hygiene
         run: node tools/test-evidence28.cjs
       - name: Preserve REQUIREMENTS-27 baseline

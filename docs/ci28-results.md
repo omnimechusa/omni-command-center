@@ -2,6 +2,12 @@
 
 Current disposition: local implementation fixes tested; **no Azure deployment, swap, public preview or rollback executed by this worker**. Main owns the cloud window and Git operations. Current runner/release-aware central routing status is maintained in [runner28-results.md](runner28-results.md); its task enablement is separate from CI deployment acceptance.
 
+Hosted runner CI update, December 17: run `50084533016` failed with 29 errors and one skip. Of the errors, 27 were synthetic targets on the hosted D: checkout crossing production's C: atomic staging boundary; four fixture classes now use owned `C:/OmniAgent/runner/_test` targets. Production staging and atomic rename remain unchanged. Two tests now read the actual repository fallback module with installed byte/AST binding. The filing comparison now uses a bound, exact public extraction of the trusted writer's three pure normalizer definitions rather than skipping when its installed writer is absent. The affected focused suite passed 84 tests with zero skips.
+
+The complete mandatory suite now rejects skips as well as errors. The new publisher tests now use public synthetic inputs and a sealed runtime built from public validator source. CI builds that runtime before all runner tests, with explicit Node20.20.2, packaging26.4 and step-local UTF8. The fixture was built successfully without activating a production guard. All 186 workflow/package/privacy/fixture checks passed locally on that exact Node version.
+
+The resulting complete process-only cold-host audit ran **492 tests: 491 passed, one error, zero skips**, in 131.831 seconds. Installed source/auth/business inputs were unavailable and external network was blocked. All original hosted failures and the original skip are resolved. The remaining error is a real registry gap: deterministic `assistant/todo-actions/...-10-complete-....json` is rejected as `unregistered_not_a_pass`. Its positive assertion remains intact; the schema/publisher owners must supply the typed dynamic action contract, then the fixture must be rebuilt and tests rerun. Until that check and the actual hosted rerun succeed, runner CI is **NOT READY**. No business packets, signatures, credentials or private acceptance receipts are copied into CI fixtures.
+
 | Check | Actual observation |
 | --- | --- |
 | Workflow/package/privacy/fixture helper checks | **128 PASS** on latest local Node v26.13.1 run; zero Azure calls or deployment; hosted CI explicitly selects Node 20 |

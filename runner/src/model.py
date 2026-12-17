@@ -58,10 +58,15 @@ def runtime(args,prompt,env,directory,timeout):
     return stdout_path.read_bytes(),stderr_path.read_bytes(),process.returncode,timed_out
 
 
-def invoke(prompt, model, directory, timeout=45, schema=None):
-    if not 1 <= timeout <= 120:
-        raise ValueError('runtime_budget_out_of_range')
+def invoke(prompt, model, directory, timeout=45, schema=None, *, qualification_timeout=False, caller_timeout_limit=120):
     directory = Path(directory).resolve()
+    if type(caller_timeout_limit) is not int or not 120<=caller_timeout_limit<=600:raise ValueError('caller_timeout_limit_out_of_range')
+    if type(qualification_timeout) is not bool:raise ValueError('qualification_timeout_must_be_boolean')
+    if qualification_timeout:
+        private=Path('C:/OmniAgent/runner/_test').resolve()
+        if directory==private or not directory.is_relative_to(private):raise ValueError('extended_runtime_requires_private_qualification_workspace')
+    if not 1 <= timeout <= (600 if qualification_timeout else caller_timeout_limit):
+        raise ValueError('runtime_budget_out_of_range')
     directory.mkdir(parents=True, exist_ok=True)
     executable = shutil.which('codex.exe') or shutil.which('codex.cmd') or shutil.which('codex')
     if not executable:
@@ -108,7 +113,9 @@ def invoke(prompt, model, directory, timeout=45, schema=None):
     usage = next((e.get('usage') for e in reversed(events) if e.get('type') == 'turn.completed'), None)
     receipt = {'model': model, 'exitCode': returncode, 'timedOut': timed_out,
                'runtimeSeconds': round(time.monotonic()-started, 3), 'usage': usage,
-               'toolEvents': len(tools), 'paidApi': False}
+               'toolEvents': len(tools), 'paidApi': False,
+               'timeoutSeconds':timeout,'privateQualificationTimeout':qualification_timeout,
+               'callerTimeoutLimit':caller_timeout_limit}
     # Raw CLI output remains private in runner/_test, not in shared/public reports.
     (directory / 'stdout.jsonl').write_bytes(stdout)
     (directory / 'stderr.txt').write_bytes(stderr)

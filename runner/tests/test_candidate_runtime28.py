@@ -4,6 +4,7 @@ import sys
 import threading
 import time
 import unittest
+from unittest.mock import patch
 import uuid
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -49,6 +50,14 @@ class CandidateRuntime(unittest.TestCase):
         with completed_host_work(lambda *e:events.append(e),cancel,time.monotonic()+30):
             with self.assertRaisesRegex(Blocked,'revoked_source_work'):source.read('fixture.json')
         self.assertEqual(events,[]);self.assertFalse(source.receipts)
+    def test_fk_forwards_real_call_bound_but_raw_attempt_cannot_renew_progress(self):
+        import model
+        events=[];runtime={'exitCode':0,'timedOut':False,'toolEvents':0}
+        with patch.object(model,'invoke',return_value=(runtime,{'complete':True})) as native:
+            with completed_host_work(lambda *e:events.append(e),threading.Event(),time.monotonic()+700,job='field-knowledge-delta'):
+                receipt,value=model.invoke('fixture','fixture',self.work,timeout=600,caller_timeout_limit=600)
+            self.assertEqual(native.call_args.kwargs['timeout'],600);self.assertEqual(native.call_args.kwargs['caller_timeout_limit'],600)
+        self.assertTrue(value['complete']);self.assertEqual(events,[])
 
     def test_actual_spawn_preserves_full_long_source_quality_and_model_options(self):
         before=(self.source/'fixture.json').read_bytes()

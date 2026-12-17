@@ -20,17 +20,28 @@ def js_resolve(name,parent):
   if (candidate/'package.json').is_file():return candidate
  raise RuntimeError('Pinned Node dependency unavailable: '+name)
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--source-freeze',type=pathlib.Path);args=parser.parse_args();freeze_raw=args.source_freeze.read_bytes() if args.source_freeze else None;freeze=json.loads(freeze_raw) if freeze_raw else None
+ parser=argparse.ArgumentParser();parser.add_argument('--source-freeze',type=pathlib.Path);parser.add_argument('--node',type=pathlib.Path);parser.add_argument('--output-root',type=pathlib.Path);parser.add_argument('--receipt',type=pathlib.Path);parser.add_argument('--ci-fixture',action='store_true');args=parser.parse_args();freeze_raw=args.source_freeze.read_bytes() if args.source_freeze else None;freeze=json.loads(freeze_raw) if freeze_raw else None
+ if sys.version_info[:2]!=(3,12) or os.name!='nt':raise RuntimeError('This sealed Windows runtime builder requires Python3.12 on Windows')
+ if args.ci_fixture and not all([args.node,args.output_root,args.receipt]):raise RuntimeError('CI fixture requires explicit --node, --output-root and --receipt; no production defaults')
+ closure_lock=REPO/'tools/pc28/requirements-contract-builder28.txt'
+ if args.ci_fixture:
+  for line in closure_lock.read_text(encoding='utf-8').splitlines():
+   if not line or line.startswith('#'):continue
+   name,pinned=line.split('==')
+   if md.version(name)!=pinned:raise RuntimeError('CI dependency closure mismatch: '+name)
+ base=args.output_root.resolve() if args.output_root else BASE;node_source=args.node.resolve() if args.node else NODE;receipt_path=args.receipt.resolve() if args.receipt else EVIDENCE/'runtime-deployment.json'
+ if args.ci_fixture and (base==BASE.absolute() or base.is_relative_to(BASE.absolute())):raise RuntimeError('CI fixture cannot use the production runtime root')
  if freeze:
   mismatches=[r['path'] for r in freeze['files'] if sha((REPO/r['path']).read_bytes())!=r['sha256']]
   if mismatches:raise RuntimeError('Source freeze no longer matches; no runtime built: '+', '.join(mismatches))
- BASE.mkdir(parents=True,exist_ok=True);EVIDENCE.mkdir(parents=True,exist_ok=True);stage=BASE/('_build-'+uuid.uuid4().hex);stage.mkdir();before={name:sha((REPO/name).read_bytes()) for name in SOURCES};source_schema={p.relative_to(REPO).as_posix():sha(p.read_bytes()) for p in files(REPO/'hub/schemas')}
+ base.mkdir(parents=True,exist_ok=True);receipt_path.parent.mkdir(parents=True,exist_ok=True);stage=base/('_build-'+uuid.uuid4().hex);stage.mkdir();before={name:sha((REPO/name).read_bytes()) for name in SOURCES};source_schema={p.relative_to(REPO).as_posix():sha(p.read_bytes()) for p in files(REPO/'hub/schemas')}
  if freeze_raw:(stage/'qualified-source-freeze.json').write_bytes(freeze_raw)
+ if args.ci_fixture:copy(closure_lock,stage/'python-closure.lock.txt')
  for name in SOURCES:copy(REPO/name,stage/name)
  for name in source_schema:copy(REPO/name,stage/name)
- version=subprocess.check_output([str(NODE),'--version'],text=True).strip()
+ version=subprocess.check_output([str(node_source),'--version'],text=True).strip()
  if version!='v20.20.2':raise RuntimeError('Only reviewed Node20.20.2 is allowed')
- copy(NODE,stage/'node/node.exe');lock=json.loads((REPO/'hub/package-lock.json').read_text());js={};todo=[js_resolve(name,REPO/'hub') for name in JS_ROOTS]
+ copy(node_source,stage/'node/node.exe');lock=json.loads((REPO/'hub/package-lock.json').read_text());js={};todo=[js_resolve(name,REPO/'hub') for name in JS_ROOTS]
  while todo:
   package=todo.pop();relative=package.relative_to(REPO/'hub').as_posix()
   if relative in js:continue
@@ -45,7 +56,7 @@ def main():
    if not data.get('peerDependenciesMeta',{}).get(name,{}).get('optional'):todo.append(js_resolve(name,package))
  (stage/'hub/package.json').write_text(json.dumps({'name':'immutable-pc-feed-contract28','private':True,'type':'module','dependencies':{name:json.loads((js_resolve(name,REPO/'hub')/'package.json').read_text())['version'] for name in JS_ROOTS}},indent=2)+'\n',encoding='utf-8')
  (stage/'js-dependencies.lock.json').write_text(json.dumps(js,indent=2)+'\n',encoding='utf-8')
- pyhome=pathlib.Path(sys.executable).parent;py=stage/'python';py.mkdir()
+ pyhome=pathlib.Path(sys.base_prefix);py=stage/'python';py.mkdir()
  for name in ['python.exe','python3.dll','python312.dll','vcruntime140.dll','vcruntime140_1.dll']:copy(pyhome/name,py/name)
  for path in (pyhome/'DLLs').iterdir():
   if path.is_file() and path.suffix.lower() in ['.pyd','.dll']:copy(path,py/'DLLs'/path.name)
@@ -75,7 +86,7 @@ def main():
  (stage/'python-dependencies.lock.json').write_text(json.dumps(python,indent=2)+'\n',encoding='utf-8')
  if any(sha((REPO/name).read_bytes())!=value for name,value in {**before,**source_schema}.items()):raise RuntimeError('Concurrent validator/schema edit; incomplete build retained, not installed')
  if freeze and (args.source_freeze.read_bytes()!=freeze_raw or any(sha((REPO/r['path']).read_bytes())!=r['sha256'] for r in freeze['files'])):raise RuntimeError('Source freeze changed during build; build retained, not installed')
- info={'nodeVersion':version,'nodeSHA256':sha(NODE.read_bytes()),'pythonVersion':sys.version.split()[0],'pythonSourceExeSHA256':sha(pathlib.Path(sys.executable).read_bytes()),'sourceFileHashes':before,'schemaFileHashes':source_schema,'jobOrModelRuns':0,'liveActivation':False,'runtimeCodeUsesMutableBranch':False};(stage/'runtime.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
+ info={'nodeVersion':version,'nodeSHA256':sha(node_source.read_bytes()),'pythonVersion':sys.version.split()[0],'pythonSourceExeSHA256':sha((pyhome/'python.exe').read_bytes()),'sourceFileHashes':before,'schemaFileHashes':source_schema,'jobOrModelRuns':0,'liveActivation':False,'runtimeCodeUsesMutableBranch':False,'publicSourceCIFixture':args.ci_fixture};(stage/'runtime.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
  # Smoke with ONLY the bundled interpreter/path/dependencies. No jobs or live writes.
  smoke="import sys,json;import feed_guard28,jsonschema,requests,rfc3339_validator;from jsonschema import FormatChecker;print(json.dumps({'paths':sys.path,'formats':sorted(FormatChecker().checkers)}))"
  test=subprocess.run([str(py/'python.exe'),'-I','-B','-c',smoke],capture_output=True,text=True,timeout=30)
@@ -84,7 +95,7 @@ def main():
  if any('c:/ai/' in p.lower().replace('\\','/') for p in paths['paths']):raise RuntimeError('Mutable branch import path in standalone runtime')
  node=subprocess.run([str(stage/'node/node.exe'),'--input-type=module','-e',"import './hub/src/contracts.js';console.log(JSON.stringify({ok:true,node:process.version}))"],cwd=stage,capture_output=True,text=True,timeout=45)
  if node.returncode:raise RuntimeError('Standalone Node policy import failed; build retained')
- manifest=inventory(stage);tree=sha(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode());destination=BASE/tree
+ manifest=inventory(stage);tree=sha(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode());destination=base/tree
  tree_manifest={'version':1,'treeSHA256':tree,'files':manifest};(stage/'tree-manifest.json').write_text(json.dumps(tree_manifest,indent=2)+'\n',encoding='utf-8')
  if destination.exists():
   if inventory(destination)!=manifest:raise RuntimeError('Existing content-addressed tree differs; never overwrite/merge')
@@ -96,5 +107,5 @@ def main():
     if attempt==5:raise
     time.sleep(2)
  for path in files(destination):os.chmod(path,stat.S_IREAD)
- receipt={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'state':'IMMUTABLE_RUNTIME_PREPARED_NOT_ACTIVATED','treeSHA256':tree,'runtime':str(destination),'files':len(manifest)+1,'bytes':sum(r['bytes'] for r in manifest),'bytesExcludesTreeManifest':True,'totalBytes':sum(r['bytes'] for r in manifest)+(destination/'tree-manifest.json').stat().st_size,'nodeVersion':version,'pythonPackages':python,'nodePackages':js,'standalonePythonPaths':paths,'schemas':len(source_schema),'sourceHashes':before,'checks':{'standalonePython':True,'standaloneNode':True,'mutableBranchDependency':False,'liveGuardActivation':False,'publisherEdited':False,'jobsOrModelsRun':False}};(EVIDENCE/'runtime-deployment.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:receipt[k] for k in ['state','treeSHA256','runtime','files','bytes','nodeVersion','schemas']}))
+ receipt={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'state':'IMMUTABLE_RUNTIME_PREPARED_NOT_ACTIVATED','treeSHA256':tree,'runtime':str(destination),'files':len(manifest)+1,'bytes':sum(r['bytes'] for r in manifest),'bytesExcludesTreeManifest':True,'totalBytes':sum(r['bytes'] for r in manifest)+(destination/'tree-manifest.json').stat().st_size,'nodeVersion':version,'pythonVersion':sys.version.split()[0],'manifestSHA256':sha((destination/'hub/schemas/manifest.v1.json').read_bytes()),'publicSourceCIFixture':args.ci_fixture,'pythonPackages':python,'nodePackages':js,'standalonePythonPaths':paths,'schemas':len(source_schema),'sourceHashes':before,'checks':{'standalonePython':True,'standaloneNode':True,'mutableBranchDependency':False,'liveGuardActivation':False,'publisherEdited':False,'jobsOrModelsRun':False}};receipt_path.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:receipt[k] for k in ['state','treeSHA256','runtime','files','bytes','nodeVersion','schemas']}))
 if __name__=='__main__':main()

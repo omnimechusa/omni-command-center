@@ -1,9 +1,10 @@
-R28 first-claim file RPC: concrete M365 operations (production not yet enabled)
+R28 first-claim file RPC: production control plane enabled 2026-12-17 05:17 PT
 
 Use the SharePoint connector's existing native file operations, through an
 already available wrapper. Do not invent a new endpoint, task, token or login.
-The connector operation IDs below are concrete; the deployed wrapper's exposed
-tool name and a positive owner-created request remain integration proof gates.
+The connector operation IDs below are concrete. Positive native owner-created
+request/receipt E2E remains PENDING the queued existing engineering run; it is
+not an additional approval gate or evidence of business-source freshness.
 
 Site (`dataset`): `https://omnimechusa.sharepoint.com/sites/OmniMech`.
 Library: `Shared Documents`.
@@ -18,8 +19,9 @@ receipts or journal copies.
 
 1. Read the authoritative current gate/dayplan and unchanged JOB LIST. Preserve
    its exact job, shift and original scheduled PT occurrence. No arbitrary job
-   names or invented occurrences. The server admits only its own fresh dayplan
-   jobs/recovery entries. All 29 Cloud jobs are eligible by actual schedule;
+   names or invented occurrences. The server binds its own current JOB LIST,
+   job/date and recovery entries; missing/stale source work fails open without
+   inventing source freshness. All 29 Cloud jobs remain eligible by actual schedule;
    five PC adapters share their canonical occurrences, not a separate journal.
 2. Generate a new canonical lowercase UUID `requestId`. Use SharePoint
    `CreateFile(dataset,folderPath,name,body)` exactly once, never overwrite.

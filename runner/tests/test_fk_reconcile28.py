@@ -24,7 +24,8 @@ class RevisionPlanTests(unittest.TestCase):
     def test_composer_must_patch_obsolete_instruction_and_timeout_needs_successful_full_retry(self):
         item={'id':'job:FAKE','kind':'job','delta':True,'target':'Jobs/26154 FAKE.md','sources':[{'id':'s1','text':'FAKE current workflow has 12 steps.\n'}]}
         old='# FAKE\nOld active workflow has 16 steps.\n';timeouts=[];extractions=[0]
-        def invoke(prompt,model,work,timeout,schema):
+        def invoke(prompt,model,work,timeout,schema,**kwargs):
+            self.assertEqual(kwargs.get('caller_timeout_limit',120),600 if timeout>120 else 120)
             timeouts.append(timeout);good={'exitCode':0,'timedOut':False,'toolEvents':0}
             if 'extract' in Path(work).parts:
                 extractions[0]+=1
@@ -36,9 +37,9 @@ class RevisionPlanTests(unittest.TestCase):
                 'edits':[{'paragraphId':'P2','after':'FAKE current workflow has 12 steps.\n','sourceIds':['S1']}]}]}
         with tempfile.TemporaryDirectory() as temp,patch('model.invoke',side_effect=invoke):
             result=model_writer(item,{'existingDigest':old},Path(temp))
-        self.assertEqual(result['files'][0]['sourceIds'],['s1']);self.assertEqual(timeouts[:3],[90,120,120])
-        def append_only(prompt,model,work,timeout,schema):
-            receipt,value=invoke(prompt,model,work,timeout,schema)
+        self.assertEqual(result['files'][0]['sourceIds'],['s1']);self.assertEqual(timeouts[:3],[90,120,600]);self.assertEqual(timeouts[-1],120)
+        def append_only(prompt,model,work,timeout,schema,**kwargs):
+            receipt,value=invoke(prompt,model,work,timeout,schema,**kwargs)
             if 'compose' in Path(work).parts:value['files'][0].update(mode='append',content='FAKE current workflow has 12 steps.',edits=[])
             return receipt,value
         with tempfile.TemporaryDirectory() as temp,patch('model.invoke',side_effect=append_only):

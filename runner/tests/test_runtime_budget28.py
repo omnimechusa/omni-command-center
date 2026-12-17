@@ -61,6 +61,28 @@ class RuntimeBudgets(unittest.TestCase):
         self.assertGreater(limits_for('field-knowledge-delta').seconds,3600)
         self.assertGreater(limits_for('ideas-judgment-r27').seconds,600)
         with self.assertRaises(ValueError):limits_for('reply-drafts',86400)
+    def test_fk_alone_has_600_call_margin_and_early_completed_work_renewal(self):
+        fk=limits_for('field-knowledge-delta')
+        self.assertEqual((fk.seconds,fk.idle_seconds,fk.lease_seconds,fk.renew_below_seconds),(21600,660,900,660))
+        for job in DEFAULT_SECONDS:
+            if job!='field-knowledge-delta':
+                other=limits_for(job);self.assertEqual((other.idle_seconds,other.lease_seconds,other.renew_below_seconds),(240,300,180))
+        with self.assertRaises(ValueError):limits_for('field-knowledge-delta',21601)
+        claim={**self.claim,'leaseUntil':(self.clock.utc()+timedelta(seconds=900)).isoformat()}
+        fence=WorkFence(fk,claim,self.renew,lambda claim:True,self.clock.monotonic,self.clock.utc)
+        original_deadline=fence.overall_deadline
+        for unit in ('first-600-second-result','second-600-second-result'):
+            self.clock.advance(600);fence.check()
+            previous=len(self.calls);fence.check();self.assertEqual(len(self.calls),previous)
+            fence.completed_work('typed_result_validated',unit)
+            self.assertEqual(len(self.calls),previous+1)
+            self.assertEqual(fence.lease_until,self.clock.utc()+timedelta(seconds=900))
+            self.assertEqual(fence.overall_deadline,original_deadline)
+            self.assertEqual(self.calls[-1]['lease_seconds'],900)
+        self.assertEqual(original_deadline,self.clock.epoch+timedelta(hours=6))
+        self.clock.advance(660)
+        with self.assertRaisesRegex(Blocked,'no_completed_host_progress'):fence.check()
+        self.assertEqual(len(self.calls),2)
 
     def test_completed_distinct_host_work_renews_but_timer_checks_do_not(self):
         fence=self.fence();self.clock.advance(121)

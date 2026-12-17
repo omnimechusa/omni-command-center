@@ -18,7 +18,7 @@ from storage import atomic,encoded
 
 class CentralTests(unittest.TestCase):
     def setUp(self):
-        self.root=ROOT/'_test'/('central-'+uuid.uuid4().hex);self.root.mkdir(parents=True)
+        self.root=Path('C:/OmniAgent/runner/_test')/('central-'+uuid.uuid4().hex);self.root.mkdir(parents=True)
         self.now=datetime.now(timezone.utc);self.day=self.now.astimezone(__import__('journal').PT).date().isoformat()
         self.plan={'date':self.day,'checked_at':self.now.isoformat(),'shifts':{'morning':'05:30','midday':'12:50','evening':'19:00'},
                    'jobs':[{'job':'reply-drafts-evening','shift':'evening','has_work':True}]}

@@ -1,8 +1,8 @@
 # Management To Do: focused read-only gap audit
 
-Checked 2026-12-17 around06:47 PT. No model calls, token/scope changes, new tasks, application edits, upstream list writes or mirror writes were made. The four frozen Reply UI files were only read.
+Initial trace checked 2026-12-17 around06:47 PT; updated with Main's14:57Z existing-Flow evidence. No model calls, token/scope changes, new tasks, application edits, upstream list writes or mirror writes were made by this audit. The four frozen Reply UI files were only read.
 
-**Current conclusion: the selected-site mirror read path exists; end-to-end Joyce-list synchronization and action delivery are not certified. Do not report every route/action live from the162-view sweep.**
+**Current conclusion: the CO mirror read path and its existing production producer are proven. The producer is the already-running CC List Bridge Flow; do not build a duplicate PC bridge. A new Management write round trip remains untested, and the162-view read sweep does not certify it.**
 
 ## Actual v61 consumer and actions
 
@@ -25,19 +25,19 @@ Observed existing local CO mirror metadata only:41 docs, `updatedAt=2026-12-17T1
 
 Therefore, **personal Graph fixtures are not a substitute for this mirror's upstream sync**. The route can render41 real mirrored rows with genuine Hub authentication while Joyce-list synchronization or queued actions are unproven. The sweep certifies neither a live personal-site GET nor a real Management Add/Done/status round trip. `hub/tests/core.test.js` separately uses synthetic mirror rows to test queue shape/authorization; that is not live bridge acceptance.
 
-## Existing producer search and exact remaining blocker
+## Producer gap closed: existing CC List Bridge
 
-Targeted searches of the installed command-center18/24, common, board-views, CC queue modules and the relevant repository Python/PowerShell sources have not identified a concrete Management list producer or `_q`/`_new` consumer. The installed Omni task inventory contains no explicitly named Management/Microsoft-Lists sync task. This is a bounded negative search, not proof that no external Flow/artifact writer exists. The current feed catalog itself labels body linkage/writer parity unproven (`hub/FEEDS.md`, `catalog-boards-mgmt-todos`).
+Main's normal authenticated read-only Flow inventory identified **CC List Bridge**, ID `4394958a-1a1a-4019-9bd4-128fc3085940`, state Started. Its recurrence is every10 minutes in the configured06–19 Pacific hours, daily. The definition matches the exact Joyce site and Management list UUID used by v61. Sanitized evidence is retained at `C:/OmniAgent/local/mgmt-list-bridge28.json`; no full definition or credential was copied here.
 
-**Blocker:** identify the actual existing mirror producer and action consumer, its existing authentication owner, and its readback/error behavior. Until then, the response's claimed PC upstream and successful queue acceptance must not be reported as an operational bridge. No new PC bridge has been installed by this audit.
+Its existing steps apply `_q`/`_new` through SharePoint HttpRequest, GET the actual Management list, mirror Management/uniform lines/archive, and perform a fresh merge before CreateFile. The last three actual runs at14:30/14:40/14:50Z succeeded in approximately9 seconds. This closes the producer-identity gap and proves normal production read/mirroring operation. The initial bounded PC-code/task search above was not an exhaustive Flow search; its no-producer-found conclusion is superseded.
 
-The installed common mail client's declared scope list (`C:/OmniAgent/common/mailgraph.py:29`) has user/mail/calendar permissions, with no Files or Sites permission. This is a source declaration, not a fresh token claim inspection; no token was acquired or modified for this audit. Its normal mail GET capability cannot be assumed to authorize a Joyce-list reader/writer. The installed selected-site certificate helper also cannot provide this personal-site bridge. Reuse needs an identified, already-supported list-auth owner, not another wrapper around an unsupported grant.
+The Hub's response string claiming a PC delegated upstream is therefore imprecise: the verified upstream is the existing SharePoint-connected Flow. No Hub selected-site expansion or new PC list authentication is needed to preserve that established route. The common PC mail client's lack of declared Files/Sites scopes is not a blocker to the existing Flow and is not a reason to request another grant.
 
-## Narrow proposal, without expanded Hub access
+## Reuse the verified Flow; remaining acceptance
 
-1. Trace the existing producer through its task/module or Flow definition and the current mirror's Graph modifier metadata. Reuse it if it already owns this exact list; do not add a second writer or another task.
-2. If an existing PC delegated client already has access, perform a bounded GET-only probe against the exact Joyce site/list, following every page and resolving required assignee lookup fields. Record only status/count/stamp/path/hash metadata. A read failure must retain last-good CO data and report source failure, not publish an empty/fresh mirror.
-3. Only if an existing supported writer is found, preserve its `_q`/`_new` request semantics with per-record CAS, idempotent create identity, exact allowed fields and final upstream GET readback. Clear a queued patch only after that readback, preserve newer user edits, and distinguish queued from applied/error. Do not invoke a generic PC Graph writer or grant new permissions as a fallback.
-4. If no existing supported authenticated reader/writer is available, keep this route explicitly unqualified for upstream actions and document the exact missing bridge. Retain the current mirror and its source stamp. A new selected-site grant, credential, browser sign-in or new task is outside this proposal.
+1. Retain CC List Bridge and the existing CO `_q`/`_new` contract. No duplicate bridge, new task, new token, Flow edit or expanded Hub site grant is proposed.
+2. Main is independently reading current Graph mirror count/stamp/hash metadata. Keep that evidence separate from a new-write acceptance receipt.
+3. A new Add/Done/status request through the Hub has not been exercised end to end. Definition support and successful read-only/empty-queue runs do not prove a particular new mutation was applied. Later acceptance must distinguish CO queued acknowledgement from the Flow's actual upstream result and refreshed mirror echo, including field errors and preservation of newer queued edits.
+4. The current local mirror had zero queued patches/new rows when inspected. Do not infer successful mutation handling from that empty queue, or claim idempotency/concurrent-write behavior beyond the actual evidence.
 
-Implementation/rollout is pending the producer/auth facts above. This report is the requested first read-only gap/proposal, not an all-routes-live claim.
+Producer discovery is closed; real new-write acceptance remains open. This report makes no all-routes/actions-live claim and changes no application or Flow code.

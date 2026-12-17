@@ -13,7 +13,7 @@ class MailCoverageTests(unittest.TestCase):
             with self.assertRaises(Blocked):missing_mail_facts([{'fact':'FAKE hold'}],[],{},Path('unused'),invoke)
     def test_source_only_omission_audit_requires_fresh_complete_composition(self):
         item={'id':'mail:FAKE','kind':'mail','target':'Company/FAKE Guide.md','sources':[{'id':'s1','text':'FAKE roof work holds until approval.\n'}]};state={'compose':0,'audit':0}
-        def invoke(prompt,model,work,timeout,schema):
+        def invoke(prompt,model,work,timeout,schema,**runtime_options):
             self.assertNotIn('actualClaudeAfter',prompt);good={'exitCode':0,'timedOut':False,'toolEvents':0}
             if 'extract' in Path(work).parts:return good,{'reviewedId':'s1#1','facts':[{'fact':'FAKE roof work holds until approval.','evidence':[{'firstLine':1,'lastLine':1}]}]}
             if 'coverage' in Path(work).parts:
@@ -25,7 +25,7 @@ class MailCoverageTests(unittest.TestCase):
         self.assertEqual(state,{'compose':2,'audit':2});self.assertIn('until approval',result['files'][0]['content'])
     def test_all_facts_across_batches_have_explicit_review_identity(self):
         facts=[{'fact':'FAKE fact '+str(i)} for i in range(49)]
-        def invoke(prompt,model,work,timeout,schema):
+        def invoke(prompt,model,work,timeout,schema,**runtime_options):
             ids=schema['properties']['reviewedFactIds']['items']['enum']
             return {'exitCode':0,'timedOut':False,'toolEvents':0},{'allFactsChecked':True,'reviewedFactIds':ids,'missingFactIds':[ids[-1]]}
         missing=missing_mail_facts(facts,[],{},Path('unused'),invoke)
@@ -33,7 +33,7 @@ class MailCoverageTests(unittest.TestCase):
     def test_source_subject_and_canonical_target_are_explicit_but_unknown_target_is_rejected(self):
         item={'id':'mail:FAKE','kind':'mail','sources':[{'id':'s1','subject':'FAKE job 26100 status','text':'FAKE fan checks.\n'}]}
         seen=[]
-        def invoke(prompt,model,work,timeout,schema):
+        def invoke(prompt,model,work,timeout,schema,**runtime_options):
             good={'exitCode':0,'timedOut':False,'toolEvents':0}
             if 'extract' in Path(work).parts:return good,{'reviewedId':'s1#1','facts':[{'fact':'FAKE fan checks.','evidence':[{'firstLine':1,'lastLine':1}]}]}
             if 'coverage' in Path(work).parts:return good,{'allFactsChecked':True,'reviewedFactIds':['F1'],'missingFactIds':[]}

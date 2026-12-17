@@ -1,8 +1,14 @@
 # PC feed contracts: prepared runtime, activation blocked
 
-## Latest follow-up: native runs and producer variants
+## Current source freeze ? typed runner actions
 
-The current immutable checkpoint supersedes the initial findings below:
+The current publisher source pins immutable tree `497ae029d2fba238984f9032a17d32f3fa74d83bbf5e0080dccca5ce94c9d7f0` and manifest `ee714e1240bee812fa14ab779898be37af868c62273dc81bf88644a0c3eebbb9`: 176 feeds, 36 patterns, 12 artifact contracts, 1,476 files and 271 schema files; 116,171,019 total bytes. The tree lives under `C:/OmniAgent/common/feed-contract28/`. Prior a0/0699 and b210/0699 are preserved historical checkpoints. The new manifest adds narrow actual producer/Flow typed ADD/COMPLETE requests and deterministic renamed runner filenames.
+
+Current acceptance: 22 actual final candidate buffers passed standalone local validation (9 acceptance cases); candidate outputs contain no ToDo action files. Typed first-write and ACK cases use explicit synthetic public fixtures. Final cold runner suite: 541 PASS, zero failures/errors/skips; separate public validator fixture suite: 14 PASS. Source frozen, no PC publisher installation: multi-ADD ACK provider source preflight still needs its two-phase control-WAL repair and live ACK acceptance. Exact hashes and scoped results are recorded in `C:/OmniAgent/local/contract-runtime28/publisher-integration28/freeze-checkpoint-now.json`.
+
+## Historical checkpoint: native runs and producer variants
+
+The following b210 checkpoint is historical; the current source pin is listed above:
 
 `C:/OmniAgent/common/feed-contract28/b210180adf1676f1bd22a0103ef128583a6fd165722900d50c8474020910b13b/`
 

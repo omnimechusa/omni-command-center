@@ -1,8 +1,8 @@
 # Round28 source change inventory
 
-Compared with v61 main `69dd11781dfb94ad55961979ac4e8245a8823da0`. Includes the current source follow-up; private runtime receipts/raw business data are excluded.
+Compared with v61 main `69dd11781dfb94ad55961979ac4e8245a8823da0`. Private runtime receipts/raw business data are excluded.
 
-Named production-function recheck: 69 files, 1,720 existing bindings retained, three added, zero removed. Complete receipt: docs/frontend28-preservation-receipt.json. No tabs/routes removed: 292 -> 294, owner Health added.
+Baseline JavaScript:69 files/1,720 named bindings retained,3 added,0 removed. Baseline Python:91 files/478 qualified declarations retained,9 added,0 removed. Routes292->294; no loss, owner Health only. See docs/frontend28-preservation-receipt.json and docs/python28-preservation.json.
 
 | Git status | File |
 |---|---|
@@ -31,6 +31,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `docs/cloud-claims28-results.md` |
 | A | `docs/core28-ready.hashes.json` |
 | A | `docs/core28-ready.md` |
+| A | `docs/feed-writer28-evidence.json` |
 | A | `docs/fk28-lock-handoff.md` |
 | A | `docs/fk28-results.md` |
 | A | `docs/fk28-technical-gap-analysis.md` |
@@ -49,6 +50,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `docs/ideas28-controller-locke-handoff.md` |
 | A | `docs/ideas28-fallback-routing-handoff.md` |
 | A | `docs/jobs28-results.md` |
+| A | `docs/mgmt-todo28-gap.md` |
 | A | `docs/native-run-contract28-results.md` |
 | A | `docs/pc28-bid-pm-diagnosis.md` |
 | A | `docs/pc28-feed-contract-runtime.md` |
@@ -65,12 +67,16 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `docs/public-fixtures28-checkpoint.json` |
 | A | `docs/public-fixtures28-final-workflow.json` |
 | A | `docs/public-fixtures28-results.md` |
+| A | `docs/python28-preservation.json` |
 | A | `docs/qbo-legacy28-integration-results.md` |
 | A | `docs/qbo-legacy28-source-freeze.json` |
 | A | `docs/routine-audit28-results.md` |
+| A | `docs/runner-publisher-ci28.md` |
+| A | `docs/runner-publisher-contract28.md` |
 | A | `docs/runner28-results.md` |
 | A | `docs/shift-code28-results.md` |
 | A | `docs/source-specs28.md` |
+| A | `docs/toolpurchase28-source-audit.md` |
 | A | `hub/.gitignore` |
 | A | `hub/CORE-VERIFICATION.md` |
 | A | `hub/FEEDS.md` |
@@ -333,9 +339,12 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `hub/schemas/feeds-v1/profile-tools-plumb-config28.schema.json` |
 | A | `hub/schemas/feeds-v1/profile-tools-qr-codes28.schema.json` |
 | A | `hub/schemas/feeds-v1/profile-work28.schema.json` |
+| A | `hub/schemas/feeds-v1/proposal-bids-legacy-carrier28.schema.json` |
+| A | `hub/schemas/feeds-v1/proposal-filing-legacy-carrier28.schema.json` |
 | A | `hub/schemas/feeds-v1/reply-queue.schema.json` |
 | A | `hub/schemas/feeds-v1/replymeta-nullable-blocker28.schema.json` |
 | A | `hub/schemas/feeds-v1/reports-items.schema.json` |
+| A | `hub/schemas/feeds-v1/runner-todo-actions28.schema.json` |
 | A | `hub/schemas/feeds-v1/scorecard-summary.schema.json` |
 | A | `hub/schemas/feeds-v1/service-agreements.schema.json` |
 | A | `hub/schemas/feeds-v1/service-callbacks.schema.json` |
@@ -500,9 +509,12 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/integration/central-routing-installed.json` |
 | A | `runner/integration/cloud-claim-M365-instructions28.md` |
 | A | `runner/integration/deploy_authority28.py` |
+| A | `runner/integration/fallback-pc-slots28-binding.json` |
 | A | `runner/integration/filing-install.json` |
 | A | `runner/integration/integration-source-hashes.json` |
 | A | `runner/integration/lucas-filing-adapter.md` |
+| A | `runner/integration/lucas-normalizer28-binding.json` |
+| A | `runner/integration/lucas_normalizer28.py` |
 | A | `runner/integration/part2-disposition28.json` |
 | A | `runner/integration/reply-addon4-handoff.json` |
 | A | `runner/integration/reply-central-release-gate28.patch` |
@@ -510,7 +522,9 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/integration/runtime21-remote-journal28.patch` |
 | A | `runner/integration/shift-rules-routing.patch` |
 | A | `runner/integration/shifts-central-consumer.patch` |
+| A | `runner/integration/shifts-central28-binding.json` |
 | A | `runner/integration/shifts.py.proposed` |
+| A | `runner/integration/shifts_central28.py` |
 | A | `runner/jobs.json` |
 | A | `runner/jobs/field-knowledge-delta.md` |
 | A | `runner/jobs/ideas-judgment-r27.md` |
@@ -542,6 +556,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/src/contracts.py` |
 | A | `runner/src/cutover.py` |
 | A | `runner/src/failure_usage28.py` |
+| A | `runner/src/feed_contract28.py` |
 | A | `runner/src/filing_job_adapter.py` |
 | A | `runner/src/filing_pipeline.py` |
 | A | `runner/src/finish_adjudication.py` |
@@ -551,8 +566,10 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/src/fk_diff28.py` |
 | A | `runner/src/fk_mailcoverage28.py` |
 | A | `runner/src/fk_mailtext28.py` |
+| A | `runner/src/fk_manualaudit28.py` |
 | A | `runner/src/fk_patch28.py` |
 | A | `runner/src/fk_pipeline.py` |
+| A | `runner/src/fk_prior28.py` |
 | A | `runner/src/fk_reconcile28.py` |
 | A | `runner/src/fk_safety28.py` |
 | A | `runner/src/fk_source28.py` |
@@ -590,23 +607,30 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/src/selected_read28.py` |
 | A | `runner/src/sources.py` |
 | A | `runner/src/storage.py` |
+| A | `runner/src/todo_action_ack28.py` |
 | A | `runner/src/todo_audit28.py` |
 | A | `runner/src/todo_pipeline.py` |
+| A | `runner/tests/ack_fixture28.py` |
 | A | `runner/tests/central_release_probe28.py` |
+| A | `runner/tests/ci_contract_fixture28.py` |
 | A | `runner/tests/replay_ideas_controller28.py` |
 | A | `runner/tests/replay_reply_ui28.cjs` |
 | A | `runner/tests/replay_todo_natural28.py` |
+| A | `runner/tests/run_portable_suite28.py` |
 | A | `runner/tests/test_authority_installer28.py` |
 | A | `runner/tests/test_candidate_runtime28.py` |
 | A | `runner/tests/test_central28.py` |
 | A | `runner/tests/test_central_runtime_health28.py` |
+| A | `runner/tests/test_central_source28.py` |
 | A | `runner/tests/test_cloud_claim_broker28.py` |
 | A | `runner/tests/test_cloud_claim_health28.py` |
 | A | `runner/tests/test_cloud_claim_heartbeat28.py` |
 | A | `runner/tests/test_cloud_claim_identity28.py` |
 | A | `runner/tests/test_cloud_claim_install28.py` |
+| A | `runner/tests/test_cloud_claim_native_criterion28.py` |
 | A | `runner/tests/test_cloud_claim_plan28.py` |
 | A | `runner/tests/test_cloud_claim_production28.py` |
+| A | `runner/tests/test_cloud_claim_terminal_recovery28.py` |
 | A | `runner/tests/test_cloud_claim_transport28.py` |
 | A | `runner/tests/test_cloud_claim_watch_hook28.py` |
 | A | `runner/tests/test_cloud_claim_witness28.py` |
@@ -614,6 +638,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/tests/test_cutover28.py` |
 | A | `runner/tests/test_delegation28.py` |
 | A | `runner/tests/test_failure_usage28.py` |
+| A | `runner/tests/test_feed_contract_publish28.py` |
 | A | `runner/tests/test_filing_pipeline.py` |
 | A | `runner/tests/test_fk_addon4.py` |
 | A | `runner/tests/test_fk_audit28.py` |
@@ -622,6 +647,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/tests/test_fk_mail_context28.py` |
 | A | `runner/tests/test_fk_mailcoverage28.py` |
 | A | `runner/tests/test_fk_mailtext28.py` |
+| A | `runner/tests/test_fk_manualaudit28.py` |
 | A | `runner/tests/test_fk_patch28.py` |
 | A | `runner/tests/test_fk_pipeline.py` |
 | A | `runner/tests/test_fk_reconcile28.py` |
@@ -635,7 +661,12 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/tests/test_ideas_qualification28.py` |
 | A | `runner/tests/test_ideas_review_input28.py` |
 | A | `runner/tests/test_live_admission28.py` |
+| A | `runner/tests/test_model_qualification28.py` |
+| A | `runner/tests/test_portable_fixture_roots28.py` |
+| A | `runner/tests/test_portable_suite28.py` |
+| A | `runner/tests/test_public_contract_fixture28.py` |
 | A | `runner/tests/test_publish28.py` |
+| A | `runner/tests/test_publisher_ack_integration28.py` |
 | A | `runner/tests/test_replies.py` |
 | A | `runner/tests/test_reply_quality28.py` |
 | A | `runner/tests/test_reply_release28.py` |
@@ -646,6 +677,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `runner/tests/test_runtime_budget28.py` |
 | A | `runner/tests/test_scheduler_budget28.py` |
 | A | `runner/tests/test_selected_read28.py` |
+| A | `runner/tests/test_todo_action_ack28.py` |
 | A | `runner/tests/test_todo_audit28.py` |
 | A | `runner/tests/test_todo_pipeline.py` |
 | A | `runner/tests/test_todo_publish28.py` |
@@ -671,6 +703,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | M | `tools/pc27/notes27.py` |
 | M | `tools/pc27/raw_state27.py` |
 | A | `tools/pc28/Move-Archives.ps1` |
+| A | `tools/pc28/accept_runner_publisher_contract28.py` |
 | A | `tools/pc28/activate_cloud_claim_test28.py` |
 | A | `tools/pc28/addonb-patches/Dewey-fallback-source-reader.patch` |
 | A | `tools/pc28/addonb-patches/Galileo-FK-readers.patch` |
@@ -685,6 +718,8 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/pc28/archive_fallback28.py` |
 | A | `tools/pc28/artifact_guard28.mjs` |
 | A | `tools/pc28/assistant_tools.py` |
+| A | `tools/pc28/audit_runner_publisher_contract28.py` |
+| A | `tools/pc28/build_feed_writer_evidence28.py` |
 | A | `tools/pc28/close_guard_gaps28.py` |
 | A | `tools/pc28/cloud_claim_actual28.py` |
 | A | `tools/pc28/cloud_claim_cli_probe28.py` |
@@ -726,6 +761,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/pc28/fallback_pc_slots28.py` |
 | A | `tools/pc28/fallback_sources28.py` |
 | A | `tools/pc28/feed_guard28.py` |
+| A | `tools/pc28/finalize_contract_followup28.py` |
 | A | `tools/pc28/finish_gates28.py` |
 | A | `tools/pc28/fix_advance28.py` |
 | A | `tools/pc28/fk28_lucas_schedule.ps1` |
@@ -777,12 +813,16 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/pc28/probe_outlook_stores28.py` |
 | A | `tools/pc28/publish_ideas_data_route28.py` |
 | A | `tools/pc28/publish_release_dayplan28.py` |
+| A | `tools/pc28/queue_broker_native_probe28.py` |
 | A | `tools/pc28/read_broker_health28.py` |
 | A | `tools/pc28/read_broker_own_heartbeat28.py` |
 | A | `tools/pc28/read_heartbeat_health28.py` |
 | A | `tools/pc28/reconcile_nine_sources28.mjs` |
 | A | `tools/pc28/reconcile_nine_sources28.py` |
+| A | `tools/pc28/recover_native_terminal_ticket28.py` |
 | A | `tools/pc28/relocate_legacy_parts28.py` |
+| A | `tools/pc28/replay_broker_failure_readonly28.py` |
+| A | `tools/pc28/requirements-contract-builder28.txt` |
 | A | `tools/pc28/requirements-feed-guard28.txt` |
 | A | `tools/pc28/split-texts-hidden.vbs` |
 | A | `tools/pc28/split-texts.ps1` |
@@ -805,6 +845,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/pc28/test_fallback_integration28.py` |
 | A | `tools/pc28/test_fallback_pc_slots28.py` |
 | A | `tools/pc28/test_fallback_sources28.py` |
+| A | `tools/pc28/test_feed_writer_evidence28.py` |
 | A | `tools/pc28/test_gates_only28.py` |
 | A | `tools/pc28/test_legacy_phone28.py` |
 | A | `tools/pc28/test_local_evidence28.cjs` |
@@ -814,16 +855,19 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/pc28/test_synced_io_guard.py` |
 | A | `tools/pc28/test_trigger_prelude28.py` |
 | A | `tools/pc28/trigger-prelude28-results.md` |
+| A | `tools/pc28/verify_corrected_native_criterion28.py` |
 | A | `tools/pc28/verify_fallback28.py` |
 | A | `tools/pc28/verify_natural_observer28.py` |
 | A | `tools/pc28/verify_updater_mirrors28.mjs` |
 | A | `tools/pc28/write_core_ready28.py` |
+| A | `tools/preview-environment28.cjs` |
 | A | `tools/publish-report28.py` |
 | A | `tools/qbo-shadow-live28.py` |
 | A | `tools/recheck-frontend28.cjs` |
 | A | `tools/reconcile-inventory28.py` |
 | A | `tools/register-broker-health28.py` |
 | A | `tools/register-heartbeats-live28.py` |
+| A | `tools/register-preview28.py` |
 | A | `tools/repair-slot-isolation28.py` |
 | A | `tools/replay-qbo-capture28.mjs` |
 | A | `tools/replay-qbo-python-parity28.mjs` |
@@ -854,6 +898,7 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/test-native-hub-save28.cjs` |
 | A | `tools/test-native-run-contract28.mjs` |
 | A | `tools/test-native-run-save28.cjs` |
+| A | `tools/test-preview-environment28.cjs` |
 | A | `tools/test-release28.cjs` |
 | A | `tools/test-requirements28.cjs` |
 | M | `tools/test-round25.cjs` |
@@ -879,4 +924,4 @@ Named production-function recheck: 69 files, 1,720 existing bindings retained, t
 | A | `tools/test_raw_local27.py` |
 | M | `version.json` |
 
-Files: 872. Deleted paths: 0. Functions removed: none in the 69-file production JavaScript baseline; this scope does not falsely certify arbitrary PC Python functions.
+Files: 917. Deleted paths: 0. Removed baseline named bindings:0.

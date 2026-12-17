@@ -25,7 +25,7 @@ def append_worker(path, prefix):
 
 class RunnerTests(unittest.TestCase):
     def setUp(self):
-        self.temp = ROOT / '_test' / ('unit-' + uuid.uuid4().hex)
+        self.temp = Path('C:/OmniAgent/runner/_test') / ('unit-' + uuid.uuid4().hex)
         self.temp.mkdir(parents=True)
 
     def test_append_preserves_days_and_unrelated_fields(self):

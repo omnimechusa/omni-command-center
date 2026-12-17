@@ -84,7 +84,7 @@ def compare_completion_inputs(previous,current):
         'technicalQualified':False,'requiresCurrentHostValidation':True}
 
 
-def validate_obligation_audit(obligations,value,candidate):
+def validate_obligation_audit(obligations,value,candidate,*,source_fact_catalog=None):
     """Host validator proposal for an independently reviewed manual composition.
 
     Each current technical obligation needs exact candidate-line evidence. An
@@ -108,15 +108,32 @@ def validate_obligation_audit(obligations,value,candidate):
     if set(by)!=expected:reasons.append('manual_audit_missing_fact_disposition')
     for obligation in obligations:
         row=by.get(obligation['id'],{})
-        if row.get('status')!='current_supported':reasons.append('manual_audit_current_obligation_unsatisfied');continue
+        held=row.get('status')=='source_conflict_flagged'
+        if row.get('status')!='current_supported' and not held:reasons.append('manual_audit_current_obligation_unsatisfied');continue
+        if held:
+            partners=row.get('sourceConflictFactIds',[]);catalog=source_fact_catalog if isinstance(source_fact_catalog,dict) else {}
+            valid=isinstance(partners,list) and len(partners)>=2 and all(isinstance(k,str) for k in partners) and len(set(partners))==len(partners) and obligation['id'] in partners and all(k in catalog for k in partners)
+            valid=valid and all(isinstance(catalog[k],dict) and isinstance(catalog[k].get('fact'),str) and bool(catalog[k]['fact'].strip()) for k in partners)
+            if not valid or len({catalog[k].get('fact') for k in partners})<2:
+                reasons.append('manual_audit_source_conflict_provenance_missing')
+            else:
+                proofs=row.get('sourceConflictCandidateEvidence',[])
+                preserved=isinstance(proofs,list) and all(isinstance(p,dict) and isinstance(p.get('factId'),str) for p in proofs) and {p['factId'] for p in proofs}==set(partners)
+                if not preserved or any(not isinstance(p,dict) or not isinstance(p.get('quote'),str) or not p['quote'].strip() or p['quote'] not in candidate for p in proofs):
+                    reasons.append('manual_audit_source_conflict_statements_not_preserved')
         citations=row.get('candidateEvidence')
         if not isinstance(citations,list) or not citations:reasons.append('manual_audit_candidate_evidence_missing');continue
         for cite in citations:
             if not isinstance(cite,dict):reasons.append('manual_audit_candidate_evidence_invalid');continue
             a,b=cite.get('firstLine'),cite.get('lastLine')
             if type(a) is not int or type(b) is not int or not 1<=a<=b<=len(lines) or not ''.join(lines[a-1:b]).strip():reasons.append('manual_audit_candidate_evidence_invalid')
+        if held:
+            actual='\n'.join(''.join(lines[c['firstLine']-1:c['lastLine']]) for c in citations if isinstance(c,dict) and type(c.get('firstLine')) is int and type(c.get('lastLine')) is int and 1<=c['firstLine']<=c['lastLine']<=len(lines))
+            if not re.search(r'\bHOLD\b',actual,re.I) or not re.search(r'\b(?:unresolved|discrepanc\w*|conflict\w*)\b',actual,re.I):reasons.append('manual_audit_source_conflict_not_explicitly_held')
         ids=row.get('sourceIds')
-        if not isinstance(ids,list) or not ids or not all(isinstance(k,str) for k in ids) or len(set(ids))!=len(ids) or not set(ids)<=set(obligation.get('sourceIds',[])):reasons.append('manual_audit_source_provenance_invalid')
+        allowed=set(obligation.get('sourceIds',[]))
+        if held and isinstance(row.get('sourceConflictFactIds'),list):allowed.update(catalog[k].get('sourceId') for k in row['sourceConflictFactIds'] if isinstance(k,str) and isinstance(catalog.get(k),dict))
+        if not isinstance(ids,list) or not ids or not all(isinstance(k,str) for k in ids) or len(set(ids))!=len(ids) or not set(ids)<=allowed or not set(ids)&set(obligation.get('sourceIds',[])):reasons.append('manual_audit_source_provenance_invalid')
     conflicts=value.get('activeContradictions')
     if not isinstance(conflicts,list):reasons.append('manual_audit_conflict_inventory_missing')
     elif conflicts:reasons.append('manual_audit_active_contradictions_remain')

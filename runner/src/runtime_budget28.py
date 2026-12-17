@@ -52,6 +52,8 @@ def limits_for(job,requested=None):
     seconds=DEFAULT_SECONDS[job] if requested is None else requested
     if isinstance(seconds,bool) or not isinstance(seconds,int) or not 30<=seconds<=MAX_SECONDS[job]:
         raise ValueError('per_job_budget_out_of_range')
+    if job=='field-knowledge-delta':
+        return Limits(seconds,idle_seconds=660,lease_seconds=900,renew_below_seconds=660)
     return Limits(seconds)
 
 

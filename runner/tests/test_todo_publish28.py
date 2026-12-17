@@ -9,13 +9,22 @@ from consumer28 import claim_occurrence
 from policy import Blocked
 import publish
 from storage import atomic,digest,encoded
+from ack_fixture28 import SyntheticAck
 
 QUEUE='assistant/todo-donecheck-queue.json';LOG='assistant/assistant-log.md'
 
 
 class TodoPublishTests(unittest.TestCase):
     def setUp(self):
+        # These tests isolate ordering/idempotency/WAL. Separate contract tests
+        # exercise the actual sealed runtime and typed final-buffer rejection.
+        contracts=patch('publish.ContractBatch');self.addCleanup(contracts.stop)
+        contracts.start().return_value.ensure.side_effect=lambda d:{k:bytes(v) for k,v in d.items()}
         self.base=Path('C:/OmniAgent/runner/_test')/('todo-publish-'+uuid.uuid4().hex)
+        # Redirect only the fixed transaction-index directory for these FAKE
+        # business roots; never add fixture records to the installed index.
+        paths=patch('publish.Path',side_effect=lambda p:self.base/'transactions' if str(p).replace('\\','/')=='C:/OmniAgent/runner/transactions' else Path(p))
+        self.addCleanup(paths.stop);paths.start()
         self.co=self.base/'co';self.work=self.base/'run1';self.candidate=self.work/'_test/candidate'
         self.journal=self.co/'gate/shift-journal.json';atomic(self.journal,encoded({'events':[]}))
         self.claim=claim_occurrence(self.journal,'todo-done-check','2026-12-16','pc-codex',slot='05:45')
@@ -30,7 +39,7 @@ class TodoPublishTests(unittest.TestCase):
             'outputPaths':[QUEUE,*self.actions,LOG],'fileCAS':{QUEUE:digest(self.original),LOG:digest(b'original log\n')}}}
         self.job={'name':'todo-done-check','outputs':[QUEUE]}
 
-    def run_publish(self):return publish.publish_receipt(self.co,self.work,self.job,self.receipt,self.journal,self.claim)
+    def run_publish(self):return publish.publish_receipt(self.co,self.work,self.job,self.receipt,self.journal,self.claim,host_ack_provider=SyntheticAck())
 
     def test_add_complete_log_queue_order_and_deterministic_paths(self):
         state=self.run_publish();paths=state['committed']
@@ -63,7 +72,7 @@ class TodoPublishTests(unittest.TestCase):
             if progress:raise Blocked('fixture_lost_runtime_lease')
         with self.assertRaisesRegex(Blocked,'publication_uncertain'):
             publish.publish_receipt(self.co,self.work,self.job,self.receipt,self.journal,self.claim,
-                runtime_guard=guard,runtime_progress=completed)
+                runtime_guard=guard,runtime_progress=completed,host_ack_provider=SyntheticAck())
         paths=list((self.co/'assistant/todo-actions').glob('*.json'))
         self.assertEqual(len(paths),1);self.assertIn('-00-add-',paths[0].name)
         self.assertEqual((self.co/QUEUE).read_bytes(),self.original)

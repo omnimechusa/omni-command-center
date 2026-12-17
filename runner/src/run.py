@@ -189,7 +189,8 @@ def run(args,candidate_pipeline=None):
                         if not gate['allowed']:raise Blocked(gate['reason'])
                     publish_receipt(OUTPUT,workspace,job,receipt,production_journal,claim,
                         runtime_guard=runtime_fence.authorize_publication,
-                        runtime_progress=bind(runtime_fence.completed_work,'unit_completed'))
+                        runtime_progress=bind(runtime_fence.completed_work,'unit_completed'),
+                        ack_progress=bind(runtime_fence.completed_work,'source_completed'))
                     runtime_fence.authorize_publication()
                     if partial:
                         finish_occurrence(production_journal,claim,'pc-codex','done',

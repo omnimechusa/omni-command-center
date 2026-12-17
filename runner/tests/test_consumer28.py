@@ -19,7 +19,7 @@ def competing_claim(path, actor):
 
 class ConsumerTests(unittest.TestCase):
     def setUp(self):
-        self.root = ROOT / '_test' / ('consumer-' + uuid.uuid4().hex)
+        self.root = Path('C:/OmniAgent/runner/_test') / ('consumer-' + uuid.uuid4().hex)
         self.root.mkdir(parents=True)
         self.path = self.root / 'journal.json'
         self.now = datetime(2026, 12, 17, 3, 5, tzinfo=timezone.utc)

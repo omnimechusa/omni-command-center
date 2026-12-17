@@ -1,7 +1,7 @@
 import sys,unittest,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from fk_manualaudit28 import audit_current_manual,manual_candidate_text
+from fk_manualaudit28 import audit_current_manual,manual_candidate_text,bind_candidate_quote
 from fk_pipeline import valid_model_result
 from policy import Blocked
 class ManualAuditTests(unittest.TestCase):
@@ -22,3 +22,19 @@ class ManualAuditTests(unittest.TestCase):
    def text(self,*a):return old
   item={'id':'job:26123','kind':'job','delta':True,'target':row['path'],'sources':[{'id':'S1'}]};value={'complete':True,'reviewedSourceIds':['S1'],'files':[row]}
   self.assertEqual(manual_candidate_text(old,row,{'S1'}),valid_model_result(item,value,Inputs(),{})[row['path']])
+ def test_exact_quote_corrects_reported_coordinates_without_inventing_text(self):
+  c=bind_candidate_quote({'firstLine':90,'lastLine':91,'quote':'Use current 12 steps.'},'Heading\nUse current 12 steps.\nOther.\n')
+  self.assertEqual((c['firstLine'],c['lastLine']),(2,2));self.assertEqual(c['reportedFirstLine'],90)
+ def test_retyped_or_absent_quote_is_rejected(self):
+  for q in ['', 'Use 16 steps.', 'Use current twelve steps.']:
+   with self.assertRaisesRegex(Blocked,'quote_not_actual'):bind_candidate_quote({'firstLine':1,'lastLine':1,'quote':q},'Use current 12 steps.')
+ def test_paired_real_source_conflict_requires_actual_quoted_hold_in_full_audit(self):
+  facts=[{'sourceId':'S1','fact':'Form lists five sensors.'},{'sourceId':'S2','fact':'Manual lists nine sensors.'}]
+  hold='HOLD: unresolved source discrepancy; do not order or install.'
+  candidate='Reference: Form lists five sensors.\nReference: Manual lists nine sensors.\n'+hold+'\n'
+  def invoke(prompt,*a,**k):
+   self.assertIn('sourceFactCatalog',prompt)
+   return {'exitCode':0,'toolEvents':0,'timedOut':False},{'complete':True,'reviewedFactIds':['F1','F2'],'activeContradictions':[],'dispositions':[{'factId':key,'status':'source_conflict_flagged','sourceIds':['S1','S2'],'sourceConflictFactIds':['F1','F2'],'sourceConflictCandidateEvidence':[{'factId':'F1','quote':'Form lists five sensors.'},{'factId':'F2','quote':'Manual lists nine sensors.'}],'candidateEvidence':[{'firstLine':99,'lastLine':99,'quote':hold}]} for key in ['F1','F2']]}
+  with tempfile.TemporaryDirectory() as d:
+   result=audit_current_manual(facts,candidate,[],Path(d),invoke)
+   self.assertTrue(result['complete']);self.assertFalse(result['wholeRoutineCertified'])

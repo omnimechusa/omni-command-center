@@ -13,7 +13,7 @@ from storage import atomic,encoded,digest
 
 
 @contextlib.contextmanager
-def completed_host_work(report,cancel,deadline):
+def completed_host_work(report,cancel,deadline,job=None):
     import contracts
     import model
     from sources import Sources
@@ -46,12 +46,13 @@ def completed_host_work(report,cancel,deadline):
         if depth==0:emit('typed_result_validated',digest(encoded(schema))+':'+digest(encoded(value)))
         return result
 
-    def invoked(prompt,name,directory,timeout=45,schema=None):
+    def invoked(prompt,name,directory,timeout=45,schema=None,**runtime_options):
         alive();remaining=int(deadline-time.monotonic())
         if remaining<1:raise Blocked('overall_job_deadline_expired')
-        receipt,value=invoke(prompt,name,directory,timeout=min(timeout,remaining),schema=schema)
+        if set(runtime_options)-{'caller_timeout_limit','qualification_timeout'}:raise Blocked('unknown_model_runtime_option')
+        receipt,value=invoke(prompt,name,directory,timeout=min(timeout,remaining),schema=schema,**runtime_options)
         alive()
-        if not receipt.get('exitCode') and not receipt.get('timedOut') and not receipt.get('toolEvents') and isinstance(value,dict) and value.get('status')!='failed':
+        if job!='field-knowledge-delta' and not receipt.get('exitCode') and not receipt.get('timedOut') and not receipt.get('toolEvents') and isinstance(value,dict) and value.get('status')!='failed':
             # A bounded, completed parsed attempt is work even if the specialized
             # validator subsequently rejects it. Neither tokens nor PID count.
             emit('unit_completed','completed-model-attempt:'+str(directory)+':'+digest(encoded(value)))
@@ -64,7 +65,7 @@ def completed_host_work(report,cancel,deadline):
 
 
 def _candidate(report,cancel,job,root,workspace,skills,deadline,options,pipeline):
-    with completed_host_work(report,cancel,deadline) as alive:
+    with completed_host_work(report,cancel,deadline,job=job) as alive:
         if pipeline is None:
             from pipelines import execute as pipeline
         alive();receipt=pipeline(job,root,Path(workspace),skills,**options);alive()

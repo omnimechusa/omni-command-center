@@ -75,9 +75,10 @@ class TransportTests(unittest.TestCase):
         self.t.config['testPlan']['jobs'][0]['has_work']=False
         with self.assertRaises(RequestRejected):self.call('claim')
     def test_real_central_routing_release_closed_does_not_reserve_future_PC(self):
-        # Local installed pure routing implementation; never snapshot/tasks/GET.
+        # Actual repo routing source, installed hash/AST binding is covered by
+        # test_central_source28. Never requires a Croot installed source module.
         import importlib.util
-        spec=importlib.util.spec_from_file_location('fixture_slots28','C:/OmniAgent/shifts/fallback_pc_slots28.py')
+        spec=importlib.util.spec_from_file_location('fixture_slots28',Path(__file__).resolve().parents[2]/'tools/pc28/fallback_pc_slots28.py')
         slots=importlib.util.module_from_spec(spec);spec.loader.exec_module(slots)
         from cloud_claim_schema28 import PRODUCTION_ROOT
         self.t.root=PRODUCTION_ROOT;now=dt.datetime(2026,12,17,5,30,tzinfo=consumer28.PT)

@@ -75,6 +75,28 @@ class ManualAuditContractTests(unittest.TestCase):
             if kind=='source':value['dispositions'][0]['sourceIds']=['UNKNOWN']
             self.assertFalse(validate_obligation_audit(self.source(),value,'Current synthetic fact.')['auditContractPass'])
 
+class HeldSourceConflictTests(unittest.TestCase):
+    def catalog(self):return {'F1':{'sourceId':'S1','fact':'Parts form lists five sensors.'},'F2':{'sourceId':'S2','fact':'Manual lists nine sensors.'}}
+    def candidate(self):return 'Reference: Parts form lists five sensors.\nReference: Manual lists nine sensors.\nHOLD: unresolved source discrepancy; do not order or install until clarified.\n'
+    def value(self):return {'complete':True,'reviewedFactIds':['F1'],'dispositions':[{'factId':'F1','status':'source_conflict_flagged','sourceConflictFactIds':['F1','F2'],'sourceConflictCandidateEvidence':[{'factId':'F1','quote':'Parts form lists five sensors.'},{'factId':'F2','quote':'Manual lists nine sensors.'}],'candidateEvidence':[{'firstLine':3,'lastLine':3}],'sourceIds':['S1','S2']}],'activeContradictions':[]}
+    def check(self,value=None,candidate=None,catalog=None):return validate_obligation_audit([{'id':'F1','sourceIds':['S1']}],self.value() if value is None else value,self.candidate() if candidate is None else candidate,source_fact_catalog=self.catalog() if catalog is None else catalog)
+    def test_actual_paired_sources_explicit_hold_can_be_a_business_flag(self):
+        v=self.check();self.assertTrue(v['auditContractPass']);self.assertFalse(v['technicalQualified'])
+    def test_missing_invented_duplicate_or_identical_partner_cannot_pass(self):
+        for ids in [[],['F1'],['F1','UNKNOWN'],['F1','F1']]:
+            value=self.value();value['dispositions'][0]['sourceConflictFactIds']=ids;self.assertFalse(self.check(value=value)['auditContractPass'])
+        catalog=self.catalog();catalog['F2']['fact']=catalog['F1']['fact'];self.assertFalse(self.check(catalog=catalog)['auditContractPass'])
+    def test_generic_disclaimer_and_omitted_source_statement_cannot_pass(self):
+        self.assertFalse(self.check(candidate=self.candidate().replace('HOLD: unresolved source discrepancy; do not order or install until clarified.','Source references above.'))['auditContractPass'])
+        self.assertFalse(self.check(candidate=self.candidate().replace('Manual lists nine sensors.','Other source detail.'))['auditContractPass'])
+    def test_unresolved_active_instruction_or_missing_fact_still_fails(self):
+        value=self.value();value['activeContradictions']=[{'factId':'F1'}];self.assertFalse(self.check(value=value)['auditContractPass'])
+        value=self.value();value['dispositions'][0]['status']='missing';self.assertFalse(self.check(value=value)['auditContractPass'])
+    def test_supported_paraphrase_uses_actual_candidate_evidence_not_fact_string_equality(self):
+        candidate=self.candidate().replace('Parts form lists five sensors.','Parts form: 5 sensors.').replace('Manual lists nine sensors.','Manual: 9 sensors.')
+        value=self.value();value['dispositions'][0]['sourceConflictCandidateEvidence']=[{'factId':'F1','quote':'Parts form: 5 sensors.'},{'factId':'F2','quote':'Manual: 9 sensors.'}]
+        self.assertTrue(self.check(value=value,candidate=candidate)['auditContractPass'])
+
 class MailCoveragePriorTests(unittest.TestCase):
     def test_no_change_result_still_includes_explicit_source_job_prior(self):
         item={'sources':[{'subject':'Synthetic job 26123','text':'Existing field note.'}]}

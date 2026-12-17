@@ -81,10 +81,13 @@ class FilingTests(unittest.TestCase):
         result=filing.compare_baseline({'stale':True,'backed_up':['Fixture'],'needs_tom':[],'filedCount':None},{'baselineNote':'Backstop check only. One job backed up.','at':NOW.isoformat(),'seat':'primary'})
         self.assertFalse(result['comparable']);self.assertFalse(result['match']);self.assertEqual(result['reason'],'last_Claude_note_unstructured_no_false_match')
     def test_actual_trusted_writer_pure_normalizer_agrees_without_importing_writer(self):
-        path=Path('C:/OmniAgent/lucasfiling/lucas_filing.py')
-        if not path.exists():self.skipTest('Installed first-party writer source is unavailable on this test host')
-        tree=ast.parse(path.read_text(encoding='utf-8-sig'))
+        path=Path(__file__).resolve().parents[1]/'integration/lucas_normalizer28.py'
+        binding=json.loads(path.with_name('lucas-normalizer28-binding.json').read_text(encoding='utf-8'))
+        raw=path.read_bytes();sha=__import__('hashlib').sha256
+        self.assertIn(sha(raw).hexdigest(),[binding['publicModuleSHA256'],binding['publicModuleCRLFSHA256']])
+        tree=ast.parse(raw.decode('utf-8-sig'))
         nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='core' or isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('SLIPS','LEADING_DATE') for t in n.targets)]
+        self.assertEqual([sha(ast.dump(n,include_attributes=False).encode()).hexdigest() for n in nodes],binding['sourceNodesASTSHA256'])
         namespace={'re':filing.re};exec(compile(ast.Module(body=nodes,type_ignores=[]),str(path),'exec'),namespace)
         for name in ["12-15 Cafe Imili-Lynwood-GC","Lam's TI-Seattle-GC","Lam’s TI-Seattle-GC","12/15/2026 Foo & Bar-Everett-GC"]:
             self.assertEqual(filing.normalized(name),namespace['core'](name))

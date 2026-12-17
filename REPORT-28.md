@@ -7,7 +7,23 @@
 3. For the archives, confirm every Outlook Outbox is empty and nothing is sending; close BOTH Outlook clients normally. Pause and Quit OneDrive normally. Before reopening Outlook, Task Scheduler > Task Scheduler Library > `Omni Archive Relocation Addon4 Once` > Run. Check `C:/OmniAgent/local/mail-archive28/logon-attempt.json`: require `allArchivesComplete=true`, both matching pre/post SHA-256 receipts and `phase=complete`. If incomplete, retain everything. If complete, reopen Outlook, verify Archives in both profiles, then start/resume OneDrive.
 4. Renew only the expired engineering@ Claude session: sign into engineering@ in Claude, then run `powershell -NoProfile -File C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat engineering@omnimechusa.com -Replace`. Enter that seat's Organization UUID and existing sessionKey only in the script's private prompts. Never paste either into chat, a report or a ticket. Re-run Refresh chats and confirm the engineering source succeeds.
 5. Open https://github.com/omnimechusa/omni-command-center/pull/37, review the green checks and dispatcher report, then Merge pull request > Confirm merge.
-6. When available for final acceptance, use a real Lucas Microsoft sign-in and the installed iPhone app to exercise the staged build. The existing fixture/touch tests do not replace those sessions. Do not turn on the production Hub or merge #38 as fully qualified while the remaining gates below are open.
+
+## Wrap-up requested by Tom, 12/17 08:15 PT
+
+Final scope: finish the FK timeout/runtime repair and preview deployment repair, run the full suites once, update this report and stop. **No new Lucas sign-in, installed-iPhone or QBO-parity work is started.** Those are WAITING, not passed. Production Hub remains OFF and round28 remains NOT READY.
+
+| Waiting gate | Status |
+|---|---|
+| Real Lucas Microsoft session / Hub acceptance | WAITING; no fixture is promoted to real sign-in |
+| Installed iPhone PWA acceptance | WAITING; 390px emulation is not installed-iPhone proof |
+| QBO parity / accounting cutover | WAITING; no additional parity runs or accounting task changes |
+| FK full103 semantic qualification | NOT QUALIFIED: all103 readers complete;36/36 mail decisions accepted; manual64 fact-audit batches29 PASS/35 FAIL; old66 audit branch13 PASS/27 FAIL among40 validated decisions,24 unattempted and2 native results not adjudicated. No false full merge/parity pass; job disabled. Normal composition/revision cap600s and FK-only idle660/lease900/renewal660 repair are in source; six-hour job deadline and other four policies unchanged. |
+| New publisher guard/ACK PC deployment | HELD; source contract/ACK tests pass, but multi-ADD availability preflight can leave an earlier prepared control WAL before a later probe failure. No business writes occur; no installation or live acceptance is claimed. |
+| Controlled ACK test | NOT STARTED: zero ADD/COMPLETE files and zero test tasks; current PC authentication lacks the required Tasks permission. No cleanup needed, no new credential/scope work under wrap-up. |
+
+Final local sweep: **Windows npm PASS; Hub203 PASS; runner543 PASS with zero failures/errors/skips;176 JSON +12 artifact contracts PASS; workflow187 PASS after one targeted stale-assertion repair.** Tests were run on Node20.20.2/Python3.12. The portable runner used a freshly built, source-bound public sealed runtime, not private business inputs or installed-machine fallbacks. Full-run receipt: `C:/OmniAgent/local/wrap28/final-suite-status.json`.
+
+The final preview deployment is verified by the exact-head workflow, whose actual URL/source revision and public screenshot diff are posted automatically on [PR38](https://github.com/omnimechusa/omni-command-center/pull/38). Preview: https://victorious-hill-0f13d711e-38.westus2.6.azurestaticapps.net; its `/release28.json` records the deployed source. Production GitHub Pages/Hub activation is unchanged. The final hosted result must be checked separately from the local suite; no skipped gate is a pass.
 
 ## LIVE FOR 12/17 - actual status, not a scheduled-run claim
 
@@ -17,7 +33,7 @@
 | To Do judgment | Enabled 05:45 PT. **Actual morning run failed** a host check on an already-closed/no-action item. Twelve recorded decisions replay successfully after the narrow installed repair; zero actions, all 70 queue rows retained, no publisher WAL or production transaction. The actual occurrence remains failed -> Claude handoff, never PC DONE. Routine-history audit remains explicitly uncertified. |
 | Ideas judgment | Enabled 19:15 PT. Actual qualified publication: 39 Ideas, one existing From others item, five Suggested; 37 reviewed inputs cover all 23 original Claude-baseline inputs. Full historical archive remains incomplete; mail/Teams limitations are explicit. Its first scheduled live evening has not occurred. |
 | Lucas filing backstop | Enabled weekdays 19:10 PT; trusted actual filing/read-back and nine root/29 quarter folder comparisons passed. First scheduled live evening has not occurred. Existing filing task also has the approved 12:10/16:10 triggers. |
-| Field Knowledge delta | Held. The 103-unit technical candidate is being repaired using exact source/context bindings; whole-routine qualification and publication are not certified. External Field Information outputs also remain outside the PC runner's CO-only write boundary. No fake LIVE or three-day credit. |
+| Field Knowledge delta | Held. Timeout/runtime source repair completed; the 103-unit semantic candidate remains NOT QUALIFIED using exact source/context bindings; whole-routine publication is not certified. External Field Information outputs also remain outside the PC runner's CO-only write boundary. No fake LIVE or three-day credit. |
 | Gate/code data writers | Actual gate/data artifacts published and exact Graph read-backs verified. Source staleness stays fail-open. All 29 Claude JOB LIST occurrences remain; no whole-job retirement without required match proof/three clean live days. |
 
 ## Merge and production decision
@@ -28,16 +44,16 @@
 
 ## Latest verified software and live evidence
 
-Checkpoint 2026-12-17 07:00 PT; later worker receipts supersede only the named scope when explicitly recorded.
+Checkpoint 2026-12-17 08:39 PT; later worker receipts supersede only the named scope when explicitly recorded.
 
 | Check | Actual result and limit |
 |---|---|
 | Windows `npm test` | PASS, full command exited 0. |
-| Runner unit suite | **451 PASS**, 78.546 seconds; synthetic/recorded-source tests, no real model calls from the suite. |
-| Hub Node20 suite | **202 PASS**, zero failures/skips. |
+| Runner unit suite | **543 PASS**, 166.511 seconds; synthetic/recorded-source tests, no real model calls from the suite. |
+| Hub Node20 suite | **203 PASS**, zero failures/skips. |
 | Strict contracts | **176 JSON feed contracts + 12 artifact contracts PASS**, 199 registered identifiers, zero missing/invalid/unverified/bypassed contracts. This is not a claim every live producer passed. |
 | Actual current/history schemas | Original 74 live feeds and 3,372 historical copies examined; one genuinely corrupt retained history copy is rejected. Actual candidate/preflight discrepancies and source metadata are tracked separately in the contract reports. |
-| Workflow helpers | **180 PASS**; actual hosted R28 and Board guard checks green at `ed95fe1`. New source follow-up checks/deployment remain pending. |
+| Workflow helpers | **187 PASS**. Board guards green at c3351d6; the previous hosted full-runner gate failed on 27 C-to-D synthetic atomic moves and two installed-source reads, plus one old installed-source skip. Those roots and the actual public sealed-runtime integration are repaired: final local runner543 passes with zero skips. The exact-head hosted rerun is the separate final preview check. Earlier ed95fe1 green checks remain historical. |
 | Route/screenshots | 294 owner/Lucas-fixture views and 162 source-clean real-TCM-Hub-JWT views; personal Graph/MSAL injected. Contact sheets viewed. Focused trusted-touch/Health/photo checks pass. No real Lucas/installed-iPhone claim. |
 | Preservation | All original 121 REQUIREMENTS-27 rows retained; separate per-row recheck in REQUIREMENTS-28-RECHECK.md. All 69 baseline JS files and 1,720 named bindings retained; three bindings added, zero removed. Routes 292 -> 294, no loss, owner Health only. |
 | Physical inventory | 103,793 homes resolved: 8,490 retained, 95,302 verified moved, one existing queue lifecycle destination, zero missing. |
@@ -61,12 +77,14 @@ Failure accounting was also repaired: the actual To Do failure used 12 calls / 2
 | Runner To Do failure | FIXED forward, actual run remains FAILED | Already-closed review guard repaired and installed; actual twelve-decision replay passes, no writes or live repeat. |
 | Routine token/history | PARKED, engineering integration gap | A fire-only bearer cannot read history. Actual Engineering metadata read is partial; no complete TCM/paginated history provider is certified. No invented token-paste instruction or health pass. |
 | FK technical delta | REPAIR IN PROGRESS | Manual chunk completeness, no-change mail prior contexts, contradiction audit, exact completion bindings and historical parity remain separately enforced. |
-| FK project push / scanner / filing | FIXED | 67 project documents / 27 waiting documents verified; Olympus26136 Rev12. LDS26154 source-root/Controls Manuals miss fixed. Double-mail allegation resolved against actual message identity/flow behavior; no test email. |
+| FK project push / scanner / filing | FIXED named checks | Fresh 66 job/company documents and all27 waiting documents match; prior67 receipt includes INDEX separately. Olympus26136 Rev12. LDS26154 source-root/Controls Manuals miss fixed. Double-mail allegation resolved against actual message identity/flow behavior; no test email. |
 | COO dispatcher | FIXED | R30 report, seven real acceptance tests, Interactive catch-up task, two lanes plus untouched claude-eng lane; no mail sent. |
 | Plugin1.12 Add-on3 | FIXED, Tom installation pending | 72 frontmatters validate, original71 names retained, HARD LANES/menu safety/old-chat-first rollover, validated dispatch example, package uploaded/read back. Full changed-skill list remains below. |
 | Shared PC contracts | PREPARED, broad activation withheld | Immutable standalone Node/Python runtime and real writer preflight; actual candidate mismatches are repaired before any broad blocking deployment. RAW27 normal-volume warnings remain log-only. |
-| Cloud journal coordination | DEPLOYED | Graph ETag/CAS authoritative append/read-back; strict actual-owner metadata file RPC, signed receipts, bounded renewable progress leases, all PC/central seams. Native Cloud-owner E2E not fabricated. |
+| Cloud journal coordination | DEPLOYED; actual native owner PROBE transport PASS | Graph ETag/CAS authoritative append/read-back, strict actual-owner metadata, signed receipts and progress leases. Genuine native request/RS256/digest bindings pass. Original native result failed an invented engineering-only test criterion; it is retained unchanged, with a separate corrected two-approved-owner verification. This proves probe transport, not a new full claim/renew/finish cycle. |
 | PC runtime limits | FIXED | Only ExecutionTimeLimit changed for five runner tasks: Reply2h3m, ToDo1h3m, Ideas4h3m, FK6h3m, Lucas18m. Triggers/actions/Interactive/catch-up/battery preserved; progress, idle and overall limits are independent. |
+| Engineering profile-only switch | PASS software, four team locks unchanged | Both mirrored-owner and configured independent-board cases tested; actual legacy profile has no unsafe dataRoot. No live profile changed. |
+| Complete source catalog | PARTIAL metadata | 211 unique concrete paths, 739 source references retained;176+12 payload contracts pass. Twenty-seven rows still carry two writer/27 cadence flags, being traced to actual producers rather than guessed. |
 | Full Hub | NOT READY/OFF | Real staging evidence above; remaining final gates are not waived. No source migrated off PC without the required actual matching production runs. |
 
 ## R28 phase acceptance
@@ -131,7 +149,7 @@ The strict preview browser check correctly fails on four missing synthetic depen
 | Part | Status | Reason |
 |---|---|---|
 | 1 Outlook archives | PARKED: verified 02:00 safety gates failed; both untouched | Both files are bound to both Outlook profiles. Classic COM remained unavailable, so empty Outboxes/no-send could not be proved. The approved one-time Interactive logon fallback is registered, not run. Exact morning route is above. |
-| 2 Runner qualification | PARTLY DONE; repair qualification reopened | To Do core, Lucas backstop and Ideas are enabled. Reply is qualified and armed behind the public-v62 hash gate; FK technical replay continues. Routine audit has actual partial Engineering reads but remains uncertified for TCM/pagination/history timing. Gates published/read back. |
+| 2 Runner qualification | PARTLY DONE; repair qualification reopened | To Do core, Lucas backstop and Ideas are enabled. Reply is qualified and armed behind the public-v62 hash gate; FK full103 remains not qualified and disabled. Routine audit has actual partial Engineering reads but remains uncertified for TCM/pagination/history timing. Gates published/read back. |
 | 3 COO dispatcher | DONE; PR #37 open, not merged | Seven real acceptance tests and 20 unit tests pass; Interactive two-minute task enabled; ordinary dispatch qualified. |
 | Add-on 3 plugin | FIXED; uploaded and read back | 72 skills validated, zero original names removed; all HARD LANES/menu/rollover rules included. Installation on both seats is Tom-only. |
 | Add-on 4 repairs | IN PROGRESS | Archives, reply quality, Ideas coverage, FK delta, routine audit and 74 feed schemas reopened under the revised repair rule. |
