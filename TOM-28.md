@@ -1,6 +1,6 @@
 # Tom's remaining one-time steps - R28
 
-## TOM IN THE MORNING
+## TOM NOW
 
 1. Install the NEW `Claude outputs/plugins/omni-mechanical-1.12.0.plugin` on tcm@ and engineering@: Claude Organization settings > Plugins & skills > Add > Upload a plugin. Open a fresh chat on each seat and confirm **72 skills including omni-dispatch**; the version number alone does not distinguish the older 71-skill package.
 2. On engineering@, open https://claude.ai/scheduled-task > `[eng] COO dispatch runner (claude-eng lane)` > Edit. Choose Sonnet and paste the exact engineering-runner paragraph from `Claude outputs/dispatch/README.md`. Keep the existing hourly 06:00-21:00 Pacific schedule. Save; do not create a second task.
@@ -14,3 +14,5 @@
 Real Lucas sign-in, installed iPhone acceptance, and QBO parity are WAITING. No new work started on them. FK full103 is not qualified; publisher deployment remains held. Production Hub remains OFF; PR38 NOT READY. PR37 READY, not merged.
 
 Rollback: profile hub=off; reviewed workflow_dispatch restores the previous immutable tag/package subject to its guards.
+
+Add-on5: Lucas accepts today using the LUCAS NOW steps at the top of REPORT-28. Production remains off until real acceptance passes. Engineering session renewed by Tom14:20; verification in progress.
