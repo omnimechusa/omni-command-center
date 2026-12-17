@@ -20,7 +20,9 @@ Task readback: existing task only, InteractiveToken, PT2M, catch-up, battery all
 
 Documented limitation: two raw native CLI hardening probes were not dispatcher workers and did not include the verbatim safety block. One failed before execution; the second yielded no completed read result. Both targeted only a synthetic nonsecret canary. No ordinary-worker unsafe read was observed. No hard read-isolation guarantee is made; normal workspace-write isolation, restricted network, safety instructions, input/output guards and unsafe-action preblocks remain the qualified scope.
 
-Remaining human setup: Tom may create the engineering@ Sonnet runner hourly 06:00-21:00 PT using the exact README prompt. No engineering task was created here. Review/merge this separate PR later. No Settings/admin action or third canary is required; synthetic T3 needs_tom is excluded from REPORT-28 morning actions.
+The task entry now uses the shared scoped synced-write guard; the original engine, arguments and exit handling remain. All20 offline tests pass again after that four-line integration, and normal scheduled dispatcher heartbeats continue to report result0. The seven live tests above precede this source-only launcher integration; no additional test send was needed.
+
+An actual read of the Engineering account discovered an enabled `[eng] COO dispatch runner (claude-eng lane)`. No engineering task was created by this work. Its existing schedule/prompt is being checked in R28; do not create a duplicate. Review/merge this separate PR later. No Settings/admin action or third canary is required; synthetic T3 needs_tom is excluded from REPORT-28 morning actions.
 
 Full private report: `Claude outputs/dispatch/REPORT-round30.md`. Private receipts, task XML, safe config, original failures and amendment evidence remain on the PC/SharePoint.
 
