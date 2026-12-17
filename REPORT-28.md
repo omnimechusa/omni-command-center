@@ -17,7 +17,7 @@ Final scope: finish the FK timeout/runtime repair and preview deployment repair,
 | Real Lucas Microsoft session / Hub acceptance | WAITING; no fixture is promoted to real sign-in |
 | Installed iPhone PWA acceptance | WAITING; 390px emulation is not installed-iPhone proof |
 | QBO parity / accounting cutover | WAITING; no additional parity runs or accounting task changes |
-| FK full103 semantic qualification | NOT QUALIFIED: all103 readers complete;36/36 mail decisions accepted; manual64 fact-audit batches29 PASS/35 FAIL; old66 audit branch13 PASS/27 FAIL among40 validated decisions,24 unattempted and2 native results not adjudicated. No false full merge/parity pass; job disabled. Normal composition/revision cap600s and FK-only idle660/lease900/renewal660 repair are in source; six-hour job deadline and other four policies unchanged. |
+| FK full103 semantic qualification | NOT QUALIFIED: all103 readers complete;36/36 mail decisions accepted; manual64 fact-audit batches29 PASS/35 FAIL; old66 audit branch13 PASS/27 FAIL among40 validated decisions,24 unattempted and2 native results not adjudicated. No false full merge/parity pass; job disabled. Normal composition/revision cap600s and FK-only idle660/lease900/renewal660 repair are in source; six-hour job deadline and other four policies unchanged. Actual normal-caller retest completed in128.031s, exit0, no timeout and zero tool events. Its semantic guard rejected obsolete active instructions; runtime repair PASS is not content qualification. Zero active calls/controllers remain. |
 | New publisher guard/ACK PC deployment | HELD; source contract/ACK tests pass, but multi-ADD availability preflight can leave an earlier prepared control WAL before a later probe failure. No business writes occur; no installation or live acceptance is claimed. |
 | Controlled ACK test | NOT STARTED: zero ADD/COMPLETE files and zero test tasks; current PC authentication lacks the required Tasks permission. No cleanup needed, no new credential/scope work under wrap-up. |
 
@@ -44,7 +44,7 @@ The final preview deployment is verified by the exact-head workflow, whose actua
 
 ## Latest verified software and live evidence
 
-Checkpoint 2026-12-17 08:39 PT; later worker receipts supersede only the named scope when explicitly recorded.
+Checkpoint 2026-12-17 final wrap; later worker receipts supersede only the named scope when explicitly recorded.
 
 | Check | Actual result and limit |
 |---|---|
@@ -53,7 +53,7 @@ Checkpoint 2026-12-17 08:39 PT; later worker receipts supersede only the named s
 | Hub Node20 suite | **203 PASS**, zero failures/skips. |
 | Strict contracts | **176 JSON feed contracts + 12 artifact contracts PASS**, 199 registered identifiers, zero missing/invalid/unverified/bypassed contracts. This is not a claim every live producer passed. |
 | Actual current/history schemas | Original 74 live feeds and 3,372 historical copies examined; one genuinely corrupt retained history copy is rejected. Actual candidate/preflight discrepancies and source metadata are tracked separately in the contract reports. |
-| Workflow helpers | **187 PASS**. Board guards green at c3351d6; the previous hosted full-runner gate failed on 27 C-to-D synthetic atomic moves and two installed-source reads, plus one old installed-source skip. Those roots and the actual public sealed-runtime integration are repaired: final local runner543 passes with zero skips. The exact-head hosted rerun is the separate final preview check. Earlier ed95fe1 green checks remain historical. |
+| Workflow helpers | **187 PASS**. Board guards green at c3351d6; the previous hosted full-runner gate failed on 27 C-to-D synthetic atomic moves and two installed-source reads, plus one old installed-source skip. Those roots and the actual public sealed-runtime integration are repaired: final local runner543 passes with zero skips. The exact-head hosted rerun exposed one LF/CRLF checkout-only byte assertion among543 tests; exact canonical LF digest plus full AST binding now passes the targeted seven-case retest. No production code/guard changed. The final hosted rerun is the separate preview check. Earlier ed95fe1 green checks remain historical. |
 | Route/screenshots | 294 owner/Lucas-fixture views and 162 source-clean real-TCM-Hub-JWT views; personal Graph/MSAL injected. Contact sheets viewed. Focused trusted-touch/Health/photo checks pass. No real Lucas/installed-iPhone claim. |
 | Preservation | All original 121 REQUIREMENTS-27 rows retained; separate per-row recheck in REQUIREMENTS-28-RECHECK.md. All 69 baseline JS files and 1,720 named bindings retained; three bindings added, zero removed. Routes 292 -> 294, no loss, owner Health only. |
 | Physical inventory | 103,793 homes resolved: 8,490 retained, 95,302 verified moved, one existing queue lifecycle destination, zero missing. |
@@ -76,7 +76,7 @@ Failure accounting was also repaired: the actual To Do failure used 12 calls / 2
 | Runner Ideas coverage | FIXED to baseline, archive partial | Covers/beats all current Claude-baseline sources; fixed Notes dates. Missing Teams scope and partial older-mail/archive coverage explicitly retained. |
 | Runner To Do failure | FIXED forward, actual run remains FAILED | Already-closed review guard repaired and installed; actual twelve-decision replay passes, no writes or live repeat. |
 | Routine token/history | PARKED, engineering integration gap | A fire-only bearer cannot read history. Actual Engineering metadata read is partial; no complete TCM/paginated history provider is certified. No invented token-paste instruction or health pass. |
-| FK technical delta | REPAIR IN PROGRESS | Manual chunk completeness, no-change mail prior contexts, contradiction audit, exact completion bindings and historical parity remain separately enforced. |
+| FK technical delta | RUNTIME REPAIRED; CONTENT NOT QUALIFIED | Normal600-second caller completed in128.031s with zero tool events. Semantic guard correctly rejected FK_obsolete_active_instruction_retained. Complete103 readers and original failed audits are retained; no deployment/publication, zero active calls. |
 | FK project push / scanner / filing | FIXED named checks | Fresh 66 job/company documents and all27 waiting documents match; prior67 receipt includes INDEX separately. Olympus26136 Rev12. LDS26154 source-root/Controls Manuals miss fixed. Double-mail allegation resolved against actual message identity/flow behavior; no test email. |
 | COO dispatcher | FIXED | R30 report, seven real acceptance tests, Interactive catch-up task, two lanes plus untouched claude-eng lane; no mail sent. |
 | Plugin1.12 Add-on3 | FIXED, Tom installation pending | 72 frontmatters validate, original71 names retained, HARD LANES/menu safety/old-chat-first rollover, validated dispatch example, package uploaded/read back. Full changed-skill list remains below. |

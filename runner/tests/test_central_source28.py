@@ -49,7 +49,7 @@ class CentralSource(unittest.TestCase):
 
     def test_exact_installed_or_git_byte_hash_and_whole_module_AST(self):
         sha=lambda raw:hashlib.sha256(raw).hexdigest()
-        self.assertIn(sha(self.raw),(self.binding['installedRawSHA256'],self.binding['canonicalGitLFSHA256']))
+        self.assertEqual(sha(self.raw.replace(b'\r\n',b'\n')),self.binding['canonicalGitLFSHA256'])
         self.assertEqual(sha(ast.dump(self.tree,include_attributes=False).encode()),self.binding['moduleASTSHA256'])
         self.assertTrue(self.binding['localSnapshotExactBytesEqualInstalled'])
 
@@ -63,7 +63,7 @@ class CentralSource(unittest.TestCase):
         path=RUNNER.parent/'tools/pc28/fallback_pc_slots28.py'
         raw=path.read_bytes();binding=json.loads((RUNNER/'integration/fallback-pc-slots28-binding.json').read_text('utf-8'))
         sha=lambda value:hashlib.sha256(value).hexdigest()
-        self.assertIn(sha(raw),(binding['installedRawSHA256'],binding['canonicalGitLFSHA256']))
+        self.assertEqual(sha(raw.replace(b'\r\n',b'\n')),binding['canonicalGitLFSHA256'])
         tree=ast.parse(raw.decode('utf-8-sig'))
         self.assertEqual(sha(ast.dump(tree,include_attributes=False).encode()),binding['moduleASTSHA256'])
         self.assertEqual({n.name:sha(ast.dump(n,include_attributes=False).encode()) for n in tree.body if isinstance(n,ast.FunctionDef)},binding['functionsASTSHA256'])

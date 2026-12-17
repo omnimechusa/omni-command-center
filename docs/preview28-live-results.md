@@ -127,3 +127,5 @@ actual environment38 hostname, branch round28 and Ready state. This verifies
 the helpers against actual ARM data; it does not claim a complete hosted
 workflow rerun or new interactive sign-in acceptance. No production config
 changes. Workflow/helper source freeze remains unchanged.
+
+Final hosted cold-host repair, 08:44 PT: exact-head70bdf14 ran all543 runner cases but exposed one checkout-only hash assertion: the source binding recorded LF bytes, while GitHub Windows checkout used CRLF. The full AST matched. The assertion now checks exact canonical LF bytes against the recorded canonical digest, retaining whole-module and per-function AST bindings; no production source or safety guard is relaxed. Targeted central-source seven tests pass. The full local suite is not repeated; the hosted workflow rechecks the repaired head before deployment.
