@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 30,
+  "enabled": false,
+  "runtimeRoot": "C:/OmniAgent/dispatch",
+  "queueRoot": "SET_VERIFIED_SYNCED_CLAUDE_OUTPUTS_DISPATCH_PATH",
+  "stateRoot": "C:/OmniAgent/dispatch/round30-state",
+  "buildRoot": "C:/AI/omni-builds/dispatch30",
+  "codexExe": "SET_EXISTING_NATIVE_CODEX_EXE",
+  "models": {
+    "codex": "gpt-6.1-sol",
+    "gpt": "gpt-6-luna"
+  },
+  "minimum_age_seconds": 10,
+  "timeout_seconds": 1800,
+  "qualification_files": [],
+  "test_timeouts": {},
+  "teams": {
+    "vaultName": "omni-hub-kv-f6df4a",
+    "secretName": "teams-alert-webhook"
+  },
+  "selectedGraphHelper": "C:/AI/round28/hub/infra/provision28.py",
+  "pythonExe": "C:/OmniAgent/runner/.venv28/Scripts/python.exe",
+  "mailPython": "SET_EXISTING_READONLY_PC_MAIL_PYTHON"
+}
