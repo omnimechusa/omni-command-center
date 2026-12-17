@@ -1,0 +1,271 @@
+{
+  "qualifiedAtUTC": "2026-12-17T14:00:18.476742+00:00",
+  "scope": "actual unmodified native-host producer + actual Hub browser bridge + real Hub handlers; explicitly FAKE tool HTML/data/identity/migration in isolated memory; no live save claimed",
+  "changedContractIdentifiers": [
+    "catalog-boards-pipe-runs",
+    "native-plumb-runs-firstwrite28",
+    "native-electrical-runs-firstwrite28",
+    "native-rebates-runs-firstwrite28",
+    "native-loadcalc-runs-firstwrite28",
+    "native-heatwise-runs-firstwrite28",
+    "native-codes-runs-firstwrite28",
+    "profile-tools-pipe-runs",
+    "profile-tools-plumb-runs",
+    "profile-tools-duct-runs",
+    "profile-tools-elec-runs",
+    "profile-tools-electrical-runs",
+    "profile-tools-hpwh-runs",
+    "profile-tools-credits-runs",
+    "profile-tools-rebates-runs",
+    "profile-tools-loadcalc-runs",
+    "profile-tools-heatwise-runs",
+    "profile-tools-codes-runs",
+    "profile-tools-qr-runs",
+    "profile-tools-permits-runs"
+  ],
+  "registeredPaths": [
+    {
+      "id": "catalog-boards-pipe-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
+      "liveSourceClaim": "prior shared source proof retained"
+    },
+    {
+      "id": "native-plumb-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-electrical-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/electrical/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-rebates-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/rebates/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-loadcalc-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-heatwise-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/heatwise/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-codes-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/codes/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-pipe-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/pipe/runs\\.json$",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-plumb-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/plumb/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-duct-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/duct/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-7314c1e569afd56e77.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-elec-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/elec/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-f3797e353901a5ce98.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-electrical-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/electrical/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-hpwh-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/hpwh/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-333f26b36c18606f0a.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-credits-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/credits/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-31fe8485402dc76d3f.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-rebates-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/rebates/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-loadcalc-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/loadcalc/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-heatwise-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/heatwise/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-codes-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/codes/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-qr-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/qr/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-4f8672998f62dd28fb.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-permits-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/permits/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-052ad7aa2e667f5c33.schema.json",
+      "liveSourceClaim": false
+    }
+  ],
+  "contractPolicy": "Original calculator row branch retained, excluding source=native-host; exact native-host row requires inputs array, outputs/user strings, RFC3339 time and source discriminator; form controls have real id/name/type/value strings with optional boolean checked; additive fields remain allowed",
+  "pathOrRoleExpansion": false,
+  "genericBusinessSchemaWaiver": false,
+  "artifactExportPolicyChanged": false,
+  "hubSuite": {
+    "tests": 183,
+    "pass": 183,
+    "fail": 0,
+    "skip": 0,
+    "exitCode": 0
+  },
+  "finalFocusedHubTests": {
+    "tests": 8,
+    "pass": 8,
+    "exitCode": 0
+  },
+  "strictGate": {
+    "businessFeeds": 173,
+    "artifactContracts": 10,
+    "artifactWireFixtures": 17,
+    "artifactBadWiresRefused": 30,
+    "registeredIdentifiers": 195,
+    "manifestComplete": true,
+    "exitCode": 0
+  },
+  "browser": {
+    "seats": [
+      "owner",
+      "lucas",
+      "josh",
+      "jack",
+      "tim"
+    ],
+    "automaticRecordingEnabled": true,
+    "actualNativeHost": true,
+    "actualHubBrowserBridge": true,
+    "actualHubCore": true,
+    "fakeToolBody": true,
+    "saveReload": true,
+    "malformedWriteRefusedLastGoodRetained": true,
+    "ccAndForeignTeamDenied": true,
+    "unicodePreserved": true,
+    "bomSourceReadableAndOriginalSourceBytesUnchanged": true,
+    "outputWirePolicy": "Unchanged producer JSON.stringify; schemas never modify bytes",
+    "exitCode": 0,
+    "caseCount": 78,
+    "namesAndAliases": 13,
+    "configuredFallbackProfile": true,
+    "finalPrivateReceipt": "C:/OmniAgent/local/native-run-contract28/all78-final/native-run-save28.json",
+    "earlierFixtureFailure": "FAKE fallback incorrectly set dataRoot; corrected to match actual configured profile with omitted dataRoot; no profile code changed"
+  },
+  "pcGuard": {
+    "testCases": 1,
+    "permittedPathSubcases": 78,
+    "badWritesRefusedBeforeTruncation": 78,
+    "bomUnicodeLastGoodBytesRetained": true,
+    "exitCode": 0,
+    "deployment": false
+  },
+  "originalExpressionRowsRetained": 739,
+  "productionWrites": 0,
+  "broadPCDeployment": false,
+  "taskCredentialOrProfileChanges": false,
+  "historicalCopiesRereadInThisFollowUp": 0,
+  "historicalCompatibilityBasis": "Prior calculator required/types preserved within original branch; original calculator FAKE fixture retained and tested. No new historical/live payload qualification claim.",
+  "files": [
+    {
+      "path": "hub/schemas/manifest.v1.json",
+      "sha256": "f45c95f2118716e00f21a886ff2862ef96d8e752ccffcecb96cb062ca80c30b7"
+    },
+    {
+      "path": "hub/schemas/feeds-v1/pipe-runs-native-host28.schema.json",
+      "sha256": "faf51ba72c778f1229358585679a4d18d206849ad59df7fedf257570c7039874"
+    },
+    {
+      "path": "hub/tests/native-run-contract.test.js",
+      "sha256": "d1a683877319c2e57f25372ecfc0ef634c023ab9e0e166f54bb23ed234ccf04b"
+    },
+    {
+      "path": "tools/native-run-fixture28.mjs",
+      "sha256": "c746ef27dd681b2d774b26e3d0282d081ed36c2dd19dab820282dc33a843b297"
+    },
+    {
+      "path": "tools/test-native-run-save28.cjs",
+      "sha256": "fa5d8d8d1fde54f8239148c8ad52511b063fdd012aafd6a37bad377163a035d5"
+    },
+    {
+      "path": "tools/test_native_run_pc28.py",
+      "sha256": "eea4e6afe6bb3128f736a926d7c78ff5ca12b593d73c8c73fe3684882bd33e4a"
+    },
+    {
+      "path": "lib/native-tools.js",
+      "sha256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00"
+    },
+    {
+      "path": "lib/hub28.js",
+      "sha256": "c1b7010fb8ad6965919d168c8d89c30559cf57582af1ca76c226f658ad494a66"
+    },
+    {
+      "path": "hub/schemas/feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "sha256": "888ac21d462daaf946f0b2ba746978197803eeb62db841d606befcf66d4897fe"
+    }
+  ]
+}

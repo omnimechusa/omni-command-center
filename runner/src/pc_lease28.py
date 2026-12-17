@@ -52,7 +52,9 @@ def authorize_pc(path,claim,now=None):
 
 def renew_pc(path,claim,progress_sequence,progress_digest,completed_work_kind,lease_seconds,
              overall_deadline,progress_identity=None,timeout_seconds=None,now=None):
-    now=now or datetime.now(timezone.utc)
+    # Network/auth/CAS conflict retries may take time. Production re-evaluates
+    # expiry at each actual mutation, not at the earlier RPC invocation time.
+    current_time=(lambda:now) if now is not None else (lambda:datetime.now(timezone.utc))
     if isinstance(progress_sequence,bool) or not isinstance(progress_sequence,int) or progress_sequence<1:
         raise Blocked('invalid_PC_progress_sequence')
     if not re.fullmatch('[0-9a-f]{64}',progress_digest or '') or completed_work_kind not in ('completed-source','validated-result','completed-unit'):
@@ -60,7 +62,8 @@ def renew_pc(path,claim,progress_sequence,progress_digest,completed_work_kind,le
     if isinstance(lease_seconds,bool) or not isinstance(lease_seconds,int) or not 1<=lease_seconds<=900:
         raise Blocked('PC_lease_out_of_bounds')
     def mutate(document):
-        prior=_current(document,claim,now)
+        decision_time=current_time()
+        prior=_current(document,claim,decision_time)
         # Same instant with an alternate ISO spelling cannot extend the owner.
         if datetime.fromisoformat(overall_deadline)!=datetime.fromisoformat(prior['overallDeadline']):
             raise Blocked('immutable_PC_deadline_changed')
@@ -69,8 +72,8 @@ def renew_pc(path,claim,progress_sequence,progress_digest,completed_work_kind,le
             return copy.deepcopy(prior)
         if progress_sequence!=old+1 or progress_digest==prior.get('completedProgressDigest'):
             raise Blocked('PC_renew_not_exact_next_distinct_progress')
-        until=min(now+timedelta(seconds=lease_seconds),datetime.fromisoformat(prior['overallDeadline']))
-        row={**prior,'status':'claimed','at':now.isoformat(),'heartbeatAt':now.isoformat(),
+        until=min(decision_time+timedelta(seconds=lease_seconds),datetime.fromisoformat(prior['overallDeadline']))
+        row={**prior,'status':'claimed','at':decision_time.isoformat(),'heartbeatAt':decision_time.isoformat(),
              'leaseUntil':until.isoformat(),'completedProgressSequence':progress_sequence,
              'completedProgressDigest':progress_digest,'completedWorkKind':completed_work_kind,
              'reason':'owner_completed_progress_renewal'}
@@ -78,7 +81,7 @@ def renew_pc(path,claim,progress_sequence,progress_digest,completed_work_kind,le
         return copy.deepcopy(row)
     result=update(path,mutate)
     verified=read_authoritative(path)
-    _current(verified,claim,datetime.now(timezone.utc) if now is None else now)
+    _current(verified,claim,current_time())
     # Real production authority supplies its Graph ETag. Local-only storage may
     # exercise the decisions in fixtures but must not certify a live renewal.
     revision=getattr(verified,'_journal_etag',None)

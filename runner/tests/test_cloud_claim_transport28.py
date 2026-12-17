@@ -51,6 +51,20 @@ class TransportTests(unittest.TestCase):
     def test_expired_claim_cannot_renew(self):
         first,_=self.call('claim');self.t.store.doc['events'][-1]['leaseUntil']='2000-01-01T00:00:00+00:00'
         with self.assertRaises(ValueError):self.call('renew',claimId=first['claimId'],claimToken=first['claimToken'],completedProgressSequence=1,completedProgressDigest='1'*64,immutableOverallDeadline=first['immutableOverallDeadline'],completedWorkKind='completed-source')
+    def test_renewal_fence_is_signed_denial_without_aborting_broker(self):
+        from test_cloud_claim_broker28 import FakeTransport,sign,verify,PRINCIPALS
+        from cloud_claim_broker28 import Broker
+        first,_=self.call('claim');self.t.store.doc['events'][-1]['leaseUntil']='2000-01-01T00:00:00+00:00'
+        req={**self.base,'schemaVersion':1,'requestId':str(uuid.uuid4()),'op':'renew','claimId':first['claimId'],'claimToken':first['claimToken'],'completedProgressSequence':1,'completedProgressDigest':'1'*64,'immutableOverallDeadline':first['immutableOverallDeadline'],'completedWorkKind':'completed-source'}
+        ingress=FakeTransport([req]);ingress.execute=lambda r,p,h,c:self.t.execute(r,p,h,self.t.config)
+        broker=Broker({'root':ROOT,'journalPath':'Open Construction Projects/Claude outputs/dispatch/test/claims28/FAKE-test.json','principals':PRINCIPALS,'enabled':True},ingress,sign,verify)
+        result=broker.tick();self.assertEqual(result['status'],'completed');self.assertEqual(result['processed'][0]['status'],'denied')
+        self.assertEqual(ingress.receipts[req['requestId']]['payload']['result']['reason'],'claim_lost_expired_or_terminal')
+        self.assertEqual(len(self.t.store.doc['events']),1)
+    def test_expiry_is_checked_at_actual_CAS_mutation_not_prior_RPC_time(self):
+        first,_=self.call('claim');lease=dt.datetime.fromisoformat(first['leaseUntil']);times=iter([lease-dt.timedelta(seconds=1),lease+dt.timedelta(seconds=1)]);self.t._now=lambda:next(times)
+        with self.assertRaises(RequestRejected):self.call('renew',claimId=first['claimId'],claimToken=first['claimToken'],completedProgressSequence=1,completedProgressDigest='1'*64,immutableOverallDeadline=first['immutableOverallDeadline'],completedWorkKind='completed-source')
+        self.assertEqual(len(self.t.store.doc['events']),1)
     def test_arbitrary_job_rejected(self):
         self.base['job']='FAKE-not-listed'
         with self.assertRaises(RequestRejected):self.call('claim')

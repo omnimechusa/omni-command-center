@@ -47,6 +47,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Existing npm and R27 guards
         run: npm test
+      - name: Runner host, coordination and publication regressions
+        run: python -m unittest discover -s runner/tests
       - name: Inventory size and public evidence hygiene
         run: node tools/test-evidence28.cjs
       - name: Preserve REQUIREMENTS-27 baseline

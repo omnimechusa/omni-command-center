@@ -1,6 +1,6 @@
 {
   "kind": "local source rule recognition; no writes or source bodies; not live acceptance",
-  "at": "2026-12-17T07:26:24.383Z",
+  "at": "2026-12-17T13:07:24.855Z",
   "rows": [
     {
       "actor": "owner",
@@ -326,50 +326,50 @@
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/work.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/chatnames.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/chats-meta.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/chats.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/lastreplies.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/field-actions.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/incidents-decisions.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     },
     {
       "actor": "lucas",
       "path": "Open Construction Projects/Claude outputs/boards/lucas/replyq.json",
       "scope": "legacy own-drive import, not arbitrary file writes",
-      "recognized": false
+      "recognized": true
     }
   ],
-  "migrationUnrecognized": 8
+  "migrationUnrecognized": 0
 }

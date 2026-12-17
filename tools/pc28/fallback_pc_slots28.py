@@ -35,6 +35,29 @@ def healthy_pc(row,entry,now):
     try:
         beat=datetime.fromisoformat((row.get('heartbeatAt') or row['at']).replace('Z','+00:00'))
         lease=datetime.fromisoformat(row['leaseUntil'].replace('Z','+00:00'))
+        if row.get('overallDeadline'):
+            deadline=datetime.fromisoformat(row['overallDeadline'].replace('Z','+00:00'))
+            if not row.get('claimId'):return False
+            if row['status']=='claimed':
+                if type(row.get('completedProgressSequence')) is not int or row['completedProgressSequence']<1:return False
+                if not re.fullmatch('[0-9a-f]{64}',row.get('completedProgressDigest') or ''):return False
+                if row.get('completedWorkKind') not in ('completed-source','validated-result','completed-unit'):return False
+            # PC adapter enforces exact server job/runtime and Scheduler limits.
+            # Central must not revoke a valid progress-renewed 2h/4h/6h claim.
+            return (beat<=now<lease<=deadline and timedelta(0)<lease-beat<=timedelta(seconds=900)
+                and timedelta(0)<deadline-beat<=timedelta(seconds=21600))
+        if row.get('overallDeadline'):
+            deadline=datetime.fromisoformat(row['overallDeadline'].replace('Z','+00:00'))
+            if not row.get('claimId'):return False
+            if row['status']=='claimed':
+                if type(row.get('completedProgressSequence')) is not int or row['completedProgressSequence']<1:return False
+                if not re.fullmatch('[0-9a-f]{64}',row.get('completedProgressDigest') or ''):return False
+                if row.get('completedWorkKind') not in ('completed-source','validated-result','completed-unit'):return False
+            # PC adapter independently enforces its exact per-job runtime and
+            # actual Scheduler limit before claim; renewable leases are <=900s.
+            # No2min heartbeat fiction or slot-relative30min overall ceiling.
+            return (beat<=now<lease<=deadline and timedelta(0)<lease-beat<=timedelta(seconds=900)
+                and timedelta(0)<deadline-beat<=timedelta(seconds=21600))
         ceiling=datetime.fromisoformat(entry['slotAt'])+timedelta(minutes=30)
         return timedelta(0)<=now-beat<timedelta(minutes=2) and now<lease<=ceiling
     except (KeyError,ValueError,TypeError):return False

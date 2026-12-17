@@ -66,5 +66,30 @@ class TodoPipelineTests(unittest.TestCase):
         self.assertFalse(actions);self.assertEqual(q['tasks'][0]['checks'],2)
         self.assertNotIn('lastChecked',q['tasks'][0])
 
+    def test_already_closed_without_clear_next_step_is_no_action_review(self):
+        self.context[0]['alreadyClosed']=True
+        d=self.decision('complete','');d['decisions'][0]['reason']='Already closed by the PC with confirmed evidence; no clear next step is supported.'
+        q,actions,lines=build(self.queue,self.snapshot,d,self.context,self.now)
+        self.assertEqual(actions,[])
+        self.assertEqual(q,self.queue)
+        self.assertEqual(len(lines),1)
+        self.assertIn('ALREADY CLOSED NEXT-STEP REVIEW',lines[0])
+        self.assertNotIn(' | COMPLETE | ',lines[0])
+
+    def test_unclear_next_step_does_not_authorize_new_completion(self):
+        d=self.decision('complete','');d['decisions'][0]['reason']='No clear next step is supported.'
+        with self.assertRaisesRegex(Blocked,'next_step_not_accounted_for'):
+            build(self.queue,self.snapshot,d,self.context,self.now)
+
+    def test_already_closed_partial_still_requires_concrete_remainder(self):
+        self.context[0]['alreadyClosed']=True
+        with self.assertRaisesRegex(Blocked,'partial_without_remainder'):
+            build(self.queue,self.snapshot,self.decision('partial',''),self.context,self.now)
+
+    def test_already_closed_remainder_adds_only_no_second_completion(self):
+        self.context[0]['alreadyClosed']=True
+        _,actions,_=build(self.queue,self.snapshot,self.decision(),self.context,self.now)
+        self.assertEqual([a['action'] for a in actions],['add'])
+
 
 if __name__=='__main__':unittest.main()

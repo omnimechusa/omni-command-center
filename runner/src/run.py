@@ -96,6 +96,8 @@ def admission(config, job, proof):
 
 
 def run(args,candidate_pipeline=None):
+    args._usage_workspace=None
+    args._usage_recorded=False
     from runtime_budget28 import limits_for
     args.job_budget=int(limits_for(args.job,getattr(args,'job_budget',None)).seconds)
     config = json.loads((HOME / 'jobs.json').read_text(encoding='utf-8'))
@@ -115,6 +117,7 @@ def run(args,candidate_pipeline=None):
     run_id = uuid.uuid4().hex
     workspace = WORK / '_test' / (started.astimezone(PT).strftime('%Y%m%d-%H%M%S') + '-' + job['name'] + '-' + run_id[:8])
     workspace.mkdir(parents=True)
+    args._usage_workspace=str(workspace)
     journal = workspace / 'gate/shift-journal.json'
     production_journal = OUTPUT / 'gate/shift-journal.json'
     if args.live and job['name']=='reply-drafts':
@@ -129,6 +132,7 @@ def run(args,candidate_pipeline=None):
                 'executionStarted':False,'modelInvoked':False,'runtime':[],'productionWrites':0,
                 'releaseGate':gate,'handoff':recovery}))
             usage(WORK,job['name'],'not_invoked',time.monotonic()-clock,None,gate['reason'],started)
+            args._usage_recorded=True
             print(json.dumps({'job':job['name'],'status':'RELEASE_BLOCKED_NO_START','receipt':str(workspace/'receipt.json')}))
             return 2
     if production_journal.exists():
@@ -239,10 +243,14 @@ def run(args,candidate_pipeline=None):
         tokens = sum((r.get('usage') or {}).get('input_tokens', 0) + (r.get('usage') or {}).get('output_tokens', 0)
                      for r in receipt['runtime'])
         usage(WORK, args.job, receipt['model'], receipt['runtimeSeconds'], tokens or None, reason, started)
+        args._usage_recorded=True
         atomic(WORK / 'heartbeats' / (run_id + '.json'), encoded({'job': args.job, 'runId': run_id,
                'status': 'live_batch_published' if args.live and partial else 'dry_candidate', 'reason': reason, 'rows': diff['recordsMerged'],
                'lastGood': datetime.now(timezone.utc).isoformat() if args.live and partial else None,
                'completionScope':'claimed-records' if partial else None,'archiveComplete':bool(diff.get('complete')),
+               'runtimeBudgetSeconds':args.job_budget,'overallDeadline':claim.get('overallDeadline') if claim else None,
+               'actualScheduler':scheduler if args.live else None,
+               'confirmedRenewals':runtime_fence.renewals if runtime_fence else 0,
                'delivery': 'pending_hub_interface', 'hubUrl': None}))
         print(json.dumps({'job': args.job, 'status': reason, 'records': diff['recordsMerged'],
                           'modelReviewed': diff['coverage']['modelReviewed'], 'receipt': str(workspace / 'receipt.json')}))
@@ -272,7 +280,8 @@ def main():
         # Even a disabled scheduler wake gets local usage/heartbeat evidence,
         # without creating a suppressing entry in the production journal.
         reason = str(error) if isinstance(error, (Blocked, TimeoutError)) else 'runner_exception_' + type(error).__name__
-        usage(WORK, args.job, args.model or 'not_invoked', time.monotonic()-clock, None, reason, wake)
+        from failure_usage28 import failure_usage
+        failure_usage(WORK,args,time.monotonic()-clock,reason,wake,usage)
         atomic(WORK / 'heartbeats' / ('disabled-' + uuid.uuid4().hex + '.json'), encoded({
             'job': args.job, 'at': wake.isoformat(), 'status': 'disabled', 'reason': reason,
             'rows': 0, 'lastGood': None, 'delivery': 'pending_hub_interface', 'hubUrl': None}))

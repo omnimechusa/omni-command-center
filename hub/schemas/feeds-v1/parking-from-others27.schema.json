@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "who": {
+            "type": "string"
+          },
+          "sourceDate": {
+            "type": "string"
+          },
+          "sourceLink": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sourceRefs27": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordId": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "sourceLink": {
+                  "type": "string"
+                },
+                "sourceDateKind": {
+                  "type": "string"
+                },
+                "sourceCreatedAt": {
+                  "type": "string"
+                },
+                "sourceModifiedAt": {
+                  "type": "string"
+                },
+                "backupAsOf": {
+                  "type": "string"
+                },
+                "sourceDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceDateNote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceOriginalDateUnavailable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "recordId",
+                "sourceLink"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "docs",
+    "updatedAt"
+  ],
+  "additionalProperties": true
+}

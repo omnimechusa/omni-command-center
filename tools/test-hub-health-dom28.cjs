@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
 (async()=>{const browser=await chromium.launch(),out=process.env.CC_EVIDENCE28||'C:/OmniAgent/local/frontend/_test/health-dom28';fs.mkdirSync(out,{recursive:true});const proofs=[];try{
  for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:900}});await page.setContent('<style>body{background:#0b2016;color:white;font:14px Arial;margin:12px}.card{padding:12px;margin:8px 0;background:#155c40}.tbl{overflow:auto}td,th{padding:6px;white-space:nowrap}</style><main id="view"></main>');
+  await page.addStyleTag({content:fs.readFileSync('round10.css','utf8')});
   await page.evaluate(()=>{
    window.__owner=true;window.__healthFails=false;window.__healthReads=0;window.__nav=[];
    window.cur={tab:'command',sub:{command:'today'}};window.sub=()=>cur.sub[cur.tab];window.store={set:()=>{}};window.X={};window.V={command_today:async()=>'<article class="card" id="business-card">Unrelated current work remains</article>'};window.view=document.querySelector('#view');window.paintNav=()=>{};
@@ -13,16 +14,18 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   });
   const app=fs.readFileSync('app.js','utf8'),start=app.indexOf('function go(tab, s)'),go=app.slice(start,app.indexOf('\n',start));await page.addScriptTag({content:go});await page.addScriptTag({content:fs.readFileSync('lib/hub28.js','utf8')});
   await page.evaluate(async()=>{await CCHub28.initialize({account:()=>({username:CCProfiles.email}),pca:()=>({acquireTokenSilent:async()=>({accessToken:'synthetic-ui-token'})}),storage:{getItem:()=>null,setItem:()=>{}},redirectUri:()=>location.href});CCHub28.installUI();await render();});
+  await page.evaluate(async()=>{await Promise.all([render(),render(),render()]);});assert.equal(await page.locator('#hub-redline28').count(),1);
   const link=page.locator('#hub-redline28 a');assert.equal(await link.innerText(),'2 sources red');assert.equal(await page.locator('#hub-redline28').evaluate(n=>n.getBoundingClientRect().height<=22&&!n.classList.contains('err')),true);assert.equal(await page.locator('#business-card').count(),1);
   await page.screenshot({path:path.join(out,'today-count-'+width+'.png')});await link.click();await page.waitForSelector('tr[data-source-id="red-overdue"]');
   assert.equal(await page.evaluate(()=>cur.tab+'/'+sub()),'admin/health');
   const red=page.locator('tr[data-source-id="red-overdue"]'),cells=await red.locator('td').allTextContents();assert.equal(await red.getAttribute('data-status'),'red');assert.equal(await red.evaluate(n=>n.classList.contains('hub-health-red28')&&getComputedStyle(n).backgroundColor==='rgb(76, 27, 35)'),true);assert(cells.includes('60 seconds'));assert(cells.filter(x=>x==='2026-12-17T10:00:00Z').length===4);
+  assert.equal(await page.locator('tr[data-source-id="red-second"] td').evaluateAll(ns=>ns.every(n=>getComputedStyle(n).backgroundColor==='rgb(76, 27, 35)')),true);
   assert.equal((await page.locator('tr[data-source-id="unknown"] td').allTextContents())[6],'Unknown (unverified)');assert.equal((await page.locator('tr[data-source-id="on-change"] td').allTextContents())[6],'On change');
   await red.screenshot({path:path.join(out,'red-row-'+width+'.png')});
   await page.evaluate(async()=>{cur.tab='command';cur.sub.command='today';__healthFails=true;await X.hubHealth28();});assert.match(await page.locator('#hub-redline28').innerText(),/Fixture health unavailable/);assert.equal(await page.locator('#hub-redline28 a').count(),0);assert.equal(await page.locator('#business-card').count(),1);assert.equal(await page.locator('#hub-redline28 button').innerText(),'Retry');
   await page.evaluate(()=>{__healthFails=false;});await page.locator('#hub-redline28 button').click();await page.waitForFunction(()=>document.querySelector('#hub-redline28 a')?.textContent==='2 sources red');
   await page.evaluate(async()=>{__owner=false;await render();});assert.equal(await page.locator('#hub-redline28').count(),0);assert.equal(await page.evaluate(()=>typeof V.admin_health),'undefined');
-  proofs.push({width,status:'PASS',actualSource:'lib/hub28.js',actualNavigationSource:'app.js:go',countLink:'2 sources red',oneLine:true,redRowSemanticAndComputedStyle:true,allDatesRetained:true,cadenceUnknownDistinctFromOnChange:true,controlFailureReasonRetry:true,teamNoLineOrHealth:true,syntheticOnly:true});await page.close();
+  proofs.push({width,status:'PASS',actualSource:'lib/hub28.js',actualNavigationSource:'app.js:go',countLink:'2 sources red',oneLine:true,concurrentRendersOneLine:true,redRowSemanticAndComputedStyle:true,evenRowCellStyleOverridesActualRound10CSS:true,allDatesRetained:true,cadenceUnknownDistinctFromOnChange:true,controlFailureReasonRetry:true,teamNoLineOrHealth:true,syntheticOnly:true});await page.close();
  }
  fs.writeFileSync(path.join(out,'proof.json'),JSON.stringify({proofs,sourceSHA256:require('node:crypto').createHash('sha256').update(fs.readFileSync('lib/hub28.js')).digest('hex'),realHub:false,productionWrites:false},null,2));console.log(JSON.stringify({focusedActualSourceDOM:true,proofs,evidence:out}));
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

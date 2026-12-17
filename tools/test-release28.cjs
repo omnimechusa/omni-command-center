@@ -15,7 +15,7 @@ function validateBoard(out){
 function overlay(dest,hubUrl,expected){
  const out=outputRoot(dest),origin=previewURL(hubUrl);validateBoard(out);const release=JSON.parse(fs.readFileSync(path.join(out,'release28.json'),'utf8'));
  assert(/^[a-f0-9]{40}$/.test(expected)&&release.commit===expected,'Board artifact does not match exact PR head');
- fs.appendFileSync(path.join(out,'config.js'),'\n// Preview-only external staging origin.\nwindow.OMNI_CONFIG.hub.baseUrl='+JSON.stringify(origin)+';\n');return {commit:release.commit,kind:'preview',assets:validateBoard(out).length};
+ fs.appendFileSync(path.join(out,'config.js'),'\n// Preview-only external staging origin.\nwindow.OMNI_CONFIG.hub.baseUrl='+JSON.stringify(origin)+';\n');release.kind='preview';fs.writeFileSync(path.join(out,'release28.json'),JSON.stringify(release,null,2));return {commit:release.commit,kind:'preview',assets:validateBoard(out).length};
 }
 function build(dest,hubUrl){
  const out=outputRoot(dest);fs.mkdirSync(out,{recursive:true});assert(fs.readdirSync(out).length===0,'Build requires a fresh output directory; no stale files may enter release');

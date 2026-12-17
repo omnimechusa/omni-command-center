@@ -8,6 +8,14 @@ tool name and a positive owner-created request remain integration proof gates.
 Site (`dataset`): `https://omnimechusa.sharepoint.com/sites/OmniMech`.
 Library: `Shared Documents`.
 
+Central 3c overrides all legacy individual-procedure journal instructions:
+**Any step saying append/write/upload gate/shift-journal.json uses
+claim/renew/finish receipt protocol instead. Never write the journal directly
+or upload a whole copy.** All other individual rules remain exact; the five
+individual procedure files are untouched. Cloud coordination writes only
+fixed `requests/<UUID>.json` files and polls receipts; Cloud never writes
+receipts or journal copies.
+
 1. Read the authoritative current gate/dayplan and unchanged JOB LIST. Preserve
    its exact job, shift and original scheduled PT occurrence. No arbitrary job
    names or invented occurrences. The server admits only its own fresh dayplan
@@ -24,12 +32,15 @@ Library: `Shared Documents`.
    A 404 is pending, never permission to work. Poll boundedly for four minutes
    using the existing run's wait support. On timeout/invalid/denied receipt,
    stop: do not create START, bypass the broker, write journal locally or publish.
-4. Require the immutable receipt's request ID, canonical request hash, namespace,
-   verified actor and signature to match the request and trusted broker. A
+4. Check the immutable receipt's request ID, operation, namespace, verified actor,
+   claim and result against the request. Require the canonical request digest
+   to be present as server audit evidence; do NOT compute or independently
+   compare SHA256 in the native client. A
    payload that merely says `processed` is insufficient. The server signs via
-   the existing new-vault RSA key and verifies readback. Client-side trusted
-   receipt verification is a remaining production integration requirement;
-   native file-read alone is not cryptographic verification.
+   the existing new-vault RSA key and verifies readback. Native client-side
+   cryptographic verification is not claimed. Main authorizes coordinated
+   activation after the technical proofs/all PC seams; actual native owner
+   connector E2E is PENDING until the natural scheduled run, not a new gate.
 
 Probe body (no work and no journal mutation):
 
@@ -60,16 +71,31 @@ validated result; never from time, token streams, PID/log growth or unchanged
 cached work. Copy the original claim fields and occurrence. Add:
 
 ```json
-{"op":"renew","claimId":"<returned>","claimToken":"<returned>","leaseSeconds":900,"completedProgressSequence":1,"completedProgressDigest":"<SHA256 of actual completed-step receipt>","completedWorkKind":"validated-result","immutableOverallDeadline":"<exact original returned value>"}
+{"op":"renew","claimId":"<returned>","claimToken":"<returned>","leaseSeconds":900,"completedProgressSequence":1,"completedProgressWitness":{"tool":"read_resource","source":"Open Construction Projects/Claude outputs/gate/dayplan.json","resultRef":"step:completed-dayplan-read"},"completedWorkKind":"completed-source","immutableOverallDeadline":"<exact original returned value>"}
 ```
 
 This fragment is merged with `schemaVersion`, a new `requestId`, `job`,
 `scheduledDate`, `shift`, `occurrence`. Sequence must equal prior+1 and digest
-must change. Allowed work kinds: `completed-source`, `validated-result`,
+must change. Native Cloud supplies an actual completed-step witness; the broker
+canonicalizes and computes its SHA256. No native calculator is required.
+Witness fields are exactly `tool`, `source`, `resultRef`; use an allowed tool,
+bounded drive-relative source/message identifier and a completed result/step
+identifier, never a raw body, arbitrary URL/command, timer, PID, logs or stream.
+Duplicate/nonadjacent witness replay is rejected. Legacy code/PC requests may
+continue supplying `completedProgressDigest` unchanged. Allowed work kinds: `completed-source`, `validated-result`,
 `completed-unit`. Retry an uncertain request with the SAME UUID/body; an
 idempotent retry never extends the lease again. A new UUID cannot replay old
 progress. Stop source continuation and ALL publication before lease expiry if
 renewal is lost, rejected, uncertain or unavailable. Never revive expired work.
+
+Before each permitted business-output write, require current confirmed lease
+ownership, an unexpired lease and the original overall deadline. Stop before
+publication if authority is lost or uncertain. Publish under the live claim,
+then finish AFTER confirmed publication. Finish revokes continuation: never
+finish first and then publish. Independent native connector uploads are not
+server-fenced by this broker; multiple Cloud outputs are not atomic. On a
+partial output or uncertain finish, report confirmed results and stop, without
+blind upload replay or an exactly-once/atomic-multioutput claim.
 
 Finish with a new UUID, the same occurrence and returned claim capability,
 `op:"finish"`, `status:"done"` or `"failed"`, and a bounded nonsecret `reason`.

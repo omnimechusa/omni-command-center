@@ -158,6 +158,13 @@ def build(queue,snapshot,decisions,contexts,now):
             current=live.get(key)
             if not context.get('alreadyClosed') and not current:raise Blocked('todo_current_task_missing')
             if not context.get('alreadyClosed') and current.get('status')=='completed':raise Blocked('todo_already_completed_requires_refresh')
+            if context.get('alreadyClosed') and kind=='complete' and not decision['remainder'].strip():
+                # Procedure: autoClosed records are next-step reviews only.
+                # Add only a clearly supported next step; never re-close one.
+                # An honest "no clear next step" needs no completion action or
+                # magic wording from the new-completion reason allowlist.
+                lines.append(today.isoformat()+' | ALREADY CLOSED NEXT-STEP REVIEW | '+task['title']+' | '+decision['reason'])
+                continue
             if decision['remainder'].strip():
                 supplied=decision.get('nextDue','')
                 if supplied:

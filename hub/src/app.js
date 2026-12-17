@@ -10,9 +10,11 @@ import {Health,machineAuthenticator} from './health.js';
 import {HubError,requireThat,errorResponse} from './errors.js';
 import {createAlertDispatcher} from './alerts.js';
 import {PersonalMigration} from './personal.js';
+import {createLegacyPlanroomPolicy} from './legacy-planroom-credentials28.js';
 const json=(data,status=200)=>({status,jsonBody:data,headers:{'content-type':'application/json'}});
 const publicMeta=meta=>Object.fromEntries(Object.entries(meta).filter(([key])=>['id','name','size','eTag','lastModifiedDateTime','file','folder','parentReference'].includes(key)));
-export function createApp({cfg,store,persistence,authenticate,health,machineAuth,jobInvoker,alert}={}){
+export function createApp({cfg,store,persistence,authenticate,health,machineAuth,jobInvoker,alert,legacyPlanroomPolicy}={}){
+ store.legacyPlanroomPolicy||=legacyPlanroomPolicy||createLegacyPlanroomPolicy({cfg});
  authenticate||=createAuthenticator(cfg);health||=new Health({persistence,sources:cfg.sourceDefinitions||{}});machineAuth||=machineAuthenticator(cfg);const actions=new Actions({store,persistence});
  const dispatchAlert=alert||createAlertDispatcher(cfg,{persistence}),personal=new PersonalMigration({store,persistence});
  async function body(request){

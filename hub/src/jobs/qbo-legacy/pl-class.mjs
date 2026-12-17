@@ -29,8 +29,23 @@ export function classReportRows(report,accounts=[]){
  // Normalize that known wire header only, retaining every class name/order.
  const columns=(report?.Columns?.Column||[]).slice(1).map(c=>String(c.ColTitle||c.MetaData?.find(m=>m.Name==='ColKey')?.Value||'').trim()).map(title=>title.toLowerCase()==='total'?'Total':title);
  const index=new Map(accounts.map(a=>[String(a.Id),a])),rows=[];
+ // A report row can lack an own number while Account.ParentRef explicitly
+ // identifies a numbered ancestor. Use that source chain, never prior output
+ // or zero-valued report headers, to supply the inherited code.
+ function inheritedNumber(id){
+  let current=index.get(String(id));if(!current)blocked('PL_account_number_source_missing');
+  const visited=new Set();
+  while(current){
+   const identity=String(current.Id);if(visited.has(identity))blocked('PL_account_parent_cycle');visited.add(identity);
+   if(current.AcctNum!==undefined&&current.AcctNum!==null&&String(current.AcctNum).trim()!=='')return String(current.AcctNum);
+   const parent=current.ParentRef?.value;
+   if(parent===undefined||parent===null||String(parent)==='')return null;
+   current=index.get(String(parent));if(!current)blocked('PL_account_parent_source_missing');
+  }
+  return null;
+ }
  function append(cells,indent){if(!cells?.length)return;let label=String(cells[0].value??'');const id=cells[0].id;
-  if(id&&!account.test(label)){const account=index.get(String(id));if(!account)blocked('PL_account_number_source_missing');if(account.AcctNum)label=account.AcctNum+' '+label;}
+  if(id&&!account.test(label)){const number=inheritedNumber(id);if(number)label=number+' '+label;}
   rows.push({label,values:columns.map((_,i)=>cells[i+1]?.value??null),indent});
  }
  function walk(node,indent=0){append(node.Header?.ColData,indent);append(node.ColData,indent);for(const r of node.Row||node.Rows?.Row||[])walk(r,indent+1);append(node.Summary?.ColData,indent);}

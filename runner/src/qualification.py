@@ -37,7 +37,10 @@ def code_hashes(job):
     import importlib,inspect
     from contracts import JOB_SCHEMAS
     from model import ADAPTER
-    files=[MODULES[job]+'.py']
+    files=[MODULES[job]+'.py',
+        'storage.py','graph_journal28.py','graph_journal_auth28.py','selected_read28.py','sources.py',
+        'pc_lease28.py','runtime_budget28.py','candidate_runtime28.py','scheduler_budget28.py',
+        'publish.py','run.py','consumer28.py','pipelines.py','qualification.py','failure_usage28.py','../run_job.ps1']
     # Some stable adapter names intentionally forward to a source-qualified
     # implementation (Lucas -> filing_pipeline). Bind the code actually run.
     actual=Path(inspect.getsourcefile(importlib.import_module(MODULES[job]).execute)).name

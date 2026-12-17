@@ -48,14 +48,14 @@ jobs:
             let run;
             for(let attempt=0;attempt<120;attempt++){
               const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:original.number});
-              if(pr.state!=='open'||pr.head.repo.full_name!==repo||pr.head.sha!==original.head.sha) throw Error('PR moved, closed, or comes from a fork');
+              if(pr.state!=='open'||pr.head.repo.full_name!==repo||pr.head.sha!==original.head.sha||pr.head.ref!==original.head.ref) throw Error('PR moved, closed, or comes from a fork');
               const {data}=await github.rest.actions.listWorkflowRunsForRepo({...context.repo,event:'pull_request',head_sha:original.head.sha,per_page:100});
               run=data.workflow_runs.filter(r=>r.path.split('@')[0]==='.github/workflows/ci28.yml'&&r.head_repository.full_name===repo&&r.head_sha===original.head.sha).sort((a,b)=>b.id-a.id)[0];
               if(run?.status==='completed'){if(run.conclusion!=='success') throw Error('Exact-head R28 checks did not pass');break;}
               await new Promise(resolve=>setTimeout(resolve,10000));
             }
             if(!run||run.status!=='completed'||run.conclusion!=='success') throw Error('No successful exact-head CI run within 20 minutes');
-            core.setOutput('number',String(original.number));core.setOutput('sha',original.head.sha);core.setOutput('runId',String(run.id));
+            core.setOutput('branch',original.head.ref);core.setOutput('number',String(original.number));core.setOutput('sha',original.head.sha);core.setOutput('runId',String(run.id));
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.pr.outputs.sha }}
@@ -102,38 +102,26 @@ jobs:
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           PR_HEAD: ${{ steps.pr.outputs.sha }}
+          PR_BRANCH: ${{ steps.pr.outputs.branch }}
         with:
           script: |
             const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:Number(process.env.PR_NUMBER)});
-            if(pr.state!=='open'||pr.head.repo.full_name!==context.repo.owner+'/'+context.repo.repo||pr.head.sha!==process.env.PR_HEAD) throw Error('PR moved or no longer eligible; refuse mutation');
-      - name: Append exact SWA preview CORS before deployment
-        # All downloads and source checks precede the first Azure mutation.
-        id: cors
+            if(pr.state!=='open'||pr.head.repo.full_name!==context.repo.owner+'/'+context.repo.repo||pr.head.sha!==process.env.PR_HEAD||pr.head.ref!==process.env.PR_BRANCH) throw Error('PR moved or no longer eligible; refuse mutation');
+      - name: Read-only SWA preview quota precheck
+        # No hostname is inferred and no CORS/config mutation precedes deployment.
         shell: pwsh
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           $ErrorActionPreference='Stop'
-          if($env:PR_NUMBER -notmatch '^[0-9]{1,11}$'){throw 'Valid bounded PR number required'}
+          $site=az staticwebapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
           $environments=az staticwebapp environment list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME -o json
           if($LASTEXITCODE){exit $LASTEXITCODE}
-          $previewEnvironments=@(($environments|ConvertFrom-Json)|Where-Object {$_.name -ne 'default'})
-          if(!($previewEnvironments|Where-Object {$_.name -eq ('pr'+$env:PR_NUMBER)}) -and $previewEnvironments.Count -ge 3){throw 'SWA Free preview quota reached; no paid upgrade or automatic deletion'}
-          $hostName=az staticwebapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME --query defaultHostname -o tsv
-          if($LASTEXITCODE -or $hostName -notmatch '^([a-z0-9-]+)(\.[a-z0-9-]+\.azurestaticapps\.net)$'){throw 'Unexpected configured SWA default hostname'}
-          $origin='https://'+$Matches[1]+'-pr'+$env:PR_NUMBER+$Matches[2]
-          $prior=az functionapp config appsettings list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query "[?name=='HUB_ALLOWED_ORIGINS'].value | [0]" -o tsv
+          $site | Set-Content -Encoding utf8 .ci28/swa-site.json
+          $environments | Set-Content -Encoding utf8 .ci28/swa-environments.json
+          node tools/preview-environment28.cjs quota --site .ci28/swa-site.json --environments .ci28/swa-environments.json
           if($LASTEXITCODE){exit $LASTEXITCODE}
-          $platform=az functionapp cors show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query allowedOrigins -o json
-          if($LASTEXITCODE){exit $LASTEXITCODE}
-          $origins=(@($prior -split ',')+@($platform|ConvertFrom-Json)+@('https://omnimechusa.github.io',$origin) | Where-Object {$_} | Select-Object -Unique)
-          foreach($entry in $origins){$u=[Uri]$entry;if($entry -match '\*' -or $u.Scheme -notin @('http','https') -or $u.UserInfo){throw 'Only existing exact safe origins are preserved'}}
-          az functionapp cors add -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --allowed-origins $origin --output none
-          if($LASTEXITCODE){exit $LASTEXITCODE}
-          $joined=$origins -join ','
-          az functionapp config appsettings set -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --slot-settings "HUB_ALLOWED_ORIGINS=$joined" --output none
-          if($LASTEXITCODE){exit $LASTEXITCODE}
-          "origin=$origin" >> $env:GITHUB_OUTPUT
       - name: Verify package and deploy only existing Hub staging
         shell: pwsh
         run: |
@@ -168,18 +156,51 @@ jobs:
           skip_api_build: true
           deployment_environment: pr${{ steps.pr.outputs.number }}
           production_branch: main
-      - name: Verify deployed preview origin matches the configured exact origin
+      - name: Recheck exact PR head before origin registration
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_HEAD: ${{ steps.pr.outputs.sha }}
+          PR_BRANCH: ${{ steps.pr.outputs.branch }}
+        with:
+          script: |
+            const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:Number(process.env.PR_NUMBER)});
+            if(pr.state!=='open'||pr.head.repo.full_name!==context.repo.owner+'/'+context.repo.repo||pr.head.sha!==process.env.PR_HEAD||pr.head.ref!==process.env.PR_BRANCH) throw Error('PR moved or no longer eligible; refuse origin registration');
+      - name: Register verified ARM preview origin after deployment
+        id: cors
         shell: pwsh
         env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_BRANCH: ${{ steps.pr.outputs.branch }}
           PREVIEW_URL: ${{ steps.deploy.outputs.static_web_app_url }}
-          EXPECTED_ORIGIN: ${{ steps.cors.outputs.origin }}
         run: |
-          $actual=([Uri]$env:PREVIEW_URL).GetLeftPart([UriPartial]::Authority)
-          if($actual -ne $env:EXPECTED_ORIGIN){throw 'SWA returned a different origin; registration must be explicit'}
+          $ErrorActionPreference='Stop'
+          # Fresh ARM-backed reads for the configured site, after actual deployment.
+          $site=az staticwebapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $environments=az staticwebapp environment list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $site | Set-Content -Encoding utf8 .ci28/swa-site.json
+          $environments | Set-Content -Encoding utf8 .ci28/swa-environments.json
+          $prior=az functionapp config appsettings list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query "[?name=='HUB_ALLOWED_ORIGINS'].value | [0]" -o tsv
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $platform=az functionapp cors show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query allowedOrigins -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          @{configured=[string]$prior;platform=@($platform|ConvertFrom-Json)} | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 .ci28/swa-origins.json
+          node tools/preview-environment28.cjs verify --site .ci28/swa-site.json --environments .ci28/swa-environments.json --origins .ci28/swa-origins.json --out .ci28/swa-verified.json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $verified=Get-Content -Raw .ci28/swa-verified.json | ConvertFrom-Json
+          $origin=$verified.origin
+          az functionapp cors add -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --allowed-origins $origin --output none
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $joined=$verified.origins -join ','
+          az functionapp config appsettings set -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --slot-settings "HUB_ALLOWED_ORIGINS=$joined" --output none
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          "origin=$origin" >> $env:GITHUB_OUTPUT
       - name: Post preview and public fixture/diff artifact link
         uses: actions/github-script@v7
         env:
-          PREVIEW_URL: ${{ steps.deploy.outputs.static_web_app_url }}
+          PREVIEW_URL: ${{ steps.cors.outputs.origin }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           CI_RUN_ID: ${{ steps.pr.outputs.runId }}
           PR_HEAD: ${{ steps.pr.outputs.sha }}

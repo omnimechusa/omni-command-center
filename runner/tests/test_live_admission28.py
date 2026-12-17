@@ -36,7 +36,16 @@ class LiveAdmissionTests(unittest.TestCase):
         atomic(self.co/'fixture-receipt.json',encoded(self.receipt))
 
     def test_false_qualification_rejects_even_candidate_claims_pass(self):
+        original_path=run.Path
+        central=Path(__file__).resolve().parents[1]/'integration/shifts_central28.py'
+        native_read=Path.read_text
+        def no_installed_central(path,*args,**kwargs):
+            if str(path).replace('\\','/')=='C:/OmniAgent/shifts/shifts.py':
+                raise FileNotFoundError('CI has no installed central source')
+            return native_read(path,*args,**kwargs)
         with patch.object(run,'HOME',self.work),patch.object(run,'WORK',self.work),patch.object(run,'OUTPUT',self.co), \
+            patch.object(run,'Path',side_effect=lambda value:central if str(value)=='C:/OmniAgent/shifts/shifts.py' else original_path(value)), \
+            patch.object(Path,'read_text',new=no_installed_central), \
             patch.object(run,'admission',return_value=True),patch('scheduler_budget28.read_actual_limit',return_value={'actualExecutionTimeLimit':'PT240S','actualSchedulerSeconds':240}), \
             patch('qualification.apply',return_value=False),patch('publish.publish_receipt') as publish:
             code=run.run(self.args,candidate_pipeline=spawned_fixture_pipeline)
@@ -47,6 +56,20 @@ class LiveAdmissionTests(unittest.TestCase):
         receipt=next((self.work/'_test').glob('*/receipt.json'))
         saved=json.loads(receipt.read_text('utf-8'))
         self.assertEqual(saved['mode'],'live');self.assertFalse(saved['liveVerified'])
+
+    def test_actual_central_guard_still_refuses_source_without_consumer(self):
+        source=Path(__file__).resolve().parents[1]/'integration/shifts_central28.py'
+        invalid=self.root/'central-without-consumer.py'
+        invalid.write_text(source.read_text('utf-8-sig').replace('remaining_jobs','disabled_consumer').replace('fallback_pc_slots28','disabled_slots'),encoding='utf-8')
+        original_path=run.Path
+        with patch.object(run,'HOME',self.work),patch.object(run,'WORK',self.work),patch.object(run,'OUTPUT',self.co), \
+            patch.object(run,'Path',side_effect=lambda value:invalid if str(value)=='C:/OmniAgent/shifts/shifts.py' else original_path(value)), \
+            patch.object(run,'admission',return_value=True),patch('pc_lease28.claim_pc') as claim, \
+            patch('candidate_runtime28.execute') as candidate:
+            from policy import Blocked
+            with self.assertRaisesRegex(Blocked,'central_consumer_routing_patch_not_applied'):run.run(self.args)
+        claim.assert_not_called();candidate.assert_not_called()
+        self.assertFalse((self.co/'gate/shift-journal.json').exists())
 
     def test_only_named_unresolved_audit_can_qualify_todo_core(self):
         diff=annotate({'complete':False,'blockers':[HISTORY_BLOCKER]},self.root/'candidate')

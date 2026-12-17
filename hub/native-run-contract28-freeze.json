@@ -1,0 +1,164 @@
+{
+  "scope": "Jason/main rebuild manifest qualification; no runtime helper changes by this sidecar",
+  "supersedesOldFreezeForPaths": [
+    "hub/schemas/manifest.v1.json"
+  ],
+  "oldFreezeDifferencesObserved": [
+    "hub/schemas/manifest.v1.json"
+  ],
+  "manifestSHA256": "f45c95f2118716e00f21a886ff2862ef96d8e752ccffcecb96cb062ca80c30b7",
+  "newSchemaSHA256": "faf51ba72c778f1229358585679a4d18d206849ad59df7fedf257570c7039874",
+  "mapping": [
+    {
+      "id": "catalog-boards-pipe-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
+      "liveSourceClaim": "prior shared source proof retained"
+    },
+    {
+      "id": "native-plumb-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-electrical-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/electrical/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-rebates-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/rebates/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-loadcalc-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-heatwise-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/heatwise/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "native-codes-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/codes/runs.json",
+      "pattern": null,
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-pipe-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/pipe/runs\\.json$",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-plumb-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/plumb/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-duct-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/duct/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-7314c1e569afd56e77.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-elec-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/elec/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-f3797e353901a5ce98.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-electrical-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/electrical/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-hpwh-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/hpwh/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-333f26b36c18606f0a.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-credits-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/credits/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-31fe8485402dc76d3f.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-rebates-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/rebates/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-loadcalc-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/loadcalc/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-heatwise-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/heatwise/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-codes-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/codes/runs\\.json$",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-qr-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/qr/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-4f8672998f62dd28fb.schema.json",
+      "liveSourceClaim": false
+    },
+    {
+      "id": "profile-tools-permits-runs",
+      "path": null,
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/permits/runs\\.json$",
+      "schemaFile": "feeds-v1/live28-052ad7aa2e667f5c33.schema.json",
+      "liveSourceClaim": false
+    }
+  ],
+  "evidenceFile": "hub/native-run-contract28-evidence.json",
+  "doNotDeployBroadGuard": true,
+  "immutableBundleMustBeRebuiltAndQualified": true,
+  "browserTestCommand": "node tools/test-native-run-save28.cjs",
+  "pythonTestCommand": "python -m unittest discover -s tools -p test_native_run_pc28.py",
+  "nativeBrowserCases": 78,
+  "hubTests": 183,
+  "pcGuardCases": 78,
+  "businessFeeds": 173,
+  "artifactContracts": 10,
+  "newNativeFirstWriteSchemaSHA256": "888ac21d462daaf946f0b2ba746978197803eeb62db841d606befcf66d4897fe"
+}

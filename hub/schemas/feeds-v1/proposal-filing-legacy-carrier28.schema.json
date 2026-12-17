@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "string"
+          },
+          "estimator": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "dest_name": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "saveAs": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "name"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "from": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fileName": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "folder": {
+                      "type": "string"
+                    },
+                    "messageId": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "fileName"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "job": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "folder": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "password": {
+                  "type": "string",
+                  "$comment": "Existing SP legacy source carrier only. safeObject rejects client password fields, including unchanged values; the trusted server restores only unchanged original fields under CAS at the final Graph write boundary."
+                },
+                "url": {
+                  "type": "string"
+                },
+                "credentialRef28": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "key-vault"
+                    },
+                    "secretName": {
+                      "type": "string",
+                      "pattern": "^legacy-planroom-link-[0-9a-f]{32}$"
+                    },
+                    "purpose": {
+                      "const": "planroom-link-password"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "secretName",
+                    "purpose"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "folder",
+                "from"
+              ]
+            }
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "received": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "ts": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "from"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

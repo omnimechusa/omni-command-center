@@ -5,6 +5,23 @@ CO='Open Construction Projects/Claude outputs'
 PRODUCTION_ROOT=CO+'/dispatch/claims28'
 TEST_PREFIX=CO+'/dispatch/test/claims28/'
 class RequestRejected(ValueError):pass
+
+def completed_progress_digest(value):
+    witness=value.get('completedProgressWitness')
+    if 'completedProgressWitness' not in value:
+        digest=value.get('completedProgressDigest')
+        if not isinstance(digest,str) or not re.fullmatch('[0-9a-f]{64}',digest):raise RequestRejected('renew_requires_digest_or_completed_witness')
+        return digest
+    if not isinstance(witness,dict) or set(witness)!={'tool','source','resultRef'}:raise RequestRejected('completed_witness_exact_fields_required')
+    if not isinstance(witness['tool'],str) or witness['tool'] not in {'read_resource','sharepoint_upload_file','sharepoint_update_file','GetFileContentByPath','CreateFile','GetFileMetadataByPath','read_email','get_email','list_emails','search_emails','validated-result'}:raise RequestRejected('completed_witness_tool_not_allowed')
+    source=witness['source'];ref=witness['resultRef']
+    if not isinstance(source,str) or not 1<=len(source)<=512 or any(x in source for x in ('..','\\','://','?','#','\r','\n')) or not source.startswith(('Open Construction Projects/','Field Information/','Accounting/','Omni HR/','Company/','message:','resource:')):raise RequestRejected('completed_witness_source_not_bounded_identifier')
+    if not isinstance(ref,str) or not re.fullmatch(r'(?:item|message|tool-result|step|validated-result):[A-Za-z0-9][A-Za-z0-9_.:@|+-]{0,255}',ref):raise RequestRejected('completed_witness_result_ref_invalid')
+    tail=ref.split(':',1)[1]
+    if re.fullmatch(r'[\d:.+TZ_-]+',tail) or re.search(r'(?i)(?:^|[-_:])(?:timer|heartbeat|pid|clock|stream|log)(?:$|[-_:])',tail):raise RequestRejected('completed_witness_time_or_liveness_only')
+    digest=hashlib.sha256(canonical_bytes(witness)).hexdigest()
+    if 'completedProgressDigest' in value and value['completedProgressDigest']!=digest:raise RequestRejected('completed_witness_digest_conflict')
+    return digest
 def canonical_bytes(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf-8')
 def canonical_uuid(value):
     try:return isinstance(value,str) and str(uuid.UUID(value))==value
@@ -33,7 +50,7 @@ def parse_request(raw,metadata,principals,now=None):
     except (ValueError,UnicodeError) as error:raise RequestRejected('request_JSON_invalid') from None
     if not isinstance(value,dict):raise RequestRejected('request_must_be_object')
     required={'schemaVersion','requestId','op'}
-    allowed=required|{'job','scheduledDate','shift','occurrence','leaseSeconds','claimId','claimToken','status','reason','completedProgressSequence','completedProgressDigest','immutableOverallDeadline','completedWorkKind'}
+    allowed=required|{'job','scheduledDate','shift','occurrence','leaseSeconds','claimId','claimToken','status','reason','completedProgressSequence','completedProgressDigest','completedProgressWitness','immutableOverallDeadline','completedWorkKind'}
     if not required.issubset(value) or set(value)-allowed or type(value['schemaVersion']) is not int or value['schemaVersion']!=1:raise RequestRejected('request_schema_or_extra_fields_invalid')
     if not canonical_uuid(value['requestId']) or metadata.get('name')!=value['requestId']+'.json':raise RequestRejected('request_ID_not_bound_to_filename')
     if value['op'] not in {'probe','claim','finish','renew'}:raise RequestRejected('operation_not_allowlisted')
@@ -46,7 +63,7 @@ def parse_request(raw,metadata,principals,now=None):
     else:
         needed={'job','scheduledDate','shift','occurrence'}
         if not needed.issubset(value):raise RequestRejected('occurrence_fields_required')
-        extras={'claim':{'leaseSeconds'},'renew':{'claimId','claimToken','leaseSeconds','completedProgressSequence','completedProgressDigest','immutableOverallDeadline','completedWorkKind'},'finish':{'claimId','claimToken','status','reason'}}[value['op']]
+        extras={'claim':{'leaseSeconds'},'renew':{'claimId','claimToken','leaseSeconds','completedProgressSequence','completedProgressDigest','completedProgressWitness','immutableOverallDeadline','completedWorkKind'},'finish':{'claimId','claimToken','status','reason'}}[value['op']]
         if set(value)-(required|needed|extras):raise RequestRejected('operation_specific_fields_invalid')
         if not isinstance(value['job'],str) or not 1<=len(value['job'])<=160 or any(c in value['job'] for c in '\r\n/\\'):raise RequestRejected('job_invalid')
         try:
@@ -67,7 +84,7 @@ def parse_request(raw,metadata,principals,now=None):
             if value['op']=='renew':
                 if value.get('completedWorkKind') not in {'completed-source','validated-result','completed-unit'}:raise RequestRejected('renew_requires_completed_work_kind')
                 if type(value.get('completedProgressSequence')) is not int or not 1<=value['completedProgressSequence']<=1_000_000:raise RequestRejected('renew_requires_new_completed_progress_sequence')
-                if not isinstance(value.get('completedProgressDigest'),str) or not re.fullmatch(r'[0-9a-f]{64}',value['completedProgressDigest']):raise RequestRejected('renew_requires_completed_progress_digest')
+                completed_progress_digest(value)
                 try:
                     deadline=dt.datetime.fromisoformat(value['immutableOverallDeadline'].replace('Z','+00:00'))
                     if deadline.tzinfo is None or deadline<=now:raise ValueError()

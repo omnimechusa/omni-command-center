@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-17T14:58:19.167515+00:00",
+  "source": "C:/OmniAgent/shifts/shifts.py",
+  "repositorySource": "runner/integration/shifts_central28.py",
+  "installedRawSHA256": "cff03dab1647c1245ac6b8b689c385a52e04261f9549907e41203fec2d95da2b",
+  "canonicalGitLFSHA256": "87361d4ade67ea871afbcf29b5cf34ffb8a8599cfe1a904a1746531eb1ee2760",
+  "moduleASTSHA256": "9b03204a70a77c2f8657b6b223c7f31c974746cdf14cfbeffadc99417d20462d",
+  "functionsASTSHA256": {
+    "gate_status": "b46fbba320b4f4f21d8e8e6823238ca317fa6dcceb737302b104b3bef9bf72dc",
+    "make_plan": "197df230b45d9dbd72b0c8abadbd21a2957898dacfbad2242eba70f931da7d21",
+    "remaining": "03a75f79105e42e673243b5ec086586a46626abd300e098fbb73fb9d9513bd05",
+    "dispatch": "635e62036a9ef7520189460604420e2e7ede393d8d88e48a40fc63032a8c7d7a",
+    "fire_existing": "a97e4d70de7d2db24453d955f5ee2bfe07e78d5f42b7e028cb517dd3a185d693",
+    "run": "3abd39c2ed92fe7a00fbb95557a8c1fcd25a8afc9e9f775ad5a24fd3b581c526"
+  },
+  "localSnapshotExactBytesEqualInstalled": true,
+  "credentialLiteralScanFindings": [],
+  "containsRuntimeCredentialLookupsButNoCredentialValues": true,
+  "executedDuringSnapshot": false,
+  "normalizationPolicy": "Only the two explicit exact byte hashes are accepted: installed CRLF bytes or exact Git LF bytes. No arbitrary whitespace normalization."
+}

@@ -6,7 +6,7 @@ OneDrive journal access, task execution, arbitrary endpoint or secret is exposed
 import copy,datetime as dt,hashlib,hmac,importlib.util,json,os,re,sys,types,uuid
 from pathlib import Path
 from urllib.parse import quote,urlparse
-from cloud_claim_schema28 import CO,PRODUCTION_ROOT,canonical_uuid,RequestRejected,canonical_bytes
+from cloud_claim_schema28 import CO,PRODUCTION_ROOT,canonical_uuid,RequestRejected,canonical_bytes,completed_progress_digest
 import graph_journal28 as journal
 import consumer28 as consumer
 BASE='https://graph.microsoft.com/v1.0/drives/'+journal.DRIVE
@@ -17,7 +17,8 @@ class Transport:
         self.session=requests.Session()
         from cloud_claim_sign28 import ReceiptSigner
         self.capabilitySigner=ReceiptSigner()
-        if self.root==PRODUCTION_ROOT:self.store=journal.store_for(journal.PRODUCTION)
+        if config.get('folderSetupOnly') is True:self.store=None
+        elif self.root==PRODUCTION_ROOT:self.store=journal.store_for(journal.PRODUCTION)
         else:self.store=journal.GraphStore({'name':'broker-isolated-test','relative':config['journalPath'],'enabled':True},token_provider=self.token)
         self.cache=Path('C:/OmniAgent/runner/claim-control28')/(hashlib.sha256(self.root.encode()).hexdigest()+'.handled.json')
         try:self.seen=json.loads(self.cache.read_text(encoding='utf-8'))
@@ -116,14 +117,22 @@ class Transport:
             plan=self.config.get('testPlan')
             if not plan:raise RequestRejected('isolated_test_plan_not_configured')
             return plan
-        # The cloud request never supplies its job allowlist or routing policy.
+        # Source work fails open while the actual authoritative JOB LIST still
+        # binds every admissible job/date. Never invent input freshness.
+        rules=self.graph('GET','/root:/'+quote(CO+'/gate/procedures/shift-rules.txt',safe='/'))
+        if rules.status_code!=200:raise RequestRejected('authoritative_JOB_LIST_unavailable')
+        text=self.content(rules.json()).decode('utf-8-sig')
+        spec=importlib.util.spec_from_file_location('cloud_gate_parser28','C:/OmniAgent/shifts/fallback_gates28.py')
+        parser=importlib.util.module_from_spec(spec);spec.loader.exec_module(parser)
+        prior=json.loads(Path('C:/OmniAgent/shifts/shifts-config.json').read_text('utf-8-sig'))
+        config=parser.parse_rules(text,prior)
         row=self.graph('GET','/root:/'+quote(CO+'/gate/dayplan.json',safe='/'))
-        if row.status_code!=200:raise RequestRejected('authoritative_dayplan_unavailable')
-        plan=json.loads(self.content(row.json()).decode('utf-8-sig'))
-        checked=dt.datetime.fromisoformat(plan['checked_at'].replace('Z','+00:00'))
-        if checked.tzinfo is None or not 0<=(now-checked).total_seconds()<7200:raise RequestRejected('authoritative_dayplan_stale_or_future')
-        if plan['date']!=now.astimezone(consumer.PT).date().isoformat():raise RequestRejected('authoritative_dayplan_wrong_date')
-        return plan
+        source={}
+        if row.status_code==200:
+            try:source=json.loads(self.content(row.json()).decode('utf-8-sig'))
+            except (ValueError,UnicodeError):source={}
+        from cloud_claim_plan28 import resolve
+        return resolve(config,source,now.astimezone(consumer.PT),parser.applicable)
     @staticmethod
     def _consume(function,document,*args,**kwargs):
         # Rebind only this invocation's dependency. The original consumer code
@@ -167,6 +176,7 @@ class Transport:
             signed=self.capabilitySigner.sign(canonical_bytes({'domain':'R28-cloud-claim-capability-v1','namespace':self.root,'aadId':principal['aadId'],'requestSHA256':fingerprint,'requestId':request['requestId']}))
             nonce=hashlib.sha256(signed['value'].encode('ascii')).hexdigest();capability_key=signed['keyId']
         def mutate(document):
+            now=self._now() # Re-evaluate expiry for EACH actual CAS attempt.
             records=document.setdefault('cloudClaims28',{'requests':{},'claims':{}});old=records['requests'].get(request['requestId'])
             if old:
                 if old['requestSHA256']!=fingerprint or old['aadId']!=principal['aadId']:raise RequestRejected('request_ID_conflict_in_authoritative_journal')
@@ -197,16 +207,25 @@ class Transport:
             else:
                 authority=records['claims'].get(request['claimId'])
                 if not authority or authority['aadId']!=principal['aadId'] or authority['occurrence']!=key or not hmac.compare_digest(authority['tokenSHA256'],hashlib.sha256(request.get('claimToken','').encode()).hexdigest()):raise RequestRejected('claim_token_or_principal_or_occurrence_mismatch')
-                claim={'claimId':request['claimId'],'occurrence':key};consumer.authorize_write(document,claim,'claude',now)
+                claim={'claimId':request['claimId'],'occurrence':key}
+                try:consumer.authorize_write(document,claim,'claude',now)
+                except ValueError as error:
+                    if str(error)=='no_current_write_claim':raise RequestRejected('claim_lost_expired_or_terminal') from None
+                    raise
                 if request['op']=='finish':result=self._consume(consumer.finish_occurrence,document,None,claim,'claude',request['status'],request.get('reason',''),now)
                 else:
                     # Progress-bearing owner attestation, not a clock heartbeat.
                     if request['immutableOverallDeadline']!=authority['immutableOverallDeadline'] or dt.datetime.fromisoformat(authority['immutableOverallDeadline'])<=now:raise RequestRejected('immutable_overall_deadline_changed_or_expired')
-                    if request['completedProgressSequence']!=authority['completedProgressSequence']+1 or request['completedProgressDigest']==authority['completedProgressDigest']:raise RequestRejected('renewal_without_exact_next_completed_progress')
+                    progress_digest=completed_progress_digest(request)
+                    if request['completedProgressSequence']!=authority['completedProgressSequence']+1 or progress_digest==authority['completedProgressDigest']:raise RequestRejected('renewal_without_exact_next_completed_progress')
+                    if 'completedProgressWitness' in request:
+                        seen=authority.setdefault('completedWitnessDigests',[])
+                        if progress_digest in seen or len(seen)>=512:raise RequestRejected('completed_witness_replayed_or_bound_exceeded')
+                        seen.append(progress_digest)
                     if request.get('completedWorkKind') not in {'completed-source','validated-result','completed-unit'}:raise RequestRejected('renewal_not_completed_work')
                     until=min(now+dt.timedelta(seconds=request.get('leaseSeconds',900)),dt.datetime.fromisoformat(authority['immutableOverallDeadline']))
                     prior=consumer.latest(document,key);row={**prior,'status':'claimed','at':now.isoformat(),'heartbeatAt':now.isoformat(),'leaseUntil':until.isoformat(),'reason':'owner_completed_progress_renewal'}
-                    consumer.append_row(document,row);authority.update(completedProgressSequence=request['completedProgressSequence'],completedProgressDigest=request['completedProgressDigest'])
+                    consumer.append_row(document,row);authority.update(completedProgressSequence=request['completedProgressSequence'],completedProgressDigest=progress_digest)
                     result={'renewed':True,'claimId':claim['claimId'],'occurrence':key,'leaseUntil':until.isoformat(),'immutableOverallDeadline':authority['immutableOverallDeadline'],'completedProgressSequence':authority['completedProgressSequence']}
             recorded=copy.deepcopy(result);recorded.pop('claimToken',None)
             records['requests'][request['requestId']]={'requestSHA256':fingerprint,'aadId':principal['aadId'],'result':recorded}

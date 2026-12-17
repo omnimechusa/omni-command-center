@@ -9,8 +9,8 @@
   "sourceExpressionsRetained": 739,
   "sourceExpressionsUnclassified": 0,
   "catalogMetadataPending": {
-    "writer verification": 18,
-    "cadence": 43
+    "writer verification": 13,
+    "cadence": 36
   },
   "catalogMetadataPendingRows": [
     {
@@ -239,50 +239,6 @@
       }
     },
     {
-      "id": "source-assistant-notes-new27",
-      "path": "Open Construction Projects/Claude outputs/assistant/notes-new27.json",
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Pending exact writer",
-            "source": null
-          }
-        ],
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
-      "id": "source-assistant-texts-all27",
-      "path": "Open Construction Projects/Claude outputs/assistant/texts-all27.json",
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Pending exact writer",
-            "source": null
-          }
-        ],
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
       "id": "source-assistant-texts-new",
       "path": "Open Construction Projects/Claude outputs/assistant/texts-new.json",
       "pending": [
@@ -301,28 +257,6 @@
           }
         ],
         "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
-      "id": "source-boards-cc-chat-history27-index",
-      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-history27/index.json",
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Pending exact writer",
-            "source": null
-          }
-        ],
         "successfulProductionRunClaim": false
       },
       "cadenceEvidence": {
@@ -450,72 +384,6 @@
             "line": 95,
             "function": "run",
             "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          }
-        ],
-        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
-      "id": "source-boards-cc-mailstats",
-      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
-      "pending": [
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "actual-source-write-callsite",
-        "writers": [
-          {
-            "source": "tools/pc26/mailstats26.py",
-            "line": 26,
-            "function": "run",
-            "sourceSHA256": "152cc4847350ad5d088a49fe4eb249dcb6aa98293969cd57e1df866345c1e815",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "tools/test_mailstats26.py",
-            "line": 12,
-            "function": "test_only_gets_current_and_missing_days_and_preserves_other_records",
-            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "tools/test_mailstats26.py",
-            "line": 16,
-            "function": "test_invalid_count_does_not_replace_last_good_file",
-            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/chatlist.py",
-            "line": 91,
-            "function": "run",
-            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/chatlist.py",
-            "line": 95,
-            "function": "run",
-            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/mailstats26.py",
-            "line": 26,
-            "function": "run",
-            "sourceSHA256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
             "tasks": [],
             "evidenceKind": "actual source AST output path at writer callsite; no job executed"
           }
@@ -947,28 +815,6 @@
       }
     },
     {
-      "id": "source-boards-finance-department-margins",
-      "path": "Open Construction Projects/Claude outputs/boards/finance/department-margins.json",
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Pending exact writer",
-            "source": null
-          }
-        ],
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
       "id": "source-boards-finance-qbo-feed",
       "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/feed.json",
       "pending": [
@@ -1162,28 +1008,6 @@
       }
     },
     {
-      "id": "source-boards-operations-drive-requests27",
-      "path": "Open Construction Projects/Claude outputs/boards/operations/drive-requests27.json",
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Pending exact writer",
-            "source": null
-          }
-        ],
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
       "id": "catalog-boards-proposal-bids",
       "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
       "pending": [
@@ -1284,27 +1108,6 @@
       }
     },
     {
-      "id": "source-boards-proposal-intake-mail26",
-      "path": "Open Construction Projects/Claude outputs/boards/proposal/intake-mail26.json",
-      "pending": [
-        "cadence"
-      ],
-      "writerEvidence": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
-          {
-            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
-            "source": "lib/feeds22.js:39"
-          }
-        ],
-        "successfulProductionRunClaim": false
-      },
-      "cadenceEvidence": {
-        "kind": "pending",
-        "intervalSeconds": null
-      }
-    },
-    {
       "id": "catalog-boards-proposal-jobs",
       "path": "Open Construction Projects/Claude outputs/boards/proposal/jobs.json",
       "pending": [
@@ -1365,7 +1168,7 @@
         "status": "declared-producer-only; exact producer body/task linkage pending",
         "declarations": [
           {
-            "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+            "description": "Producer unverified â€” inspect source writer log; daily freshness check",
             "source": "actual feeds23 registry"
           }
         ],

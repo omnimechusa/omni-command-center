@@ -41,6 +41,16 @@ PST sync gate remains fail-closed under the original restriction: OneDrive proce
 Post-window read-only verification: `post-window-profile-verification.json` confirms both original sections per file (four total) still point to the exact original paths, all display names Archives. `logon-task-registration-readback.json` verifies Ready/Interactive/Limited, LastResult267011 (never run), no hard termination. New task coverage is separately recorded in `C:/OmniAgent/raw27-fix/writer-coverage-archive67-delta.json`; the prior66 audit is historical, not silently overwritten. Heartbeat enrollment delta is `C:/OmniAgent/runner/evidence28/heartbeat28/observer/archive-task-delta/`: current67 tasks plus one observer, total68 sources.
 
 
+## Later read-only revisit: 06:29 PST, December 17
+
+Receipt: `C:/OmniAgent/local/mail-archive28/revisit-final28/disposition.json`. The complete earlier 02:00 evidence remains intact; `root-report-source.json` now adds this result under `laterReadOnlyRevisit`.
+
+Both original files remain and both canonical destinations are absent. Outlook Files remains held by **OUTLOOK 53752** and **SearchProtocolHost 36024**. Personal remains held by **olkexthost 8052**, **OUTLOOK 53752**, and **SearchProtocolHost 36024**. Restart Manager succeeded; zero-byte exclusive read-open failed for each. Shell metadata still says **Sync pending**; global pause/active-transfer state remains unknown, not inferred from a live process.
+
+Fresh read-only MAPI property queries confirm all **four** original Classic/New profile path bindings and **Archives** display names. No provider logon, Outbox/message access, profile mutation, content hash, move, client close, index/sync pause, or task invocation occurred. This is outside the authorized 02:00–04:00 Classic-close window. The fallback task remains **Ready**, result **267011 (never run)**, Interactive/Limited, StartWhenAvailable, without hard termination. Its earlier safe manual/logon instructions below remain applicable; no new settings or schedule changes were made.
+
+The per-file later disposition is **REMAINS_IN_PLACE_LOCKED_SAFETY_GATES_FAILED**, with pre/post hashes still null because hashing/movement is not safe. The holder probe's old plugin-priority label is obsolete context, explicitly ignored in this later receipt; it is not the reason for retaining the files.
+
 ## Root report source: actual 02:00 attempt
 
 Machine-readable complete source: `C:/OmniAgent/local/mail-archive28/root-report-source.json`. It contains exact canonical source/destination paths, per-file A/B/C evidence, after-Classic recheck, all four fresh MAPI bindings, XML verification and null pre/post hashes. PST hashes are **unavailable because safety gates prevented hashing**, not because a new hash attempt failed.

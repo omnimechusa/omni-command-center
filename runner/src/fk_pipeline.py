@@ -646,7 +646,11 @@ def model_writer(item,context,work,model='gpt-5.6-luna',deadline=None):
     from model import invoke
     deadline=deadline if deadline is not None else context.get('_hostDeadline')
     cache=context.get('_hostReviewCache')
-    context={k:v for k,v in context.items() if k not in ('_hostDeadline','_hostReviewCache')}
+    bound_invoke=context.get('_hostInvoke')
+    if bound_invoke is not None:
+        if not callable(bound_invoke):raise Blocked('FK_host_bound_invoker_invalid')
+        invoke=bound_invoke
+    context={k:v for k,v in context.items() if k not in ('_hostDeadline','_hostReviewCache','_hostInvoke')}
     chunks=[]
     for source in item['sources']:
         for offset in range(0,len(source['text']),64000):
@@ -770,6 +774,8 @@ def model_writer(item,context,work,model='gpt-5.6-luna',deadline=None):
             'Use exact canonicalJobTargets filenames for existing job updates. Explicit source job-ID references are context, '
             'not permission to guess which job an ambiguous fact belongs to. Never invent a digest filename or infer an absent relation. '+
             'An email about a service site outside that active-job catalog can still contain general technical knowledge. '
+            'Preserve applicable site access, permits, field schedules and equipment removal/access facts permitted by the README; '
+            'do not dismiss them as administration. A metadata-only bid-delivery identity is not awarded field work. '
             'File a supported general lesson in the matching existing Company guide (or a new Company guide as the procedure allows), '
             'without inventing a job number or copying site-specific facts into an unrelated job. Missing measurements remain unknown; '
             'record the technical limitation rather than inventing a calculation. No eligible update means a genuinely completed review with files=[].\n'+
@@ -801,11 +807,19 @@ def model_writer(item,context,work,model='gpt-5.6-luna',deadline=None):
                 row=rows[0];reconciled=apply_exact_edits(context['existingDigest'],row.get('edits',[]),set(aliases))
                 for conflict in revision_plan['conflicts']:
                     if conflict['obsoleteQuote'] in reconciled:raise Blocked('FK_obsolete_active_instruction_retained')
+            if item['kind']=='job' and item.get('delta') and context.get('existingDigest'):
+                from fk_manualaudit28 import audit_current_manual,manual_candidate_text
+                if len(value.get('files',[]))>1:raise Blocked('FK_manual_audit_requires_exact_target')
+                row=value['files'][0] if value.get('files') else None
+                candidate=manual_candidate_text(context['existingDigest'],row,set(aliases))
+                audit_current_manual(model_facts,candidate,model_context['sourceMetadata'],work/'manual-audit'/str(attempt),invoke,timeout=remaining(120))
             if item['kind']=='mail':
                 from fk_mailcoverage28 import missing_mail_facts
-                prior={row['path']:context.get('currentCandidates',{}).get(row['path'],'') for row in value.get('files',[])}
+                prior=dict(context.get('coveragePrior',context.get('currentCandidates',{})))
+                for row in value.get('files',[]):prior.setdefault(row['path'],context.get('currentCandidates',{}).get(row['path'],''))
                 if item.get('target') and context.get('existingDigest'):prior[item['target']]=context['existingDigest']
-                missing=missing_mail_facts(model_facts,value.get('files',[]),prior,work/'coverage'/str(attempt),invoke,timeout=remaining(120))
+                mail_contexts=[{'sourceId':aliases[s['id']],'subject':s.get('subject',''),'text':s['text']} for s in item['sources']]
+                missing=missing_mail_facts(model_facts,value.get('files',[]),prior,work/'coverage'/str(attempt),invoke,timeout=remaining(120),source_contexts=mail_contexts)
                 if missing:
                     if attempt:raise Blocked('FK_mail_composition_omits_grounded_technical_facts')
                     prompt+='\nSOURCE-ONLY COMPLETENESS AUDIT found these useful facts missing or underspecified. Rebuild the complete output to retain ALL these details, including trade responsibility, dimensions and approval dependencies. Do not summarize them away. This audit used original extracted facts, not a baseline answer:\n'+json.dumps(missing,ensure_ascii=False)
@@ -814,6 +828,7 @@ def model_writer(item,context,work,model='gpt-5.6-luna',deadline=None):
         except (Blocked,KeyError,TypeError) as error:
             if attempt:raise Blocked('FK_composition_validation_failed:'+str(error)) from None
             reason=str(error) if isinstance(error,Blocked) else 'invalid_source_alias_or_result_shape'
+            if getattr(error,'manual_audit_feedback',None):prompt+='\nSOURCE-ONLY MANUAL AUDIT: '+json.dumps(error.manual_audit_feedback,ensure_ascii=False)
             prompt+='\nHOST VALIDATION FAILED: '+reason+'. Rebuild the complete result using ONLY supplied S-number source IDs and actual ORIGINAL digest line numbers. Patch ranges cannot overlap. Keep existing headings and unrelated content. Supply nonempty supported after text and sourceIds for EVERY edit. Do not invent evidence to satisfy validation.'
     raise Blocked('FK_composition_validation_failed')
 

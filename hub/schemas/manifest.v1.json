@@ -3128,7 +3128,10 @@
                   "type": "integer"
                 },
                 "blockedSource": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "complete": {
                   "type": "boolean"
@@ -3214,7 +3217,20 @@
                   "type": "string"
                 },
                 "remaining": {
-                  "type": "integer"
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
                 },
                 "sourceAsOf": {
                   "type": "string"
@@ -3280,7 +3296,10 @@
                   ],
                   "properties": {
                     "blockedSource": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "complete": {
                       "type": "boolean"
@@ -3298,6 +3317,20 @@
                     },
                     "autoCleared": {
                       "type": "integer"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "complete",
+                    "lastRun"
+                  ],
+                  "properties": {
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "lastRun": {
+                      "type": "string"
                     }
                   }
                 }
@@ -3324,12 +3357,21 @@
               }
             ],
             "note": "FAKE_28"
+          },
+          "FAKE_NULL_BLOCKER_28": {
+            "complete": true,
+            "blockedSource": null
+          },
+          "FAKE_HISTORICAL_STATUS_28": {
+            "complete": false,
+            "lastRun": "2026-01-01T00:00:00Z",
+            "remaining": "FAKE source unavailable"
           }
         },
         "updatedAt": "2026-01-01T00:00:00Z"
       },
       "fixtureKind": "explicitly FAKE; generated from types only",
-      "schemaFile": "feeds-v1/live28-6dcc75354538920277.schema.json",
+      "schemaFile": "feeds-v1/replymeta-nullable-blocker28.schema.json",
       "reviewStatus": "live structure and negative-shape verified; writer deployment pending",
       "sourceValidated": true,
       "sourceProof": {
@@ -10609,31 +10651,103 @@
           "docs": {
             "type": "object",
             "additionalProperties": {
-              "type": "object",
-              "properties": {
-                "by": {
-                  "type": "string"
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "by": {
+                      "type": "string"
+                    },
+                    "inputs": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "ts": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "type",
+                    "total"
+                  ],
+                  "not": {
+                    "required": [
+                      "source"
+                    ],
+                    "properties": {
+                      "source": {
+                        "const": "native-host"
+                      }
+                    }
+                  }
                 },
-                "inputs": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                },
-                "total": {
-                  "type": "integer"
-                },
-                "ts": {
-                  "type": "integer"
-                },
-                "type": {
-                  "type": "string"
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "const": "native-host"
+                    },
+                    "inputs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "checked": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type",
+                          "value"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "outputs": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "user": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "inputs",
+                    "outputs",
+                    "user",
+                    "time"
+                  ],
+                  "additionalProperties": true
                 }
-              },
-              "additionalProperties": true,
-              "required": [
-                "type",
-                "total"
               ]
             }
           },
@@ -10654,12 +10768,27 @@
             "by": "FAKE_28",
             "inputs": "FAKE_28",
             "label": "FAKE_28"
+          },
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
           }
         },
         "updatedAt": "2026-01-01T00:00:00Z"
       },
       "fixtureKind": "explicitly FAKE; generated from types only",
-      "schemaFile": "feeds-v1/live28-c1b9cc1126867a7fed.schema.json",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
       "reviewStatus": "live structure and negative-shape verified; writer deployment pending",
       "sourceValidated": true,
       "sourceProof": {
@@ -10669,7 +10798,22 @@
         "observedAtUTC": "2026-12-17T08:45:38.065953+00:00",
         "sourceValuesPublished": false
       },
-      "coverageStatus": "fresh actual-source and read-adapter validation passed; no broad PC deployment"
+      "coverageStatus": "fresh actual-source and read-adapter validation passed; no broad PC deployment",
+      "alternateWriterQualification": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
     },
     {
       "id": "catalog-boards-plumb-config",
@@ -11319,7 +11463,43 @@
                   "type": "string"
                 }
               },
-              "minProperties": 1
+              "minProperties": 1,
+              "properties": {
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "credentialRef28": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "key-vault"
+                          },
+                          "secretName": {
+                            "type": "string",
+                            "pattern": "^legacy-planroom-link-[0-9a-f]{32}$"
+                          },
+                          "purpose": {
+                            "const": "planroom-link-password"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "secretName",
+                          "purpose"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "password": {
+                        "type": "string",
+                        "$comment": "Existing SP legacy source carrier only. safeObject rejects client password fields, including unchanged values; the trusted server restores only unchanged original fields under CAS at the final Graph write boundary."
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              }
             },
             "propertyNames": {
               "type": "string",
@@ -11358,7 +11538,7 @@
         "updatedAt": "2026-01-01T00:00:00Z"
       },
       "fixtureKind": "explicitly FAKE; generated from types only",
-      "schemaFile": "feeds-v1/live28-1690f8bc6185b79efb.schema.json",
+      "schemaFile": "feeds-v1/proposal-bids-legacy-carrier28.schema.json",
       "reviewStatus": "typed source/writer semantics verified; deployment pending",
       "sourceValidated": true,
       "sourceProof": {
@@ -11439,7 +11619,15 @@
           },
           "fixtureKind": "explicitly FAKE canonical record; never a copied historical value"
         }
-      ]
+      ],
+      "legacyCredentialPolicy": {
+        "scope": "docs/*/links/*/password on this exact source path only",
+        "clientPlaintextAllowed": false,
+        "projectionField": "credentialRef28",
+        "sourceAndOldCredentialsPreserved": true,
+        "serverModule": "src/legacy-planroom-credentials28.js",
+        "unrestrictedPCSourcePreflight": "FAIL until trusted source projection integration; never bypass safeObject"
+      }
     },
     {
       "id": "catalog-boards-proposal-catalog",
@@ -12370,10 +12558,32 @@
                         "type": "string"
                       },
                       "password": {
-                        "type": "string"
+                        "type": "string",
+                        "$comment": "Existing SP legacy source carrier only. safeObject rejects client password fields, including unchanged values; the trusted server restores only unchanged original fields under CAS at the final Graph write boundary."
                       },
                       "url": {
                         "type": "string"
+                      },
+                      "credentialRef28": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "key-vault"
+                          },
+                          "secretName": {
+                            "type": "string",
+                            "pattern": "^legacy-planroom-link-[0-9a-f]{32}$"
+                          },
+                          "purpose": {
+                            "const": "planroom-link-password"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "secretName",
+                          "purpose"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "additionalProperties": true,
@@ -12449,7 +12659,7 @@
         "updatedAt": "2026-01-01T00:00:00Z"
       },
       "fixtureKind": "explicitly FAKE; generated from types only",
-      "schemaFile": "feeds-v1/live28-54da1a47307b62faab.schema.json",
+      "schemaFile": "feeds-v1/proposal-filing-legacy-carrier28.schema.json",
       "reviewStatus": "live structure and negative-shape verified; writer deployment pending",
       "sourceValidated": true,
       "sourceProof": {
@@ -12459,7 +12669,15 @@
         "observedAtUTC": "2026-12-17T08:45:23.253458+00:00",
         "sourceValuesPublished": false
       },
-      "coverageStatus": "fresh actual-source and read-adapter validation passed; no broad PC deployment"
+      "coverageStatus": "fresh actual-source and read-adapter validation passed; no broad PC deployment",
+      "legacyCredentialPolicy": {
+        "scope": "docs/*/links/*/password on this exact source path only",
+        "clientPlaintextAllowed": false,
+        "projectionField": "credentialRef28",
+        "sourceAndOldCredentialsPreserved": true,
+        "serverModule": "src/legacy-planroom-credentials28.js",
+        "unrestrictedPCSourcePreflight": "FAIL until trusted source projection integration; never bypass safeObject"
+      }
     },
     {
       "id": "catalog-boards-proposal-followups",
@@ -24965,12 +25183,127 @@
                   "type": "string"
                 },
                 "staged": {
-                  "type": "integer"
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "examined": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scopeEligible": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scopePendingEligible": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "excludedByScope": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "contextOnly": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sourceStatus": {
+                  "type": "object",
+                  "properties": {
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "staged": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "fullPassInProgress": {
+                      "type": "boolean"
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true
                 }
               },
               "additionalProperties": true,
-              "required": [
-                "complete"
+              "anyOf": [
+                {
+                  "required": [
+                    "complete"
+                  ],
+                  "properties": {
+                    "complete": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "staged",
+                    "examined",
+                    "sourceStatus"
+                  ],
+                  "properties": {
+                    "staged": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "examined": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "sourceStatus": {
+                      "type": "object",
+                      "properties": {
+                        "complete": {
+                          "type": "boolean"
+                        },
+                        "staged": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "reason": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "fullPassInProgress": {
+                          "type": "boolean"
+                        },
+                        "nextCursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                }
               ]
             }
           },
@@ -24992,10 +25325,21 @@
           "order": "FAKE_28",
           "remainingCount": 1
         },
-        "complete": false
+        "complete": false,
+        "sourceCoverage": {
+          "FAKE_PARTIAL_SOURCE_28": {
+            "staged": 1,
+            "examined": 0,
+            "scopeEligible": 1,
+            "sourceStatus": {
+              "complete": false,
+              "reason": null
+            }
+          }
+        }
       },
       "fixtureKind": "explicitly FAKE; generated from types only",
-      "schemaFile": "feeds-v1/live28-0618b513fdb6cbe6d2.schema.json",
+      "schemaFile": "feeds-v1/parking-review-source-coverage28.schema.json",
       "reviewStatus": "live structure and negative-shape verified; writer deployment pending",
       "sourceValidated": true,
       "sourceProof": {
@@ -26713,6 +27057,1299 @@
         "bytes": 2508905,
         "allRecordsInspected": true,
         "valuesPublished": false
+      }
+    },
+    {
+      "id": "native-plumb-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "native-electrical-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/electrical/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "native-rebates-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/rebates/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "native-loadcalc-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "native-heatwise-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/heatwise/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "native-codes-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/codes/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE existing serializer output; not live evidence",
+      "sourceValidated": false,
+      "coverageStatus": "source-serializer contract; absent local source; no live-source claim",
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
+    },
+    {
+      "id": "parking-from-others27",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/from-others27.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "who": {
+                  "type": "string"
+                },
+                "sourceDate": {
+                  "type": "string"
+                },
+                "sourceLink": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "sourceRefs27": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "recordId": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "sourceLink": {
+                        "type": "string"
+                      },
+                      "sourceDateKind": {
+                        "type": "string"
+                      },
+                      "sourceCreatedAt": {
+                        "type": "string"
+                      },
+                      "sourceModifiedAt": {
+                        "type": "string"
+                      },
+                      "backupAsOf": {
+                        "type": "string"
+                      },
+                      "sourceDate": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "sourceDateNote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "sourceOriginalDateUnavailable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "recordId",
+                      "sourceLink"
+                    ],
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "text",
+                "status"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "docs",
+          "updatedAt"
+        ],
+        "additionalProperties": true
+      },
+      "schemaFile": "feeds-v1/parking-from-others27.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "title": "FAKE_28",
+            "text": "FAKE_28",
+            "status": "new",
+            "sourceLink": "https://example.invalid/FAKE_28",
+            "sourceRefs27": [
+              {
+                "recordId": "FAKE_RECORD_28",
+                "sourceLink": "https://example.invalid/FAKE_28",
+                "sourceDate": null
+              }
+            ]
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly generated FAKE; canonical field names only",
+      "sourceValidated": false,
+      "coverageStatus": "actual candidate validation pending; no live fixture claim",
+      "writerEvidence": {
+        "source": "runner/src/ideas_pipeline.py",
+        "sourceSHA256": "77b00a254d305d67c9c572a9c52570adc3f8bc240fe727a6470c3216726a3b7e"
+      }
+    },
+    {
+      "id": "parking-suggested27",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/suggested27.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "recordId": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "sourceLink": {
+                            "type": "string"
+                          },
+                          "sourceDateKind": {
+                            "type": "string"
+                          },
+                          "sourceCreatedAt": {
+                            "type": "string"
+                          },
+                          "sourceModifiedAt": {
+                            "type": "string"
+                          },
+                          "backupAsOf": {
+                            "type": "string"
+                          },
+                          "sourceDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sourceDateNote": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sourceOriginalDateUnavailable": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "recordId",
+                          "sourceLink"
+                        ],
+                        "additionalProperties": true
+                      }
+                    ]
+                  }
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "weekStart": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "topicKey27": {
+                  "type": "string"
+                },
+                "sourceDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceLink": {
+                  "type": "string"
+                },
+                "sourceDateKind": {
+                  "type": "string"
+                },
+                "sourceOriginalDateUnavailable": {
+                  "type": "boolean"
+                },
+                "sourceDateReason": {
+                  "type": "string"
+                },
+                "dateKind": {
+                  "type": "string"
+                },
+                "sourceCreatedAt": {
+                  "type": "string"
+                },
+                "sourceModifiedAt": {
+                  "type": "string"
+                },
+                "backupAsOf": {
+                  "type": "string"
+                },
+                "sourceDateNote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceAgeDaysAtReview": {
+                  "type": "integer"
+                },
+                "sourceAgeAsOf": {
+                  "type": "string"
+                },
+                "currentCompletionVerified": {
+                  "type": "boolean"
+                },
+                "sourceAsOf": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "why",
+                "kind",
+                "status"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "docs",
+          "updatedAt"
+        ],
+        "additionalProperties": true
+      },
+      "schemaFile": "feeds-v1/parking-suggested27.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "title": "FAKE_28",
+            "why": "FAKE_28",
+            "kind": "FAKE_28",
+            "status": "new",
+            "sourceLink": "https://example.invalid/FAKE_28",
+            "sources": [
+              {
+                "recordId": "FAKE_RECORD_28",
+                "sourceLink": "https://example.invalid/FAKE_28",
+                "sourceDate": null
+              }
+            ]
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly generated FAKE; canonical field names only",
+      "sourceValidated": false,
+      "coverageStatus": "actual candidate validation pending; no live fixture claim",
+      "writerEvidence": {
+        "source": "runner/src/ideas_pipeline.py",
+        "sourceSHA256": "77b00a254d305d67c9c572a9c52570adc3f8bc240fe727a6470c3216726a3b7e"
+      }
+    },
+    {
+      "id": "todo-donecheck-queue28",
+      "path": "Open Construction Projects/Claude outputs/assistant/todo-donecheck-queue.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "writtenAt": {
+            "type": "string"
+          },
+          "forDate": {
+            "type": "string"
+          },
+          "rolledTo": {
+            "type": "string"
+          },
+          "recheckDays": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outlook": {
+            "type": "string"
+          },
+          "withEvidence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dueForCheck": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "autoClosed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string"
+                },
+                "listId": {
+                  "type": "string"
+                },
+                "list": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "nextStepAdded": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "proof": {
+                  "type": "string"
+                },
+                "cloudReview": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "taskId",
+                "listId",
+                "title"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string"
+                },
+                "listId": {
+                  "type": "string"
+                },
+                "list": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "originalDue": {
+                  "type": "string"
+                },
+                "dueBeforeRoll": {
+                  "type": "string"
+                },
+                "rolledTo": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "rolls": {
+                  "type": "integer"
+                },
+                "checks": {
+                  "type": "integer"
+                },
+                "lastChecked": {
+                  "type": "string"
+                },
+                "lastResult": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "pcOutlook": {
+                  "type": "string"
+                },
+                "pcEvidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "recordType": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "recordRoute": {
+                        "type": "string"
+                      },
+                      "number": {
+                        "type": "string"
+                      },
+                      "subject": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "when": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      },
+                      "attachments": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "proof": {
+                        "type": "string"
+                      },
+                      "buildOpsMatched": {
+                        "type": "boolean"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "totalCost": {
+                        "type": [
+                          "null",
+                          "number"
+                        ]
+                      },
+                      "lastUpdated": {
+                        "type": "string"
+                      },
+                      "lastUpdatedBy": {
+                        "type": "string"
+                      },
+                      "matched": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "matchScore": {
+                        "type": "integer"
+                      },
+                      "classification": {
+                        "type": "string"
+                      },
+                      "softStrength": {
+                        "type": "integer"
+                      },
+                      "softReason": {
+                        "type": "string"
+                      },
+                      "evidenceDate": {
+                        "type": "string"
+                      },
+                      "softScore": {
+                        "type": "integer"
+                      },
+                      "isSent": {
+                        "type": "boolean"
+                      },
+                      "isRecipient": {
+                        "type": "boolean"
+                      },
+                      "actionBody": {
+                        "type": "string"
+                      },
+                      "folderId": {
+                        "type": "string"
+                      },
+                      "webLink": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "pcClassification": {
+                  "type": "string"
+                },
+                "pcNote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "taskId",
+                "listId",
+                "title"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "tasks",
+          "autoClosed"
+        ],
+        "additionalProperties": true
+      },
+      "schemaFile": "feeds-v1/todo-donecheck-queue28.schema.json",
+      "fixture": {
+        "tasks": [
+          {
+            "taskId": "FAKE_TASK_28",
+            "listId": "FAKE_LIST_28",
+            "title": "FAKE task"
+          }
+        ],
+        "autoClosed": []
+      },
+      "fixtureKind": "explicitly generated FAKE; canonical field names only",
+      "sourceValidated": false,
+      "coverageStatus": "actual candidate validation pending; no live fixture claim",
+      "writerEvidence": {
+        "source": "runner/src/todo_pipeline.py",
+        "sourceSHA256": "9e4bc574efa281d85f234e93bf3dc74070724e42638ef1958f843bc39f5fcf86"
       }
     }
   ],
@@ -29625,31 +31262,103 @@
           "docs": {
             "type": "object",
             "additionalProperties": {
-              "type": "object",
-              "properties": {
-                "by": {
-                  "type": "string"
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "by": {
+                      "type": "string"
+                    },
+                    "inputs": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "ts": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "type",
+                    "total"
+                  ],
+                  "not": {
+                    "required": [
+                      "source"
+                    ],
+                    "properties": {
+                      "source": {
+                        "const": "native-host"
+                      }
+                    }
+                  }
                 },
-                "inputs": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                },
-                "total": {
-                  "type": "integer"
-                },
-                "ts": {
-                  "type": "integer"
-                },
-                "type": {
-                  "type": "string"
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "const": "native-host"
+                    },
+                    "inputs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "checked": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type",
+                          "value"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "outputs": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "user": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "inputs",
+                    "outputs",
+                    "user",
+                    "time"
+                  ],
+                  "additionalProperties": true
                 }
-              },
-              "additionalProperties": true,
-              "required": [
-                "type",
-                "total"
               ]
             }
           },
@@ -29662,7 +31371,7 @@
           "docs"
         ]
       },
-      "schemaFile": "feeds-v1/profile-tools-pipe-runs28.schema.json",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
       "fixture": {
         "docs": {
           "FAKE_RECORD_28": {
@@ -29671,6 +31380,21 @@
             "by": "FAKE_28",
             "inputs": "FAKE_28",
             "label": "FAKE_28"
+          },
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
           }
         },
         "updatedAt": "2026-01-01T00:00:00Z"
@@ -29730,7 +31454,22 @@
         "Hub": "selected board drive / profile.dataRoot; only explicitly scoped collection suffix",
         "source": "lib/team-drive27.js:7,15,17-20; lib/hub28.js:147"
       },
-      "noPrivateGETClaim": true
+      "noPrivateGETClaim": true,
+      "alternateWriterQualification": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      }
     },
     {
       "id": "profile-tools-permits-permits",
@@ -30511,6 +32250,1458 @@
         "legacy": "OwnDrive Apps/Omni Command Center/{authenticated-email}; Files relative tool sources",
         "Hub": "selected board drive / profile.dataRoot; only explicitly scoped collection suffix",
         "source": "lib/team-drive27.js:7,15,17-20; lib/hub28.js:147"
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-plumb-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/plumb/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/plumb/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-plumb-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-duct-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/duct/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/duct/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-7314c1e569afd56e77.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-duct-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-elec-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/elec/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/elec/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-f3797e353901a5ce98.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-elec-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-electrical-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/electrical/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/electrical/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-electrical-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-hpwh-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/hpwh/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/hpwh/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-333f26b36c18606f0a.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-hpwh-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-credits-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/credits/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/credits/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-31fe8485402dc76d3f.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-credits-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-rebates-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/rebates/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/rebates/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-rebates-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-loadcalc-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/loadcalc/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/loadcalc/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-loadcalc-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-heatwise-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/heatwise/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/heatwise/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-heatwise-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-codes-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/codes/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/codes/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "const": "native-host"
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "outputs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "inputs",
+                "outputs",
+                "user",
+                "time"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_NATIVE_RUN_28": {
+            "source": "native-host",
+            "inputs": [
+              {
+                "id": "FAKE_INPUT",
+                "name": "FAKE_INPUT",
+                "type": "text",
+                "value": "FAKE caf? ? ??",
+                "checked": false
+              }
+            ],
+            "outputs": "FAKE output ? ??",
+            "user": "fixture@example.invalid",
+            "time": "2026-01-01T00:00:00Z"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "native-codes-runs-firstwrite28",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-qr-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/qr/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/qr/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-4f8672998f62dd28fb.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-qr-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
+      },
+      "noPrivateGETClaim": true
+    },
+    {
+      "id": "profile-tools-permits-runs",
+      "pattern": "^Open\\ Construction\\ Projects/Claude\\ outputs/boards/(?:lucas|josh|jack|tim|people/[^/]+)/tools/permits/runs\\.json$",
+      "pathPattern": "Open Construction Projects/Claude outputs/boards/{profileRoot}/tools/permits/runs.json",
+      "format": "json",
+      "version": 1,
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checked": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                },
+                "outputs": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "inputs",
+                "outputs"
+              ]
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "docs"
+        ]
+      },
+      "schemaFile": "feeds-v1/live28-052ad7aa2e667f5c33.schema.json",
+      "fixture": {
+        "docs": {
+          "FAKE_RECORD_28": {
+            "inputs": [
+              {
+                "id": "FAKE_28",
+                "type": "FAKE_28",
+                "checked": false,
+                "name": "FAKE_28"
+              }
+            ],
+            "outputs": "FAKE_28",
+            "source": "FAKE_28",
+            "time": "FAKE_28"
+          }
+        },
+        "updatedAt": "2026-01-01T00:00:00Z"
+      },
+      "fixtureKind": "explicitly FAKE; actual shared serializer model reused; no private source fetched",
+      "sourceValidated": false,
+      "coverageStatus": "exact current serializer/scoper contract; no private live-source claim",
+      "sharedContractId": "catalog-boards-permits-runs",
+      "cadence": {
+        "kind": "user/native automatic capture",
+        "intervalSeconds": null
+      },
+      "writerEvidence": {
+        "source": "lib/native-tools.js",
+        "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+        "lines": [
+          69,
+          70,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+        "productionWriteClaim": false
       },
       "noPrivateGETClaim": true
     }
@@ -34693,6 +37884,153 @@
         "purpose": "JSON/CSV/text user exports by design; validate real format, safeObject and size, not imaginary business rows"
       },
       "qualificationEvidence": "../artifact-contracts28-evidence.json"
+    },
+    {
+      "id": "ideas-source-details28",
+      "format": "artifact",
+      "schemaInput": "derived-artifact-facts-v1",
+      "wireKind": "html",
+      "maxWireBytes": 8388608,
+      "schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "kind",
+          "mediaType",
+          "byteLength",
+          "sha256",
+          "syntaxValid",
+          "elementCount",
+          "scriptCount",
+          "styleCount",
+          "handlerCount"
+        ],
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8388608
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "syntaxValid": {
+            "const": true
+          },
+          "kind": {
+            "const": "html"
+          },
+          "mediaType": {
+            "const": "text/html"
+          },
+          "elementCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scriptCount": {
+            "const": 0
+          },
+          "styleCount": {
+            "const": 0
+          },
+          "handlerCount": {
+            "const": 0
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "schemaFile": "artifacts-v1/ideas-source-details28.schema.json",
+      "version": 1,
+      "fixtureKind": "explicitly generated FAKE original wire bytes",
+      "wireFixtures": [
+        {
+          "fixtureFile": "artifacts-v1/FAKE_IDEAS_SOURCE_28.html",
+          "samplePath": "Open Construction Projects/Claude outputs/boards/parking/source-details27/FAKE_RECORD_28.html",
+          "fixtureKind": "explicitly generated FAKE wire bytes"
+        }
+      ],
+      "sourceValidated": false,
+      "wirePolicyQualified": false,
+      "coverageStatus": "existing producer artifact; actual-candidate qualification pending",
+      "sourceValuesPublished": false,
+      "evidence": [
+        {
+          "source": "runner/src/ideas_pipeline.py"
+        }
+      ],
+      "pattern": "^Open Construction Projects/Claude outputs/boards/parking/source-details27/[A-Za-z0-9_-]+\\.html$"
+    },
+    {
+      "id": "assistant-log28",
+      "format": "artifact",
+      "schemaInput": "derived-artifact-facts-v1",
+      "wireKind": "text",
+      "maxWireBytes": 33554432,
+      "schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "kind",
+          "mediaType",
+          "byteLength",
+          "sha256",
+          "syntaxValid",
+          "unicodeValid"
+        ],
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 33554432
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "syntaxValid": {
+            "const": true
+          },
+          "kind": {
+            "const": "text-export"
+          },
+          "mediaType": {
+            "const": "text/plain"
+          },
+          "unicodeValid": {
+            "const": true
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "schemaFile": "artifacts-v1/assistant-log28.schema.json",
+      "version": 1,
+      "fixtureKind": "explicitly generated FAKE original wire bytes",
+      "wireFixtures": [
+        {
+          "fixtureFile": "artifacts-v1/FAKE_ASSISTANT_LOG_28.md",
+          "samplePath": "Open Construction Projects/Claude outputs/assistant/assistant-log.md",
+          "fixtureKind": "explicitly generated FAKE wire bytes"
+        }
+      ],
+      "sourceValidated": false,
+      "wirePolicyQualified": false,
+      "coverageStatus": "existing producer artifact; actual-candidate qualification pending",
+      "sourceValuesPublished": false,
+      "evidence": [
+        {
+          "source": "runner/src/todo_pipeline.py"
+        }
+      ],
+      "path": "Open Construction Projects/Claude outputs/assistant/assistant-log.md"
     }
   ],
   "completenessScope": "all known board business payloads and declared namespaces, including separately qualified raw-wire artifacts; producer cadence discovery and per-writer activation are separate"

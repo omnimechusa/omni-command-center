@@ -8,7 +8,7 @@ import pythoncom
 import pywintypes
 from win32com.mapi import mapi
 
-def main():
+def main(output_path=None):
     out=pathlib.Path('C:/OmniAgent/local/mail-archive28')
     source=json.loads((out/'profile-pst-metadata-readonly.json').read_text(encoding='utf-8'))
     result={'atUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'readOnly':True,'providerLogon':False,'rows':[],'errors':[]}
@@ -33,6 +33,10 @@ def main():
     finally:
         section=None;services.clear();admin=None
         if initialized:mapi.MAPIUninitialize()
-    path=out/'extended-mapi-readonly.json';path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps({'evidence':str(path),**result}))
+    path=pathlib.Path(output_path) if output_path else out/'extended-mapi-readonly.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps({'evidence':str(path),**result}))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--output');args=parser.parse_args();main(args.output)

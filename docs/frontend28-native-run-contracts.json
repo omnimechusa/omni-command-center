@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-17T13:48:57.466468+00:00",
+  "kind": "schema path metadata only; no business values",
+  "rows": [
+    {
+      "tool": "pipe",
+      "actor": "owner",
+      "id": "catalog-boards-pipe-runs",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json"
+    },
+    {
+      "tool": "pipe",
+      "actor": "team",
+      "id": "profile-tools-pipe-runs",
+      "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json"
+    },
+    {
+      "tool": "plumb",
+      "actor": "owner",
+      "id": "native-plumb-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "plumb",
+      "actor": "team",
+      "id": "profile-tools-plumb-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "duct",
+      "actor": "owner",
+      "id": "catalog-boards-duct-runs",
+      "schemaFile": "feeds-v1/live28-7314c1e569afd56e77.schema.json"
+    },
+    {
+      "tool": "duct",
+      "actor": "team",
+      "id": "profile-tools-duct-runs",
+      "schemaFile": "feeds-v1/live28-7314c1e569afd56e77.schema.json"
+    },
+    {
+      "tool": "elec",
+      "actor": "owner",
+      "id": "catalog-boards-elec-runs",
+      "schemaFile": "feeds-v1/live28-f3797e353901a5ce98.schema.json"
+    },
+    {
+      "tool": "elec",
+      "actor": "team",
+      "id": "profile-tools-elec-runs",
+      "schemaFile": "feeds-v1/live28-f3797e353901a5ce98.schema.json"
+    },
+    {
+      "tool": "electrical",
+      "actor": "owner",
+      "id": "native-electrical-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "electrical",
+      "actor": "team",
+      "id": "profile-tools-electrical-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "hpwh",
+      "actor": "owner",
+      "id": "catalog-boards-hpwh-runs",
+      "schemaFile": "feeds-v1/live28-333f26b36c18606f0a.schema.json"
+    },
+    {
+      "tool": "hpwh",
+      "actor": "team",
+      "id": "profile-tools-hpwh-runs",
+      "schemaFile": "feeds-v1/live28-333f26b36c18606f0a.schema.json"
+    },
+    {
+      "tool": "credits",
+      "actor": "owner",
+      "id": "catalog-boards-credits-runs",
+      "schemaFile": "feeds-v1/live28-31fe8485402dc76d3f.schema.json"
+    },
+    {
+      "tool": "credits",
+      "actor": "team",
+      "id": "profile-tools-credits-runs",
+      "schemaFile": "feeds-v1/live28-31fe8485402dc76d3f.schema.json"
+    },
+    {
+      "tool": "rebates",
+      "actor": "owner",
+      "id": "native-rebates-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "rebates",
+      "actor": "team",
+      "id": "profile-tools-rebates-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "loadcalc",
+      "actor": "owner",
+      "id": "native-loadcalc-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "loadcalc",
+      "actor": "team",
+      "id": "profile-tools-loadcalc-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "heatwise",
+      "actor": "owner",
+      "id": "native-heatwise-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "heatwise",
+      "actor": "team",
+      "id": "profile-tools-heatwise-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "codes",
+      "actor": "owner",
+      "id": "native-codes-runs-firstwrite28",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "codes",
+      "actor": "team",
+      "id": "profile-tools-codes-runs",
+      "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json"
+    },
+    {
+      "tool": "qr",
+      "actor": "owner",
+      "id": "catalog-boards-qr-runs",
+      "schemaFile": "feeds-v1/live28-4f8672998f62dd28fb.schema.json"
+    },
+    {
+      "tool": "qr",
+      "actor": "team",
+      "id": "profile-tools-qr-runs",
+      "schemaFile": "feeds-v1/live28-4f8672998f62dd28fb.schema.json"
+    },
+    {
+      "tool": "permits",
+      "actor": "owner",
+      "id": "catalog-boards-permits-runs",
+      "schemaFile": "feeds-v1/live28-052ad7aa2e667f5c33.schema.json"
+    },
+    {
+      "tool": "permits",
+      "actor": "team",
+      "id": "profile-tools-permits-runs",
+      "schemaFile": "feeds-v1/live28-052ad7aa2e667f5c33.schema.json"
+    }
+  ],
+  "appliedPipeSchema": "feeds-v1/pipe-runs-native-host28.schema.json"
+}

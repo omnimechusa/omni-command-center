@@ -168,7 +168,7 @@ def resources():
       'HUB_BLOB_URL':'https://'+STORAGE+'.blob.core.windows.net',
       'HUB_ALLOWED_ORIGINS':'https://omnimechusa.github.io,http://127.0.0.1:8765,http://localhost:8765',
       'HUB_WRITE_MODE':'staging','HUB_TIMERS_ENABLED':'false','HUB_AUTH_MODE':'entra','HUB_STORAGE_MODE':'azure',
-      'HUB_AUDIT_TABLE':'HubAudit','HUB_HEALTH_TABLE':'HubHealth',
+      'HUB_AUDIT_TABLE':'HubAudit','HUB_HEALTH_TABLE':'HubHealth','HUB_OVERLAY_CONTAINER':'hub-staging',
       'HUB_MACHINE_SOURCES':'{}', 'SCM_DO_BUILD_DURING_DEPLOYMENT':'false'
     }
     planId=scope+'/providers/Microsoft.Web/serverfarms/omni-hub-consumption'
@@ -181,7 +181,13 @@ def resources():
         app=arm('PUT',appPath+suffix+'?api-version=2023-12-01',{'location':'westus2','kind':'functionapp','identity':{'type':'UserAssigned','userAssignedIdentities':{miId:{}}},'properties':properties(slot),'tags':{'purpose':'omni-hub','round':'28'}})
         print(json.dumps({'app':app.get('name'),'hostname':app.get('properties',{}).get('defaultHostName'),'mode':'staging overlay; no production writes','node':'20 per R28','managedIdentity':client}))
     # Slot-specific settings stay attached to their environment during rollback swaps.
-    arm('PUT',appPath+'/config/slotConfigNames?api-version=2023-12-01',{'location':'westus2','properties':{'appSettingNames':['HUB_WRITE_MODE','HUB_TIMERS_ENABLED','HUB_AUDIT_TABLE','HUB_HEALTH_TABLE','HUB_OVERLAY_CONTAINER']}})
+    sticky_path=appPath+'/config/slotConfigNames?api-version=2023-12-01'
+    sticky=arm('GET',sticky_path).get('properties',{})
+    required_sticky=['HUB_WRITE_MODE','HUB_TIMERS_ENABLED','HUB_AUDIT_TABLE','HUB_HEALTH_TABLE','HUB_OVERLAY_CONTAINER','WEBSITE_RUN_FROM_PACKAGE_BLOB_MI_RESOURCE_ID','AzureFunctionsWebHost__hostid']
+    sticky['appSettingNames']=list(dict.fromkeys([*(sticky.get('appSettingNames') or []),*required_sticky]))
+    if 'WEBSITE_RUN_FROM_PACKAGE' in sticky['appSettingNames']:
+        raise RuntimeError('Package URL is unexpectedly slot-sticky; require separate investigation')
+    arm('PUT',sticky_path,{'location':'westus2','properties':sticky})
 
 def stores():
     scope='/subscriptions/'+SUB+'/resourceGroups/rg-omni-shared/providers/Microsoft.Storage/storageAccounts/'+STORAGE

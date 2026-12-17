@@ -11,9 +11,9 @@
     "historicalDatedManifests": 15,
     "currentRegistryEntries": 122,
     "currentRegistryConcrete": 107,
-    "concreteFeeds": 201,
+    "concreteFeeds": 207,
     "dynamicPatterns": 7,
-    "pendingFeedRows": 49,
+    "pendingFeedRows": 42,
     "pendingExpressions": 0,
     "observedTasks": 65,
     "sourceScheduleKinds": {
@@ -152,7 +152,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -328,7 +328,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -504,7 +504,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -680,7 +680,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -856,7 +856,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -992,15 +992,54 @@
       "consumerFunctions": [],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "No standalone current cloud writer: notes27.run returns records to idea_sources27 staging; path is sourceLink metadata",
+          "source": "installed/command-center24/notes27.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/notes27.py",
+              "sha256": "8606b0f20e11498e26019a4a43fa407cb9652465505aec070bb5dc193671a23d",
+              "lines": [
+                77,
+                97
+              ]
+            },
+            {
+              "source": "installed/command-center24/idea_sources27.py",
+              "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+              "lines": [
+                44,
+                45,
+                46
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "historical-source-link-only",
+        "intervalSeconds": null,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/notes27.py",
+            "sha256": "8606b0f20e11498e26019a4a43fa407cb9652465505aec070bb5dc193671a23d",
+            "lines": [
+              77,
+              97
+            ]
+          },
+          {
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              44,
+              45,
+              46
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Not an active periodic feed; source-link label retained; notes collection follows idea-source collector eligibility",
       "id": "source-assistant-notes-new27",
       "hubMigration": {
         "aliases": [],
@@ -1015,12 +1054,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 102388,
         "rowKeySHA256": "4f30d7a1ff1c3119b0e652394beb24fa752dfe1175ae1ddf39262059afd752ff",
@@ -1052,15 +1088,29 @@
         ]
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Pending exact writer",
-            "source": null
+            "source": "installed/command-center24/notes27.py",
+            "sha256": "8606b0f20e11498e26019a4a43fa407cb9652465505aec070bb5dc193671a23d",
+            "lines": [
+              77,
+              97
+            ]
+          },
+          {
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              44,
+              45,
+              46
+            ]
           }
         ],
         "successfulProductionRunClaim": false
-      }
+      },
+      "metadataDisposition": "historical-declared-input/source-link; original row and prior source validation retained"
     },
     {
       "path": "Open Construction Projects/Claude outputs/assistant/teams-new.json",
@@ -1196,15 +1246,86 @@
       "consumerFunctions": [],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "idea_sources27 writes mapped LOCAL iPhone text archive, not the synced logical alias",
+          "source": "installed/command-center24/idea_sources27.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/idea_sources27.py",
+              "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+              "lines": [
+                12,
+                13,
+                53
+              ]
+            },
+            {
+              "source": "installed/command-center24/local_sources27.py",
+              "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+              "lines": [
+                9,
+                10,
+                11,
+                39,
+                42,
+                45,
+                46
+              ]
+            },
+            {
+              "source": "installed/command-center24/pc24.py",
+              "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+              "lines": [
+                252,
+                254,
+                344,
+                347
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "moved-local-input",
+        "intervalSeconds": null,
+        "localCollectorEligibilitySeconds": 14400,
+        "continuationEligibilitySeconds": 300,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              12,
+              13,
+              53
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              9,
+              10,
+              11,
+              39,
+              42,
+              45,
+              46
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              252,
+              254,
+              344,
+              347
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Cloud alias retired as writer target; local collector eligible every 14400s or pending continuation, additionally gated by outer loop; continuation retry >=300s",
       "id": "source-assistant-texts-all27",
       "hubMigration": {
         "aliases": [],
@@ -1219,12 +1340,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 102391,
         "rowKeySHA256": "608f61cd63e1de8cb7d69134366385b8236a36bbf11ee5a84b7b18e68b43f3d9",
@@ -1261,15 +1379,44 @@
         ]
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Pending exact writer",
-            "source": null
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              12,
+              13,
+              53
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              9,
+              10,
+              11,
+              39,
+              42,
+              45,
+              46
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              252,
+              254,
+              344,
+              347
+            ]
           }
         ],
         "successfulProductionRunClaim": false
-      }
+      },
+      "metadataDisposition": "moved-local; cloud migration-read fallback retained, no new cloud writer required"
     },
     {
       "path": "Open Construction Projects/Claude outputs/assistant/texts-new.json",
@@ -2787,15 +2934,80 @@
       ],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "full_history27 writes index under local_sources27.chat_folder, not synced alias",
+          "source": "installed/command-center24/full_history27.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/full_history27.py",
+              "sha256": "38bb15c8826404c7cbf5331bc39fa4835add831eda8758c7c0daedc947cc5d30",
+              "lines": [
+                7,
+                8,
+                22,
+                64
+              ]
+            },
+            {
+              "source": "installed/command-center24/local_sources27.py",
+              "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+              "lines": [
+                39,
+                42,
+                43,
+                65
+              ]
+            },
+            {
+              "source": "installed/command-center24/pc24.py",
+              "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+              "lines": [
+                356,
+                358,
+                359
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "moved-local-input",
+        "intervalSeconds": null,
+        "localCollectorEligibilitySeconds": 14400,
+        "taskPollSeconds": 300,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/full_history27.py",
+            "sha256": "38bb15c8826404c7cbf5331bc39fa4835add831eda8758c7c0daedc947cc5d30",
+            "lines": [
+              7,
+              8,
+              22,
+              64
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              39,
+              42,
+              43,
+              65
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              356,
+              358,
+              359
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Cloud alias retired as writer target; local full-history collector eligible every 14400s or force, polled by PT5M task",
       "id": "source-boards-cc-chat-history27-index",
       "hubMigration": {
         "aliases": [],
@@ -2810,12 +3022,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 102364,
         "rowKeySHA256": "44e33613c68e797e7f953b885909a733a1abd4ecee026b253fd20488d3d86c38",
@@ -2859,15 +3068,41 @@
         "currentRole": "shared full-history reader/cache input; not a standalone page"
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Pending exact writer",
-            "source": null
+            "source": "installed/command-center24/full_history27.py",
+            "sha256": "38bb15c8826404c7cbf5331bc39fa4835add831eda8758c7c0daedc947cc5d30",
+            "lines": [
+              7,
+              8,
+              22,
+              64
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              39,
+              42,
+              43,
+              65
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              356,
+              358,
+              359
+            ]
           }
         ],
         "successfulProductionRunClaim": false
-      }
+      },
+      "metadataDisposition": "moved-local; cloud migration-read fallback retained, current reader references not removed"
     },
     {
       "path": "Open Construction Projects/Claude outputs/boards/cc/chat-refresh.json",
@@ -8674,15 +8909,79 @@
       ],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "mailstats26.run writes mailstats; also callable from classifier",
+          "source": "installed/command-center24/mailstats26.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/mailstats26.py",
+              "sha256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+              "lines": [
+                13,
+                25,
+                26
+              ]
+            },
+            {
+              "source": "installed/command-center24/pc24.py",
+              "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+              "lines": [
+                239,
+                240,
+                246,
+                247,
+                270,
+                273
+              ]
+            },
+            {
+              "source": "installed/command-center24/email_classifier26.py",
+              "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+              "lines": [
+                198,
+                201
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "actual-source-conditional-loop",
+        "intervalSeconds": 1800,
+        "taskPollSeconds": 300,
+        "conditions": "reportsAt elapsed >=1800 or force; only successful loop advances reportsAt; eligible poll is not guaranteed publication",
+        "evidence": [
+          {
+            "source": "installed/command-center24/mailstats26.py",
+            "sha256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+            "lines": [
+              13,
+              25,
+              26
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
+          },
+          {
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              198,
+              201
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Outer reports loop eligible every 1800s, polled by Omni Parking Ingest PT5M; classifier may also refresh on weekday quarter-hour runs",
       "id": "source-boards-cc-mailstats",
       "hubMigration": {
         "aliases": [],
@@ -8698,11 +8997,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 99051,
         "rowKeySHA256": "4a2b9c74660418643b7a9fea6c5be38339f69a58c942626208b6f183525b289b",
@@ -8855,58 +9152,38 @@
         "proofScope": "static current call graph plus separately marked prior observed routes; no UI rendering/authorization claim"
       },
       "writerResolution": {
-        "status": "actual-source-write-callsite",
-        "writers": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "source": "tools/pc26/mailstats26.py",
-            "line": 26,
-            "function": "run",
-            "sourceSHA256": "152cc4847350ad5d088a49fe4eb249dcb6aa98293969cd57e1df866345c1e815",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+            "source": "installed/command-center24/mailstats26.py",
+            "sha256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+            "lines": [
+              13,
+              25,
+              26
+            ]
           },
           {
-            "source": "tools/test_mailstats26.py",
-            "line": 12,
-            "function": "test_only_gets_current_and_missing_days_and_preserves_other_records",
-            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
           },
           {
-            "source": "tools/test_mailstats26.py",
-            "line": 16,
-            "function": "test_invalid_count_does_not_replace_last_good_file",
-            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/chatlist.py",
-            "line": 91,
-            "function": "run",
-            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/chatlist.py",
-            "line": 95,
-            "function": "run",
-            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
-          },
-          {
-            "source": "installed/mailstats26.py",
-            "line": 26,
-            "function": "run",
-            "sourceSHA256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
-            "tasks": [],
-            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              198,
+              201
+            ]
           }
         ],
-        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
         "successfulProductionRunClaim": false
       }
     },
@@ -22006,15 +22283,57 @@
       ],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "qbolive.main writes result.departmentMargins using write_snapshot",
+          "source": "installed/qbolive/qbolive.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/qbolive/qbolive.py",
+              "sha256": "75ebba82d9bd22c395323ccbbe73ac885c3f8bc5b297f9906c0f78e748475177",
+              "lines": [
+                26,
+                412,
+                450,
+                451
+              ]
+            },
+            {
+              "source": "private:tasks-actual.private.json",
+              "sourceSHA256": "59278f2e2a8c9cb7e7b6a87066d352327e5a91ff57e247744c0ef6065ed909ab",
+              "task": "Omni QBO live",
+              "triggerSHA256": "1cfe8f96fa74f3f840d784afb56c01394b9e1650b4d7d17dd16bb03cf104929c"
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "actual-registered-task-triggers",
+        "intervalSeconds": null,
+        "weekdayRepetition": "PT30M",
+        "weekdayDuration": "PT13H30M",
+        "weekdayStartLocal": "06:00",
+        "weekendStartLocal": "06:00",
+        "weekendRepetition": null,
+        "task": "Omni QBO live",
+        "evidence": [
+          {
+            "source": "installed/qbolive/qbolive.py",
+            "sha256": "75ebba82d9bd22c395323ccbbe73ac885c3f8bc5b297f9906c0f78e748475177",
+            "lines": [
+              26,
+              412,
+              450,
+              451
+            ]
+          },
+          {
+            "source": "private:tasks-actual.private.json",
+            "sourceSHA256": "59278f2e2a8c9cb7e7b6a87066d352327e5a91ff57e247744c0ef6065ed909ab",
+            "task": "Omni QBO live",
+            "triggerSHA256": "1cfe8f96fa74f3f840d784afb56c01394b9e1650b4d7d17dd16bb03cf104929c"
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Actual task: weekdays 06:00 local, PT30M for PT13H30M; weekends 06:00 once",
       "id": "source-boards-finance-department-margins",
       "hubMigration": {
         "aliases": [],
@@ -22029,12 +22348,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 98806,
         "rowKeySHA256": "13da359c353ad20b4a639699b250fce04ee27d2123c0a514af9e3d66d5776151",
@@ -22139,11 +22455,23 @@
         "proofScope": "static current call graph plus separately marked prior observed routes; no UI rendering/authorization claim"
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Pending exact writer",
-            "source": null
+            "source": "installed/qbolive/qbolive.py",
+            "sha256": "75ebba82d9bd22c395323ccbbe73ac885c3f8bc5b297f9906c0f78e748475177",
+            "lines": [
+              26,
+              412,
+              450,
+              451
+            ]
+          },
+          {
+            "source": "private:tasks-actual.private.json",
+            "sourceSHA256": "59278f2e2a8c9cb7e7b6a87066d352327e5a91ff57e247744c0ef6065ed909ab",
+            "task": "Omni QBO live",
+            "triggerSHA256": "1cfe8f96fa74f3f840d784afb56c01394b9e1650b4d7d17dd16bb03cf104929c"
           }
         ],
         "successfulProductionRunClaim": false
@@ -45083,15 +45411,61 @@
       ],
       "writers": [
         {
-          "description": "Pending exact writer",
-          "source": null
+          "description": "team_requests27.run writes drive-request receipt",
+          "source": "installed/command-center24/team_requests27.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/team_requests27.py",
+              "sha256": "4911ce63b635c54b594ec8ab595b3161a98aa8b7c65dd7e0670e132aba53352d",
+              "lines": [
+                20,
+                90
+              ]
+            },
+            {
+              "source": "installed/command-center24/pc24.py",
+              "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+              "lines": [
+                239,
+                240,
+                246,
+                247,
+                270,
+                273
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "actual-source-conditional-loop",
+        "intervalSeconds": 1800,
+        "taskPollSeconds": 300,
+        "conditions": "reportsAt elapsed >=1800 or force; only successful loop advances reportsAt; eligible poll is not guaranteed publication",
+        "evidence": [
+          {
+            "source": "installed/command-center24/team_requests27.py",
+            "sha256": "4911ce63b635c54b594ec8ab595b3161a98aa8b7c65dd7e0670e132aba53352d",
+            "lines": [
+              20,
+              90
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Outer reports loop eligible every 1800s, polled by Omni Parking Ingest PT5M; force allowed",
       "id": "source-boards-operations-drive-requests27",
       "hubMigration": {
         "aliases": [],
@@ -45106,12 +45480,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "writer verification",
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 98310,
         "rowKeySHA256": "c936627990b476e6a7acb0b580834af1ec49f5298e62025eb3e3f1dd17be9225",
@@ -45225,11 +45596,27 @@
         "proofScope": "static current call graph plus separately marked prior observed routes; no UI rendering/authorization claim"
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Pending exact writer",
-            "source": null
+            "source": "installed/command-center24/team_requests27.py",
+            "sha256": "4911ce63b635c54b594ec8ab595b3161a98aa8b7c65dd7e0670e132aba53352d",
+            "lines": [
+              20,
+              90
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
           }
         ],
         "successfulProductionRunClaim": false
@@ -51137,10 +51524,11 @@
       "schemaContract": {
         "version": 1,
         "published": true,
-        "schemaFile": "feeds-v1/live28-c1b9cc1126867a7fed.schema.json",
+        "schemaFile": "feeds-v1/pipe-runs-native-host28.schema.json",
         "sourceValidated": true,
         "status": "actual source validated",
-        "writerDeploymentVerified": false
+        "writerDeploymentVerified": false,
+        "alternateWriterEvidence": "native-run-contract28-evidence.json"
       },
       "consumerResolution": {
         "currentFunctions": [
@@ -53724,15 +54112,78 @@
       ],
       "writers": [
         {
-          "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
-          "source": "lib/feeds22.js:39"
+          "description": "email_classifier26.main writes intake-mail26",
+          "source": "installed/command-center24/email_classifier26.py",
+          "sourceEvidence": [
+            {
+              "source": "installed/command-center24/email_classifier26.py",
+              "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+              "lines": [
+                118,
+                119,
+                120,
+                121,
+                184,
+                187
+              ]
+            },
+            {
+              "source": "installed/command-center24/pc24.py",
+              "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+              "lines": [
+                331,
+                332,
+                333,
+                334,
+                335,
+                336
+              ]
+            }
+          ]
         }
       ],
       "cadence": {
-        "kind": "pending",
-        "intervalSeconds": null
+        "kind": "actual-source-slot-gate",
+        "intervalSeconds": 900,
+        "taskPollSeconds": 300,
+        "weekdays": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "localWindow": "06:00 through 19:00 inclusive",
+        "timezone": "America/Los_Angeles",
+        "conditions": "new quarter-hour slot; force bypass exists; writes depend on successful execution",
+        "evidence": [
+          {
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              118,
+              119,
+              120,
+              121,
+              184,
+              187
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              331,
+              332,
+              333,
+              334,
+              335,
+              336
+            ]
+          }
+        ]
       },
-      "cadenceLabel": "PENDING actual producer schedule",
+      "cadenceLabel": "Weekday quarter-hour slots 06:00?19:00 PT, evaluated by PT5M Parking Ingest; force allowed",
       "id": "source-boards-proposal-intake-mail26",
       "hubMigration": {
         "aliases": [],
@@ -53747,11 +54198,9 @@
         "isProducerSchedule": false,
         "defaultApplied": false
       },
-      "pending": [
-        "cadence"
-      ],
+      "pending": [],
       "initialStatus": "unchanged/pending",
-      "resolutionStatus": "pending",
+      "resolutionStatus": "metadata source linked; writer execution/deployment not claimed",
       "baselineOutputEvidence": {
         "privateInventoryRow": 5632,
         "rowKeySHA256": "12744f547346a3f304c803e4ec68d323082bbec41e0f097b4457425af90e0ae8",
@@ -53856,11 +54305,31 @@
         "proofScope": "static current call graph plus separately marked prior observed routes; no UI rendering/authorization claim"
       },
       "writerResolution": {
-        "status": "declared-producer-only; exact producer body/task linkage pending",
-        "declarations": [
+        "status": "actual installed source linkage; no execution claim",
+        "evidence": [
           {
-            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
-            "source": "lib/feeds22.js:39"
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              118,
+              119,
+              120,
+              121,
+              184,
+              187
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              331,
+              332,
+              333,
+              334,
+              335,
+              336
+            ]
           }
         ],
         "successfulProductionRunClaim": false
@@ -54854,7 +55323,7 @@
       ],
       "writers": [
         {
-          "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+          "description": "Producer unverified â€” inspect source writer log; daily freshness check",
           "source": "actual feeds23 registry"
         }
       ],
@@ -54995,7 +55464,7 @@
         "status": "declared-producer-only; exact producer body/task linkage pending",
         "declarations": [
           {
-            "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+            "description": "Producer unverified â€” inspect source writer log; daily freshness check",
             "source": "actual feeds23 registry"
           }
         ],
@@ -61417,6 +61886,576 @@
           "observedAtUTC": "2026-12-17T11:33:33.231441+00:00"
         },
         "sourceValuesPublished": false
+      }
+    },
+    {
+      "id": "native-plumb-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/plumb",
+        "self-team:tools/plumb"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/plumb"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
+      }
+    },
+    {
+      "id": "native-electrical-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/electrical/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/elec",
+        "self-team:tools/elec"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/elec"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
+      }
+    },
+    {
+      "id": "native-rebates-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/rebates/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/rebates",
+        "self-team:tools/rebates"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/rebates"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
+      }
+    },
+    {
+      "id": "native-loadcalc-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/loadcalc",
+        "self-team:tools/loadcalc"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/loadcalc"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
+      }
+    },
+    {
+      "id": "native-heatwise-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/heatwise/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/heatwise",
+        "self-team:tools/heatwise"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/heatwise"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
+      }
+    },
+    {
+      "id": "native-codes-runs-firstwrite28",
+      "path": "Open Construction Projects/Claude outputs/boards/codes/runs.json",
+      "evidence": [
+        {
+          "source": "lib/native-tools.js",
+          "lines": [
+            9,
+            10,
+            11,
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "tags": [
+        "on-first-write",
+        "native-host-capture"
+      ],
+      "consumers": [
+        "owner:tools/codes",
+        "self-team:tools/codes"
+      ],
+      "consumerFunctions": [
+        {
+          "source": "lib/native-tools.js",
+          "function": "load/snapshot",
+          "lines": [
+            69,
+            72
+          ]
+        }
+      ],
+      "writers": [
+        {
+          "source": "lib/native-tools.js",
+          "description": "existing mount record/save serializer"
+        }
+      ],
+      "cadence": {
+        "kind": "on-change",
+        "intervalSeconds": null,
+        "conditions": "automatic nonempty capture on mount; input/change/button debounce, deduplicated signature"
+      },
+      "cadenceLabel": "On mount or tool interaction; signature deduplicated; no periodic publication schedule",
+      "hubMigration": {
+        "state": "typed serializer contract; not deployed",
+        "cutover": false
+      },
+      "freshnessPolicy": {
+        "isProducerSchedule": false,
+        "defaultApplied": false
+      },
+      "pending": [],
+      "initialStatus": "newly explicit existing writer output; original inventory unchanged",
+      "resolutionStatus": "on-first-write serializer contract; no live-source claim",
+      "schemaContract": {
+        "version": 1,
+        "published": true,
+        "schemaFile": "feeds-v1/native-host-runs-firstwrite28.schema.json",
+        "sourceValidated": false,
+        "writerDeploymentVerified": false
+      },
+      "consumerResolution": {
+        "currentRole": "native calculator capture collection",
+        "currentSourceRoutes": [
+          "tools/codes"
+        ],
+        "proofScope": "existing native host source and explicit FAKE browser write qualification; not live UI acceptance"
+      },
+      "writerResolution": {
+        "status": "actual existing serializer",
+        "evidence": {
+          "source": "lib/native-tools.js",
+          "sourceSHA256": "d7ad64130b5160b7e2ac9e1e8a9d484205e4507efa28b3a244d100632082ed00",
+          "lines": [
+            69,
+            70,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "policy": "Exact source=native-host discriminant with producer form-state array; existing calculator branch retained and excludes that discriminant; no path expansion",
+          "productionWriteClaim": false
+        },
+        "successfulProductionRunClaim": false
       }
     }
   ],
@@ -88625,18 +89664,18 @@
     "baselineOutputRowsPreservedPrivately": 103140
   },
   "schemaCoverage": {
-    "typedPaths": 167,
+    "typedPaths": 173,
     "actualSourcesValidated": 48,
     "pendingPaths": 156,
     "catalogConcretePaths": 204,
     "observedPathReferences": 547,
     "immutableBaselineReferences": 739,
     "namespaces": 6,
-    "activeTypedNamespacePatterns": 23,
+    "activeTypedNamespacePatterns": 35,
     "allCurrentPCOutputsCovered": false,
     "runtimeWriterGuardDeployed": false,
     "reviewComplete": false,
-    "profileCollectionPatterns": 21,
+    "profileCollectionPatterns": 33,
     "remainingFormatNamespaces": 0,
     "oldSource404RowsRemaining": 0,
     "sourceExpressionsUnclassified": 0,
@@ -91950,5 +92989,16 @@
       "qualificationEvidence": "../artifact-contracts28-evidence.json"
     }
   ],
-  "payloadContractComplete": true
+  "payloadContractComplete": true,
+  "metadataSourceReview28": {
+    "reviewedAtUTC": "2026-12-17T13:11:16.146930+00:00",
+    "rowsResolved": 7,
+    "evidenceFile": "feed-metadata-source28.json",
+    "scope": "source/task metadata only; no jobs run; no new source values, payload edits, runtime changes or deployment"
+  },
+  "nativeRunFollowUp": {
+    "evidence": "native-run-contract28-evidence.json",
+    "newFirstWriteRows": 6,
+    "original739Retained": true
+  }
 }

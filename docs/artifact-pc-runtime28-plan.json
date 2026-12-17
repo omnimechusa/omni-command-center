@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "status": "reviewable distribution plan; NOT built, installed, or deployed",
+  "candidateBundleId": "2957255f560eb863a59086f0fbe2d32235e81e81c927218f5a239191630bdeec",
+  "sourceCommit": "main fills exact checkpoint commit before build",
+  "sourceFreezeFile": "hub/artifact-contracts28-freeze.json",
+  "sourceFreezeSHA256": "7ea125c55d0e4a1cb9728e544ac57a3acca7386c69867f2ea2a027d9eafc9977",
+  "nodeRuntime": {
+    "version": "v20.20.2",
+    "executableSHA256": "56c1520ee33b801e8bdb92fb321cf2e98529735b6d12bd4a2a6dec0ac0bab937",
+    "sourcePathKeptPrivate": true
+  },
+  "nodePackageLockSHA256": "fd870852a0e97fa34dbd75da337021083dd6c6354c530cdbedee6572d0c6a412",
+  "pythonRequirementsSHA256": "b3c354d797806ceda28d9353af5cb8f5d61f8eff4d2b164c7dc966e848b176da",
+  "pinnedArtifactDependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "acorn": "8.15.0",
+    "parse5": "7.3.0",
+    "postcss": "8.5.6",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "installRootPattern": "C:/OmniAgent/contract-runtime28/{candidateBundleId}/",
+  "layout": [
+    "node.exe",
+    "tools/pc28/feed_guard28.py",
+    "tools/pc28/artifact_guard28.mjs",
+    "tools/pc28/requirements-feed-guard28.txt",
+    "hub/src/contracts.js",
+    "hub/src/artifact-contracts.js",
+    "hub/src/text-contracts.js",
+    "hub/src/paths.js",
+    "hub/src/errors.js",
+    "hub/src/config.js",
+    "hub/schemas/**",
+    "hub/package.json",
+    "hub/package-lock.json",
+    "hub/node_modules/** (locked production dependencies)",
+    "python/** (dedicated qualified Python runtime and locked wheel closure)",
+    "runtime-manifest.json (all packaged paths, sizes, SHA256, source commit)"
+  ],
+  "buildRequirements": [
+    "Build from exact main checkpoint and verify every source-freeze hash",
+    "Use pinned Node20 and npm ci --omit=dev --ignore-scripts against that exact lock; preserve required package licenses",
+    "Resolve Python requirement wheel closure once, pin all wheel/version hashes, build isolated environment; do not rely on unversioned global site-packages",
+    "Produce archive and full per-file runtime manifest; verify archive digest and extracted tree before use",
+    "Use a new content-addressed directory per bundle; refuse hash changes, traversal, symlinks or overwrite of an existing bundle"
+  ],
+  "bridgeResolution": "Installed tools/pc28/artifact_guard28.mjs imports ../../hub/src relative to its own immutable bundle, not C:/AI/round28; schema paths come from the explicitly supplied installed manifest",
+  "perWriterOwner": "Jason / main",
+  "perWriterRequirements": [
+    "Inventory all outputs and branches for that one existing writer",
+    "Run only the approved isolated _test/dry-run path; no full live job for preflight",
+    "Check existing real baseline payloads plus legitimate next-write shapes against every applicable business/artifact contract",
+    "Refuse malformed writes before open/truncation, atomic replace and native copy; demonstrate last-good preservation and exact valid wire bytes",
+    "Only after review, select the bundle paths in that explicit job wrapper with OMNI_ARTIFACT_NODE pointing to bundled node.exe",
+    "Keep schedules/Interactive identity and ordinary jobs unchanged until main authorizes that one wrapper"
+  ],
+  "broadPCGuardDeployed": false,
+  "allCurrentWritersPreflighted": false,
+  "taskOrCredentialsChanges": false,
+  "businessJSONGuardUnchanged": true,
+  "fixtureGateEvidence": "docs/public-fixtures28-checkpoint.json"
+}

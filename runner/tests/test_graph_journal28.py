@@ -137,6 +137,18 @@ class GraphJournal(unittest.TestCase):
             self.assertFalse(denied['claimed'])
             self.assertEqual(len(self.remote.value['events']),1)
 
+    def test_delayed_auth_or_CAS_cannot_renew_using_old_invocation_time(self):
+        import pc_lease28 as pc
+        now=datetime.now(timezone.utc);day=now.astimezone(consumer28.PT).date().isoformat()
+        with patch.object(g,'store_for',side_effect=lambda path:self.store()):
+            claim=pc.claim_pc(g.TEST_LOGICAL,'reply-drafts','reply-drafts',day,'fixture-slow-network',slot='05:40',now=now)
+            puts=self.remote.puts
+            with patch.object(pc,'datetime',wraps=datetime) as clock:
+                clock.now.return_value=now+timedelta(seconds=301)
+                with self.assertRaises(ValueError):
+                    pc.renew_pc(g.TEST_LOGICAL,claim,1,'b'*64,'completed-source',300,claim['overallDeadline'])
+            self.assertEqual(self.remote.puts,puts)
+
     def test_publisher_authorizes_REMOTE_not_stale_local_journal(self):
         now=datetime(2026,12,17,14,tzinfo=timezone.utc)
         def transaction(path,mutate):return self.store().update(mutate)

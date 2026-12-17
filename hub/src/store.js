@@ -81,12 +81,27 @@ export class AzurePersistence {
 }
 export class FileStore {
  constructor({graph,persistence,staging=true}){this.graph=graph;this.persistence=persistence;this.staging=staging;}
- async read(path){if(this.staging){const value=await this.persistence.overlay(path);if(value){requireThat(!value.meta.folder,400,'not_file','Use list for a folder.');return value;}}return this.graph.read(path);}
+ async rawRead(path){if(this.staging){const value=await this.persistence.overlay(path);if(value){requireThat(!value.meta.folder,400,'not_file','Use list for a folder.');return value;}}return this.graph.read(path);}
+ async read(path){const result=await this.rawRead(path);return this.legacyPlanroomPolicy?this.legacyPlanroomPolicy.projectRead(path,result):result;}
  async json(path){const {bytes}=await this.read(path);try{return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));}catch{throw new HubError(503,'invalid_source','Source JSON has an invalid shape.',path);}}
  async meta(path){if(this.staging){const value=await this.persistence.overlay(path);if(value)return value.meta;}return this.graph.meta(path);}
  async list(path){let values=[];try{values=await this.graph.list(path);}catch(error){if(!(this.staging&&error.status===404))throw error;}
   if(this.staging)for(const value of await this.persistence.listOverlays(path)){values=values.filter(v=>v.path!==value.meta.path);values.push(value.meta);}return values;
  }
- async write(path,bytes,version,options={}){if(!options.folder&&!options.auditedRestore)validateWrite(path,bytes);return this.staging?this.persistence.putOverlay(path,bytes,version,options):options.folder?this.graph.folder(path):this.graph.put(path,bytes,version);}
+ async write(path,bytes,version,options={}){
+  if(!options.folder&&!options.auditedRestore)validateWrite(path,bytes);
+  if(!options.folder&&this.legacyPlanroomPolicy){
+   // The policy is a no-op outside the two exact carriers. A second read on those
+   // carriers pins the hidden fields to the same version already approved by Actions.
+   const {legacyPlanroomPath}=await import('./legacy-planroom-credentials28.js');
+   if(legacyPlanroomPath(path)){
+    let before;try{before=await this.rawRead(path);}catch(error){if(error.status!==404)throw error;before={bytes:Buffer.from('{"docs":{}}'),meta:{}};}
+    requireThat(!before.meta.eTag||version===before.meta.eTag,409,'version_conflict','The credential-bearing source changed; refresh before saving.');
+    bytes=await this.legacyPlanroomPolicy.prepareWrite(path,bytes,before,{restoreSourceFields:!this.staging});
+    if(!options.auditedRestore)validateWrite(path,bytes);
+   }
+  }
+  return this.staging?this.persistence.putOverlay(path,bytes,version,options):options.folder?this.graph.folder(path):this.graph.put(path,bytes,version);
+ }
  async resolveItem(id){if(this.staging&&/^hub-[a-f0-9]{64}$/.test(id)){const meta=await this.persistence.overlayItem(id);if(meta)return meta;throw new HubError(404,'not_found','The staging item is not present.');}return this.graph.resolveItem(id);}
 }

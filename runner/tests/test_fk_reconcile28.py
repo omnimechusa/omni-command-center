@@ -31,6 +31,7 @@ class RevisionPlanTests(unittest.TestCase):
                 if extractions[0]==1:return {'exitCode':1,'timedOut':True,'toolEvents':0},{}
                 return good,{'reviewedId':'s1#1','facts':[{'fact':'FAKE current workflow has 12 steps.','evidence':[{'firstLine':1,'lastLine':1}]}]}
             if Path(work).name=='revision-plan':return good,{'complete':True,'conflicts':[{'firstLine':2,'lastLine':2,'reason':'FAKE current source changes workflow','sourceIds':['S1']}]}
+            if 'manual-audit' in Path(work).parts:return good,{'complete':True,'reviewedFactIds':['F1'],'dispositions':[{'factId':'F1','status':'current_supported','candidateEvidence':[{'firstLine':2,'lastLine':2}],'sourceIds':['S1']}],'activeContradictions':[]}
             return good,{'complete':True,'reviewedSourceIds':['S1'],'files':[{'path':item['target'],'mode':'patch','content':'','sourceIds':['S1'],
                 'edits':[{'paragraphId':'P2','after':'FAKE current workflow has 12 steps.\n','sourceIds':['S1']}]}]}
         with tempfile.TemporaryDirectory() as temp,patch('model.invoke',side_effect=invoke):

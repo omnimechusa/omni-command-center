@@ -33,3 +33,28 @@ All paths below are local private evidence names under `C:/AI/round28/tools/pc28
 The latest full FK local suite passed 50 tests before the subsequent batched mail-audit change; its focused tests then passed. Six historical-source/version tests passed. These are local test results, not a claim that public CI replays actual PC evidence. Synthetic fixtures never constitute actual business-run proof.
 
 Certification still requires complete current-source coverage, every required unit accepted under the applicable repaired policy, independent historical technical parity, occurrence/admission checks, and concrete typed publication/readback proof. If qualification passes, request main's publication approval before publishing, per the latest user instruction.
+
+Latest transport-only amendment: both FK readers now use the deployed normal
+new-vault certificate helper inside captured SDK IPC, with no worktree auth
+helper dependency. An actual HTTP 200 source read returned all 40,657 bytes
+with the exact captured SHA256 while a child audit guard blocked worktree auth
+helper access. The inactive installed qualification bundle passed the same
+actual byte proof. No accepted model unit was rerun for this transport change.
+Seventy local FK tests passed; this is not a public CI or whole-routine claim.
+
+LOCAL proof/index paths are `C:/OmniAgent/local/fk-auth-transport-proof28.json`,
+`C:/OmniAgent/local/fk-auth-installed28.json`, and
+`C:/OmniAgent/local/fk-auth-transport-installed-proof28.json`. The live runner
+had neither FK reader file, so exact substitution there was refused before any
+mutation. Twelve qualification modules were installed inactive under
+`C:/OmniAgent/runner/qualification/fk28/src`; originals are backed up where
+present and new files explicitly have no prior backup. No scheduled routine
+binding, job enablement, task definition or external library write changed.
+
+Current distinctions: **technical transport PASS; whole technical coverage
+not yet qualified; full routine LIVE=false**. The user's 3c policy permits code
+publication only under CO. The exact FK routine outputs include external
+`Field Information/Field Knowledge` paths, so `externalPublicationRequired`
+remains blocked. A future technical coverage PASS may stage a CO candidate
+request; it cannot imply full routine activation or silently widen library
+writes. The existing Claude publisher may finish under its existing procedure.

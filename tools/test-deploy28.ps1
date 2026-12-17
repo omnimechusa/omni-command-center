@@ -33,11 +33,11 @@ if($env:R28_DEPLOY_METHOD -eq 'blob-mi'){
  if($env:R28_RUNTIME_MI_RESOURCE_ID -notmatch '^/subscriptions/[0-9a-f-]+/resourceGroups/[^/]+/providers/Microsoft.ManagedIdentity/userAssignedIdentities/[^/]+$'){throw 'Runtime UAMI resource ID required'}
  $assigned=az functionapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query identity.userAssignedIdentities -o json
  if($LASTEXITCODE){exit $LASTEXITCODE};$identities=$assigned|ConvertFrom-Json -AsHashtable
- if(!$identities.ContainsKey($env:R28_RUNTIME_MI_RESOURCE_ID)){throw 'Package-reading runtime MI is not assigned to staging'}
+ if(@($identities.Keys | Where-Object {[string]::Equals([string]$_,$env:R28_RUNTIME_MI_RESOURCE_ID,[StringComparison]::OrdinalIgnoreCase)}).Count -ne 1){throw 'Package-reading runtime MI is not assigned to staging'}
  if($env:DEPLOY_ENVIRONMENT -eq 'hub-production'){
   $productionAssigned=az functionapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --query identity.userAssignedIdentities -o json
   if($LASTEXITCODE){exit $LASTEXITCODE};$productionIdentities=$productionAssigned|ConvertFrom-Json -AsHashtable
-  if(!$productionIdentities.ContainsKey($env:R28_RUNTIME_MI_RESOURCE_ID)){throw 'Package-reading MI is not assigned to production before swap'}
+  if(@($productionIdentities.Keys | Where-Object {[string]::Equals([string]$_,$env:R28_RUNTIME_MI_RESOURCE_ID,[StringComparison]::OrdinalIgnoreCase)}).Count -ne 1){throw 'Package-reading MI is not assigned to production before swap'}
   $productionMI=az functionapp config appsettings list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --query "[?name=='WEBSITE_RUN_FROM_PACKAGE_BLOB_MI_RESOURCE_ID'].value | [0]" -o tsv
   if($LASTEXITCODE -or $productionMI -ne $env:R28_RUNTIME_MI_RESOURCE_ID){throw 'Production package-reading sticky MI differs; refuse swap'}
  }

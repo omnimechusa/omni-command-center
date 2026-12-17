@@ -1,4 +1,112 @@
-# Round 28 — Omni Hub, PC runner and FK push
+# Round 28 - current overnight disposition
+
+## TOM IN THE MORNING
+
+1. Install the NEW `Claude outputs/plugins/omni-mechanical-1.12.0.plugin` on tcm@ and engineering@: Claude Organization settings > Plugins & skills > Add > Upload a plugin. Open a fresh chat on each seat and confirm **72 skills including omni-dispatch**; the version number alone does not distinguish the older 71-skill package.
+2. On engineering@, open https://claude.ai/scheduled-task > `[eng] COO dispatch runner (claude-eng lane)` > Edit. Choose Sonnet and paste the exact engineering-runner paragraph from `Claude outputs/dispatch/README.md`. Keep the existing hourly 06:00-21:00 Pacific schedule. Save; do not create a second task.
+3. For the archives, confirm every Outlook Outbox is empty and nothing is sending; close BOTH Outlook clients normally. Pause and Quit OneDrive normally. Before reopening Outlook, Task Scheduler > Task Scheduler Library > `Omni Archive Relocation Addon4 Once` > Run. Check `C:/OmniAgent/local/mail-archive28/logon-attempt.json`: require `allArchivesComplete=true`, both matching pre/post SHA-256 receipts and `phase=complete`. If incomplete, retain everything. If complete, reopen Outlook, verify Archives in both profiles, then start/resume OneDrive.
+4. Renew only the expired engineering@ Claude session: sign into engineering@ in Claude, then run `powershell -NoProfile -File C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat engineering@omnimechusa.com -Replace`. Enter that seat's Organization UUID and existing sessionKey only in the script's private prompts. Never paste either into chat, a report or a ticket. Re-run Refresh chats and confirm the engineering source succeeds.
+5. Open https://github.com/omnimechusa/omni-command-center/pull/37, review the green checks and dispatcher report, then Merge pull request > Confirm merge.
+6. When available for final acceptance, use a real Lucas Microsoft sign-in and the installed iPhone app to exercise the staged build. The existing fixture/touch tests do not replace those sessions. Do not turn on the production Hub or merge #38 as fully qualified while the remaining gates below are open.
+
+## LIVE FOR 12/17 - actual status, not a scheduled-run claim
+
+| Job | Current disposition |
+|---|---|
+| Reply drafts | Qualified on all 94 records: zero wrong folders, zero double greetings; 1,692 actual browser Fill/IDK states pass. Task is armed 05:40/12:55/19:05 PT. **Actual 05:40 exited release-gated without a claim or model:** public Pages remains v61. It admits only v62 and the four exact reviewed renderer hashes. No task-enable click is needed after a qualified release. |
+| To Do judgment | Enabled 05:45 PT. **Actual morning run failed** a host check on an already-closed/no-action item. Twelve recorded decisions replay successfully after the narrow installed repair; zero actions, all 70 queue rows retained, no publisher WAL or production transaction. The actual occurrence remains failed -> Claude handoff, never PC DONE. Routine-history audit remains explicitly uncertified. |
+| Ideas judgment | Enabled 19:15 PT. Actual qualified publication: 39 Ideas, one existing From others item, five Suggested; 37 reviewed inputs cover all 23 original Claude-baseline inputs. Full historical archive remains incomplete; mail/Teams limitations are explicit. Its first scheduled live evening has not occurred. |
+| Lucas filing backstop | Enabled weekdays 19:10 PT; trusted actual filing/read-back and nine root/29 quarter folder comparisons passed. First scheduled live evening has not occurred. Existing filing task also has the approved 12:10/16:10 triggers. |
+| Field Knowledge delta | Held. The 103-unit technical candidate is being repaired using exact source/context bindings; whole-routine qualification and publication are not certified. External Field Information outputs also remain outside the PC runner's CO-only write boundary. No fake LIVE or three-day credit. |
+| Gate/code data writers | Actual gate/data artifacts published and exact Graph read-backs verified. Source staleness stays fail-open. All 29 Claude JOB LIST occurrences remain; no whole-job retirement without required match proof/three clean live days. |
+
+## Merge and production decision
+
+**round30-dispatch - READY TO MERGE: [PR #37](https://github.com/omnimechusa/omni-command-center/pull/37).** Seven actual end-to-end tests and 20 unit tests passed; existing Interactive two-minute dispatcher is enabled. Its exact PR head checks are green. No merge performed.
+
+**round28 - NOT READY: [draft PR #38](https://github.com/omnimechusa/omni-command-center/pull/38).** Remaining gates include complete real-producer validation, full FK qualification, API migration parity/cutover, final current-package staging acceptance, real Lucas and installed-iPhone acceptance. Production Hub and team flags remain **OFF**. The deployed PC coordination/control plane is separately qualified and live; it is not full Hub rollout.
+
+## Latest verified software and live evidence
+
+Checkpoint 2026-12-17 07:00 PT; later worker receipts supersede only the named scope when explicitly recorded.
+
+| Check | Actual result and limit |
+|---|---|
+| Windows `npm test` | PASS, full command exited 0. |
+| Runner unit suite | **451 PASS**, 78.546 seconds; synthetic/recorded-source tests, no real model calls from the suite. |
+| Hub Node20 suite | **202 PASS**, zero failures/skips. |
+| Strict contracts | **176 JSON feed contracts + 12 artifact contracts PASS**, 199 registered identifiers, zero missing/invalid/unverified/bypassed contracts. This is not a claim every live producer passed. |
+| Actual current/history schemas | Original 74 live feeds and 3,372 historical copies examined; one genuinely corrupt retained history copy is rejected. Actual candidate/preflight discrepancies and source metadata are tracked separately in the contract reports. |
+| Workflow helpers | **180 PASS**; actual hosted R28 and Board guard checks green at `ed95fe1`. New source follow-up checks/deployment remain pending. |
+| Route/screenshots | 294 owner/Lucas-fixture views and 162 source-clean real-TCM-Hub-JWT views; personal Graph/MSAL injected. Contact sheets viewed. Focused trusted-touch/Health/photo checks pass. No real Lucas/installed-iPhone claim. |
+| Preservation | All original 121 REQUIREMENTS-27 rows retained; separate per-row recheck in REQUIREMENTS-28-RECHECK.md. All 69 baseline JS files and 1,720 named bindings retained; three bindings added, zero removed. Routes 292 -> 294, no loss, owner Health only. |
+| Physical inventory | 103,793 homes resolved: 8,490 retained, 95,302 verified moved, one existing queue lifecycle destination, zero missing. |
+| Real staging writes | Actual TCM Microsoft JWT: settings save/reload/stale-ETag conflict/restore, Gensco 862434097 OK and exact undo; ten Lead Times actions and exact undo. All mutations in isolated staging overlay. |
+| API migrations | Two distinct real Service-index shadow publications match the active PC producer's 690 jobs/1,020 reports except truthful exporter timestamp. QBO real five-output shadow publication succeeds, but strict old-PC business parity still fails; no PC accounting task disabled. |
+| Public deployment | Preview workflow is being exercised against actual OIDC/ARM. Actual v62 preview deployed/read back at https://victorious-hill-0f13d711e-38.westus2.6.azurestaticapps.net. Exact identity binding, explicit staging isolation, case-normalized ARM IDs and actual-host validation repaired. The new quota/host helper passes real ARM metadata. Latest workflow source still needs its hosted run. No production deployment. |
+
+Management To Do/Uniforms source discovery: the existing Power Automate **CC List Bridge** (`4394958a-1a1a-4019-9bd4-128fc3085940`) is Started, runs every ten minutes 06:00-19:50 Pacific, and explicitly applies `_q`/`_new`, reads Joyce's list and writes all three CO mirrors. Actual 06:30/06:40/06:50 runs succeeded. No duplicate bridge, personal-site grant or Flow modification was needed. A new live Management action is not inferred from a quiet successful sync.
+
+Failure accounting was also repaired: the actual To Do failure used 12 calls / 290,448 reported tokens. One idempotent append-only correction retains the original failed row and counts its elapsed runtime once. No models or live job were repeated.
+
+## One line per overnight part / reopened item
+
+| Part or item | Disposition | Proof / remaining reason |
+|---|---|---|
+| RAW27 find/stop/move | FIXED | 92,660 files / 3,565,745,458 bytes moved locally, no deletion; texts output paths/shapes preserved and fresh actual run. RAW27-FIX.md contains cause, guard tests and sweep. |
+| Synced 72-hour size ledger | FIXED | Two PSTs plus RAW27 total 29,204,774,194 bytes = 27.20 GiB; this reconciles a plausible display, not a recovered historical queue snapshot. Additional staging/evidence moves retain hashes/receipts. |
+| Outlook archives | PARKED, real safety gate | Both attached to two Outlook profiles; Classic COM unavailable, so empty Outboxes/no-send unproved; holders remain. No hash/move success claimed. Approved once-only Interactive fallback registered. Read-only final revisit is separate. |
+| Runner reply repair | FIXED/RELEASE-GATED | Literal job-number witness for billing/vendor mail; low confidence blank, not guessed. Exact reviewed UI release gate prevents v61 recreating the bad guess. |
+| Runner Ideas coverage | FIXED to baseline, archive partial | Covers/beats all current Claude-baseline sources; fixed Notes dates. Missing Teams scope and partial older-mail/archive coverage explicitly retained. |
+| Runner To Do failure | FIXED forward, actual run remains FAILED | Already-closed review guard repaired and installed; actual twelve-decision replay passes, no writes or live repeat. |
+| Routine token/history | PARKED, engineering integration gap | A fire-only bearer cannot read history. Actual Engineering metadata read is partial; no complete TCM/paginated history provider is certified. No invented token-paste instruction or health pass. |
+| FK technical delta | REPAIR IN PROGRESS | Manual chunk completeness, no-change mail prior contexts, contradiction audit, exact completion bindings and historical parity remain separately enforced. |
+| FK project push / scanner / filing | FIXED | 67 project documents / 27 waiting documents verified; Olympus26136 Rev12. LDS26154 source-root/Controls Manuals miss fixed. Double-mail allegation resolved against actual message identity/flow behavior; no test email. |
+| COO dispatcher | FIXED | R30 report, seven real acceptance tests, Interactive catch-up task, two lanes plus untouched claude-eng lane; no mail sent. |
+| Plugin1.12 Add-on3 | FIXED, Tom installation pending | 72 frontmatters validate, original71 names retained, HARD LANES/menu safety/old-chat-first rollover, validated dispatch example, package uploaded/read back. Full changed-skill list remains below. |
+| Shared PC contracts | PREPARED, broad activation withheld | Immutable standalone Node/Python runtime and real writer preflight; actual candidate mismatches are repaired before any broad blocking deployment. RAW27 normal-volume warnings remain log-only. |
+| Cloud journal coordination | DEPLOYED | Graph ETag/CAS authoritative append/read-back; strict actual-owner metadata file RPC, signed receipts, bounded renewable progress leases, all PC/central seams. Native Cloud-owner E2E not fabricated. |
+| PC runtime limits | FIXED | Only ExecutionTimeLimit changed for five runner tasks: Reply2h3m, ToDo1h3m, Ideas4h3m, FK6h3m, Lucas18m. Triggers/actions/Interactive/catch-up/battery preserved; progress, idle and overall limits are independent. |
+| Full Hub | NOT READY/OFF | Real staging evidence above; remaining final gates are not waived. No source migrated off PC without the required actual matching production runs. |
+
+## R28 phase acceptance
+
+| Spec | Result | Evidence |
+|---|---|---|
+| 0 Inventory/setup/selected-site certificate/Teams | PASS setup; contract metadata qualification partial | INVENTORY-28.md, hub/FEEDS.md, docs/azure28-results.md. Existing resources reused; no duplicate platform. |
+| 1 Hub token/profile/guards/audit | PASS implementation and named staging tests; production held | hub/INTERFACE.md, Hub tests and actual staging receipts. Sites.Selected only; Key Vault nonexportable certificate, managed identity; exact site boundary verified. |
+| 2 Board v62 flag/scopes/rollback | PASS software; activation held | docs/frontend28-results.md, REQUIREMENTS-28-RECHECK.md. Existing routes/look/direct-file rollback retained; personal Graph stays browser-side. |
+| 3 API jobs/photos | PARTIAL, not cut over | docs/jobs28-results.md, docs/qbo-legacy28-integration-results.md, docs/pc28-photo-report-clue.md. Public projects/PO/opportunities actually answer200; do not label them categorically browser-only. Exact photo API identity/path parity not proven; old pull remains. |
+| 3b Code-only/jobs/gates | PARTIAL | docs/shift-code28-results.md. 17 artifacts/20 exact cloud read-backs; five data components match twice, whole-job published matches0. All29 job entries retained. |
+| 3c Codex runner | PARTIAL LIVE, exact status above | docs/runner28-results.md and runner/. No paid Claude API. Numeric model-price catalog unavailable; cheapest-plan-model not falsely certified. |
+| 3d FK push/Lucas | PASS named push/filing/scanner results; FK full delta held | docs/fk28-results.md, docs/fkdelta-addon4-results.md, source hashes below. |
+| 4 Judgment-only shifts | PARTIAL, no premature retirement | Existing Claude tasks unchanged; procedures only edited where authorized. Three clean live days not yet elapsed. |
+| 5 Contracts/CI/preview/rollback | Software PASS; actual preview repair ongoing | docs/ci28-results.md, docs/preview28-live-results.md. OIDC, no stored deployment secret; production Pages URL unchanged. Actual rollback swap not executed. |
+| 6 Health/retries/alerts | PASS named staging alert/health tests; own broker heartbeat now green | Actual69-source collector delivery plus actual independent broker self-delivery/read-back; writer LastGood and observer remain separate. No false success from task exit0. Staging alerts off after bounded proof. |
+| 7 Live/no-loss acceptance | PARTIAL | Actual owner staging writes, broad route fixtures and original requirements retained; real Lucas/iPhone and migration/live gates remain unverified. |
+
+Incremental Azure estimate: **$0-20/month**, not a spending cap; existing roughly $15/month platform reused. User-required Node20 is used, with lifecycle limitation documented. No new paid Claude API or optional model service enabled.
+
+## Task/procedure mirror changes and filing line
+
+The complete current source list is [FILES-CHANGED-28.md](FILES-CHANGED-28.md), with zero deleted paths; named-function evidence is [frontend preservation](docs/frontend28-preservation-receipt.json). Task/source read-backs are linked from the component reports. No Claude scheduled-task definition was edited. No PC API task was disabled prematurely. Named new/changed PC tasks: five `Omni Codex ...` adapters with Interactive/catch-up and bounded runtime; `Omni COO dispatch`; `Omni FK project push`; the existing Lucas filing task's additional two triggers/catch-up; and the approved once-only archive fallback. Existing Queue Watch hosts the broker without a task-definition change. Broader task snapshots remain evidence, not claimed task executions.
+
+MIRROR-LOG rows: RAW/local staging relocation and writer repoints; nine exact source/self-updater mirror repairs; five runner adapters and runtime/proof cutover; existing Queue Watch broker integration; existing gate/dayplan/data publisher/central procedure routing; FK push task/scanner and Lucas task additions; COO dispatcher; plugin1.12 72-skill upload; approved archive fallback. Detailed dates/paths/hashes are in the component reports and historical receipts below. No whole Claude job removed yet.
+
+TEAM-BOARD-CHANGES text for Claude to file:
+`2026-12-17 - Round28/v62: optional Hub transport/server guards and owner Health, gated PC Codex routines and source-contract checks; existing v61 tabs, pages, team locks and direct-file rollback retained. Production Hub OFF pending REPORT-28 gates. Dispatcher PR37 separately ready.`
+
+Rollback: set the affected profile's Hub flag off; use the workflow_dispatch previous immutable tag/package rollback only after its exact-head/isolation checks pass. No rollback or merge performed.
+
+## Earlier detailed receipts, verbatim project instructions and skill list
+
+The following is preserved history, including superseded test counts/statuses.
+The current disposition above takes precedence; historical LIVE labels never
+override an actually failed morning occurrence or the current production gate.
+
+<details><summary>Retained overnight detail and verbatim source material</summary>
+
+<!-- HISTORICAL-28-START --># Round 28 — Omni Hub, PC runner and FK push
 
 ## TOM IN THE MORNING
 
@@ -311,3 +419,6 @@ Draft PR #38 is the single Round28 PR. Initial commit cc74358 contains the immut
 
 
 Reply task arming is verified at `C:/OmniAgent/runner/task-plans/activation-reply-drafts-20261217-010344/activation.json`: Interactive, catch-up enabled, unchanged weekday05:40/12:55/19:05 triggers, next05:40. Only enabled state changed. The central eligibility check is also being amended so a closed release gate does not suppress the original05:30 Claude fallback. Until that gate test completes, no fallback-continuity PASS is claimed.
+<!-- HISTORICAL-28-END -->
+
+</details>
