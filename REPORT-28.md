@@ -7,7 +7,7 @@
 
 ## TEAM NOW - drafts only; do not send until the rollout announcement
 
-Production remains v61 for all six existing seats. Nobody has been flipped or marked as a successful v62 rollout. Tom's latest instruction replaces the real-person/physical-iPhone gate with operator-run real-data staging plus emulator checks; there is no Lucas sign-in request.
+Production remains v61 for all six existing seats. Nobody has been flipped or marked as a successful PRODUCTION v62 rollout. Staging flags are on only for acceptance. Tom's latest instruction replaces the real-person/physical-iPhone gate with operator-run real-data staging plus emulator checks; there is no Lucas sign-in request.
 
 | Existing seat | One-time step AFTER rollout | Short draft from Tom (Tom sends) | Current state |
 |---|---|---|---|

@@ -209,7 +209,7 @@ export class Actions {
   const contextual=async promise=>{try{return await promise;}catch(error){if(error instanceof HubError&&error.source==='hub')error.source=path;throw error;}};
   const reservation=await contextual(this.persistence.reserve(operationId,profile.email,digest));
   if(!reservation.fresh){if(reservation.status==='completed')return reservation.result;throw new HubError(409,'operation_pending','This operation is already recorded; refresh before retrying.');}
-  await contextual(this.persistence.audit(operationId,profile.email,{status:'prepared',path,when:this.now().toISOString(),who:profile.acceptancePrincipal||profile.email,actor:actor(profile),...(profile.acceptancePrincipal?{effectiveProfile:profile.email,acceptanceOnly:true}:{}),before,after,...(options.auditedRestore?{restoreOf:input.restoreOf,contractMode:'exact-audited-pretest-baseline'}:{})}));
+  await contextual(this.persistence.audit(operationId,profile.email,{status:'prepared',path,when:this.now().toISOString(),who:profile.acceptancePrincipal||profile.email,actor:actor(profile),...(options.rolloutReason?{rolloutReason:options.rolloutReason}:{}),...(profile.acceptancePrincipal?{effectiveProfile:profile.email,acceptanceOnly:true}:{}),before,after,...(options.auditedRestore?{restoreOf:input.restoreOf,contractMode:'exact-audited-pretest-baseline'}:{})}));
   try{
    const meta=await this.store.write(path,options.text?Buffer.from(after):Buffer.from(JSON.stringify(after)),version,options);const result={ok:true,path,id:meta.id,eTag:meta.eTag,operationId,staging:this.store.staging,...(options.folder?{name:path.split('/').at(-1),folder:{}}:{})};
    await this.persistence.audit(operationId,profile.email,{status:'completed',result});return result;
@@ -274,10 +274,16 @@ export class Actions {
   const next={...value,...(rule.kind==='exception-requests'?{requested_by:profile.email,requested_at:this.now().toISOString()}:{by:profile.email,actor:actor(profile),requestedAt:this.now().toISOString()})};
   return this.commit(profile,requestPath,snapshot.document,next,null,{...input,operationId:value.id});
  }
+ async profileRollout(profile,input){
+  requireThat(isOwner(profile),403,'forbidden','Only an owner can release existing boards.');
+  requireThat(object(input)&&Object.keys(input).every(k=>['email','hub','operationId'].includes(k))&&/^[a-z0-9][a-z0-9._+\-]{0,63}@omnimechusa\.com$/.test(input.email||'')&&['on','off'].includes(input.hub),400,'invalid_rollout','Name an existing company profile and its Hub flag only.');
+  const path=BOARDS+'/people/'+input.email+'.json',snapshot=await this.snapshot(path);requireThat(snapshot.version&&(!Object.hasOwn(snapshot.document,'email')||snapshot.document.email?.toLowerCase()===input.email),409,'rollout_profile_unavailable','An existing matching profile is required; no new board was created.');
+  return {...await this.commit(profile,path,snapshot.document,{...snapshot.document,hub:input.hub},snapshot.version,{operationId:input.operationId||randomUUID(),ifMatch:snapshot.version}),profile:input.email,hub:input.hub};
+ }
  async profileRollback(profile,input){
   requireThat(object(input)&&Object.keys(input).every(k=>['reason','operationId'].includes(k))&&['migration-unavailable','board-load-failed'].includes(input.reason),400,'invalid_rollback','Only your own profile can return to the previous transport.');
   const path=BOARDS+'/people/'+profile.email+'.json',snapshot=await this.snapshot(path);requireThat(snapshot.version&&(!Object.hasOwn(snapshot.document,'email')||snapshot.document.email?.toLowerCase()===profile.email),409,'rollback_profile_unavailable','Your existing profile must be readable before its transport flag can change.');
-  const next={...snapshot.document,hub:'off'};return {...await this.commit(profile,path,snapshot.document,next,snapshot.version,{operationId:input.operationId||randomUUID(),ifMatch:snapshot.version}),hub:'off',profile:profile.email};
+  const next={...snapshot.document,hub:'off'};return {...await this.commit(profile,path,snapshot.document,next,snapshot.version,{operationId:input.operationId||randomUUID(),ifMatch:snapshot.version},{rolloutReason:input.reason}),hub:'off',profile:profile.email,reason:input.reason};
  }
  async restore(profile,input){
   const teamAcceptance=this.store.staging===true&&['tcm@omnimechusa.com','engineering@omnimechusa.com'].includes(profile.acceptancePrincipal);

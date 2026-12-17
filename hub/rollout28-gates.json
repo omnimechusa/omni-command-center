@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "pr": 38,
+  "ready": false,
+  "humanTeamSignInGate": "replaced-by-operator-staging-Tom-2026-12-17-14:41",
+  "checks": [
+    {"id":"team-api","status":"PASS","proof":"C:/OmniAgent/local/addon5/team-api.json:85 checks across four stored team profiles"},
+    {"id":"team-routes-and-emulator","status":"PENDING","reason":"Complete repaired-source four-profile browser/WebKit sweeps"},
+    {"id":"first-login-and-profile-fallback","status":"PENDING","reason":"Source/unit repairs pass; final staged release/undo check pending"},
+    {"id":"production-hub-package","status":"PENDING","reason":"Production package deployment and read-back are not yet certified"},
+    {"id":"remaining-r28-source-and-publisher-gates","status":"PENDING","reason":"Producer contracts/publisher activation and API-job cutover holds remain; see REPORT-28"}
+  ]
+}
