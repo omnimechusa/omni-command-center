@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "AccountSubType": {
+            "type": "string"
+          },
+          "AccountType": {
+            "type": "string"
+          },
+          "Active": {
+            "type": "boolean"
+          },
+          "CurrencyRef": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "value"
+            ]
+          },
+          "CurrentBalance": {
+            "type": "number"
+          },
+          "Id": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "AccountSubType",
+          "AccountType"
+        ]
+      }
+    },
+    "asOf": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "accounts"
+  ]
+}

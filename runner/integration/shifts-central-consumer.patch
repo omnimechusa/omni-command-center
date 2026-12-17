@@ -1,0 +1,111 @@
+--- C:\OmniAgent\shifts\shifts.py
++++ C:\OmniAgent\shifts\shifts.py
+@@ -5,6 +5,10 @@
+ from datetime import datetime,timedelta
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
++# R28 PC OCCURRENCE CLAIM V1: shared implementation, no business/auth transport here.
++sys.path.insert(0,str(Path("C:/OmniAgent/runner/src")))
++from consumer28 import remaining_jobs, claim_occurrence, finish_occurrence, latest, occurrence, append_row, pending_handoffs, dispatch_state
++from storage import update as update_shared_journal
+ from runtime21 import AGENT,OUTPUT,AuthExpired,atomic,env,fail,lock,log,read,stamp
+ 
+ HOME=AGENT/'shifts'
+@@ -39,12 +43,10 @@
+  return {'date':reference.date().isoformat(),'checked_at':reference.isoformat(),'timezone':config['timezone'],'shifts':config['shifts'],'jobs':jobs,'jobListSource':config.get('jobListSource'),'jobListSHA256':config.get('jobListSHA256')}
+ 
+ def remaining(plan,journal,shift):
+- events=journal.get('days',{}).get(plan['date'],{}).get(shift,{})
+- return [job['job'] for job in plan['jobs'] if job['shift']==shift and job['has_work'] and not events.get('jobs',{}).get(job['job'])]
++ return remaining_jobs(plan,journal,shift)
+ 
+ def dispatch(plan,journal,shift,settings,retry=False,dry=False):
+- day=journal.setdefault('days',{}).setdefault(plan['date'],{})
+- state=day.setdefault(shift,{'attempts':0,'jobs':{}})
++ state=dispatch_state(journal,plan['date'],shift)
+  pending=remaining(plan,journal,shift)
+  if not pending:return 'skipped_empty',[]
+  reference=datetime.fromisoformat(plan['checked_at']).astimezone(PT)
+@@ -67,14 +69,14 @@
+  directory=AGENT/'gatedispatch';sys.path.insert(0,str(directory))
+  spec=importlib.util.spec_from_file_location('round20_fire_transport',directory/'dispatch.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+  module.fire(settings[shift.upper()+'_TRIGGER_ID'],
+-  f'{shift} shift {date}: process only these jobs in order: '+', '.join(pending)+'. Read gate/dayplan.json and shift-journal.json. Record each job independently; continue after a failure. Finish with an ended journal entry. Never redo completed, failed or already-started jobs.',
++  f'{shift} shift {date}: process only these jobs in order: '+', '.join(pending)+'. Read gate/dayplan.json and shift-journal.json. Record each job independently; continue after a failure. Finish with an ended journal entry. Use R28 latest-occurrence claims before each actual job; done or active-other-owner means skip, failed means one Claude handoff claim. Do not reserve jobs at shift-fire time. Recheck claim and message record CAS before every write.',
+   settings,date+':'+shift)
+ 
+ def run(args):
+  reference=datetime.fromisoformat(args.at) if args.at else datetime.now(PT)
+  if reference.tzinfo is None:raise ValueError('reference_time_requires_timezone')
+  reference=reference.astimezone(PT)
+- if args.at and not args.dry_run and args.action in ('dispatch','retry'):raise ValueError('dispatch_time_override_is_dry_run_only')
++ if args.at and not args.dry_run:raise ValueError('time_override_is_dry_run_only')
+  from shift_rules26 import parse as parse_job_list26
+  rules=OUTPUT/'gate/procedures/shift-rules.txt'
+  config=parse_job_list26(rules.read_text(encoding='utf-8-sig'),read(CONFIG))
+@@ -98,33 +100,49 @@
+   journal=read(journal_path) if journal_path.exists() else {'days':{}}
+   if args.action=='journal':
+    if args.phase is None or args.shift is None:raise ValueError('journal_requires_shift_and_phase')
+-   expected={j['job'] for j in plan['jobs'] if j['shift']==args.shift}
+-   if args.phase!='end' and args.job not in expected:raise ValueError('job_not_due_in_this_shift')
+-   state=journal.setdefault('days',{}).setdefault(plan['date'],{}).setdefault(args.shift,{'attempts':0,'jobs':{}})
+-   if args.phase=='end':state.update(status='ended',ended_at=stamp())
++   expected={j['job'] for j in plan['jobs'] if j['shift']==args.shift}|set(pending_handoffs(journal,reference))
++   recovery_completion=args.job and args.job.startswith('pc-handoff:') and args.phase in ('done','failed')
++   if args.phase!='end' and args.job not in expected and not recovery_completion:raise ValueError('job_not_due_in_this_shift')
++   if args.dry_run:
++    print('WOULD use R28 first-claim append-only journal; no claim fired');return 0
++   if args.phase=='end':
++    def ended(document):
++     dispatch_state(document,plan['date'],args.shift).update(status='ended',ended_at=stamp())
++     append_row(document,{'shift':args.shift,'status':'ended','at':stamp(),'date':plan['date'],'unstarted':remaining(plan,document,args.shift)})
++    update_shared_journal(journal_path,ended)
++   elif args.phase=='started':
++    claim=claim_occurrence(journal_path,args.job,plan['date'],'claude',shift=args.shift,now=reference,lease_seconds=900)
++    if not claim['claimed']:
++     print(json.dumps(claim));return 3
++    print(json.dumps(claim))
++    log(HOME,'journal '+args.job+' first claim '+claim['claimId'])
+    else:
+-    prior=state['jobs'].get(args.job,{})
+-    if prior.get('status') in ('done','failed'):raise ValueError('completed_or_failed_job_is_immutable')
+-    if args.phase in ('done','failed') and prior.get('status')!='started':raise ValueError('job_must_be_started_before_completion')
++    document=read(journal_path)
++    key=occurrence(args.job,plan['date'],shift=args.shift,at=reference)
++    previous=latest(document,key)
++    if not args.claim_id or not previous or previous.get('claimId')!=args.claim_id:raise ValueError('job_requires_returned_claim_id_before_completion')
+     reason=re.sub(r'(?i)(Bearer\s+\S+|sessionKey=\S+|sk-ant-\S+)','[redacted]',args.reason or '')
+-    state['jobs'][args.job]={**prior,'status':args.phase, 'at':stamp(),'reason':reason}
+-   state['unstarted']=remaining(plan,journal,args.shift)
+-   if args.dry_run:print('WOULD append journal '+json.dumps(state,indent=2))
+-   else:atomic(journal_path,journal);log(HOME,f'journal {args.shift} {args.job or "shift"} {args.phase}; {len(state["unstarted"])} unstarted')
++    finish_occurrence(journal_path,{'occurrence':key,'claimId':args.claim_id},'claude',args.phase,reason,reference)
+    return 0
+   if not args.shift:raise ValueError('dispatch_requires_shift')
+-  action,pending=dispatch(plan,journal,args.shift,env(HOME),args.action=='retry',args.dry_run)
+-  if args.dry_run:print(action+': '+', '.join(pending));return 0
++  if args.dry_run:
++   action,pending=dispatch(plan,journal,args.shift,env(HOME),args.action=='retry',True)
++   print(action+': '+', '.join(pending));return 0
++  def reserve(document):
++   return dispatch(plan,document,args.shift,env(HOME),args.action=='retry',False)
++  action,pending=update_shared_journal(journal_path,reserve)
+   atomic(out/'dayplan.json',plan)
+   if action=='fire_intent':
+-   atomic(journal_path,journal)
+    fire_existing(args.shift,pending,env(HOME),plan['date'])
+-   journal['days'][plan['date']][args.shift]['status']='fired';atomic(journal_path,journal)
++   def fired(document):
++    state=dispatch_state(document,plan['date'],args.shift)
++    if state.get('status')=='fire_intent':state['status']='fired'
++   update_shared_journal(journal_path,fired)
+   log(HOME,args.shift+' '+action+'; '+str(len(pending))+' unstarted jobs')
+   if args.action=='retry' and pending and action=='not_ended_no_refire':return 1
+   return 0
+ 
+ if __name__=='__main__':
+- p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['plan','dispatch','retry','journal']);p.add_argument('--dry-run',action='store_true');p.add_argument('--shift',choices=['morning','midday','evening']);p.add_argument('--job');p.add_argument('--phase',choices=['started','done','failed','end']);p.add_argument('--reason');p.add_argument('--at');p.add_argument('--gate-dir',type=Path);p.add_argument('--output-dir',type=Path);a=p.parse_args()
++ p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['plan','dispatch','retry','journal']);p.add_argument('--dry-run',action='store_true');p.add_argument('--shift',choices=['morning','midday','evening']);p.add_argument('--job');p.add_argument('--claim-id');p.add_argument('--phase',choices=['started','done','failed','end']);p.add_argument('--reason');p.add_argument('--at');p.add_argument('--gate-dir',type=Path);p.add_argument('--output-dir',type=Path);a=p.parse_args()
+  try:sys.exit(run(a))
+  except Exception as error:sys.exit(fail(HOME,error,a.dry_run))

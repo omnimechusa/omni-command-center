@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:omni-hub:jobs:qbo-live:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asOf",
+    "source",
+    "ar",
+    "ap",
+    "pnl",
+    "departmentMargins",
+    "cash",
+    "cashTotal",
+    "paymentsToDeposit",
+    "arControlAccounts",
+    "retainageAccounts"
+  ],
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "source": {
+      "const": "qbo-api"
+    },
+    "ar": {
+      "type": "object",
+      "required": [
+        "total",
+        "buckets",
+        "check",
+        "over60",
+        "customers",
+        "invoiceTotal",
+        "invoiceDetailTotal",
+        "unappliedPayments",
+        "unappliedCredits",
+        "unappliedTotal",
+        "invoiceCustomers",
+        "netBookTotal",
+        "retainage",
+        "report"
+      ]
+    },
+    "ap": {
+      "type": "object",
+      "required": [
+        "total",
+        "buckets",
+        "check",
+        "over30",
+        "vendors",
+        "report"
+      ]
+    },
+    "pnl": {
+      "type": "object",
+      "required": [
+        "mtd",
+        "ytd"
+      ]
+    },
+    "departmentMargins": {
+      "type": "object",
+      "required": [
+        "asOf",
+        "source",
+        "periods"
+      ]
+    },
+    "cash": {
+      "type": "array"
+    },
+    "cashTotal": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "paymentsToDeposit": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "arControlAccounts": {
+      "type": "array"
+    },
+    "retainageAccounts": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Current worker state
+
+- Ideas: actual cloud39/1/5,37 examined, archive complete=false. Normal controller bug repaired/installed/hash-bound; recorded-response actual-controller replay96.251s within240s budget/300s lease, done/exit0/no handoff. Scheduled live occurrence not yet observed. Proof: C:/OmniAgent/local/runner/_test/ideas28-controller-after-fix01/production-proof-readback.json.
+- Broker: MAIN verified TCM Entra ID3a25348c-cf47-46fe-ba1a-dd457e6b2c97 and Engineering70a2761a-6400-4df1-93bf-5ef5196b5e5c. Require equal createdBy.user.id/lastModifiedBy.user.id in the exact map; body identity is never trusted. Copy-ready map: C:/OmniAgent/local/runner/cloud-claims28-principals.verified.json. No broker config/activation/cloud requests applied by this worker. The broker factory transport module is currently missing; journal transport owner coordination continues.
+- UI: fresh390/1440 Email/Health passed; four Reply source files unchanged/frozen. Red diagnostic captured at both widths; cleanup allowed. Azure harness paused until MAIN warm. Exact eight-name migration patch locally qualified and handed to Jason; backend deployment/real Lucas acceptance pending.
+- Machine-readable state: C:/OmniAgent/local/frontend/current-state28.json. No operation in flight when written; no new AI, task, production profile or business write in this coordination step.

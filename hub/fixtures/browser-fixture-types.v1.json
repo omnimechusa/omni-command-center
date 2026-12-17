@@ -1,0 +1,22 @@
+{
+  "Open Construction Projects/Claude outputs/boards/cc/dispatch-state27.json": {
+    "canonicalContractPath": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+    "fixtureKind": "explicitly FAKE decision state using existing typed decision model",
+    "sourceReadOrExistenceClaim": false
+  },
+  "Open Construction Projects/Claude outputs/boards/cc/field-decisions27.json": {
+    "canonicalContractPath": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+    "fixtureKind": "explicitly FAKE decision state using existing typed decision model",
+    "sourceReadOrExistenceClaim": false
+  },
+  "Open Construction Projects/Claude outputs/boards/cc/callback-decisions27.json": {
+    "canonicalContractPath": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+    "fixtureKind": "explicitly FAKE decision state using existing typed decision model",
+    "sourceReadOrExistenceClaim": false
+  },
+  "Open Construction Projects/Claude outputs/boards/parking/from-others27.json": {
+    "canonicalContractPath": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+    "fixtureKind": "explicitly FAKE incoming request using existing typed Parking record model",
+    "sourceReadOrExistenceClaim": false
+  }
+}

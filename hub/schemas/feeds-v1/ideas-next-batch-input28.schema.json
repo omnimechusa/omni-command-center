@@ -1,0 +1,289 @@
+{
+  "type": "object",
+  "properties": {
+    "AIExaminedAdded": {
+      "const": 0
+    },
+    "audience": {
+      "const": "owner"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "canonicalRecords": {
+      "type": "integer"
+    },
+    "codeScopeScanComplete": {
+      "type": "boolean"
+    },
+    "deferred": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "recordId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "reason",
+          "recordId"
+        ]
+      }
+    },
+    "deferredCounts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      }
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "judgmentComplete": {
+      "const": false
+    },
+    "kind": {
+      "const": "ideas.next-batch-input"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "backupAsOf": {
+            "type": "string"
+          },
+          "content": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/definitions/contextValue"
+            }
+          },
+          "contextComplete": {
+            "const": true
+          },
+          "dateKind": {
+            "type": "string"
+          },
+          "inputScope": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "signalSearch": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "reason",
+              "signalSearch"
+            ]
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requiresChosenSourceArtifact": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "sourceCreatedAt": {
+            "type": "string"
+          },
+          "sourceDate": {
+            "type": "string"
+          },
+          "sourceDateKind": {
+            "type": "string"
+          },
+          "sourceDateNote": {
+            "type": "null"
+          },
+          "sourceHash": {
+            "type": "string"
+          },
+          "sourceLink": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?:https://.*)?$"
+              }
+            ]
+          },
+          "sourceModifiedAt": {
+            "type": "string"
+          },
+          "sourceOriginalDateUnavailable": {
+            "type": "boolean"
+          },
+          "transportHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "recordId",
+          "content",
+          "contextComplete",
+          "transportHash"
+        ]
+      }
+    },
+    "remainingEligible": {
+      "type": "integer"
+    },
+    "remainingOutsideBatch": {
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scopeCounts": {
+      "type": "object",
+      "properties": {
+        "context_only": {
+          "type": "integer"
+        },
+        "eligible": {
+          "type": "integer"
+        },
+        "excluded": {
+          "type": "integer"
+        },
+        "pending_eligible": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "context_only",
+        "eligible"
+      ]
+    },
+    "sourceGaps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "staged": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "complete"
+        ]
+      },
+      "propertyNames": {
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      }
+    },
+    "sourcePolicyVersion": {
+      "type": "string"
+    },
+    "transport": {
+      "type": "object",
+      "properties": {
+        "advance": {
+          "type": "string"
+        },
+        "fetchRawPaths": {
+          "type": "boolean"
+        },
+        "fullContext": {
+          "type": "string"
+        },
+        "missingSourceLink": {
+          "type": "string"
+        },
+        "rawIsLocal": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "advance",
+        "fetchRawPaths"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "kind",
+    "schemaVersion",
+    "AIExaminedAdded",
+    "judgmentComplete",
+    "audience",
+    "records"
+  ],
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "contextValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/contextValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/contextValue"
+          }
+        }
+      ]
+    }
+  }
+}

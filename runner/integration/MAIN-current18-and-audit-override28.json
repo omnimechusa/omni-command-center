@@ -1,0 +1,36 @@
+{
+  "atPT": "2026-12-16T21:44:00-08:00",
+  "reply": {
+    "taskMustRemainDisabled": true,
+    "mainQualityApproval": false,
+    "reviewMarkdown": "C:/OmniAgent/runner/_test/reply-corrected18-20261216-213805/quality-review-current18.private.md",
+    "reviewJSON": "C:/OmniAgent/runner/_test/reply-corrected18-20261216-213805/quality-review-current18.private.json",
+    "actualAppFillProof": "C:/OmniAgent/runner/_test/reply-corrected18-20261216-213805/actual-app-fill-idk.private.json",
+    "records": 18,
+    "recordConflicts": 0,
+    "originalFlyerVisuallyVerified": true,
+    "flyerConflict": "Flyer prints January 19 & 20, 2026; current thread December 2026. Candidate flags the discrepancy, does not invent 2027.",
+    "signatureExactApprovedCharacters": 5639,
+    "productionWrites": 0
+  },
+  "todo": {
+    "ownerModuleUnchanged": "runner/src/todo_pipeline.py",
+    "hostAdapter": "runner/src/todo_audit28.py",
+    "normalizer": "runner/src/pipelines.py",
+    "policy": "User 21:35 explicitly permits proven core with only trigger-history audit unresolved - needs token.",
+    "behavior": "Preserve raw pipeline receipt; mark complete=false and coreComplete=true only with no other blockers; add named unresolvedAudits and TOM IN MORNING to candidate assistant-log. Qualification admits this explicit exception, never marks the audit PASS. Live terminal journal carries the unresolved audit in sourceAudit.",
+    "tokenSettingNameOnly": "OMNI_CC_TCM_ROUTINE_TOKEN",
+    "tokenReadOrChanged": false,
+    "remaining": "Superseded: To Do core accepted and enabled; see final disposition.",
+    "credentialBoundary": "Approved existing auth restoration through Key Vault only; no new secret outside KV and no more token discovery."
+  },
+  "lucas": {
+    "enabled": true,
+    "nextScheduledPT": "2026-12-17T19:10:00-08:00",
+    "actualAcceptance": "C:/OmniAgent/runner/_test/20261216-210145-lucas-filing-backstop-7a689edb/receipt.json",
+    "acceptanceIsNotScheduledCutoverDay": true
+  },
+  "archivePause": "No Outlook mutations or Outlook UI. No normal PC job run by this correction pass.",
+  "historical": true,
+  "supersededBy": "part2-disposition28.json"
+}

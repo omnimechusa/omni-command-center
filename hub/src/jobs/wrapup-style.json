@@ -1,0 +1,97 @@
+{
+  "CHIPS": {
+    "new": [
+      "#39FF14",
+      "#000000"
+    ],
+    "cont": [
+      "#E3ECE6",
+      "#0B5D2E"
+    ],
+    "ret": [
+      "#E3ECE6",
+      "#0B5D2E"
+    ],
+    "visit": [
+      "#0B5D2E",
+      "#39FF14"
+    ],
+    "wait": [
+      "#FFF1C2",
+      "#5C4300"
+    ],
+    "hold": [
+      "#111111",
+      "#FFFFFF"
+    ],
+    "ok": [
+      "#0B5D2E",
+      "#FFFFFF"
+    ],
+    "need": [
+      "#B42318",
+      "#FFFFFF"
+    ],
+    "nopo": [
+      "#FFFFFF",
+      "#B42318"
+    ],
+    "ordered": [
+      "#E3ECE6",
+      "#0B5D2E"
+    ],
+    "none": [
+      "#E8E8E8",
+      "#444444"
+    ]
+  },
+  "TINTS": [
+    "#DCEBE0",
+    "#E4EEF5",
+    "#F3EBDD",
+    "#E8E2F0",
+    "#DDEFEF",
+    "#F1E3E3",
+    "#E9EEDC",
+    "#E6E6E6",
+    "#F5EAD9",
+    "#DDE7F3"
+  ],
+  "DAY": [
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI",
+    "SAT",
+    "SUN"
+  ],
+  "RUBRIC": [
+    [
+      "Everyone",
+      "Tasks on time",
+      "Every task you own that came due this score week. On time = marked Done by the due date, or flagged Delayed with a new date on or before the due date (button on each task, or an email that says it moved). A delay just moves the task to the week of its new date and it counts there. Missed = past due with no Done and no delay, a delay flagged after the due date, or a third delay on the same task."
+    ],
+    [
+      "Josh",
+      "Site confirmations",
+      "Every start and every return after 3+ days off needs a site-ready call. Counts as missed only on a real site problem (no access, GC prep not done, no power, lift or shutdown not set)."
+    ],
+    [
+      "Josh",
+      "Orders Friday, confirmed Monday",
+      "Every material the week needs has a real PO (not Draft) or an order email."
+    ],
+    [
+      "Josh",
+      "Visit notes",
+      "Every installer visit on the board has notes naming the work."
+    ],
+    [
+      "Tom, Lucas",
+      "Follow-up",
+      "Direct questions and OKs on construction jobs answered within 1 business day."
+    ]
+  ],
+  "RUBRIC_FOOT": "Josh is scored on 4 markers, Tom and Lucas on 2 for now. Each score is the plain average of real percentages (X of Y). Nothing owed that week = left out, never a zero. Score week = Wednesday 10:30 AM to Wednesday 10:30 AM. Weekly total plus a running total (average of every week scored). A 90+, B 80-89, C 70-79, D below 70."
+}

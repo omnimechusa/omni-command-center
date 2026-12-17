@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "stale": {
+      "type": "boolean"
+    },
+    "backedUp": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "needsTom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "stale",
+    "backedUp",
+    "needsTom",
+    "summary",
+    "complete",
+    "blockers"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 198,
+  "pattern": "^(?:\\uFEFF)?(?:period|\"period\"),(?:period_label|\"period_label\"),(?:period_start|\"period_start\"),(?:period_end|\"period_end\"),(?:project|\"project\"),(?:name|\"name\"),(?:department|\"department\"),(?:status|\"status\"),(?:budget_hours|\"budget_hours\"),(?:lifetime_hours|\"lifetime_hours\"),(?:field_hours|\"field_hours\"),(?:billed_hours|\"billed_hours\"),(?:billed_to_date|\"billed_to_date\"),(?:materials|\"materials\"),(?:closed|\"closed\"),(?:over_budget_hours|\"over_budget_hours\"),(?:pct_of_budget_used|\"pct_of_budget_used\")(?:,[^\\r\\n]+)?\\r?\\n[\\s\\S]+"
+}

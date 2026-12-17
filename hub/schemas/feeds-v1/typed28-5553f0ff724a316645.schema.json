@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "propertyNames": {
+    "type": "string",
+    "minLength": 1,
+    "not": {
+      "enum": [
+        "__proto__",
+        "prototype",
+        "constructor"
+      ]
+    }
+  }
+}

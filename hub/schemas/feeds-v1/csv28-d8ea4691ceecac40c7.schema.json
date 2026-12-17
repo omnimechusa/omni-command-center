@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 87,
+  "pattern": "^(?:\\uFEFF)?(?:kind|\"kind\"),(?:department|\"department\"),(?:part|\"part\"),(?:number|\"number\"),(?:name|\"name\"),(?:type|\"type\"),(?:status|\"status\"),(?:budget_hours|\"budget_hours\"),(?:worked_hours|\"worked_hours\"),(?:billed_to_date|\"billed_to_date\")(?:,[^\\r\\n]+)?\\r?\\n[\\s\\S]+"
+}

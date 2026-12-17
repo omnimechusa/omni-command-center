@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "_deleted"
+            ],
+            "properties": {
+              "_deleted": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "scheduledFor": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "jobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "departmentName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "visitNumber": {
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "elementCount",
+        "scriptCount",
+        "styleCount",
+        "handlerCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "html"
+        },
+        "mediaType": {
+          "const": "text/html"
+        },
+        "elementCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scriptCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "styleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "handlerCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "statementCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "javascript"
+        },
+        "mediaType": {
+          "const": "text/javascript"
+        },
+        "statementCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "ruleCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "css"
+        },
+        "mediaType": {
+          "const": "text/css"
+        },
+        "ruleCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "rootType",
+        "valueCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "json-export"
+        },
+        "mediaType": {
+          "const": "application/json"
+        },
+        "rootType": {
+          "enum": [
+            "object",
+            "array",
+            "null",
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "valueCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

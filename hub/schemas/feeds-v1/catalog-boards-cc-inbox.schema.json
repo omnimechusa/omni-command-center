@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "chat": {
+            "type": "string"
+          },
+          "claimRun": {
+            "type": "string"
+          },
+          "claimedAt": {
+            "type": "string"
+          },
+          "claimedBy": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "doneAt": {
+            "type": "string"
+          },
+          "finishedAt": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "instant": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "newChat": {
+            "type": "string"
+          },
+          "proj": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "reply": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "was": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "status"
+        ]
+      }
+    },
+    "seededFrom": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs",
+    "seededFrom"
+  ]
+}

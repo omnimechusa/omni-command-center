@@ -1,0 +1,68 @@
+{
+  "asOf": "2026-12-17T01:04:00-08:00",
+  "jobs": {
+    "lucas-filing-backstop": {
+      "enabled": true,
+      "nextScheduledPT": "2026-12-17T19:10:00-08:00",
+      "actualManualLiveReceipt": "C:\\OmniAgent\\runner\\_test\\20261216-210145-lucas-filing-backstop-7a689edb\\receipt.json"
+    },
+    "todo-done-check": {
+      "enabled": true,
+      "nextScheduledPT": "2026-12-17T05:45:00-08:00",
+      "model": "gpt-5.6-luna",
+      "coreQualified": true,
+      "fullProcedurePass": false,
+      "routineAudit": "unresolved - needs token",
+      "mainReviewReceipt": "C:\\OmniAgent\\runner\\proofs\\main-todo-core-review28.json",
+      "proof": "C:\\OmniAgent\\runner\\proofs\\todo-done-check.json",
+      "controllerReplay": "C:\\OmniAgent\\runner\\_test\\todo-controller-qualified-20261216-220128-9bd007\\controller-preflight.json",
+      "activation": "C:\\OmniAgent\\runner\\task-plans\\activation-todo-done-check-20261216-220209\\activation.json",
+      "scheduledRunOrThreeDaysClaimed": false,
+      "auditPresenceGuard": "Always unresolved until real checks implemented; explicit proof amendment preserves unchanged accepted core."
+    },
+    "reply-drafts": {
+      "job": "reply-drafts",
+      "qualityAcceptance": true,
+      "substanceMatch": true,
+      "failedQualityAttempts": 2,
+      "disposition": "ARMED / RELEASE-GATED; Enabled / Ready, NOT LIVE on v61; existing schedule auto proceeds once public >=62 and exact reviewed assets pass",
+      "remainingConcreteFailures": [],
+      "fixedReviewedItems": [
+        "four prior filing errors",
+        "whole-draft Fill/IDK and duplicate greeting",
+        "DLP actionable sanitization",
+        "original NEXIO flyer retrieved and date conflict flagged"
+      ],
+      "needsTom": true,
+      "at": "2026-12-17T09:04:00+00:00",
+      "enabled": true,
+      "model": "gpt-6-luna",
+      "productionUIAccepted": false,
+      "tomGate": "R28 v62 PR merge/deployment only; no Task enable click needed",
+      "qualificationReceipt": "C:/OmniAgent/runner/_test/reply94-addon4-20261217-005028/qualification-receipt.json",
+      "deploymentState": "ARMED_RELEASE_GATED",
+      "armedReadback": "C:\\OmniAgent\\runner\\snapshots\\reply-arm-20261217-010217\\armed-readback.json",
+      "activation": "C:/OmniAgent/runner/task-plans/activation-reply-drafts-20261217-010344/activation.json"
+    },
+    "ideas-judgment-r27": {
+      "enabled": false,
+      "disposition": "qualifying with specialized owner; no admission without record/source proof"
+    },
+    "field-knowledge-delta": {
+      "enabled": false,
+      "disposition": "qualifying with specialized owner; source/publication flags remain authoritative"
+    }
+  },
+  "mailMutations": 0,
+  "OutlookUIChanges": 0,
+  "PSTMoves": 0,
+  "extraModelCallsAfterMainAcceptance": 0,
+  "credentialsReadOrChanged": false,
+  "centralReadback": {
+    "lucas-filing": "certified_enabled",
+    "todo-done-check-judgment": "certified_enabled",
+    "reply-drafts": "disabled_or_unapproved_PC_job"
+  },
+  "todoTaskActionsTriggersPrincipalsUnchanged": true,
+  "productionJournalFabricatedEntries": 0
+}

@@ -1,0 +1,12 @@
+--- C:\OmniAgent\resume-round10-revf-0330.ps1
++++ C:\OmniAgent\resume-round10-revf-0330.ps1
+@@ -1,5 +1,8 @@
+ $ErrorActionPreference = 'Continue'
+-$log = 'C:\OmniAgent\resume-round10-revf-0330.log'
++# OMNI-NATIVE-IO-v1: fixed local log only; arbitrary resumed-agent writes are not globally guarded.
++. 'C:/OmniAgent/common/synced_io_native.ps1'
++$resumeIo28=New-SyncedNativeScope28 -Job 'resume-round10-native'
++$log = Test-SyncedNativeDestination28 $resumeIo28 'C:\OmniAgent\resume-round10-revf-0330.log'
+ $report = 'C:\Users\Tom Mitchell\Omni Mechanical Inc\OmniMech - Documents\Open Construction Projects\Claude outputs\leadtime-send\REPORT-revF.md'
+ $prState = (& gh pr view 11 --repo omnimechusa/omni-command-center --json state --jq .state 2>$null)
+ if ((Test-Path -LiteralPath $report) -and $prState -eq 'OPEN') {

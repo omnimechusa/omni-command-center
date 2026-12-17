@@ -9,6 +9,18 @@ from urllib.parse import quote
 try:from operating_sources27 import read,write
 except ModuleNotFoundError:from pc27.operating_sources27 import read,write
 
+def raw_folder(root):
+    normal=Path.home()/'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs'
+    return Path('C:/OmniAgent/local-data/raw27') if Path(root).resolve()==normal.resolve() else Path(root)/'.pc27/raw27'
+
+def resolve_raw(root, path):
+    prefix='boards/parking/raw27/'
+    text=str(path).replace('\\','/')
+    return raw_folder(root)/text[len(prefix):] if text.startswith(prefix) else Path(root)/path
+
+def manifest(root):
+    return read(raw_folder(root)/'index.json',{})
+
 def local_path(root):
     normal=Path.home()/'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs'
     folder=Path('C:/OmniAgent/parking27') if Path(root).resolve()==normal.resolve() else Path(root)/'.pc27'
@@ -18,13 +30,13 @@ def load(root):
     path=local_path(root)
     if path.exists():
         with gzip.open(path,'rt',encoding='utf-8') as stream:return json.load(stream)
-    index=read(Path(root)/'boards/parking/raw27/index.json',{})
+    index=manifest(root)
     if index.get('schemaVersion')!=2:return index
     items={}
     for source in index.get('indexes',[]):
         page=source['firstPage']
         while page:
-            data=read(Path(root)/page,None)
+            data=read(resolve_raw(root,page),None)
             if data is None:raise OSError('A staged source index is not readable; last-good review manifest retained')
             items.update(data['items']);page=data.get('next')
     return {**index,'items':items}
@@ -46,14 +58,14 @@ def source_link(original,batch,ident):
     return 'https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/'+quote(batch,safe='/')+'#'+ident
 
 def publish(root,result):
-    root=Path(root);folder=root/'boards/parking/raw27';items=result['items'];by_source={}
+    root=Path(root);folder=raw_folder(root);items=result['items'];by_source={}
     for ident,row in items.items():
         if not row.get('supersededAlias'):by_source.setdefault(row['source'],{})[ident]=row
     indexes=[]
     for source,rows in by_source.items():
         prefix='boards/parking/raw27/index-'+hashlib.sha256(source.encode()).hexdigest()[:12]+'-'
         entries=list(rows.items());chunks=[dict(entries[i:i+500]) for i in range(0,len(entries),500)]
-        for n,chunk in enumerate(chunks):write(root/(prefix+str(n)+'.json'),{'source':source,'items':chunk,'next':prefix+str(n+1)+'.json' if n+1<len(chunks) else None})
+        for n,chunk in enumerate(chunks):write(resolve_raw(root,prefix+str(n)+'.json'),{'source':source,'items':chunk,'next':prefix+str(n+1)+'.json' if n+1<len(chunks) else None})
         indexes.append({'source':source,'count':len(rows),'pages':len(chunks),'firstPage':prefix+'0.json'})
     receipt=read(root/'boards/parking/review27.json',{});examined=set(receipt.get('examinedIds',[]))
     pending=[(ident,row) for ident,row in items.items() if ident not in examined and not row.get('supersededAlias')]

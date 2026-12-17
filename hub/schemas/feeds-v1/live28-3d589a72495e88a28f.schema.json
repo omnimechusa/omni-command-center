@@ -1,0 +1,1387 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ap": {
+      "type": "object",
+      "properties": {
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        },
+        "check": {
+          "type": "boolean"
+        },
+        "over30": {
+          "type": "number"
+        },
+        "report": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "Column": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ColTitle": {
+                      "type": "string"
+                    },
+                    "ColType": {
+                      "type": "string"
+                    },
+                    "MetaData": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "propertyNames": {
+                          "type": "string",
+                          "minLength": 1,
+                          "not": {
+                            "enum": [
+                              "__proto__",
+                              "prototype",
+                              "constructor"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "ColTitle",
+                    "ColType"
+                  ]
+                }
+              },
+              "EndPeriod": {
+                "type": "string"
+              },
+              "Option": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "enum": [
+                        "__proto__",
+                        "prototype",
+                        "constructor"
+                      ]
+                    }
+                  }
+                }
+              },
+              "Row": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ColData": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "value"
+                        ]
+                      }
+                    },
+                    "Summary": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "not": {
+                          "enum": [
+                            "__proto__",
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      }
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "Time": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "vendors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "over30": {
+                "type": "number"
+              },
+              "total": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "total"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "total",
+        "buckets"
+      ]
+    },
+    "ar": {
+      "type": "object",
+      "properties": {
+        "agedGrandTotal": {
+          "type": "number"
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        },
+        "check": {
+          "type": "boolean"
+        },
+        "checkInvoiceBuckets": {
+          "type": "boolean"
+        },
+        "checkInvoiceDetail": {
+          "type": "boolean"
+        },
+        "checkNetBooks": {
+          "type": "boolean"
+        },
+        "customers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "over60": {
+                "type": "number"
+              },
+              "total": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "total"
+            ]
+          }
+        },
+        "invoiceCustomers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "credits": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "over60": {
+                "type": "number"
+              },
+              "total": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "total"
+            ]
+          }
+        },
+        "invoiceDetailTotal": {
+          "type": "number"
+        },
+        "invoiceTotal": {
+          "type": "number"
+        },
+        "netBookTotal": {
+          "type": "number"
+        },
+        "over60": {
+          "type": "number"
+        },
+        "report": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "Column": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ColTitle": {
+                      "type": "string"
+                    },
+                    "ColType": {
+                      "type": "string"
+                    },
+                    "MetaData": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "propertyNames": {
+                          "type": "string",
+                          "minLength": 1,
+                          "not": {
+                            "enum": [
+                              "__proto__",
+                              "prototype",
+                              "constructor"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "ColTitle",
+                    "ColType"
+                  ]
+                }
+              },
+              "EndPeriod": {
+                "type": "string"
+              },
+              "Option": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "enum": [
+                        "__proto__",
+                        "prototype",
+                        "constructor"
+                      ]
+                    }
+                  }
+                }
+              },
+              "Row": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ColData": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "value"
+                        ]
+                      }
+                    },
+                    "Header": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "not": {
+                          "enum": [
+                            "__proto__",
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      }
+                    },
+                    "Rows": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ColData": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": true,
+                                "required": [
+                                  "value"
+                                ]
+                              }
+                            },
+                            "Header": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": true,
+                                  "required": [
+                                    "value"
+                                  ]
+                                }
+                              },
+                              "propertyNames": {
+                                "type": "string",
+                                "minLength": 1,
+                                "not": {
+                                  "enum": [
+                                    "__proto__",
+                                    "prototype",
+                                    "constructor"
+                                  ]
+                                }
+                              }
+                            },
+                            "Rows": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ColData": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "additionalProperties": true,
+                                        "required": [
+                                          "value"
+                                        ]
+                                      }
+                                    },
+                                    "Header": {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": true,
+                                          "required": [
+                                            "value"
+                                          ]
+                                        }
+                                      },
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "not": {
+                                          "enum": [
+                                            "__proto__",
+                                            "prototype",
+                                            "constructor"
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "Rows": {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "ColData": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "id": {
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "additionalProperties": true,
+                                                "required": [
+                                                  "value"
+                                                ]
+                                              }
+                                            },
+                                            "type": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": true,
+                                          "required": [
+                                            "type",
+                                            "ColData"
+                                          ]
+                                        }
+                                      },
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "not": {
+                                          "enum": [
+                                            "__proto__",
+                                            "prototype",
+                                            "constructor"
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "Summary": {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": true,
+                                          "required": [
+                                            "value"
+                                          ]
+                                        }
+                                      },
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "not": {
+                                          "enum": [
+                                            "__proto__",
+                                            "prototype",
+                                            "constructor"
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "type": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": true,
+                                  "required": [
+                                    "type"
+                                  ]
+                                }
+                              },
+                              "propertyNames": {
+                                "type": "string",
+                                "minLength": 1,
+                                "not": {
+                                  "enum": [
+                                    "__proto__",
+                                    "prototype",
+                                    "constructor"
+                                  ]
+                                }
+                              }
+                            },
+                            "Summary": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": true,
+                                  "required": [
+                                    "value"
+                                  ]
+                                }
+                              },
+                              "propertyNames": {
+                                "type": "string",
+                                "minLength": 1,
+                                "not": {
+                                  "enum": [
+                                    "__proto__",
+                                    "prototype",
+                                    "constructor"
+                                  ]
+                                }
+                              }
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "type"
+                          ]
+                        }
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "not": {
+                          "enum": [
+                            "__proto__",
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      }
+                    },
+                    "Summary": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "not": {
+                          "enum": [
+                            "__proto__",
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      }
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "Time": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        },
+        "retainage": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "unappliedCredits": {
+          "type": "number"
+        },
+        "unappliedPayments": {
+          "type": "number"
+        },
+        "unappliedTotal": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "total",
+        "agedGrandTotal"
+      ]
+    },
+    "arControlAccounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "name",
+          "balance"
+        ]
+      }
+    },
+    "asOf": {
+      "type": "string"
+    },
+    "cash": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "name",
+          "balance"
+        ]
+      }
+    },
+    "cashTotal": {
+      "type": "number"
+    },
+    "departmentMargins": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "periods": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "accounting_method": {
+                "type": "string"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "departments": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "cogs": {
+                      "type": "number"
+                    },
+                    "income": {
+                      "type": "number"
+                    },
+                    "margin_dollars": {
+                      "type": "number"
+                    },
+                    "margin_pct": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "reason": {
+                      "type": "null"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "cogs",
+                    "income"
+                  ]
+                },
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "enum": [
+                      "__proto__",
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                }
+              },
+              "end": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "accounting_method",
+              "as_of"
+            ]
+          },
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "enum": [
+                "__proto__",
+                "prototype",
+                "constructor"
+              ]
+            }
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "periods"
+      ]
+    },
+    "paymentsToDeposit": {
+      "type": "number"
+    },
+    "pnl": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "Column": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ColTitle": {
+                    "type": "string"
+                  },
+                  "ColType": {
+                    "type": "string"
+                  },
+                  "MetaData": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1,
+                        "not": {
+                          "enum": [
+                            "__proto__",
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "ColTitle",
+                  "ColType"
+                ]
+              }
+            },
+            "EndPeriod": {
+              "type": "string"
+            },
+            "Option": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "enum": [
+                      "__proto__",
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                }
+              }
+            },
+            "ReportBasis": {
+              "type": "string"
+            },
+            "Row": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Header": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "value"
+                        ]
+                      }
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "enum": [
+                          "__proto__",
+                          "prototype",
+                          "constructor"
+                        ]
+                      }
+                    }
+                  },
+                  "Rows": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ColData": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": true,
+                              "required": [
+                                "value"
+                              ]
+                            }
+                          },
+                          "Header": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": true,
+                                "required": [
+                                  "value"
+                                ]
+                              }
+                            },
+                            "propertyNames": {
+                              "type": "string",
+                              "minLength": 1,
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            }
+                          },
+                          "Rows": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "ColData": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "additionalProperties": true,
+                                      "required": [
+                                        "value"
+                                      ]
+                                    }
+                                  },
+                                  "Header": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "additionalProperties": true,
+                                        "required": [
+                                          "value"
+                                        ]
+                                      }
+                                    },
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "not": {
+                                        "enum": [
+                                          "__proto__",
+                                          "prototype",
+                                          "constructor"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "Rows": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "ColData": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string"
+                                                },
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "additionalProperties": true,
+                                              "required": [
+                                                "value"
+                                              ]
+                                            }
+                                          },
+                                          "type": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "additionalProperties": true,
+                                        "required": [
+                                          "type",
+                                          "ColData"
+                                        ]
+                                      }
+                                    },
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "not": {
+                                        "enum": [
+                                          "__proto__",
+                                          "prototype",
+                                          "constructor"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "Summary": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "additionalProperties": true,
+                                        "required": [
+                                          "value"
+                                        ]
+                                      }
+                                    },
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "not": {
+                                        "enum": [
+                                          "__proto__",
+                                          "prototype",
+                                          "constructor"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "type": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": true,
+                                "required": [
+                                  "type"
+                                ]
+                              }
+                            },
+                            "propertyNames": {
+                              "type": "string",
+                              "minLength": 1,
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            }
+                          },
+                          "Summary": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": true,
+                                "required": [
+                                  "value"
+                                ]
+                              }
+                            },
+                            "propertyNames": {
+                              "type": "string",
+                              "minLength": 1,
+                              "not": {
+                                "enum": [
+                                  "__proto__",
+                                  "prototype",
+                                  "constructor"
+                                ]
+                              }
+                            }
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "type"
+                        ]
+                      }
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "enum": [
+                          "__proto__",
+                          "prototype",
+                          "constructor"
+                        ]
+                      }
+                    }
+                  },
+                  "Summary": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "value"
+                        ]
+                      }
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "not": {
+                        "enum": [
+                          "__proto__",
+                          "prototype",
+                          "constructor"
+                        ]
+                      }
+                    }
+                  },
+                  "group": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "type",
+                  "Summary"
+                ]
+              }
+            },
+            "StartPeriod": {
+              "type": "string"
+            },
+            "Time": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "__proto__",
+              "prototype",
+              "constructor"
+            ]
+          }
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      }
+    },
+    "retainageAccounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "name",
+          "balance"
+        ]
+      }
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "ap",
+    "ar"
+  ]
+}

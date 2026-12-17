@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "mailbox": {
+      "type": "string"
+    },
+    "messageCount": {
+      "type": "integer"
+    },
+    "needsClassificationOrDraft": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "internetMessageId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "received": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "conversationId",
+          "internetMessageId"
+        ]
+      }
+    },
+    "threadCount": {
+      "type": "integer"
+    },
+    "writer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "complete",
+    "mailbox"
+  ]
+}

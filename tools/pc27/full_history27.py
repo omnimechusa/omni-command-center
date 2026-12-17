@@ -4,15 +4,22 @@ from datetime import datetime,timezone
 import json,time,hashlib
 try:from operating_sources27 import read,write
 except ModuleNotFoundError:from pc27.operating_sources27 import read,write
+try:from local_sources27 import chat_folder,read_path as local_source_read
+except ModuleNotFoundError:from pc27.local_sources27 import chat_folder,read_path as local_source_read
+try:from local_sources27 import archive_writer
+except ModuleNotFoundError:from pc27.local_sources27 import archive_writer
+
+def local_folder(root):return chat_folder(root)
 
 def credential(email):
     import win32cred
     raw=win32cred.CredRead('Omni/Claude/'+email,win32cred.CRED_TYPE_GENERIC)['CredentialBlob']
     return json.loads(raw.decode('utf-8') if isinstance(raw,bytes) else raw)
 
+@archive_writer
 def run(root):
     import requests
-    root=Path(root);folder=root/'boards/cc/chat-history27';previous=read(folder/'index.json',{'chats':{}});chats=previous.get('chats',{});states={};documents=previous.get('documents',{})
+    root=Path(root);folder=local_folder(root);previous=read(local_source_read(root,'boards/cc/chat-history27/index.json'),{'chats':{}});chats=previous.get('chats',{});states={};documents=previous.get('documents',{})
     for email in ['tcm@omnimechusa.com','engineering@omnimechusa.com']:
         state={'checkedAt':datetime.now(timezone.utc).isoformat(),'complete':False,'read':0,'cached':0};states[email]=state
         try:
@@ -30,7 +37,7 @@ def run(root):
                 state['listed']=len(listing)
                 for chat in listing:
                     ident=chat['uuid'];key=hashlib.sha256((email+'|'+ident).encode()).hexdigest();old=chats.get(key,{})
-                    if old.get('updatedAt')==chat.get('updated_at') and (folder/(key+'.json')).exists():state['cached']+=1;continue
+                    if old.get('updatedAt')==chat.get('updated_at') and local_source_read(root,'boards/cc/chat-history27/'+key+'.json').is_file():state['cached']+=1;continue
                     detail=get('/chat_conversations/'+ident+'?tree=True&rendering_mode=messages')
                     if not isinstance(detail.get('chat_messages',detail.get('messages')),list):raise RuntimeError('Full conversation messages unavailable')
                     write(folder/(key+'.json'),{'seat':email,'sourceLink':'https://claude.ai/chat/'+ident,'updatedAt':chat.get('updated_at'),'title':chat.get('name'),'payload':detail})

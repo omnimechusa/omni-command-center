@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-17T05:40:30.911680+00:00",
+  "installed": true,
+  "cloudReadbackVerified": true,
+  "centralPreludeMarker": "R28 NATIVE TRIGGER HISTORY SOURCE PRELUDE V1",
+  "rulesSHA256": "1d4fd970ab1ac73930c58421cdf80cb3c3b706301dadfd0e77807bd6e825abb5",
+  "backup": {
+    "path": "C:\\OmniAgent\\round28-backups\\trigger-prelude28-20261217T053849134298Z\\shift-rules.txt",
+    "sha256": "8e87bcfee5e8000d590a08f0716987a7e9f30402354e74035d37cd39ee1ded56"
+  },
+  "MIRRORLOGRow": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\claude\\MIRROR-LOG-row-R28-TRIGGER-HISTORY.md",
+  "mirrorSHA256": "d21cb62825030d3d148630cb411f7f83b60fb08ed1296ef7f0f732c87854a66a",
+  "rosterEntries": 29,
+  "allOtherRulesAndJOBLISTUnchanged": true,
+  "individualProceduresChanged": false,
+  "tasksChanged": false,
+  "credentialChanges": false,
+  "nativeAPIReadPerformedByThisWorker": false,
+  "triggerFeedWrittenByThisWorker": false,
+  "firstActualNativeWrite": "PENDING 2026-12-17 05:30 PT (13:30 UTC)",
+  "parserOwner": "main trigger_audit28",
+  "freshnessSeconds": 1800,
+  "schemaVersion": 1,
+  "requiredTaskFields": [
+    "id",
+    "name",
+    "enabled",
+    "last_run.status",
+    "last_run.fired_at",
+    "last_run.finished_at",
+    "last_run.failure_reason"
+  ],
+  "rootFields": [
+    "schemaVersion",
+    "generatedAt",
+    "complete",
+    "tasks",
+    "observations"
+  ],
+  "observations": {
+    "shape": "id, observedAt, last_run only",
+    "maxPerTask": 7,
+    "maxTotal": 256,
+    "maxDays": 14,
+    "timestamps": "preserve actual existing timestamps; never invent"
+  },
+  "completion": "complete=true only if all enabled-task pages succeeded; partial/failure complete=false; unknown fields null; no config/prompts/secrets",
+  "tests": "3 preservation/contract checks PASS; cloud GET hashes PASS; no native collection proof yet"
+}

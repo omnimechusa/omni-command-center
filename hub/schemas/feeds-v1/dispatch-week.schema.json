@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "required": [
+    "week_start",
+    "week_end",
+    "visits"
+  ],
+  "properties": {
+    "week_start": {
+      "type": "string"
+    },
+    "week_end": {
+      "type": "string"
+    },
+    "visits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "department",
+          "scheduled_local",
+          "people",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string"
+          },
+          "scheduled_local": {
+            "type": "string"
+          },
+          "scheduled_end_local": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

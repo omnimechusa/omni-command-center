@@ -1,0 +1,31 @@
+--- C:\AI\round28\runner\src\sources.py
++++ C:\AI\round28\runner\src\sources.py
+@@ -39,6 +39,8 @@
+     return result.stdout
+ 
+ 
++from local_source_bridge27 import private_source,source_read_path
++
+ class Sources:
+     def __init__(self, root, workspace, selected_get=None, graph_get=None,raw_resolver=resolve_local_raw):
+         self.root = Path(root).resolve()
+@@ -51,16 +53,16 @@
+ 
+     def resolve(self,relative):
+         validated=inside(self.root,relative)
+-        return self.raw_resolver(self.root,relative) if relative.startswith('boards/parking/raw27/') else validated
++        return self.raw_resolver(self.root,relative) if relative.startswith('boards/parking/raw27/') else source_read_path(self.root,relative)
+ 
+     def read(self, relative, required=True):
+         if relative in self.cache:
+             return self.cache[relative]
+-        is_raw=relative.startswith('boards/parking/raw27/')
++        is_raw=relative.startswith('boards/parking/raw27/') or private_source(relative)
+         target = self.resolve(relative)
+         try:
+             raw = bounded_bytes(target)
+-            origin = 'local-raw27-resolver' if is_raw else 'synced'
++            origin = ('legacy-private-readonly' if target.resolve()==(self.root/relative).resolve() else 'local-private-source-resolver') if private_source(relative) else 'local-raw27-resolver' if is_raw else 'synced'
+         except (OSError, subprocess.TimeoutExpired):
+             if self.selected_get and not is_raw:
+                 try:

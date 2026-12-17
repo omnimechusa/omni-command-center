@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "idea",
+              "request",
+              "ignore",
+              "blocked"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "business",
+              "personal"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "sourcesReviewed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "recordId",
+          "classification",
+          "kind",
+          "title",
+          "text",
+          "reason",
+          "sourcesReviewed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "records",
+    "complete",
+    "blockers"
+  ],
+  "additionalProperties": false
+}

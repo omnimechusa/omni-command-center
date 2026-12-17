@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "feeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "cadence": {
+            "type": "string"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "writer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "path",
+          "cadence"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "feeds"
+  ]
+}

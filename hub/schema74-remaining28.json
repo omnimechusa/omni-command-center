@@ -1,0 +1,1512 @@
+{
+  "version": 1,
+  "payloadManifestComplete": true,
+  "pendingArtifactFormats": 0,
+  "pendingNamespaces": [],
+  "businessPayloadContracts": 167,
+  "artifactContracts": 10,
+  "old404RowsUnclassified": 0,
+  "sourceExpressionsRetained": 739,
+  "sourceExpressionsUnclassified": 0,
+  "catalogMetadataPending": {
+    "writer verification": 18,
+    "cadence": 43
+  },
+  "catalogMetadataPendingRows": [
+    {
+      "id": "catalog-assistant-mail-folders-2",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "app2.js",
+            "function": "loadFolders",
+            "lines": [
+              235,
+              236,
+              237,
+              239,
+              240
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "actual-flow-recurrence",
+        "intervalSeconds": null,
+        "flows": [
+          {
+            "name": "Assistant - Mail folder list (daily)",
+            "state": "Started",
+            "triggers": [
+              {
+                "name": "Recurrence",
+                "type": "Recurrence",
+                "recurrence": {
+                  "interval": 1,
+                  "frequency": "Day"
+                }
+              }
+            ],
+            "identitySHA256": "fdc6dd9aff6d55e710bfced4da349a499f30fc06dbb5f63e2a89bb1cbe1761d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-assistant-mail-folders-3",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "app2.js",
+            "function": "loadFolders",
+            "lines": [
+              235,
+              236,
+              237,
+              239,
+              240
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "actual-flow-recurrence",
+        "intervalSeconds": null,
+        "flows": [
+          {
+            "name": "Assistant - Mail folder list (daily)",
+            "state": "Started",
+            "triggers": [
+              {
+                "name": "Recurrence",
+                "type": "Recurrence",
+                "recurrence": {
+                  "interval": 1,
+                  "frequency": "Day"
+                }
+              }
+            ],
+            "identitySHA256": "fdc6dd9aff6d55e710bfced4da349a499f30fc06dbb5f63e2a89bb1cbe1761d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-assistant-mail-folders-4",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "app2.js",
+            "function": "loadFolders",
+            "lines": [
+              235,
+              236,
+              237,
+              239,
+              240
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "actual-flow-recurrence",
+        "intervalSeconds": null,
+        "flows": [
+          {
+            "name": "Assistant - Mail folder list (daily)",
+            "state": "Started",
+            "triggers": [
+              {
+                "name": "Recurrence",
+                "type": "Recurrence",
+                "recurrence": {
+                  "interval": 1,
+                  "frequency": "Day"
+                }
+              }
+            ],
+            "identitySHA256": "fdc6dd9aff6d55e710bfced4da349a499f30fc06dbb5f63e2a89bb1cbe1761d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-assistant-mail-folders-5",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "app2.js",
+            "function": "loadFolders",
+            "lines": [
+              235,
+              236,
+              237,
+              239,
+              240
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "actual-flow-recurrence",
+        "intervalSeconds": null,
+        "flows": [
+          {
+            "name": "Assistant - Mail folder list (daily)",
+            "state": "Started",
+            "triggers": [
+              {
+                "name": "Recurrence",
+                "type": "Recurrence",
+                "recurrence": {
+                  "interval": 1,
+                  "frequency": "Day"
+                }
+              }
+            ],
+            "identitySHA256": "fdc6dd9aff6d55e710bfced4da349a499f30fc06dbb5f63e2a89bb1cbe1761d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-assistant-mail-folders",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "app2.js",
+            "function": "loadFolders",
+            "lines": [
+              235,
+              236,
+              237,
+              239,
+              240
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "actual-flow-recurrence",
+        "intervalSeconds": null,
+        "flows": [
+          {
+            "name": "Assistant - Mail folder list (daily)",
+            "state": "Started",
+            "triggers": [
+              {
+                "name": "Recurrence",
+                "type": "Recurrence",
+                "recurrence": {
+                  "interval": 1,
+                  "frequency": "Day"
+                }
+              }
+            ],
+            "identitySHA256": "fdc6dd9aff6d55e710bfced4da349a499f30fc06dbb5f63e2a89bb1cbe1761d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-assistant-notes-new27",
+      "path": "Open Construction Projects/Claude outputs/assistant/notes-new27.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-assistant-texts-all27",
+      "path": "Open Construction Projects/Claude outputs/assistant/texts-all27.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-assistant-texts-new",
+      "path": "Open Construction Projects/Claude outputs/assistant/texts-new.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_pc24.py",
+            "line": 60,
+            "function": "test_self_texts_and_tagged_tasks_only",
+            "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-cc-chat-history27-index",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-history27/index.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-cc-chatnames",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-cc-code-addons-tools",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/code/addons/tools.txt",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-cc-fieldreports-media",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/fieldreports-media.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/fieldreports_media.py",
+            "line": 148,
+            "function": "main",
+            "sourceSHA256": "7320925432e85055d28b9d650fe463a5d3b9ef941efa40ce6d45b3e4f133ebf5",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-cc-flow-failures",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/flow-failures.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-cc-mailstats",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/pc26/mailstats26.py",
+            "line": 26,
+            "function": "run",
+            "sourceSHA256": "152cc4847350ad5d088a49fe4eb249dcb6aa98293969cd57e1df866345c1e815",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_mailstats26.py",
+            "line": 12,
+            "function": "test_only_gets_current_and_missing_days_and_preserves_other_records",
+            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_mailstats26.py",
+            "line": 16,
+            "function": "test_invalid_count_does_not_replace_last_good_file",
+            "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/mailstats26.py",
+            "line": 26,
+            "function": "run",
+            "sourceSHA256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-cc-reply-classifier-proof26",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/reply-classifier-proof26.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/pc26/replay_email26.py",
+            "line": 29,
+            "function": "replay",
+            "sourceSHA256": "95bb4e8476ce7e07e2a6ae4a001576dbced804ee19df4aafc415e1ec67e3ad4b",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/replay_email26.py",
+            "line": 29,
+            "function": "replay",
+            "sourceSHA256": "6b34d66506e293585c805f564b71c69e9d7ae5531feeee8556e88cfd1fa5456f",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-cc-replymeta",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replymeta.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_email_classifier26.py",
+            "line": 56,
+            "function": "test_human_update_during_reads_wins_and_queue_is_newest_only",
+            "sourceSHA256": "af6cf92044a67ed3b2ed71a547ffabfcf3163b089293dcb4972b8453a3278fec",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "reply-queue",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_apply_reply_suggestions26.py",
+            "line": 15,
+            "function": "test_readback_protects_existing_reply_and_marks_only_reviewed_packet",
+            "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_email_classifier26.py",
+            "line": 58,
+            "function": "concurrent",
+            "sourceSHA256": "af6cf92044a67ed3b2ed71a547ffabfcf3163b089293dcb4972b8453a3278fec",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_reply_input26.py",
+            "line": 8,
+            "function": "test_newest_inbox_message_is_reconciled_without_scan_cap",
+            "sourceSHA256": "9a8f3498c82c03e9631345f8bdbdefe5c04efb448485b45895a2cf0625ce4480",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-cc-work",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/chatlist.py",
+            "line": 91,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/chatlist.py",
+            "line": 95,
+            "function": "run",
+            "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-construction-todo-state",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "pending": [
+        "writer verification"
+      ],
+      "writerEvidence": {
+        "status": "contract-requirements evidence; exact producer linkage separately stated",
+        "evidence": [
+          {
+            "source": "ops24.js",
+            "function": "save"
+          },
+          {
+            "source": "lib/ops-todo24.js",
+            "functions": [
+              "change",
+              "valid"
+            ]
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "on authenticated user edit/request",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-content-findings",
+      "path": "Open Construction Projects/Claude outputs/boards/content/findings.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-content-ideas",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-content-photofiles",
+      "path": "Open Construction Projects/Claude outputs/boards/content/photofiles.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-content-phototrace",
+      "path": "Open Construction Projects/Claude outputs/boards/content/phototrace.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/pc26/photo_trace26.py",
+            "line": 21,
+            "function": "run",
+            "sourceSHA256": "cd1fdd65dc6d9cc99a36630176cbb0ebe31983bf9c63778a5cc6c2d12205c5b5",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 10,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "installed/photo_trace26.py",
+            "line": 21,
+            "function": "run",
+            "sourceSHA256": "cd1fdd65dc6d9cc99a36630176cbb0ebe31983bf9c63778a5cc6c2d12205c5b5",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-content-posts",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-content-questions",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-content-replies",
+      "path": "Open Construction Projects/Claude outputs/boards/content/replies.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_photo_trace26.py",
+            "line": 11,
+            "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+            "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-finance-department-margins",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/department-margins.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-finance-qbo-feed",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/feed.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "PC finance/report ingestion; daily 5 AM QuickBooks report emails",
+            "source": "lib/feeds22.js:44"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "feed-schedules",
+      "path": "Open Construction Projects/Claude outputs/boards/infrastructure/feed-schedules.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "unpublished optional observer; actual cadence unavailable",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-infrastructure-feeds23",
+      "path": "Open Construction Projects/Claude outputs/boards/infrastructure/feeds23.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-jobsite-agent",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/agent.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/jobsite_agent.py",
+            "line": 329,
+            "function": "main",
+            "sourceSHA256": "32674056d57cc61186566760bd8de47bd5851287eef40cf395e90f4ec637a7d3",
+            "tasks": [
+              "Omni Jobsite Agent"
+            ],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-jobsite-needs",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/needs.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "installed/jobsite_agent.py",
+            "line": 322,
+            "function": "main",
+            "sourceSHA256": "32674056d57cc61186566760bd8de47bd5851287eef40cf395e90f4ec637a7d3",
+            "tasks": [
+              "Omni Jobsite Agent"
+            ],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-jobsite-pages",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/pages.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-marketing-ref",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/ref.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Marketing / Evening shift, live Evening shift; PC content push/watchdog do not author these feeds",
+            "source": "lib/feeds22.js:43"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-marketing-reviews",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Evening content-nightly ? gate/procedures/content-nightly.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Marketing / Evening shift, live Evening shift; PC content push/watchdog do not author these feeds",
+            "source": "lib/feeds22.js:43"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-operations-drive-requests27",
+      "path": "Open Construction Projects/Claude outputs/boards/operations/drive-requests27.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-bids",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "PC: Omni Bid Board scan AM / PM + advance",
+            "source": "lib/feeds22.js:38"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-catalog",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/catalog.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:39"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-crm",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:39"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-filing",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:39"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-boards-proposal-intake-mail26",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/intake-mail26.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:39"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-jobs",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/jobs.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "PC: Omni Bid Board scan AM / PM + advance",
+            "source": "lib/feeds22.js:38"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-proposal-meta",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Midday bidboard-builder ? gate/procedures/bid-builder.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Bid Board / Follow-ups, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:39"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-boards-qr-agent",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/agent.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Producer unverified \u00e2\u20ac\u201d inspect source writer log; daily freshness check",
+            "source": "actual feeds23 registry"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-gate-dayplans-2026-12-16",
+      "path": "Open Construction Projects/Claude outputs/gate/dayplans/2026-12-16.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-gate-project-docs-manifest26",
+      "path": "Open Construction Projects/Claude outputs/gate/project-docs/manifest26.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/pc26/project_docs26.py",
+            "line": 51,
+            "function": "publish",
+            "sourceSHA256": "7d9c67ec120f518525b908de1095bc55fbf792125e1723ca68b7b9e597f7c2ac",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "source-gate-shift-journal",
+      "path": "Open Construction Projects/Claude outputs/gate/shift-journal.json",
+      "pending": [
+        "writer verification",
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Pending exact writer",
+            "source": null
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-permits-desk-data",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "declared-producer-only; exact producer body/task linkage pending",
+        "declarations": [
+          {
+            "description": "Morning permit-check ? gate/procedures/permit-check.txt",
+            "source": "actual feeds23 registry"
+          },
+          {
+            "description": "Claude: Permit Desk, live in existing Morning / Midday / Evening procedures",
+            "source": "lib/feeds22.js:41"
+          }
+        ],
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    },
+    {
+      "id": "catalog-wrapup-wrapup",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "pending": [
+        "cadence"
+      ],
+      "writerEvidence": {
+        "status": "actual-source-write-callsite",
+        "writers": [
+          {
+            "source": "tools/test_pc24.py",
+            "line": 94,
+            "function": "test_team_wrap_preserves_operations_and_removes_scoring",
+            "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          },
+          {
+            "source": "tools/test_pc24.py",
+            "line": 99,
+            "function": "test_team_wrap_preserves_operations_and_removes_scoring",
+            "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+            "tasks": [],
+            "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+          }
+        ],
+        "sourceCoverage": "explicit known output callsites; not proof every branch/dynamic output of this job is covered",
+        "successfulProductionRunClaim": false
+      },
+      "cadenceEvidence": {
+        "kind": "pending",
+        "intervalSeconds": null
+      }
+    }
+  ],
+  "broadPCDeployAllowed": false,
+  "perWriterOutputPreflightStillRequired": true,
+  "noFunctionalParityOrCutoverClaim": true
+}

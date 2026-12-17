@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "required": [
+    "sources"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cadenceSeconds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cadenceSeconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lastGood": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-16T12:00:00Z",
+  "docs": {
+    "fixture28": {
+      "title": "FAKE other request 28",
+      "text": "FAKE synthetic request context 28",
+      "kind": "business",
+      "lane": "idea",
+      "createdAt": "2026-12-16T12:00:00Z",
+      "status": "New",
+      "sourceDate": "2026-01-01T00:00:00Z"
+    }
+  },
+  "_fixture": "EXPLICIT_FAKE_BROWSER_OTHER_REQUEST_28"
+}

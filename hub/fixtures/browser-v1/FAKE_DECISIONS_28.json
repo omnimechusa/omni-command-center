@@ -1,0 +1,13 @@
+{
+  "_fixture": "EXPLICIT_FAKE_BROWSER_STATE_28",
+  "docs": {
+    "FAKE_DECISION_28": {
+      "action": "dismiss",
+      "until": null,
+      "actor": "fixture@example.invalid",
+      "_at": "2026-01-01T00:00:00Z",
+      "_by": "fixture@example.invalid"
+    }
+  },
+  "updatedAt": "2026-01-01T00:00:00Z"
+}

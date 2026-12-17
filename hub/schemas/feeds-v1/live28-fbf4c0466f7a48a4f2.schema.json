@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "at": {
+                            "type": "string"
+                          },
+                          "bids": {
+                            "type": "integer"
+                          },
+                          "bids_active": {
+                            "type": "integer"
+                          },
+                          "crm_closed": {
+                            "type": "integer"
+                          },
+                          "crm_failed": {
+                            "type": "integer"
+                          },
+                          "crm_pending": {
+                            "type": "integer"
+                          },
+                          "filing_ready": {
+                            "type": "integer"
+                          },
+                          "filing_ready_total": {
+                            "type": "integer"
+                          },
+                          "person": {
+                            "type": "string"
+                          },
+                          "sent": {
+                            "type": "boolean"
+                          },
+                          "sent_at": {
+                            "type": "string"
+                          },
+                          "sp_id_null_active": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "enum": [
+                        "__proto__",
+                        "prototype",
+                        "constructor"
+                      ]
+                    }
+                  },
+                  "patternProperties": {
+                    "^_": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "_deleted"
+              ],
+              "properties": {
+                "_deleted": {
+                  "const": true
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "__proto__",
+              "prototype",
+              "constructor"
+            ]
+          }
+        },
+        "patternProperties": {
+          "^_": {
+            "type": "string"
+          }
+        },
+        "minProperties": 1
+      },
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

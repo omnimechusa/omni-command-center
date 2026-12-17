@@ -1,0 +1,370 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "blocked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "date": {
+            "type": "string"
+          },
+          "fixed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fix": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "who": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "text",
+                    "fix"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "kpis": {
+            "type": "object",
+            "properties": {
+              "aiReferrals28": {
+                "type": "integer"
+              },
+              "bingCites": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ga4Sessions28": {
+                "type": "integer"
+              },
+              "gscClicks28": {
+                "type": "integer"
+              },
+              "gscImpr28": {
+                "type": "integer"
+              },
+              "gscPos28": {
+                "type": "number"
+              },
+              "indexed": {
+                "type": "integer"
+              },
+              "keyEvents28": {
+                "type": "integer"
+              },
+              "leadsReal": {
+                "type": "integer"
+              },
+              "socialViews28": {
+                "type": "integer"
+              },
+              "speedHomeMob": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "anyOf": [
+              {
+                "required": [
+                  "aiReferrals28"
+                ],
+                "properties": {
+                  "aiReferrals28": {
+                    "type": "integer"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "bingCites"
+                ],
+                "properties": {
+                  "bingCites": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "bingCites",
+                  "ga4Sessions28"
+                ],
+                "properties": {
+                  "bingCites": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ga4Sessions28": {
+                    "type": "integer"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "aiReferrals28",
+                  "ga4Sessions28"
+                ],
+                "properties": {
+                  "aiReferrals28": {
+                    "type": "integer"
+                  },
+                  "ga4Sessions28": {
+                    "type": "integer"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "aiReferrals28"
+                ],
+                "properties": {
+                  "aiReferrals28": {
+                    "type": "integer"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "aiReferrals28"
+                ],
+                "properties": {
+                  "aiReferrals28": {
+                    "type": "integer"
+                  }
+                }
+              },
+              {}
+            ]
+          },
+          "leads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "channel",
+                "verdict"
+              ]
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "change": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "math": {
+                  "type": "string"
+                },
+                "metric": {
+                  "type": "string"
+                },
+                "now": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "prev": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "change",
+                "math"
+              ]
+            }
+          },
+          "ranAt": {
+            "type": "string"
+          },
+          "rerun": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "result"
+            ]
+          },
+          "scorecard": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "area": {
+                  "type": "string"
+                },
+                "fix": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "who": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "status",
+                "area"
+              ]
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "label"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "date"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

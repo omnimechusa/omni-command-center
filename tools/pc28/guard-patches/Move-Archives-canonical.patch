@@ -1,0 +1,16 @@
+--- C:\OmniAgent\local\mail-archive28\Move-Archives.ps1
++++ C:\OmniAgent\local\mail-archive28\Move-Archives.ps1
+@@ -4,10 +4,11 @@
+ $ErrorActionPreference='Stop'
+ $archiveLocalRoot='C:\OmniAgent\local\mail-archives'
+ $archivePairs=@(
+- @{Source=(Join-Path $env:USERPROFILE 'OneDrive - Omni Mechanical Inc\Documents\Outlook Files\archive.pst');Destination=(Join-Path $archiveLocalRoot 'Outlook Files\archive.pst')},
+- @{Source=(Join-Path $env:USERPROFILE 'OneDrive - Omni Mechanical Inc\Documents - OMNI-HR\Tom Personal\archive.pst');Destination=(Join-Path $archiveLocalRoot 'Tom Personal\archive.pst')}
++ @{Source=(Join-Path $env:USERPROFILE 'OneDrive - Omni Mechanical Inc\Documents\Outlook Files\archive.pst');Destination=(Join-Path $archiveLocalRoot 'outlook-files\archive.pst')},
++ @{Source=(Join-Path $env:USERPROFILE 'OneDrive - Omni Mechanical Inc\Documents - OMNI-HR\Tom Personal\archive.pst');Destination=(Join-Path $archiveLocalRoot 'omni-hr-tom-personal\archive.pst')}
+ )
+ if(!$Apply){$archivePairs|ConvertTo-Json;Write-Output 'Plan only. No files/stores/settings changed.';exit 0}
++throw 'This Apply path is superseded by archive_fallback28.py quiet-hours/holder/StoreName gates. No file moved. Canonical targets are shown by plan-only invocation.'
+ if(!$OneDrivePausedConfirmed -or !$OutboxesEmptyConfirmed){throw 'First pause OneDrive and verify every sending account Outbox is empty. Then pass both confirmation switches.'}
+ if(Get-Process OUTLOOK -ErrorAction SilentlyContinue){throw 'Outlook is still running. Close it yourself only after checking the Outboxes; no file was moved.'}
+ $archiveReceipt=Join-Path $PSScriptRoot 'morning-moves.json'

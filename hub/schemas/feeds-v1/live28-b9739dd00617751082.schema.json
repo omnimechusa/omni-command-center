@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "claudeSeat": {
+      "type": "string"
+    },
+    "dataRoot": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "finance": {
+      "type": "string"
+    },
+    "mailbox": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "policyDate": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "tabs": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "construction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "finance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hr": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "service": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "tools",
+        "command"
+      ]
+    },
+    "todoList": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "name",
+    "claudeSeat"
+  ]
+}

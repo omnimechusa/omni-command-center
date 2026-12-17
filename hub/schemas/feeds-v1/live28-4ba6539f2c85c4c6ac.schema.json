@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "agreements": {
+      "type": "integer"
+    },
+    "dispatch": {
+      "type": "object",
+      "properties": {
+        "assigned": {
+          "type": "integer"
+        },
+        "detailReads": {
+          "type": "integer"
+        },
+        "failedReads": {
+          "type": "integer"
+        },
+        "unassigned": {
+          "type": "integer"
+        },
+        "unknown": {
+          "type": "integer"
+        },
+        "window": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "assigned",
+        "detailReads"
+      ]
+    },
+    "doneThisQ": {
+      "type": "integer"
+    },
+    "dueThisQ": {
+      "type": "integer"
+    },
+    "expiring60": {
+      "type": "integer"
+    },
+    "jobsIndexParity": {
+      "type": "object",
+      "properties": {
+        "jobs": {
+          "type": "integer"
+        },
+        "reports": {
+          "type": "integer"
+        },
+        "sameRows": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "jobs",
+        "reports"
+      ]
+    },
+    "lanes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "needsOrder": {
+      "type": "integer"
+    },
+    "newAgreements": {
+      "type": "integer"
+    },
+    "nothingAhead": {
+      "type": "integer"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "ordered": {
+      "type": "integer"
+    },
+    "qEnd": {
+      "type": "string"
+    },
+    "qStart": {
+      "type": "string"
+    },
+    "quarter": {
+      "type": "string"
+    },
+    "quoteStatuses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "ranAt": {
+      "type": "string"
+    },
+    "soldNothingScheduled": {
+      "type": "integer"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "agreements": {
+          "type": "integer"
+        },
+        "jobs": {
+          "type": "integer"
+        },
+        "purchaseOrders": {
+          "type": "integer"
+        },
+        "visits": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "jobs",
+        "agreements"
+      ]
+    },
+    "trips": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "ok",
+    "agreements"
+  ]
+}

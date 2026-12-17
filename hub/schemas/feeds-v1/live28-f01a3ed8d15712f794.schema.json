@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "value",
+          "label"
+        ]
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ach_fees": {
+            "type": "number"
+          },
+          "bank_ach": {
+            "type": "number"
+          },
+          "card": {
+            "type": "number"
+          },
+          "card_fees": {
+            "type": "number"
+          },
+          "check_other": {
+            "type": "number"
+          },
+          "collected": {
+            "type": "number"
+          },
+          "department": {
+            "type": "string"
+          },
+          "payabli_ach": {
+            "type": "number"
+          },
+          "payments": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "ach_fees",
+          "bank_ach"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "rows",
+    "meta"
+  ]
+}

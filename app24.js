@@ -9,7 +9,7 @@
   service:[['act','Needs you'],['dispatch','Dispatch'],['jobs','Jobs'],['agreements','Agreements'],['materials','Materials'],['quotes','Quotes awaiting approval'],['callbacks','Callbacks and warranty'],['reports','Job/Visit Reports'],['maintenance','Maintenance Reports'],['leadtime','Lead Times'],['metrics','Metrics'],['timecards','Time Cards'],['review','Review'],['spend','Spend Watch']],
   sales:[['act','Needs you'],['due','Pending'],['mightbid','Might bid'],['followups','Follow-ups'],['submitted','Submitted'],['hold','On hold']],
   marketing:[['act','Needs you'],['content','Content queue'],['site','Site health'],['reviews','Review emails'],['ideas','Ideas'],['systems','Systems'],['leads','Leads']],
-  admin:[['feeds','Feeds'],['boards','Boards']]
+  admin:[['feeds','Feeds'],['boards','Boards'],['health','Health']]
  };
  let configured=null;const evidence=new Map(),errors=new Map(),actionCounts={},cardContexts=new Map();let errorId=0,uiDecisions24={docs:{}};
  window.CCBadgeAudit24=()=>owner()?{counts:{...actionCounts},registered:{...BADGE},criteria:{...window.CCBadgeRoutes21,command_today:'Due today / late / needs-you action union; no feeds',sales_act:'Tom due pending bids + due follow-ups + unresolved Tom decisions',command_email:'Un-sunk Inbox threads needing reply or filing'}}:{};
@@ -106,7 +106,8 @@
  const baseCard=rqCard;
  rqCard=function(c,key,rest){
   if(!owner()&&!window.CCTeamData24)return baseCard(c,key,rest);
-  const candidates=core.folderSuggestions({folders:FOLDERS_NOW()||[],subject:c.subject,sender:c.from||'',history:folderHistory[c.conversationId||normSubj(c.subject)]||[],draft:c.folder,model:filingMap18,predictor:originalPredictor(FOLDERS_NOW(),c.subject,c.from),learn:senderLearn});
+  const sourceReviewed=String(c.draftedBy||'').startsWith('pc-codex/');
+  const candidates=core.folderSuggestions({folders:FOLDERS_NOW()||[],subject:c.subject,sender:c.from||'',history:folderHistory[c.conversationId||normSubj(c.subject)]||[],draft:c.folder,draftWhy:c.folderWhy,draftedBy:c.draftedBy,model:filingMap18,predictor:sourceReviewed?null:originalPredictor(FOLDERS_NOW(),c.subject,c.from),learn:senderLearn});
   const copy={...c,options:Array.isArray(c.options)?c.options.slice(0,3):[],status:c.status==='sent'?'open':c.status,folder:candidates[0]||c.folder,folderWhy:candidates[0]?.why||c.folderWhy,alts:candidates.slice(1)};Object.assign(c,{folder:copy.folder,folderWhy:copy.folderWhy,alts:copy.alts});
   // Use the pre-R18 card: later wrappers must not discard these ordered suggestions.
   const html=rqCard18(copy,key,rest),doc=new DOMParser().parseFromString(html,'text/html'),card=doc.querySelector('[data-card]')||doc.body.firstElementChild;

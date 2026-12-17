@@ -1,0 +1,62 @@
+{
+  "recipient": "Locke7fe9",
+  "at": "2026-12-17T05:13:04.087661+00:00",
+  "centralIntegrationInstalled": true,
+  "sourceMarker": true,
+  "rulesMarker": true,
+  "namedRemainingJobsImported": true,
+  "sharedClaimFailureHandoffAndScheduledReservationTested": true,
+  "sourceSHA256": "67f89cc77f1753f2c2fcb25b6fb52799f83bd7cb1983913da53cab4d3b825dc2",
+  "rulesSHA256": "8e87bcfee5e8000d590a08f0716987a7e9f30402354e74035d37cd39ee1ded56",
+  "helpers": {
+    "fallback_pc_slots28.py": "e94776ce65bcc0fb2307c903de5ca575908149f31ca5f5aeacd42cfcbad80bc6",
+    "fallback_integration28.py": "18a151e2a95951c0716d0823dae8918e31bd62b34b041f7cefe3c97e11119bf5"
+  },
+  "rosterEntries": 29,
+  "JOBLISTRetainedForThreeCleanLiveDates": true,
+  "guardBootstrapPreserved": true,
+  "backups": {
+    "shifts.py": {
+      "path": "C:\\OmniAgent\\round28-backups\\consumer-merge28-20261217T051219081176Z\\shifts.py",
+      "sha256": "7f4c4eb7f1039f127b8549e3528cbe0cdbc476befd119d07dca249b76bc90426"
+    },
+    "shift-rules.txt": {
+      "path": "C:\\OmniAgent\\round28-backups\\consumer-merge28-20261217T051219081176Z\\shift-rules.txt",
+      "sha256": "8e87bcfee5e8000d590a08f0716987a7e9f30402354e74035d37cd39ee1ded56"
+    },
+    "fallback_pc_slots28.py": {
+      "path": "C:\\OmniAgent\\round28-backups\\consumer-merge28-20261217T051219081176Z\\fallback_pc_slots28.py",
+      "sha256": "fc3565b8ffbaae3427bde58a6da3f2c8d7f7ca97c068798c52c94b0501fabd22"
+    },
+    "fallback_integration28.py": {
+      "path": "C:\\OmniAgent\\round28-backups\\consumer-merge28-20261217T051219081176Z\\fallback_integration28.py",
+      "sha256": "18a151e2a95951c0716d0823dae8918e31bd62b34b041f7cefe3c97e11119bf5"
+    }
+  },
+  "taskDefinitionsChanged": false,
+  "credentialsChanged": false,
+  "ClaudeFired": false,
+  "activationPerformedByThisWorker": false,
+  "runnerOwnedCodeUntouched": true,
+  "nextOwnerAction": "Locke may run his normal qualified Lucas/reply activation after his existing quality acceptance; central marker blocker is resolved.",
+  "routingContract": "runner/integration/DEWEY-routing-interface.md is consumed; owner gate/pc-codex-routing.json is honored and the same routing is passed into remaining_jobs and actual claim_occurrence. Gate fingerprint uses atomic gate_context on the first START.",
+  "tests": [
+    {
+      "suite": "tools/pc28 test_fallback*.py",
+      "pass": 40
+    },
+    {
+      "suite": "tools/pc28 test_consumer_merge28.py",
+      "pass": 8
+    },
+    {
+      "suite": "runner test_consumer28.py",
+      "pass": 13
+    },
+    {
+      "suite": "runner test_delegation28.py",
+      "pass": 4
+    }
+  ],
+  "proofScope": "Fixture claims + real installed-source readback/dry-run; no live task fire or live journal claim was performed."
+}

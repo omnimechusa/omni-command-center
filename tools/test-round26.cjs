@@ -25,7 +25,7 @@ for(const key of ['feeds','seats','dash','systems','old-v50','']){assert.deepEqu
 assert.deepEqual(Array.from(c.home18('command','incidents')),['command','incidents']);
 assert.deepEqual(Array.from(c.home18('construction','review')),['construction','review']);
 assert.deepEqual(Array.from(c.home18('admin','boards')),['admin','boards']);
-const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');assert(html.includes('lib/compose26.js?v=61'));assert(sw.includes('lib/compose26.js?v=61'));
+const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');assert(html.includes('lib/compose26.js?v=62'));assert(sw.includes('lib/compose26.js?v=62'));
 console.log('PASS R26 '+(checks+5)+' owner route, own-mail query security, traversal, registered route and shell-file checks');
 
 const core=require('../lib/command24.js');const chats=core.uniqueChats([{id:'old',p:'Work',n:'Same thing',up:'2026-12-14'},{id:'new',p:'Work',n:'Same thing',up:'2026-12-15'},{id:'different-project',p:'Personal',n:'Same thing',up:'2026-12-15'}]);assert.deepEqual(chats.map(r=>r.id),['new','different-project']);console.log('PASS newest chat per thing within its own project, without cross-project deduplication');

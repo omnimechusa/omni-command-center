@@ -52,6 +52,8 @@ function requestFailure23(method,path,status,cause,alreadyLogged=false){
 const fetchBefore23=window.fetch.bind(window);
 window.fetch=async function(input,options={}){
  const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
+ if(window.CCHub28&&url.origin===location.origin&&url.pathname.startsWith('/__hub28-upload/'))return CCHub28.upload(url.href,options);
+ if(window.CCHub28?.enabled()&&url.hostname==='graph.microsoft.com'&&CCHub28.shared(url.href)){const hubOptions28=typeof input==='string'?options:{method:input.method,headers:input.headers,body:['GET','HEAD'].includes(input.method)?undefined:await input.clone().text(),...options};return CCHub28.fetchGraph(url.href,hubOptions28);}
  const controller27=tracked&&!options.signal&&!input?.signal?new AbortController():null;
  const deadline27=controller27?setTimeout(()=>controller27.abort(),30000):null;
  try{const result=await fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
@@ -133,7 +135,8 @@ async function initAuth() {
   if (account) {
     profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
-    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person'));let profile;try{profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store');}catch(error){if(!configured||configured.role==='owner')throw error;console.warn('[Team profile fallback]',account.username,error.status||'',error.message);profile=configured;}if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object');CCProfiles.set(profile,account.username); }
+    const hubMe28=window.CCHub28?await CCHub28.initialize({pca:()=>pca,account:()=>account,storage:sessionStorage,redirectUri:authRedirectUri,changed:()=>{Object.keys(mem).forEach(k=>delete mem[k]);sourceBackoff27.clear();sourceInflight27.clear();}}):null;
+    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person'));let profile;try{profile=hubMe28?.profile||await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store');}catch(error){if(!configured||configured.role==='owner')throw error;console.warn('[Team profile fallback]',account.username,error.status||'',error.message);profile=configured;}if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object');CCProfiles.set(profile,account.username); }
     catch (error) {
       if(error?.redirectPending23)throw error;
       if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
@@ -148,8 +151,10 @@ async function initAuth() {
 }
 function teamSeat26(){return CCProfiles.profile?!CCProfiles.owner():typeof CCTeams21!=='undefined'&&Object.values(CCTeams21.people).some(p=>p.email===String(account?.username||'').toLowerCase());}
 function tokenScopes23(base=SCOPES,shared=false,path=''){
- if(base===SCOPES){if(teamSeat26()||(typeof CCTeams21!=='undefined'&&!CCTeams21.ownerProfile(account?.username||''))){const needed=CCAuth23.teamReadScopes(path).filter(s=>s!=='User.Read');return needed.length?needed:['User.Read'];}return CCAuth23.ownerReadScopes(path,CCOwner22.backup());}
- if(shared&&CCOwner22.backup()){
+ if(window.CCHub28?.enabled()&&CCHub28.shared(path))throw Error('Shared files use the Hub audience, not a Graph scope.');
+ if(window.CCHub28?.enabled()&&base!==SCOPES)base=CCHub28.graphScopes(base);
+ if(base===SCOPES){if(teamSeat26()||(typeof CCTeams21!=='undefined'&&!CCTeams21.ownerProfile(account?.username||''))){const needed=CCAuth23.teamReadScopes(path).filter(s=>s!=='User.Read');return needed.length?needed:['User.Read'];}return CCAuth23.ownerReadScopes(path,CCOwner22.backup()&&(!window.CCHub28?.enabled()||account?.username?.toLowerCase()==='engineering@omnimechusa.com'));}
+ if(shared&&CCOwner22.backup()&&(!window.CCHub28?.enabled()||account?.username?.toLowerCase()==='engineering@omnimechusa.com')){
   if(/\/(?:messages|mailFolders|drafts)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Mail.ReadWrite'?'Mail.ReadWrite.Shared':s))];
   if(/\/(?:calendar|calendarView|calendars|events)(?:[/?]|$)/i.test(path))return [...new Set(base.map(s=>s==='Calendars.Read'?'Calendars.Read.Shared':s))];
  }
@@ -173,6 +178,7 @@ async function g(path, opt = {}) {
   const identity=CCProfiles.epoch;
   try{CCProfiles.assertRead(path,opt);}catch(error){Object.assign(error,{requestPath:path.startsWith('http')?path:GRAPH+path,requestMethod:opt.method||'GET',sourceName:sourceName23(path)});throw error;}
   if (DEMO) return window.MOCK.graph(path, opt);
+  if(window.CCHub28?.enabled()&&CCHub28.shared(path)){const r=await CCHub28.fetchGraph(path,opt);CCProfiles.stable(identity);if(opt.raw)return r;if(r.status===204)return null;const value=(r.headers.get('content-type')||'').includes('json')?await r.json():await r.text();CCProfiles.stable(identity);CCProfiles.learn(path,value);return value;}
   let accessToken27;try{accessToken27=await token(path);}catch(error){Object.assign(error,{requestPath:path.startsWith('http')?path:GRAPH+path,requestMethod:opt.method||'GET',sourceName:sourceName23(path)});throw error;}
   const h = Object.assign({Authorization: 'Bearer ' + accessToken27}, opt.headers || {});
   CCProfiles.stable(identity);
@@ -383,6 +389,7 @@ let cur = store.get('route', {tab: 'command', sub: {}});
 if (!TABS[cur.tab]) cur.tab = 'command';
 function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } catch (_) { return TABS[tab]; } }
 function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
+window.CCHubRoute28=()=>cur.tab+'/'+sub();
 function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#refresh').onclick = () => { Object.values(mem).forEach(m => {m.forceRefresh27=true;});return render().finally(()=>{if(typeof bgBadges==='function')void bgBadges();}); };
@@ -747,6 +754,7 @@ async function openTool(key) { go('tools',key==='electrical'?'elec':key); }
 /* SharePoint bridge for tool pages (same protocol as the desktop Command Center: cc-rpc read/list/readUri/write/copy) */
 const WRITE_SCOPES = ['Files.ReadWrite.All'];
 async function writeToken() {
+  if(window.CCHub28?.enabled())return ''; // Shared legacy fetch callers are intercepted before network IO.
   if(teamSeat26())return CCAuth23.teamFileWrite(pca,account,sessionStorage,authRedirectUri());
   return CCAuth23.fileWrite(pca,account,sessionStorage,authRedirectUri());
 }
@@ -773,6 +781,7 @@ async function rpcOp(op, a) {
     if (!r.ok) throw requestFailure23('PUT',spItem(ROOT+'/'+a.path)+'/content',r.status,'Saving this shared file needs Files.ReadWrite.All for an owner, or write access to your own drive.',r.__ccFailureLogged23); Object.keys(mem).forEach(k => delete mem[k]); return true;
   }
   if (op === 'copy') {
+    if(window.CCHub28?.enabled()){const response=await CCHub28.copy(a.itemId,a.parentId,a.newName);if(!response.ok)throw Error('Hub copy failed ('+response.status+').');return 'copied';}
     const tok = await writeToken();
     const r = await fetch(`${GRAPH}/drives/${C.driveId}/items/${a.itemId}/copy`, {method: 'POST', headers: {Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json'}, body: JSON.stringify({parentReference: {driveId: C.driveId, id: a.parentId}, name: a.newName})});
     if (!r.ok && r.status !== 202) throw new Error('Copy failed: ' + r.status); return 'copied';
@@ -816,6 +825,7 @@ V.marketing_standout = async () => {
 /* ---------------- Command extras: queue requests, Drafts, Work, Systems Review, Dashboards ---------------- */
 const MAIL_SCOPES = ['Mail.ReadWrite'];
 async function scopedToken(scopes, what) {
+ if(window.CCHub28?.enabled()){scopes=CCHub28.graphScopes(scopes);if(!scopes.length)return '';}
  if(scopes.length===1&&scopes[0]==='Files.ReadWrite.All')return writeToken();
  return CCAuth23.acquire(pca,account,tokenScopes23(scopes),sessionStorage,authRedirectUri());
 }
@@ -826,6 +836,7 @@ async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST',body:opt?.body});
   if (DEMO) return {};
+  if(window.CCHub28?.enabled()&&CCHub28.shared(path)){const r=await CCHub28.fetchGraph(path,{...opt,method:opt?.method||'POST'});CCProfiles.stable(writeEpoch24);return r.json();}
   const requestedScopes=tokenScopes23(scopes,/\/users\//.test(path));
   const tok = await scopedToken(requestedScopes, what); CCProfiles.stable(writeEpoch24);const h = Object.assign({Authorization: 'Bearer ' + tok},opt.headers||{});
   let body = opt.body; if (body && typeof body !== 'string') { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); } else if (body&&!h['Content-Type']) h['Content-Type'] = 'text/plain';

@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "chats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          },
+          "sourceLink": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title"
+        ]
+      }
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "documents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          },
+          "sourceLink": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "null"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "path"
+        ]
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "cached": {
+            "type": "integer"
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "listed": {
+            "type": "integer"
+          },
+          "projectDocsComplete": {
+            "type": "boolean"
+          },
+          "read": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "cached",
+          "complete"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "writer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "chats",
+    "complete"
+  ]
+}

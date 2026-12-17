@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-17T06:42:31.165255+00:00",
+  "result": "PURE_PROJECTION_READY_MAIN_WIRING_AND_TWO_LIVE_COMPARISONS_PENDING",
+  "tests": {
+    "run": 17,
+    "pass": 17,
+    "fail": 0,
+    "skipped": 0,
+    "installedLegacyPureFunctionOracle": true,
+    "realBusinessInputsUsedInTests": false
+  },
+  "PCSourceFiles": [
+    {
+      "path": "C:/OmniAgent/qbolive/qbolive.py",
+      "bytes": 24066,
+      "sha256": "75ebba82d9bd22c395323ccbbe73ac885c3f8bc5b297f9906c0f78e748475177",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/qbolive/qbo_margins.py",
+      "bytes": 5696,
+      "sha256": "879d0853f3afe53c1b87538983948a6b5b2b5b2fc81065d737cdec993b98241c",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/qbolive/bank_accounts26.py",
+      "bytes": 393,
+      "sha256": "7a7f0a5be0e09a8b171db3ea142d86d8d2801287bef15f4b8badec456882f546",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/finance-data/ar_latest.py",
+      "bytes": 17785,
+      "sha256": "41cdd6c83f655c0411bc9e0d1f3f8dca4dc5ee49104d5336f5de546fcedc9268",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/finance-data/plclass.py",
+      "bytes": 8386,
+      "sha256": "09f084e5487d88e23f502626b3fd1b18917a314e927830db97d821b9236c5d73",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/finance-data/paymix.py",
+      "bytes": 10685,
+      "sha256": "dc24ca93a15b51a74ca196e26c2f2567926796c509ec27c852eab6e6d66dea66",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/finance-data/build_mix.py",
+      "bytes": 6394,
+      "sha256": "19676e9a440fd5ca8187b80a2386fa1faf8e2e34c28bc16ae2de2a7582d938bd",
+      "sourceAccess": "read-only success; no import/execution"
+    },
+    {
+      "path": "C:/OmniAgent/finance-data/run-ar-latest.cmd",
+      "bytes": 228,
+      "sha256": "51b998f955c9432fb7ac2abe459937a33d9bdb14856b1022aedd18ae274b3d6c",
+      "sourceAccess": "read-only success; no import/execution"
+    }
+  ],
+  "actualProducerTasks": [
+    {
+      "task": "Omni AR Latest",
+      "wrapper": "C:/OmniAgent/finance-data/run-ar-latest.cmd",
+      "producer": "C:/OmniAgent/finance-data/ar_latest.py",
+      "enabledObserved": true
+    },
+    {
+      "task": "Omni QBO live",
+      "producer": "C:/OmniAgent/qbolive/qbolive.py",
+      "enabledObserved": true
+    },
+    {
+      "task": "OmniAgent P&L by class",
+      "producer": "C:/OmniAgent/finance-data/plclass.py",
+      "enabledObserved": true
+    },
+    {
+      "task": "OmniAgent paymix",
+      "producer": "C:/OmniAgent/finance-data/paymix.py",
+      "enabledObserved": true
+    }
+  ],
+  "QBOOutputCount": 5,
+  "newLegacyOutputCount": 2,
+  "existingInvokerOutputCount": 3,
+  "nonQboDependencies": [
+    "AP approval workbook cash window",
+    "BuildOps Payments/UI/API paymix and payment history"
+  ],
+  "mainIntegrationRequired": [
+    "Capture/reuse existing raw report packets in one locked existing QBO session",
+    "Add last-month Classes and complete Account-number GET metadata",
+    "Expand trusted paths/references/diff-count/checkpoint from three to five",
+    "Supply actual AP-workbook rows or retain explicit cash coverage blocker"
+  ],
+  "actualQboAuthOrRefresh": 0,
+  "actualQboRequestsByThisWorker": 0,
+  "actualLiveComparisonRuns": 0,
+  "sourceAccessFailures": 0,
+  "publicationAuthorized": false,
+  "QboOrBoWrites": 0,
+  "PCJobsInvoked": 0,
+  "credentialsReadOrChanged": false,
+  "existingProducersChanged": false,
+  "DeweyCoordination": "New qbo-legacy module ownership only; existing 3b shifts/core modules untouched; main relays README integration handoff.",
+  "twoRunComparisonPlan": "README.md#exact-two-run-acceptance-plan-main-owns-idle-window"
+}

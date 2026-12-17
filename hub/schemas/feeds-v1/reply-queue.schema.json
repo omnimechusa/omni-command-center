@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "_deleted"
+            ],
+            "properties": {
+              "_deleted": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "imid",
+              "subject"
+            ],
+            "properties": {
+              "imid": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "needsReply": {
+                "type": "boolean"
+              },
+              "needsFiling": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "reply": {
+                      "type": "string"
+                    },
+                    "body": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "draft": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "received": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

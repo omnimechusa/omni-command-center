@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "_deleted"
+            ],
+            "properties": {
+              "_deleted": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "no",
+              "name",
+              "trips",
+              "noTripsEver"
+            ],
+            "properties": {
+              "no": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "trips": {
+                "type": "integer"
+              },
+              "openTrips": {
+                "type": "integer"
+              },
+              "noTripsEver": {
+                "type": "boolean"
+              },
+              "nothingAhead": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

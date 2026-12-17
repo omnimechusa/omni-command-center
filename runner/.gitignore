@@ -1,0 +1,19 @@
+_test/
+heartbeats/
+locks/
+usage.csv
+*.lock
+__pycache__/
+*.pending
+snapshots/
+task-plans/
+proofs/
+_model-context/
+transactions/
+atomic-temp/
+# Source-bearing acceptance and one-off repair inputs are private, not code releases.
+integration/lucas-qualified-handoff.json
+src/correct_reply_review28.py
+*.private.json
+*.private.md
+*.private.html

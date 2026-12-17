@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "_missing": {
+      "type": "boolean"
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "days": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "writer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "days",
+          "writer"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

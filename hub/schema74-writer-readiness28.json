@@ -1,0 +1,1594 @@
+{
+  "version": 1,
+  "guardDeployed": false,
+  "scope": "explicit statically resolved writer callsites; no broad task instrumentation qualification",
+  "fullDynamicWriterCoverageVerified": false,
+  "writerPaths": [
+    {
+      "feedId": "source-assistant-texts-new",
+      "path": "Open Construction Projects/Claude outputs/assistant/texts-new.json",
+      "writers": [
+        {
+          "source": "tools/test_pc24.py",
+          "line": 60,
+          "function": "test_self_texts_and_tagged_tasks_only",
+          "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-assistant-todo-snapshot",
+      "path": "Open Construction Projects/Claude outputs/assistant/todo-snapshot.json",
+      "writers": [
+        {
+          "source": "tools/test_pc24.py",
+          "line": 59,
+          "function": "test_self_texts_and_tagged_tasks_only",
+          "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_todo_mirror22.py",
+          "line": 21,
+          "function": "test_projection_preserves_source_age_and_all_lists",
+          "sourceSHA256": "46b2442599f66414c3f481fa6368fa2b3a08cc01e180f9afa92a730e9d4c33ae",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_todo_mirror22.py",
+          "line": 35,
+          "function": "test_invalid_source_preserves_last_good",
+          "sourceSHA256": "46b2442599f66414c3f481fa6368fa2b3a08cc01e180f9afa92a730e9d4c33ae",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-sig-block",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-active",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-bug-reports26",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/bug-reports26.json",
+      "writers": [
+        {
+          "source": "tools/pc26/bug_reports26.py",
+          "line": 22,
+          "function": "project",
+          "sourceSHA256": "f089a9ab5ba25c1aab3f781e80c096de1fa6cbca23dc73543b16310f569ade32",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/bug_reports26.py",
+          "line": 22,
+          "function": "project",
+          "sourceSHA256": "f089a9ab5ba25c1aab3f781e80c096de1fa6cbca23dc73543b16310f569ade32",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-chat-refresh",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-refresh.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-chat-status24",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-status24.json",
+      "writers": [
+        {
+          "source": "tools/chat_export24.py",
+          "line": 185,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chat_export24.py",
+          "line": 185,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-chatnames",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chatnames.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-chats-meta",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "writers": [
+        {
+          "source": "tools/chat_export24.py",
+          "line": 196,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chat_export24.py",
+          "line": 196,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-chats",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "writers": [
+        {
+          "source": "tools/chat_export24.py",
+          "line": 194,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chat_export24.py",
+          "line": 194,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-field-actions",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/field-actions.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-fieldreports-media",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/fieldreports-media.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/fieldreports_media.py",
+          "line": 148,
+          "function": "main",
+          "sourceSHA256": "7320925432e85055d28b9d650fe463a5d3b9ef941efa40ce6d45b3e4f133ebf5",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-filing-map",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/filing-map.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-flow-failures",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/flow-failures.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-inbox",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "writers": [
+        {
+          "source": "tools/cc_queue_watch.py",
+          "line": 83,
+          "function": "change_queue",
+          "sourceSHA256": "e5c1f4975c04cde1268abf6648d8a18c7c4279184827ba5c357bd3fc7377ba63",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/cc_queue_watch19.py",
+          "line": 83,
+          "function": "change_queue",
+          "sourceSHA256": "8472edad1aa27c90201e2361fed4dfa0f257e391ee4184b806d61168bd8b92e5",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/pc24.py",
+          "line": 282,
+          "function": "run",
+          "sourceSHA256": "c96a6b5129977c82730335f9b68f6b07f8cf7eafb15d7b6d5b7d351aaa1ad6ca",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/cc_queue_watch.py",
+          "line": 87,
+          "function": "change_queue",
+          "sourceSHA256": "895780c11622dd3260fcff39918053f74fca2d95b65395f5fdc659e64794a1e2",
+          "tasks": [
+            "Omni CC queue watch"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/pc24.py",
+          "line": 294,
+          "function": "run",
+          "sourceSHA256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-incidents-decisions",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-incidents-feed",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-feed.json",
+      "writers": [
+        {
+          "source": "tools/pull-incidents18.py",
+          "line": 285,
+          "function": "main",
+          "sourceSHA256": "5d84862cd939167dba7b82f11ca101f8dff3b15472819929e53d97a6bc58df2d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/pull_incidents.py",
+          "line": 289,
+          "function": "main",
+          "sourceSHA256": "6397ec3f0737641145b96b7fb06b06f78fedf22f3690ab36ff06b77f3348dac7",
+          "tasks": [
+            "Omni incidents pull"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-lastreplies",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/lastreplies.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-mailstats",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "writers": [
+        {
+          "source": "tools/pc26/mailstats26.py",
+          "line": 26,
+          "function": "run",
+          "sourceSHA256": "152cc4847350ad5d088a49fe4eb249dcb6aa98293969cd57e1df866345c1e815",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_mailstats26.py",
+          "line": 12,
+          "function": "test_only_gets_current_and_missing_days_and_preserves_other_records",
+          "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_mailstats26.py",
+          "line": 16,
+          "function": "test_invalid_count_does_not_replace_last_good_file",
+          "sourceSHA256": "18768dfac33d63f072daaf7e8ff72012ac0dcea4b3a3038fb80fafc62001a81b",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/mailstats26.py",
+          "line": 26,
+          "function": "run",
+          "sourceSHA256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-parking",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/parking.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": false,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-pc-status24",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/pc-status24.json",
+      "writers": [
+        {
+          "source": "tools/pc24.py",
+          "line": 331,
+          "function": "run",
+          "sourceSHA256": "c96a6b5129977c82730335f9b68f6b07f8cf7eafb15d7b6d5b7d351aaa1ad6ca",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/pc24.py",
+          "line": 365,
+          "function": "run",
+          "sourceSHA256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-personal",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/personal.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": false,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-projects",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/projects.json",
+      "writers": [
+        {
+          "source": "tools/chat_export24.py",
+          "line": 195,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chat_export24.py",
+          "line": 195,
+          "function": "run",
+          "sourceSHA256": "9f7616a6c003d929060f5039966e4d7e80333886b4f099c4a1d28af315c8d867",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-publisher-status24",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/publisher-status24.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-reply-classifier-proof26",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/reply-classifier-proof26.json",
+      "writers": [
+        {
+          "source": "tools/pc26/replay_email26.py",
+          "line": 29,
+          "function": "replay",
+          "sourceSHA256": "95bb4e8476ce7e07e2a6ae4a001576dbced804ee19df4aafc415e1ec67e3ad4b",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/replay_email26.py",
+          "line": 29,
+          "function": "replay",
+          "sourceSHA256": "6b34d66506e293585c805f564b71c69e9d7ae5531feeee8556e88cfd1fa5456f",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-reply-input26",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/reply-input26.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-replymeta",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replymeta.json",
+      "writers": [
+        {
+          "source": "tools/test_email_classifier26.py",
+          "line": 56,
+          "function": "test_human_update_during_reads_wins_and_queue_is_newest_only",
+          "sourceSHA256": "af6cf92044a67ed3b2ed71a547ffabfcf3163b089293dcb4972b8453a3278fec",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-replyq-packets",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq-packets.json",
+      "writers": [
+        {
+          "source": "tools/test_apply_reply_suggestions26.py",
+          "line": 8,
+          "function": "test_detail_path_cannot_read_outside_packet_directory",
+          "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_apply_reply_suggestions26.py",
+          "line": 14,
+          "function": "test_readback_protects_existing_reply_and_marks_only_reviewed_packet",
+          "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_apply_reply_suggestions26.py",
+          "line": 25,
+          "function": "test_changed_or_unreviewed_source_and_blank_templates_are_refused",
+          "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_apply_reply_suggestions26.py",
+          "line": 22,
+          "function": "test_changed_or_unreviewed_source_and_blank_templates_are_refused",
+          "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "reply-queue",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "writers": [
+        {
+          "source": "tools/test_apply_reply_suggestions26.py",
+          "line": 15,
+          "function": "test_readback_protects_existing_reply_and_marks_only_reviewed_packet",
+          "sourceSHA256": "a35325e01b1a7923e3c10552f265762c441332a265dae8731afce7d0c52b025d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_email_classifier26.py",
+          "line": 58,
+          "function": "concurrent",
+          "sourceSHA256": "af6cf92044a67ed3b2ed71a547ffabfcf3163b089293dcb4972b8453a3278fec",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_reply_input26.py",
+          "line": 8,
+          "function": "test_newest_inbox_message_is_reconciled_without_scan_cap",
+          "sourceSHA256": "9a8f3498c82c03e9631345f8bdbdefe5c04efb448485b45895a2cf0625ce4480",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-rlearn",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/rlearn.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-sig",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sig.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/cc_signature.py",
+          "line": 128,
+          "function": "refresh",
+          "sourceSHA256": "b2e9f3126c611565311011bc84180095d908b6709f067165edef01b6df192a2c",
+          "tasks": [
+            "Omni COM cutover check"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-sunk",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-todo-mirror",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/todo-mirror.json",
+      "writers": [
+        {
+          "source": "tools/test_todo_mirror22.py",
+          "line": 34,
+          "function": "test_invalid_source_preserves_last_good",
+          "sourceSHA256": "46b2442599f66414c3f481fa6368fa2b3a08cc01e180f9afa92a730e9d4c33ae",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-cc-ui-decisions24",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-cc-work",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "writers": [
+        {
+          "source": "installed/chatlist.py",
+          "line": 91,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/chatlist.py",
+          "line": 95,
+          "function": "run",
+          "sourceSHA256": "b494f728dc2f89163a9fcbc3c94d35c7769b05b152a843e93a3b3d94aa5c8ddf",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-findings",
+      "path": "Open Construction Projects/Claude outputs/boards/content/findings.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-ideas",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-content-photofiles",
+      "path": "Open Construction Projects/Claude outputs/boards/content/photofiles.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-phototrace",
+      "path": "Open Construction Projects/Claude outputs/boards/content/phototrace.json",
+      "writers": [
+        {
+          "source": "tools/pc26/photo_trace26.py",
+          "line": 21,
+          "function": "run",
+          "sourceSHA256": "cd1fdd65dc6d9cc99a36630176cbb0ebe31983bf9c63778a5cc6c2d12205c5b5",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 10,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/photo_trace26.py",
+          "line": 21,
+          "function": "run",
+          "sourceSHA256": "cd1fdd65dc6d9cc99a36630176cbb0ebe31983bf9c63778a5cc6c2d12205c5b5",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-posts",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-questions",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-content-replies",
+      "path": "Open Construction Projects/Claude outputs/boards/content/replies.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-content-sitechecks",
+      "path": "Open Construction Projects/Claude outputs/boards/content/siteChecks.json",
+      "writers": [
+        {
+          "source": "tools/test_photo_trace26.py",
+          "line": 11,
+          "function": "test_existing_ids_preserved_and_only_real_images_indexed",
+          "sourceSHA256": "379b059947757b5bde64c8367e81183915cf115b55c3f1d6781f67b2700cf849",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-field-source-status27",
+      "path": "Open Construction Projects/Claude outputs/boards/field/source-status27.json",
+      "writers": [
+        {
+          "source": "tools/pc27/photo_refresh27.py",
+          "line": 66,
+          "function": "run",
+          "sourceSHA256": "71c279885afc42516f4ce553a6886224ef83147981d65223492a2e1317c8f7c5",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-finance-ar-latest",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/ar-latest.json",
+      "writers": [
+        {
+          "source": "installed/ar_latest.py",
+          "line": 333,
+          "function": "publish",
+          "sourceSHA256": "41cdd6c83f655c0411bc9e0d1f3f8dca4dc5ee49104d5336f5de546fcedc9268",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-jobsite-agent",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/agent.json",
+      "writers": [
+        {
+          "source": "installed/jobsite_agent.py",
+          "line": 329,
+          "function": "main",
+          "sourceSHA256": "32674056d57cc61186566760bd8de47bd5851287eef40cf395e90f4ec637a7d3",
+          "tasks": [
+            "Omni Jobsite Agent"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-jobsite-needs",
+      "path": "Open Construction Projects/Claude outputs/boards/jobsite/needs.json",
+      "writers": [
+        {
+          "source": "installed/jobsite_agent.py",
+          "line": 322,
+          "function": "main",
+          "sourceSHA256": "32674056d57cc61186566760bd8de47bd5851287eef40cf395e90f4ec637a7d3",
+          "tasks": [
+            "Omni Jobsite Agent"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "parking-items",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+      "writers": [
+        {
+          "source": "tools/parking-ingest18.py",
+          "line": 27,
+          "function": "ingest",
+          "sourceSHA256": "c1eab8746eaa8a907c693a2ce1bd41fbc76341ffe2cba7fd5fb4622d99dbb59d",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/pc24.py",
+          "line": 188,
+          "function": "parking",
+          "sourceSHA256": "c96a6b5129977c82730335f9b68f6b07f8cf7eafb15d7b6d5b7d351aaa1ad6ca",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/parking-ingest18.py",
+          "line": 27,
+          "function": "ingest",
+          "sourceSHA256": "7a1730bbaa901ef4cedb1d7163526af86282aa1e0d24541a7b77da7595a7ac09",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/pc24.py",
+          "line": 188,
+          "function": "parking",
+          "sourceSHA256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-pipe-config",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/config.json",
+      "writers": [
+        {
+          "source": "installed/pricer_data.py",
+          "line": 508,
+          "function": "pipe_pull",
+          "sourceSHA256": "bf72f94f4dd5ea5b40c8be8c2cb8ff932cf568c27f074a40bcd540ba911c140c",
+          "tasks": [
+            "OmniAgent pricer-data"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-boards-proposal-followups",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "writers": [
+        {
+          "source": "installed/followups.py",
+          "line": 819,
+          "function": "_run",
+          "sourceSHA256": "34718e609f6880501c7c5ccbcd9794a29060fa9e8082fdfd569b5a0a84f8e3c0",
+          "tasks": [
+            "Omni Follow-ups - drafts",
+            "Omni Follow-ups - plan"
+          ],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "reports-items",
+      "path": "Open Construction Projects/Claude outputs/boards/reports/items.json",
+      "writers": [
+        {
+          "source": "tools/pc24.py",
+          "line": 111,
+          "function": "import_reports",
+          "sourceSHA256": "c96a6b5129977c82730335f9b68f6b07f8cf7eafb15d7b6d5b7d351aaa1ad6ca",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "installed/pc24.py",
+          "line": 111,
+          "function": "import_reports",
+          "sourceSHA256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-boards-service-todo-state",
+      "path": "Open Construction Projects/Claude outputs/boards/service/todo-state.json",
+      "writers": [
+        {
+          "source": "tools/test_operating_requests26.py",
+          "line": 22,
+          "function": "test_identity_privileged_patch_and_stale_change_refused",
+          "sourceSHA256": "f8b0cb335095dff71c837e1420b61d177f6c9e761e4e2c831771ce25767c83af",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": false,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-gate-project-docs-last-success26",
+      "path": "Open Construction Projects/Claude outputs/gate/project-docs/last-success26.json",
+      "writers": [
+        {
+          "source": "tools/pc26/project_docs26.py",
+          "line": 52,
+          "function": "publish",
+          "sourceSHA256": "7d9c67ec120f518525b908de1095bc55fbf792125e1723ca68b7b9e597f7c2ac",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "source-gate-project-docs-manifest26",
+      "path": "Open Construction Projects/Claude outputs/gate/project-docs/manifest26.json",
+      "writers": [
+        {
+          "source": "tools/pc26/project_docs26.py",
+          "line": 51,
+          "function": "publish",
+          "sourceSHA256": "7d9c67ec120f518525b908de1095bc55fbf792125e1723ca68b7b9e597f7c2ac",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    },
+    {
+      "feedId": "catalog-wrapup-wrapup",
+      "path": "Open Construction Projects/Claude outputs/wrapup/wrapup.html",
+      "writers": [
+        {
+          "source": "tools/test_pc24.py",
+          "line": 94,
+          "function": "test_team_wrap_preserves_operations_and_removes_scoring",
+          "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        },
+        {
+          "source": "tools/test_pc24.py",
+          "line": 99,
+          "function": "test_team_wrap_preserves_operations_and_removes_scoring",
+          "sourceSHA256": "9984bec601266fdec750441f0cb50cf2a1e76133b69c5218d8d6c49a95875780",
+          "tasks": [],
+          "evidenceKind": "actual source AST output path at writer callsite; no job executed"
+        }
+      ],
+      "contractPublished": true,
+      "currentSourceValidated": true,
+      "guardDeployed": false
+    }
+  ],
+  "guardSHA256": "44a7cccbbf8e7f727c791f0fc268678c529a08d4ba6b85a67a4413e863feb87f",
+  "artifactFormatPolicyQualified": true,
+  "artifactEvidence": "artifact-contracts28-evidence.json",
+  "broadlyDeployed": false
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "version",
+    "kind",
+    "mediaType",
+    "byteLength",
+    "sha256",
+    "syntaxValid",
+    "elementCount",
+    "scriptCount",
+    "styleCount",
+    "handlerCount"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8388608
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "syntaxValid": {
+      "const": true
+    },
+    "kind": {
+      "const": "html"
+    },
+    "mediaType": {
+      "const": "text/html"
+    },
+    "elementCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scriptCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "styleCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "handlerCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

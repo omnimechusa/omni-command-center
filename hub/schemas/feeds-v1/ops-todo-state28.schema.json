@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "docs",
+    "updatedAt",
+    "by",
+    "actor",
+    "changedId"
+  ],
+  "properties": {
+    "docs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[-\\w]{1,80}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "actor",
+          "by",
+          "_at",
+          "revision"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[-\\w]{1,80}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "done"
+            ]
+          },
+          "due": {
+            "anyOf": [
+              {
+                "const": ""
+              },
+              {
+                "type": "string",
+                "format": "date"
+              }
+            ]
+          },
+          "assignee": {
+            "type": "string",
+            "enum": [
+              "Tom",
+              "Lucas",
+              "Josh",
+              "Jack",
+              "Tim",
+              "Crew"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[\\w.-]+$"
+          },
+          "by": {
+            "type": "string",
+            "pattern": "^[\\w.-]+@omnimechusa\\.com$"
+          },
+          "_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[-\\w]{1,80}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "by": {
+      "type": "string",
+      "pattern": "^[\\w.-]+@omnimechusa\\.com$"
+    },
+    "actor": {
+      "type": "string",
+      "pattern": "^[\\w.-]+$"
+    },
+    "changedId": {
+      "type": "string",
+      "pattern": "^[-\\w]{1,80}$"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "folders": {
+      "type": "integer"
+    },
+    "mailbox": {
+      "type": "string"
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "folderName": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "count",
+          "total"
+        ]
+      }
+    },
+    "messages": {
+      "type": "integer"
+    },
+    "months": {
+      "type": "integer"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "folders",
+    "mailbox"
+  ]
+}

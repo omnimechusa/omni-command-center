@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "chat": {
+            "type": "string"
+          },
+          "chat2": {
+            "type": "string"
+          },
+          "n": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "p": {
+            "type": "string"
+          },
+          "proj": {
+            "type": "string"
+          },
+          "s": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "next"
+            ],
+            "properties": {
+              "next": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "chat2",
+              "next"
+            ],
+            "properties": {
+              "chat2": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "chat",
+              "n"
+            ],
+            "properties": {
+              "chat": {
+                "type": "string"
+              },
+              "n": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "chat",
+              "chat2"
+            ],
+            "properties": {
+              "chat": {
+                "type": "string"
+              },
+              "chat2": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "title",
+              "chat2"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "chat2": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

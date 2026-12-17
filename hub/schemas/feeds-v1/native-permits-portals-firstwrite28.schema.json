@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "addedAt": {
+            "type": "string"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "lastChecked": {
+            "type": "string"
+          },
+          "loginStatus": {
+            "type": "string"
+          },
+          "needsTom": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "jurisdiction"
+            ],
+            "properties": {
+              "jurisdiction": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "needsTom"
+            ],
+            "properties": {
+              "needsTom": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

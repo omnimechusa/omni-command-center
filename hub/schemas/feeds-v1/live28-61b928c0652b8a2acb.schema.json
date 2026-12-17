@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "completeInboxRead": {
+      "type": "boolean"
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "abridged": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "type": "string"
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "detailPath": {
+            "type": "string"
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "email"
+            ]
+          },
+          "gid": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "imid": {
+            "type": "string"
+          },
+          "job": {
+            "type": "object",
+            "properties": {
+              "learnedFolder": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "numbersFromText": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "learnedFolder",
+              "numbersFromText"
+            ]
+          },
+          "prior": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "string"
+                },
+                "who": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "line",
+                "who"
+              ]
+            }
+          },
+          "received": {
+            "type": "string"
+          },
+          "sourceHash": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "status"
+        ]
+      }
+    },
+    "mailbox": {
+      "type": "string"
+    },
+    "packetMaxBytes": {
+      "type": "integer"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "waiting": {
+      "type": "integer"
+    },
+    "writer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs",
+    "completeInboxRead"
+  ]
+}

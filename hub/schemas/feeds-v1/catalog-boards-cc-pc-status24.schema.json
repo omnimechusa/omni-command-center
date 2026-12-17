@@ -1,0 +1,424 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "chatAt": {
+      "type": "string"
+    },
+    "chatExit": {
+      "type": "integer"
+    },
+    "chatRequest": {
+      "type": "string"
+    },
+    "checkedAt": {
+      "type": "string"
+    },
+    "classifierAt26": {
+      "type": "string"
+    },
+    "classifierSlot26": {
+      "type": "string"
+    },
+    "desk": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "released": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "active",
+        "reason"
+      ]
+    },
+    "deskLeftAt": {
+      "type": "number"
+    },
+    "emailClassifier26": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "autoCleared": {
+                  "type": "integer"
+                },
+                "inboxObserved": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "autoCleared",
+                "inboxObserved"
+              ]
+            }
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "exceptionRequests26": {
+      "type": "object",
+      "properties": {
+        "checkedAt": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "integer"
+        },
+        "rejectedFiles": {
+          "type": "integer"
+        },
+        "requests": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "pending",
+        "rejectedFiles"
+      ]
+    },
+    "fullHistory27": {
+      "type": "object",
+      "properties": {
+        "chats": {
+          "type": "integer"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "seats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "cached": {
+                "type": "integer"
+              },
+              "checkedAt": {
+                "type": "string"
+              },
+              "complete": {
+                "type": "boolean"
+              },
+              "listed": {
+                "type": "integer"
+              },
+              "projectDocsComplete": {
+                "type": "boolean"
+              },
+              "read": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "cached",
+              "complete"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "chats",
+        "complete"
+      ]
+    },
+    "fullHistoryAt27": {
+      "type": "string"
+    },
+    "ideaSources27": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "error",
+        "ok"
+      ]
+    },
+    "mailStats26": {
+      "type": "object",
+      "properties": {
+        "checkedAt": {
+          "type": "string"
+        },
+        "days": {
+          "type": "integer"
+        },
+        "graphReads": {
+          "type": "integer"
+        },
+        "today": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "days",
+        "graphReads"
+      ]
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "operatingRequests26": {
+      "type": "object",
+      "properties": {
+        "applied": {
+          "type": "integer"
+        },
+        "checkedAt": {
+          "type": "string"
+        },
+        "rejected": {
+          "type": "integer"
+        },
+        "superseded": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "applied",
+        "rejected"
+      ]
+    },
+    "operatingSources27": {
+      "type": "object",
+      "properties": {
+        "jobs": {
+          "type": "integer"
+        },
+        "quarterCallbacks": {
+          "type": "integer"
+        },
+        "sourceAvailable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "jobs",
+        "quarterCallbacks"
+      ]
+    },
+    "parking": {
+      "type": "object",
+      "properties": {
+        "added": {
+          "type": "integer"
+        },
+        "sources": {
+          "type": "integer"
+        },
+        "withdrawnUnverified": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "added",
+        "sources"
+      ]
+    },
+    "permitSourceStatus26": {
+      "type": "object",
+      "properties": {
+        "checkedAt": {
+          "type": "string"
+        },
+        "lastWriterAt": {
+          "type": "string"
+        },
+        "lastWriterResult": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "writer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "lastWriterAt",
+        "lastWriterResult"
+      ]
+    },
+    "photoTrace26": {
+      "type": "object",
+      "properties": {
+        "added": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "added",
+        "files"
+      ]
+    },
+    "problemFiling": {
+      "type": "object",
+      "properties": {
+        "apply": {
+          "type": "boolean"
+        },
+        "checkedAt": {
+          "type": "string"
+        },
+        "confirmedMoves": {
+          "type": "integer"
+        },
+        "deleted": {
+          "type": "integer"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "scanned": {
+          "type": "integer"
+        },
+        "selected": {
+          "type": "integer"
+        },
+        "sent": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "apply",
+        "confirmedMoves"
+      ]
+    },
+    "problemFilingAt": {
+      "type": "string"
+    },
+    "problemFilingOk": {
+      "type": "boolean"
+    },
+    "replyInput26": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "graphWrites": {
+          "type": "integer"
+        },
+        "messages": {
+          "type": "integer"
+        },
+        "needsClassificationOrDraft": {
+          "type": "integer"
+        },
+        "threads": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "graphWrites",
+        "messages"
+      ]
+    },
+    "reports": {
+      "type": "object",
+      "properties": {
+        "added": {
+          "type": "integer"
+        },
+        "matchingMessages": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "rows",
+        "added"
+      ]
+    },
+    "reportsAt": {
+      "type": "string"
+    },
+    "reportsOk": {
+      "type": "boolean"
+    },
+    "teamWrap": {
+      "type": "object",
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        },
+        "checkedAt": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "sourceAsOf": {
+          "type": "string"
+        },
+        "sourceHash": {
+          "type": "string"
+        },
+        "writer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "changed",
+        "sourceAsOf"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "reports",
+    "chatAt"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "AssignedEmail": {
+            "type": "string"
+          },
+          "AssignedTo": {
+            "type": "string"
+          },
+          "Description": {
+            "type": "string"
+          },
+          "DueDate": {
+            "type": "string"
+          },
+          "Modified": {
+            "type": "string"
+          },
+          "Priority": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "Status": {
+            "type": "string"
+          },
+          "Title": {
+            "type": "string"
+          },
+          "_at": {
+            "type": "string"
+          },
+          "listId": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "AssignedEmail",
+          "AssignedTo"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

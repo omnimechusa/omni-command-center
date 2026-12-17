@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "chatRows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "uploadPlan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "chatRows",
+    "uploadPlan",
+    "complete",
+    "blockers"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,2014 @@
+{
+  "at": "2026-12-17T04:01:29.471461+00:00",
+  "taskDefinitionsChanged": false,
+  "jobsExecutedByInventory": false,
+  "taskEntryCoverage": [
+    {
+      "task": "Omni AI Agents",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\AI\\run-agents.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni AR Latest",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\finance-data\\run-ar-latest.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni assistant - split iPhone texts",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\Users\\Tom Mitchell\\Apple\\MobileSync\\split-texts-hidden.vbs"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Award Watch",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\award-watch\\award_watch.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Bid Board advance",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\bidboard\\advance.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Bid Board scan - AM",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\bidboard\\scan.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Bid Board scan - PM",
+      "state": "Running",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\bidboard\\scan.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni BuildOps photo pull",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\Users\\Tom Mitchell\\AppData\\Local\\OmniJobBoard\\run-photo-pull-scheduled.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni CC queue watch",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\cc-queue-wake\\cc_queue_watch.py",
+        "C:\\OmniAgent\\OmniAgent\\cc-queue-wake\\cc_queue_watch.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni CC signature refresh",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run-cc-signature-graph.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Claude Feature Watch PC",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\feature-watch\\feature_watch_live.py",
+        "C:\\OmniAgent\\OmniAgent\\feature-watch\\feature_watch_live.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Codex field-knowledge-delta",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\runner\\run_job.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Codex ideas-judgment-r27",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\runner\\run_job.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Codex lucas-filing-backstop",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\runner\\run_job.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Codex reply-drafts",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\runner\\run_job.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Codex todo-done-check",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\runner\\run_job.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni COM cutover check",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\com_cutover_check.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\com_cutover_check.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni content push",
+      "state": "Ready",
+      "entryPaths": [],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni content watchdog",
+      "state": "Ready",
+      "entryPaths": [],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni field report media",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fieldreports\\run-media.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Field Reports",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fieldreports\\fieldreports.py",
+        "C:\\OmniAgent\\OmniAgent\\fieldreports\\fieldreports.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Filing Learner",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\command-center18\\folder-learn18.py",
+        "C:\\OmniAgent\\OmniAgent\\command-center18\\folder-learn18.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni FK mail prefilter",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fk\\mail_prefilter.py",
+        "C:\\OmniAgent\\OmniAgent\\fk\\mail_prefilter.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni FK project push",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fieldknowledge\\fk_project_push.py",
+        "C:\\OmniAgent\\OmniAgent\\fieldknowledge\\fk_project_push.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni FK project push watcher",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fieldknowledge\\fk_project_push.py",
+        "C:\\OmniAgent\\OmniAgent\\fieldknowledge\\fk_project_push.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Follow-ups - drafts",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\followups\\followups.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Follow-ups - plan",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\followups\\followups.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate bidboard",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate closeout",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate content",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate folder-sync",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate pricer",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni gate systems",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gate\\gate.py",
+        "C:\\OmniAgent\\OmniAgent\\gate\\gate.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni incidents pull",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\incidents\\pull_incidents.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Job Board weekly",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\Users\\Tom Mitchell\\AppData\\Local\\OmniJobBoard\\runner.py",
+        "C:\\OmniAgent\\Mitchell\\AppData\\Local\\OmniJobBoard\\runner.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Jobsite Agent",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\jobsite\\run_jobsite.py",
+        "C:\\OmniAgent\\OmniAgent\\jobsite\\run_jobsite.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Lead Times",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\leadtime\\run-leadtime-graph.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Lead Times - Afternoon",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\leadtime\\run-leadtime-graph.cmd"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Lead Times - Needs",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\leadtime\\leadtime.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni LeadTime Recipient Switch",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\leadtime\\switch-digest-recipients.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Lucas filing",
+      "state": "Ready",
+      "entryPaths": [],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Maintenance Pull",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\maint\\pull.py",
+        "C:\\OmniAgent\\OmniAgent\\maint\\pull.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Parking Ingest",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:\\OmniAgent\\command-center18\\parking-ingest18.py",
+        "C:\\OmniAgent\\OmniAgent\\command-center18\\parking-ingest18.py"
+      ],
+      "ioGuardCoverage": "explicit_python_scope_installed",
+      "integration": "Existing parking launcher bootstrap; child native/subprocess writers still need explicit adapters",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni QBO live",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\qbolive\\qbolive.py",
+        "C:\\OmniAgent\\OmniAgent\\qbolive\\qbolive.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni QR Job Names",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\qr\\jobs_feed.py",
+        "C:\\OmniAgent\\OmniAgent\\qr\\jobs_feed.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni QR Redirect Agent",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\qr\\redirect_agent.py",
+        "C:\\OmniAgent\\OmniAgent\\qr\\redirect_agent.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni QR Sticker Filing",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\qr\\file_stickers.py",
+        "C:\\OmniAgent\\OmniAgent\\qr\\file_stickers.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Round20 Watchdog",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\gatedispatch\\watchdog.py",
+        "C:\\OmniAgent\\OmniAgent\\gatedispatch\\watchdog.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Service Jobs Index",
+      "state": "Disabled",
+      "entryPaths": [
+        "C:/OmniAgent/service/jobs-index.py",
+        "C:\\OmniAgent\\OmniAgent\\service\\jobs-index.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni shift dayplan",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\shifts\\shifts.py",
+        "C:\\OmniAgent\\OmniAgent\\shifts\\shifts.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Site Check Crawl",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\site-check\\site-check.ps1"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Spend Watch",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\spendwatch\\spendwatch.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Spend Watch - drafts",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\spendwatch\\drafts.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "Omni Spend Watch - health",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\OmniAgent\\common\\run_graph_job.py",
+        "C:\\OmniAgent\\spendwatch\\health.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Shared Graph child launcher patch available",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent dispatch pull",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\wrapup\\dispatch_pull.py",
+        "C:\\OmniAgent\\OmniAgent\\wrapup\\dispatch_pull.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent FK change scan",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\fieldknowledge\\fk_changed_scan.py",
+        "C:\\OmniAgent\\OmniAgent\\fieldknowledge\\fk_changed_scan.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent folder sync plan",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\foldersync\\folder_sync.py",
+        "C:\\OmniAgent\\OmniAgent\\foldersync\\folder_sync.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent nightly To Do rollover",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\assistant\\tools\\nightly_todo.py",
+        "C:\\OmniAgent\\outputs\\assistant\\tools\\nightly_todo.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent P&L by class",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\finance-data\\plclass.py",
+        "C:\\OmniAgent\\OmniAgent\\finance-data\\plclass.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent paymix",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\finance-data\\paymix.py",
+        "C:\\OmniAgent\\OmniAgent\\finance-data\\paymix.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent pricer-data",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\pricer-data\\pricer_data.py",
+        "C:\\OmniAgent\\OmniAgent\\pricer-data\\pricer_data.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent scorecard",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\scorecard\\run_scorecard.py",
+        "C:\\OmniAgent\\OmniAgent\\scorecard\\run_scorecard.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent site board",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\site\\site_board.py",
+        "C:\\OmniAgent\\OmniAgent\\site\\site_board.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent site metrics",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\site\\site_metrics.py",
+        "C:\\OmniAgent\\OmniAgent\\site\\site_metrics.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    },
+    {
+      "task": "OmniAgent texts extract",
+      "state": "Ready",
+      "entryPaths": [
+        "C:\\OmniAgent\\texts\\texts_extract.py",
+        "C:\\OmniAgent\\OmniAgent\\texts\\texts_extract.py"
+      ],
+      "ioGuardCoverage": "NOT_INTEGRATED",
+      "integration": "Explicit entry bootstrap or reviewed launcher wrapper required; task definition unchanged",
+      "volumeTripObserved": false
+    }
+  ],
+  "staticWriterCandidates": [
+    {
+      "path": "C:\\OmniAgent\\codex_all_support.py",
+      "writeCallLines": [
+        21,
+        24,
+        31
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\collect-evidence26.py",
+      "writeCallLines": [
+        6,
+        7,
+        9,
+        11,
+        16,
+        20,
+        24
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\diagnose-task-launch26.ps1",
+      "writeCallLines": [
+        41
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finalize-requirements26.py",
+      "writeCallLines": [
+        7,
+        115
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finalize-round27.py",
+      "writeCallLines": [
+        8,
+        14,
+        19,
+        45,
+        57
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fix-pc-tasks-1215.ps1",
+      "writeCallLines": [
+        23,
+        26,
+        36,
+        68
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\permit-logins.ps1",
+      "writeCallLines": [
+        16
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\report-round27-final.py",
+      "writeCallLines": [
+        55,
+        58
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\set-logged-off.ps1",
+      "writeCallLines": [
+        30,
+        42
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\watch.ps1",
+      "writeCallLines": [
+        31,
+        44,
+        75
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\write-report26.py",
+      "writeCallLines": [
+        6,
+        113
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\award-watch\\award_watch.py",
+      "writeCallLines": [
+        65,
+        565,
+        567
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\bidboard\\advance.py",
+      "writeCallLines": [
+        72,
+        95,
+        98,
+        99,
+        418,
+        513,
+        736
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\bidboard\\bidmail.py",
+      "writeCallLines": [
+        89,
+        138,
+        608
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\bidboard\\putaway.py",
+      "writeCallLines": [
+        54,
+        57,
+        58
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\bidboard\\scan.py",
+      "writeCallLines": [
+        459,
+        468,
+        487,
+        506
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\cc-queue\\cc_queue_wake.py",
+      "writeCallLines": [
+        69,
+        72
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\cc-queue-wake\\cc_queue_watch.py",
+      "writeCallLines": [
+        61,
+        77,
+        78,
+        83
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\ccqueue\\repair_queue_trigger.py",
+      "writeCallLines": [
+        32
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\ccqueue\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\chatlist\\chatlist.py",
+      "writeCallLines": [
+        89
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\chatlist\\chats_merge.py",
+      "writeCallLines": [
+        48,
+        49
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\chatlist\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center18\\folder-learn18.py",
+      "writeCallLines": [
+        47
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center18\\parking-ingest18.py",
+      "writeCallLines": [
+        27
+      ],
+      "explicitGuardMention": true
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center18\\parking_sync23.py",
+      "writeCallLines": [
+        19,
+        20
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\chat_export24.py",
+      "writeCallLines": [
+        24,
+        25,
+        193
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\email_classifier26.py",
+      "writeCallLines": [
+        26
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\exception_requests26.py",
+      "writeCallLines": [
+        30
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\full_history27.py",
+      "writeCallLines": [
+        51
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\mailstats26.py",
+      "writeCallLines": [
+        26
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\operating_requests26.py",
+      "writeCallLines": [
+        20
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\operating_sources27.py",
+      "writeCallLines": [
+        15
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\pc24.py",
+      "writeCallLines": [
+        30,
+        90,
+        215
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\photo_trace26.py",
+      "writeCallLines": [
+        20,
+        21
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\raw_state27.py",
+      "writeCallLines": [
+        77,
+        78
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\replay_email26.py",
+      "writeCallLines": [
+        29,
+        30
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\reply_input26.py",
+      "writeCallLines": [
+        18
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\command-center24\\team_requests27.py",
+      "writeCallLines": [
+        74
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\cc_signature.py",
+      "writeCallLines": [
+        22,
+        74,
+        117,
+        159,
+        223
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\compare_cutover_1207.py",
+      "writeCallLines": [
+        117
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\com_cutover_check.py",
+      "writeCallLines": [
+        111,
+        113,
+        115,
+        141,
+        142,
+        147,
+        148
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\cutover_runtime.py",
+      "writeCallLines": [
+        43
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\finish_followups_compare_1208.py",
+      "writeCallLines": [
+        17
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\finish_followups_live_read_1208.py",
+      "writeCallLines": [
+        25
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\finish_followups_probe_1208.py",
+      "writeCallLines": [
+        16,
+        32,
+        42,
+        44
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\job_notifications.py",
+      "writeCallLines": [
+        20,
+        21,
+        41
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\mailgraph.py",
+      "writeCallLines": [
+        80
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\probe_cutover_1207.py",
+      "writeCallLines": [
+        31
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\synced_io_guard.py",
+      "writeCallLines": [
+        36,
+        37,
+        105,
+        155,
+        170,
+        171,
+        179,
+        184,
+        229,
+        236,
+        241,
+        247,
+        248,
+        249,
+        256
+      ],
+      "explicitGuardMention": true
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\test_cutover.py",
+      "writeCallLines": [
+        16,
+        17,
+        24,
+        26
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\common\\test_job_notifications.py",
+      "writeCallLines": [
+        19
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\contentpush\\contentpush.py",
+      "writeCallLines": [
+        84,
+        89,
+        101
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\contentpush\\set-key.ps1",
+      "writeCallLines": [
+        13
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\contentwatch\\contentwatch.py",
+      "writeCallLines": [
+        45,
+        180,
+        246
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\feature-watch\\feature_watch_live.py",
+      "writeCallLines": [
+        171
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\feature-watch\\runtime21.py",
+      "writeCallLines": [
+        21,
+        22,
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\feed-health23\\feed_registry23.py",
+      "writeCallLines": [
+        32,
+        33
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\fix_watchdog.py",
+      "writeCallLines": [
+        62,
+        64,
+        67
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\fk_changed_scan.pre-push.py",
+      "writeCallLines": [
+        81,
+        82,
+        85,
+        95
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\fk_changed_scan.py",
+      "writeCallLines": [
+        106,
+        107,
+        110,
+        120
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\fk_project_push.py",
+      "writeCallLines": [
+        15,
+        16
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\flow_tom.py",
+      "writeCallLines": [
+        18
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\inspect_connector.py",
+      "writeCallLines": [
+        8
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\inspect_fk.py",
+      "writeCallLines": [
+        13
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\inspect_flows.py",
+      "writeCallLines": [
+        10
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\install_tasks.ps1",
+      "writeCallLines": [
+        13
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\probe_requests.py",
+      "writeCallLines": [
+        11
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\run_watchdog.py",
+      "writeCallLines": [
+        6
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\test_fk.py",
+      "writeCallLines": [
+        16,
+        17,
+        23,
+        32
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\undo_fk_push.py",
+      "writeCallLines": [
+        24
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\verify_watchdog.py",
+      "writeCallLines": [
+        7
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\watchdog_proof.py",
+      "writeCallLines": [
+        12
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\watchdog_runs.py",
+      "writeCallLines": [
+        6
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldknowledge\\write_report.py",
+      "writeCallLines": [
+        84
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldreports\\crew_roster.py",
+      "writeCallLines": [
+        74,
+        75
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldreports\\fieldreports.py",
+      "writeCallLines": [
+        38,
+        179
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fieldreports\\fieldreports_media.py",
+      "writeCallLines": [
+        143,
+        144
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finance-data\\ar_latest.py",
+      "writeCallLines": [
+        322,
+        328,
+        329
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finance-data\\build_mix.py",
+      "writeCallLines": [
+        94
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finance-data\\paymix.py",
+      "writeCallLines": [
+        55,
+        90,
+        93,
+        98,
+        99,
+        116,
+        117,
+        145,
+        146
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finance-data\\plclass.py",
+      "writeCallLines": [
+        32,
+        129,
+        131
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\finance-data\\plclass_mail23.py",
+      "writeCallLines": [
+        24
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\fk\\mail_prefilter.py",
+      "writeCallLines": [
+        336,
+        355,
+        356,
+        360,
+        370,
+        382
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\foldersync\\folder_sync.py",
+      "writeCallLines": [
+        53,
+        146,
+        147
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\foldersync\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\followups\\backlog.py",
+      "writeCallLines": [
+        127
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\followups\\followups.py",
+      "writeCallLines": [
+        55,
+        415,
+        814,
+        815,
+        818
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\gate\\gate.py",
+      "writeCallLines": [
+        46,
+        49,
+        455
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\gatedispatch\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\incidents\\pull_incidents.py",
+      "writeCallLines": [
+        284,
+        285,
+        292
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\jobsite\\jobsite_agent.py",
+      "writeCallLines": [
+        168
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\install-needs.ps1",
+      "writeCallLines": [
+        8
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime.pre-board.py",
+      "writeCallLines": [
+        77,
+        78,
+        83,
+        85
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime.py",
+      "writeCallLines": [
+        186,
+        193
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime_extract.py",
+      "writeCallLines": [
+        18
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime_mail.py",
+      "writeCallLines": [
+        46
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime_needs.py",
+      "writeCallLines": [
+        493
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\leadtime_qbo.py",
+      "writeCallLines": [
+        240,
+        257,
+        258,
+        286
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\switch-digest-recipients.pre-round20.ps1",
+      "writeCallLines": [
+        18,
+        19
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\switch-digest-recipients.ps1",
+      "writeCallLines": [
+        31,
+        33,
+        43
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\test_finish.py",
+      "writeCallLines": [
+        28
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\test_finish_rollup.py",
+      "writeCallLines": [
+        12
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\leadtime\\test_needs.py",
+      "writeCallLines": [
+        22,
+        117
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\lucasfiling\\lucas_filing.py",
+      "writeCallLines": [
+        94,
+        506,
+        512,
+        513
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\maint\\pull.py",
+      "writeCallLines": [
+        30,
+        33,
+        138,
+        139,
+        179,
+        222
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\maint\\runtime21.py",
+      "writeCallLines": [
+        21,
+        22,
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\olympus\\olympus.py",
+      "writeCallLines": [
+        152
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\olympus\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\outlook-contacts\\Apply-Contacts.ps1",
+      "writeCallLines": [
+        44
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\outlook-contacts\\Scan-Contacts.ps1",
+      "writeCallLines": [
+        18
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\pricer-data\\pricer_data.py",
+      "writeCallLines": [
+        51,
+        67,
+        68,
+        567
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbo-margin-extension\\runtime21.py",
+      "writeCallLines": [
+        21,
+        22,
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbolive\\qbolive.py",
+      "writeCallLines": [
+        64,
+        68,
+        413,
+        416,
+        433
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbolive\\redact_fixtures.py",
+      "writeCallLines": [
+        22
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbolive\\runtime21.py",
+      "writeCallLines": [
+        21,
+        22,
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbolive\\setup.py",
+      "writeCallLines": [
+        44
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qbolive\\test_qbolive.py",
+      "writeCallLines": [
+        31
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\file_stickers.py",
+      "writeCallLines": [
+        63,
+        192
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\jobs_feed.py",
+      "writeCallLines": [
+        44
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\qr_common.py",
+      "writeCallLines": [
+        28,
+        33
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\redirect_agent.py",
+      "writeCallLines": [
+        467
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\test_credentials.py",
+      "writeCallLines": [
+        18
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\test_file_stickers.py",
+      "writeCallLines": [
+        29,
+        33,
+        64,
+        79,
+        96,
+        118,
+        119,
+        144
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\qr\\test_redirect_agent.py",
+      "writeCallLines": [
+        29,
+        64,
+        73,
+        88,
+        99
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\raw27-fix\\patch_local.py",
+      "writeCallLines": [
+        9,
+        33,
+        39,
+        43,
+        46,
+        58,
+        62
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\runner\\deploy.ps1",
+      "writeCallLines": [
+        23,
+        30,
+        35,
+        40,
+        42,
+        43
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\runner\\register_tasks.ps1",
+      "writeCallLines": [
+        36
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\auth.py",
+      "writeCallLines": [
+        11
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\calc.py",
+      "writeCallLines": [
+        154,
+        155
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\make_exports.py",
+      "writeCallLines": [
+        183
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\pull.py",
+      "writeCallLines": [
+        40,
+        42,
+        43,
+        44,
+        47,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\run_periods.py",
+      "writeCallLines": [
+        70,
+        71
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\scorecard\\run_scorecard.py",
+      "writeCallLines": [
+        76,
+        81,
+        104,
+        109,
+        112,
+        122,
+        124,
+        125
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\service\\jobs-index.py",
+      "writeCallLines": [
+        68,
+        69
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\shifts\\project_docs26.py",
+      "writeCallLines": [
+        24
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\shifts\\runtime21.py",
+      "writeCallLines": [
+        21,
+        22,
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\site\\site_board.py",
+      "writeCallLines": [
+        23,
+        118,
+        128
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\site\\site_metrics.py",
+      "writeCallLines": [
+        26,
+        169,
+        170
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\site-check\\site-check.ps1",
+      "writeCallLines": [
+        213,
+        214,
+        215
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\finish_rules_1207.py",
+      "writeCallLines": [
+        35
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\finish_sources_1207.py",
+      "writeCallLines": [
+        23
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\install-spendwatch.ps1",
+      "writeCallLines": [
+        11
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\sample_audit.py",
+      "writeCallLines": [
+        69
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\sources.py",
+      "writeCallLines": [
+        79,
+        203
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\spendwatch\\spendwatch.py",
+      "writeCallLines": [
+        23,
+        112,
+        252,
+        271
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\texts\\texts_extract.py",
+      "writeCallLines": [
+        28,
+        62,
+        63
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\todo-donecheck-review-20261209-final\\run_review.py",
+      "writeCallLines": [
+        13,
+        40
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\tools\\package-omni-plugin.ps1",
+      "writeCallLines": [
+        157,
+        163
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\tools\\test-package-omni-plugin.ps1",
+      "writeCallLines": [
+        15,
+        30,
+        36,
+        50
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\toolsync\\runtime.py",
+      "writeCallLines": [
+        42,
+        45,
+        52
+      ],
+      "explicitGuardMention": false
+    },
+    {
+      "path": "C:\\OmniAgent\\wrapup\\dispatch_pull.py",
+      "writeCallLines": [
+        22,
+        62,
+        63
+      ],
+      "explicitGuardMention": false
+    }
+  ],
+  "scope": "Immediate code files in active C:/OmniAgent job directories; no recursive raw/data scan. Dynamic/native/subprocess writes need owner review.",
+  "allWritersProtected": false,
+  "actualNormalRunThresholdTrips": [],
+  "thresholdObservation": "No trips observed in the current real local guard log",
+  "recentGuardEvents": []
+}

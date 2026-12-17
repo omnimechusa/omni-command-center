@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "BASE": {
+            "type": "object",
+            "properties": {
+              "permit": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "integer"
+                  },
+                  "com": {
+                    "type": "integer"
+                  },
+                  "conf": {
+                    "type": "integer"
+                  },
+                  "d": {
+                    "type": "string"
+                  },
+                  "res": {
+                    "type": "integer"
+                  },
+                  "src": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "city",
+                  "com"
+                ]
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "conf": {
+                    "type": "integer"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "v": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "conf",
+                  "src"
+                ]
+              },
+              "res": {
+                "type": "object",
+                "properties": {
+                  "conf": {
+                    "type": "integer"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "v": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "conf",
+                  "src"
+                ]
+              }
+            },
+            "additionalProperties": true
+          },
+          "IT": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "conf": {
+                  "type": "integer"
+                },
+                "d": {
+                  "type": "string"
+                },
+                "ft": {
+                  "type": "integer"
+                },
+                "g": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "three": {
+                  "type": "boolean"
+                },
+                "v": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "id",
+                "conf"
+              ]
+            }
+          },
+          "QUOTES": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cal": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "job": {
+                  "type": "string"
+                },
+                "no": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "paid": {
+                  "type": "boolean"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "date",
+                "total"
+              ]
+            }
+          },
+          "RATE": {
+            "type": "integer"
+          },
+          "_at": {
+            "type": "string"
+          },
+          "_by": {
+            "type": "string"
+          },
+          "_checked": {
+            "type": "string"
+          },
+          "_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "BASE"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

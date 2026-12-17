@@ -1,0 +1,17 @@
+--- C:\AI\round28\tools\pc28\fallback_sources28.py
++++ C:\AI\round28\tools\pc28\fallback_sources28.py
+@@ -28,7 +28,13 @@
+             p=fixed[name]
+         else:
+             if 'raw27' in name.lower() or '..' in Path(name).parts or Path(name).is_absolute():raise SourceError('unsafe_source')
+-            p=self.root/name
++            
++            if name=='boards/cc/chat-history27/index.json':
++                import importlib.util
++                helper=Path('C:/OmniAgent/command-center24/local_sources27.py')
++                spec=importlib.util.spec_from_file_location('fallback_local_sources27',helper);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++                p=module.read_path(self.root,name)
++            else:p=self.root/name
+         try:
+             before=p.stat()
+             if before.st_size>16_000_000:raise SourceError('bounded_source_too_large')

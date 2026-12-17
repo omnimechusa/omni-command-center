@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "isFromMe": {
+            "type": "boolean"
+          },
+          "rowid": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "text",
+          "from"
+        ]
+      }
+    },
+    "newThisRun": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "messages",
+    "newThisRun"
+  ]
+}

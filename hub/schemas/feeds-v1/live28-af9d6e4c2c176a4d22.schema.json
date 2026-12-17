@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "agreement": {
+            "type": "string"
+          },
+          "agreementId": {
+            "type": "string"
+          },
+          "agreementNo": {
+            "type": "string"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "due": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "inThisQ": {
+            "type": "boolean"
+          },
+          "job": {
+            "type": "string"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "lane": {
+            "type": "string"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "needsOrder": {
+            "type": "boolean"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ordered": {
+            "type": "boolean"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "expectedBy": {
+                  "type": "string"
+                },
+                "po": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "vendor": {
+                  "type": "string"
+                },
+                "visitId": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "status",
+                "total"
+              ]
+            }
+          },
+          "property": {
+            "type": "string"
+          },
+          "quarter": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "visits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "tech": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "status",
+                "date"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "kind",
+          "status"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

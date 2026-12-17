@@ -1,0 +1,23 @@
+--- a/hub/src/actions.js
++++ b/hub/src/actions.js
+@@ -33,10 +33,12 @@
+ const decisionNames=['ui-decisions24','dispatch-state27','field-decisions27','callback-decisions27','checkin-decisions27'];
+ const toolBoards='(?:pipe|plumb|duct|elec|electrical|hpwh|credits|rebates|loadcalc|heatwise|codes|qr|permits)';
+ const personalCollections=['active','sunk','rlearn'];
++const legacyTeamCollections=['work','chatnames','chats-meta','chats','lastreplies','field-actions','incidents-decisions','replyq'];
+ const requestKinds=profile=>isOwner(profile)?['exception-requests','exception-decisions']:[...(allowedTab(profile,'construction')||allowedTab(profile,'service')?['ops-requests','exception-requests','leadtime-requests']:[]),...(allowedTab(profile,'service')?['callback-link-requests']:[]),...(allowedTab(profile,'hr','uniforms')?['uniform-requests']:[])];
+ export function fileWriteRules(profile){
+  const owner=isOwner(profile),root=owner?'cc':ownDataRoot(profile);
+  const exact=[...writeCapabilities(profile).legacyFiles,...writeCapabilities(profile).ownFiles,...['construction','service'].filter(area=>allowedTab(profile,area)).map(area=>BOARDS+'/'+area+'/todo-state.json'),...personalCollections.map(n=>BOARDS+'/'+root+'/'+n+'.json'),...(owner?[BOARDS+'/cc/chat-refresh.json',BOARDS+'/maint/refresh.json',...Object.values(PEOPLE).map(p=>BOARDS+'/people/'+p.email+'.json'),BOARDS+'/jobboard/exclusions.json',BOARDS+'/jobboard/excluded.json',BOARDS+'/jobboard/exception-decisions.json']:[])];
++ if(!owner)exact.push(...legacyTeamCollections.map(name=>BOARDS+'/'+root+'/'+name+'.json'));
+  const base=BOARDS.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return {paths:[...new Set(exact)],patterns:[...(owner?['^'+base+'/people/[a-z0-9][a-z0-9._+\\-]{0,63}@omnimechusa\\.com\\.json$','^'+base+'/cc/exception-(?:requests|decisions)/[a-fA-F0-9-]{36}\\.json$','^'+base+'/'+toolBoards+'/(?:config|runs|quotes|settings)\\.json$']:['^'+base+'/'+regexEscape(root)+'/(?:'+(requestKinds(profile).join('|')||'(?!)')+')/[a-fA-F0-9-]{36}\\.json$','^'+base+'/'+regexEscape(root)+'/tools/'+toolBoards+'/(?:config|runs|quotes|settings)\\.json$']),'^'+base+'/'+regexEscape(root)+'/incentives/requests/[a-fA-F0-9-]{36}\\.json$','^'+base+'/'+regexEscape(root)+'/tool-runs/[a-z0-9_-]+/[a-zA-Z0-9_.-]+\\.json$'],textPatterns:['^'+base+'/'+regexEscape(root)+'/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){1,5}\\.(?:txt|csv|json)$'],folderPatterns:['^'+base+'/'+regexEscape(root)+'/incentives(?:/requests)?$','^'+base+'/'+regexEscape(root)+'/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){0,4}$',...(!owner?['^'+base+'/'+regexEscape(root)+'$','^'+base+'/'+regexEscape(root)+'/tools(?:/'+toolBoards+')?$']:[])],copyPatterns:['^'+base+'/'+regexEscape(root)+'/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){1,5}\\.(?:txt|csv|json)$']};
+ }
+@@ -57,6 +59,7 @@
+  if(new RegExp('^'+regexEscape(owner?'cc':ownDataRoot(profile))+'/incentives/requests/([a-f0-9-]{36})\\.json$','i').test(relative))return {type:'file',special:'incentive-request'};
+  if(relative=== (owner?'cc':ownDataRoot(profile))+'/inbox.json')return {type:'file',fields:['kind','ref','title','text','project','projectId','seat','when','status','requestedAt','deferUntilDesk','chatContext','source','createdAt','priority','from','proj','chat','was']};
+  const root=owner?'cc':ownDataRoot(profile);
++ if(!owner&&legacyTeamCollections.some(name=>relative===root+'/'+name+'.json'))return {type:'settings',special:'settings'};
+  if(personalCollections.some(n=>relative===root+'/'+n+'.json'))return {type:'settings',special:'settings'};
+  if(owner&&['cc/chat-refresh.json','maint/refresh.json'].includes(relative))return {type:'file',special:'refresh'};
+  if(owner&&/^people\/[a-z0-9][a-z0-9._+\-]{0,63}@omnimechusa\.com\.json$/.test(relative))return {type:'settings',special:'profile'};

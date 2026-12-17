@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "at"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "at"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "recs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "at"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "updatedAt"
+  ],
+  "additionalProperties": true
+}

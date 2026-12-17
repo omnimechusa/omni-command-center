@@ -1,0 +1,139 @@
+name: R28 rollback
+on:
+  workflow_dispatch:
+    inputs:
+      previous_pages_ref:
+        description: Existing previous Pages tag or full immutable commit SHA
+        required: true
+        type: string
+      previous_hub_ref:
+        description: Existing known-good Hub tag or full immutable main commit SHA
+        required: true
+        type: string
+      previous_hub_run_id:
+        description: Successful R28 checks push-to-main run producing that Hub package
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: omni-hub28-slot
+  cancel-in-progress: false
+jobs:
+  restore-hub-and-prepare-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: hub-production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_SWA_NAME: ${{ vars.AZURE_SWA_NAME }}
+      AZURE_FUNCTIONAPP_NAME: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+      R28_HUB_SLOT: ${{ vars.R28_HUB_SLOT }}
+      R28_HUB_URL: ${{ vars.R28_HUB_URL }}
+      R28_OVERLAY_CONTAINER: ${{ vars.R28_OVERLAY_CONTAINER }}
+      R28_AUDIT_TABLE: ${{ vars.R28_AUDIT_TABLE }}
+      R28_HEALTH_TABLE: ${{ vars.R28_HEALTH_TABLE }}
+      R28_DEPLOY_METHOD: ${{ vars.R28_DEPLOY_METHOD }}
+      R28_PACKAGE_STORAGE_ACCOUNT: ${{ vars.R28_PACKAGE_STORAGE_ACCOUNT }}
+      R28_PACKAGE_CONTAINER: ${{ vars.R28_PACKAGE_CONTAINER }}
+      R28_RUNTIME_MI_RESOURCE_ID: ${{ vars.R28_RUNTIME_MI_RESOURCE_ID }}
+      PAGES_REF: ${{ inputs.previous_pages_ref }}
+      HUB_REF: ${{ inputs.previous_hub_ref }}
+      HUB_RUN_ID: ${{ inputs.previous_hub_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate existing previous revisions (tag or immutable SHA)
+        id: refs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          function ResolvePrevious($value) {
+            if($value -match '^[0-9a-f]{40}$'){$ref=$value}
+            elseif($value -match '^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$'){$ref="refs/tags/$value"}
+            else{throw 'Only existing tags or full immutable SHAs are accepted'}
+            $commit=git rev-parse --verify "$ref`^{commit}"
+            if($LASTEXITCODE -or $commit -notmatch '^[0-9a-f]{40}$'){throw 'Requested previous revision does not exist'}
+            git merge-base --is-ancestor $commit origin/main
+            if($LASTEXITCODE){throw 'Previous revision must belong to main history'}
+            if($commit -eq (git rev-parse origin/main)){throw 'Current main is not a previous version'}
+            return $commit
+          }
+          $pages=ResolvePrevious $env:PAGES_REF
+          $hub=ResolvePrevious $env:HUB_REF
+          if($env:HUB_RUN_ID -notmatch '^[0-9]+$'){throw 'Immutable numeric workflow run ID required'}
+          "pages=$pages" >> $env:GITHUB_OUTPUT
+          "hub=$hub" >> $env:GITHUB_OUTPUT
+      - name: Verify Hub artifact provenance
+        uses: actions/github-script@v7
+        env:
+          HUB_COMMIT: ${{ steps.refs.outputs.hub }}
+        with:
+          script: |
+            const {data:r}=await github.rest.actions.getWorkflowRun({...context.repo,run_id:Number(process.env.HUB_RUN_ID)});
+            if(r.conclusion!=='success'||r.event!=='push'||r.head_branch!=='main'||r.head_sha!==process.env.HUB_COMMIT||r.head_repository.full_name!==context.repo.owner+'/'+context.repo.repo||r.path.split('@')[0]!=='.github/workflows/ci28.yml') throw Error('Hub package must come from successful trusted main CI at the exact previous Hub commit');
+      - uses: actions/download-artifact@v4
+        with:
+          name: hub28-package
+          path: .ci28/rollback-hub
+          run-id: ${{ inputs.previous_hub_run_id }}
+          github-token: ${{ github.token }}
+      - name: Package previous Pages frontend before any production mutation
+        shell: pwsh
+        env:
+          PAGES_COMMIT: ${{ steps.refs.outputs.pages }}
+        run: |
+          git worktree add --detach "$env:RUNNER_TEMP/pages28-source" $env:PAGES_COMMIT
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $builder=Join-Path $env:GITHUB_WORKSPACE 'tools/test-release28.cjs'
+          Push-Location "$env:RUNNER_TEMP/pages28-source"
+          try {node $builder --board "$env:RUNNER_TEMP/pages28-rollback";if($LASTEXITCODE){exit $LASTEXITCODE}} finally {Pop-Location}
+      - uses: azure/login@v2
+        with:
+          audience: api://AzureADTokenExchange
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Fail closed on slot/isolation mismatch
+        shell: pwsh
+        run: ./tools/test-azure28.ps1
+      - name: Deploy pinned known-good package to staging and swap Hub back
+        shell: pwsh
+        run: |
+          $env:DEPLOY_ENVIRONMENT='hub-production'
+          $env:R28_EXPECTED_PACKAGE_COMMIT='${{ steps.refs.outputs.hub }}'
+          $env:R28_EXPECTED_RUN_ID=$env:HUB_RUN_ID
+          $env:R28_PACKAGE_ZIP=Join-Path $env:GITHUB_WORKSPACE '.ci28/rollback-hub/hub28.zip'
+          $env:R28_PACKAGE_SHA=Join-Path $env:GITHUB_WORKSPACE '.ci28/rollback-hub/hub28.sha256'
+          ./tools/test-deploy28.ps1
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          az functionapp deployment slot swap -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --target-slot production --output none
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages28-rollback
+  restore-pages:
+    timeout-minutes: 15
+    needs: restore-hub-and-prepare-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "addedAt": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "lastChangeDate": {
+            "type": "string"
+          },
+          "lastChangeNote": {
+            "type": "string"
+          },
+          "lastChecked": {
+            "type": "string"
+          },
+          "milestone": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "permitId": {
+            "type": "string"
+          },
+          "permitNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "permitId"
+            ],
+            "properties": {
+              "permitId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

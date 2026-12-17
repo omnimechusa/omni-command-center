@@ -1,0 +1,368 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "_by": {
+            "type": "string"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "bid_id": {
+            "type": "string"
+          },
+          "catalog_id": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "name",
+                  "email"
+                ]
+              }
+            ]
+          },
+          "context": {
+            "type": "string"
+          },
+          "context_checked": {
+            "type": "boolean"
+          },
+          "context_line": {
+            "type": "string"
+          },
+          "custom_next": {
+            "type": "string"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "entry_id": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "made_at": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "step": {
+                    "type": "string"
+                  },
+                  "thread_note": {
+                    "type": "string"
+                  },
+                  "web_link": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "state"
+                ]
+              }
+            ]
+          },
+          "draft_pending": {
+            "type": "boolean"
+          },
+          "estimator": {
+            "type": "string"
+          },
+          "job": {
+            "type": "string"
+          },
+          "job_no": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "last_touch": {
+            "type": "object",
+            "properties": {
+              "by": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "date",
+              "by"
+            ]
+          },
+          "lost": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "reason"
+            ]
+          },
+          "next_date": {
+            "type": "string"
+          },
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "date"
+              ]
+            }
+          },
+          "quote_no": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "text",
+                "date"
+              ]
+            }
+          },
+          "relationship": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "made_at": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "web_link": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "anyOf": [
+              {
+                "required": [
+                  "state"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "id",
+                  "body"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "sent_date": {
+            "type": "string"
+          },
+          "skipped_steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "snooze_until": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "thread": {
+            "type": "object",
+            "properties": {
+              "conversation_id": {
+                "type": "string"
+              },
+              "entry_id": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "thread_note": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "won_at": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "amount"
+        ]
+      },
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      },
+      "patternProperties": {
+        "^_": {
+          "type": "object",
+          "properties": {
+            "_at": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "summary"
+          ]
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

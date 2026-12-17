@@ -1,0 +1,27 @@
+{
+  "part": "Part 2 gate writer",
+  "status": "DONE",
+  "actualRunCountThisStep": 1,
+  "writerCommand": "shifts.py plan --gates-only",
+  "publishedCheckedAt": "2026-12-16T21:58:01.737784-08:00",
+  "currentDate": "2026-12-16",
+  "currentJobs": 18,
+  "nextDate": "2026-12-17",
+  "nextJobs": 19,
+  "nextProvisional": true,
+  "gateCount": 29,
+  "localReadbackFiles": 32,
+  "cloudReadbacksVerified": 5,
+  "cloudFailureCount": 0,
+  "maxFailuresPerStep": 2,
+  "ClaudeFired": false,
+  "taskDefinitionsChanged": false,
+  "ToDoAudit": "unresolved-needs-token",
+  "remainingGaps": [
+    "routine API token",
+    "four live PC admission configurations still disabled/unapproved",
+    "stale underlying source feeds remain fail-open",
+    "tomorrow freshness pending actual day",
+    "live consumption/cutover proof not fabricated"
+  ]
+}

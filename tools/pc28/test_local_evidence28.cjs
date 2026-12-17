@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),path=require('node:path');
+const {workingDirectory}=require('./local_evidence28.cjs');
+const options={coRoot:'C:/fixture/co',localRoot:'C:/fixture/local/evidence',syncRoots:['C:/fixture/co','C:/fixture/OneDrive']};
+assert.equal(workingDirectory('C:/fixture/co/cc-fixes-1204/shots-28/addon-ci/v61-full',options),path.resolve('C:/fixture/local/evidence/CO/cc-fixes-1204/shots-28/addon-ci/v61-full'));
+assert.equal(workingDirectory('C:/fixture/local/evidence/iteration',options),path.resolve('C:/fixture/local/evidence/iteration'));
+assert.equal(workingDirectory('C:/fixture/local-only-tools/review',options),path.resolve('C:/fixture/local-only-tools/review'));
+assert.throws(()=>workingDirectory('C:/fixture/OneDrive/unclassified',options));
+assert.throws(()=>workingDirectory('C:/fixture/co/cc-fixes-1204/final-requested',options));
+assert.throws(()=>workingDirectory('',options));
+console.log('PASS 6 private-evidence path checks; no files created, copied or moved.');

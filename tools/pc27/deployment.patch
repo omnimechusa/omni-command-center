@@ -7,7 +7,7 @@
 +                except Exception as error:state['teamDriveRequests27']={'ok':False,'error':type(error).__name__}
 +
 @@ -246,0 +252,7 @@
-+                if force or read(CO/'boards/parking/raw27/index.json',{}).get('continuationPending') or not state.get('ideaSourcesAt27') or (at-datetime.fromisoformat(state['ideaSourcesAt27'])).total_seconds()>=14400:
++                if force or __import__('raw_state27').manifest(CO).get('continuationPending') or not state.get('ideaSourcesAt27') or (at-datetime.fromisoformat(state['ideaSourcesAt27'])).total_seconds()>=14400:
 +                    try:
 +                        from idea_sources27 import run as stage_ideas27
 +                        state['ideaSources27']=stage_ideas27(CO,graph)
@@ -17,7 +17,7 @@
 @@ -327,0 +340,22 @@
 +    # Continue initial raw mail backfill on the existing five-minute task, not a new schedule.
 +    try:
-+        pending_ideas27=read(CO/'boards/parking/raw27/index.json',{}).get('continuationPending')
++        pending_ideas27=__import__('raw_state27').manifest(CO).get('continuationPending')
 +        last_ideas27=datetime.fromisoformat(state.get('ideaSourcesAt27','2000-01-01T00:00:00+00:00'))
 +        if pending_ideas27 and (at-last_ideas27).total_seconds()>=300:
 +            sys.path.insert(0,'C:/OmniAgent/common')

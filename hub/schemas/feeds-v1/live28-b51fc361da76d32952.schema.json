@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "at": {
+      "type": "string"
+    },
+    "board_copy": {
+      "type": "string"
+    },
+    "budgets_from": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "fin_board_copy": {
+      "type": "string"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "ranAt": {
+      "type": "string"
+    },
+    "revenue_check": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "ytd_eff_by_dept": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "ok",
+    "board_copy"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 198,
+  "pattern": "^period,period_label,period_start,period_end,project,name,department,status,budget_hours,lifetime_hours,field_hours,billed_hours,billed_to_date,materials,closed,over_budget_hours,pct_of_budget_used\\r?\\n[^\\r\\n]+"
+}

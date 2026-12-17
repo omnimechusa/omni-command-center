@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-16 21:01 PT",
+  "centralOwnership": "Dewey/8013 owns central merge/deploy; runner owner will not overwrite shifts.py",
+  "installedConsumer": "C:/OmniAgent/runner/src/consumer28.py",
+  "sourceConsumer": "C:/AI/round28/runner/src/consumer28.py",
+  "consumerAPI": [
+    "claim_occurrence",
+    "finish_occurrence",
+    "authorize_write",
+    "remaining_jobs",
+    "pending_handoffs",
+    "append_row",
+    "latest",
+    "dispatch_state"
+  ],
+  "APICompatibility": "Existing positional signatures retained. Optional routing/gate_context args on claim; optional publication_recovery/source_audit/quiet_lines on finish.",
+  "LucasTask": "Omni Codex lucas-filing-backstop",
+  "taskEnabled": true,
+  "approvedModel": "gpt-5.6-luna",
+  "proof": "C:/OmniAgent/runner/proofs/lucas-filing-backstop.json",
+  "liveReceipt": "C:\\OmniAgent\\runner\\_test\\20261216-210145-lucas-filing-backstop-7a689edb\\receipt.json",
+  "liveClaim": [
+    {
+      "occurrence": "2026-12-16|lucas-filing|manual-acceptance@21:01:45",
+      "claimId": "7a689edbc751466f9766f1011bdf207c",
+      "status": "started",
+      "at": "2026-12-17T05:01:45.213306+00:00",
+      "liveVerified": null
+    },
+    {
+      "occurrence": "2026-12-16|lucas-filing|manual-acceptance@21:01:45",
+      "claimId": "7a689edbc751466f9766f1011bdf207c",
+      "status": "done",
+      "at": "2026-12-17T05:01:46.974926+00:00",
+      "liveVerified": true
+    }
+  ],
+  "manualAcceptance": "Explicit actual monitor execution, not scheduled19:10 replay and not three-day cutover credit.",
+  "sourceAuditAndQuietLinesPreserved": true,
+  "centralRuleChange": "Only rule4 of CO gate/procedures/shift-rules.txt replaced with R28 latest-occurrence/delegation/recovery routing. JOB LIST byte-equivalent, all individual procedures/Claude task definitions untouched. Receipt runner/integration/central-routing-installed.json.",
+  "routingModernIntegration": "run.py accepts existing fallback_pc_slots28 central integration; no remaining_jobs marker-only self-block.",
+  "incrementalIdeasContract": {
+    "activationMode": "incremental",
+    "qualityAcceptance": false,
+    "substanceMatch": false,
+    "recordQualityAcceptance": true,
+    "recordSubstanceMatch": true,
+    "coverageComplete": false,
+    "publicationReady": true,
+    "terminal": "FAILED after approved record/checkpoint publication + explicit remaining continuation handoff"
+  },
+  "incompleteJobs": "Current disposition supersedes earlier token blocker: To Do enabled with core-only acceptance and one audit unresolved; reply held after two quality failures; Ideas/FK disabled until actual source/publication qualification.",
+  "noDirectAgentMessagingTool": "Shared file and main relay are the available coordination path.",
+  "currentDisposition": "part2-disposition28.json"
+}

@@ -1,0 +1,19 @@
+--- C:\AI\round28\runner\src\ideas_pipeline.py
++++ C:\AI\round28\runner\src\ideas_pipeline.py
+@@ -26,6 +26,7 @@
+ from model import invoke
+ from policy import Blocked, inside
+ from sources import Sources, selected_site_get
++from local_source_bridge27 import source_read_path
+ from storage import atomic, digest, encoded
+ 
+ PT = ZoneInfo('America/Los_Angeles')
+@@ -427,7 +428,7 @@
+                 return inside(directory, relative[len(prefix):])
+         if not relative.startswith(CHAT_PREFIX):
+             raise Blocked('unmapped_full_payload_path')
+-        local = inside(Path('C:/OmniAgent/local-data/chat-history27'), relative[len(CHAT_PREFIX):])
++        local = source_read_path(self.root,relative,migration_fallback=False)
+         if local.is_file():
+             return local
+         resident = inside(self.root, relative)

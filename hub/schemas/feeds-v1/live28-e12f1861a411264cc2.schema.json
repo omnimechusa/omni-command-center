@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "COUNT": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "u": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "label",
+                "u"
+              ]
+            }
+          },
+          "PIPE": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "u": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "label",
+                "u"
+              ]
+            }
+          },
+          "RES": {
+            "type": "object",
+            "properties": {
+              "conf": {
+                "type": "integer"
+              },
+              "f": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "conf",
+              "f"
+            ]
+          },
+          "_at": {
+            "type": "string"
+          },
+          "_by": {
+            "type": "string"
+          },
+          "_checked": {
+            "type": "string"
+          },
+          "_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "minProperties": 1
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

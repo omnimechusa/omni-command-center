@@ -1,0 +1,74 @@
+{
+  "state": "PREPARED_NOT_APPLIED_MAIN_COO_HANDOFF_REQUIRED",
+  "newModules": [
+    {
+      "source": "C:\\AI\\round28\\tools\\pc27\\local_sources27.py",
+      "install": "C:\\OmniAgent\\command-center24\\local_sources27.py"
+    },
+    {
+      "source": "C:\\AI\\round28\\runner\\src\\local_source_bridge27.py",
+      "install": "C:\\OmniAgent\\runner\\src\\local_source_bridge27.py"
+    }
+  ],
+  "patches": [
+    {
+      "source": "C:\\OmniAgent\\command-center24\\full_history27.py",
+      "owner": "core-full-history",
+      "beforeSHA256": "fc0f8374d086800e63008a24564af9d3cc7b786f6d766a713a95395221d0d4e9",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\full-history-local-writer.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\OmniAgent\\command-center24\\idea_sources27.py",
+      "owner": "main-idea-sources",
+      "beforeSHA256": "b618da5011101cc9e9a935981d58a11be3595d0f3a5b27541d88976fe42a840d",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\main-idea-sources.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\AI\\round28\\runner\\src\\sources.py",
+      "owner": "Locke-runner-sources",
+      "beforeSHA256": "ac9f7e1a3ae97de29d7ca4707e4d5ee412884ea27a7b7adf8b5e4aa4f7cbf038",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\Locke-runner-sources.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\AI\\round28\\runner\\src\\ideas_pipeline.py",
+      "owner": "Volta-ideas-readers",
+      "beforeSHA256": "bac029cd59f83e4becbc1c250dd7c9dacc668cdf8c6a654f3528dcd86280834e",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\Volta-ideas-readers.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\AI\\round28\\runner\\src\\fk_pipeline.py",
+      "owner": "Galileo-FK-readers",
+      "beforeSHA256": "3d94fc4b68a73bdeb0329e2b70d05f95ca8436602b5dce7bfb7993a4ffc14328",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\Galileo-FK-readers.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\AI\\round28\\tools\\pc28\\fallback_sources28.py",
+      "owner": "Dewey-fallback-source-reader",
+      "beforeSHA256": "6690e499d36a123e28678cf1b47d842e5f10a6ebba323f184577979eefdd2536",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\Dewey-fallback-source-reader.patch",
+      "applied": false
+    },
+    {
+      "source": "C:\\AI\\round28\\tools\\test-browser28.cjs",
+      "owner": "Lorentz-private-CI-output",
+      "beforeSHA256": "d107daa3354d026c1d3f369ec4a84a8cc0ebb5706af1ca6c61b50950b3242186",
+      "patch": "C:\\AI\\round28\\tools\\pc28\\addonb-patches\\Lorentz-private-CI-output.patch",
+      "applied": false
+    }
+  ],
+  "deployOrder": [
+    "Quiesce affected writers through main existing operational control; no task definitions changed",
+    "Capture fresh plan/stat hashes and main COO handoff",
+    "Perform reviewed literal moves with first-failure STOP",
+    "Deploy shared local_sources27 helper and full_history27.py local writer",
+    "Apply owner-reviewed consumer/runner patches atomically before releasing writers",
+    "Verify published chats/meta/last replies/texts-new/notes-new shapes and paths unchanged"
+  ],
+  "liveFilesEdited": false,
+  "sourceDataMovedOrCopied": false
+}

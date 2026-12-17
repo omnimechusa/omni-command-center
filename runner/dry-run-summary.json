@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 3,
+  "result": "LIVE_2_ARMED_2_HELD_1",
+  "asOfPacific": "2026-12-17T04:32:24.592289-08:00",
+  "enabledJobs": 4,
+  "heldJobs": 1,
+  "jobs": [
+    {
+      "job": "reply-drafts",
+      "enabled": true,
+      "schedulePacific": [
+        "05:40",
+        "12:55",
+        "19:05"
+      ],
+      "days": "weekdays",
+      "approvedModel": "gpt-6-luna",
+      "disposition": "ARMED / RELEASE-GATED, NOT LIVE on v61. Main-approved existing Interactive/catch-up task enabled; automatic existing schedule after public >=62 plus exact reviewed assets pass. No Task enable click after merge.",
+      "deploymentState": "ARMED_RELEASE_GATED",
+      "productionUIAccepted": false,
+      "activation": "C:/OmniAgent/runner/task-plans/activation-reply-drafts-20261217-010344/activation.json"
+    },
+    {
+      "job": "field-knowledge-delta",
+      "enabled": false,
+      "schedulePacific": [
+        "12:55",
+        "19:05"
+      ],
+      "days": "weekdays",
+      "approvedModel": null,
+      "disposition": "disabled; specialized source/publication qualification pending"
+    },
+    {
+      "job": "lucas-filing-backstop",
+      "enabled": true,
+      "schedulePacific": [
+        "19:10"
+      ],
+      "days": "weekdays",
+      "approvedModel": "gpt-5.6-luna",
+      "disposition": "qualified read-only source/journal backstop"
+    },
+    {
+      "job": "todo-done-check",
+      "enabled": true,
+      "schedulePacific": [
+        "05:45"
+      ],
+      "days": "weekdays",
+      "approvedModel": "gpt-5.6-luna",
+      "disposition": "core-qualified; one audit unresolved - needs token"
+    },
+    {
+      "job": "ideas-judgment-r27",
+      "enabled": true,
+      "schedulePacific": [
+        "19:15"
+      ],
+      "days": "daily",
+      "approvedModel": "gpt-6-luna",
+      "disposition": "enabled/armed; manual39/1/5/37 publication verified; normal240s controller replay passes in96.251s, installed/bound; normal scheduled occurrence not yet observed",
+      "archiveComplete": false,
+      "normalScheduledOccurrenceObserved": false,
+      "controllerReplaySeconds": 96.251,
+      "controllerBudgetSeconds": 240,
+      "claimLeaseSeconds": 300
+    }
+  ],
+  "todo": {
+    "coreQualityAccepted": true,
+    "reviewedDecisions": 10,
+    "allOpen": true,
+    "actions": 0,
+    "fullProcedurePass": false,
+    "coverageComplete": false,
+    "routineAuditCertified": false,
+    "omittedAudit": "unresolved - needs token",
+    "historyPresenceCannotCertify": true,
+    "offlineHostReplayExact": true,
+    "mainReviewFiveSourceHashesVerified": true,
+    "approvedCodeAndFullSkillBindingsVerified": true,
+    "scheduledRunOrThreeDayCreditClaimed": false,
+    "auditGuardAmendment": {
+      "explicitlyReboundUnderJobLock": true,
+      "coreASTUnchanged": true,
+      "realModelReruns": 0
+    }
+  },
+  "reply": {
+    "enabled": true,
+    "qualityAcceptance": true,
+    "failedQualityAttempts": 0,
+    "currentReviewedRecords": 94,
+    "folderInventory": 2147,
+    "remainingFailures": [],
+    "extraModelCycleAuthorized": false,
+    "individualRegressionPassIsNotOverallQualityPass": true,
+    "approvedModel": "gpt-6-luna",
+    "historicalFailedQualityAttempts": 2,
+    "productionUIAccepted": false,
+    "normalReleaseGateStillRequired": true,
+    "disposition": "MAIN-approved94-source qualification; existing task enabled/armed; public >=62 and exact four asset bytes required; installed-client adoption not claimed"
+  },
+  "centralIntegration": {
+    "installed": true,
+    "owner": "Dewey",
+    "certifiedEnabledJobsReserveOnly": true,
+    "firstActualClaimOnly": true,
+    "failedPCExplicitClaudeHandoff": true,
+    "individualProceduresEdited": false,
+    "jobListRemoved": false,
+    "threeCleanDaysClaimed": false
+  },
+  "modelSelection": {
+    "source": "existing normal local models_cache.json",
+    "catalogCandidates": 2,
+    "costRankingProven": false,
+    "cheapestPassingModel": null,
+    "conclusion": "Numeric price metadata absent; no cheapest-model claim.",
+    "newModelBenchmarkRunsForThisAudit": 0
+  },
+  "runtimeAudit": {
+    "existingChatGPTLogin": true,
+    "paidApi": false,
+    "readOnly": true,
+    "ephemeral": true,
+    "ignoreUserConfig": true,
+    "actionToolsAndAppsDisabled": true,
+    "webSearchDisabled": true,
+    "anyToolEventRejected": true,
+    "apiKeyEnvironmentRemoved": true,
+    "authoritativeHostInstructionsBeforeAndAfterReferenceProcedure": true,
+    "modelContextEmpty": true,
+    "engineLimitations": [
+      "Built-in discovery may still be advertised; host prohibits tools and rejects any event.",
+      "Codex system-skill installer can log access-denied warnings; startup serialization is not a claim that the installer is disabled.",
+      "Per-call timeout/process-tree cleanup does not establish a universal whole-job deadline for every specialized source adapter.",
+      "Local cooperative CAS/locks are not distributed SharePoint ETags."
+    ]
+  },
+  "privacy": {
+    "privateSourcePacketsIncluded": false,
+    "fullVoiceOrSignatureIncluded": false,
+    "testOutputsIncluded": false,
+    "businessDataStaged": false,
+    "gitStagingOrCommitByThisWorker": false,
+    "credentialReadOrChange": false,
+    "mailMutation": false,
+    "OutlookUI": false,
+    "PSTMove": false,
+    "publicEligibleFilesAudited": 85,
+    "forbiddenPaths": [],
+    "fullPrivateContentMatches": [],
+    "stagedPrivateBusinessPaths": [],
+    "stagingPerformedByWorker": false,
+    "passed": true
+  },
+  "tests": {
+    "at": "2026-12-17T06:14:42.189925+00:00",
+    "testsRun": 191,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtimeSeconds": 44.485,
+    "passed": true,
+    "realModelRuns": 0,
+    "earlierFullSuitePass": 176,
+    "latestFocusedAuditCoreLifecyclePublisherPass": 20,
+    "privateRawLog": "C:/OmniAgent/runner/_test/final-runner-suite28/unittest-final.log",
+    "initialHarnessLimitation": "stdin launcher failed Windows spawn fixtures; corrected file/module launch passed all 191. Original failure retained privately."
+  },
+  "currentResultReport": "../docs/runner28-results.md",
+  "currentTaskReadbackLocal": "C:/OmniAgent/runner/task-plans/final-readback28.json",
+  "liveJobs": 2,
+  "armedJobs": 2,
+  "ideas": {
+    "publishedCounts": {
+      "ideas": 39,
+      "fromOthers": 1,
+      "suggested": 5
+    },
+    "examinedSourceReferences": 37,
+    "actualClaudeBaselineCovered": 23,
+    "archiveComplete": false,
+    "manualPublicationVerified": true,
+    "normalControllerReplayVerified": true,
+    "normalScheduledOccurrenceObserved": false,
+    "normalControllerReplaySeconds": 96.251,
+    "runtimeTransportBinding": "installed_source_runtime_proof_parity_verified",
+    "normalBudgetSeconds": 240,
+    "claimLeaseSeconds": 300,
+    "newAICallsForReplay": 0,
+    "focusedIdeasTestsPassed": 60,
+    "sharedControllerTestsPassed": 65
+  },
+  "normalScheduledObservationClaimed": false
+}

@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "packetId": {
+            "type": "string"
+          },
+          "gist": {
+            "type": "string"
+          },
+          "needsReply": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "ask": {
+                  "type": "string"
+                },
+                "anchorText": {
+                  "type": "string"
+                },
+                "fill": {
+                  "type": "string"
+                },
+                "idk": {
+                  "type": "string"
+                },
+                "todo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "ask",
+                "anchorText",
+                "fill",
+                "idk",
+                "todo"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "folderKey": {
+            "type": "string"
+          },
+          "folderWhy": {
+            "type": "string"
+          },
+          "sourcesReviewed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "packetId",
+          "gist",
+          "needsReply",
+          "draft",
+          "options",
+          "questions",
+          "folderKey",
+          "folderWhy",
+          "sourcesReviewed",
+          "blockers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "records",
+    "complete",
+    "blockers"
+  ],
+  "additionalProperties": false
+}

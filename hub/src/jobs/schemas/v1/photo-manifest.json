@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:omni-hub:jobs:photo-manifest:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pulledAt",
+    "since",
+    "count",
+    "newThisRun",
+    "contactSheets",
+    "problems",
+    "photos"
+  ],
+  "properties": {
+    "pulledAt": {
+      "type": "string"
+    },
+    "since": {
+      "type": "number"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "newThisRun": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "contactSheets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "problems": {
+      "type": "array"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "src",
+          "job",
+          "taken",
+          "n"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[^/\\\\]+$"
+          },
+          "src": {
+            "enum": [
+              "job attachment",
+              "field report"
+            ]
+          },
+          "job": {
+            "type": "string"
+          },
+          "taken": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "visit_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

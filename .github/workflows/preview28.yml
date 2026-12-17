@@ -1,0 +1,195 @@
+name: R28 preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+permissions:
+  contents: read
+concurrency:
+  group: omni-hub28-slot
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      vars.R28_PREVIEW_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: hub-preview
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+      id-token: write
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_SWA_NAME: ${{ vars.AZURE_SWA_NAME }}
+      AZURE_FUNCTIONAPP_NAME: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+      R28_HUB_SLOT: ${{ vars.R28_HUB_SLOT }}
+      R28_HUB_URL: ${{ vars.R28_HUB_URL }}
+      R28_OVERLAY_CONTAINER: ${{ vars.R28_OVERLAY_CONTAINER }}
+      R28_AUDIT_TABLE: ${{ vars.R28_AUDIT_TABLE }}
+      R28_HEALTH_TABLE: ${{ vars.R28_HEALTH_TABLE }}
+      R28_DEPLOY_METHOD: ${{ vars.R28_DEPLOY_METHOD }}
+      R28_PACKAGE_STORAGE_ACCOUNT: ${{ vars.R28_PACKAGE_STORAGE_ACCOUNT }}
+      R28_PACKAGE_CONTAINER: ${{ vars.R28_PACKAGE_CONTAINER }}
+      R28_RUNTIME_MI_RESOURCE_ID: ${{ vars.R28_RUNTIME_MI_RESOURCE_ID }}
+    steps:
+      - name: Wait for successful exact-head CI before Azure access
+        uses: actions/github-script@v7
+        id: pr
+        with:
+          script: |
+            const original=context.payload.pull_request;
+            const repo=context.repo.owner+'/'+context.repo.repo;
+            if(original.head.repo.full_name!==repo) throw Error('Fork deployment refused');
+            let run;
+            for(let attempt=0;attempt<120;attempt++){
+              const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:original.number});
+              if(pr.state!=='open'||pr.head.repo.full_name!==repo||pr.head.sha!==original.head.sha) throw Error('PR moved, closed, or comes from a fork');
+              const {data}=await github.rest.actions.listWorkflowRunsForRepo({...context.repo,event:'pull_request',head_sha:original.head.sha,per_page:100});
+              run=data.workflow_runs.filter(r=>r.path.split('@')[0]==='.github/workflows/ci28.yml'&&r.head_repository.full_name===repo&&r.head_sha===original.head.sha).sort((a,b)=>b.id-a.id)[0];
+              if(run?.status==='completed'){if(run.conclusion!=='success') throw Error('Exact-head R28 checks did not pass');break;}
+              await new Promise(resolve=>setTimeout(resolve,10000));
+            }
+            if(!run||run.status!=='completed'||run.conclusion!=='success') throw Error('No successful exact-head CI run within 20 minutes');
+            core.setOutput('number',String(original.number));core.setOutput('sha',original.head.sha);core.setOutput('runId',String(run.id));
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fail closed on missing deployment variables
+        shell: pwsh
+        run: |
+          $required = 'AZURE_CLIENT_ID','AZURE_TENANT_ID','AZURE_SUBSCRIPTION_ID','AZURE_RESOURCE_GROUP','AZURE_SWA_NAME','AZURE_FUNCTIONAPP_NAME','R28_HUB_SLOT','R28_HUB_URL','R28_OVERLAY_CONTAINER','R28_AUDIT_TABLE','R28_HEALTH_TABLE'
+          foreach ($key in $required) { if (![Environment]::GetEnvironmentVariable($key)) { throw "Missing GitHub variable for $key" } }
+          if ($env:R28_HUB_SLOT -ne 'staging') { throw 'Only existing staging slot may be deployed' }
+      - uses: azure/login@v2
+        with:
+          audience: api://AzureADTokenExchange
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read-only Windows Consumption and private-overlay preflight
+        shell: pwsh
+        run: |
+          ./tools/test-azure28.ps1
+      - uses: actions/download-artifact@v4
+        with:
+          name: hub28-package
+          path: .ci28/package
+          run-id: ${{ steps.pr.outputs.runId }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: board28-public
+          path: .ci28/board
+          run-id: ${{ steps.pr.outputs.runId }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci28-public-fixture-results
+          path: .ci28/fixtures
+          run-id: ${{ steps.pr.outputs.runId }}
+          github-token: ${{ github.token }}
+      - name: Recheck exact PR head before any Azure mutation
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_HEAD: ${{ steps.pr.outputs.sha }}
+        with:
+          script: |
+            const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:Number(process.env.PR_NUMBER)});
+            if(pr.state!=='open'||pr.head.repo.full_name!==context.repo.owner+'/'+context.repo.repo||pr.head.sha!==process.env.PR_HEAD) throw Error('PR moved or no longer eligible; refuse mutation');
+      - name: Append exact SWA preview CORS before deployment
+        # All downloads and source checks precede the first Azure mutation.
+        id: cors
+        shell: pwsh
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          $ErrorActionPreference='Stop'
+          if($env:PR_NUMBER -notmatch '^[0-9]{1,11}$'){throw 'Valid bounded PR number required'}
+          $environments=az staticwebapp environment list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $previewEnvironments=@(($environments|ConvertFrom-Json)|Where-Object {$_.name -ne 'default'})
+          if(!($previewEnvironments|Where-Object {$_.name -eq ('pr'+$env:PR_NUMBER)}) -and $previewEnvironments.Count -ge 3){throw 'SWA Free preview quota reached; no paid upgrade or automatic deletion'}
+          $hostName=az staticwebapp show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME --query defaultHostname -o tsv
+          if($LASTEXITCODE -or $hostName -notmatch '^([a-z0-9-]+)(\.[a-z0-9-]+\.azurestaticapps\.net)$'){throw 'Unexpected configured SWA default hostname'}
+          $origin='https://'+$Matches[1]+'-pr'+$env:PR_NUMBER+$Matches[2]
+          $prior=az functionapp config appsettings list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query "[?name=='HUB_ALLOWED_ORIGINS'].value | [0]" -o tsv
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $platform=az functionapp cors show -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --query allowedOrigins -o json
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $origins=(@($prior -split ',')+@($platform|ConvertFrom-Json)+@('https://omnimechusa.github.io',$origin) | Where-Object {$_} | Select-Object -Unique)
+          foreach($entry in $origins){$u=[Uri]$entry;if($entry -match '\*' -or $u.Scheme -notin @('http','https') -or $u.UserInfo){throw 'Only existing exact safe origins are preserved'}}
+          az functionapp cors add -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --allowed-origins $origin --output none
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          $joined=$origins -join ','
+          az functionapp config appsettings set -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_FUNCTIONAPP_NAME --slot $env:R28_HUB_SLOT --slot-settings "HUB_ALLOWED_ORIGINS=$joined" --output none
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          "origin=$origin" >> $env:GITHUB_OUTPUT
+      - name: Verify package and deploy only existing Hub staging
+        shell: pwsh
+        run: |
+          $env:DEPLOY_ENVIRONMENT='hub-preview'
+          $env:R28_PACKAGE_ZIP=Join-Path $env:GITHUB_WORKSPACE '.ci28/package/hub28.zip'
+          $env:R28_PACKAGE_SHA=Join-Path $env:GITHUB_WORKSPACE '.ci28/package/hub28.sha256'
+          $env:R28_EXPECTED_PACKAGE_COMMIT='${{ steps.pr.outputs.sha }}'
+          $env:R28_EXPECTED_RUN_ID='${{ steps.pr.outputs.runId }}'
+          ./tools/test-deploy28.ps1
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+          node tools/test-release28.cjs --overlay .ci28/board "$env:R28_HUB_URL" '${{ steps.pr.outputs.sha }}'
+          if($LASTEXITCODE){exit $LASTEXITCODE}
+      - name: Acquire masked SWA token through OIDC/RBAC
+        id: swa-token
+        shell: pwsh
+        run: |
+          $token=az staticwebapp secrets list -g $env:AZURE_RESOURCE_GROUP -n $env:AZURE_SWA_NAME --query properties.apiKey -o tsv
+          if($LASTEXITCODE -or !$token){throw 'SWA deployment token unavailable'}
+          Write-Output "::add-mask::$token"
+          "token=$token" >> $env:GITHUB_OUTPUT
+      - name: SWA Free isolated PR preview (not production)
+        id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.swa-token.outputs.token }}
+          repo_token: ${{ github.token }}
+          action: upload
+          app_location: .ci28/board
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true
+          deployment_environment: pr${{ steps.pr.outputs.number }}
+          production_branch: main
+      - name: Verify deployed preview origin matches the configured exact origin
+        shell: pwsh
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.static_web_app_url }}
+          EXPECTED_ORIGIN: ${{ steps.cors.outputs.origin }}
+        run: |
+          $actual=([Uri]$env:PREVIEW_URL).GetLeftPart([UriPartial]::Authority)
+          if($actual -ne $env:EXPECTED_ORIGIN){throw 'SWA returned a different origin; registration must be explicit'}
+      - name: Post preview and public fixture/diff artifact link
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.static_web_app_url }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          CI_RUN_ID: ${{ steps.pr.outputs.runId }}
+          PR_HEAD: ${{ steps.pr.outputs.sha }}
+        with:
+          script: |
+            const run=process.env.CI_RUN_ID;
+            const {data:pr}=await github.rest.pulls.get({...context.repo,pull_number:Number(process.env.PR_NUMBER)});
+            if(pr.head.sha!==process.env.PR_HEAD||pr.state!=='open') throw Error('PR moved; refuse stale preview comment');
+            const diff=JSON.parse(require('fs').readFileSync('.ci28/fixtures/fixture-diff28.json','utf8'));
+            if(!Array.isArray(diff.proof)||diff.proof.length!==4) throw Error('Four public fixture diffs required');
+            const matrix=new Set(diff.proof.map(r=>r.person+'|'+r.width));if(matrix.size!==4||!['owner|390','owner|1440','lucas|390','lucas|1440'].every(k=>matrix.has(k)))throw Error('Complete unique owner/Lucas 390/1440 matrix required');
+            const rows=diff.proof.map(r=>{if(!['owner','lucas'].includes(r.person)||![390,1440].includes(r.width)||!(r.changed===null||Number.isSafeInteger(r.changed)&&r.changed>=0)||typeof r.dimensionChange!=='boolean')throw Error('Invalid public diff metadata');return `| ${r.person} | ${r.width} | ${r.dimensionChange?'dimensions changed':r.changed} | ${r.reviewRequired?'review required':'unchanged'} |`;}).join('\n');
+            await github.rest.issues.createComment({...context.repo,issue_number:Number(process.env.PR_NUMBER),body:`R28 preview: ${process.env.PREVIEW_URL}\nRevision: ${process.env.PR_HEAD}\nHub: ${process.env.R28_HUB_URL} (private overlay, timers disabled; one shared staging backend).\n\n| Fake identity | Width | Changed pixels | Disposition |\n| --- | --- | --- | --- |\n${rows}\n\nPublic synthetic baseline/current/diff screenshots: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${run}#artifacts\nPixel changes require review; this is not real Microsoft sign-in or live account acceptance. Production Pages is unchanged.`});

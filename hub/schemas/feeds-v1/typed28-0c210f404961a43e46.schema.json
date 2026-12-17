@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 16,
+  "pattern": "[\\s\\S]*(?:function|const|let|var|=>)[\\s\\S]*"
+}
