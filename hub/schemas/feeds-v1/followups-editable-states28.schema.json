@@ -132,6 +132,10 @@
               },
               {
                 "type": "string"
+              },
+              {
+                "type": "integer",
+                "minimum": 0
               }
             ]
           },

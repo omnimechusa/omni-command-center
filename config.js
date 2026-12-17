@@ -19,7 +19,7 @@ window.OMNI_CONFIG = {
   // Rollout remains off until the deployed Hub and owner checks are confirmed.
   // Authenticated /v1/me profile.hub controls rollback; no public flag endpoint.
   hub: {
-    mode: "off", deploymentVerified: false, teamChecksPassed: false,
+    mode: "off", deploymentVerified: false, teamChecksPassed: false, autoMigrate: true, autoFallback: true, legacyFallbackUrl: "./legacy61/index.html",
     baseUrl: "https://omni-hub-f6df4a.azurewebsites.net", bootstrap: false,
     scope: "api://f6df4acf-9197-40db-a065-b3fe92ac7bb8/access_as_user",
     profiles: {"tcm@omnimechusa.com": "off", "engineering@omnimechusa.com": "off"},

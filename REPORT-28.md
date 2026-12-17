@@ -5,6 +5,41 @@
 1. Merge [PR38](https://github.com/omnimechusa/omni-command-center/pull/38) ONLY after this report says READY TO MERGE. No one needs to supply a Lucas password or sign in for him.
 2. Remaining non-release operator steps are retained below; engineering@ session renewal and PR37 merge are already completed by Tom.
 
+## TEAM NOW - drafts only; do not send until the rollout announcement
+
+Production remains v61 for all six existing seats. Nobody has been flipped or marked as a successful v62 rollout. Tom's latest instruction replaces the real-person/physical-iPhone gate with operator-run real-data staging plus emulator checks; there is no Lucas sign-in request.
+
+| Existing seat | One-time step AFTER rollout | Short draft from Tom (Tom sends) | Current state |
+|---|---|---|---|
+| Tom/tcm@ | Sign out/in on PC and iPhone, then close/reopen the app (about1 minute). | My board is ready for v62 after the merge and verified rollout. | v61; Hub off |
+| engineering@ backup | Sign out/in on PC and iPhone using engineering@; it still views Tom's board. | The backup seat is updated; please reopen and use engineering@ as before. | v61; Hub off |
+| Lucas | Sign out/in on PC and iPhone, then reopen the app (about1 minute). | Lucas, your board update is ready. Please sign out/in once on PC and iPhone, then reopen it. Your access stays the same. | v61; Hub off |
+| Josh | Same one-minute PC/iPhone sign out/in. | Josh, the board update is ready. Please sign out/in once on PC and iPhone and reopen it. Your tabs and access are unchanged. | v61; Hub off |
+| Jack | Same one-minute PC/iPhone sign out/in. | Jack, your board is updated. Sign out/in once on PC and iPhone, then reopen it; your access is unchanged. | v61; Hub off |
+| Tim | Same one-minute PC/iPhone sign out/in. | Tim, your board update is ready. Sign out/in once on PC and iPhone and reopen it; your access stays the same. | v61; Hub off |
+
+No availability was invented and no messages were sent to team members. Post-merge per-person rollback is being repaired and tested; rollout is still gated.
+
+## Add-on5 A - real-data checks and repair status
+
+The selected-site live roster contains exactly the six seats above; no board was created. Actual staging operator token is tcm@; the server resolves the real stored team profile, enforces its exact permissions and records the real operator separately from the effective profile. Production refuses this acceptance header.
+
+**85 live API checks PASS across Lucas/Josh/Jack/Tim**, including both Construction and Service Done/date/assignee changes, reload/read-back, correct actor and exact audited undo. The previously absent Service state was initialized EMPTY only in staging after undo; no test row remains and no production business file changed. Sensitive finance, owner chats/mail lists, assistant files, Bonus and other people's state are refused. Scorecard/Payment Mix remain the two explicitly granted Finance pages.
+
+Lucas initial real-data browser pass:132 route/width captures, zero JavaScript exceptions. Failures are retained, not relabeled: un-migrated personal settings, a live Follow-ups integer job-number contract mismatch, and expected personal Graph unavailability in an owner-operated test. All four profile browser/emulator passes are being completed against repaired source. No owner personal data or fixture inbox replaces a team member's.
+
+Root repairs implemented: automatic first-sign-in migration preserving exact original bytes (including missing own folders), own-profile-only rollback and a118-asset pinned v61 shell, and the precise integer job-number schema extension. Focused migration/core tests69 PASS, frontend guards PASS, fallback byte/asset checks PASS and workflow187 PASS. Fresh deployment and live rechecks are still required; no readiness claim yet.
+
+## Add-on5 C - CHATS LIVE (12/17 14:50 PT)
+
+PASS. Fresh real GET export and exact SharePoint read-back:55 chats,41 tcm@ and14 engineering@; all55 retain full exchanges and real Created timestamps. Engineering's previous403 was the source failure; Tom renewed the credential14:20 and the normal export cadence had not run again yet. A fresh export succeeded for both seats. Work previously exposed that failure only on Today, and offered no seat/sort/search controls. Work and Personal now show named-seat error banners (including both-seat failure status), All/tcm@/engineering@ filters, newest-updated default, Created/Name/Project sorts, search and per-browser saved choices. Every card retains its seat.
+
+Both390/1440 real-data browser runs PASS, including the visible failure banner and zero page errors/overflow. Filtered Work cards:13 engineering,34 tcm;All52 includes existing work overlays. Full feed counts remain55. Current npm suite PASS,14 new control checks PASS and four actual feed contracts PASS. Screenshots were viewed and are local private evidence under `C:/OmniAgent/local/addon5/`.
+
+Per Tom's explicit **ship this live immediately** instruction, only the isolated owner chat change was published to existing v61/main at664487c; v62 Hub rollout was not shipped or enabled, and PR38 was not merged. Main's npm/browser checks and Pages deployment PASS. Independent public read-back confirms the new module, filter UI and index include; version remains61. The same reviewed change is retained in round28. Existing team locks have no Work/Personal tab, so team profiles receive no new chat data or tab.
+
+TEAM-BOARD-CHANGES draft line: **2026-12-17 - Owner Work/Personal now load both Claude seats with visible seat errors, saved filters/search/sort. Shared code updated; Lucas/Josh/Jack/Tim access locks remain unchanged and expose no owner chat list.**
+
 ## Add-on5 latest acceptance decision (Tom14:41)
 
 This supersedes the earlier LUCAS NOW sign-in checklist and 5b sequential rollout. Operator-run, real-data staging acceptance uses the existing signed-in owner token, resolves each existing team profile through the real Hub server path, and applies that profile's guards. Server audit identifies both the true operator and effective team profile. It never forges a Lucas Microsoft token. Physical iPhone/real-team sign-in gates are replaced by the requested WebView/emulator checks. Personal Graph data remains account-bound: no owner's mailbox is substituted for a team member's. Production rollout remains off until the gate is ready and Tom merges38.

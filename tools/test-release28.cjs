@@ -1,8 +1,11 @@
 // Static frontend assets only. No board feeds, identities or business snapshots.
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
 function isPublicAsset(f){
- if(typeof f!=='string'||!f||f.includes('\\')||f.includes(':')||f.split('/').some(s=>!s||s==='.'||s==='..'||s.startsWith('.'))||/\.private\.|(?:^|\/)(?:mock-data|node_modules|boards)(?:\/|$)/i.test(f))return false;
+ if(typeof f!=='string'||!f||f.includes('\\')||f.includes(':')||f.split('/').some(s=>!s||s==='.'||s==='..'||s.startsWith('.'))||/\.private\.|(?:^|\/)(?:mock-data|node_modules)(?:\/|$)/i.test(f))return false;
  if(f==='version.json'||f==='manifest.webmanifest'||f==='robots.txt'||f==='addons/tools.txt')return true;
+ if(/^shared21\/boards\/cc\/tools\/(?:rebates\/index\.html|loadcalc\/(?:index\.html|core\.js))\.txt$/.test(f))return true;
+ if(f.startsWith('legacy61/')){const child=f.slice(9);return child==='release61.json'||(!child.startsWith('legacy61/')&&isPublicAsset(child));}
+ if(/(?:^|\/)(?:boards)(?:\/|$)/i.test(f))return false;
  const parts=f.split('/');if(parts.length>1&&!['lib','cc','shared21','icons'].includes(parts[0]))return false;
  return /\.(?:js|css|html|png|svg|ico|woff2?)$/i.test(f);
 }

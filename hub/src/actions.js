@@ -274,6 +274,11 @@ export class Actions {
   const next={...value,...(rule.kind==='exception-requests'?{requested_by:profile.email,requested_at:this.now().toISOString()}:{by:profile.email,actor:actor(profile),requestedAt:this.now().toISOString()})};
   return this.commit(profile,requestPath,snapshot.document,next,null,{...input,operationId:value.id});
  }
+ async profileRollback(profile,input){
+  requireThat(object(input)&&Object.keys(input).every(k=>['reason','operationId'].includes(k))&&['migration-unavailable','board-load-failed'].includes(input.reason),400,'invalid_rollback','Only your own profile can return to the previous transport.');
+  const path=BOARDS+'/people/'+profile.email+'.json',snapshot=await this.snapshot(path);requireThat(snapshot.version&&(!Object.hasOwn(snapshot.document,'email')||snapshot.document.email?.toLowerCase()===profile.email),409,'rollback_profile_unavailable','Your existing profile must be readable before its transport flag can change.');
+  const next={...snapshot.document,hub:'off'};return {...await this.commit(profile,path,snapshot.document,next,snapshot.version,{operationId:input.operationId||randomUUID(),ifMatch:snapshot.version}),hub:'off',profile:profile.email};
+ }
  async restore(profile,input){
   const teamAcceptance=this.store.staging===true&&['tcm@omnimechusa.com','engineering@omnimechusa.com'].includes(profile.acceptancePrincipal);
   requireThat(isOwner(profile)||teamAcceptance,403,'forbidden','Only an owner or owner-operated staging acceptance can restore its audited action.');

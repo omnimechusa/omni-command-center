@@ -66,7 +66,7 @@ async function main(){
      const prefix=replyPredictorPrelude;
      return route.fulfill({contentType:'text/javascript',body:prefix+'\n'+fs.readFileSync(path.join(ROOT,'app24.js'),'utf8')});
     }
-    if(u.pathname==='/config.js'){const text=fs.readFileSync(path.join(ROOT,'config.js'),'utf8');return route.fulfill({contentType:'text/javascript',body:text+'\nObject.assign(OMNI_CONFIG.hub,'+JSON.stringify({baseUrl:base,bootstrap:true,deploymentVerified:true,teamChecksPassed:false})+');'});}
+    if(u.pathname==='/config.js'){const text=fs.readFileSync(path.join(ROOT,'config.js'),'utf8');return route.fulfill({contentType:'text/javascript',body:text+'\nObject.assign(OMNI_CONFIG.hub,'+JSON.stringify({baseUrl:base,bootstrap:true,deploymentVerified:true,teamChecksPassed:false,autoMigrate:false,autoFallback:false,legacyFallbackUrl:null})+');'});}
     return route.continue();
    }
    if(u.origin===base){

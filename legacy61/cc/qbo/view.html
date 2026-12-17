@@ -1,0 +1,29 @@
+<div class="qbo-board">
+<div class="wrap">
+  <p class="eyebrow">Omni Mechanical &middot; QuickBooks Online</p>
+  <h1>QBO Change Log</h1>
+  <div class="rule"></div>
+  <p class="lede">Every change Claude makes in QuickBooks lands here before it runs: who asked, what the record looked like before, what it became. To undo a batch, tell Claude <code>unwind batch</code> and the batch ID.</p>
+
+  <div class="sum" id="sum"></div>
+
+  <div class="bar">
+    <select id="who" aria-label="Requester"><option value="">All requesters</option></select>
+    <select id="st" aria-label="Status">
+      <option value="">All statuses</option><option value="running">Running</option><option value="done">Done</option>
+      <option value="partial">Partial</option><option value="unwound">Unwound</option>
+    </select>
+    <span class="count" id="cnt"></span>
+    <span class="sp"></span>
+    <button id="csv" type="button" hidden>Download CSV</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="how">
+    <p><b>Rules for this log.</b> A batch is written here as <i>running</i> before the first change is made. No entry, no change. Each line stores only the fields that changed, so the record is short and reversible.</p>
+    <p><b>What can be undone.</b> New records can be voided or deleted. Edits can be set back to their old values. Deleted records can only be recreated as new records with new IDs. Sent emails, payments and payroll cannot be pulled back, so those lines are marked.</p>
+    <p><b>Second check.</b> QuickBooks keeps its own Audit log for two years and it cannot be turned off. Download the CSV monthly and file a copy in SharePoint.</p>
+  </div>
+</div>
+</div>

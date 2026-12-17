@@ -21,8 +21,6 @@ export class PersonalMigration {
  }
  async import(profile,input){
   const root=this.root(profile),marker=root+'/_migration28.json';
-  requireThat(this.store.staging===true,403,'migration_staging_only','Personal imports are available only in the staging overlay.');
-  requireThat(!profile.hub||profile.hub==='off',409,'migration_profile_active','Turn this team profile Hub flag off before importing existing saves.');
   requireThat(object(input)&&Object.keys(input).every(k=>['files','deviceSettings','legacyConfirmedEmpty','operationId'].includes(k))&&Array.isArray(input.files)&&input.files.length<=500&&/^[A-Za-z0-9_-]{1,80}$/.test(input.operationId||'')&&typeof input.legacyConfirmedEmpty==='boolean',400,'invalid_migration','Submit a bounded explicit migration manifest.');
   safeObject(input);const rules=fileWriteRules(profile),plan=new Map();let total=0;
   const add=(relative,content)=>{
@@ -66,10 +64,12 @@ export class PersonalMigration {
   await this.persistence.audit(input.operationId,profile.email,{status:'prepared',path:marker,who:profile.email,actor:profile.dataRoot,when:at,before:null,after:{manifest,deviceSettingsIncluded:input.deviceSettings!=null,pendingRequestsReplayed:false}});
   let markerVersion=markerBefore?.meta.eTag||null;
   try{
+   const folders=new Set([root]);for(const path of plan.keys()){let parent=path.slice(0,path.lastIndexOf('/'));while(parent===root||parent.startsWith(root+'/')){folders.add(parent);if(parent===root)break;parent=parent.slice(0,parent.lastIndexOf('/'));}}
+   for(const path of [...folders].sort((a,b)=>a.split('/').length-b.split('/').length)){let existing;try{existing=await this.store.meta(path);}catch(error){if(error.status!==404)throw error;}if(existing)requireThat(existing.folder,409,'migration_folder_conflict','An existing file blocks the personal folder; originals are retained.',path);else await this.store.write(path,Buffer.from('{}'),null,{folder:true});}
    markerVersion=(await this.store.write(marker,Buffer.from(JSON.stringify(receipt)),markerVersion)).eTag;
    for(const entry of plan.values())if(!entry.existing){await this.store.write(entry.path,entry.bytes,null);const check=await this.store.read(entry.path);requireThat(check.bytes.equals(entry.bytes),503,'migration_confirmation_failed','Copied bytes did not confirm; migration remains incomplete.',entry.path);}
    receipt.status=plan.size?'complete':'empty';await this.store.write(marker,Buffer.from(JSON.stringify(receipt)),markerVersion);
-   const result={status:receipt.status,operationId:input.operationId,fileCount:plan.size,staging:true,originalsRetained:true,pendingRequestsReplayed:false};await this.persistence.audit(input.operationId,profile.email,{status:'completed',result});return result;
+   const result={status:receipt.status,operationId:input.operationId,fileCount:plan.size,staging:this.store.staging,originalsRetained:true,pendingRequestsReplayed:false};await this.persistence.audit(input.operationId,profile.email,{status:'completed',result});return result;
   }catch(error){await this.persistence.audit(input.operationId,profile.email,{status:'failed',reason:error instanceof HubError?error.code:'migration_copy_failed'});throw error;}
  }
 }

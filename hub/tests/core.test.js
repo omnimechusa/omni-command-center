@@ -172,7 +172,7 @@ test('team private migration uses actual adapter files/device envelope and prese
  const replay=await f.request('/v1/actions/migrate-personal',{upn,body});assert.equal(replay.status,200);assert.deepEqual(replay.jsonBody,r.jsonBody);
 });
 
-test('migration conflicts, alias collisions, foreign paths and active flags stop before copying anything',async()=>{
+test('migration conflicts, alias collisions and foreign paths stop before copying anything; active own profile is supported',async()=>{
  const upn=PEOPLE.lucas.email;
  for(const body of [
   {files:[{relative:'settings.json',content:'{"docs":{"theme":{"value":"drive"}}}'}],deviceSettings:{docs:{theme:{value:'device'}}}},
@@ -180,7 +180,7 @@ test('migration conflicts, alias collisions, foreign paths and active flags stop
   {files:[{relative:'../cc/settings.json',content:'{"docs":{}}'}]},
   {files:[{relative:'settings.json',content:'{"docs":{}}'},{relative:'Files/code/procedure.txt',content:'not supported'}]},
  ]){const f=fixture(),r=await f.request('/v1/actions/migrate-personal',{upn,body:{deviceSettings:null,legacyConfirmedEmpty:false,operationId:'migration-denied',...body}});assert(r.status>=400,JSON.stringify(r.jsonBody));assert.equal(f.persistence.overlays.size,0);assert.equal(f.graph.puts.length,0);}
- const f=fixture();f.graph.files.set(BOARDS+'/people/'+upn+'.json',Buffer.from(JSON.stringify({...PEOPLE.lucas,dataRoot:'lucas',hub:true})));const r=await f.request('/v1/actions/migrate-personal',{upn,body:{files:[],deviceSettings:null,legacyConfirmedEmpty:true,operationId:'active-migration'}});assert.equal(r.status,409);assert.equal(f.persistence.overlays.size,0);
+ const f=fixture();f.graph.files.set(BOARDS+'/people/'+upn+'.json',Buffer.from(JSON.stringify({...PEOPLE.lucas,dataRoot:'lucas',hub:true})));const r=await f.request('/v1/actions/migrate-personal',{upn,body:{files:[],deviceSettings:null,legacyConfirmedEmpty:true,operationId:'active-migration'}});assert.equal(r.status,200);assert.equal(r.jsonBody.status,'empty');assert.equal(f.graph.puts.length,0);
 });
 
 test('incomplete private migration resumes byte-identical copies and audit confirmation failure never reports complete',async()=>{
@@ -497,3 +497,10 @@ test('staging effective team operating change has real operator audit and exact 
  const path=BOARDS+'/construction/todo-state.json',original={docs:{existing:{status:'open',due:'2026-12-20',assignee:'Lucas'}}},f=fixture([[path,original]]),headers={'x-omni-acceptance-profile':PEOPLE.lucas.email};
  const saved=await f.request('/v1/actions/operating',{headers,body:{area:'construction',itemId:'existing',patch:{status:'done'},operationId:'acceptance-team-test'}});assert.equal(saved.status,200);const now=await f.request(feed(path),{headers});assert.equal(now.jsonBody.docs.existing.status,'done');const audit=await f.persistence.auditSnapshot('acceptance-team-test',PEOPLE.lucas.email);assert.equal(audit.who,'tcm@omnimechusa.com');assert.equal(audit.effectiveProfile,PEOPLE.lucas.email);const undo=await f.request('/v1/actions/restore',{headers,body:{restoreOf:'acceptance-team-test',ifMatch:now.headers.etag,operationId:'acceptance-team-undo'}});assert.equal(undo.status,200);assert.deepEqual((await f.request(feed(path),{headers})).jsonBody,original);assert.equal(f.graph.puts.length,0);
 });
+
+test('production own-profile migration preserves exact bytes and never writes company operating sources',async()=>{
+ const f=fixture([],new MemoryPersistence(),{cfg:{...cfg,staging:false}});f.store.staging=false;const folders=new Set(),oldMeta=f.graph.meta.bind(f.graph);f.graph.meta=async path=>folders.has(path)?{path,id:path,folder:{},eTag:'folder'}:oldMeta(path);f.graph.folder=async path=>{folders.add(path);return f.graph.meta(path);};f.graph.put=async(path,bytes)=>{f.graph.puts.push(path);f.graph.files.set(path,Buffer.from(bytes));return f.graph.meta(path);};const upn=PEOPLE.lucas.email,content='\ufeff{"docs":{"retained":{"label":"Original Unicode \u2713"}}}';f.graph.files.set(BOARDS+'/people/'+upn+'.json',Buffer.from(JSON.stringify({...PEOPLE.lucas,dataRoot:'lucas',hub:true})));
+ const r=await f.request('/v1/actions/migrate-personal',{upn,body:{files:[{relative:'settings.json',content}],deviceSettings:null,legacyConfirmedEmpty:false,operationId:'production-own-migration'}});assert.equal(r.status,200,JSON.stringify(r.jsonBody));assert.equal(r.jsonBody.staging,false);assert.equal((await f.store.read(BOARDS+'/lucas/settings.json')).bytes.toString(),content);assert(f.graph.puts.every(p=>p.startsWith(BOARDS+'/lucas/')));assert.equal((await f.request('/v1/personal/migration',{upn})).jsonBody.status,'complete');
+});
+
+test('profile rollback changes only authenticated own Hub flag and keeps every access lock',async()=>{const f=fixture(),upn=PEOPLE.lucas.email,path=BOARDS+'/people/'+upn+'.json';const before={...PEOPLE.lucas,dataRoot:'lucas',hub:'on',claudeSeat:upn,todoList:'Tasks',customPreserved:'kept'};f.graph.files.set(path,Buffer.from(JSON.stringify(before)));const other=await f.store.json(BOARDS+'/people/'+PEOPLE.josh.email+'.json');const r=await f.request('/v1/actions/profile-rollback',{upn,body:{reason:'migration-unavailable',operationId:'one-profile-only'}});assert.equal(r.status,200,JSON.stringify(r.jsonBody));assert.deepEqual(await f.store.json(path),{...before,hub:'off'});assert.deepEqual(await f.store.json(BOARDS+'/people/'+PEOPLE.josh.email+'.json'),other);assert.equal(f.graph.puts.length,0);assert.equal((await f.request('/v1/actions/profile-rollback',{upn,body:{reason:'board-load-failed',email:PEOPLE.josh.email}})).status,400);});

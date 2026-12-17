@@ -107,8 +107,9 @@ export function createApp({cfg,store,persistence,authenticate,health,machineAuth
     const rows=Array.isArray(value)?value.length:value?.docs?Object.keys(value.docs).length:Array.isArray(value?.visits)?value.visits.length:Array.isArray(value?.jobs)?value.jobs.length:undefined;
     await health.observe(sourceId,path,{ok:true,sourceAsOf,rows}).catch(()=>{});
    }else if(url.pathname.startsWith('/v1/actions/')&&method==='POST'){
-    const type=url.pathname.slice('/v1/actions/'.length);requireThat(['file','operating','leadtime','callback-link','ideas','spend','settings','exception','restore','text','folder','copy','job-run','migrate-personal'].includes(type),404,'unknown_action','Unknown action endpoint.');const input=await body(request);
-    if(type==='migrate-personal')response=json(await personal.import(profile,input));
+    const type=url.pathname.slice('/v1/actions/'.length);requireThat(['file','operating','leadtime','callback-link','ideas','spend','settings','exception','restore','text','folder','copy','job-run','migrate-personal','profile-rollback'].includes(type),404,'unknown_action','Unknown action endpoint.');const input=await body(request);
+    if(type==='profile-rollback')response=json(await actions.profileRollback(profile,input));
+    else if(type==='migrate-personal')response=json(await personal.import(profile,input));
     else if(type==='job-run'){
      requireThat(isOwner(profile)&&cfg.staging===true,403,'job_run_forbidden','Only an owner may invoke an explicitly enabled shadow job on staging.');
      requireThat(input&&Object.keys(input).every(k=>['job','operationId'].includes(k))&&['service-index','qbo-finance'].includes(input.job)&&Array.isArray(cfg.manualJobs)&&cfg.manualJobs.includes(input.job)&&/^[A-Za-z0-9_-]{1,80}$/.test(input.operationId||''),403,'job_run_forbidden','This registered shadow job is not manually enabled.');
