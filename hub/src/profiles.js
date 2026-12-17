@@ -84,6 +84,7 @@ export function authorizeRead(profile,input){
  if(under(path,BOARDS+'/cc/tools')||path===BOARDS+'/cc/code/addons/tools.txt'||under(path,'shared21'))return path;
  // Exact shared company photo index; never open the containing CC namespace.
  if(path===BOARDS+'/cc/fieldreports-media.json'&&(allowedTab(profile,'construction')||allowedTab(profile,'service')))return path;
+ if((allowedTab(profile,'construction')||allowedTab(profile,'service'))&&(path===BOARDS+'/cc/fieldreports-thumbnails'||path.startsWith(BOARDS+'/cc/fieldreports-thumbnails/')&&/^[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp|gif)$/i.test(path.slice((BOARDS+'/cc/fieldreports-thumbnails/').length))))return path;
  if(under(path,BOARDS+'/cc')||under(path,ROOT+'/assistant')||under(path,ROOT+'/wrapup'))return deny();
  if(path===BOARDS+'/infrastructure/feed-schedules.json')return path;
  const operating=allowedTab(profile,'construction')||allowedTab(profile,'service');
