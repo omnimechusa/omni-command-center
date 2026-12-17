@@ -40,6 +40,11 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "NODE_PATH=$tools/node_modules" >> $env:GITHUB_ENV
           python -m pip install tzdata openpyxl==3.1.5 -r tools/pc28/requirements-feed-guard28.txt
+      - name: Install locked Hub runtime before board guards
+        shell: pwsh
+        run: |
+          npm --prefix hub ci --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Existing npm and R27 guards
         run: npm test
       - name: Inventory size and public evidence hygiene
@@ -60,8 +65,6 @@ jobs:
         shell: pwsh
         run: |
           if (!(Test-Path hub/package-lock.json)) { throw 'Hub package-lock.json is required' }
-          npm --prefix hub ci
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           npm --prefix hub test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Full feed inventory contract fixtures

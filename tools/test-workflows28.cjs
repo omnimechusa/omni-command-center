@@ -2,6 +2,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root='.github/workflows',files=fs.readdirSync(root).filter(n=>/28.*\.ya?ml$/.test(n));assert(files.length>=3);const docs={};let checks=0;
 for(const file of files){const raw=fs.readFileSync(path.join(root,file),'utf8'),doc=YAML.parse(raw);assert(doc.name&&doc.on&&doc.jobs,file+' incomplete');assert(!doc.on.pull_request_target,'Privileged fork entry forbidden');assert(!/\$\{\{\s*secrets\./.test(raw),'Stored secret reference forbidden');assert.equal(doc.permissions?.contents,'read');for(const j of Object.values(doc.jobs)){assert(j['timeout-minutes']>0);for(const s of j.steps||[])if(s.uses?.startsWith('actions/checkout'))assert.equal(s.with?.['persist-credentials'],false,'Checkout must not persist a write token');}docs[file]={raw,doc};checks++;}
 const ci=docs['ci28.yml'],prTrigger=ci.doc.on.pull_request;
+// ESM imports do not resolve dependencies from NODE_PATH. Both hosted jobs
+// must install the locked Hub tree before the board guard imports it.
+for(const workflow of [ci.doc,YAML.parse(fs.readFileSync(path.join(root,'board-guards.yml'),'utf8'))]){
+ const steps=Object.values(workflow.jobs).flatMap(job=>job.steps||[]);
+ const installed=steps.findIndex(step=>/npm\s+--prefix\s+hub\s+ci\b/.test(String(step.run||'')));
+ const guards=steps.findIndex(step=>/^npm test\s*$/.test(String(step.run||'')));
+ assert(installed>=0&&guards>installed,'Locked Hub dependencies must exist before npm test');checks++;
+}
 for(const event of ['opened','synchronize','reopened','ready_for_review','converted_to_draft'])assert(prTrigger.types.includes(event),'Required draft-safe PR activity missing: '+event);
 for(const filter of ['paths','paths-ignore','branches','branches-ignore'])assert(!(filter in prTrigger),'Every-PR CI cannot be filtered: '+filter);
 assert(!ci.raw.includes('github.event.pull_request.draft'),'CI checks must never skip drafts');
