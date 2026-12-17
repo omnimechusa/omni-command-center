@@ -1,29 +1,23 @@
 # Round 28 - Add-on5, restarted 12/17 14:33 PT
 
-## LUCAS NOW - PC first, then iPhone (about10 minutes)
+## TOM NOW
 
-Use your OWN Microsoft sign-in, `lucas.barker@omnimechusa.com`. This is the v62 test app; your normal app stays unchanged. Never use Tom's account.
+1. Merge [PR38](https://github.com/omnimechusa/omni-command-center/pull/38) ONLY after this report says READY TO MERGE. No one needs to supply a Lucas password or sign in for him.
+2. Remaining non-release operator steps are retained below; engineering@ session renewal and PR37 merge are already completed by Tom.
 
-1. On your PC open [v62 test app](https://victorious-hill-0f13d711e-38.westus2.6.azurestaticapps.net/?hub=off). Sign in as Lucas; confirm the chip says Lucas and the version is62.
-2. Open the account chip. Click **Move saved settings to Hub** once; wait for **copied** or **empty**. If it errors, stop that step and send Tom the exact message; do not clear your saved data. Then open [Hub test mode](https://victorious-hill-0f13d711e-38.westus2.6.azurestaticapps.net/).
-3. Command: open Email (your mailbox), To Do (Tasks), Calendar (your events). No sending or deleting. Confirm no admin-consent/error screen.
-4. Construction: open Field Reports and a photo; open This week and Daily Check-ins. In Construction To Do choose one existing item, change its date, refresh to confirm, then restore its original date. These shared changes are test copies.
-5. Service: open Jobs, Agreements, Materials, Quotes, Metrics and Review. Open Permits > Portals. Tools: open each tool inline. Confirm no Bonus, Ideas, Work or Admin; Finance has only Scorecard/Payment Mix.
-6. On iPhone open the SAME Hub test link in Safari. Share > Add to Home Screen, name it **CC v62 test**, then launch that new icon and sign in as yourself. Your original installed icon stays on production.
-7. In that installed test app, open Today, Email and Field Reports; tap a photo, swipe and close it. Tap bottom tabs, blue refresh and pull down to refresh; spinner must stop and buttons must clear the home indicator. Repeat the To Do date/refresh/restore check.
-8. Send Tom **PC PASS/FAIL** and **iPhone PASS/FAIL**, screenshots showing62/account chip plus any error and the page name. Leave the session open; we will check the server receipts as you go. Never send a token, password or mailbox contents.
+## Add-on5 latest acceptance decision (Tom14:41)
 
-Readiness: deployment/read-back verification in progress; Tom receives **Lucas build ready** only once the exact build is ready. This checklist is not a PASS receipt. Lucas's own mail/To Do/calendar are live Microsoft data; no send/delete test. Shared-file writes target staging only. Preview's technical transport flags do not certify real-team acceptance or enable production profiles.
+This supersedes the earlier LUCAS NOW sign-in checklist and 5b sequential rollout. Operator-run, real-data staging acceptance uses the existing signed-in owner token, resolves each existing team profile through the real Hub server path, and applies that profile's guards. Server audit identifies both the true operator and effective team profile. It never forges a Lucas Microsoft token. Physical iPhone/real-team sign-in gates are replaced by the requested WebView/emulator checks. Personal Graph data remains account-bound: no owner's mailbox is substituted for a team member's. Production rollout remains off until the gate is ready and Tom merges38.
 
 # Round 28 - current overnight disposition
 
-## TOM NOW
+## Other operator steps
 
 1. Install the NEW `Claude outputs/plugins/omni-mechanical-1.12.0.plugin` on tcm@ and engineering@: Claude Organization settings > Plugins & skills > Add > Upload a plugin. Open a fresh chat on each seat and confirm **72 skills including omni-dispatch**; the version number alone does not distinguish the older 71-skill package.
 2. On engineering@, open https://claude.ai/scheduled-task > `[eng] COO dispatch runner (claude-eng lane)` > Edit. Choose Sonnet and paste the exact engineering-runner paragraph from `Claude outputs/dispatch/README.md`. Keep the existing hourly 06:00-21:00 Pacific schedule. Save; do not create a second task.
 3. For the archives, confirm every Outlook Outbox is empty and nothing is sending; close BOTH Outlook clients normally. Pause and Quit OneDrive normally. Before reopening Outlook, Task Scheduler > Task Scheduler Library > `Omni Archive Relocation Addon4 Once` > Run. Check `C:/OmniAgent/local/mail-archive28/logon-attempt.json`: require `allArchivesComplete=true`, both matching pre/post SHA-256 receipts and `phase=complete`. If incomplete, retain everything. If complete, reopen Outlook, verify Archives in both profiles, then start/resume OneDrive.
 4. COMPLETED BY TOM 14:20 PT; exporter verification in progress. Previously required: renew only the expired engineering@ Claude session: sign into engineering@ in Claude, then run `powershell -NoProfile -File C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat engineering@omnimechusa.com -Replace`. Enter that seat's Organization UUID and existing sessionKey only in the script's private prompts. Never paste either into chat, a report or a ticket. Re-run Refresh chats and confirm the engineering source succeeds.
-5. Open https://github.com/omnimechusa/omni-command-center/pull/37, review the green checks and dispatcher report, then Merge pull request > Confirm merge.
+5. COMPLETED: Tom merged dispatcher PR37; round28 now includes that main commit and both ignore policies.
 
 ## Wrap-up requested by Tom, 12/17 08:15 PT
 

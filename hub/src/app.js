@@ -1,7 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {ROOT} from './config.js';
 import {createAuthenticator} from './auth.js';
-import {resolveProfile,isOwner,authorizeRead,filterContent} from './profiles.js';
+import {resolveProfile,isOwner,authorizeRead,filterContent,PEOPLE} from './profiles.js';
 import {normalizePath} from './paths.js';
 import {feedPath} from './feeds.js';
 import {validateFeed,contractStatus} from './contracts.js';
@@ -29,20 +29,27 @@ export function createApp({cfg,store,persistence,authenticate,health,machineAuth
   const url=new URL(request.url),method=request.method.toUpperCase(),requestId=randomUUID();const headers={'cache-control':'no-store','x-hub-staging':String(cfg.staging),'x-request-id':requestId};
   const origin=request.headers.get('origin');
   if(origin){if(!cfg.origins.includes(origin))return errorResponse(new HubError(403,'origin_forbidden','This browser origin is not allowed.'),requestId);headers['access-control-allow-origin']=origin;headers.vary='Origin';headers['access-control-expose-headers']='ETag,X-Hub-Staging,X-Request-ID,X-Hub-Contract-Status';}
-  if(method==='OPTIONS')return {status:204,headers:{...headers,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'Authorization,Content-Type,If-Match','access-control-max-age':'600'}};
+  if(method==='OPTIONS')return {status:204,headers:{...headers,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'Authorization,Content-Type,If-Match'+(cfg.staging?',X-Omni-Acceptance-Profile':''),'access-control-max-age':'600'}};
   let sourcePath,sourceId;
   try{
    if(url.pathname==='/v1/heartbeat'&&method==='POST'&&!request.headers.has('authorization')){
     const input=await body(request);requireThat(Object.keys(input).every(k=>['sourceId','ok','rows','error','at','lastWriterRun','lastWriterGood','sourceTask'].includes(k)),400,'invalid_heartbeat','Invalid heartbeat fields.');await machineAuth(request.headers,input.sourceId);return {...json(await health.record(input.sourceId,input)),headers:{...headers,'content-type':'application/json'}};
    }
    const identity=await authenticate(request.headers);
-   const profile=await resolveProfile(identity,p=>store.json(p),async(path,error)=>{
+   let profile=await resolveProfile(identity,p=>store.json(p),async(path,error)=>{
     // Exact source/code only. No upstream bodies, personal records or secrets in logs.
     if(isOwner({role:'owner',finance:true,email:identity.upn})){
      // Owner bootstrap is deliberately independent of optional owner-profile file availability.
      await health.observe('profile-bootstrap',path,{ok:false,error:'Owner profile source unavailable ('+(error.code||'read_failed')+'): '+path}).catch(()=>{});
     }
    },{ownerFallbackOn:cfg.ownerFallbackOn===true});
+   const acceptance=request.headers.get('x-omni-acceptance-profile');
+   if(acceptance){
+    requireThat(cfg.staging===true&&store.staging===true&&isOwner(profile),403,'acceptance_forbidden','Profile acceptance requires an authenticated owner and the isolated staging overlay.');
+    const upn=acceptance.toLowerCase();requireThat(Object.values(PEOPLE).some(p=>p.email===upn),400,'acceptance_profile','Only an existing assigned team profile can be exercised.');
+    const operator=profile.email;profile=await resolveProfile({upn},p=>store.json(p));profile.acceptancePrincipal=operator;
+    headers['x-hub-acceptance-operator']=operator;headers['x-hub-acceptance-profile']=profile.email;
+   }
    let response;
    if(url.pathname==='/v1/me'&&method==='GET')response=json({apiVersion:1,profile,capabilities:{staging:cfg.staging,writeMode:cfg.staging?'staging':'production',writes:writeCapabilities(profile),fileWrites:fileWriteRules(profile),manualJobs:isOwner(profile)&&cfg.staging?cfg.manualJobs||[]:[]}});
    else if(url.pathname==='/v1/personal/migration'&&method==='GET'){

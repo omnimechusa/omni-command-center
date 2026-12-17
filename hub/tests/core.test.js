@@ -485,3 +485,15 @@ test('Health sourceId filters authorized rows/counts and dispatches only that so
 test('prototype properties never count as registered heartbeat sources',async()=>{
  const health=new Health({persistence:new MemoryPersistence()});for(const id of ['constructor','__proto__','toString'])await assert.rejects(health.record(id,{ok:false}),error=>error.status===400&&error.code==='unknown_source');
 });
+
+// Add-on5: genuine owner authentication precedes the staging-only effective profile.
+test('owner-operated team acceptance uses actual stored profile and cannot widen locks',async()=>{
+ const f=fixture();for(const person of Object.values(PEOPLE)){const r=await f.request('/v1/me',{headers:{'x-omni-acceptance-profile':person.email}});assert.equal(r.status,200);assert.equal(r.jsonBody.profile.email,person.email);assert.equal(r.jsonBody.profile.acceptancePrincipal,'tcm@omnimechusa.com');assert.equal(r.jsonBody.profile.tabs.bonus,undefined);assert.equal((await f.request(feed(BOARDS+'/finance/pl_class.json'),{headers:{'x-omni-acceptance-profile':person.email}})).status,403);}
+});
+test('team acceptance header refused for production, team caller, unknown profile and missing auth',async()=>{
+ const h={'x-omni-acceptance-profile':PEOPLE.lucas.email};assert.equal((await fixture([] ,new MemoryPersistence(),{cfg:{...cfg,staging:false}}).request('/v1/me',{headers:h})).status,403);assert.equal((await fixture().request('/v1/me',{headers:h,upn:PEOPLE.josh.email})).status,403);assert.equal((await fixture().request('/v1/me',{headers:{'x-omni-acceptance-profile':'nobody@omnimechusa.com'}})).status,400);assert.equal((await fixture().request('/v1/me',{headers:h,token:null})).status,401);
+});
+test('staging effective team operating change has real operator audit and exact undo',async()=>{
+ const path=BOARDS+'/construction/todo-state.json',original={docs:{existing:{status:'open',due:'2026-12-20',assignee:'Lucas'}}},f=fixture([[path,original]]),headers={'x-omni-acceptance-profile':PEOPLE.lucas.email};
+ const saved=await f.request('/v1/actions/operating',{headers,body:{area:'construction',itemId:'existing',patch:{status:'done'},operationId:'acceptance-team-test'}});assert.equal(saved.status,200);const now=await f.request(feed(path),{headers});assert.equal(now.jsonBody.docs.existing.status,'done');const audit=await f.persistence.auditSnapshot('acceptance-team-test',PEOPLE.lucas.email);assert.equal(audit.who,'tcm@omnimechusa.com');assert.equal(audit.effectiveProfile,PEOPLE.lucas.email);const undo=await f.request('/v1/actions/restore',{headers,body:{restoreOf:'acceptance-team-test',ifMatch:now.headers.etag,operationId:'acceptance-team-undo'}});assert.equal(undo.status,200);assert.deepEqual((await f.request(feed(path),{headers})).jsonBody,original);assert.equal(f.graph.puts.length,0);
+});

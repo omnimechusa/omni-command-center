@@ -2,7 +2,7 @@
 const SHELL = 'omni-cc-v62';
 const VERSION = 62;
 const FILES = [
- 'lib/hub28.js?v=62',
+ 'lib/hub28.js?v=62','lib/chat-controls28.js?v=62',
  'lib/owner-requests27.js?v=62','lib/team-drive27.js?v=62','app27.js?v=62','lib/restore27.js?v=62','round27.css?v=62',
   'lib/team-finish26.js?v=62', 'lib/bank26.js?v=62',
  'lib/compose26.js?v=62',

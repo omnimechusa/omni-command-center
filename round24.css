@@ -67,3 +67,5 @@ body.cc-design.cc-phone #top .brand .cc-brand-mark{background-image:var(--cc-loc
 .reply-heading26{align-items:flex-start;flex-wrap:wrap;gap:10px}
 .reply-heading26>div:first-child{flex:1 1 16rem;min-width:0}
 .reply-heading26>.pill{flex:0 0 auto;white-space:nowrap;max-width:100%}
+
+.chat-controls28{display:flex;flex-wrap:wrap;gap:8px}.chat-controls28 label{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 180px}.chat-controls28 input,.chat-controls28 select{width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#063c26}

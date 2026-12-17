@@ -209,7 +209,7 @@ export class Actions {
   const contextual=async promise=>{try{return await promise;}catch(error){if(error instanceof HubError&&error.source==='hub')error.source=path;throw error;}};
   const reservation=await contextual(this.persistence.reserve(operationId,profile.email,digest));
   if(!reservation.fresh){if(reservation.status==='completed')return reservation.result;throw new HubError(409,'operation_pending','This operation is already recorded; refresh before retrying.');}
-  await contextual(this.persistence.audit(operationId,profile.email,{status:'prepared',path,when:this.now().toISOString(),who:profile.email,actor:actor(profile),before,after,...(options.auditedRestore?{restoreOf:input.restoreOf,contractMode:'exact-audited-pretest-baseline'}:{})}));
+  await contextual(this.persistence.audit(operationId,profile.email,{status:'prepared',path,when:this.now().toISOString(),who:profile.acceptancePrincipal||profile.email,actor:actor(profile),...(profile.acceptancePrincipal?{effectiveProfile:profile.email,acceptanceOnly:true}:{}),before,after,...(options.auditedRestore?{restoreOf:input.restoreOf,contractMode:'exact-audited-pretest-baseline'}:{})}));
   try{
    const meta=await this.store.write(path,options.text?Buffer.from(after):Buffer.from(JSON.stringify(after)),version,options);const result={ok:true,path,id:meta.id,eTag:meta.eTag,operationId,staging:this.store.staging,...(options.folder?{name:path.split('/').at(-1),folder:{}}:{})};
    await this.persistence.audit(operationId,profile.email,{status:'completed',result});return result;
@@ -275,11 +275,12 @@ export class Actions {
   return this.commit(profile,requestPath,snapshot.document,next,null,{...input,operationId:value.id});
  }
  async restore(profile,input){
-  requireThat(isOwner(profile),403,'forbidden','Only the original owner actor can restore an audited acceptance action.');
+  const teamAcceptance=this.store.staging===true&&['tcm@omnimechusa.com','engineering@omnimechusa.com'].includes(profile.acceptancePrincipal);
+  requireThat(isOwner(profile)||teamAcceptance,403,'forbidden','Only an owner or owner-operated staging acceptance can restore its audited action.');
   requireThat(object(input)&&Object.keys(input).every(k=>['restoreOf','ifMatch','operationId'].includes(k))&&/^[A-Za-z0-9_-]{1,80}$/.test(input.restoreOf||''),400,'invalid_restore','Name the recorded operation to restore.');
   const original=await this.persistence.auditSnapshot(input.restoreOf,profile.email);
   requireThat(original?.status==='completed'&&original.path&&original.before&&original.after,409,'restore_unavailable','The completed original action snapshot is unavailable.');
-  const rule=ruleFor(profile,original.path);requireThat(['spend','leadtime'].includes(rule.type),403,'restore_forbidden','Exact acceptance undo is limited to Spend and Lead Times actions.');
+  const rule=ruleFor(profile,original.path);requireThat(['spend','leadtime'].includes(rule.type)||teamAcceptance&&['operating','settings'].includes(rule.type),403,'restore_forbidden','Exact acceptance undo is limited to Spend and Lead Times actions.');
   const operationDigest=createHash('sha256').update(JSON.stringify(['restore',input.restoreOf,input.ifMatch])).digest('hex'),prior=await this.prior(profile,input.operationId,operationDigest);if(prior)return prior;
   const snapshot=await this.snapshot(original.path);requireThat(equal(snapshot.document,original.after),409,'restore_conflict','Another action changed the source; the exact original cannot be restored safely.');
   return this.commit(profile,original.path,snapshot.document,original.before,snapshot.version,{...input,operationDigest},{auditedRestore:true});
