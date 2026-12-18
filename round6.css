@@ -221,6 +221,6 @@ body.cc-design .cc-chat-freshness{margin-inline-start:auto}
 body.cc-phone #view>.cc-source-status{margin-block:0 8px}
 @media(max-width:650px){body.cc-desktop .cc-chat-freshness{max-width:38%;text-wrap:balance}}
 
-body.cc-phone{--cc-mark:url("icons/brand/wordmark31.png")}
+body.cc-phone{--cc-mark:url("icons/brand/wordmark32.png")}
 
-body.cc-phone{--cc-lockup:url("icons/brand/wordmark31.png")}
+body.cc-phone{--cc-lockup:url("icons/brand/wordmark32.png")}

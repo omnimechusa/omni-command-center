@@ -13,7 +13,7 @@ const privateJobboard=!process.env.CC_LIVE_SYNC&&require('node:fs').existsSync(a
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
 const events=[], pages=[], seeds=new Map(),jobboardReads=[];
 let mailAttachmentFixture=null;
-async function photoRegistry(){try{const data=JSON.parse(await fs.readFile(path.join(synced,root,'boards/content/phototrace.json'),'utf8'));for(const row of Object.values(data.files||{})){if(row.item&&row.name&&row.dir){const rel=row.dir.startsWith('Marketing/')?row.dir+'/'+row.name:'Marketing/Social Media/BuildOps Photos/'+row.dir+'/'+row.name;registry.set(row.item,rel);}}}catch{}}
+async function photoRegistry(){try{const data=JSON.parse(await fs.readFile(path.join(synced,root,'boards/content/phototrace.json'),'utf8'));for(const row of Object.values(data.files||{})){if(row.item&&row.name&&row.dir){const rel=row.dir.startsWith('Claude outputs/')?'Open Construction Projects/'+row.dir+'/'+row.name:row.dir.startsWith('Open Construction Projects/')?row.dir+'/'+row.name:row.dir.startsWith('Marketing/')?row.dir+'/'+row.name:'Marketing/Social Media/BuildOps Photos/'+row.dir+'/'+row.name;registry.set(row.item,rel);}}}catch{}}
 const safe=(base,p)=>{const full=path.resolve(base,p);if(full!==base&&!full.startsWith(base+path.sep))throw Error('Path escapes test root');return full;};
 const id=p=>{const key=crypto.createHash('sha256').update(p).digest('hex').slice(0,34).toUpperCase();registry.set(key,p);return key;};
 const text=payload=>({content:[{type:'text',text:typeof payload==='string'?payload:JSON.stringify(payload)}],payload});
