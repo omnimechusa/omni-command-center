@@ -93,7 +93,7 @@ body.cc-design.cc-phone #view .cc-score-spark span {flex:1 1 0; min-width:9px;ba
   }
   body.cc-design.cc-phone nav#tabs.cc-nav button {
     min-width:0;
-    min-height:57px;
+    min-height:38px;
     gap:4px;
     font-size:11px;
     padding:8px;

@@ -89,6 +89,26 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(Path(row['source_dest']).read_bytes(),raw);self.assertTrue(row['started']);self.assertTrue(row['finished'])
         self.assertEqual((self.engine.queue/'log.csv').read_text().splitlines()[0],'id,lane,model,started,minutes,result')
         self.assertEqual(len(self.notices),1)
+    def test_rejected_job_writes_exact_done_reason_and_notifies(self):
+        j=job();j['brief']['inputs']=123;self.put(j);r=self.engine.lane('codex')[0]
+        self.assertEqual(r['status'],'failed');self.assertEqual(r['model'],'not-run')
+        self.assertIn('/brief/inputs',r['summary']);self.assertFalse(self.calls)
+        done=json.loads((self.engine.queue/'done'/(j['id']+'.json')).read_text())
+        self.assertEqual(done['summary'],r['summary']);self.assertEqual(len(self.notices),1)
+        with self.engine.db() as db:row=db.execute('SELECT notification,http FROM jobs').fetchone()
+        self.assertEqual(row['http'],202)
+    def test_legacy_comma_inputs_are_read_without_dropping_siblings(self):
+        from engine30 import input_paths31
+        self.assertEqual(input_paths31('/safe/receipts/move-1.json, move-2.json, logon-attempt.json'),['/safe/receipts/move-1.json','/safe/receipts/move-2.json','/safe/receipts/logon-attempt.json'])
+        j=job();j['brief']['inputs']='CO/reference.md';validate(j,'job')
+    def test_results_markdown_output_is_allowed_but_no_other_business_write(self):
+        j=job();self.assertTrue(target_path(j,'Claude outputs/dispatch/results/proof.md').endswith('/dispatch/results/proof.md'))
+        for bad in ['Claude outputs/dispatch/results/proof.exe','Claude outputs/boards/cc/settings.json','dispatch/results/../proof.md']:
+            with self.assertRaises(Blocked):target_path(j,bad)
+    def test_stuck_ticket_alerts_once_per_day_without_running_worker(self):
+        p=self.put(job());stamp=int(time.time())-601;os.utime(p,(stamp,stamp))
+        self.engine.alert_stuck();self.engine.alert_stuck()
+        self.assertEqual(len(self.notices),1);self.assertIn('over 10 minutes',self.notices[0]);self.assertTrue(p.exists());self.assertFalse(self.calls)
     def test_legacy_done_not_accepted(self):
         value={'id':'F','status':'done','summary':'ok','outputs':[],'worker':'host','minutes':0,'at':now()}
         with self.assertRaises(ValueError):validate(value,'done')

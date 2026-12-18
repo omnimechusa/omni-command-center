@@ -9,12 +9,12 @@
   for(const node of document.querySelectorAll('.toast24')){node.style.left=left+'px';node.style.width=Math.max(0,right-left)+'px';}
  }
  function apply(){
-  document.documentElement.style.setProperty('--cc-sidebar-width',collapsed?'72px':'210px');
-  document.documentElement.style.setProperty('--cc-sidebar-inset24',desktop()?(collapsed?'72px':'210px'):'0px');
+  document.documentElement.style.setProperty('--cc-sidebar-width',collapsed?'112px':'176px');
+  document.documentElement.style.setProperty('--cc-sidebar-inset24',desktop()?(collapsed?'112px':'176px'):'0px');
   document.body.classList.toggle('sidebar-collapsed24',collapsed);
   const nav=document.getElementById('tabs');let toggle=document.getElementById('sidebar-toggle24');
   if(!toggle){toggle=document.createElement('button');toggle.id='sidebar-toggle24';toggle.type='button';toggle.onclick=()=>set(!collapsed);nav.prepend(toggle);}
-  const icon=collapsed?'\u00bb':'\u00ab';if(toggle.textContent!==icon)toggle.textContent=icon;
+  const icon=collapsed?'Expand':'Compact';if(toggle.textContent!==icon)toggle.textContent=icon;
   toggle.setAttribute('aria-label',collapsed?'Expand navigation':'Collapse navigation');toggle.setAttribute('aria-expanded',String(!collapsed));toggle.title=toggle.getAttribute('aria-label');
   for(const button of nav.querySelectorAll('[data-tab]')){const label=button.querySelector('[data-main-label]')?.textContent||button.dataset.tab;button.setAttribute('aria-label',label);button.title=label;}
   placeToasts();

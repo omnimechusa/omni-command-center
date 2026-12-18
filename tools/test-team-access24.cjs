@@ -2,11 +2,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const c={};vm.createContext(c);
 for(const file of ['lib/teams21.js','lib/ops-todo24.js','lib/profiles18.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
 const guard=c.CCProfiles,teams=c.CCTeams21,base='Open Construction Projects/Claude outputs/',b=base+'boards/';
-const main=['command','construction','service','permits','finance','tools','hr'];
+const main=['command','construction','service','permits','finance','tools','hr','sales'];
 const all=['command','ideas','wrap','construction','service','permits','sales','finance','marketing','tools','hr','bonus','admin'];
 let checks=0;
 for(const person of ['lucas','josh','jack','tim']){
- const p=teams.profile(person),expected=[...main,...(person==='lucas'?['sales','marketing']:[])].sort();
+ const p=teams.profile(person),expected=[...main,...(person==='lucas'?['marketing']:[])].sort();
  // A stale/malicious old profile cannot grant another person's identity or owner access.
  guard.set({...p,role:'owner',finance:true,dataRoot:'cc',tabs:{bonus:['construction'],finance:['pl']}},p.email);
  assert.deepEqual(all.filter(tab=>guard.allowedTab(tab)).sort(),expected);checks++;

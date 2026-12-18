@@ -96,9 +96,11 @@ OSC.projRows = (tb, closed) => {
   const d = dash.data('projects');
   tb.replaceChildren();
   if (d.status !== 'ok') return;
-  const rows = OSC.cur(d.data).filter((r) => (r.closed === 'yes') === closed)
+  const policy = r => window.CCJobMoneyView31c?.rules({number:String(r.project||r.name||'').match(/\b\d{5,8}\b/)?.[0],type:r.job_type||r.jobType||''})||{};
+  const rows = OSC.cur(d.data).filter((r) => (r.closed === 'yes'||policy(r).past===true) === closed)
     .sort((a, b) => (OSC.num(b.over_budget_hours) ?? -1e9) - (OSC.num(a.over_budget_hours) ?? -1e9) || +b.field_hours - +a.field_hours);
   for (const r of rows) {
+    const expectations=policy(r);
     const tr = document.createElement('tr');
     tr.dataset.key = OSC.key(r.period, r.project);
     const over = OSC.num(r.over_budget_hours);
@@ -107,7 +109,9 @@ OSC.projRows = (tb, closed) => {
     vals.forEach((v, i) => {
       const td = document.createElement('td');
       if (i >= 3) td.className = 'n';
-      if (i === 5) { td.textContent = over === null ? 'No budget loaded' : OSC.fmt(over, 'h'); if (over !== null && over > 0) td.classList.add('bad'); if (over === null) td.classList.add('warn'); }
+      if (expectations.noBudget&&[3,5,6].includes(i))td.textContent=i===5?'No budget expected (T&M)':'Not applicable';
+      else if (i === 9&&expectations.noBilling&&!Number(r.billed_to_date))td.textContent=expectations.billingReason;
+      else if (i === 5) { td.textContent = over === null ? 'No budget loaded' : OSC.fmt(over, 'h'); if (over !== null && over > 0) td.classList.add('bad'); if (over === null) td.classList.add('warn'); }
       else td.textContent = v;
       tr.appendChild(td);
     });
@@ -118,7 +122,7 @@ dash.draw('project-rows-open', (tb) => OSC.projRows(tb, false));
 dash.draw('project-rows-closed', (tb) => OSC.projRows(tb, true));
 dash.draw('closed-count', (el) => {
   const d = dash.data('projects');
-  el.textContent = d.status === 'ok' ? String(OSC.cur(d.data).filter((r) => r.closed === 'yes').length) : '—';
+  el.textContent = d.status === 'ok' ? String(OSC.cur(d.data).filter((r) => r.closed === 'yes'||window.CCJobMoneyView31c?.rules({number:String(r.project||r.name||'').match(/\b\d{5,8}\b/)?.[0]}).past===true).length) : '—';
 });
 
 dash.draw('overrun-chart', (box) => {
@@ -126,7 +130,7 @@ dash.draw('overrun-chart', (box) => {
   box.replaceChildren();
   if (d.status === 'error') { box.textContent = 'Failed to load'; return; }
   if (d.status !== 'ok') return;
-  const rows = OSC.cur(d.data).filter((r) => OSC.num(r.budget_hours) && OSC.num(r.over_budget_hours) > 0)
+  const rows = OSC.cur(d.data).filter((r) => {const p=window.CCJobMoneyView31c?.rules({number:String(r.project||r.name||'').match(/\b\d{5,8}\b/)?.[0],type:r.job_type||r.jobType||''})||{};return !p.noBudget&&!p.past&&OSC.num(r.budget_hours) && OSC.num(r.over_budget_hours) > 0;})
     .sort((a, b) => +b.over_budget_hours - +a.over_budget_hours).slice(0, 12);
   if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No project in this period is over its budgeted hours.'; box.appendChild(p); return; }
   const W = box.clientWidth || 600, rowH = 26, top = 24, H = top + rows.length * rowH + 8;
@@ -164,7 +168,8 @@ dash.draw('nb-list', (el) => {
   const d = dash.data('nonbilled');
   el.replaceChildren();
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Failed to load' : '—'; return; }
-  const rows = OSC.cur(d.data), E = OSC.el;
+  const allRows=OSC.cur(d.data),intentional=r=>/warranty|marketing expense/i.test([r.part,r.reason].join(' '))&&/\$0|no bill|not bill|unbilled/i.test(r.reason||''),rows = allRows.filter(r=>!intentional(r)), E = OSC.el;
+  const intentionalRows=allRows.filter(intentional);if(intentionalRows.length){const fold=E('details','intentional-nonbilling31'),summary=E('summary',null,'Intentionally non-billable warranty / marketing work');fold.append(summary,E('p',null,'Billing is not expected on these jobs. Recorded hours remain visible here for cost review.'));for(const r of intentionalRows)fold.append(E('p',null,r.department+' · '+r.reason+' · '+OSC.fmt(r.hours,'h')+' hours'));el.append(fold);}
   const per = (dep) => {
     const K = (OSC.NB[dep] || {}).cards || {};
     let L = rows.filter((r) => r.department === dep);
@@ -299,8 +304,8 @@ window.OSCTAB = {
   },
 };
 VROOT.querySelectorAll('.tab[data-tab]').forEach((b) => b.addEventListener('click', () => OSCTAB.show(b.dataset.tab, true)));
-OSCTAB.show((LOC.hash || '').slice(1), false);
-window.addEventListener('hashchange', () => OSCTAB.show((LOC.hash || '').slice(1), false));
+OSCTAB.show('scorecard', false);
+window.addEventListener('hashchange', () => OSCTAB.show('scorecard', false));
 
 
 });

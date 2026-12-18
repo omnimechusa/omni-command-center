@@ -32,16 +32,17 @@
       "reports",
       "metrics",
       "timecards",
-      "review"
+      "review",
+      "materials",
+      "closeout",
+      "warranty"
     ],
     "service": [
       "act",
       "dispatch",
-      "jobs",
-      "agreements",
       "materials",
-      "quotes",
       "callbacks",
+      "closing",
       "reports",
       "maintenance",
       "leadtime",
@@ -57,11 +58,8 @@
     ],
     "sales": [
       "act",
-      "due",
-      "mightbid",
-      "followups",
-      "submitted",
-      "hold"
+      "construction",
+      "service"
     ],
     "marketing": [
       "act",

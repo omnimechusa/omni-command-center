@@ -14,9 +14,10 @@ try:from operating_requests26 import validate,run as project_ops,PEOPLE
 except ModuleNotFoundError:from pc26.operating_requests26 import validate,run as project_ops,PEOPLE
 
 UUID=re.compile(r'^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$',re.I)
-KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests')
+KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests','sales-requests','closeout-requests','timecard-requests')
 
 def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cjs')):
+    sales_graph31=None
     root=Path(root);target=root/'boards/operations/drive-requests27.json';receipt=read(target,{'docs':{}});sources={};applied=0
     for person,email in PEOPLE.items():
         for kind in KINDS:
@@ -35,7 +36,21 @@ def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cj
                     request=json.loads(raw.decode('utf-8-sig') if isinstance(raw,bytes) else raw) if not isinstance(raw,dict) else raw
                     if request.get('id')!=ident or request.get('by',request.get('requested_by'))!=email:raise ValueError('Request identity mismatch')
                     outcome='applied'
-                    if kind=='uniform-requests':
+                    closeout_job31=None
+                    if kind=='timecard-requests':
+                        try:from timecard_requests31 import apply as apply_timecard31
+                        except ModuleNotFoundError:from pc31.timecard_requests31 import apply as apply_timecard31
+                        outcome=apply_timecard31(root,request,person)
+                    elif kind=='closeout-requests':
+                        try:from closeout_requests31 import enqueue as queue_closeout31
+                        except ModuleNotFoundError:from pc31.closeout_requests31 import enqueue as queue_closeout31
+                        closeout_job31=queue_closeout31(root,request,person);outcome='queued'
+                    elif kind=='sales-requests':
+                        try:from sales_actions31 import apply_remote,SelectedSalesGraph31
+                        except ModuleNotFoundError:from pc31.sales_actions31 import apply_remote,SelectedSalesGraph31
+                        if sales_graph31 is None:sales_graph31=SelectedSalesGraph31()
+                        outcome=apply_remote(request,person,sales_graph31)
+                    elif kind=='uniform-requests':
                         if set(request)!={'id','by','actor','requestedAt','status','fields'} or request['actor']!=person or request['status']!='pending':raise ValueError('Uniform request identity')
                         fields=request['fields'];allowed={'Title','EmployeeName','Department','GarmentType','GarmentLabel','Color','Size','Length','Quantity','OrderDate'}
                         if not isinstance(fields,dict) or set(fields)-allowed or type(fields.get('Quantity')) is not int or not 1<=fields['Quantity']<=2 or not fields.get('EmployeeName') or not fields.get('GarmentType'):raise ValueError('Uniform garment fields')
@@ -84,8 +99,14 @@ def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cj
                             if data['docs'].get(request['itemId'],{}).get('linkedAt','')>request['requestedAt']:raise ValueError('A newer original-job link exists; refresh before reapplying')
                             data['docs'][request['itemId']]={'originalNumber':number,'originalJobId':jobs[0]['jobId'],'relationship':'Manually linked by '+email,'linkedAt':request['requestedAt']};data['updatedAt']=request['requestedAt'];write(file,data)
                             if read(file,{})['docs'][request['itemId']]['originalJobId']!=jobs[0]['jobId']:raise ValueError('Callback link readback failed')
-                    receipt['docs'][key]={'status':outcome,'kind':kind,'at':datetime.now(timezone.utc).isoformat(),'actor':person};applied+=1
+                    receipt['docs'][key]={'status':outcome,'kind':kind,'at':datetime.now(timezone.utc).isoformat(),'actor':person,**({'jobId':closeout_job31}if closeout_job31 else{})};applied+=1
                 except Exception as error:
                     receipt['docs'][key]={'status':'rejected','kind':kind,'actor':person,'reason':str(error)[:180] if isinstance(error,ValueError) else type(error).__name__}
+    try:from closeout_requests31 import reconcile as reconcile_closeouts31
+    except ModuleNotFoundError:from pc31.closeout_requests31 import reconcile as reconcile_closeouts31
+    reconcile_closeouts31(root,receipt)
     receipt.update(updatedAt=datetime.now(timezone.utc).isoformat(),writer='Existing PC Parking Ingest / team_requests27.py',sources=sources);write(target,receipt)
+    try:from action_receipts31 import publish as publish_results31
+    except ModuleNotFoundError:from pc31.action_receipts31 import publish as publish_results31
+    publish_results31(root,receipt,write)
     return {'accepted':applied,'sources':sources}

@@ -34,6 +34,7 @@
           "materials",
           "quotes",
           "callbacks",
+          "closing",
           "reports",
           "spend"
         ],
@@ -112,6 +113,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -121,6 +127,9 @@
           "visits",
           "checkins",
           "leadtime",
+          "materials",
+          "closeout",
+          "warranty",
           "reports",
           "metrics",
           "timecards",
@@ -129,14 +138,12 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"
@@ -168,6 +175,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -177,6 +189,9 @@
           "visits",
           "checkins",
           "leadtime",
+          "materials",
+          "closeout",
+          "warranty",
           "reports",
           "metrics",
           "timecards",
@@ -185,14 +200,12 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"
@@ -224,6 +237,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -233,6 +251,9 @@
           "visits",
           "checkins",
           "leadtime",
+          "materials",
+          "closeout",
+          "warranty",
           "reports",
           "metrics",
           "timecards",
@@ -241,14 +262,12 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"
@@ -258,14 +277,6 @@
           "insp",
           "review",
           "portals"
-        ],
-        "sales": [
-          "act",
-          "due",
-          "mightbid",
-          "followups",
-          "submitted",
-          "hold"
         ],
         "marketing": [
           "act",
