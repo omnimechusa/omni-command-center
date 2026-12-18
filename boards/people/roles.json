@@ -34,6 +34,7 @@
           "materials",
           "quotes",
           "callbacks",
+          "closing",
           "reports",
           "spend"
         ],
@@ -139,6 +140,7 @@
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"
@@ -197,6 +199,7 @@
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"
@@ -255,6 +258,7 @@
           "reports",
           "maintenance",
           "leadtime",
+          "closing",
           "metrics",
           "timecards",
           "review"

@@ -4,7 +4,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];spec=importlib.util.spec_from_f
 backup=pathlib.Path('C:/OmniAgent/local/round31/profile-before')/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,exist_ok=True);proof=[]
 def tabs(value):
  old=json.loads(json.dumps(value));value.setdefault('tabs',{})['sales']=['act','construction','service']
- if 'service'in value['tabs']:value['tabs']['service']=[k for k in value['tabs']['service']if k not in ['jobs','agreements','quotes']]
+ if 'service'in value['tabs']:
+  value['tabs']['service']=[k for k in value['tabs']['service']if k not in ['jobs','agreements','quotes']]
+  if 'closing'not in value['tabs']['service']:value['tabs']['service'].append('closing')
  # No other profile field or area is permitted to change.
  for key in set(old)|set(value):
   if key!='tabs':assert old.get(key)==value.get(key)
