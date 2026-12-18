@@ -12,7 +12,8 @@ def projections(receipt):
    identity=key[len(prefix):]
    if not identity or '/'in identity:continue
    status=row.get('status','pending')
-   docs[identity]={'id':identity,'by':email,'actor':person,'status':status,'complete':status in {'applied','saved','confirmed'},'at':row.get('at',at),**({'reason':str(row['reason'])[:180]}if row.get('reason')else{})}
+   outputs=[p for p in row.get('outputs',[])if isinstance(p,str)and p.startswith('Open Construction Projects/Claude outputs/dispatch/artifacts/cc-closeout31-')and '..'not in p and '\\'not in p]
+   docs[identity]={'id':identity,'by':email,'actor':person,'status':status,'complete':status in {'applied','saved','confirmed'},'at':row.get('at',at),**({'reason':str(row['reason'])[:180]}if row.get('reason')else{}),**({'summary':str(row['summary'])[:600]}if row.get('summary')else{}),**({'outputs':outputs}if outputs else{})}
   result[person]={'schemaVersion':31,'updatedAt':at,'writer':'Existing Parking Ingest / team_requests27.py','docs':docs}
  return result
 def publish(root,receipt,write):

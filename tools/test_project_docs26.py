@@ -14,7 +14,7 @@ class ProjectDocs(unittest.TestCase):
     if path.endswith('/docs'):return [{'file_name':'claude/'+n,'content':'Actual '+n} for n in p.TARGETS[name]]+[{'file_name':'claude/secret-unrequested.md','content':'Do not copy'}]
     return {'name':name,'prompt_template':'Live project rules'}
    result=p.publish(root,get,datetime(2026,12,16,tzinfo=timezone.utc));self.assertTrue(result['ok'])
-   files=list((Path(root)/'gate/project-docs').rglob('*.md'));self.assertEqual(len(files),7);self.assertFalse(any('unrequested' in f.name for f in files))
+   files=list((Path(root)/'gate/project-docs').rglob('*.md'));expected={name+'/'+n for name,names in p.TARGETS.items()for n in names if n.endswith('.md')};self.assertEqual({f.relative_to(Path(root)/'gate/project-docs').as_posix()for f in files},expected);self.assertFalse(any('unrequested' in f.name for f in files))
    info=json.loads((Path(root)/'gate/project-docs/Proposal Engine/project-info.json').read_text());self.assertEqual(info['prompt_template'],'Live project rules')
 
  def test_missing_required_doc_preserves_project_last_good(self):

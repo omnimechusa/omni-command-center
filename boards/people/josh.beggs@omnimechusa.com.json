@@ -32,7 +32,10 @@
       "reports",
       "metrics",
       "timecards",
-      "review"
+      "review",
+      "materials",
+      "closeout",
+      "warranty"
     ],
     "service": [
       "act",

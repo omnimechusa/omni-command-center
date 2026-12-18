@@ -263,3 +263,22 @@ Tests: two source tests PASS (excluded-row/unknown-period and real-folder/packag
 TEAM-BOARD-CHANGES (AUTO):2026-12-17 ? Service Materials/Dispatch/Warranty and shared Projects Closing now use the same dated operating data on all existing boards; owner Spend/finance/Bonus remain private. No new board or task.
 
 Screenshot review found Construction Job/Visit Reports was reading only Commercial Construction service jobs (latest12/4), omitting real project visit reports. Fixed its home to lead with the current field/project export and keep the old Service-job history underneath; both shared photo wire paths remain. Dispatch calendar event text is anchored at its start time, including all-day construction visits.
+
+
+## Piece5 Construction ? qualified 12/17 20:46 PT
+
+Service v66 LIVE: public assets match f4b6d97. Construction v67 adds Closeout and construction-only Warranty, and merges the existing Lead Times and owner Spend renderers into Materials. Dispatch remains second; old routes resolve to their new homes. A real team render test caught and fixed the old team configurator re-adding Lead Times after the merge. Other existing tabs remain available.
+
+Closeout reuses the128-job verified source. Per-job labor/material/hours actual-vs-budget come from the existing Job Board report, with its own captured date. A missing report is stated, not replaced with zeros. Billing percentage is explicitly unavailable where the report does not publish it; list completion is never presented as billing. Source investigation: current Job Board and raw projects have no billing percentage/contract amount for these rows; live BuildOps GET /v1/projects/<id>200 also provides no budget/cost/contract fields. Some archived jobs have no current Job Board budget. These are source-limited fields, not a fabricated PASS.
+
+Construction Warranty has only project/construction calls, two construction-specific filters, issue/visit notes, actual Month/Quarter/Year call costs, and base-job cost/hours versus this separate warranty's YTD costs where an original report is linked. Both as-of dates are shown; no lifetime total is implied. Manual original-job links are now joined immediately on screen and preserved by the source projector, fixing a new-view stale-link risk found during integration.
+
+Run full closeout: confirmed owner request writes one immutable COO ticket; team requests go through the existing private outbox and validated PC adapter, attributed to the actual seat. A queue ACK stays Waiting. Only the dispatcher completion changes it to Done; a failed/blocked job shows the reason. Results and approved internal artifact links appear on the card and Needs You and refresh when the worker finishes. Existing source/Upload links use the exact verified job Closeouts folder; no business-system write or email send.
+
+Found and mirrored the real CloseOut Documents project: exact build standard, scripts, manufacturer rules and current state (14 source files), plus a separately versioned1.12.0 plugin skill copy;15 cloud byte readbacks PASS. Existing nightly project-doc mirror now includes these14 names, preserving its other targets/rules. No Claude task definition changed. Final-document scan now includes99 Final Package rather than checking only the Closeouts root.
+
+Proof: closeout policy test PASS (fullPDF+9 section PDFs, no invented metrics), two request lifecycle/identity tests PASS, owner/Lucas browser routes Materials/Closeout/Warranty at1440/390 PASS using real shared inputs and a recorded real12/17 Job Board read; overlay writes only.59 existing npm stages covered once with failed-only resume; an obsolete seven-file mirror assertion was updated to check the exact requested source paths including the new Closeout runbooks.
+
+One REAL internal draft acceptance is queued (not complete): cc-closeout31-3de853e2-0551-4730-ab9b-11aeeaeb8dbe, existing job26105 iSmash. Actor is codex-round31-acceptance, not a pretend human click.11 named outputs, contract/host path checks PASS, exact SharePoint request readback PASS. Work stays in the dispatch draft allowlist; no customer send, deletion or QBO/BuildOps write. Completion will be checked while the remaining parts proceed.
+
+TEAM-BOARD-CHANGES (AUTO):2026-12-17 ? shared Construction Closeout/Warranty/Materials added on existing team boards; all other main-tab and finance/Bonus/personal access locks retained. Team builds are private identity-checked requests; completed PDFs remain internal drafts.

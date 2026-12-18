@@ -24,6 +24,11 @@ def warranty(root,agent=pathlib.Path('C:/OmniAgent')):
  # Operating jobs not worked this period still retain their real identity/status.
  for job in by_number.values():
   ident=job.get('id');docs.setdefault(ident,{'id':ident,'number':str(job.get('customIdentifier')or job.get('jobNumber')),'jobName':job.get('jobName')or job.get('customerPropertyName'),'type':job.get('jobTypeName'),'department':'; '.join(d.get('name','')for d in job.get('departments',[])),'status':job.get('status'),'issue':job.get('issueDescription'),'periods':{},'originalNumber':job.get('originalNumber'),'originalProjectId':job.get('originalProjectId'),'originalJobId':job.get('originalJobId')})
+ links=read(root/'boards/maint/callback-links27.json',{}).get('docs',{})
+ for ident,link in links.items():
+  if ident in docs:
+   for key in ['originalNumber','originalJobId','originalProjectId','relationship','linkedAt']:
+    if key in link:docs[ident][key]=link[key]
  visits=read(root/'boards/maint/visits.json',{}).get('docs',{})
  for visit in visits.values()if isinstance(visits,dict)else visits:
   doc=docs.get(visit.get('jobId'))
@@ -67,6 +72,10 @@ def closeout(root,graph=None):
   f=item['fields'];no=str(f.get('JobNo')or'');folder=str(f.get('FolderPath')or'').strip('/');folder=folder if folder.startswith('Open Construction Projects/')else'Open Construction Projects/'+folder
   if '..'in pathlib.PurePosixPath(folder).parts or '\\'in folder:raise ValueError('Closeout folder path refused')
   base='/drives/'+DRIVE+'/root:/'+quote(folder,safe='/');meta=graph.get(base+':?$select=id,webUrl,name');children=list(graph.pages(base+'/Closeouts:/children?$select=id,name,webUrl,file,folder&$top=200'))if meta else[];documents=[{'id':r['id'],'name':r['name'],'url':r['webUrl']}for r in children if isinstance(r.get('file'),dict)];closefolder=graph.get(base+'/Closeouts:?$select=id,webUrl,name')if meta else None
+  for final in children:
+   if 'folder'in final and final.get('name','').lower().replace(' ','')in {'99finalpackage','finalpackage'}:
+    finalfiles=graph.pages(base+'/Closeouts/'+quote(final['name'],safe='')+':/children?$select=id,name,webUrl,file&$top=200')
+    documents.extend({'id':r['id'],'name':r['name'],'url':r['webUrl']}for r in finalfiles if isinstance(r.get('file'),dict))
   flags=byjob[no];missing=[r for r in flags if str(r.get('status','')).lower()not in {'complete','completed','received','done','not required','n/a'}];maintenance=next((r for r in flags if 'maintenance'in str(r.get('section','')).lower()),None)
   import re
   package=next((d for d in documents if re.search(r'closeout.*(?:package|documents|docs)|(?:full|complete).*closeout',d['name'],re.I)and not re.search(r'cover|title|section',d['name'],re.I)and d['name'].lower().endswith('.pdf')),None)
