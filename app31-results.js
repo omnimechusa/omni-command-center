@@ -33,9 +33,10 @@
   if(loadKey!==key){records.clear();pending.clear();readErrors.clear();for(const [id,r]of Object.entries(local()))if(r.board===key){records.set(id,r);pending.set(id,r);}}loadKey=key;
   const epoch=CCProfiles.epoch;loading=(async()=>{try{const current=await read();CCProfiles.stable(epoch);if(who()!==key)return;for(const [id,r]of Object.entries(current.value?.docs||{}))if(r.board===key&&!pending.has(id))records.set(id,r);loadedAt=Date.now();}catch(e){console.warn('[Action history source unavailable]',e.status||e.name);}finally{if(epoch===CCProfiles.epoch)loading=null;paint();}})();return loading;
  }
- const uiOnly=name=>/^(?:go|drawer18|salesPage31|merchResult31|merchProof31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
+ const uiOnly=name=>/^(?:go|drawer18|drawerClose33|leadDeferredRetry33|photoRetry33|chatSide33|chatSideClose33|salesPage31|merchResult31|merchProof31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
  function begin(button){
   if(!can())return null;const title=clean(button.innerText||button.getAttribute('aria-label')||button.title||'Board action'),d={...button.dataset};
+  if(!d.x||uiOnly(d.x))return null; // Navigation exposes its result immediately; it is not unfinished business work.
   const fingerprint=JSON.stringify([who(),place(),Object.entries(d).filter(([k])=>k!=='result31').sort()]);const prior=[...records.values()].find(r=>r.fingerprint===fingerprint&&r.status==='waiting'&&Date.now()-Date.parse(r.at)<10000);if(prior){button.dataset.result31=prior.id;return prior;}
   const row={fingerprint,id:crypto.randomUUID(),actor:CCProfiles.email,board:who(),title,at:at(),route:place(),status:'waiting',severity:'important',message:'Working on your request.',handler:d.x||'',data:d,uiOnly:uiOnly(d.x)};
   if(d.x==='spendAction'&&['ok','not_ok','snooze14d'].includes(d.action))row.source={id:d.key,path:'spend/decisions.json',keys:['docs',d.key],expected:{status:d.action}};
@@ -93,7 +94,7 @@
  }
  function paint(){
   if(!can()||!((cur.tab==='command'&&sub()==='today')||sub()==='act'))return;let host=document.getElementById('action-results31');if(!host){host=document.createElement('div');host.id='action-results31';view.prepend(host);}
-  const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&(cur.tab==='command'||r.route?.tab===cur.tab))),visible=Core.visible(all);host.innerHTML=section('Done',visible.done,true)+section('Results that need finishing',visible.waiting,false);
+  const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&!r.uiOnly&&(cur.tab==='command'||r.route?.tab===cur.tab))),visible=Core.visible(all);host.innerHTML=section('Done',visible.done,true)+section('Results that need finishing',visible.waiting,false);
   for(const b of host.querySelectorAll('[data-result-open31]'))b.onclick=()=>{const r=records.get(b.dataset.resultOpen31);if(r&&CCProfiles.allowedTab(r.route.tab,r.route.sub))go(r.route.tab,r.route.sub);};
  }
  async function poll(){

@@ -17,14 +17,14 @@
  const routeButton=(label,tab,s)=>button(label,'go',`data-tab="${esc(tab)}" data-s="${esc(s)}"`);
  const fold=(id,title,body,open=!CCLayout21.secondary(id))=>`<details class="r24-list" data-fold24="${esc(id)}"${store.get('fold24.'+id,open)?' open':''}><summary>${title}</summary>${body}</details>`;
  function configure(){
-  const mode=owner();if(configured===mode){if(!mode)window.CCTeamConfigure24?.();return;}configured=mode;
+  const mode=owner();if(configured===mode){if(!mode){window.CCTeamConfigure24?.();window.CCShell31?.arrange();}return;}configured=mode;
   for(const [key,tabs] of Object.entries(baseTabs))TABS[key]=structuredClone(tabs);
   main18.splice(0,main18.length,...baseMain.filter(t=>!mode||t!=='wrap'));
   if(mode){for(const [key,tabs] of Object.entries(routes))TABS[key]=structuredClone(tabs);names18.admin='Admin';
    const query=new URLSearchParams(location.search),tab=query.get('tab'),s=query.get('sub');
    if(tab&&TABS[tab]){const resolved=home18(tab,s||'');cur.tab=resolved[0];cur.sub[cur.tab]=resolved[1];window.__item24=query.get('item')||query.get('id')||'';}
   }
-  else {delete TABS.admin;window.CCTeamConfigure24?.();}
+  else {delete TABS.admin;window.CCTeamConfigure24?.();window.CCShell31?.arrange();}
  }
  home18=function(tab,key){
   if(!owner())return oldHome(tab,key);

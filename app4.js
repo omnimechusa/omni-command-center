@@ -333,20 +333,30 @@ function phStrip(p) { const ks = phKeys(p);
   if (!ks.length) return p.photoUrl ? `<img src="${esc(p.photoUrl)}" alt="" loading="lazy" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:block">` : (p.channel === 'Blog' ? '' : '<div class="s muted">No photo picked for this post.</div>');
   return `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:8px">${ks.map(k => `<img data-ph="${esc(k)}" alt="${esc(k)}" ${PH.url[k] ? `src="${PH.url[k]}"` : ''} style="height:${ks.length > 1 ? 150 : 220}px;min-width:${ks.length > 1 ? 110 : 160}px;max-width:${ks.length > 1 ? '75%' : '100%'};object-fit:cover;border-radius:8px;background:#1b1f1c;flex:0 0 auto;cursor:zoom-in">`).join('')}</div>`; }
 const phSrcPath = t => { if (!t) return null; const sharedPhoto=t.name&&t.dir?(t.dir.startsWith('Marketing/')?t.dir+'/'+t.name:t.dir.startsWith('Claude outputs/')?'Open Construction Projects/'+t.dir+'/'+t.name:'Marketing/Social Media/BuildOps Photos/'+t.dir+'/'+t.name):null; if(sharedPhoto)return spItem(sharedPhoto); if (t.item && !/\//.test(t.item)) return `/drives/${C.driveId}/items/${t.item}`; const p = t.item || (t.name ? (/^Claude outputs\//.test(t.dir || '') ? 'Open Construction Projects/' + t.dir + '/' + t.name : (t.dir ? 'Marketing/Social Media/BuildOps Photos/' + t.dir + '/' + t.name : null)) : null); return p ? spItem(p) : null; };
-async function phTrace() { if (PH.trace && Date.now() - PH.trace.at < 120000) return PH.trace.files;
-  if (!PH.loading) PH.loading = spJSON(board('content/phototrace.json')).then(j => { PH.trace = {at: Date.now(), files: (j && j.files) || {}}; return PH.trace.files; }).finally(() => { PH.loading = null; });
-  return PH.loading; }
+async function phTrace(){
+ if(PH.trace&&Date.now()-PH.trace.at<120000)return PH.trace.files;
+ if(!PH.loading){const epoch=CCProfiles.epoch,pending=spJSON(board('content/phototrace.json')).then(j=>{CCProfiles.stable(epoch);PH.trace={at:Date.now(),files:j?.files||{}};return PH.trace.files;}).finally(()=>{if(PH.loading===pending)PH.loading=null;});PH.loading=pending;}
+ return PH.loading;
+}
+
 function phPump() { while (PH.run < 3 && PH.q.length) { const job = PH.q.shift(); PH.run++; job().catch(() => {}).finally(() => { PH.run--; phPump(); }); } }
-async function phFill() { if (DEMO) return; const imgs = [...view.querySelectorAll('img[data-ph]:not([src])')]; if (!imgs.length) return;
-  let tr; try { tr = await phTrace(); } catch (_) { return; }
-  imgs.forEach(im => { const k = im.dataset.ph; if (PH.url[k]) { im.src = PH.url[k]; return; } if (PH.bad[k] === 'busy') return;
-    const base = phSrcPath(tr[k]); if (!base) { const note=document.createElement('span');note.className='photo-missing31';note.textContent='Photo source missing: '+k+'. content/phototrace.json has no file mapping. Use Change photo to choose a published image.';im.replaceWith(note);return; } PH.bad[k] = 'busy';
-    PH.q.push(async () => { try { let r = await g(base + '/thumbnails/0/large/content', {raw: true}).catch(() => null);
-        if (!r || !r.ok) r = await g(base + '/content', {raw: true});
-        PH.url[k] = URL.createObjectURL(await r.blob()); delete PH.bad[k];
-        view.querySelectorAll(`img[data-ph="${CSS.escape(k)}"]`).forEach(x => { x.src = PH.url[k]; }); }
-      catch (e) { PH.bad[k] = 'x'; view.querySelectorAll(`img[data-ph="${CSS.escape(k)}"]`).forEach(x => { x.alt = "Couldn't load " + k; }); } });
-  }); phPump(); }
+const photoObserve33=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))void phFill();},{rootMargin:'350px'}):null;
+async function phFill(){
+ if(DEMO)return;const imgs=[...view.querySelectorAll('img[data-ph]:not([src])')];if(!imgs.length)return;
+ let trace;try{trace=await phTrace();}catch(e){for(const im of imgs)im.alt='Photo manifest unavailable. Use Refresh to retry.';return;}
+ for(const im of imgs){const key=im.dataset.ph;im.width=im.width||160;im.height=im.height||110;im.loading='lazy';im.decoding='async';
+  if(PH.url[key]){im.src=PH.url[key];photoObserve33?.unobserve(im);continue;}
+  const box=im.getBoundingClientRect();if(photoObserve33&&(!box.width||box.bottom< -350||box.top>innerHeight+350)){photoObserve33.observe(im);continue;}
+  photoObserve33?.unobserve(im);if(PH.bad[key]==='busy')continue;
+  if(PH.bad[key]==='x'){if(!im.nextElementSibling?.matches('[data-x="photoRetry33"]')){const retry=document.createElement('button');retry.className='btn';retry.dataset.x='photoRetry33';retry.dataset.key=key;retry.textContent='Retry photo';im.after(retry);}continue;}
+  const base=phSrcPath(trace[key]);if(!base){im.alt='Photo source missing: '+key;PH.bad[key]='x';continue;}
+  PH.bad[key]='busy';const epoch=CCProfiles.epoch;
+  PH.q.push(async()=>{try{let response=await g(base+'/thumbnails/0/large/content',{raw:true}).catch(()=>null);if(!response||!response.ok)response=await g(base+'/content',{raw:true});const blob=await response.blob();if(epoch!==CCProfiles.epoch)return;PH.url[key]=URL.createObjectURL(blob);delete PH.bad[key];view.querySelectorAll('img[data-ph="'+CSS.escape(key)+'"]').forEach(n=>{n.src=PH.url[key];n.nextElementSibling?.matches('[data-x="photoRetry33"]')&&n.nextElementSibling.remove();});}catch(e){if(epoch!==CCProfiles.epoch)return;PH.bad[key]='x';for(const n of view.querySelectorAll('img[data-ph="'+CSS.escape(key)+'"]'))n.alt='Photo unavailable: '+key+'; '+(e.status||e.message||'source read failed');void phFill();}});
+ }
+ phPump();
+}
+X.photoRetry33=(d,b)=>{delete PH.bad[d.key];PH.trace=null;b.remove();return phFill();};
+
 new MutationObserver(() => { clearTimeout(PH.t); PH.t = setTimeout(phFill, 60); }).observe(view, {childList: true, subtree: true});
 /* Tap a post photo -> full screen viewer, X (or phone Back) returns to the same spot. Shows the thumbnail at once, swaps in the full photo. */
 PH.full = {};

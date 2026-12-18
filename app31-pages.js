@@ -3,7 +3,8 @@
 (()=>{
  const P=CCPages31,original={permits:V.permits_permits,site:V.marketing_site,systems:V.marketing_systems},permits=new Map();
  const fragment=html=>new DOMParser().parseFromString(html,'text/html').body;
- function photoStrip(p){const items=P.photos(p);if(!items.length)return '<small>No image attached in the source.</small>';return '<div class="photo-strip31">'+items.map((name,i)=>/^https?:|^blob:|^data:image\//.test(name)?'<img src="'+esc(name)+'" loading="lazy" alt="'+esc((p.title||'Photo')+' '+(i+1))+'">':'<img data-ph="'+esc(PHK(name))+'" alt="'+esc(name)+'" loading="lazy">').join('')+'</div>';}
+ function photoStrip(p){const items=P.photos(p);if(!items.length)return '<small>No image attached in the source.</small>';return '<div class="photo-strip31">'+items.map((name,i)=>{const direct=/^https?:|^blob:|^data:image\//.test(name),key=direct?'':PHK(name),src=direct?name:PH.url[key];return '<img '+(key?'data-ph="'+esc(key)+'" ':'')+(src?'src="'+esc(src)+'" ':'')+'width="160" height="110" loading="lazy" decoding="async" alt="'+esc((p.title||p.name||name)+' '+(i+1))+'">';}).join('')+'</div>';}
+
  phStrip=photoStrip;
  const oldPost=postCard;postCard=function(p){const html=oldPost(p),doc=fragment(html),card=doc.firstElementChild;if(card){card.dataset.post31=p.id||'';card.querySelectorAll('img').forEach(n=>n.loading='lazy');}return doc.innerHTML;};
  const oldView=phView;phView=function(key){if(!window.CCPhotoLightbox)return oldView(key);const keys=[...view.querySelectorAll('img[data-ph]')].map(n=>n.dataset.ph),unique=[...new Set(keys)],load=k=>async()=>{const trace=await phTrace(),base=phSrcPath(trace[k]);if(!base)throw Error('The photo manifest has no file for '+k);const r=await g(base+'/content',{raw:true});return URL.createObjectURL(await r.blob());};CCPhotoLightbox.openGroup(unique.map(k=>({alt:k,src:PH.full[k]||PH.url[k]||'',load:load(k)})),Math.max(0,unique.indexOf(key)));};

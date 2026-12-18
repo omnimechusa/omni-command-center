@@ -7,7 +7,7 @@ const synced=path.join(os.homedir(),'Omni Mechanical Inc/OmniMech - Documents');
 const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
 const report=path.join(synced,root,process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-11');
-const privateDir=path.join(os.tmpdir(),'omni-parity-final-'+Date.now());
+const privateDir=path.join(process.env.CC_PARITY_WORK||os.tmpdir(),'omni-parity-final-'+Date.now());
 const archivedJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
 const privateJobboard=!process.env.CC_LIVE_SYNC&&require('node:fs').existsSync(archivedJobboard)?archivedJobboard:path.join(synced,'Accounting/Tom/JobBoard/publish');
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
@@ -67,6 +67,15 @@ async function mailIO(surface,args={}){
  return {value:rows.slice(offset,offset+limit),'@odata.count':rows.length,exportedAt:data.exportedAt,partialSnapshot:true};
 }
 async function io(surface,{op,relative,content,tool,args={}}){
+ if(op==='own-drive33'){
+  const p=decodeURIComponent(args.p),method=args.method||'GET',email=String(args.email||'').toLowerCase();if(!/^[a-z0-9.@_-]+$/.test(email))throw Error('403 invalid isolated drive identity');
+  const match=p.match(/^\/me\/drive\/root(?::\/(.*?))?(?::)?\/(children|content)(?:\?|$)/);if(!match)throw Error('404 unsupported isolated own-drive operation');
+  const own='__own-drive33/'+email+'/'+(match[1]||'');
+  if(match[2]==='children'){const body=typeof args.body==='string'?JSON.parse(args.body):args.body||{};if(method==='POST'&&body.folder){if(/[\\/]/.test(body.name))throw Error('403 unsafe folder name');return {id:id(own+'/'+body.name),name:body.name,folder:{}};}return {value:[]};}
+  if(method==='PUT'){await write(surface,own,args.body);return {id:id(own)};}
+  return JSON.parse((await actual(surface,own)).toString('utf8'));
+ }
+
  if(op==='calendar'){return JSON.parse((await actual(surface,root+'/cc-fixes-1204/shots-11/calendar-private.json')).toString('utf8'));}
  if(op==='stat'){
   const rel=locationOf(relative),stat=await fs.stat(safe(synced,rel));return {eTag:'local-temp-version',id:id(rel),name:path.basename(rel),size:stat.size,lastModifiedDateTime:stat.mtime.toISOString(),folder:stat.isDirectory()?{}:undefined,file:stat.isFile()?{}:undefined};
@@ -142,6 +151,7 @@ const bootstrap=()=>{
  window.claude={use:async cap=>cap==='mcp'?mcp:cap==='user'?{id:async()=>({id:'local-parity',name:'Local parity'})}:null};
  window.MOCK={graph:async(p,opt={})=>{
   const decoded=decodeURIComponent(p);const m=decoded.match(/root:\/([^?]+)/);
+  if(decoded.startsWith('/me/drive/root')&&window.__ownDriveFixture33)return window.__localIO({op:'own-drive33',args:{p:decoded,method:opt.method||'GET',body:opt.body,email:CCProfiles.email}});
   if(/^\/me\/drive\/items\/[^/]+\/invite$/.test(decoded))return window.__localIO({op:'own-invite',args:{p:decoded,body:opt.body}});
   if(decoded==='/me/drive/root/children')return window.__localIO({op:'own-root',args:{p:decoded,body:opt.body}});
   if(m&&decoded.includes(':/thumbnails/')){const relative=m[1].split(':/thumbnails/')[0],value=await window.__localIO({op:'read',relative});return value?.base64?Uint8Array.from(atob(value.base64),c=>c.charCodeAt(0)).buffer:value;}

@@ -398,6 +398,16 @@ function paintNav() {
 }
 
 let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
+// Memory-only DOM reuse: renderers still read/validate their sources and restore
+// controller maps before an unchanged route can reuse its already wired nodes.
+const routeDOM33=new Map();let routeGeneration33=0,paintedGeneration33=-1,paintedEpoch33=-1,paintedPerson33='';
+window.CCRouteCache33={invalidate(){routeGeneration33++;routeDOM33.clear();},get size(){return routeDOM33.size;}};
+function rememberDOM33(){
+ if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
+ const fragment=document.createDocumentFragment();fragment.append(...view.childNodes);routeDOM33.set(lastKey,{fragment,html:lastPaintedHtml,epoch:paintedEpoch33,person:paintedPerson33,generation:paintedGeneration33});
+ while(routeDOM33.size>6||[...routeDOM33.values()].reduce((n,r)=>n+r.html.length,0)>8000000){routeDOM33.delete(routeDOM33.keys().next().value);}
+}
+
 function scheduleRouteRefresh12(key, reads) {
   clearTimeout(routeRefreshTimer12);
   // A failed source waits for an explicit Retry/refresh instead of a silent loop.
@@ -414,10 +424,11 @@ async function render() {
   if(!DEMO&&!account)return signInScreen();
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
   document.body.classList.remove('account-blocked23');
+  if(Object.values(mem).some(m=>m.forceRefresh27))CCRouteCache33.invalidate();
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
-  if (!same) { lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
+  if (!same) { rememberDOM33(); lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
   lastKey = key;
   $('#refresh').classList.add('spin');
   const reads = new Set(); activeReads1204 = reads;
@@ -426,14 +437,12 @@ async function render() {
     if (!fn) throw new Error('This tab is not built yet: ' + key);
     const html = await fn();
     if (my !== seq) return;
-    const wire = W[key] || W[cur.tab];
-    if (!same || html !== lastPaintedHtml || wire) {
-      view.innerHTML = html;
-      lastPaintedHtml = html;
-      wire?.();
-    }
-    window.CCPresentation.present();
-    CCRound9.present(view, cur.tab, sub());
+    const wire = W[key] || W[cur.tab],cached=routeDOM33.get(key);
+    const reuse=!same&&cached&&cached.html===html&&cached.epoch===CCProfiles.epoch&&cached.person===CCProfiles.cacheKey&&cached.generation===routeGeneration33;
+    if(reuse){view.replaceChildren(cached.fragment);routeDOM33.delete(key);lastPaintedHtml=html;}
+    else if(!same||html!==lastPaintedHtml){view.innerHTML=html;lastPaintedHtml=html;wire?.();}
+    paintedEpoch33=CCProfiles.epoch;paintedPerson33=CCProfiles.cacheKey;paintedGeneration33=routeGeneration33;
+    if(!reuse){window.CCPresentation.present();CCRound9.present(view,cur.tab,sub());}
     showRouteSource(cur.tab);
     showRouteFreshness(key, reads);
     if (same) window.scrollTo(0, y);
@@ -1240,7 +1249,7 @@ function sanitize(html) {
 /* ---------------- setup screen + boot ---------------- */
 function setupScreen() {
   const redirect = location.origin + location.pathname;
-  view.innerHTML = `<div class="setup"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
+  view.innerHTML = `<div class="setup"><img class="cc-splash" src="icons/brand/logo33.png" width="604" height="567" alt="Omni Mechanical" decoding="async"><h2>One-time setup</h2><div class="card"><div class="t">Connect to Omni's Microsoft 365</div>
   <div class="s">The app signs in with your own Omni login and reads your Outlook, To Do, calendar and the SharePoint board files. It needs one Microsoft app registration (an IT admin step, once for the whole company).</div>
   <ol class="p"><li>entra.microsoft.com → App registrations → New registration</li><li>Name <b>Omni Command Center</b>, "this organizational directory only"</li><li>Redirect URI: platform <b>Single-page application</b>, URL <b>${esc(redirect)}</b></li>
   <li>API permissions → Microsoft Graph → Delegated: ${SCOPES.map(esc).join(', ')} → Grant admin consent</li><li>Copy the <b>Application (client) ID</b> below</li></ol>
@@ -1249,7 +1258,7 @@ function setupScreen() {
 }
 function signInScreen(error) {
   document.body.classList.remove('account-blocked23');
-  view.innerHTML = `<div class="setup center"><span class="cc-splash" role="img" aria-label="Omni Mechanical"></span><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
+  view.innerHTML = `<div class="setup center"><img class="cc-splash" src="icons/brand/logo33.png" width="604" height="567" alt="Omni Mechanical" decoding="async"><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
   ${error ? '<div class="err" role="alert">'+esc(signInError(error).message)+'</div>' : ''}
   <p><button class="btn pri big" id="signin">${error ? 'Try sign-in again' : 'Sign in'}</button></p></div>`;
   $('#signin').onclick = window.CCSignIn;
