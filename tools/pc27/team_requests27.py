@@ -14,9 +14,10 @@ try:from operating_requests26 import validate,run as project_ops,PEOPLE
 except ModuleNotFoundError:from pc26.operating_requests26 import validate,run as project_ops,PEOPLE
 
 UUID=re.compile(r'^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$',re.I)
-KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests')
+KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests','sales-requests')
 
 def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cjs')):
+    sales_graph31=None
     root=Path(root);target=root/'boards/operations/drive-requests27.json';receipt=read(target,{'docs':{}});sources={};applied=0
     for person,email in PEOPLE.items():
         for kind in KINDS:
@@ -35,7 +36,12 @@ def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cj
                     request=json.loads(raw.decode('utf-8-sig') if isinstance(raw,bytes) else raw) if not isinstance(raw,dict) else raw
                     if request.get('id')!=ident or request.get('by',request.get('requested_by'))!=email:raise ValueError('Request identity mismatch')
                     outcome='applied'
-                    if kind=='uniform-requests':
+                    if kind=='sales-requests':
+                        try:from sales_actions31 import apply_remote,SelectedSalesGraph31
+                        except ModuleNotFoundError:from pc31.sales_actions31 import apply_remote,SelectedSalesGraph31
+                        if sales_graph31 is None:sales_graph31=SelectedSalesGraph31()
+                        outcome=apply_remote(request,person,sales_graph31)
+                    elif kind=='uniform-requests':
                         if set(request)!={'id','by','actor','requestedAt','status','fields'} or request['actor']!=person or request['status']!='pending':raise ValueError('Uniform request identity')
                         fields=request['fields'];allowed={'Title','EmployeeName','Department','GarmentType','GarmentLabel','Color','Size','Length','Quantity','OrderDate'}
                         if not isinstance(fields,dict) or set(fields)-allowed or type(fields.get('Quantity')) is not int or not 1<=fields['Quantity']<=2 or not fields.get('EmployeeName') or not fields.get('GarmentType'):raise ValueError('Uniform garment fields')

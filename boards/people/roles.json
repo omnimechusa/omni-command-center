@@ -112,6 +112,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -129,10 +134,7 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
@@ -168,6 +170,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -185,10 +192,7 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
@@ -224,6 +228,11 @@
         "hr": [
           "uniforms"
         ],
+        "sales": [
+          "act",
+          "construction",
+          "service"
+        ],
         "construction": [
           "act",
           "week",
@@ -241,10 +250,7 @@
         "service": [
           "act",
           "dispatch",
-          "jobs",
-          "agreements",
           "materials",
-          "quotes",
           "callbacks",
           "reports",
           "maintenance",
@@ -258,14 +264,6 @@
           "insp",
           "review",
           "portals"
-        ],
-        "sales": [
-          "act",
-          "due",
-          "mightbid",
-          "followups",
-          "submitted",
-          "hold"
         ],
         "marketing": [
           "act",

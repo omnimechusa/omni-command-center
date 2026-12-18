@@ -37,10 +37,7 @@
     "service": [
       "act",
       "dispatch",
-      "jobs",
-      "agreements",
       "materials",
-      "quotes",
       "callbacks",
       "reports",
       "maintenance",
@@ -57,11 +54,8 @@
     ],
     "sales": [
       "act",
-      "due",
-      "mightbid",
-      "followups",
-      "submitted",
-      "hold"
+      "construction",
+      "service"
     ],
     "marketing": [
       "act",

@@ -14,7 +14,7 @@ for(const person of ['lucas','josh','jack','tim']){
  for(const tab of ['construction','service']){assert(g.allowedTab(tab,'review'));assert.throws(()=>g.assertRead('Open Construction Projects/Claude outputs/boards/'+tab+'/todo-state.json',{method:'PUT',body:{docs:{}}}));checks+=2;}
  assert(g.allowedTab('tools','dash'));assert(!g.allowedTab('bonus'));checks+=2;
  assert(!g.allowedTab('sales','jobs'));checks++;
- if(person==='lucas'){assert.deepEqual(Array.from(p.tabs.sales),['act','due','mightbid','followups','submitted','hold']);checks++;}
+ assert.deepEqual(Array.from(p.tabs.sales),['act','construction','service']);checks++;
  for(const key of ['reports','maintenance']){assert(g.allowedTab('service',key));checks++;}
 }
 const a=c.CCAuth23;
