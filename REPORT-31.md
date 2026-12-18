@@ -1,11 +1,13 @@
-# Round31 ? public review summary
+# Round 31 ? public review summary
 
-Detailed operator report: [SharePoint REPORT-31](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/REPORT-31.md). Sign-in is required. It contains TOM NOW, the requirement audit and private source evidence.
+[Detailed REPORT-31 and TOM NOW in SharePoint](https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/Open%20Construction%20Projects/Claude%20outputs/REPORT-31.md) (sign-in required).
 
-PR: https://github.com/omnimechusa/omni-command-center/pull/39 ? Tom merges.
+Qualified release **v74** is live at the existing Pages URL from release-round31. [PR #39](https://github.com/omnimechusa/omni-command-center/pull/39) remains a draft; Tom merges. Restore Pages to main/root after merging. PR #38 remains unmerged.
 
-Status: final qualification passed; remaining source and operator gates are documented in SharePoint. Qualified pieces ship through release-round31 to the existing Pages URL. Restore Pages to main/root after Tom merges. No customer email, BuildOps writes or QuickBooks writes were performed.
+**READY TO MERGE: NO.** Software passes; vendor cart/proofs, real Send consent/acceptance, source-limited closeout/photos and inaccessible native automation evidence remain explicit in the private report. Requirement audit: **43 PASS, 12 PARTIAL**.
 
-Implemented: per-person action results; compact navigation; Sales homes and confirmed foreground follow-ups; PO contents; Service/Construction materials, closeout and warranty; billing cards; department Time Cards with attributed SharePoint approvals; Permits cards; marketing health/status and shared photo viewer; phone Review tables. Uniform history, cart/proof preparation and31c compact branding / PO / money refinements are qualified in software. Actual vendor proof submission remains a user step.
+Implemented: per-person action results; compact correct full-wordmark branding; action-first navigation; Sales homes and confirmed foreground follow-ups; authoritative PO contents; Service/Construction Materials, Dispatch, reports, closeout and warranty; billing cards and job-money exceptions; department Time Cards with attributed SharePoint approvals; native permits/Scorecard; marketing status/shared photo viewer; phone Review tables; uniform history/cart-proof preparation; eligible Duct tool correction.
 
-Financial details and raw feed/tool snapshots stay in authenticated SharePoint or local PC evidence, outside this public repository.
+Final Windows test script: all 70 stages pass. Final owner/Lucas actual-source software sweep: 123 routes at 1440/390, no JavaScript errors, guard-denial cards or page overflow. Real vendor/mail mutations and human installed-iPhone acceptance are not claimed. No customer email, deletions, BuildOps writes or QuickBooks writes were performed. Archives remain attached per Tom.
+
+Complete private evidence and company figures stay outside this public repository. Earlier report-history exposure is documented for the repository owner; history was not rewritten.

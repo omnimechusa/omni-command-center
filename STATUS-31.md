@@ -1,15 +1,15 @@
 # Round 31 status
-Updated: 2026-12-17 22:39:37 PST.
-Current part: Final 70-stage suite passed; final route sweep and report reconciliation are finishing. v74 contains the last warranty ordering correction.
-Done — Archives left attached; v63-v73 qualified pieces pushed live without merging.
-Done — 31c logo, compact controls, real PO lines and money exemptions pass; native views and phone drawer taps pass.
-Done — Uniform approved-ID save/reload, all four team guards and confirmed-send software checks pass.
-Parts left: Finish final route sweep; publish v74 and verify; reconcile all requirement rows and send completion line.
-Complete: About 98%; deployment verification, final report and completion notification remain.
-Current-part ETA: 10 minutes, based on remaining report generation and Pages build.
-Whole-run ETA: 15-25 minutes, based on final read-back, PR update and one Teams post.
-Blocked / Tom: Tom/vendor/source-only gates remain explicit; no fabricated sign-in, missing data or successful send claim.
+Updated: 2026-12-17 22:45:44 PST.
+Current part: Run stopped after publishing and verifying v74; REPORT-31 has TOM NOW and every requirement disposition.
+Done — Final Windows test script: all70 stages pass; actual-source owner/Lucas123-route sweep clean at1440/390.
+Done — Qualified v74 live assets byte-match commitd00487c; PR39 remains draft, no merge; PR38 still open.
+Done — Archives left attached; team change line cloud-confirmed; exact logo/PO/money fixes and source limits reported.
+Parts left: Nine numbered TOM NOW items; vendor/source/native-evidence acceptance remains partial.
+Complete: Run complete: 43 PASS / 12 PARTIAL; partial items are explicitly parked, not counted as done.
+Current-part ETA: Stopped; no work or monitoring continues.
+Whole-run ETA: Stopped; next work depends on the documented operator/source decisions.
+Blocked / Tom: Send consent, first vendor cart/proofs, installed-equipment facts, missing photo aliases and native automation evidence.
 Usage: Tom removed the cutoff at 18:55 PT; finish the whole round with targeted checks and no long watches.
 Limits: targeted tests per change; full suites once per part; only changed-page screenshots at 1440/390; park after 3 fixes.
-Last verified progress: 2026-12-17T22:39:37.943771-08:00; automatic time refresh does not advance completion or claim new results.
-Next rewrite: by 22:54 PST, or at the next part boundary.
+Last verified progress: 2026-12-17T22:45:44.288055-08:00; automatic time refresh does not advance completion or claim new results.
+Next rewrite: by 23:00 PST, or at the next part boundary.
