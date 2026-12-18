@@ -37,3 +37,15 @@ def describe(row):
  full='; '.join(line['text'] for line in lines) if lines else memo
  short=full if len(full)<=160 else full[:157].rstrip()+'…'
  return {'poDescription':short,'poDescriptionFull':full,'poLines':lines,'poDescriptionSource':'BuildOps PO lines' if lines else 'BuildOps PO description/memo' if memo else 'Not supplied by BuildOps','poDescriptionMissingReason':'' if full else 'The PO API returned no line items or description/memo; refresh cannot invent what was purchased.'}
+
+def publish_index(rows,folder,at):
+ """Publish only operating descriptions, never raw backups, prices or finance."""
+ import json,pathlib,os
+ folder=pathlib.Path(folder);folder.mkdir(parents=True,exist_ok=True);docs={}
+ for row in rows:
+  number=str(first(row,'poNumber','purchaseOrderNumber','po'))
+  if not number:continue
+  docs[number]={'po':number,**describe(row)}
+ data={'updatedAt':at,'writer':'Omni Lead Times / read-only BuildOps PO pull','cadenceHours':24,'docs':docs};target=folder/'po-descriptions31.json';temp=target.with_suffix('.json.tmp');encoded=json.dumps(data,ensure_ascii=False,allow_nan=False).encode('utf-8');temp.write_bytes(encoded);os.replace(temp,target)
+ if target.read_bytes()!=encoded:raise RuntimeError('PO description index readback failed')
+ return data

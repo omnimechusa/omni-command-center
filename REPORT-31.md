@@ -233,3 +233,14 @@ Team Sales changes use immutable own-drive requests restricted to Jack/Lucas and
 Proof: tools/test-sales31.cjs PASS; five Sales server tests PASS including conflict/reload/readback; all55 existing npm stages covered once with failed-only resume (the obsolete R26 Sales assertion was updated); owner/Lucas/Jack/Josh/Tim browser acceptance PASS at1440/390 using real shared files with isolated writes and intercepted mail. Screenshots: cc-fixes-1204/shots-31/piece2-sales-1440.png and piece2-sales-390.png. This is software evidence, not a claim of real-user sign-in or real delivery. Removed functions: none; old renderers/actions remain callable behind new homes.
 
 TEAM-BOARD-CHANGES (AUTO): 2026-12-17 ? R31 Sales shared by all existing seats; edit limited to Tom/backup, Jack and Lucas. Finance/Bonus/personal locks unchanged. Shared producer preserves board-logged follow-up sends; no manual team copies.
+
+
+## Piece3 PO descriptions ? qualified 12/17 20:10 PT
+
+Sales v64 is LIVE: public version/index/Sales policy/composer match commit0b4305b exactly. Existing four team profiles and roles.json were merged in place, with readback, only for new Sales homes and relocated Service pages; every other role/access field is unchanged.
+
+Fresh read-only BuildOps pull:1,964 POs,1,727 actual descriptions/memos,237 with neither description nor line contents. All1,964 API rows have an empty lines array; GET detail also returns empty, /lines and /line-items404, include=lineItems400 Unknown query parameter. The app uses the PO memo where lines are absent, as Tom specified; missing contents get a clear source explanation, never a fabricated item. Public API reference is invite-gated: https://developer.buildops.com/docs/buildops-public-api .
+
+New operations/po-descriptions31.json is an explicit nonfinancial projection (PO#, description, full description, quantity/text lines and source reason). The team gets GET only; it contains no totals/prices/buyers/raw backup data. All existing PO amounts/job/vendor/actions stay where they were. Truncated contents expand in place on PO lists, Spend flags/source sheets and cards referencing that PO. Existing lead-time and Spend normalizers now preserve the additive fields, and the current Lead Times PO refresh ran successfully with1,964 rows; writer paths/shapes/schedules remain compatible. Backups: C:/OmniAgent/local/round31/po-before/.
+
+Tests: six parser cases PASS; owner/Lucas real-source browser checks PASS at1440/390; all57 current npm stages PASS in one pass. Source and cloud projection bytes match (437KB); scheduled refresh uses the existing Lead Times task, no task added or rescheduled. Screenshots: shots-31/piece3-po-1440.png and piece3-po-390.png. No BuildOps/QBO/mail writes. 237 PO descriptions remain source-limited; they need the buyer to fill the actual PO description in BuildOps, not another blind refresh.
