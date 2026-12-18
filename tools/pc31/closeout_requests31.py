@@ -25,4 +25,4 @@ def reconcile(root,receipt):
   value=json.loads(file.read_text(encoding='utf-8-sig'))
   if value.get('id')!=row['jobId']:continue
   if value.get('status')=='done':row.update(status='applied',summary=str(value.get('summary',''))[:600],outputs=value.get('outputs',[]))
-  elif value.get('status')in {'blocked','failed'}:row.update(status='rejected',reason=str(value.get('needs_tom')or value.get('summary')or'Closeout worker did not finish')[:600])
+  elif value.get('status')in {'blocked','failed'}:row.update(status='rejected',reason=str(value.get('needs_tom')or value.get('summary')or'Closeout worker did not finish')[:600],outputs=value.get('outputs',[]))
