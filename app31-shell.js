@@ -4,7 +4,7 @@
  const order={
   command:['today','email','work','personal','todo','admin','incidents'],
   construction:['act','week','todo','leadtime','spend','timecards','review','field','visits','checkins','reports18','kpis','metrics'],
-  service:['act','dispatch','jobs','quotes','materials','leadtime','callbacks','timecards','review','spend','reports','maintenance','agreements','metrics'],
+  service:['act','dispatch','materials','callbacks','closing','timecards','review','reports','maintenance','metrics'],
   sales:['act','due','mightbid','followups','submitted','hold'],
   marketing:['act','content','reviews','leads','site','ideas','systems']
  };

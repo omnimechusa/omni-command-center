@@ -39,6 +39,7 @@
       "dispatch",
       "materials",
       "callbacks",
+      "closing",
       "reports",
       "maintenance",
       "leadtime",

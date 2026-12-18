@@ -60,6 +60,7 @@ class SelectedSalesGraph31:
   prefix='/root:/Open Construction Projects/Claude outputs/boards/proposal/'
   if method not in {'GET','PUT'}or not any(decoded.startswith(prefix+name+'.json:')for name in FIELDS):raise ValueError('Sales transport path refused')
   if self.session is None:
-   import requests,runpy
-   self.session=requests.Session();helper=runpy.run_path('C:/AI/round28/hub/infra/provision28.py');self.session.headers['Authorization']='Bearer '+helper['graph_token']()
+   import requests,sys
+   sys.path.insert(0,'C:/OmniAgent/common');from selected_token31 import graph_token
+   self.session=requests.Session();self.session.headers['Authorization']='Bearer '+graph_token()
   return self.session.request(method,'https://graph.microsoft.com/v1.0/drives/b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz'+path,timeout=45,allow_redirects=method=='GET',**kwargs)
