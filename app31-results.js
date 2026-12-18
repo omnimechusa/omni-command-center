@@ -11,7 +11,7 @@
   try{localStorage.setItem(storageKey(),JSON.stringify({...local(),[row.id]:row}));}catch{}
   clearTimeout(saveTimer);saveTimer=setTimeout(()=>void flush(),700);
  }
- async function path(){if(CCProfiles.owner())return spItem(board('cc/action-results31.json'));await CCTeamDrive27.ensure();return CCTeamDrive27.path('action-results31');}
+ async function path(){return CCProfiles.owner()?spItem(board('cc/action-results31.json')):CCTeamDrive27.path('action-results31');}
  async function read(){
   const p=await path();try{const meta=await g(p+'?$select=eTag'),value=await g(p+'/content');return {value:typeof value==='string'?safeJSON(value):value,etag:meta.eTag};}
   catch(e){if(e.status===404)return {value:{docs:{}},etag:null};throw e;}
@@ -19,6 +19,7 @@
  async function flush(){
   if(saving||!can()||!pending.size)return;const epoch=CCProfiles.epoch,key=who(),changes=Object.fromEntries(pending);saving=true;
   try{
+   if(!CCProfiles.owner())await CCTeamDrive27.ensure();CCProfiles.stable(epoch);
    const next=await Core.mergeCAS(read,async(value,etag)=>{CCProfiles.stable(epoch);return gw((await path())+'/content'+(etag?'':'?@microsoft.graph.conflictBehavior=fail'),{method:'PUT',headers:{'Content-Type':'application/json',...(etag?{'If-Match':etag}:{'If-None-Match':'*'})},body:JSON.stringify(value)},[CCProfiles.owner()?'Files.ReadWrite.All':'Files.ReadWrite'],'Saving your action results');},changes);
    CCProfiles.stable(epoch);if(who()!==key)return;
    for(const [id,r]of Object.entries(next.docs||{}))if(r.board===key&&!pending.has(id))records.set(id,r);
@@ -41,7 +42,7 @@
   keep(row);button.dataset.result31=row.id;return row;
  }
  function finish(row,error,detail){
-  if(!row||!can()||row.board!==who())return;detail=detail&&typeof detail==='object'?detail:{};
+  if(!row||!can()||row.board!==who())return;detail=detail&&typeof detail==='object'?detail:{};if(records.get(row.id)?.status==='done'&&!error&&!detail.status)return;
   const waiting=detail.pending===true||row.jobId||row.queueKind||/\b(?:queued|waiting|request saved|Ask Claude|Start now|Run full closeout|Build Merchology cart|Next time)\b/i.test(row.message+' '+row.title);
   const evidence=row.evidence||{},state=error?'blocked':Core.outcome({...detail,queued:!!waiting,confirmedUiChange:row.uiOnly},evidence);
   const message=clean(error?(error.status===403?'Your account could not save this change. Open the original item to check access and retry.':error.status===404?'The file for this change could not be found. Open the original item, refresh and retry.':'The change did not finish. Open the original item to retry; the technical reason is under Details.'):detail.message||row.message);

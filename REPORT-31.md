@@ -2,11 +2,13 @@
 
 ## TOM NOW
 
-1. GitHub > profile picture > Settings > Notifications > Actions: enable failed-workflow notifications only. In omnimechusa/omni-command-center > Watch, choose Participating and @mentions.
+1. To send Sales follow-ups directly: Entra admin center > Identity > Applications > App registrations > Omni Command Center (14c75dde-8270-473c-a47a-14094eedd3e2) > API permissions > Add a permission > Microsoft Graph > Delegated permissions > Mail.Send and Mail.Send.Shared > Add permissions > Grant admin consent for Omni Mechanical Inc. The app asks for these only after your confirmed Send click. Drafts work without them. If engineering@ must send as Tom, Exchange admin must also grant Send As (FullAccess alone does not grant it).
+2. After merging PR39: repository Settings > Pages > Build and deployment > Branch: main, /(root) > Save. Until then the existing live URL serves the tested release-round31 branch; no PR was merged.
+3. GitHub > profile picture > Settings > Notifications > Actions: enable failed-workflow notifications only. In omnimechusa/omni-command-center > Watch, choose Participating and @mentions.
 
 Tom accepted the archive work at18:55 PT and is letting Outlook finish loading. Both Archives remain attached. All archive monitoring stopped; no further archive action or reader switch is requested.
 
-**READY TO MERGE: NO - work in progress.** Branch round31 from main664487c; Round28 PR38 remains unmerged. Round31 will use v63 to avoid colliding with Round28 v62. No actual sends, deletes, QuickBooks or BuildOps writes are performed. User-clicked send/approval features are implemented behind confirmation only.
+**READY TO MERGE: NO - work in progress.** Branch round31 from main664487c; Round28 PR38 remains unmerged. First qualified piece shipped v63; Sales ships v64. Each later qualified piece advances the integer version so installed apps can detect it. No actual sends, deletes, QuickBooks or BuildOps writes are performed. User-clicked send/approval features are implemented behind confirmation only.
 
 Spec SHA256: eae2ad14767e72b66e342823c67024d2bef9b3d4d9f695d1efcf14fbafff04f7.
 
@@ -27,9 +29,9 @@ Spec SHA256: eae2ad14767e72b66e342823c67024d2bef9b3d4d9f695d1efcf14fbafff04f7.
 | R31-11 | 3. NAVIGATION / TAB ORDER (all boards) | Permits: remove from Tools (one place only). Redesign Permits as a board of cards (job, permit #, status, next inspection) - click an active card to open full detail. Apply the same "useful and functional" check to any other wall-of-data tab. | IN PROGRESS |
 | R31-12 | 3. NAVIGATION / TAB ORDER (all boards) | Leads sidebar: only on Sales/Marketing pages, not every page. Restore the other sidebars Tom asked for per page (check prior specs in the repo/REPORT history for what each page's sidebar was supposed to hold; if unclear, a per-page "needs attention" sidebar). | IN PROGRESS |
 | R31-13 | 3. NAVIGATION / TAB ORDER (all boards) | Needs You: stays a top tab, combines everything for that person; each person's Needs You in every area shows ONLY things that actually need them. | IN PROGRESS |
-| R31-14 | 4. SALES RESTRUCTURE | Sales gets two sub-headings: Construction and Service. Clicking one shows its pages as a lower tab row (or top-of-page tabs). | IN PROGRESS |
-| R31-15 | 4. SALES RESTRUCTURE | Everyone can see the Sales tabs; view-only for everyone except Tom, Jack and Lucas. | IN PROGRESS |
-| R31-16 | 4. SALES RESTRUCTURE | Follow-ups: not a reminder list. Each follow-up card has a prewritten follow-up email (Tom's live voice, from the bid/proposal context) that the user can edit and send from the card on the phone app and desktop (user-clicked send through their own mailbox; confirm dialog). Log the send and set the next follow-up date per the follow-up rules. | IN PROGRESS |
+| R31-14 | 4. SALES RESTRUCTURE | Sales gets two sub-headings: Construction and Service. Clicking one shows its pages as a lower tab row (or top-of-page tabs). | PASS software; live Send awaits narrowly scoped admin consent (TOM NOW); Piece2 evidence below |
+| R31-15 | 4. SALES RESTRUCTURE | Everyone can see the Sales tabs; view-only for everyone except Tom, Jack and Lucas. | PASS software; live Send awaits narrowly scoped admin consent (TOM NOW); Piece2 evidence below |
+| R31-16 | 4. SALES RESTRUCTURE | Follow-ups: not a reminder list. Each follow-up card has a prewritten follow-up email (Tom's live voice, from the bid/proposal context) that the user can edit and send from the card on the phone app and desktop (user-clicked send through their own mailbox; confirm dialog). Log the send and set the next follow-up date per the follow-up rules. | PASS software; live Send awaits narrowly scoped admin consent (TOM NOW); Piece2 evidence below |
 | R31-17 | 5. SERVICE BOARD | Merge Materials, Lead Times and Spend Watch into one cohesive Materials page (what to order / what's coming / what we're spending, with the lead-time and spend-watch info intact). | IN PROGRESS |
 | R31-18 | 5. SERVICE BOARD | Reports (field, visit, maintenance - every department): show the photos from the report on the card/detail. Service reports must be current (same data-pull freshness as the others) and dated on every card. | IN PROGRESS |
 | R31-19 | 5. SERVICE BOARD | Dispatch Today (Service and Construction): not cards - an expanded day view of the calendar. | IN PROGRESS |
@@ -214,3 +216,20 @@ Publication plan: use a separate stable release branch for passed pieces so the 
 - version.json
 
 Functions removed: **none**. Existing department renderers and data fields remain; only the two explicitly redundant tool navigation entries were hidden and redirected.
+
+
+## Piece1 publication and Piece2 Sales ? 12/17 20:04 PT
+
+PR: https://github.com/omnimechusa/omni-command-center/pull/39 (draft, not merged). Piece1 v63 is LIVE: public version/index/results/shell files match release commit ea2b0e3 exactly. To honor Tom's ship-as-passing instruction, Pages serves release-round31/root on the same URL; its former main/root configuration is backed up locally. Restore main/root after Tom merges PR39.
+
+Piece2 qualified locally for v64: Sales > Needs you / Construction / Service; existing Construction sales pages remain in the lower row (Active bids, Might bid, Follow-ups, Submitted, On hold). Service sales includes active/draft quotes, every awaiting-approval quote, Jobs and Agreements together, one Leads drawer. Old Service Jobs/Agreements/Quotes deep links resolve here. All four existing team seats can view Sales; only owners, Jack and Lucas may mutate it. Other finance/Bonus/personal-source locks remain enforced (376 assertions).
+
+Every active follow-up, including Coming up, has editable recipient/subject/prewritten body, own-mailbox signature, Save draft and Send confirmation. Trusted second click plus one-use account/epoch/path-bound lease is required. A send outcome is never retried automatically. A confirmed send records actor/mailbox/message/step, advances 3/7/14-day cadence, and offers a log-only recovery button if shared logging fails. A missing email address stays visibly editable rather than being invented.
+
+Read-only Entra verification: Mail.Send (e383f46e-2787-4529-855e-0e479a3ffac0) and Mail.Send.Shared (a367ab51-6b49-43bf-a716-a1fb06d2a174) are NOT configured in this registration; direct sends remain dependent on the exact admin clicks in TOM NOW. No additional scope is requested at sign-in, and no real email was sent for acceptance.
+
+Team Sales changes use immutable own-drive requests restricted to Jack/Lucas and existing bids/followups rows/allowed fields. PC collector applies with ETag conflict protection and readback, preserving unrelated concurrent edits. Follow-up producer now includes board_sent_steps when calculating next steps, preventing another user's logged send from being undone by its next run. Three deployed PC files have byte backups under C:/OmniAgent/local/round31/sales-before/20261217-200331; triggers and schedules unchanged.
+
+Proof: tools/test-sales31.cjs PASS; five Sales server tests PASS including conflict/reload/readback; all55 existing npm stages covered once with failed-only resume (the obsolete R26 Sales assertion was updated); owner/Lucas/Jack/Josh/Tim browser acceptance PASS at1440/390 using real shared files with isolated writes and intercepted mail. Screenshots: cc-fixes-1204/shots-31/piece2-sales-1440.png and piece2-sales-390.png. This is software evidence, not a claim of real-user sign-in or real delivery. Removed functions: none; old renderers/actions remain callable behind new homes.
+
+TEAM-BOARD-CHANGES (AUTO): 2026-12-17 ? R31 Sales shared by all existing seats; edit limited to Tom/backup, Jack and Lucas. Finance/Bonus/personal locks unchanged. Shared producer preserves board-logged follow-up sends; no manual team copies.

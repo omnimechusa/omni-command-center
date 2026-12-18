@@ -37,10 +37,7 @@
     "service": [
       "act",
       "dispatch",
-      "jobs",
-      "agreements",
       "materials",
-      "quotes",
       "callbacks",
       "reports",
       "maintenance",
@@ -54,6 +51,11 @@
       "insp",
       "review",
       "portals"
+    ],
+    "sales": [
+      "act",
+      "construction",
+      "service"
     ]
   },
   "finance": "scorecard-payment-mix",

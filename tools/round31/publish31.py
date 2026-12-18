@@ -6,6 +6,7 @@ source body or secret is printed or persisted by this helper.
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 import requests
@@ -23,7 +24,7 @@ def main():
     session = requests.Session()
     session.headers['Authorization'] = 'Bearer ' + setup.graph_token()
     receipt = []
-    for name in REPORTS:
+    for name in (('STATUS-31.md',) if '--status-only' in sys.argv else REPORTS):
         data = (ROOT / name).read_bytes()
         if not data or len(data) > 1024 * 1024:
             raise RuntimeError('Report is empty or exceeds the bounded report size')
