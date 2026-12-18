@@ -1,4 +1,5 @@
 /* Compact Omni controls retain text labels and the v49 desktop/phone shell. */
+.time-anomaly31{color:#ff6c72;font-weight:750}.time-lunch31{color:#ffcc66;font-weight:700}.clock-cell31{white-space:nowrap}.clock-cell31 small{display:block;white-space:normal}.review-scroll31{overflow-x:auto;max-width:100%}.review-table31 th{white-space:nowrap}.timecard-person31>small{display:block;margin-bottom:10px}
 body.cc-design .btn,body.cc-design #view button:not(.check):not(.main-tab21):not(.photo-close27){font-size:14px;line-height:1.3;padding:7px 11px;border:1px solid #49bc7e;border-radius:9px;background:#16573b;color:#fff;min-height:34px;box-shadow:0 1px 2px #001a1355;cursor:pointer}
 body.cc-design .btn.pri,body.cc-design #view button.pri{background:#42d15d;color:#082e1e;border-color:#a3ff78;font-weight:750}
 body.cc-design .btn:hover,body.cc-design #view button:not(:disabled):hover{background:#247d50}

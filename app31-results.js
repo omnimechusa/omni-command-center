@@ -7,7 +7,7 @@
  const storageKey=()=> 'omni.results31.pending.'+encodeURIComponent(who()),place=()=>({tab:cur.tab,sub:sub()});
  function local(){try{return JSON.parse(localStorage.getItem(storageKey())||'{}');}catch{return {};}}
  function keep(row){
-  if(!can()||row.board!==who())return;const previousStatus=records.get(row.id)?.status;records.set(row.id,row);pending.set(row.id,row);if(previousStatus!==row.status&&row.handler==='closeoutRun31'&&['done','blocked'].includes(row.status))dispatchEvent(new CustomEvent('cc-closeout-result31',{detail:{id:row.id}}));
+  if(!can()||row.board!==who())return;const previousStatus=records.get(row.id)?.status;records.set(row.id,row);pending.set(row.id,row);if(previousStatus!==row.status&&['closeoutRun31','timecardApprove31'].includes(row.handler)&&['done','blocked'].includes(row.status))dispatchEvent(new CustomEvent(row.handler==='closeoutRun31'?'cc-closeout-result31':'cc-timecard-result31',{detail:{id:row.id}}));
   try{localStorage.setItem(storageKey(),JSON.stringify({...local(),[row.id]:row}));}catch{}
   clearTimeout(saveTimer);saveTimer=setTimeout(()=>void flush(),700);
  }
@@ -117,11 +117,11 @@
       else if(!CCProfiles.owner()){
        const result=(await feed('operations/results31/'+CCProfiles.profile.dataRoot+'.json'))?.docs?.[r.jobId];
        if(result?.complete===true&&result.by===r.actor){proof={jobId:r.jobId,complete:true,status:'done',actor:r.actor,board:r.board};r.workerSummary=clean(result.summary);r.outputs=result.outputs||[];}
-       else if(result?.status==='rejected'&&r.status!=='blocked'){keep({...r,status:'blocked',message:'Your request could not be applied. Refresh the original item and try again.',details:clean(result.reason)});}
+       else if(result?.status==='rejected'&&r.status!=='blocked'){keep({...r,status:'blocked',message:result.reason?'This request needs attention: '+clean(result.reason):'Your request could not be applied. Refresh the original item and try again.',details:clean(result.reason),outputs:result.outputs||[]});}
       }else{
        const done=await spJSON(ROOT+'/dispatch/done/'+r.jobId+'.json','no-store');
        if(done.status==='done'){proof={jobId:r.jobId,complete:true,status:'done',board:r.board};r.workerSummary=clean(done.summary);r.outputs=(done.outputs||[]).filter(p=>typeof p==='string'&&p.startsWith('Open Construction Projects/Claude outputs/dispatch/artifacts/cc-closeout31-')&&!p.includes('..')&&!p.includes('\\'));}
-       else if(['blocked','failed'].includes(done.status)&&r.status!=='blocked')keep({...r,status:'blocked',message:clean(done.needs_tom||done.summary),details:clean(done.status)});
+       else if(['blocked','failed'].includes(done.status)&&r.status!=='blocked')keep({...r,status:'blocked',message:clean(done.needs_tom||done.summary),details:clean(done.status),outputs:(done.outputs||[]).filter(p=>typeof p==='string'&&p.startsWith('Open Construction Projects/Claude outputs/dispatch/artifacts/cc-closeout31-')&&!p.includes('..')&&!p.includes('\\'))});
       }
      }
      CCProfiles.stable(epoch);if(proof&&Core.resolved(r,proof))keep({...r,status:'done',completedAt:at(),message:r.workerSummary||'The source confirms this is complete.'});

@@ -14,7 +14,7 @@ try:from operating_requests26 import validate,run as project_ops,PEOPLE
 except ModuleNotFoundError:from pc26.operating_requests26 import validate,run as project_ops,PEOPLE
 
 UUID=re.compile(r'^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$',re.I)
-KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests','sales-requests','closeout-requests')
+KINDS=('ops-requests','exception-requests','leadtime-requests','callback-link-requests','uniform-requests','sales-requests','closeout-requests','timecard-requests')
 
 def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cjs')):
     sales_graph31=None
@@ -37,7 +37,11 @@ def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cj
                     if request.get('id')!=ident or request.get('by',request.get('requested_by'))!=email:raise ValueError('Request identity mismatch')
                     outcome='applied'
                     closeout_job31=None
-                    if kind=='closeout-requests':
+                    if kind=='timecard-requests':
+                        try:from timecard_requests31 import apply as apply_timecard31
+                        except ModuleNotFoundError:from pc31.timecard_requests31 import apply as apply_timecard31
+                        outcome=apply_timecard31(root,request,person)
+                    elif kind=='closeout-requests':
                         try:from closeout_requests31 import enqueue as queue_closeout31
                         except ModuleNotFoundError:from pc31.closeout_requests31 import enqueue as queue_closeout31
                         closeout_job31=queue_closeout31(root,request,person);outcome='queued'
