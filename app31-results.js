@@ -33,7 +33,7 @@
   if(loadKey!==key){records.clear();pending.clear();readErrors.clear();for(const [id,r]of Object.entries(local()))if(r.board===key){records.set(id,r);pending.set(id,r);}}loadKey=key;
   const epoch=CCProfiles.epoch;loading=(async()=>{try{const current=await read();CCProfiles.stable(epoch);if(who()!==key)return;for(const [id,r]of Object.entries(current.value?.docs||{}))if(r.board===key&&!pending.has(id))records.set(id,r);loadedAt=Date.now();}catch(e){console.warn('[Action history source unavailable]',e.status||e.name);}finally{if(epoch===CCProfiles.epoch)loading=null;paint();}})();return loading;
  }
- const uiOnly=name=>/^(?:go|drawer18|salesPage31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
+ const uiOnly=name=>/^(?:go|drawer18|salesPage31|merchResult31|merchProof31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
  function begin(button){
   if(!can())return null;const title=clean(button.innerText||button.getAttribute('aria-label')||button.title||'Board action'),d={...button.dataset};
   const fingerprint=JSON.stringify([who(),place(),Object.entries(d).filter(([k])=>k!=='result31').sort()]);const prior=[...records.values()].find(r=>r.fingerprint===fingerprint&&r.status==='waiting'&&Date.now()-Date.parse(r.at)<10000);if(prior){button.dataset.result31=prior.id;return prior;}
