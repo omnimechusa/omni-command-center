@@ -41,9 +41,9 @@ body.cc-design.cc-phone #top .brand{display:grid;grid-template-columns:72px minm
 .toast24{position:fixed;bottom:90px;z-index:110;margin:0;overflow-wrap:anywhere;box-sizing:border-box}
 @media(min-width:900px){
  body.cc-design.cc-phone{width:auto;min-width:0;padding-left:var(--cc-sidebar-width,210px)}
- body.cc-design.cc-phone #tabs #sidebar-toggle24{display:block;flex:none;text-align:center;font-size:24px;line-height:24px;padding:7px 4px}
- body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-main-label]{display:none}
- body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-tab]{justify-content:center;gap:0}
+ body.cc-design.cc-phone #tabs #sidebar-toggle24{display:block;flex:none;text-align:center;font-size:12px;line-height:18px;padding:5px 8px;width:auto;align-self:flex-start;margin:5px 8px;border-radius:8px}
+ body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-main-label]{display:block;font-size:12px;line-height:1.25;max-width:94px;white-space:normal;overflow-wrap:normal}
+ body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-tab]{justify-content:center;flex-direction:column;gap:4px;padding:9px 5px}
  body.cc-design.cc-phone.sidebar-collapsed24 #tabs .main-icon21{font-size:22px}
  body.cc-design #sheet{left:var(--cc-sidebar-inset24,210px);z-index:100}
 }

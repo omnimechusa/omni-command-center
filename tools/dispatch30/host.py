@@ -55,7 +55,9 @@ def safe_move(source,directory,name=None):
 def snapshot(path,min_age=10):
     path=Path(path);s=path.stat()
     if path.is_symlink() or s.st_size>128000:raise ValueError('Unsafe or oversized job file')
-    if time.time()-s.st_mtime<min_age or getattr(s,'st_file_attributes',0)&(0x1000|0x40000|0x400000):return None
+    if time.time()-s.st_mtime<min_age or getattr(s,'st_file_attributes',0)&0x1000:return None
+    # Recall-on-open/data flags can persist on a stable, hydrated OneDrive file.
+    # A bounded JSON read and unchanged post-read stat decide readiness; never copy a backup.
     try:
         raw=path.read_bytes();after=path.stat()
     except (PermissionError,OSError):return None
@@ -63,11 +65,12 @@ def snapshot(path,min_age=10):
     return raw,digest(raw)
 
 def target_path(job,output):
+    if output.startswith('Claude outputs/'):output=CO+'/'+output[len('Claude outputs/'):]
     if output.startswith('CO/'):output=CO+output[2:]
     if output.startswith('dispatch/'):output=CO+'/'+output
     if '/' not in output and '\\' not in output:output=CO+'/dispatch/artifacts/'+job['id']+'/'+output
     if any(c in output for c in ('\\',':','%','?','#','\0')) or any(p in ('','.','..') for p in output.split('/')):raise Blocked('Change outputs to a new file under CO/dispatch/test/ or CO/dispatch/artifacts/'+job['id']+'/ in the COO ticket.')
-    if not (output.startswith(CO+'/dispatch/test/') and '/_to_delete/' not in output or output.startswith(CO+'/dispatch/artifacts/'+job['id']+'/')):raise Blocked('Change the requested output to this job\'s CO dispatch draft/test allowlist; no business path is writable.')
+    if not (output.startswith(CO+'/dispatch/results/') and output.endswith('.md') or output.startswith(CO+'/dispatch/test/') and '/_to_delete/' not in output or output.startswith(CO+'/dispatch/artifacts/'+job['id']+'/')):raise Blocked('Change the requested output to this job\'s CO dispatch draft/test allowlist; no business path is writable.')
     if re.search(r'/(?:raw\d*|cache\d*|backups?|tmp|temp)(?:[./_-]|$)',output,re.I):raise Blocked('Remove raw/cache/backup destinations from the COO ticket.')
     return output
 
@@ -79,6 +82,10 @@ class Services:
         self.guard=api['Guard']('dispatch30',sync_roots=[self.queue.parent],local_root=Path(cfg['runtimeRoot']))
 
     def read_input(self,path):
+        if path.replace('\\','/').startswith('C:/OmniAgent/local/mail-archive28/'):
+            source=Path(path).resolve();allowed=Path('C:/OmniAgent/local/mail-archive28').resolve()
+            if source.parent!=allowed or source.name not in {'move-1.json','move-2.json','logon-attempt.json'} or source.is_symlink() or source.stat().st_size>100000:raise Blocked('Only the three named nonsecret archive move receipts are approved local inputs.')
+            return source.read_bytes()
         if path.startswith('CO/'):path=CO+path[2:]
         if path.startswith('dispatch/'):path=CO+'/'+path
         if not path.startswith(CO+'/') or any(x in path for x in ('..','\\','?','#','%')):raise Blocked('Provide the named read-only input under the existing Claude outputs library.')

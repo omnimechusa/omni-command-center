@@ -77,7 +77,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
     await p.evaluate(collapsed=>{CCSidebar24.set(collapsed);toast('Operating item saved. This message must stay within the content area.');},collapsed);
     const g=await p.evaluate(()=>{const r=n=>{const b=n.getBoundingClientRect();return {left:b.left,right:b.right,width:b.width}};return {cssWidth:innerWidth,nav:r(document.querySelector('#tabs')),view:r(view),top:r(document.querySelector('#top')),toast:r(document.querySelector('.toast24')),overflow:document.documentElement.scrollWidth>innerWidth,collapsed:CCSidebar24.collapsed};});
     assert.equal(g.overflow,false,JSON.stringify({person,width,zoom,collapsed,g}));
-    if(g.cssWidth>=900){assert(g.view.left>=g.nav.right-.5,'content clears sidebar');assert(g.top.left>=g.nav.right-.5,'header clears sidebar');assert(g.toast.left>=g.nav.right,'toast clears sidebar');assert(Math.abs(g.nav.width-(collapsed?72:210))<1,'rail width');}
+    if(g.cssWidth>=900){assert(g.view.left>=g.nav.right-.5,'content clears sidebar');assert(g.top.left>=g.nav.right-.5,'header clears sidebar');assert(g.toast.left>=g.nav.right,'toast clears sidebar');assert(Math.abs(g.nav.width-(collapsed?112:224))<1,'rail width');}
     assert(g.toast.left>=g.view.left);assert(g.toast.right<=g.view.right+.5);layouts.push({person,width,zoom,collapsed,...g});
     if(width===1700&&zoom===1.25)await p.screenshot({path:path.join(h.report,'software-addon4-'+person+'-1700-125-'+(collapsed?'collapsed':'expanded')+'.png')});
    }
