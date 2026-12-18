@@ -8,8 +8,8 @@ def enqueue(root,request,person,model=pathlib.Path('C:/OmniAgent/command-center2
  if at.tzinfo is None or at>datetime.datetime.now(datetime.timezone.utc):raise ValueError('Closeout request date')
  source=json.loads((root/'boards/operations/closeout31.json').read_text(encoding='utf-8-sig'));job=source.get('docs',{}).get(request['jobId'])
  if not job:raise ValueError('Choose an existing Closeout Jobs row')
- ident='cc-closeout31-'+request['id'];code="const fs=require('fs'),m=require(process.argv[1]),v=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(m.job(v.row,v.actor,v.id,v.at)))";built=subprocess.run(['node','-e',code,str(model)],input=json.dumps({'row':job,'actor':request['by'],'id':ident,'at':request['requestedAt']}),text=True,capture_output=True,check=True,timeout=20);value=json.loads(built.stdout);target=root/'dispatch/inbox'/(ident+'.json');target.parent.mkdir(parents=True,exist_ok=True)
- existing=next((p for p in [target,root/'dispatch/running'/(ident+'.json'),root/'dispatch/done'/(ident+'.json')]if p.exists()),None)
+ ident='cc-closeout31-'+request['id'];code="const fs=require('fs'),m=require(process.argv[1]),v=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(m.job(v.row,v.actor,v.id,v.at)))";built=subprocess.run(['node','-e',code,str(model)],input=json.dumps({'row':job,'actor':request['by'],'id':ident,'at':request['requestedAt']}),text=True,capture_output=True,check=True,timeout=20);value=json.loads(built.stdout);filename=at.astimezone(datetime.timezone.utc).strftime('%Y%m%d-%H%M-')+ident+'.json';target=root/'dispatch/inbox'/filename;target.parent.mkdir(parents=True,exist_ok=True)
+ existing=next((p for p in [target,root/'dispatch/running'/filename,root/'dispatch/done'/(ident+'.json')]if p.exists()),None)
  if existing:
   old=json.loads(existing.read_text(encoding='utf-8-sig'))
   if old.get('brief')and old!=value:raise ValueError('Closeout request already exists with different contents')
