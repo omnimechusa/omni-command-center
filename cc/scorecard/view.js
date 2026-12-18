@@ -299,8 +299,8 @@ window.OSCTAB = {
   },
 };
 VROOT.querySelectorAll('.tab[data-tab]').forEach((b) => b.addEventListener('click', () => OSCTAB.show(b.dataset.tab, true)));
-OSCTAB.show((LOC.hash || '').slice(1), false);
-window.addEventListener('hashchange', () => OSCTAB.show((LOC.hash || '').slice(1), false));
+OSCTAB.show('scorecard', false);
+window.addEventListener('hashchange', () => OSCTAB.show('scorecard', false));
 
 
 });
