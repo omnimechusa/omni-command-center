@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "addedAt": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "alertsSent": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresDate": {
+            "type": "string"
+          },
+          "feesDue": {
+            "type": "number"
+          },
+          "issuedDate": {
+            "type": "string"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "lastChangeDate": {
+            "type": "string"
+          },
+          "lastChangeNote": {
+            "type": "string"
+          },
+          "lastChecked": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "permitNumber": {
+            "type": "string"
+          },
+          "portalId": {
+            "type": "string"
+          },
+          "portalStatus": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "completedDate": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "integer"
+                },
+                "dueDate": {
+                  "type": "string"
+                },
+                "reviewer": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "status",
+                "completedDate"
+              ]
+            }
+          },
+          "scope": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "tracking": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "address"
+            ],
+            "properties": {
+              "address": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "stage"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "required": [
+              "permitNumber"
+            ],
+            "properties": {
+              "permitNumber": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

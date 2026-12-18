@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:omni-hub:jobs:service-index:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updatedAt",
+    "source",
+    "jobs",
+    "reports"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "source": {
+      "const": "BuildOps Public API (GET only)"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jobNumber",
+          "jobId",
+          "projectId",
+          "department",
+          "jobType",
+          "buildOpsJobType",
+          "customer",
+          "property",
+          "visitDates",
+          "reportIds"
+        ],
+        "properties": {
+          "jobNumber": {
+            "type": "string"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "department": {
+            "type": "string"
+          },
+          "jobType": {
+            "enum": [
+              "service",
+              "maintenance",
+              "construction"
+            ]
+          },
+          "buildOpsJobType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visitDates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reportIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "jobId",
+          "jobNumber",
+          "date",
+          "author",
+          "text",
+          "url",
+          "kind"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "jobNumber": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "const": "visit"
+          }
+        }
+      }
+    }
+  }
+}

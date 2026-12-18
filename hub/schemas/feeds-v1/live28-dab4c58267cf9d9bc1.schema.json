@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "days": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "alreadyClassifiedNoReply": {
+            "type": "integer"
+          },
+          "alreadyHasSuggestion": {
+            "type": "integer"
+          },
+          "autoClearEligible": {
+            "type": "integer"
+          },
+          "duplicateCopies": {
+            "type": "integer"
+          },
+          "excludedDraftOrOutbound": {
+            "type": "integer"
+          },
+          "humanOrUnknown": {
+            "type": "integer"
+          },
+          "potentialDraftThreads": {
+            "type": "integer"
+          },
+          "rawAllFolders": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "uniqueInbound": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "alreadyClassifiedNoReply",
+          "alreadyHasSuggestion"
+        ]
+      }
+    },
+    "graphWrites": {
+      "type": "integer"
+    },
+    "rangePacific": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scope": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "days",
+    "graphWrites"
+  ]
+}

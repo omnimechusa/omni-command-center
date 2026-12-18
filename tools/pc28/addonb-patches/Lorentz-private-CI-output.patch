@@ -1,0 +1,10 @@
+--- C:\AI\round28\tools\test-browser28.cjs
++++ C:\AI\round28\tools\test-browser28.cjs
+@@ -1,6 +1,7 @@
+ // Private actual-feed R27 regression replay; all writes stay in the inherited temporary overlay.
+ const fs0=require('node:fs'),path0=require('node:path'),os0=require('node:os'),Module=require('node:module');
+ if(!process.env.CC_EVIDENCE28)throw Error('CC_EVIDENCE28 must name a private local screenshot/evidence directory');
++process.env.CC_EVIDENCE28=require('./pc28/local_evidence28.cjs').workingDirectory(process.env.CC_EVIDENCE28);
+ process.env.CC_LIVE_SYNC='1';
+ let s=fs0.readFileSync(path0.join(__dirname,'test-round27-browser.cjs'),'utf8');
+ const cut=' try{\n  if(process.env.CC_R27_BADGES_ONLY)';

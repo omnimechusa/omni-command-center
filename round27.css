@@ -27,3 +27,6 @@ body.cc-design #view [data-visit-photos27]{display:block;min-width:0}
 .source-failure27{overflow-wrap:anywhere;word-break:break-word}
 /* Transient notifications must not intercept the next touch action. */
 .toast24{pointer-events:none}
+
+/* Shared field photos retain a fixed tap target; hidden failed thumbnails never overlap it. */
+.field-photo1204{flex:0 0 140px!important;width:140px;max-width:140px;min-height:80px;padding:0;overflow:hidden;white-space:normal}.field-photo1204 [data-field-thumb]{width:140px;max-width:100%;height:80px;object-fit:cover}.field-photo1204 [data-field-thumb][hidden]{display:none!important}.field-photo1204 small{overflow-wrap:anywhere}

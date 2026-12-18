@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "updatedAt",
+    "textStatus",
+    "docs"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "textStatus": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "job",
+          "date",
+          "texts",
+          "photos",
+          "_at"
+        ],
+        "properties": {
+          "job": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "texts": {
+            "type": "array"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "fullUrl",
+                "reportId"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "fullUrl": {
+                  "type": "string"
+                },
+                "reportId": {
+                  "type": "string"
+                },
+                "fullPath": {
+                  "type": "string"
+                },
+                "thumbnailPath": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "_at": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

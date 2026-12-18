@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "applicationName": {
+                          "type": "string"
+                        },
+                        "createdDateTime": {
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "type": "string"
+                        },
+                        "externalId": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "isChecked": {
+                          "type": "boolean"
+                        },
+                        "webUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "id",
+                        "displayName"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "content": {
+                        "type": "string"
+                      },
+                      "contentType": {
+                        "type": "string"
+                      },
+                      "dateTime": {
+                        "type": "string"
+                      },
+                      "pattern": {
+                        "type": "object",
+                        "properties": {
+                          "index": {
+                            "type": "string"
+                          },
+                          "interval": {
+                            "type": "integer"
+                          },
+                          "month": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "type"
+                        ]
+                      },
+                      "range": {
+                        "type": "object",
+                        "properties": {
+                          "endDate": {
+                            "type": "string"
+                          },
+                          "startDate": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "type",
+                          "endDate"
+                        ]
+                      },
+                      "timeZone": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "anyOf": [
+                      {
+                        "required": [
+                          "content",
+                          "contentType"
+                        ],
+                        "properties": {
+                          "content": {
+                            "type": "string"
+                          },
+                          "contentType": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "dateTime",
+                          "timeZone"
+                        ],
+                        "properties": {
+                          "dateTime": {
+                            "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "pattern",
+                          "range"
+                        ],
+                        "properties": {
+                          "pattern": {
+                            "type": "object",
+                            "properties": {
+                              "index": {
+                                "type": "string"
+                              },
+                              "interval": {
+                                "type": "integer"
+                              },
+                              "month": {
+                                "type": "integer"
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": true,
+                            "required": [
+                              "type"
+                            ]
+                          },
+                          "range": {
+                            "type": "object",
+                            "properties": {
+                              "endDate": {
+                                "type": "string"
+                              },
+                              "startDate": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": true,
+                            "required": [
+                              "type",
+                              "endDate"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "tasks",
+          "list"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "lists"
+  ]
+}

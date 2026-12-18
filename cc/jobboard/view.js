@@ -1649,7 +1649,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     return out;
   }
   function failMsg(e){ var c = String((e && (e.code || e.message)) || e || ''); return /server_not_connected|not available|consent|not_granted|reauth|Microsoft 365/i.test(c) ? 'Couldn\u2019t reach SharePoint for the Job Board. Pull down to refresh (sign in again if asked).' : 'Couldn’t load the Job Board from SharePoint (' + esc(c.slice(0, 140)) + ').'; }
-  function showFail(msg){ VROOT.getElementById('app').innerHTML = '<div class="load-state">' + msg + '</div>'; }
+  function showFail(msg){ VROOT.getElementById('app').innerHTML = '<div class="load-state" role="alert" data-source-error27="jobboard">' + msg + '</div>'; }
   function loadLive(){
     return JBT.readUri(uriOf(''), 0).then(function(t){
       var dirs = parseList(t).filter(function(x){ return x.type === 'folder' && /^\d{4}-\d{2}-\d{2}/.test(x.name); }).map(function(x){ return x.name; }).sort().reverse();

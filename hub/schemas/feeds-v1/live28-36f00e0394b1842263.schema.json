@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "integer"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "folderPickNeeded": {
+            "type": "boolean"
+          },
+          "jobName": {
+            "type": "string"
+          },
+          "jobNo": {
+            "type": "string"
+          },
+          "oldestAt": {
+            "type": "null"
+          },
+          "pinLocked": {
+            "type": "boolean"
+          },
+          "waiting": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "folderPickNeeded",
+          "jobName"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "count",
+    "jobs"
+  ]
+}

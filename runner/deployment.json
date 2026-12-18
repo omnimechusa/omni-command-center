@@ -1,0 +1,11 @@
+{
+  "snapshot": "C:\\OmniAgent\\runner\\snapshots\\predeploy-20261216-192256-390",
+  "destination": "C:\\OmniAgent\\runner",
+  "filesHashVerified": 44,
+  "allJobsDisabled": true,
+  "centralPatchesApplied": false,
+  "evidence28Excluded": true,
+  "historical": true,
+  "currentStatusSource": "dry-run-summary.json",
+  "note": "Original disabled-only staging snapshot; later approved deployments and two task enablements supersede current-state claims."
+}

@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "required": [
+    "departments"
+  ],
+  "properties": {
+    "departments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "periods",
+          "cost_to_get_paid"
+        ],
+        "properties": {
+          "periods": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "billings",
+                "field_hours",
+                "billed_hours"
+              ],
+              "properties": {
+                "billings": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "field_hours": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "billed_hours": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "margin_dollars": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "margin_revenue": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "cost_to_get_paid": {
+            "type": "object",
+            "required": [
+              "fees",
+              "collected"
+            ],
+            "properties": {
+              "fees": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "collected": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -9,6 +9,19 @@ __pycache__/
 /packages/incentives/
 # PC source is maintained in omni-builds/tools/pc21; old local working copy is not shipped.
 /tools/pc21/
+/runner/evidence28/
+/hub/node_modules/
+/hub/.azure/
+/hub/local.settings.json
+/hub/dist/
+*.private.json
+*.private.md
+# Actual source-bearing operational receipts stay on this PC, never in Git/CI.
+/tools/pc28/fkdelta28/
+/tools/pc28/evidence-fallback28/
+/tools/pc28/codeonly/evidence/
+# Superseded dispatcher prototype; reviewed implementation is on round30-dispatch.
+/tools/dispatch28/
 
 # Round30 private runtime/evidence never committed
 tools/dispatch30/legacy-r28/

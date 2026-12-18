@@ -1,0 +1,86 @@
+--- C:\AI\run-agents.ps1
++++ C:\AI\run-agents.ps1
+@@ -19,13 +19,18 @@
+     return
+ }
+ 
++# OMNI-NATIVE-IO-v1: named native sinks only; external agent writes are not globally guarded.
++. 'C:/OmniAgent/common/synced_io_native.ps1'
++$nativeAgentIo28=New-SyncedNativeScope28 -Job 'run-agents-native'
++$Root=Test-SyncedNativeDestination28 $nativeAgentIo28 $Root
++$QueueRoot=Test-SyncedNativeDestination28 $nativeAgentIo28 $QueueRoot
+ $env:Path += ';' + (Join-Path $env:APPDATA 'npm') + ';' + (Join-Path $env:USERPROFILE '.local\bin')
+ $env:GIT_TERMINAL_PROMPT = '0'
+ $env:GCM_INTERACTIVE = 'Never'
+ $utf8 = New-Object Text.UTF8Encoding($false)
+ $logs = Join-Path $Root 'logs'
+ [void][IO.Directory]::CreateDirectory($logs)
+-$log = Join-Path $logs 'dispatcher.log'
++$log = Test-SyncedNativeDestination28 $nativeAgentIo28 (Join-Path $logs 'dispatcher.log')
+ $coolingFile = Join-Path $logs 'agents.json'
+ $indexFile = Join-Path $logs 'dispatcher-results.json'
+ $board = Join-Path $Root 'dispatcher-board'
+@@ -46,12 +51,16 @@
+ }
+ 
+ function Write-Text([string]$Path,[string]$Value) {
+-    $temporary = "$Path.$([guid]::NewGuid().ToString('N')).tmp"
+-    $backup = "$temporary.bak"
++    $Path=Test-SyncedNativeDestination28 $nativeAgentIo28 $Path
++    $token28=[guid]::NewGuid().ToString('N')
++    $temporary=Join-Path $nativeAgentIo28.TempRoot ($token28+'.tmp')
++    $backup=Join-Path $nativeAgentIo28.BackupRoot ($token28+'.bak')
++    [void][IO.Directory]::CreateDirectory($nativeAgentIo28.BackupRoot)
+     [IO.File]::WriteAllText($temporary,$Value,$utf8)
+     try {
+         if ([IO.File]::Exists($Path)) { [IO.File]::Replace($temporary,$Path,$backup) }
+         else { [IO.File]::Move($temporary,$Path) }
++        Record-SyncedNativePublished28 $nativeAgentIo28 $Path
+     } finally {
+         if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) }
+         if ([IO.File]::Exists($backup)) { [IO.File]::Delete($backup) }
+@@ -187,7 +196,11 @@
+         $move.Add(@($file.FullName,$target))
+     }
+     if ($changed) { Publish-Board $Directory 'PHASE3: import dispatcher cards' }
+-    foreach ($item in $move) { [IO.File]::Move($item[0],$item[1]) }
++    foreach ($item in $move) {
++        $target28=Test-SyncedNativeDestination28 $nativeAgentIo28 $item[1] -Source $item[0]
++        [IO.File]::Move($item[0],$target28)
++        Record-SyncedNativePublished28 $nativeAgentIo28 $target28
++    }
+ }
+ 
+ function Get-Cooling {
+@@ -267,6 +280,7 @@
+ }
+ 
+ function Invoke-Worker($Worker,[string]$Path,[string]$Prompt,[string]$RunLog) {
++    $RunLog=Test-SyncedNativeDestination28 $nativeAgentIo28 $RunLog
+     $name = $Worker.Name
+     $arguments = switch ($name) {
+         'codex' { @('-a','never','exec','--sandbox','workspace-write','-') }
+@@ -284,7 +298,10 @@
+     try {
+         if ($name -eq 'codex') { $Prompt | & $Worker.Path @arguments 2>&1 | Out-File -LiteralPath $RunLog -Encoding UTF8 }
+         else { & $Worker.Path @arguments 2>&1 | Out-File -LiteralPath $RunLog -Encoding UTF8 }
+-        return $LASTEXITCODE
++        $nativeExit28=$LASTEXITCODE
++        Record-SyncedNativePublished28 $nativeAgentIo28 $RunLog
++        $global:LASTEXITCODE=$nativeExit28
++        return $nativeExit28
+     } finally { Pop-Location }
+ }
+ 
+@@ -426,7 +443,10 @@
+     $bytes = $utf8.GetBytes([DateTimeOffset]::UtcNow.ToString('o'))
+     $lock.Write($bytes,0,$bytes.Length)
+     $lock.Flush()
+-    foreach ($directory in @($inbox,$imported,$outbox)) { [void][IO.Directory]::CreateDirectory($directory) }
++    foreach ($directory in @($inbox,$imported,$outbox)) {
++        $directory=Test-SyncedNativeDestination28 $nativeAgentIo28 $directory
++        [void][IO.Directory]::CreateDirectory($directory)
++    }
+ 
+     $agentState = Read-Map $coolingFile
+     $resultIndex = Read-Map $indexFile

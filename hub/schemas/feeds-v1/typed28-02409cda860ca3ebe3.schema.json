@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 52,
+  "pattern": "^(?:\\uFEFF)?period,period_label,period_start,period_end,[^\\r\\n]+\\r?\\n[^\\r\\n]+(?:\\r?\\n[\\s\\S]*)?$"
+}

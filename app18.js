@@ -196,7 +196,7 @@ fpPredict=function(folders,subject,from){
  return {folder:{id:best.hit.folderId,name:best.hit.folderName},why:best.hit.reason+' ('+best.key+')',close:false,alts:hits.slice(1,3).map(x=>({id:x.hit.folderId,name:x.hit.folderName,path:x.hit.folderName}))};
 };
 const rqCard18=rqCard;
-rqCard=function(c,key,rest){const learned=fpPredict(FOLDERS_NOW(),c.subject,c.from);if(!c.folder?.id){c.folder=learned?.folder||{};c.folderWhy=learned?.why||'';}c.alts=c.alts?.length?c.alts:learned?.alts||[];return rqCard18(c,key,rest);};
+rqCard=function(c,key,rest){if(String(c.draftedBy||'').startsWith('pc-codex/'))return rqCard18(c,key,rest);const learned=fpPredict(FOLDERS_NOW(),c.subject,c.from);if(!c.folder?.id){c.folder=learned?.folder||{};c.folderWhy=learned?.why||'';}c.alts=c.alts?.length?c.alts:learned?.alts||[];return rqCard18(c,key,rest);};
 
 // A distinct waiting list; others' actions never become Tom's work rows.
 const otherAction18=t=>/^(?:Jack|Josh|Lucas|Tim|Liz|Crew|Paul|Dillon|Brian|Kaydin|Quentin|Roland)\b\s+(?:to\b|needs? to\b|will\b|must\b)/i.test(t||'');

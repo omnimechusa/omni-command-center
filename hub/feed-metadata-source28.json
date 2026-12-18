@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "scope": "actual installed source plus recorded actual task triggers; no successful-run or deployment claim",
+  "resolvedRows": [
+    {
+      "id": "source-boards-cc-mailstats",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/mailstats.json",
+      "writer": "mailstats26.run writes mailstats; also callable from classifier",
+      "cadence": {
+        "kind": "actual-source-conditional-loop",
+        "intervalSeconds": 1800,
+        "taskPollSeconds": 300,
+        "conditions": "reportsAt elapsed >=1800 or force; only successful loop advances reportsAt; eligible poll is not guaranteed publication",
+        "evidence": [
+          {
+            "source": "installed/command-center24/mailstats26.py",
+            "sha256": "33fcd105fb322bf8e485a8640dfd6ab07f0c2754b0cf4594ea235a4fc5e38858",
+            "lines": [
+              13,
+              25,
+              26
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
+          },
+          {
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              198,
+              201
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Outer reports loop eligible every 1800s, polled by Omni Parking Ingest PT5M; classifier may also refresh on weekday quarter-hour runs",
+      "disposition": null,
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-boards-operations-drive-requests27",
+      "path": "Open Construction Projects/Claude outputs/boards/operations/drive-requests27.json",
+      "writer": "team_requests27.run writes drive-request receipt",
+      "cadence": {
+        "kind": "actual-source-conditional-loop",
+        "intervalSeconds": 1800,
+        "taskPollSeconds": 300,
+        "conditions": "reportsAt elapsed >=1800 or force; only successful loop advances reportsAt; eligible poll is not guaranteed publication",
+        "evidence": [
+          {
+            "source": "installed/command-center24/team_requests27.py",
+            "sha256": "4911ce63b635c54b594ec8ab595b3161a98aa8b7c65dd7e0670e132aba53352d",
+            "lines": [
+              20,
+              90
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              239,
+              240,
+              246,
+              247,
+              270,
+              273
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Outer reports loop eligible every 1800s, polled by Omni Parking Ingest PT5M; force allowed",
+      "disposition": null,
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-boards-proposal-intake-mail26",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/intake-mail26.json",
+      "writer": "email_classifier26.main writes intake-mail26",
+      "cadence": {
+        "kind": "actual-source-slot-gate",
+        "intervalSeconds": 900,
+        "taskPollSeconds": 300,
+        "weekdays": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "localWindow": "06:00 through 19:00 inclusive",
+        "timezone": "America/Los_Angeles",
+        "conditions": "new quarter-hour slot; force bypass exists; writes depend on successful execution",
+        "evidence": [
+          {
+            "source": "installed/command-center24/email_classifier26.py",
+            "sha256": "d836a2ea23bbf05ed840d8c0aa81b1691324b84414f60e2583e2776662642c96",
+            "lines": [
+              118,
+              119,
+              120,
+              121,
+              184,
+              187
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              331,
+              332,
+              333,
+              334,
+              335,
+              336
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Weekday quarter-hour slots 06:00?19:00 PT, evaluated by PT5M Parking Ingest; force allowed",
+      "disposition": null,
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-boards-finance-department-margins",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/department-margins.json",
+      "writer": "qbolive.main writes result.departmentMargins using write_snapshot",
+      "cadence": {
+        "kind": "actual-registered-task-triggers",
+        "intervalSeconds": null,
+        "weekdayRepetition": "PT30M",
+        "weekdayDuration": "PT13H30M",
+        "weekdayStartLocal": "06:00",
+        "weekendStartLocal": "06:00",
+        "weekendRepetition": null,
+        "task": "Omni QBO live",
+        "evidence": [
+          {
+            "source": "installed/qbolive/qbolive.py",
+            "sha256": "75ebba82d9bd22c395323ccbbe73ac885c3f8bc5b297f9906c0f78e748475177",
+            "lines": [
+              26,
+              412,
+              450,
+              451
+            ]
+          },
+          {
+            "source": "private:tasks-actual.private.json",
+            "sourceSHA256": "59278f2e2a8c9cb7e7b6a87066d352327e5a91ff57e247744c0ef6065ed909ab",
+            "task": "Omni QBO live",
+            "triggerSHA256": "1cfe8f96fa74f3f840d784afb56c01394b9e1650b4d7d17dd16bb03cf104929c"
+          }
+        ]
+      },
+      "cadenceLabel": "Actual task: weekdays 06:00 local, PT30M for PT13H30M; weekends 06:00 once",
+      "disposition": null,
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-assistant-notes-new27",
+      "path": "Open Construction Projects/Claude outputs/assistant/notes-new27.json",
+      "writer": "No standalone current cloud writer: notes27.run returns records to idea_sources27 staging; path is sourceLink metadata",
+      "cadence": {
+        "kind": "historical-source-link-only",
+        "intervalSeconds": null,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/notes27.py",
+            "sha256": "8606b0f20e11498e26019a4a43fa407cb9652465505aec070bb5dc193671a23d",
+            "lines": [
+              77,
+              97
+            ]
+          },
+          {
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              44,
+              45,
+              46
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Not an active periodic feed; source-link label retained; notes collection follows idea-source collector eligibility",
+      "disposition": "historical-declared-input/source-link; original row and prior source validation retained",
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-assistant-texts-all27",
+      "path": "Open Construction Projects/Claude outputs/assistant/texts-all27.json",
+      "writer": "idea_sources27 writes mapped LOCAL iPhone text archive, not the synced logical alias",
+      "cadence": {
+        "kind": "moved-local-input",
+        "intervalSeconds": null,
+        "localCollectorEligibilitySeconds": 14400,
+        "continuationEligibilitySeconds": 300,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/idea_sources27.py",
+            "sha256": "2d3b63b14b5a56e3e5b614ea6168e7ed438ba91e80d176913d5df42e8b80ca18",
+            "lines": [
+              12,
+              13,
+              53
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              9,
+              10,
+              11,
+              39,
+              42,
+              45,
+              46
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              252,
+              254,
+              344,
+              347
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Cloud alias retired as writer target; local collector eligible every 14400s or pending continuation, additionally gated by outer loop; continuation retry >=300s",
+      "disposition": "moved-local; cloud migration-read fallback retained, no new cloud writer required",
+      "successfulProductionRunClaim": false
+    },
+    {
+      "id": "source-boards-cc-chat-history27-index",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-history27/index.json",
+      "writer": "full_history27 writes index under local_sources27.chat_folder, not synced alias",
+      "cadence": {
+        "kind": "moved-local-input",
+        "intervalSeconds": null,
+        "localCollectorEligibilitySeconds": 14400,
+        "taskPollSeconds": 300,
+        "currentCloudPublication": false,
+        "evidence": [
+          {
+            "source": "installed/command-center24/full_history27.py",
+            "sha256": "38bb15c8826404c7cbf5331bc39fa4835add831eda8758c7c0daedc947cc5d30",
+            "lines": [
+              7,
+              8,
+              22,
+              64
+            ]
+          },
+          {
+            "source": "installed/command-center24/local_sources27.py",
+            "sha256": "f8587f189eef95cbdc860f5ae9fa9dc2040aa2bb5b48e65199752ca93526ab3c",
+            "lines": [
+              39,
+              42,
+              43,
+              65
+            ]
+          },
+          {
+            "source": "installed/command-center24/pc24.py",
+            "sha256": "2f515994337d1949b347aaf2808c09527e4a530ad8c73d2e2054136302fe89e0",
+            "lines": [
+              356,
+              358,
+              359
+            ]
+          }
+        ]
+      },
+      "cadenceLabel": "Cloud alias retired as writer target; local full-history collector eligible every 14400s or force, polled by PT5M task",
+      "disposition": "moved-local; cloud migration-read fallback retained, current reader references not removed",
+      "successfulProductionRunClaim": false
+    }
+  ],
+  "remainingRows": 42,
+  "remainingPendingFlags": {
+    "writer verification": 13,
+    "cadence": 36
+  },
+  "original739ExpressionsRetained": true,
+  "payloadContractsChanged": false
+}

@@ -1,0 +1,26 @@
+--- a/runtime21.py
++++ b/runtime21.py
+@@ -12,8 +12,22 @@
+ 
+ class AuthExpired(Exception):pass
+ def stamp():return datetime.now(timezone.utc).isoformat()
+-def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
++def _journal_store28(path):
++ # Exact two logical identities only; ordinary PC reads/writes stay untouched.
++ normalize=lambda p:os.path.normcase(os.path.abspath(os.fspath(p)))
++ if normalize(path) not in (normalize(OUTPUT/'gate/shift-journal.json'),normalize(AGENT/'runner/_test/cloud-journal28/shift-journal.json')):return None
++ import importlib
++ directory=str(AGENT/'runner/src')
++ if directory not in sys.path:sys.path.insert(0,directory)
++ return importlib.import_module('graph_journal28')
++
++def read(path):
++ journal=_journal_store28(path)
++ if journal:return journal.read_authoritative(path)
++ return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+ def atomic(path,value):
++ journal=_journal_store28(path)
++ if journal:return journal.commit_read_delta(path,value)
+  path=Path(path);content=(json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode()
+  if path.exists() and path.read_bytes()==content:return False
+  path.parent.mkdir(parents=True,exist_ok=True)

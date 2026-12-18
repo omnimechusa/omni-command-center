@@ -1,0 +1,5 @@
+{
+  "type": "string",
+  "minLength": 30,
+  "pattern": "^[\\s\\S]*<html\\b[\\s\\S]*<body\\b[\\s\\S]*<table\\b[\\s\\S]*</table>[\\s\\S]*</body>[\\s\\S]*</html>\\s*$"
+}

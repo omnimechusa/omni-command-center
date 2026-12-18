@@ -1,0 +1,66 @@
+--- C:\AI\round28\runner\src\fk_pipeline.py
++++ C:\AI\round28\runner\src\fk_pipeline.py
+@@ -14,6 +14,7 @@
+ from zoneinfo import ZoneInfo
+ from policy import Blocked,inside,graph_get_allowed
+ from sources import bounded_bytes,existing_pc_get
++from local_source_bridge27 import source_read_path
+ from storage import atomic,digest,encoded
+ 
+ PT=ZoneInfo('America/Los_Angeles')
+@@ -167,7 +168,7 @@
+         projects=data.get('projects',[]);when=stamp(data.get('checkedAt'))
+         if data.get('listingComplete') is not True:flags.append('complete_project_listing_missing')
+     else:
+-        index=json.loads(bounded_bytes(inputs.co/'boards/cc/chat-history27/index.json').decode('utf-8-sig'))
++        index=json.loads(bounded_bytes(source_read_path(inputs.co,'boards/cc/chat-history27/index.json')).decode('utf-8-sig'))
+         state=index.get('states',{}).get('tcm@omnimechusa.com',{});when=stamp(state.get('checkedAt'));grouped={}
+         # Verified installed full_history27.py sets this only after GET /projects
+         # and every project's /docs loop succeeds. Reuse that existing producer
+@@ -182,7 +183,7 @@
+                 {'name':row.get('title',''),'contentPath':row['path'],'cacheRecord':True,'id':key})
+         projects=list(grouped.values());raw=encoded(index)
+     inputs.receipts['project-export-manifest']={'sha256':digest(raw),'bytes':len(raw),'origin':'trusted-PC-staged-export',
+-        'sourcePath':str(manifest if manifest.is_file() else inputs.co/'boards/cc/chat-history27/index.json')}
++        'sourcePath':str(manifest if manifest.is_file() else source_read_path(inputs.co,'boards/cc/chat-history27/index.json'))}
+     if not when or when<cutoff or not timedelta(0)<=now-when<=timedelta(hours=10):flags.append('project_export_stale_since_last_run')
+     for project in projects:
+         ident=project.get('id');name=project.get('name','');decision=registry.get(ident)
+@@ -196,7 +197,7 @@
+             if PRIVATE_DOC.search(filename):counts[ident]['excluded']+=1;continue
+             try:
+                 if doc.get('contentPath'):
+-                    raw=bounded_bytes(inside(inputs.co,doc['contentPath']))
++                    raw=bounded_bytes(source_read_path(inputs.co,doc['contentPath']))
+                     if doc.get('cacheRecord'):
+                         value=json.loads(raw.decode('utf-8-sig'))['raw'];content=value['content'];version=value.get('updated_at') or value.get('created_at')
+                     else:content=raw.decode('utf-8-sig');version=doc.get('updatedAt')
+@@ -205,7 +206,7 @@
+                 if doc.get('sha256') and digest(raw)!=doc['sha256']:raise ValueError()
+                 counts[ident]['read']+=1;key=doc.get('id') or digest((str(ident)+'|'+filename).encode())
+                 inputs.receipts['project:'+key]={'sha256':digest(raw),'bytes':len(raw),'extractedTextSha256':digest(content.encode()),'origin':'complete-staged-project-body',
+-                    'sourcePath':str(inside(inputs.co,doc['contentPath'])) if doc.get('contentPath') else None}
++                    'sourcePath':str(source_read_path(inputs.co,doc['contentPath'])) if doc.get('contentPath') else None}
+                 if name=='Field Knowledge Sharing':
+                     fielddocs.append({'name':filename,'content':content,'updatedAt':version});continue
+                 prior=readstate.get(ident,{}).get(filename);h=digest(content.encode())
+@@ -457,7 +458,8 @@
+     # Earlier R28 receipts hash the complete normal project-cache wrapper.
+     # Recover its text fingerprint only under that exact safe cache namespace,
+     # after the whole wrapper still matches the recorded original full hash.
+-    project_cache=Path.home()/'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs/boards/cc/chat-history27'
++    project_co=Path.home()/'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs'
++    project_cache=source_read_path(project_co,'boards/cc/chat-history27')
+     for source in sources:
+         entry=hashes.get(source['id'],{});path=Path(entry.get('sourcePath') or '.')
+         if source['id'] not in valid_sources and re.fullmatch(r'mail:[0-9a-f]{64}',source['id']):
+@@ -468,7 +470,8 @@
+                     if isinstance(text,str) and digest(text.encode())==digest(source['text'].encode()):valid_sources.add(source['id'])
+             except (OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired):pass
+         if source['id'] in valid_sources or not source['id'].startswith('project:'):continue
+-        if path.parent.resolve()!=project_cache.resolve() or not re.fullmatch(r'doc-[0-9a-f]{64}\.json',path.name):continue
++        if path.parent.resolve() not in {project_cache.resolve(),(project_co/'boards/cc/chat-history27').resolve()} or not re.fullmatch(r'doc-[0-9a-f]{64}\.json',path.name):continue
++        path=source_read_path(project_co,'boards/cc/chat-history27/'+path.name)
+         try:
+             raw=bounded_bytes(path)
+             if digest(raw)!=entry.get('sha256'):continue

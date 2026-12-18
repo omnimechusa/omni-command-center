@@ -1,0 +1,24 @@
+--- C:\OmniAgent\command-center24\idea_sources27.py
++++ C:\OmniAgent\command-center24\idea_sources27.py
+@@ -9,6 +9,10 @@
+ try:from raw_state27 import load as load_raw_state,retrieval,publish,source_link,raw_folder,resolve_raw
+ except ModuleNotFoundError:from pc27.raw_state27 import load as load_raw_state,retrieval,publish,source_link,raw_folder,resolve_raw
+ 
++try:from local_sources27 import read_path as local_source_read,write_path as local_source_write,archive_writer
++except ModuleNotFoundError:from pc27.local_sources27 import read_path as local_source_read,write_path as local_source_write,archive_writer
++
++@archive_writer
+ def run(root,graph=None,backup_root=None):
+     root=Path(root);folder=raw_folder(root);index={};states={};existing=load_raw_state(root)
+     def stage(source,rows):
+@@ -46,8 +50,8 @@
+     prior_texts=existing.get('sources',{}).get('Full iPhone texts',{})
+     if existing.get('schemaVersion')==2 and prior_texts.get('complete') and current_backup and prior_texts.get('backupAsOf')==current_backup:states['Full iPhone texts']={**prior_texts,'unchangedBackup':True}
+     else:
+-        texts=sms(backup);write(root/'assistant/texts-all27.json',texts);stage('Full iPhone texts',texts['messages']);states['Full iPhone texts'].update(complete=texts['complete'],backupAsOf=texts.get('backupAsOf'),reason=texts.get('reason'))
+-    history=read(root/'boards/cc/chat-history27/index.json',{})
++        texts=sms(backup);write(local_source_write(root,'assistant/texts-all27.json'),texts);stage('Full iPhone texts',texts['messages']);states['Full iPhone texts'].update(complete=texts['complete'],backupAsOf=texts.get('backupAsOf'),reason=texts.get('reason'))
++    history=read(local_source_read(root,'boards/cc/chat-history27/index.json'),{})
+     stage('Full chat history',list(history.get('chats',{}).values()));states['Full chat history']['complete']=history.get('complete',False);states['Full chat history']['seats']=history.get('states',{})
+     stage('Shared project documents',[{'id':key,**row} for key,row in history.get('documents',{}).items()]);states['Shared project documents']['complete']=bool(history.get('states')) and all(s.get('projectDocsComplete') for s in history.get('states',{}).values())
+     def snapshot_tasks(reason):

@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "string"
+        },
+        "remainingCount": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "examinedIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "indexUpdatedAt": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "remainingIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceCoverage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "staged": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "examined": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "scopeEligible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "scopePendingEligible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "excludedByScope": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contextOnly": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sourceStatus": {
+            "type": "object",
+            "properties": {
+              "complete": {
+                "type": "boolean"
+              },
+              "staged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fullPassInProgress": {
+                "type": "boolean"
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "complete"
+            ],
+            "properties": {
+              "complete": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "required": [
+              "staged",
+              "examined",
+              "sourceStatus"
+            ],
+            "properties": {
+              "staged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "examined": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sourceStatus": {
+                "type": "object",
+                "properties": {
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "staged": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "errors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "fullPassInProgress": {
+                    "type": "boolean"
+                  },
+                  "nextCursor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "why": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "blockers"
+  ]
+}

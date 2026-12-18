@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "h": {
+        "type": "string"
+      },
+      "a": {
+        "type": "string"
+      },
+      "at": {
+        "type": "string"
+      }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "h"
+        ],
+        "properties": {
+          "h": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "required": [
+          "a"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          }
+        }
+      }
+    ],
+    "additionalProperties": true
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "status": "PASS",
+  "package": "omni-mechanical-1.12.0.plugin",
+  "version": "1.12.0",
+  "bytes": 312922,
+  "sha256": "9141ff423716e3a6a78621e98773766080d93a290f012cfa98c0fe28429df7c6",
+  "baseline": {
+    "archive": "omni-mechanical.plugin",
+    "manifestVersion": "1.12.0",
+    "skillCount": 71,
+    "sha256": "8311cd2b8ece4c96247f19ced527bac24b1136da6af0ae65cf8e57397e031f9e",
+    "provenance": "Existing Downloads archive, not created by this agent. No 1.11 found. Main authorized newest 71-skill baseline; no files/names removed."
+  },
+  "skillCount": 72,
+  "frontmatterParsed": 72,
+  "hardLanesPresent": 72,
+  "menuSafetySkills": 3,
+  "rolloverFirstToolOverride": true,
+  "sharedFiveLineBlock": {
+    "existingSkills": 71,
+    "readme": true
+  },
+  "sourceFilesPreserved": 77,
+  "sourceResourcesUnchanged": true,
+  "existingDescriptionsChanged": [
+    "omni-chat-ops"
+  ],
+  "changedSkills": [
+    "buildops-department-reclass",
+    "buildops-live-data",
+    "buildops-warranty-callback-matcher",
+    "construction-weekly-wrapup",
+    "daikin-city-library",
+    "email-to-buildops",
+    "handoff-brief",
+    "heavy-docs",
+    "installer-kpi-report",
+    "omni-bid-board-builder",
+    "omni-bid-board-cards",
+    "omni-bid-board-refresh",
+    "omni-bid-chat",
+    "omni-bid-closeout",
+    "omni-bid-price-check",
+    "omni-board-tools",
+    "omni-buildops-closeout-activities",
+    "omni-buildops-crm-writes",
+    "omni-buildops-file-upload",
+    "omni-buildops-po-pull",
+    "omni-buildops-setup",
+    "omni-chat-ops",
+    "omni-chat-relay",
+    "omni-chat-rollover",
+    "omni-chief-of-staff",
+    "omni-close-lost-bid",
+    "omni-closeout-package",
+    "omni-closeout-weekly",
+    "omni-common-db",
+    "omni-department-scorecard",
+    "omni-dispatch",
+    "omni-emailed-proposal-filing",
+    "omni-handoff-ledger",
+    "omni-heatwise-load-calc",
+    "omni-hpwh-design",
+    "omni-hpwh-sizing",
+    "omni-incentive-recheck",
+    "omni-installer-manual",
+    "omni-iphone-texts",
+    "omni-job-board",
+    "omni-outlook-job-folder-after-send",
+    "omni-pandadoc-images",
+    "omni-pandadoc-setup",
+    "omni-pandadoc-writer",
+    "omni-payment-cost-mix",
+    "omni-pc-folders",
+    "omni-pin-active-chats",
+    "omni-plan-takeoff-and-quotes",
+    "omni-price-sheets",
+    "omni-pricer-refresh",
+    "omni-proposal-engine-chat-hygiene",
+    "omni-proposal-engine-lanes",
+    "omni-recycle",
+    "omni-seat-browser",
+    "omni-sharepoint-file-drop",
+    "omni-site-check",
+    "omni-skill-and-plugin-changes",
+    "omni-split-work",
+    "omni-submittal-package",
+    "omni-system-picker",
+    "omni-tax-rate-email",
+    "omni-todo-actions",
+    "omni-todo-done-check",
+    "omni-vendor-price-search",
+    "permit-weekly-check",
+    "qbo-change-log",
+    "quarterly-kpi-bonus-eligibility",
+    "run-uniform-report",
+    "sleeper-lineup",
+    "tom-live-voice",
+    "upcodes-code-check",
+    "vendor-login-handling"
+  ],
+  "examplesValidatedAgainst": "Round30 authoritative schema.json $defs.job",
+  "schemaSha256": "8431d28382b217d32fb7edfec6f3f79f30b200aead5c50edcad059a3aba69d96",
+  "negativeExamplesRejected": [
+    "brief-string",
+    "extra-field",
+    "missing-lane",
+    "invalid-lane",
+    "return-lines-11",
+    "invalid-time"
+  ],
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "bytes": 329,
+      "sha256": "e4412233e60c9ae66b2ed6d3ad60d15e2ae607981e9ff79d0bc753d345ede663"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12932,
+      "sha256": "69075821f02080aaee0adcc81bb45d965d9c0374561d274174a4db6e419c8087"
+    },
+    {
+      "path": "skills/buildops-department-reclass/SKILL.md",
+      "bytes": 5464,
+      "sha256": "00c56b2df24ecfde3d3b594e9b7118c56b9ded4e0849db5d553fc64743855c15"
+    },
+    {
+      "path": "skills/buildops-live-data/SKILL.md",
+      "bytes": 10064,
+      "sha256": "711ba06c7f617b93b7c1a06b2b716a1ac64d606f5bd42762bb002d0382581360"
+    },
+    {
+      "path": "skills/buildops-warranty-callback-matcher/SKILL.md",
+      "bytes": 14323,
+      "sha256": "268b4062a74c8becb644100b93a7b650f6316cf68f03fe2434cb1b61ddcc3d46"
+    },
+    {
+      "path": "skills/construction-weekly-wrapup/SKILL.md",
+      "bytes": 9851,
+      "sha256": "947464a741faaf621067d9b627dc168afad95941208ea65d8b364b235fbf4dbf"
+    },
+    {
+      "path": "skills/daikin-city-library/SKILL.md",
+      "bytes": 3229,
+      "sha256": "6832011833814d8335a30c526c1d137135d941e389bee8de6c704fb0e1c3c5b0"
+    },
+    {
+      "path": "skills/email-to-buildops/SKILL.md",
+      "bytes": 6553,
+      "sha256": "d30f5936dbbe4d2d3ba3cb5df32e260493af3e06af94eb3319611b1eed3791ab"
+    },
+    {
+      "path": "skills/handoff-brief/SKILL.md",
+      "bytes": 4891,
+      "sha256": "9dcd2ea062c770088d7a03f93eb734fc78ca8ed1c951df7be364d7d679ef744c"
+    },
+    {
+      "path": "skills/heavy-docs/SKILL.md",
+      "bytes": 8868,
+      "sha256": "9320784af6691ad37ceb5a056aa633f19e713693b2f4cdbedf650a6b33d31d18"
+    },
+    {
+      "path": "skills/installer-kpi-report/SKILL.md",
+      "bytes": 5963,
+      "sha256": "42705e71bd5f8bbcfe1c7be0ced5f706305097c4b53ce722d67839d4321f37aa"
+    },
+    {
+      "path": "skills/omni-bid-board-builder/SKILL.md",
+      "bytes": 20823,
+      "sha256": "5f6b582063c03c474fe00a3e879a8c6850cc9186a8dd0af4c1afc31eb2e3bc8c"
+    },
+    {
+      "path": "skills/omni-bid-board-cards/SKILL.md",
+      "bytes": 12776,
+      "sha256": "f4e33c09f223d20b84b8a9ae9bcc99f7f77d37ae838ae36c2640ac12cb1e0692"
+    },
+    {
+      "path": "skills/omni-bid-board-refresh/SKILL.md",
+      "bytes": 22459,
+      "sha256": "a4587ac157be93ced6233746e0ace9b95c254905935d8de8b1795c37a2b02531"
+    },
+    {
+      "path": "skills/omni-bid-chat/SKILL.md",
+      "bytes": 10111,
+      "sha256": "292381b82d6ff8c214f4ac3c1a96ba41a6ab04f1703520e6a5afb89245e21fe7"
+    },
+    {
+      "path": "skills/omni-bid-closeout/SKILL.md",
+      "bytes": 9490,
+      "sha256": "197e141e33c6c517432394c0bf11f0355955c6ebfdcffd6804b46f807d6b3bd5"
+    },
+    {
+      "path": "skills/omni-bid-price-check/SKILL.md",
+      "bytes": 4701,
+      "sha256": "684101a44d53d71049bb07d20faea7ec500ff24c19f79c4c304e006cbf8a79bd"
+    },
+    {
+      "path": "skills/omni-board-tools/SKILL.md",
+      "bytes": 3718,
+      "sha256": "2cfc7519693a362c943b6ae7d4519b35afb6820d611772c2199b5a75c879b9b9"
+    },
+    {
+      "path": "skills/omni-buildops-closeout-activities/SKILL.md",
+      "bytes": 5459,
+      "sha256": "ae7f47fc175a4c4e0925c41603d4e414c1a605087d091d241b55f321487ea4cf"
+    },
+    {
+      "path": "skills/omni-buildops-crm-writes/SKILL.md",
+      "bytes": 9709,
+      "sha256": "66d4c08733a9f39e9d2f7830027abf1cbcf7a49175097c933792fa9c87b8cbe2"
+    },
+    {
+      "path": "skills/omni-buildops-file-upload/SKILL.md",
+      "bytes": 7873,
+      "sha256": "844a5fcd526d4cd3e441fa21e901437d01fac7f70a813846268b82fe033a07bf"
+    },
+    {
+      "path": "skills/omni-buildops-po-pull/SKILL.md",
+      "bytes": 14449,
+      "sha256": "9ccb4e2ee86797240d0d0076d31b6c1947b0506a4847cee1820a5acb17fbb145"
+    },
+    {
+      "path": "skills/omni-buildops-setup/SKILL.md",
+      "bytes": 40396,
+      "sha256": "515ffef68c42943f79d3b4a13da29522f28a63071b844fc64ecc8dd401207bbc"
+    },
+    {
+      "path": "skills/omni-chat-ops/SKILL.md",
+      "bytes": 6023,
+      "sha256": "58c634edbf6953b75f673c52d572094a94ecd93477334be19c8a5ccad754e743"
+    },
+    {
+      "path": "skills/omni-chat-relay/SKILL.md",
+      "bytes": 3878,
+      "sha256": "29f2b7d6118cec962d602b21a17ce1ed9608d45f95b427c68fa7c33fa0c854a0"
+    },
+    {
+      "path": "skills/omni-chat-rollover/SKILL.md",
+      "bytes": 5542,
+      "sha256": "a499b2bf655057a862f097a51d6040b63127f23b43af669d462307b206c296ec"
+    },
+    {
+      "path": "skills/omni-chief-of-staff/SKILL.md",
+      "bytes": 11961,
+      "sha256": "ade2ed8c2bbfb0f27f1636d2428fd2b6d2331cfacc46364a98c0cfe060a9dd34"
+    },
+    {
+      "path": "skills/omni-close-lost-bid/SKILL.md",
+      "bytes": 6860,
+      "sha256": "bbb3fd08938c9976db9e3105a4c8313873e394c085bb427e16bb031bf08be266"
+    },
+    {
+      "path": "skills/omni-closeout-package/SKILL.md",
+      "bytes": 6586,
+      "sha256": "63e9329aae4aadd126d28c70a3619863c9bcb357a085c6a90820593a3f59df49"
+    },
+    {
+      "path": "skills/omni-closeout-weekly/SKILL.md",
+      "bytes": 8822,
+      "sha256": "98657350d5359bdf5609ab4eadb8c64f249f1a929ccf51566d3734e11433e343"
+    },
+    {
+      "path": "skills/omni-common-db/SKILL.md",
+      "bytes": 6645,
+      "sha256": "cd548c794a9a4b95813dbab7f478b18b9dc1056e4f7e36b5c8b1d7089720f9c9"
+    },
+    {
+      "path": "skills/omni-department-scorecard/SKILL.md",
+      "bytes": 5118,
+      "sha256": "49704a77bf8ec679334aee05625a6d37105771a5fc1986ccb2c78ecd0a82a8bf"
+    },
+    {
+      "path": "skills/omni-dispatch/SKILL.md",
+      "bytes": 5760,
+      "sha256": "086fc4f10c1cc324ef340d6a95c59506e5a436b0a1f42287d4d009e0c19fc2ac"
+    },
+    {
+      "path": "skills/omni-emailed-proposal-filing/SKILL.md",
+      "bytes": 6200,
+      "sha256": "144afd6657990d346ba7780cce05fad32323b088a034da6aac08b994fa25f59e"
+    },
+    {
+      "path": "skills/omni-handoff-ledger/SKILL.md",
+      "bytes": 9949,
+      "sha256": "8155920c962d1034f0afa74937bc77863703efdda845a4a9f71d7166c636b3b4"
+    },
+    {
+      "path": "skills/omni-heatwise-load-calc/SKILL.md",
+      "bytes": 5579,
+      "sha256": "fd45447a94dd7f66e608a3f4769c9a0acdd5da705ffd000501834672a20b8f44"
+    },
+    {
+      "path": "skills/omni-hpwh-design/SKILL.md",
+      "bytes": 4940,
+      "sha256": "1dc8fe23f66e22220bd0978ade2ef34b297ca024f485dd9c191852b3a6146be9"
+    },
+    {
+      "path": "skills/omni-hpwh-sizing/SKILL.md",
+      "bytes": 4658,
+      "sha256": "82cb7892be12554dadb5b4b27b5bd6315af1b00b520f9e625c89aa90b2055d4b"
+    },
+    {
+      "path": "skills/omni-incentive-recheck/SKILL.md",
+      "bytes": 3498,
+      "sha256": "6a9c1cb0bd09919c624d809f936196eaaade61385c46065d822e5585e72b87a1"
+    },
+    {
+      "path": "skills/omni-installer-manual/SKILL.md",
+      "bytes": 14540,
+      "sha256": "e495cb7448fd75bb9afc3b323f870bab729338d84f536b6393a5d65e36647612"
+    },
+    {
+      "path": "skills/omni-installer-manual/references/MANUAL-STANDARD.md",
+      "bytes": 9172,
+      "sha256": "18101ce437d3504b35b4eca3ba99056a1a1e89ac5f04e0a52019f258b16c37b4"
+    },
+    {
+      "path": "skills/omni-installer-manual/references/omni_forms.py",
+      "bytes": 13579,
+      "sha256": "15243e5bfc73fe65790fd925eaca7b8e5d6a2e0ea4de1539cbfb7fd00d6744bb"
+    },
+    {
+      "path": "skills/omni-installer-manual/references/omni_manual_kit.py",
+      "bytes": 31274,
+      "sha256": "6c4c8d565758149cbc94e63d7ddd7bda309f2ada068016043eb8cf4f28bdd27d"
+    },
+    {
+      "path": "skills/omni-installer-manual/references/omni_terms.py",
+      "bytes": 16109,
+      "sha256": "a320b057f92e3d46f24e16673f5b02404b124b06173e5a6ed5dd7359f501554e"
+    },
+    {
+      "path": "skills/omni-iphone-texts/SKILL.md",
+      "bytes": 6012,
+      "sha256": "0bd71f670235e356c097aa401720c88917f10c74f101c83d4b42534c1d307a03"
+    },
+    {
+      "path": "skills/omni-job-board/SKILL.md",
+      "bytes": 3645,
+      "sha256": "021aca28288f20ba22a6f0f145456e6b12edd30acd54415924876e9c61436713"
+    },
+    {
+      "path": "skills/omni-outlook-job-folder-after-send/SKILL.md",
+      "bytes": 3328,
+      "sha256": "fa4ff4eac89f18f41dbfbe417bdf560ab8a775a07a513a1584891996c5777f07"
+    },
+    {
+      "path": "skills/omni-pandadoc-images/SKILL.md",
+      "bytes": 6281,
+      "sha256": "ae101492ad3a30088f8ab3eb83a7d695cc429f18ca19fcf3c44514b3e44fb731"
+    },
+    {
+      "path": "skills/omni-pandadoc-setup/SKILL.md",
+      "bytes": 4516,
+      "sha256": "5b954225e2e87f19a6e675a6a70a7e1470297d9f195d00a056fd66a082088d52"
+    },
+    {
+      "path": "skills/omni-pandadoc-writer/SKILL.md",
+      "bytes": 7222,
+      "sha256": "f9930f34c157c1974377731928d7c5d6d7a34bc8fb903ee24bb250e56fff23c4"
+    },
+    {
+      "path": "skills/omni-payment-cost-mix/SKILL.md",
+      "bytes": 7435,
+      "sha256": "056f53acf668ab3a87ca26be6d78626556b045806556594b04881153ddac71d1"
+    },
+    {
+      "path": "skills/omni-pc-folders/SKILL.md",
+      "bytes": 4767,
+      "sha256": "b677e55fa5dee4210687d2b38339b2bf4dde41a94254c9ea9f377874e431a011"
+    },
+    {
+      "path": "skills/omni-pin-active-chats/SKILL.md",
+      "bytes": 6691,
+      "sha256": "883f33f6070891ffd97b419339e4f497933c9a9f1cf38a28a0ff90a1ae5ca3d9"
+    },
+    {
+      "path": "skills/omni-plan-takeoff-and-quotes/SKILL.md",
+      "bytes": 4488,
+      "sha256": "b158d15883a0ef17a33374f8f5132f93a8a4d0f60244686aaaa9a814d465176f"
+    },
+    {
+      "path": "skills/omni-price-sheets/SKILL.md",
+      "bytes": 4410,
+      "sha256": "0bce42c42da90c78db6bd95a4021a2cfd8cab18fbce2a5d09dd1dd7ba8d01dc4"
+    },
+    {
+      "path": "skills/omni-pricer-refresh/SKILL.md",
+      "bytes": 11266,
+      "sha256": "8e76175a0b6c3f2722ddede949bb9af7f388295853fa8762155d48e3e3a50d91"
+    },
+    {
+      "path": "skills/omni-proposal-engine-chat-hygiene/SKILL.md",
+      "bytes": 8372,
+      "sha256": "9d0c80e837721e9bd7a5287632137b07e1c67b69f8efd384346a932b4729acbd"
+    },
+    {
+      "path": "skills/omni-proposal-engine-lanes/SKILL.md",
+      "bytes": 4992,
+      "sha256": "1fc1d2b750435b025b3b76c0f06059dbbc8ef42f9d311a191f307a537f58f302"
+    },
+    {
+      "path": "skills/omni-recycle/SKILL.md",
+      "bytes": 6603,
+      "sha256": "335d6f13f8d90076fd012737e6c1c436c536a80c5971c57124eb81b77fc98829"
+    },
+    {
+      "path": "skills/omni-seat-browser/SKILL.md",
+      "bytes": 11566,
+      "sha256": "a562ddac77c88681750bdd554fa11bd4e7ee0297456b244bbc76d53915223861"
+    },
+    {
+      "path": "skills/omni-sharepoint-file-drop/SKILL.md",
+      "bytes": 4381,
+      "sha256": "5ba420faebc09bd86914ec8cec637623f9473beebb1772109c80d9fdf637c742"
+    },
+    {
+      "path": "skills/omni-site-check/SKILL.md",
+      "bytes": 11757,
+      "sha256": "8fa0d883c1d53d7d7ab0506632c6572e3213615a75066d343a26d21cbc8aab86"
+    },
+    {
+      "path": "skills/omni-skill-and-plugin-changes/SKILL.md",
+      "bytes": 7305,
+      "sha256": "a6812db8449c91cb0f27a243946dad6dedf033ed1498b2acbc858f7dcef385da"
+    },
+    {
+      "path": "skills/omni-split-work/SKILL.md",
+      "bytes": 6510,
+      "sha256": "026384da6bf60b3d9522b9f1500c13308b323d2470e0855b35eca300da7297ea"
+    },
+    {
+      "path": "skills/omni-submittal-package/SKILL.md",
+      "bytes": 7922,
+      "sha256": "d4293d7b8ad8db8e151986122c26fc7f116343c70c5eedc4f20713ac97fd997a"
+    },
+    {
+      "path": "skills/omni-system-picker/SKILL.md",
+      "bytes": 9532,
+      "sha256": "716740c118285bf42980081f9da4df7b8217ac440fe8725317f8371500b8a40f"
+    },
+    {
+      "path": "skills/omni-tax-rate-email/SKILL.md",
+      "bytes": 3408,
+      "sha256": "92f4df7b2923f3cb53fd0b82d536e353a88b429337ebcb6119210255c1cce031"
+    },
+    {
+      "path": "skills/omni-todo-actions/SKILL.md",
+      "bytes": 11627,
+      "sha256": "418cd03d9ae0a64d021eec938bfa4882a4775d7fd13a63652d98505f95b6dada"
+    },
+    {
+      "path": "skills/omni-todo-done-check/SKILL.md",
+      "bytes": 6511,
+      "sha256": "9fb3e07d2f2774b72572112b2884805b13427eea863ac05d8ba14b277df63714"
+    },
+    {
+      "path": "skills/omni-vendor-price-search/SKILL.md",
+      "bytes": 8639,
+      "sha256": "bda0d6e2c0838e213ce0492207d86854ae05f9c4adda296c00e25641a95d4c27"
+    },
+    {
+      "path": "skills/permit-weekly-check/SKILL.md",
+      "bytes": 3415,
+      "sha256": "c96e92839e8e0ffa7dda77313f6a5d179ad494563853c0c173861998eaa35bc7"
+    },
+    {
+      "path": "skills/qbo-change-log/SKILL.md",
+      "bytes": 5658,
+      "sha256": "39738db67eddf10fa2b72a31ec0dbe7380ce25b2c505fe4a2d32f386ccf8a305"
+    },
+    {
+      "path": "skills/quarterly-kpi-bonus-eligibility/SKILL.md",
+      "bytes": 3765,
+      "sha256": "902960b2e680f371073885a5a3860732bc8522bb6b53ccd58f4cdb75cbfd84b7"
+    },
+    {
+      "path": "skills/run-uniform-report/SKILL.md",
+      "bytes": 4205,
+      "sha256": "37da1058401a9076adf4a9ec4a5d8a536845d94332c76429c5f34472651dd985"
+    },
+    {
+      "path": "skills/sleeper-lineup/SKILL.md",
+      "bytes": 5142,
+      "sha256": "9c91e2ac9e503579127a5c89a2ba8e08c1d0459a08505fdf8424e43e6e9bf485"
+    },
+    {
+      "path": "skills/tom-live-voice/SKILL.md",
+      "bytes": 8952,
+      "sha256": "819e5606704a16bc24c7a58c496da4605979979ff722dd28aad4ae2360f02331"
+    },
+    {
+      "path": "skills/upcodes-code-check/SKILL.md",
+      "bytes": 4236,
+      "sha256": "880f4dd0fed973a42da70bbace3d426aa2981a64cdd80a30612007cf97dab2d5"
+    },
+    {
+      "path": "skills/vendor-login-handling/SKILL.md",
+      "bytes": 7799,
+      "sha256": "f416f1fe505843c1fa5520c6101945fabfdd7c4b31e85e1159ad06bbfb2790ec"
+    }
+  ],
+  "installed": false,
+  "uploadOwner": "main; no duplicate upload by authoring agent",
+  "publication": "Pending main independent verification and Graph upload/readback; package author did not upload.",
+  "validationArtifacts": {
+    "classification": "docs/plugin112-classification.md",
+    "localValidator": "validate_package112.py",
+    "localAuthor": "author_plugin112.py"
+  }
+}

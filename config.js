@@ -16,6 +16,20 @@ window.OMNI_CONFIG = {
     uniformOrders: "Open Construction Projects/Claude outputs/boards/marketing/uniform/orders.json"
   },
 
+  // Rollout remains off until the deployed Hub and owner checks are confirmed.
+  // Authenticated /v1/me profile.hub controls rollback; no public flag endpoint.
+  hub: {
+    mode: "off", deploymentVerified: false, teamChecksPassed: false, autoMigrate: true, autoFallback: true, legacyFallbackUrl: "./legacy61/index.html",
+    baseUrl: "https://omni-hub-f6df4a.azurewebsites.net", bootstrap: false,
+    scope: "api://f6df4acf-9197-40db-a065-b3fe92ac7bb8/access_as_user",
+    profiles: {"tcm@omnimechusa.com": "off", "engineering@omnimechusa.com": "off"},
+    // Optional page rollback overrides. Management uses the selected-site mirror
+    // when Hub is enabled; the existing PC sync retains the original list.
+    pages: {},
+    // Exact library-relative JSON paths only; server authorizes independently.
+    writePaths: {source: "authenticated /v1/me capabilities.fileWrites"}
+  },
+
   // Mail sources
   joyce: "Joyce.Aguilar@omnimechusa.com",
   sigma: "info@send.sigmacomputing.com",

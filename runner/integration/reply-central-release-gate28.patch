@@ -1,0 +1,46 @@
+--- a/tools/pc28/fallback_pc_slots28.py
++++ b/tools/pc28/fallback_pc_slots28.py
+@@ -62,10 +62,24 @@
+                 except (OSError,ValueError):pass
+                 eligible=all(proof.get(k) is True for k in ['substanceMatch','qualityAcceptance','realInputsReviewed']) and proof.get('job')==job['name'] and proof.get('model')==job['approvedModel'] and bool(proof.get('sourceHashes')) and set(task.get('times',[]))==set(job['times'])
+                 reason='certified_enabled' if eligible else 'PC_substance_model_or_schedule_not_certified'
++            release=None
++            if eligible and job['name']=='reply-drafts':
++                try:
++                    configured=job.get('releaseGate')
++                    if not configured or configured!=proof.get('clientReleaseGate'):
++                        release={'allowed':False,'reason':'reply_release_gate_missing_or_unbound'}
++                    else:
++                        consumer()  # Existing runner path; read-only release checker.
++                        release=importlib.import_module('reply_release28').check_release(configured)
++                except Exception as error:
++                    release={'allowed':False,'reason':'reply_release_admission_unavailable_'+type(error).__name__}
++                eligible=release.get('allowed') is True
++                reason='certified_enabled_release_available' if eligible else 'reply_release_gate_closed'
+             result[name]={'eligible':bool(eligible),'reason':reason,'job':job['name'],
+               'task':'Omni Codex '+job['name'],'slots':SLOTS.get(name,{}),
+               'graceMinutes':min(30,max(1,int(job.get('fallbackGraceMinutes',10)))),
+               'certificateSHA256':hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest() if eligible else None}
++            if release is not None:result[name]['releaseGate']={k:release[k] for k in ('allowed','reason','checkedAt','minimumVersion','liveVersion') if k in release}
+         return result
+     except (OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired):return {}
+ 
+--- a/tools/pc28/test_fallback_pc_slots28.py
++++ b/tools/pc28/test_fallback_pc_slots28.py
+@@ -25,12 +25,13 @@
+ 
+ class Slots(unittest.TestCase):
+  def test_normal_registry_requires_real_enable_certificate_model_and_exact_task_action(self):
+-  config={'jobs':[{'name':'reply-drafts','journalJob':'reply-drafts','enabled':True,'approvedModel':'fixture-model','blockers':[], 'times':['05:40','12:55','19:05']}]}
++  gate={'minimumVersion':62,'versionUrl':'fixture','assetSha256':{'fixture':'a'*64}}
++  config={'jobs':[{'name':'reply-drafts','journalJob':'reply-drafts','enabled':True,'approvedModel':'fixture-model','blockers':[], 'times':['05:40','12:55','19:05'],'releaseGate':gate}]}
+   task={'name':'Omni Codex reply-drafts','enabled':True,'runnerAction':True,'runnerJob':'reply-drafts','actionCount':1,'times':['05:40','12:55','19:05']}
+-  proof={'job':'reply-drafts','model':'fixture-model','substanceMatch':True,'qualityAcceptance':True,'realInputsReviewed':True,'sourceHashes':{'fixture':'a'*64}}
++  proof={'job':'reply-drafts','model':'fixture-model','substanceMatch':True,'qualityAcceptance':True,'realInputsReviewed':True,'sourceHashes':{'fixture':'a'*64},'clientReleaseGate':gate}
+   def read(path):return copy.deepcopy(config if Path(path).name=='jobs.json' else proof)
+   def call(*a,**k):return types.SimpleNamespace(returncode=0,stdout=json.dumps([task]))
+-  with patch.object(slots,'load_json',side_effect=read),patch.object(slots.subprocess,'run',side_effect=call):
++  with patch.object(slots,'load_json',side_effect=read),patch.object(slots.subprocess,'run',side_effect=call),patch('reply_release28.check_release',return_value={'allowed':True}):
+    self.assertTrue(slots.snapshot()['reply-drafts']['eligible'])
+    task['enabled']=False;self.assertFalse(slots.snapshot()['reply-drafts']['eligible'])
+    task['enabled']=True;proof['qualityAcceptance']=False;self.assertFalse(slots.snapshot()['reply-drafts']['eligible'])

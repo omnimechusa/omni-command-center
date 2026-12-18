@@ -1,0 +1,9 @@
+{
+  "managedConsumer": "C:\\Users\\Tom Mitchell\\Omni Mechanical Inc\\OmniMech - Documents\\Open Construction Projects\\Claude outputs\\assistant\\tools\\assistant_tools.py",
+  "beforeSHA256": "ff5d1a36d64aba9ab63f32fd7a97129e5ce79703063489432ae1b6110d1c087b",
+  "preparedConsumer": "C:\\AI\\round28\\tools\\pc28\\assistant_tools.py",
+  "afterSHA256": "3deb429afdff54e0cdebeb4cb35f114c6d186d67fec8aa7b5dd8a3a3d3cbe89a",
+  "onlyChangedFunction": "cmd_texts",
+  "docstringUpdated": true,
+  "taskOrDataMutations": false
+}

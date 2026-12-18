@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "checked_at": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "jobListSHA256": {
+      "type": "string"
+    },
+    "jobListSource": {
+      "type": "string"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "anchor_time": {
+            "type": "null"
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "dayRule": {
+            "type": "string"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "gate": {
+            "type": "string"
+          },
+          "has_work": {
+            "type": "boolean"
+          },
+          "item_count": {
+            "type": "integer"
+          },
+          "job": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "procedure": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "rosterInstruction": {
+            "type": "string"
+          },
+          "rosterLetter": {
+            "type": "string"
+          },
+          "scheduled_work": {
+            "type": "boolean"
+          },
+          "shift": {
+            "type": "string"
+          },
+          "source_checked_at": {
+            "type": "string"
+          },
+          "suborder": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "anchor_time",
+          "blocked"
+        ]
+      }
+    },
+    "nextDayPlan": {
+      "type": "object",
+      "properties": {
+        "contentSHA256": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "provisional": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "path",
+        "date"
+      ]
+    },
+    "pcDelegationPolicy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "certificateSHA256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "graceMinutes": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "task": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "certificateSHA256",
+          "eligible"
+        ]
+      }
+    },
+    "pcDelegationRouting": {
+      "type": "string"
+    },
+    "pcRouting28": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "minProperties": 1
+    },
+    "projectDocs26": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "skipped": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "reason",
+        "skipped"
+      ]
+    },
+    "provisional": {
+      "type": "boolean"
+    },
+    "shifts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "timezone": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "date",
+    "jobs"
+  ]
+}

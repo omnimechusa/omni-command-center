@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "controlsUrl": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "installed": {
+                  "type": "string"
+                },
+                "make": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "serial": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "id",
+                "type"
+              ]
+            }
+          },
+          "equipmentApproved": {
+            "type": "boolean"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "folderCandidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "folderPick": {
+            "type": "string"
+          },
+          "heroFileId": {
+            "type": "string"
+          },
+          "jobName": {
+            "type": "string"
+          },
+          "lastSyncAt": {
+            "type": "string"
+          },
+          "pageUrl": {
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          },
+          "pinRotateDoneAt": {
+            "type": "string"
+          },
+          "pinRotateRequested": {
+            "type": "string"
+          },
+          "pinVersion": {
+            "type": "integer"
+          },
+          "previewToken": {
+            "type": "string"
+          },
+          "previewUrl": {
+            "type": "string"
+          },
+          "property": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "maxProperties": 0,
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "name",
+                  "address"
+                ]
+              }
+            ]
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "scopeApproved": {
+            "type": "boolean"
+          },
+          "scopeText": {
+            "type": "string"
+          },
+          "suggestedScope": {
+            "type": "string"
+          },
+          "syncError": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "enabled",
+          "controlsUrl"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type": "string",
+  "minLength": 220,
+  "pattern": "^period,period_label,period_start,period_end,department,part,revenue,jobs_completed,avg_job_price,projects_completed,avg_project_price,field_hours,billed_hours,nonbilled_hours,efficiency_pct,excluded_not_billed_yet_hours\\r?\\n"
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "balance": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "bookAR": {
+          "type": "number"
+        },
+        "paymentsToDeposit": {
+          "type": "number"
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "retainage": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "bookAR",
+        "paymentsToDeposit"
+      ]
+    },
+    "balanceReference": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "bookAR": {
+          "type": "number"
+        },
+        "paymentsToDeposit": {
+          "type": "number"
+        },
+        "retainage": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "bookAR",
+        "paymentsToDeposit"
+      ]
+    },
+    "cash": {
+      "type": "object",
+      "properties": {
+        "approvedAP": {
+          "type": "number"
+        },
+        "cashAfterCharges": {
+          "type": "number"
+        },
+        "checkDifference": {
+          "type": "number"
+        },
+        "committedThrough": {
+          "type": "number"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "approvedAP": {
+                "type": "number"
+              },
+              "balance": {
+                "type": "number"
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "date",
+              "approvedAP"
+            ]
+          }
+        },
+        "payrollBalance": {
+          "type": "null"
+        },
+        "payrollDate": {
+          "type": "null"
+        },
+        "remaining": {
+          "type": "number"
+        },
+        "remainingDifference": {
+          "type": "number"
+        },
+        "reportDate": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "through": {
+          "type": "string"
+        },
+        "wafd": {
+          "type": "number"
+        },
+        "wafdCell": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "approvedAP",
+        "cashAfterCharges"
+      ]
+    },
+    "detail": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "byType": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "creditCount": {
+          "type": "integer"
+        },
+        "credits": {
+          "type": "number"
+        },
+        "invoiceCount": {
+          "type": "integer"
+        },
+        "net": {
+          "type": "number"
+        },
+        "other": {
+          "type": "number"
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "undatedCount": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "total",
+        "buckets"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "total",
+        "buckets"
+      ]
+    },
+    "summaryDifference": {
+      "type": "number"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "balance",
+    "balanceReference"
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "writtenAt": {
+      "type": "string"
+    },
+    "forDate": {
+      "type": "string"
+    },
+    "rolledTo": {
+      "type": "string"
+    },
+    "recheckDays": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "outlook": {
+      "type": "string"
+    },
+    "withEvidence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dueForCheck": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "autoClosed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "listId": {
+            "type": "string"
+          },
+          "list": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "nextStepAdded": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "proof": {
+            "type": "string"
+          },
+          "cloudReview": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId",
+          "listId",
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "listId": {
+            "type": "string"
+          },
+          "list": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "originalDue": {
+            "type": "string"
+          },
+          "dueBeforeRoll": {
+            "type": "string"
+          },
+          "rolledTo": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "rolls": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "integer"
+          },
+          "lastChecked": {
+            "type": "string"
+          },
+          "lastResult": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "pcOutlook": {
+            "type": "string"
+          },
+          "pcEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordType": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "recordRoute": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "proof": {
+                  "type": "string"
+                },
+                "buildOpsMatched": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "totalCost": {
+                  "type": [
+                    "null",
+                    "number"
+                  ]
+                },
+                "lastUpdated": {
+                  "type": "string"
+                },
+                "lastUpdatedBy": {
+                  "type": "string"
+                },
+                "matched": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "matchScore": {
+                  "type": "integer"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "softStrength": {
+                  "type": "integer"
+                },
+                "softReason": {
+                  "type": "string"
+                },
+                "evidenceDate": {
+                  "type": "string"
+                },
+                "softScore": {
+                  "type": "integer"
+                },
+                "isSent": {
+                  "type": "boolean"
+                },
+                "isRecipient": {
+                  "type": "boolean"
+                },
+                "actionBody": {
+                  "type": "string"
+                },
+                "folderId": {
+                  "type": "string"
+                },
+                "webLink": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "pcClassification": {
+            "type": "string"
+          },
+          "pcNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId",
+          "listId",
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "tasks",
+    "autoClosed"
+  ],
+  "additionalProperties": true
+}

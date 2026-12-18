@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "balance": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "bookAR": {
+          "type": "number"
+        },
+        "paymentsToDeposit": {
+          "type": "number"
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "retainage": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "bookAR",
+        "paymentsToDeposit"
+      ]
+    },
+    "balanceReference": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "bookAR": {
+          "type": "number"
+        },
+        "paymentsToDeposit": {
+          "type": "number"
+        },
+        "retainage": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "bookAR",
+        "paymentsToDeposit"
+      ]
+    },
+    "cash": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "approvedAP": {
+                  "type": "number"
+                },
+                "balance": {
+                  "type": "number"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "date",
+                "approvedAP"
+              ]
+            }
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "byType": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "type": "number"
+            },
+            "creditmemo": {
+              "type": "number"
+            },
+            "expense": {
+              "type": "number"
+            },
+            "invoice": {
+              "type": "number"
+            },
+            "payment": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "check",
+            "creditmemo"
+          ]
+        },
+        "creditCount": {
+          "type": "integer"
+        },
+        "credits": {
+          "type": "number"
+        },
+        "invoiceCount": {
+          "type": "integer"
+        },
+        "net": {
+          "type": "number"
+        },
+        "other": {
+          "type": "number"
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "undatedCount": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "buckets",
+        "byType"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string"
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "receivedAt": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "buckets",
+        "receivedAt"
+      ]
+    },
+    "summaryDifference": {
+      "type": "number"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "balance",
+    "balanceReference"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "answeredAt": {
+            "type": "string"
+          },
+          "askedAt": {
+            "type": "string"
+          },
+          "candidate": {
+            "type": "string"
+          },
+          "checkedNote": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "resolvedNote": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "usedAt": {
+            "type": "string"
+          },
+          "usedIn": {
+            "type": "string"
+          },
+          "usedNote": {
+            "type": "string"
+          },
+          "whereLooked": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "askedAt"
+        ]
+      }
+    },
+    "seededFrom": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs",
+    "seededFrom"
+  ]
+}

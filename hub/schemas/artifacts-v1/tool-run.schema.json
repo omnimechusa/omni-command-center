@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "rootType",
+        "valueCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "json-export"
+        },
+        "mediaType": {
+          "const": "application/json"
+        },
+        "rootType": {
+          "enum": [
+            "object",
+            "array",
+            "null",
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "valueCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "headerCount",
+        "rowCount"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "csv-export"
+        },
+        "mediaType": {
+          "const": "text/csv"
+        },
+        "headerCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "kind",
+        "mediaType",
+        "byteLength",
+        "sha256",
+        "syntaxValid",
+        "unicodeValid"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "syntaxValid": {
+          "const": true
+        },
+        "kind": {
+          "const": "text-export"
+        },
+        "mediaType": {
+          "const": "text/plain"
+        },
+        "unicodeValid": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

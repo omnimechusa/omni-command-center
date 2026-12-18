@@ -1,0 +1,134 @@
+name: R28 checks
+on:
+  pull_request:
+    # Checks run for every PR, including drafts and documentation-only changes.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  push:
+    branches: [main, round28]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci28-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts-guards-browser:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      CC_EVIDENCE28: ${{ github.workspace }}/.ci28/public
+      R28_BASE_SHA: '69dd11781dfb94ad55961979ac4e8245a8823da0'
+      R28_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.20.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated test tools
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tools = Join-Path $env:RUNNER_TEMP 'ci28-tools'
+          npm install --prefix $tools --no-audit --no-fund playwright@1.65.1 typescript@5.9.3 ajv@8.17.1 ajv-formats@3.0.1 pngjs@7.0.0 pixelmatch@7.1.0 yaml@2.8.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "NODE_PATH=$tools/node_modules" >> $env:GITHUB_ENV
+          python -m pip install tzdata openpyxl==3.1.5 -r tools/pc28/requirements-feed-guard28.txt -r tools/pc28/requirements-contract-builder28.txt
+      - name: Install locked Hub runtime before board guards
+        shell: pwsh
+        run: |
+          npm --prefix hub ci --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Existing npm and R27 guards
+        run: npm test
+      - name: Runner host, coordination and publication regressions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $fixtureRoot = 'C:/OmniAgent/runner/_test/ci28-public-contract-runtime'
+          $fixtureMetadata = 'C:/OmniAgent/runner/_test/ci28-public-contract-metadata.json'
+          $nodeBinary = (Get-Command node.exe).Source
+          python -B tools/pc28/deploy_contract_runtime28.py --ci-fixture --node $nodeBinary --output-root $fixtureRoot --receipt $fixtureMetadata
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:R28_TEST_CONTRACT_METADATA = $fixtureMetadata
+          python runner/tests/run_portable_suite28.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Inventory size and public evidence hygiene
+        run: node tools/test-evidence28.cjs
+      - name: Preserve REQUIREMENTS-27 baseline
+        run: node tools/test-requirements28.cjs
+      - name: No named production functions lost
+        run: node tools/test-functions28.cjs
+      - name: PC feed guard, heartbeat and advance-adapter tests
+        shell: pwsh
+        run: |
+          foreach ($testFile in @('test_feed_guard28.py','test_heartbeat28.py','test_advance_adapter28.py','test_inventory_reconcile28.py')) {
+            if (!(Test-Path (Join-Path tools $testFile))) { throw "Required PC test missing: $testFile; zero-test discovery is not acceptance" }
+            python -m unittest discover -s tools -p $testFile
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Hub dependency lock and tests
+        shell: pwsh
+        run: |
+          if (!(Test-Path hub/package-lock.json)) { throw 'Hub package-lock.json is required' }
+          npm --prefix hub test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Full feed inventory contract fixtures
+        run: node tools/test-contracts28.cjs
+      - name: Install browser
+        shell: pwsh
+        run: '& "$env:RUNNER_TEMP/ci28-tools/node_modules/.bin/playwright.cmd" install chromium'
+      - name: Owner and Lucas fixture screenshots at 390 and 1440
+        run: node tools/test-browser-fixtures28.cjs
+      - name: Validate workflows and deployment guards
+        run: node tools/test-workflows28.cjs
+      - name: Build public board and Windows Consumption package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node tools/test-release28.cjs --board "$env:RUNNER_TEMP/board28"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $pkg = Join-Path $env:RUNNER_TEMP 'hub28'
+          New-Item -ItemType Directory -Force $pkg | Out-Null
+          Copy-Item hub/package.json,hub/package-lock.json,hub/host.json -Destination $pkg
+          Copy-Item hub/src,hub/schemas -Destination $pkg -Recurse
+          npm ci --prefix $pkg --omit=dev --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:R28_SOURCE_SHA) { throw 'Build checkout differs from approved source SHA' }
+          @{commit=$env:R28_SOURCE_SHA; runId=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content "$pkg/release28.json" -Encoding utf8
+          Compress-Archive -Path "$pkg/*" -DestinationPath "$env:RUNNER_TEMP/hub28.zip"
+          (Get-FileHash "$env:RUNNER_TEMP/hub28.zip" -Algorithm SHA256).Hash.ToLower() | Set-Content "$env:RUNNER_TEMP/hub28.sha256"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci28-public-fixture-results
+          path: |
+            .ci28/public/baseline/fixture28-*.png
+            .ci28/public/baseline/fixture-browser28.json
+            .ci28/public/current/fixture28-*.png
+            .ci28/public/current/fixture-browser28.json
+            .ci28/public/diff/fixture28-*.png
+            .ci28/public/fixture-diff28.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hub28-package
+          path: |
+            ${{ runner.temp }}/hub28.zip
+            ${{ runner.temp }}/hub28.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: board28-public
+          path: ${{ runner.temp }}/board28/
+          if-no-files-found: error
+          retention-days: 14

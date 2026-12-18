@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assistant": {
+                  "type": "string"
+                },
+                "assistants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "human": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "assistant",
+                "assistants"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assistant": {
+                  "type": "string"
+                },
+                "assistants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "human": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "assistant",
+                "assistants"
+              ]
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "assistant": {
+                  "type": "string"
+                },
+                "assistants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "human": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "assistant"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

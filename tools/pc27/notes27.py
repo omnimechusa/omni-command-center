@@ -5,7 +5,7 @@ apple_cloud_notes_parser/proto/notestore.proto. Attachments stay source-linked.
 """
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
-import sqlite3,gzip,json
+import sqlite3,gzip,json,zlib
 
 def varint(data,offset):
     value=0
@@ -29,7 +29,11 @@ def field(data,wanted):
     raise ValueError('Note text field missing')
 
 def decode(blob):
-    data=gzip.decompress(blob) if blob[:2]==b'\x1f\x8b' else bytes(blob)
+    blob=bytes(blob)
+    if blob[:2]==b'\x1f\x8b':data=gzip.decompress(blob)
+    elif len(blob)>1 and blob[0]&15==8 and (blob[0]*256+blob[1])%31==0:
+        data=zlib.decompress(blob)
+    else:data=blob
     return field(field(field(data,2),3),2).decode('utf-8')
 
 def connect(path):return sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
@@ -54,6 +58,22 @@ def sms(backup_root):
     except (sqlite3.Error,OSError,ImportError):result['reason']='SMS backup schema/reader unavailable; last-good sources retained'
     return result
 
+def note_times(metadata):
+    """Apple absolute timestamps are note dates; file mtime is only backup age."""
+    def first(names):
+        for name in names:
+            value=metadata.get(name)
+            if value is None:continue
+            try:
+                dt=datetime(2001,1,1,tzinfo=timezone.utc)+timedelta(seconds=float(value))
+                if 1900<=dt.year and dt<=datetime.now(timezone.utc)+timedelta(days=1):return dt.isoformat()
+            except (ValueError,TypeError,OverflowError):pass
+        return None
+    created=first(['ZCREATIONDATE3','ZCREATIONDATE2','ZCREATIONDATE1','ZCREATIONDATE'])
+    modified=first(['ZMODIFICATIONDATE1','ZMODIFICATIONDATE','ZMODIFIEDDATE'])
+    return {'createdAt':created,'updatedAt':modified,'sourceDate':modified or created,
+            'sourceDateKind':'note_modified' if modified else 'note_created' if created else 'original_note_date_unavailable'}
+
 def run(backup_root):
     manifests=sorted(Path(backup_root).glob('*/Manifest.db'),key=lambda p:p.stat().st_mtime,reverse=True)
     result={'asOf':datetime.now(timezone.utc).isoformat(),'source':'Existing iPhone backup / Notes','complete':False,'notes':[],'errors':[]}
@@ -67,12 +87,15 @@ def run(backup_root):
             with connect(source) as db:
                 columns={r[1] for r in db.execute('PRAGMA table_info(ZICCLOUDSYNCINGOBJECT)')}
                 title=next((c for c in ['ZTITLE1','ZTITLE','ZSNIPPET'] if c in columns),None)
+                date_fields=[c for c in ['ZCREATIONDATE3','ZCREATIONDATE2','ZCREATIONDATE1','ZCREATIONDATE','ZMODIFICATIONDATE1','ZMODIFICATIONDATE','ZMODIFIEDDATE'] if c in columns]
                 rows=db.execute('SELECT ZNOTE,ZDATA FROM ZICNOTEDATA WHERE ZDATA IS NOT NULL').fetchall()
                 for note_id,blob in rows:
                     try:
                         text=decode(blob);name=db.execute('SELECT '+title+' FROM ZICCLOUDSYNCINGOBJECT WHERE Z_PK=?',(note_id,)).fetchone() if title else None
-                        result['notes'].append({'id':str(note_id),'title':name[0] if name else text.splitlines()[0],'text':text,'source':'Apple Notes','sourceLink':'assistant/notes-new27.json#'+str(note_id),'backupAsOf':datetime.fromtimestamp(source.stat().st_mtime,timezone.utc).isoformat()})
-                    except (ValueError,IndexError,UnicodeError,gzip.BadGzipFile):result['errors'].append('Note '+str(note_id)+': encrypted or unsupported note body; not guessed')
+                        date_row=db.execute('SELECT '+','.join(date_fields)+' FROM ZICCLOUDSYNCINGOBJECT WHERE Z_PK=?',(note_id,)).fetchone() if date_fields else None
+                        times=note_times(dict(zip(date_fields,date_row))) if date_row else note_times({})
+                        result['notes'].append({'id':str(note_id),'title':name[0] if name else text.splitlines()[0],'text':text,'source':'Apple Notes',**times,'sourceLink':'assistant/notes-new27.json#'+str(note_id),'backupAsOf':datetime.fromtimestamp(source.stat().st_mtime,timezone.utc).isoformat()})
+                    except (ValueError,IndexError,UnicodeError,gzip.BadGzipFile,zlib.error):result['errors'].append('Note '+str(note_id)+': unsupported or corrupt note encoding; not guessed')
         except (sqlite3.Error,OSError):result['errors'].append('NoteStore source not readable: '+relative)
     result['complete']=bool(files) and not result['errors']
     if not files:result['errors'].append('This backup contains no Notes database')

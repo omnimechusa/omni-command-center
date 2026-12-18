@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "pr": 38,
+  "ready": false,
+  "humanTeamSignInGate": "replaced-by-operator-staging-Tom-2026-12-17-14:41",
+  "checks": [
+    {
+      "id": "team-api",
+      "status": "PASS",
+      "proof": "C:/OmniAgent/local/addon5/team-api.json:85 checks across four stored team profiles"
+    },
+    {
+      "id": "team-routes-and-emulator",
+      "status": "FAIL",
+      "reason": "Real-staging four-profile sweep retains page/source/loading and first-login coverage failures; WebKit photo/refresh/header taps pass. See REPORT-28 current checkpoint."
+    },
+    {
+      "id": "first-login-and-profile-fallback",
+      "status": "PARTIAL",
+      "reason": "Source/unit migration and pinned v61 fallback pass; four exact flag/undo checks pass; operator team browser has no personal Graph token and cannot certify own-drive migration."
+    },
+    {
+      "id": "production-hub-package",
+      "status": "PASS",
+      "reason": "Immutable CI72bee4c package; obsolete Azure Files mount config retired; HTTP401 without token, actual owner /me200, three real feeds200, production acceptance-header403; all six profile flags remain off.",
+      "proof": "C:/OmniAgent/local/addon5/production-deploy.json"
+    },
+    {
+      "id": "remaining-r28-source-and-publisher-gates",
+      "status": "HELD",
+      "reason": "FK semantic qualification, publisher activation, QBO/API-photo parity remain unqualified; existing writers retained. No human team sign-in gate."
+    }
+  ]
+}

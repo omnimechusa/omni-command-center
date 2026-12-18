@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "recordId": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "sourceLink": {
+                      "type": "string"
+                    },
+                    "sourceDateKind": {
+                      "type": "string"
+                    },
+                    "sourceCreatedAt": {
+                      "type": "string"
+                    },
+                    "sourceModifiedAt": {
+                      "type": "string"
+                    },
+                    "backupAsOf": {
+                      "type": "string"
+                    },
+                    "sourceDate": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceDateNote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceOriginalDateUnavailable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "recordId",
+                    "sourceLink"
+                  ],
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "kind": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "weekStart": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "topicKey27": {
+            "type": "string"
+          },
+          "sourceDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceLink": {
+            "type": "string"
+          },
+          "sourceDateKind": {
+            "type": "string"
+          },
+          "sourceOriginalDateUnavailable": {
+            "type": "boolean"
+          },
+          "sourceDateReason": {
+            "type": "string"
+          },
+          "dateKind": {
+            "type": "string"
+          },
+          "sourceCreatedAt": {
+            "type": "string"
+          },
+          "sourceModifiedAt": {
+            "type": "string"
+          },
+          "backupAsOf": {
+            "type": "string"
+          },
+          "sourceDateNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceAgeDaysAtReview": {
+            "type": "integer"
+          },
+          "sourceAgeAsOf": {
+            "type": "string"
+          },
+          "currentCompletionVerified": {
+            "type": "boolean"
+          },
+          "sourceAsOf": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "why",
+          "kind",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "docs",
+    "updatedAt"
+  ],
+  "additionalProperties": true
+}

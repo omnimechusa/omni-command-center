@@ -1,0 +1,42 @@
+"""Publish only the two R28 operator reports; verify remote bytes after upload.
+
+Authentication uses the existing nonexportable Key Vault certificate. No token,
+source body or secret is printed or persisted by this helper.
+"""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+DRIVE = 'b!VCLIe5VBy0mC-a2NHeazsJQaiZS1FcVOtZr6D9ctzCESTSZyOy4oTYdaKpuoncaz'
+PREFIX = 'Open Construction Projects/Claude outputs/'
+REPORTS = ('REPORT-28.md', 'TOM-28.md')
+
+
+def main():
+    spec = importlib.util.spec_from_file_location('report_setup28', ROOT / 'hub/infra/provision28.py')
+    setup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(setup)
+    session = requests.Session()
+    session.headers['Authorization'] = 'Bearer ' + setup.graph_token()
+    receipt = []
+    for name in REPORTS:
+        data = (ROOT / name).read_bytes()
+        if not data or len(data) > 1024 * 1024:
+            raise RuntimeError('Report is empty or exceeds the bounded report size')
+        endpoint = 'https://graph.microsoft.com/v1.0/drives/' + DRIVE + '/root:/' + requests.utils.quote(PREFIX + name, safe='/') + ':/content'
+        response = session.put(endpoint, data=data, headers={'Content-Type': 'text/markdown; charset=utf-8'}, timeout=90)
+        if response.status_code not in (200, 201):
+            raise RuntimeError(name + ' report PUT HTTP ' + str(response.status_code))
+        checked = session.get(endpoint, timeout=90)
+        if checked.status_code != 200 or checked.content != data:
+            raise RuntimeError(name + ' exact remote read-back failed')
+        receipt.append({'report': name, 'http': response.status_code, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'remoteBytesEqual': True})
+    print(json.dumps(receipt))
+
+
+if __name__ == '__main__':
+    main()

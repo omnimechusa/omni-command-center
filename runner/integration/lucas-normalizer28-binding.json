@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-17T15:16:32.805382+00:00",
+  "installedSource": "C:/OmniAgent/lucasfiling/lucas_filing.py",
+  "installedFullSourceSHA256": "586edde58e60fac6322c8b355a0a4809d436c7de3164ceb6eb85364122e80ab2",
+  "publicModuleSHA256": "488c1f1b90e2aad3fbc542b14ac18a491fd590e7d788fee6f7e787a6a88058a2",
+  "sourceNodesASTSHA256": [
+    "473342c05cc0269c7acd7dea1aaacaa5b027ec402c23403397f8b880e76341d4",
+    "433670fba7426ddf8250d83229c2aa300c8e89846d0f105e9e8535e719e6af59",
+    "bd3f083d3dc136820474b50a5abb4bcb7d98ffb5f906ecf39c9c3d88af548368"
+  ],
+  "scope": "Exact installed SLIPS, LEADING_DATE and core only; no writer import, auth, data paths or job execution.",
+  "publicModuleCRLFSHA256": "9744e0c3edae5e651f472bf4bc9ccf7f8cafe064a4dd5eb9010d829ff07ded99",
+  "bytePolicy": "Exact known LF or exact known CRLF snapshot, AST matches installed pure nodes; no other normalization"
+}

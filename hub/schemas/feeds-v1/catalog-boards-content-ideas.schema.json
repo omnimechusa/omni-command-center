@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "_at": {
+            "type": "string"
+          },
+          "ack": {
+            "type": "boolean"
+          },
+          "action": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "answeredAt": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "effort": {
+            "type": "string"
+          },
+          "foundAt": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "label",
+                "url"
+              ]
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tomNote": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "workLog": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "status"
+        ]
+      }
+    },
+    "seededFrom": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs",
+    "seededFrom"
+  ]
+}

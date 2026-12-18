@@ -1,0 +1,177 @@
+{
+  "at": "2026-12-17T03:38:37.606Z",
+  "kind": "Actual staging row + current UI model; GET only, no submission or mutation; record values omitted",
+  "sourceHTTP": 200,
+  "recordId": "lt-bo-11251",
+  "checks": [
+    {
+      "action": "asked",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "notes",
+        "etaAskedAt",
+        "_at",
+        "_by",
+        "etaAskedBy",
+        "etaAskedDay",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "eta",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "eta",
+        "etaHistory",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "received",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "stage",
+        "status",
+        "deliveredAt",
+        "notes",
+        "_at",
+        "_by",
+        "receivedAt",
+        "manualStatus",
+        "receivedBy",
+        "manualStatusAt",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "complete",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "stage",
+        "status",
+        "deliveredAt",
+        "notes",
+        "_at",
+        "_by",
+        "manualStatus",
+        "manualStatusAt",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "cancelled",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "stage",
+        "status",
+        "notes",
+        "_at",
+        "_by",
+        "cancelledAt",
+        "manualStatus",
+        "manualStatusAt",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "push",
+      "pushDays": 1,
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "eta",
+        "etaHistory",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "push",
+      "pushDays": 7,
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "eta",
+        "etaHistory",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "push",
+      "pushDays": 14,
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "eta",
+        "etaHistory",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "push",
+      "pushDays": 30,
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "eta",
+        "etaHistory",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    },
+    {
+      "action": "note",
+      "uiReturnType": "object",
+      "isPromise": false,
+      "changedKeys": [
+        "notes",
+        "_at",
+        "_by",
+        "who"
+      ],
+      "unrecognizedKeys": [
+        "who"
+      ]
+    }
+  ]
+}

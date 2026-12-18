@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 230,
+  "pattern": "^(?:\\uFEFF)?(?:period|\"period\"),(?:period_label|\"period_label\"),(?:period_start|\"period_start\"),(?:period_end|\"period_end\"),(?:Report dept|\"Report dept\"),(?:Job/Project #|\"Job/Project #\"),(?:Name|\"Name\"),(?:Type|\"Type\"),(?:Status|\"Status\"),(?:BuildOps dept|\"BuildOps dept\"),(?:Moved\\?|\"Moved\\?\"),(?:Why this dept|\"Why this dept\"),(?:Field hrs|\"Field hrs\"),(?:Budget hrs|\"Budget hrs\"),(?:Lifetime hrs|\"Lifetime hrs\"),(?:Billed \\$ \\(gross\\)|\"Billed \\$ \\(gross\\)\"),(?:Materials \\$|\"Materials \\$\"),(?:Billed-hrs method|\"Billed-hrs method\"),(?:Billed hrs|\"Billed hrs\"),(?:Non-billed hrs|\"Non-billed hrs\")(?:,[^\\r\\n]+)?\\r?\\n[\\s\\S]+"
+}

@@ -1,0 +1,66 @@
+{
+  "frozenAtUTC": "2026-12-17T12:34:45.063698+00:00",
+  "scope": "artifact runtime/schema source checkpoint; browser fake fixture work is separate",
+  "payloadFormatsComplete": true,
+  "manifestComplete": true,
+  "realWireBodiesQualified": 26,
+  "realJPEGBodiesDecoded": 4,
+  "sourceRowsRetained": 739,
+  "tests": {
+    "exitCode": 0,
+    "nodeMajor": 20,
+    "tests": 171,
+    "pass": 171,
+    "fail": 0,
+    "skipped": 0,
+    "source": "full Hub existing test suite plus projection tests; no live services",
+    "artifactRuntimeSHA256": "4b0a793de8022bb5ca87d31520f833f6faf0c062f04ad6b716a54643a2a88032"
+  },
+  "broadPCDeployed": false,
+  "files": [
+    {
+      "path": "hub/src/contracts.js",
+      "sha256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+    },
+    {
+      "path": "hub/src/artifact-contracts.js",
+      "sha256": "4b0a793de8022bb5ca87d31520f833f6faf0c062f04ad6b716a54643a2a88032"
+    },
+    {
+      "path": "hub/src/text-contracts.js",
+      "sha256": "479db204965231088eaae99bcfe7d210433d5e03af51bf9410b702ceb5a51798"
+    },
+    {
+      "path": "hub/src/feeds.js",
+      "sha256": "9f799122ad4e5ecc3bf6fb3e3ed05f70a9670cb7022b75b64d3421dadf1a514d"
+    },
+    {
+      "path": "hub/package.json",
+      "sha256": "7e92054f7a796fccfcc7386145b5b3c7a97508db7b9de3366fc7bff1cf0f031e"
+    },
+    {
+      "path": "hub/package-lock.json",
+      "sha256": "fd870852a0e97fa34dbd75da337021083dd6c6354c530cdbedee6572d0c6a412"
+    },
+    {
+      "path": "hub/schemas/manifest.v1.json",
+      "sha256": "12087c0e0b28f6506d81987ae96439571f92267faaaa41d7c3218370085a1741"
+    },
+    {
+      "path": "tools/pc28/feed_guard28.py",
+      "sha256": "44a7cccbbf8e7f727c791f0fc268678c529a08d4ba6b85a67a4413e863feb87f"
+    },
+    {
+      "path": "tools/pc28/artifact_guard28.mjs",
+      "sha256": "9ad625edbbdafa044ddad5ffefc70f456258c31f9c2a66e0ce69c381dcc8ee77"
+    },
+    {
+      "path": "tools/test-artifacts28.cjs",
+      "sha256": "8cac8186fe20beaef3e4522a6049199630c6939c21df0f2ed7108fe70bf4a795"
+    },
+    {
+      "path": "tools/test-contracts28.cjs",
+      "sha256": "975a3240ecffb200e240847569d0d904513bdb5a19a88df60aeafffd039a588d"
+    }
+  ]
+}

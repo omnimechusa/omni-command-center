@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 29,
+  "pattern": "^(?:\\uFEFF)?kind,department,part,[^\\r\\n]+\\r?\\n[^\\r\\n]+(?:\\r?\\n[\\s\\S]*)?$"
+}

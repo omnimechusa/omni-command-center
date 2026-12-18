@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "doubtful": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arithmetic": {
+            "type": "string"
+          },
+          "buyer": {
+            "type": "string"
+          },
+          "buyerEvidence": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "dept": {
+            "type": "string"
+          },
+          "difference": {
+            "type": "number"
+          },
+          "docNo": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "firstSeen": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "po": {
+                "type": "string"
+              },
+              "receipt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "po",
+              "receipt"
+            ]
+          },
+          "memo": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "shouldCost": {
+            "type": "number"
+          },
+          "shouldCostSource": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "date",
+          "arithmetic"
+        ]
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arithmetic": {
+            "type": "string"
+          },
+          "buyer": {
+            "type": "string"
+          },
+          "buyerEvidence": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "decisionKey": {
+            "type": "string"
+          },
+          "dept": {
+            "type": "string"
+          },
+          "difference": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "docNo": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "firstSeen": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "links": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "maxProperties": 0,
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "po": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "po"
+                ]
+              }
+            ]
+          },
+          "memo": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "shouldCost": {
+            "type": "null"
+          },
+          "shouldCostSource": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "date",
+          "arithmetic"
+        ]
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arithmetic": {
+            "type": "string"
+          },
+          "buyer": {
+            "type": "string"
+          },
+          "buyerEvidence": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "dept": {
+            "type": "string"
+          },
+          "difference": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "docNo": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "firstSeen": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "links": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "maxProperties": 0,
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "po": {
+                    "type": "string"
+                  },
+                  "receipt": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "po"
+                ]
+              }
+            ]
+          },
+          "memo": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "shouldCost": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "shouldCostSource": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "date",
+          "arithmetic"
+        ]
+      }
+    },
+    "historyLabel": {
+      "type": "string"
+    },
+    "newSinceLastRun": {
+      "type": "integer"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "doubtful",
+    "flags"
+  ]
+}

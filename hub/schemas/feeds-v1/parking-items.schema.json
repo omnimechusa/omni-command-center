@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "required": [
+    "docs"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string"
+    },
+    "docs": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "_deleted"
+            ],
+            "properties": {
+              "_deleted": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "title",
+              "text"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "lane": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,21 @@
+--- C:\OmniAgent\command-center18\parking-ingest18.py
++++ C:\OmniAgent\command-center18\parking-ingest18.py
+@@ -26,6 +26,18 @@
+         and v.get('text','').startswith('Ongoing feed:'))}
+     value['updatedAt']=now;tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=1),encoding='utf-8');tmp.replace(out)
+     return len(value['docs'])
++# Shared I/O guard bootstrap only; the existing writer body/modules stay intact.
++# Re-entry marker is process-local, never persisted in the synced library.
++if __name__=='__main__' and not globals().get('_synced_io_guard_active27'):
++    import sys as _guard_sys27
++    import runpy as _guard_runpy27
++    _guard_sys27.dont_write_bytecode=True
++    _guard_sys27.path.insert(0, r'C:\OmniAgent\common')
++    from synced_io_guard import Guard as _SyncedGuard27
++    with _SyncedGuard27('parking-ingest18',redirect_artifacts=True).install():
++        _guard_runpy27.run_path(__file__,run_name='__main__',init_globals={'_synced_io_guard_active27':True})
++    raise SystemExit(0)
++
+ if __name__=='__main__':
+     root=Path.home()/'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs'
+     print('Parking cards:',ingest(root))

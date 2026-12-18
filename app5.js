@@ -477,7 +477,7 @@ function fieldMedia1204(day, report, fallback, dropPhotos=null) {
   const texts=(day?.texts||[]).map(m=>'<div class="card"><div class="s">'+esc(m.sender)+' · '+esc(dts(m.time))+'</div><div class="p">'+esc(m.text)+'</div></div>');
   const candidates=[...(day?.photos||[]).filter(p=>p.reportId===String(report.id)),...(dropPhotos||[])],seen=new Set(),unique=candidates.filter(p=>{const key=p.fullPath||p.fullUrl||p.name;if(seen.has(key))return false;seen.add(key);return true;});
   const photos=unique.map(p=>
-    '<button class="btn" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
+    '<button class="btn field-photo1204" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
     '" aria-label="Enlarge '+esc(p.name)+'">'+(p.thumbnailPath?'<img data-field-thumb="'+esc(p.thumbnailPath)+'" alt="'+esc(p.name)+
       '" style="display:block;height:80px;max-width:140px;object-fit:cover">':esc(p.name))+'</button>');
   return (texts.length?'<h3>Crew texts</h3>'+texts.join(''):'')+

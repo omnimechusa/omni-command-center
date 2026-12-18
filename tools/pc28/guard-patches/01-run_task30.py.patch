@@ -1,0 +1,11 @@
+--- C:\AI\round30-dispatch\tools\dispatch30\run_task30.py
++++ C:\AI\round30-dispatch\tools\dispatch30\run_task30.py
+@@ -1,4 +1,8 @@
+ """Hidden task entry; R30 only. Private status contains no job bodies or secrets."""
++# OMNI-SYNCED-IO-BOOTSTRAP-v1: scoped filesystem policy; args/exit remain native.
++if __name__ == "__main__":
++    import runpy as _omni_guard_runpy28
++    _omni_guard_runpy28.run_path("C:/OmniAgent/common/synced_io_bootstrap.py")["guard_entrypoint"](__file__)
+ from pathlib import Path
+ import json,sys
+ base=Path(__file__).resolve().parent

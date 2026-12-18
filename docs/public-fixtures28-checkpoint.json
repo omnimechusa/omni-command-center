@@ -1,0 +1,64 @@
+{
+  "qualifiedAtUTC": "2026-12-17T12:45:18.061575+00:00",
+  "nodeMajor": 20,
+  "publicFixtureExit": 0,
+  "screenshots": 8,
+  "summary": [
+    {
+      "tree": "baseline",
+      "screenshots": 4,
+      "visibleErrors": 0,
+      "pageErrors": 0,
+      "inaccessibleFrames": 0,
+      "overflow": 0
+    },
+    {
+      "tree": "current",
+      "screenshots": 4,
+      "visibleErrors": 0,
+      "pageErrors": 0,
+      "inaccessibleFrames": 0,
+      "overflow": 0
+    }
+  ],
+  "pixelComparisonRows": 4,
+  "pixelRowsRequiringReview": 4,
+  "visualEqualityOrProductionAcceptanceClaim": false,
+  "sourceRowsRetained": 739,
+  "runtimeSchemaFreezeUnchanged": true,
+  "sharedVisibleGenericShadowFrameInspector": true,
+  "zeroErrorAssertionRetained": true,
+  "realPermissionsGuardRetained": true,
+  "privateDataOrCredentialsRead": false,
+  "extraFileBodiesExplicitAndTyped": true,
+  "files": [
+    {
+      "path": "tools/test-browser-fixtures28.cjs",
+      "sha256": "8d12ba614c21fcdb60dc20cdac31543478ea69fe603edb895063b0ac8d6a90fc"
+    },
+    {
+      "path": "tools/browser-errors28.cjs",
+      "sha256": "4fe0cb3c66247601a116c01ac7f6754616eff113493ded4fd54fc5de30d14a3d"
+    },
+    {
+      "path": "tools/test-browser-errors28.cjs",
+      "sha256": "53490e28b3b50562855487419322ec03abc9682339027461934f0ddbf21bf7bf"
+    },
+    {
+      "path": "hub/fixtures/browser-files.v1.json",
+      "sha256": "14429d6a2407be7032f1285a53893466b03bc179ee0b94db546001f4b0e152b8"
+    },
+    {
+      "path": "hub/fixtures/browser-fixture-types.v1.json",
+      "sha256": "3ccb264c8c38d9605175641ea3718708107c6622f306fb617df06d23b9a2838c"
+    },
+    {
+      "path": "hub/fixtures/browser-v1/FAKE_DECISIONS_28.json",
+      "sha256": "fb144bc433e7dbab87ce4578ef376778e72d975cc37ad1b7ce7d78e2fb0d829a"
+    },
+    {
+      "path": "hub/fixtures/browser-v1/FAKE_FROM_OTHERS_28.json",
+      "sha256": "18a5f381ac12355c0a5fee8c31ebd7c9ebe3fc42a27f8e2e96a0a71702282332"
+    }
+  ]
+}

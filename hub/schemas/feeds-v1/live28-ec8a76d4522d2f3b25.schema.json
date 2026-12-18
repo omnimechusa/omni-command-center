@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "periods": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "accounting_method": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "departments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "cogs": {
+                  "type": "number"
+                },
+                "income": {
+                  "type": "number"
+                },
+                "margin_dollars": {
+                  "type": "number"
+                },
+                "margin_pct": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "reason": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "cogs",
+                "income"
+              ]
+            }
+          },
+          "end": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "accounting_method",
+          "as_of"
+        ]
+      }
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "periods"
+  ]
+}

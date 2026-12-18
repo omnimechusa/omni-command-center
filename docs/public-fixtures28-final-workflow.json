@@ -1,0 +1,57 @@
+{
+  "checkedAtUTC": "2026-12-17T12:57:29.690226+00:00",
+  "headAtCheck": "33911ac77ad5d24eb80c4860f3abb8636a6ab6f9",
+  "workflowCases": 128,
+  "workflowExitCode": 0,
+  "nodeMajor": 20,
+  "azureCalls": 0,
+  "deployment": false,
+  "frozenSourceFiles": 11,
+  "frozenSourceChanges": [],
+  "fixtureCheckpointSourceChanges": [],
+  "browserEvidenceReused": "public-fixtures-inspected; unchanged source hashes; eight screenshots reviewed individually by main",
+  "mainVisualReview": "No errors, overflow or navigation loss; only v61-to-v62 and clock differences, per main",
+  "broadPCDeployment": false,
+  "files": [
+    {
+      "path": "tools/test-workflows28.cjs",
+      "sha256": "c7803419ef231e33367a5844f5d5ce31f3216cf8f24edab8e26b7e3d4d420da5"
+    },
+    {
+      "path": "tools/test-browser-fixtures28.cjs",
+      "sha256": "8d12ba614c21fcdb60dc20cdac31543478ea69fe603edb895063b0ac8d6a90fc"
+    },
+    {
+      "path": "tools/browser-errors28.cjs",
+      "sha256": "4fe0cb3c66247601a116c01ac7f6754616eff113493ded4fd54fc5de30d14a3d"
+    },
+    {
+      "path": "hub/artifact-contracts28-freeze.json",
+      "sha256": "7ea125c55d0e4a1cb9728e544ac57a3acca7386c69867f2ea2a027d9eafc9977"
+    },
+    {
+      "path": "docs/public-fixtures28-checkpoint.json",
+      "sha256": "0e7ed111194b2805fd6e677b2caaf74be417193e0582398584021a3a7eb92c62"
+    }
+  ],
+  "receiptScope": "Historical sidecar 128-case run retained verbatim in original fields; later results below are separately attributed",
+  "latestWorkflowFollowUp": {
+    "recordedAtUTC": "2026-12-17T13:16:56.781530+00:00",
+    "workflowCases": 130,
+    "sidecarObservedBeforeHostedChildFix": {
+      "exitCode": 0,
+      "azureCalls": 0
+    },
+    "mainReportedAfterHostedChildFix": {
+      "exitCode": 0,
+      "adversarialParentPSModulePath": "nonexistent location",
+      "confirmedRootCause": "PowerShell 5 child inherited PowerShell Core PSModulePath; Get-FileHash unavailable",
+      "fix": "Both offline-validation child environments pin PSModulePath to SystemRoot/System32/WindowsPowerShell/v1.0/Modules",
+      "executionPolicyHypothesisConfirmed": false,
+      "globalSettingsChanged": false,
+      "productionDeploymentHelperWeakened": false
+    },
+    "latestHostedRerun": "pushed by main; result not yet observed by sidecar",
+    "gitOwner": "main"
+  }
+}

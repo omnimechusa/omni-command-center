@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {meaningful}=require('./test-contracts28.cjs');
+const scalar={type:'string'},list={type:'array',items:scalar};
+assert(!meaningful({type:'object'}));
+assert(!meaningful({type:'object',additionalProperties:true},'typed-map'));
+assert(!meaningful({type:'object',additionalProperties:{}},'typed-map'));
+assert(!meaningful({type:'object',additionalProperties:{type:'object'}},'typed-map'));
+assert(!meaningful({type:'object',additionalProperties:{type:'object',required:['anything'],properties:{anything:scalar}}},'typed-map'));
+assert(meaningful({type:'object',additionalProperties:scalar},'typed-map'));
+assert(meaningful({type:'object',additionalProperties:list},'typed-map'));
+assert(meaningful({type:'object',properties:{confirmed:list,vendors:list},required:['confirmed']}));
+assert(!meaningful({type:'object',properties:{rows:{type:'array',items:{}},other:{type:'array',items:{type:'object',additionalProperties:true}}}}));
+assert(!meaningful({type:'object',required:['updatedAt'],properties:{updatedAt:scalar}}));
+assert(!meaningful({type:'object',required:['at'],properties:{at:scalar}},'watermark'));
+assert(meaningful({type:'object',required:['at'],properties:{at:{type:'string',format:'date-time',minLength:20}}},'watermark'));
+assert(!meaningful({type:'object',properties:{docs:{type:'object',additionalProperties:true}}},'single-field-settings-map'));
+console.log('PASS 13 document-kind anti-laxness cases; scalar/map exceptions require actual typed structure');

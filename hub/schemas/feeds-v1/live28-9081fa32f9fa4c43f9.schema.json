@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "by": {
+      "type": "string"
+    },
+    "chats": {
+      "type": "integer"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "lastSuccessfulRefresh": {
+      "type": "string"
+    },
+    "seatStatus": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "chats": {
+            "type": "integer"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "sourceAsOf": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "ok",
+          "chats"
+        ]
+      }
+    },
+    "seatUpdatedAt": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "by",
+    "chats"
+  ]
+}

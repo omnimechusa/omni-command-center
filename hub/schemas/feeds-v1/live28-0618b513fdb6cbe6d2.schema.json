@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "asOf": {
+      "type": "string"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "string"
+        },
+        "remainingCount": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "examinedIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "indexUpdatedAt": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "remainingIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceCoverage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "staged": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "complete"
+        ]
+      }
+    },
+    "why": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "blockers"
+  ]
+}

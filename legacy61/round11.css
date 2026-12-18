@@ -1,0 +1,4 @@
+.build-version{color:var(--cc-muted,#B6C9BB);font:600 11px/1 system-ui;letter-spacing:.02em;margin-inline-start:6px;white-space:nowrap}
+@media(max-width:450px){.cc-brand-header .brand{gap:4px}.build-version{font-size:10px;margin-inline-start:2px}}
+
+@media(max-width:450px){body.cc-design.cc-phone #top .brand{gap:4px}body.cc-design.cc-phone #top #stamp{display:none}.build-version{flex-shrink:0}}

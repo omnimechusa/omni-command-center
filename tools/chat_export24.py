@@ -131,6 +131,7 @@ def fetch_seat(seat):
             name = name or project_names.get(chat.get('project_uuid'), '')
             selected = branch(detail)
             last = exchange(selected)
+            last['createdAt'] = chat.get('created_at') or detail.get('created_at') or ''
             if selected and not (last['human'] or last['assistant']):
                 raise RuntimeError('conversation_messages_unreadable')
             if any(m.get('truncated') or any(b.get('truncated') for b in m.get('content', [])

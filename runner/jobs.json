@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "timezone": "America/Los_Angeles",
+  "heartbeatHubUrl": null,
+  "heartbeatDelivery": "spool_until_infrastructure_owner_supplies_deployed_interface",
+  "modelCandidates": [
+    "gpt-5.6-luna",
+    "gpt-6-luna"
+  ],
+  "candidateOrderBasis": "Unranked normal local catalog trial order; numeric cost metadata absent. Actual gpt-5.6-luna Lucas/To Do quality proof does not establish cheapest. No additional benchmark run for documentation.",
+  "jobs": [
+    {
+      "name": "reply-drafts",
+      "journalJob": "reply-drafts",
+      "aliases": [
+        "reply-drafts-morning",
+        "reply-drafts-midday",
+        "reply-drafts-evening"
+      ],
+      "procedure": "reply-drafts24.txt",
+      "days": "weekdays",
+      "times": [
+        "05:40",
+        "12:55",
+        "19:05"
+      ],
+      "enabled": true,
+      "approvedModel": "gpt-6-luna",
+      "inputs": [
+        "boards/cc/replyq-packets.json",
+        "boards/cc/replyq.json",
+        "boards/cc/replymeta.json",
+        "tom-voice-profile.md",
+        "boards/cc/sig.json"
+      ],
+      "outputs": [
+        "boards/cc/replyq.json",
+        "boards/cc/replyq-packets.json",
+        "boards/cc/replymeta.json"
+      ],
+      "blockers": [],
+      "releaseRequirements": [
+        "Addon 4 replaces two-failure closure: root-cause repairs and bounded full-94 revalidation permitted. Retain source-backed suggestions, leave low confidence blank; no billing job folder without a matching literal source job number.",
+        "Require zero actual wrong folders and duplicate greetings, accepted actual-source/voice/signature substance, current queue CAS/preservation, code-bound proof and existing Interactive task activation readback."
+      ],
+      "releaseGate": {
+        "minimumVersion": 62,
+        "versionUrl": "https://omnimechusa.github.io/omni-command-center/version.json",
+        "assetSha256": {
+          "app2.js": "d3d1bf3d6a6a80abba9a2536653a2895f96c51cd74a8f4e2ca603dee1ac6f92b",
+          "app18.js": "7571b1d403eb466ba6bc6277884b453cfbe4eed69bf22e35c0282c6db8d6acb0",
+          "app24.js": "e1d60ade97d2d3db4f10f80c9d56741a8e9cd2c3fa0bef574dee67014ab34907",
+          "lib/command24.js": "062a075d77d8dd483b0b3c239e7e16e1b97441d80b0ed8253c395d193fe16496"
+        },
+        "publicGitBlobSHA256": {
+          "app2.js": "d3d1bf3d6a6a80abba9a2536653a2895f96c51cd74a8f4e2ca603dee1ac6f92b",
+          "app18.js": "7571b1d403eb466ba6bc6277884b453cfbe4eed69bf22e35c0282c6db8d6acb0",
+          "app24.js": "e1d60ade97d2d3db4f10f80c9d56741a8e9cd2c3fa0bef574dee67014ab34907",
+          "lib/command24.js": "062a075d77d8dd483b0b3c239e7e16e1b97441d80b0ed8253c395d193fe16496"
+        },
+        "workingTreeSHA256": {
+          "app2.js": "5293fff8b651076dc14cc7a3f3eb1eb483c0d91f8331ef94bb919009051c5806",
+          "app18.js": "0e5d39281ee84fff5dae962ea799a95930c23ef302670ebeb442aabd77cd1687",
+          "app24.js": "ebf5b28b4d70f8a3da582d5cf90c0dc67aacfb61be5668acb93e17b7a03bc41f",
+          "lib/command24.js": "7adf879a1a6fae63beb679384bf759fab00beda1461e3ba8c1003e2889fc258e"
+        },
+        "hashMode": "sha256-exact-downloaded-bytes",
+        "wireBindingReceipt": "C:\\OmniAgent\\runner\\proofs\\main-reply-wire-hashes28.json",
+        "wireBindingReceiptSHA256": "37791204cd597c8c09f3f633f54d27e59d626004639c3a2aed6573c3a2802511"
+      },
+      "deploymentState": "ARMED_RELEASE_GATED",
+      "conditionalApprovalReceipt": "C:\\OmniAgent\\runner\\proofs\\main-reply-conditional-review28.json"
+    },
+    {
+      "name": "field-knowledge-delta",
+      "journalJob": "field-knowledge-delta",
+      "aliases": [],
+      "procedure": "fk-sync.txt",
+      "days": "weekdays",
+      "times": [
+        "12:55",
+        "19:05"
+      ],
+      "enabled": false,
+      "approvedModel": null,
+      "inputs": [
+        "gate/fk-push-status.json"
+      ],
+      "outputs": [],
+      "blockers": [
+        "Procedure requires Field Information/Field Knowledge writes outside the authorized Claude outputs root.",
+        "Complete project-change discovery depends on claude.ai, prohibited for this runner. Existing FK project push remains untouched."
+      ]
+    },
+    {
+      "name": "lucas-filing-backstop",
+      "journalJob": "lucas-filing",
+      "aliases": [],
+      "procedure": "lucas-filing.txt",
+      "days": "weekdays",
+      "times": [
+        "19:10"
+      ],
+      "enabled": true,
+      "approvedModel": "gpt-5.6-luna",
+      "inputs": [
+        "gate/lucas-filing-status.json"
+      ],
+      "outputs": [],
+      "blockers": []
+    },
+    {
+      "name": "todo-done-check",
+      "journalJob": "todo-done-check-judgment",
+      "aliases": [],
+      "procedure": "todo-done-check.txt",
+      "days": "weekdays",
+      "times": [
+        "05:45"
+      ],
+      "enabled": true,
+      "approvedModel": "gpt-5.6-luna",
+      "inputs": [
+        "assistant/nightly-todo-status.json",
+        "assistant/pending-todos.md",
+        "assistant/todo-snapshot.json",
+        "assistant/todo-donecheck-queue.json"
+      ],
+      "outputs": [
+        "assistant/todo-donecheck-queue.json"
+      ],
+      "blockers": []
+    },
+    {
+      "name": "ideas-judgment-r27",
+      "journalJob": "ideas-judgment-r27",
+      "aliases": [],
+      "procedure": "ideas27.txt",
+      "days": "daily",
+      "times": [
+        "19:15"
+      ],
+      "enabled": true,
+      "approvedModel": "gpt-6-luna",
+      "inputs": [
+        "boards/parking/raw27/index.json",
+        "boards/parking/items.json",
+        "boards/parking/from-others27.json",
+        "boards/parking/suggested27.json",
+        "boards/parking/review27.json"
+      ],
+      "outputs": [
+        "boards/parking/items.json",
+        "boards/parking/from-others27.json",
+        "boards/parking/suggested27.json",
+        "boards/parking/review27.json"
+      ],
+      "blockers": []
+    }
+  ],
+  "postJobs": [
+    {
+      "name": "chat-list-refresh",
+      "existingEntry": "C:/OmniAgent/chatlist/chatlist.py",
+      "enabled": false,
+      "reason": "Existing implementation accesses claude.ai; runner prohibition applies even to its dry run. No new task or alternate browser transport."
+    },
+    {
+      "name": "folder-sync-uploads",
+      "existingEntry": "C:/OmniAgent/foldersync/foldersync_upload.py",
+      "enabled": false,
+      "reason": "Existing planner has no verified uploader; actual uploads would be prohibited BuildOps writes. Do not invoke browser/deletion uploader or duplicate tasks."
+    }
+  ],
+  "candidateGenerationRequiresPriorApproval": false,
+  "journalProtocol": "latest-occurrence-first-claim-v1",
+  "centralIntegrationPatch": "integration/shifts-central-consumer.patch",
+  "sourceRoutingPatch": "integration/shift-rules-routing.patch"
+}

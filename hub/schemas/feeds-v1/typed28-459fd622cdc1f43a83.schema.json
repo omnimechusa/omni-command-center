@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "minLength": 16,
+  "pattern": "^[\\s\\S]*<(?:html|div|table|section|p|span)\\b[^>]*>[\\s\\S]*</(?:html|div|table|section|p|span)>[\\s\\S]*$"
+}

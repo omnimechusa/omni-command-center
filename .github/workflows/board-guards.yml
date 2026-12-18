@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install tzdata openpyxl==3.1.5
+      - name: Install locked Hub dependencies used by board guards
+        run: npm --prefix hub ci --no-audit --no-fund
       - run: npm test

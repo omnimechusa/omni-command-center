@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "days": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "claimId": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "handoffAttempt": {
+              "type": "boolean"
+            },
+            "job": {
+              "type": "string"
+            },
+            "leaseUntil": {
+              "type": "string"
+            },
+            "liveVerified": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            },
+            "occurrence": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "quietLines": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "scheduledDate": {
+              "type": "string"
+            },
+            "seat": {
+              "type": "string"
+            },
+            "shift": {
+              "type": "string"
+            },
+            "sourceAudit": {
+              "type": "object",
+              "properties": {
+                "manualAcceptance": {
+                  "type": "boolean"
+                },
+                "receipt": {
+                  "type": "string"
+                },
+                "sourceFactsMatch": {
+                  "type": "boolean"
+                },
+                "sourceHashes": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "bytes": {
+                        "type": "integer"
+                      },
+                      "cloudCompletenessIndependentlyVerified": {
+                        "type": "boolean"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string"
+                      },
+                      "why": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "bytes",
+                      "origin"
+                    ]
+                  }
+                },
+                "summary": {
+                  "type": "object",
+                  "properties": {
+                    "backlogChecked": {
+                      "type": "boolean"
+                    },
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "filedCount": {
+                      "type": "integer"
+                    },
+                    "job": {
+                      "type": "string"
+                    },
+                    "journalReason": {
+                      "type": "string"
+                    },
+                    "mailOrFolderActionsPerformed": {
+                      "type": "boolean"
+                    },
+                    "modelReferenceSummary": {
+                      "type": "string"
+                    },
+                    "quietLineCount": {
+                      "type": "integer"
+                    },
+                    "sourceAt": {
+                      "type": "string"
+                    },
+                    "stale": {
+                      "type": "boolean"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "trustedWriterHandoffNeeded": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "backlogChecked",
+                    "complete"
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "manualAcceptance",
+                "receipt"
+              ]
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "status",
+            "seat"
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "days"
+  ]
+}

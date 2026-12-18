@@ -1,0 +1,64 @@
+{
+  "paths": [
+    "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+    "Open Construction Projects/Claude outputs/boards/maint/callback-links27.json",
+    "Open Construction Projects/Claude outputs/boards/parking/items.json",
+    "Open Construction Projects/Claude outputs/boards/parking/from-others27.json",
+    "Open Construction Projects/Claude outputs/boards/parking/suggested27.json",
+    "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+    "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+    "Open Construction Projects/Claude outputs/boards/content/posts.json",
+    "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+    "Open Construction Projects/Claude outputs/boards/content/questions.json",
+    "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+    "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+    "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+    "Open Construction Projects/Claude outputs/boards/jobboard/updateRequests.json",
+    "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+    "Open Construction Projects/Claude outputs/boards/cc/work.json",
+    "Open Construction Projects/Claude outputs/boards/cc/field-actions.json",
+    "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+    "Open Construction Projects/Claude outputs/boards/uniform/lines.json",
+    "Open Construction Projects/Claude outputs/boards/mgmt/todos.json",
+    "Open Construction Projects/Claude outputs/boards/spend/decisions.json",
+    "Open Construction Projects/Claude outputs/boards/spend/overhead-vendors.json",
+    "Open Construction Projects/Claude outputs/boards/cc/settings.json",
+    "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+    "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+    "Open Construction Projects/Claude outputs/boards/cc/dispatch-state27.json",
+    "Open Construction Projects/Claude outputs/boards/cc/field-decisions27.json",
+    "Open Construction Projects/Claude outputs/boards/cc/callback-decisions27.json",
+    "Open Construction Projects/Claude outputs/boards/cc/checkin-decisions27.json",
+    "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+    "Open Construction Projects/Claude outputs/boards/service/todo-state.json",
+    "Open Construction Projects/Claude outputs/boards/cc/active.json",
+    "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+    "Open Construction Projects/Claude outputs/boards/cc/rlearn.json",
+    "Open Construction Projects/Claude outputs/boards/cc/chat-refresh.json",
+    "Open Construction Projects/Claude outputs/boards/maint/refresh.json",
+    "Open Construction Projects/Claude outputs/boards/people/lucas.barker@omnimechusa.com.json",
+    "Open Construction Projects/Claude outputs/boards/people/josh.beggs@omnimechusa.com.json",
+    "Open Construction Projects/Claude outputs/boards/people/jack@omnimechusa.com.json",
+    "Open Construction Projects/Claude outputs/boards/people/timmitchell@omnimechusa.com.json",
+    "Open Construction Projects/Claude outputs/boards/jobboard/exclusions.json",
+    "Open Construction Projects/Claude outputs/boards/jobboard/excluded.json",
+    "Open Construction Projects/Claude outputs/boards/jobboard/exception-decisions.json"
+  ],
+  "patterns": [
+    "^Open Construction Projects/Claude outputs/boards/people/[a-z0-9][a-z0-9._+\\-]{0,63}@omnimechusa\\.com\\.json$",
+    "^Open Construction Projects/Claude outputs/boards/cc/exception-(?:requests|decisions)/[a-fA-F0-9-]{36}\\.json$",
+    "^Open Construction Projects/Claude outputs/boards/(?:pipe|plumb|duct|elec|electrical|hpwh|credits|rebates|loadcalc|heatwise|codes|qr|permits)/(?:config|runs|quotes|settings)\\.json$",
+    "^Open Construction Projects/Claude outputs/boards/cc/incentives/requests/[a-fA-F0-9-]{36}\\.json$",
+    "^Open Construction Projects/Claude outputs/boards/cc/tool-runs/[a-z0-9_-]+/[a-zA-Z0-9_.-]+\\.json$"
+  ],
+  "textPatterns": [
+    "^Open Construction Projects/Claude outputs/boards/cc/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){1,5}\\.(?:txt|csv|json)$"
+  ],
+  "folderPatterns": [
+    "^Open Construction Projects/Claude outputs/boards/cc/incentives(?:/requests)?$",
+    "^Open Construction Projects/Claude outputs/boards/cc/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){0,4}$"
+  ],
+  "copyPatterns": [
+    "^Open Construction Projects/Claude outputs/boards/cc/tool-runs(?:/[a-zA-Z0-9 _.-]{1,100}){1,5}\\.(?:txt|csv|json)$"
+  ]
+}

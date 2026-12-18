@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "required": [
+    "people"
+  ],
+  "properties": {
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "cards"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "rows",
+                "period_start",
+                "period_end"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "job_number",
+                      "work_date",
+                      "reported_hours"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "job_number": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "work_date": {
+                        "type": "string"
+                      },
+                      "reported_hours": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "clocked_hours": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "department": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "period_start": {
+                  "type": "string"
+                },
+                "period_end": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

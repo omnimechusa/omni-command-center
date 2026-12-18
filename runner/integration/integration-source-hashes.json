@@ -1,0 +1,11 @@
+{
+  "shifts.py": "b1a5f4a7e6ac166ca00cc6fac6fff34fa2702d3ff6f81c55830508438ad042db",
+  "shift-rules.txt": "00b20523286d86ae7486a47d1b7dcfc59493d0d6e0bd5abe809047cded550038",
+  "jobListChanged": false,
+  "appliedToCentralFiles": false,
+  "shiftsRawSha256": "c0ab894ec9e78f9fedff5fbed7d80e75d52d9b8a85031bc00bec94b0944503c9",
+  "hashConvention": "shifts.py legacy field is normalized UTF-8 LF; shiftsRawSha256 is exact disk bytes",
+  "proposedShiftsSha256": "904e638bc8f89caa98f625b0ebcadd9d2fe9fdee7087e58aceddb83e5e52ee45",
+  "consumerTests": "test_central28.py + test_consumer28.py",
+  "connectorFacingClaimBridge": "main integration pending; no live Claude pickup claimed"
+}

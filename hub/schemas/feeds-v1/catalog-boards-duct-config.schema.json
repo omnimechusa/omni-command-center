@@ -1,0 +1,230 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "H": {
+            "type": "object",
+            "properties": {
+              "collar": {
+                "type": "number"
+              },
+              "conf": {
+                "type": "integer"
+              },
+              "el": {
+                "type": "object",
+                "properties": {
+                  "l": {
+                    "type": "number"
+                  },
+                  "m": {
+                    "type": "number"
+                  },
+                  "s": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "l",
+                  "m"
+                ]
+              },
+              "exposed": {
+                "type": "number"
+              },
+              "flex": {
+                "type": "number"
+              },
+              "height": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  }
+                }
+              },
+              "pen": {
+                "type": "integer"
+              },
+              "perLb": {
+                "type": "number"
+              },
+              "src": {
+                "type": "string"
+              },
+              "tap": {
+                "type": "number"
+              },
+              "trans": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "collar",
+              "conf"
+            ]
+          },
+          "INFL": {
+            "type": "object",
+            "properties": {
+              "asof": {
+                "type": "string"
+              },
+              "src": {
+                "type": "string"
+              },
+              "v": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "asof",
+              "src"
+            ]
+          },
+          "OMNI_D": {
+            "type": "string"
+          },
+          "QUOTES": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cal": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "delivery": {
+                  "type": "string"
+                },
+                "grease": {
+                  "type": "string"
+                },
+                "job": {
+                  "type": "string"
+                },
+                "liner": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "quote_no": {
+                  "type": "string"
+                },
+                "rr": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                },
+                "total": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "date",
+                "cal"
+              ]
+            }
+          },
+          "R": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "_at": {
+            "type": "string"
+          },
+          "_by": {
+            "type": "string"
+          },
+          "_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "H",
+          "INFL"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "docs"
+  ]
+}

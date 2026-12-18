@@ -1,0 +1,375 @@
+{
+  "kind": "local source rule recognition; no writes or source bodies; not live acceptance",
+  "at": "2026-12-17T13:07:24.855Z",
+  "rows": [
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/leadtime/items.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/callback-links27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/items.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/from-others27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/parking/suggested27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/content/posts.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/content/ideas.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/content/questions.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replyq.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/field-actions.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/incidents-decisions.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/inbox.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/settings.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/ui-decisions24.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/dispatch-state27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/field-decisions27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/callback-decisions27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/checkin-decisions27.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/active.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chat-refresh.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/rlearn.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/construction/todo-state.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/service/todo-state.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/decisions.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/overhead-vendors.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/updateRequests.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/refresh.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/uniform/lines.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/mgmt/todos.json",
+      "status": "recognized, document acceptance unverified",
+      "pageException": "Owner selected-site Management mirror supported; direct Joyce access excluded"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/people/lucas.barker@omnimechusa.com.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/duct/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/duct/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/elec/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/elec/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/hpwh/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/hpwh/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/credits/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/credits/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/permits/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/permits/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "owner",
+      "path": "Open Construction Projects/Claude outputs/boards/loadcalc/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/settings.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/sunk.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/rlearn.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/ui-decisions24.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/tools/pipe/config.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/tools/loadcalc/runs.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/tool-runs/loadcalc/result.json",
+      "status": "recognized, document acceptance unverified"
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/incentives/requests/12345678-1234-4123-8123-123456789abc.json",
+      "status": "recognized, document acceptance unverified"
+    }
+  ],
+  "recognized": 63,
+  "missing": 0,
+  "migrationRows": [
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/work.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/chatnames.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/chats-meta.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/chats.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/lastreplies.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/field-actions.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/incidents-decisions.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    },
+    {
+      "actor": "lucas",
+      "path": "Open Construction Projects/Claude outputs/boards/lucas/replyq.json",
+      "scope": "legacy own-drive import, not arbitrary file writes",
+      "recognized": true
+    }
+  ],
+  "migrationUnrecognized": 0
+}

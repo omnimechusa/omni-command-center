@@ -174,7 +174,7 @@ V.command_email = async () => {
   const groups = [...gm.entries()].map(([k, arr]) => { arr.sort((a, b) => String(b.received).localeCompare(String(a.received))); return {k, top: arr[0], rest: arr.slice(1)}; });
   RQ.cards = {}; RQ.groups = {}; let n = 0;
   groups.forEach(gp => { const c = gp.top;
-    if (!(c.folder && c.folder.id)) { const r = gp.rest.find(x => x.folder && x.folder.id); if (r) { c.folder = r.folder; c.folderWhy = 'suggested for an earlier email in this thread'; }
+    if (!(c.folder && c.folder.id) && !String(c.draftedBy || '').startsWith('pc-codex/')) { const r = gp.rest.find(x => x.folder && x.folder.id); if (r) { c.folder = r.folder; c.folderWhy = 'suggested for an earlier email in this thread'; }
       else { const pr = fpPredict(FOLDERS_NOW(), c.subject, c.from); const subjHit = pr && !pr.close && pr.why.replace(/@\S+/g, '').match(/matched\s*[a-z0-9]/i);
         const l = learn.find(x => x.sender === (c.from || '').toLowerCase());
         if (subjHit) { c.folder = pr.folder; c.folderWhy = 'guessed from the subject: ' + pr.why; }

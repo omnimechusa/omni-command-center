@@ -1,0 +1,2855 @@
+{
+  "version": 1,
+  "generatedAtUTC": "2026-12-17T12:22:48.743732+00:00",
+  "scope": "original74 actual feeds; current GET/browser readers, every listed seven-day SP content version, proven local copies; not all UI/production authentication",
+  "baselinePrivateInventorySHA256": "e0c5420ab0a06414beeeef1a946a09dd87963402ad64664ea0dacb8f01b7b419",
+  "currentLive": {
+    "feeds": 74,
+    "pass": 74,
+    "extraCSVCurrentFeeds": 5,
+    "syntheticFixtureIsNotLiveEvidence": true
+  },
+  "history": {
+    "versionsListedAllAges": 4383,
+    "availableWithinWindow": 3372,
+    "copiesRead": 3372,
+    "compatibleCurrentContract": 3341,
+    "compatibleVersionedReadContract": 30,
+    "correctlyRejectedCorrupt": 1,
+    "unavailable": 0
+  },
+  "historyResult": "3371 compatible valid copies; 1 actual corrupt historical JSON correctly refused, not rewritten or accepted",
+  "localCopies": {
+    "backupFilesRead": 16,
+    "syncedPrimaryFilesRead": 51,
+    "producerCSVFilesRead": 29,
+    "producerCSVRoleCounts": {
+      "producer output candidate (not a historical SharePoint version)": 2,
+      "per-period/intermediate exporter output": 27
+    },
+    "sameSyncedFileNotCountedAsHistoricalBackup": true
+  },
+  "writerGuard": {
+    "feeds": 74,
+    "pass": 74,
+    "badWritesRefused": 293,
+    "failedMethods": 0,
+    "installedHelperSHA256": "7dd21474ca0f1d4b32a907ab1ac8eddf72e33523f8808e7ee16fa484d74257f7",
+    "guardSHA256": "44a7cccbbf8e7f727c791f0fc268678c529a08d4ba6b85a67a4413e863feb87f",
+    "candidateAdapterSHA256": null,
+    "privateCandidateOnly": false,
+    "productionGuardEdited": false,
+    "deployed": false,
+    "businessValuesUsed": false
+  },
+  "scopedWriterGuard": {
+    "contracts": 29,
+    "pass": 29,
+    "badWritesRefused": 87,
+    "failedMethods": 0,
+    "guardSHA256": "44a7cccbbf8e7f727c791f0fc268678c529a08d4ba6b85a67a4413e863feb87f",
+    "productionFilesChanged": false,
+    "deployed": false
+  },
+  "runtimeSources": {
+    "hub/src/contracts.js": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df",
+    "hub/src/text-contracts.js": "479db204965231088eaae99bcfe7d210433d5e03af51bf9410b702ceb5a51798",
+    "tools/schema74-read28.cjs": "45edf1dfa9a22ff0d8a3ec25ed08b84085e9dcf34b0436f676f1ae6ea8258586"
+  },
+  "actualConsumerProofs": {
+    "folderTree": {
+      "status": "PASS",
+      "adapterCodeSHA256": "d9a887337dc608d36a54dd02dfb98838dee7c1216815f708e5ec2f0bdbf4e1d5",
+      "runtimeContractCodeSHA256": "63cd3df768bca74b46f51de65f2fd1bfdbd3f4efe0abd1977fd2ae7a4f0af8ea"
+    },
+    "todoSnapshot": {
+      "status": "PASS",
+      "consumer": "app5.js L.todoBoard1204 + todoGroup1204",
+      "sourceListCount": 21,
+      "selectedGroupTasks": 3,
+      "sourceReadCalls": 1,
+      "upstreamBranch": "delegated API deliberately unavailable in this harness to exercise the real snapshot fallback",
+      "privateValuesPersisted": false,
+      "adapterCodeSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+      "runtimeContractCodeSHA256": "63cd3df768bca74b46f51de65f2fd1bfdbd3f4efe0abd1977fd2ae7a4f0af8ea"
+    },
+    "nativeWorkbooks": {
+      "inputs": 2,
+      "actualExistingBrowserReadersPassed": 2,
+      "valuesPublished": false
+    }
+  },
+  "malformedHistoricalNegative": {
+    "feedId": "catalog-boards-proposal-meta",
+    "sourceSHA256": "83acce8cff053ecb1dd5f36bf2fad7bc51ee4720e1d17b0c43afa1b029264ec3",
+    "bytes": 11,
+    "differentRootInvestigations": 3,
+    "revisitedAtEnd": true,
+    "browserRejected": true,
+    "PCGuardPreservedLastGood": true,
+    "sourceChanged": false
+  },
+  "rows": [
+    {
+      "id": "catalog-boards-cc-chats",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "d3fffa063948bbc415ba5d4454dd86f4894c4dc737344937e003162992b75fba",
+        "bytes": 570926,
+        "observedAtUTC": "2026-12-17T12:19:29.736385+00:00",
+        "schemaSHA256": "d07cb917ddf603f399b7d864f3689ec5b6c0335c21423a39eca7bd5815c58d7d",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 46,
+        "availableWithinWindow": 10,
+        "copiesRead": 10,
+        "compatibleCurrentContract": 10,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e033936cc6d7b4dd6e63c51902eb29510a9513ccbf1c51167f5acbc2b3dc95b8"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-mail-folders",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "26056cb33118d2931f1f142e40a62fdbb4e3918af4531c6348bcf1635245f82b",
+        "bytes": 179061,
+        "observedAtUTC": "2026-12-17T12:19:30.101207+00:00",
+        "schemaSHA256": "a1fd52c1a259df06d28fa61a3b4ab3dfcd6da599952f899610e3b5752a119b35",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 30,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "52a9e2e16bc3ff16fd114f17d1ce2aaa5e0f0609d739e129a4187cc977432376"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-permits-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/permits/runs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "d40b05870826562039fa639251fb65c1f08afef4297f46cec0b32d6c88ec6ce1",
+        "bytes": 81490,
+        "observedAtUTC": "2026-12-17T12:19:25.198423+00:00",
+        "schemaSHA256": "75948807d709edbeeeb06e65bfbb6b264d3dca96457fa2b6dba07977774c4fe4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 3,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-spend-overhead-vendors",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/overhead-vendors.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "18b7c39e4f8a109494e758a7e9e84c1988462355b59a8396ac64e4eef021f576",
+        "bytes": 2493,
+        "observedAtUTC": "2026-12-17T12:19:24.156338+00:00",
+        "schemaSHA256": "35f4759c6bbc0166cfbf323eb67305c15a3bad48ba24d4a3ae9b9e3d2d191338",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 17,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-todo-snapshot",
+      "path": "Open Construction Projects/Claude outputs/assistant/todo-snapshot.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "04af3cabe87b3d0213fc8a5fcfb4a2491ba8ace5c759086cd5eb4a084ab8ffae",
+        "bytes": 614619,
+        "observedAtUTC": "2026-12-17T12:19:46.215777+00:00",
+        "schemaSHA256": "d34702c6f42ee04df77d4ff385f5c60868f6f04163b9302ec4f67dc9a5286db4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 501,
+        "availableWithinWindow": 336,
+        "copiesRead": 336,
+        "compatibleCurrentContract": 336,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "1bb84417ea208763e13d88621382956bfdbd1aa53595dcb407c230a4d9f15cb8"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-qr-jobs",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/jobs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "c30914d39d76929617eb65b54219cb93f04c3e7b75be0ccee12393eace647921",
+        "bytes": 18422,
+        "observedAtUTC": "2026-12-17T12:19:34.401918+00:00",
+        "schemaSHA256": "993545112f8bd4ee9e5fb0faf60badc67fa76baab574e94e6d06a74dbe7b9f1f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 9,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "075599605798a6a9748f54f46d55af6959f70cd1217829cc8748278f883ebf0a"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-crm",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/crm.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "1f6a17070aee1e9d3ac079c17afabd3ad4e4df764780d67719abadd35cfa17c9",
+        "bytes": 442652,
+        "observedAtUTC": "2026-12-17T12:19:26.833330+00:00",
+        "schemaSHA256": "f16dea79e677ec08cf89bf36166dfe439183f7117fc2a14fad3e941908c8d73c",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 59,
+        "availableWithinWindow": 20,
+        "copiesRead": 20,
+        "compatibleCurrentContract": 20,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e95be3f064faaf70cf04e290383df15dd96ed73bb0489f24088e82cde8836d90"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-marketing-ref",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/ref.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "4e3838bfc7d8d75ed9777bb21551ac01bea2503e787da2321980c6a4ffdfcf67",
+        "bytes": 33730,
+        "observedAtUTC": "2026-12-17T12:19:37.231183+00:00",
+        "schemaSHA256": "7a17a08cd296ed25107893581cb3b8b7d68e9616512f8879ca65de62a5711d79",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-finance-scorecard-jobs",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/scorecard/jobs.csv",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "4fcb8ff791080b5b8a9cd4de339aa19be6695418ea94f3777d75b81b07de8a11",
+        "bytes": 363023,
+        "observedAtUTC": "2026-12-17T12:19:35.221437+00:00",
+        "schemaSHA256": "22e24b33582bd51a21dd729379336da776ad073fa377069e8464816171299456",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": null,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 23,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "f6bddb0ff9de7a24f23166c6b915ba474e41a989559c4bfb166b41ae0529fc4c"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-bids",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/bids.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "f80776b0bd16dad9f3a51d68dc0a3025f5a704dfd3bf6b73f57bb7f206f92466",
+        "bytes": 260637,
+        "observedAtUTC": "2026-12-17T12:19:27.781282+00:00",
+        "schemaSHA256": "35c0abb0b5edb0ebfc13ea9fd95edbe85a6ad2a9d10ae63a28a19fcaead8e865",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 70,
+        "availableWithinWindow": 30,
+        "copiesRead": 30,
+        "compatibleCurrentContract": 18,
+        "compatibleVersionedReadContract": 12,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "9538e5c192c1cbf7cee0f922b98e202f17205e6fc52d5e48bc82f9c26e78b5f5"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-people-roles",
+      "path": "Open Construction Projects/Claude outputs/boards/people/roles.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "f885c8e0ef03eeffc176402f613796239e43965f3b1cbd1f6cc73cbd35c653f3",
+        "bytes": 5232,
+        "observedAtUTC": "2026-12-17T12:19:46.439023+00:00",
+        "schemaSHA256": "8f7b81e63753d2cf653f046b9295d3b6aec54f388fbcba8324356dc399afb84f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 2,
+        "copiesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "6c216ae0a20350154442dcb33e834fc347f479da5bbc50c4ba4bf79276b4f35d"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 1,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-30-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-30/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "2c9f5e40fd1720dbb3edb8ffb85a87630486d279747e6fb46c44ef7afd12d198",
+        "bytes": 25911,
+        "observedAtUTC": "2026-12-17T12:19:30.806351+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-spend-recs",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/recs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "93645c575edb13b2f4195d1f8df2bd9fdaed744416b11463993a831de4fc2567",
+        "bytes": 3091,
+        "observedAtUTC": "2026-12-17T12:19:23.457219+00:00",
+        "schemaSHA256": "10ba173c473515bc4106c9445853ba52f0f5591c0191e9a717cc681f847a831e",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 30,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "3dc69dcf85b0f361f6d4b5ed3b93e9529b8898088754a5fe3c5414d59ffa9354"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-cc-work",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/work.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "dbf3ee58157bb27ff2f443de6f40bb89a41c6284122fbf580af59b32dbe84630",
+        "bytes": 15293,
+        "observedAtUTC": "2026-12-17T12:19:24.295396+00:00",
+        "schemaSHA256": "c8583f51d053c461a2f0e5651b9b4101672499084e1bfb38ecb7c080cb7011d8",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-03-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-03/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "b1e2045086667e7c40201d0d77ed4112b9bbed40a076ebdcd4b805c2e95b94c9",
+        "bytes": 35301,
+        "observedAtUTC": "2026-12-17T12:19:44.628663+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-hpwh-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/hpwh/runs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "41e81df17ea374ebf0ad114451e336c8db2e77e096d84948ed801733a14ef13d",
+        "bytes": 215563,
+        "observedAtUTC": "2026-12-17T12:19:36.218891+00:00",
+        "schemaSHA256": "75948807d709edbeeeb06e65bfbb6b264d3dca96457fa2b6dba07977774c4fe4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 27,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "f4f0ea111f064035a6a9e1c6555c9f35f7f2ffa94809de2f7f65520e617f659a"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-people-josh-beggs-omnimechusa-com",
+      "path": "Open Construction Projects/Claude outputs/boards/people/josh.beggs@omnimechusa.com.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "85a076a809fe9580b1e0f6a8c29f650f38b42d43a7ab9072034b314b5d5088bd",
+        "bytes": 1097,
+        "observedAtUTC": "2026-12-17T12:19:42.175065+00:00",
+        "schemaSHA256": "9613588bba18b5c9f4e0d89f1917e637e8084574024fb7f07fe2bf6c8659c9fe",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 5,
+        "copiesRead": 5,
+        "compatibleCurrentContract": 5,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "0fbb57b30430c8d3f4fb9af0f96335e69d9e53e3bc3adb2754410c6ac0c9c10b"
+      },
+      "localCopies": {
+        "provenBackupsRead": 2,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-finance-qbo-bank-accounts26",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/bank-accounts26.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "ef2d7a5658cc9617eda9496f47ce90b378fb7f0b5e697f85794320237d3fb0a4",
+        "bytes": 839,
+        "observedAtUTC": "2026-12-17T12:19:31.830350+00:00",
+        "schemaSHA256": "6d12ea7db739c6e66e254d33b4a7d1954bd1bb305bb5815f6f8b6bf5f59757c2",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 10,
+        "availableWithinWindow": 10,
+        "copiesRead": 10,
+        "compatibleCurrentContract": 10,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "daa38f46fe1a4589e01d50793bc355f2761305deeb848c43335549b935c44565"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-finance-qbo-live",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/qbo/live.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "da04731d0ab4bedbfae3691bc93342b3498a9059471628ad7579506249577512",
+        "bytes": 87660,
+        "observedAtUTC": "2026-12-17T12:19:32.668709+00:00",
+        "schemaSHA256": "16461b837c4b0103e872c8d01a80fc5f11a87d3deea7bc33504d704c9b5e8688",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 122,
+        "availableWithinWindow": 86,
+        "copiesRead": 86,
+        "compatibleCurrentContract": 86,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "6824e94f0cbfeac7d2c06a5341e598270f27190faecf22c3b733a387aa42b995"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-10-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-10/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "77fbf2178a14744c9f1ff8019794c4f8b5656fb1a199f052202a54502e0058f8",
+        "bytes": 49692,
+        "observedAtUTC": "2026-12-17T12:19:48.307755+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "464b086ee62ba20b0bde6b089fb3ed55e10eda42919fe2860a96a4d70c1fe4dc"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-operations-request-receipts26",
+      "path": "Open Construction Projects/Claude outputs/boards/operations/request-receipts26.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "8d90532d4fb6b71a81777522bc3c736d8ebb877cb253250a8e58e70dcbf86db6",
+        "bytes": 164,
+        "observedAtUTC": "2026-12-17T12:19:14.962311+00:00",
+        "schemaSHA256": "870683dfc121001fba8f995d981988292010f78b230b664679426d68b9a6d877",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 177,
+        "availableWithinWindow": 177,
+        "copiesRead": 177,
+        "compatibleCurrentContract": 177,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "9333f98faa682278e346e24c347036fdc36aa7c9c48b8f31cdfebe372b122f0d"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-cc-sig-block",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/SIG-BLOCK.html",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "55321c910438bbe58397a5a137b65c8ec38135df663edc403534415974113511",
+        "bytes": 5641,
+        "observedAtUTC": "2026-12-17T12:19:39.173152+00:00",
+        "schemaSHA256": "e190c06fd40f7dc3517939a4ae755592f2074c5342cfe7354da3db1ab7df70dd",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": null,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-maint-status",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/status.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "ab3df0ce1b8fc45e8b45fc8ccb9aee67e7dd0474007cc1f99af6bacb85c581ad",
+        "bytes": 998,
+        "observedAtUTC": "2026-12-17T12:19:20.653061+00:00",
+        "schemaSHA256": "a4603d19b4e50b8f75000df662a274b1371990923a632c9ee0c12ad93368f141",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 67,
+        "availableWithinWindow": 63,
+        "copiesRead": 63,
+        "compatibleCurrentContract": 63,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "a0e0fbe7bf10a564a652837746c16380cbc6ec4f58501ed242e0443b49e4d262"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-qr-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/runs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "ff6278a5002c9728670c8929266807c067d159d1677ba31bc1dfa946bfb6f56e",
+        "bytes": 5490,
+        "observedAtUTC": "2026-12-17T12:19:17.776495+00:00",
+        "schemaSHA256": "75948807d709edbeeeb06e65bfbb6b264d3dca96457fa2b6dba07977774c4fe4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 2,
+        "availableWithinWindow": 2,
+        "copiesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "9c9135949af7805084e86ec570b4bbf37eb87378ca0d3dc99ed7ba211ce0fbc9"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-filing",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/filing.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "8a947742f39091514b7e354b84fd638985a5779d48b2a3fa145cc32accbbe7c1",
+        "bytes": 193058,
+        "observedAtUTC": "2026-12-17T12:19:28.231869+00:00",
+        "schemaSHA256": "ddaa5da01ee91426af23977c65ac5d680336aa0a4c999e96a75444da50127a69",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 33,
+        "availableWithinWindow": 13,
+        "copiesRead": 13,
+        "compatibleCurrentContract": 13,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "782924ed5f4298661a2933e2ec8dfc22aaf72c4d363f3829547854708b6424f8"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-mail-folders-4",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-4.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "c91f536cbdbea348cf0c9c774748e6c2470032ca9c3c1c3978c56659908781e4",
+        "bytes": 180458,
+        "observedAtUTC": "2026-12-17T12:19:29.227075+00:00",
+        "schemaSHA256": "a1fd52c1a259df06d28fa61a3b4ab3dfcd6da599952f899610e3b5752a119b35",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 27,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "98b94dd8d9f6a988ff997fd35f168ffed0b08d6f7224ce967570399a836f651f"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-finance-plan",
+      "path": "Open Construction Projects/Claude outputs/boards/finance/plan.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "b5bade46874626de54dfaa506a7b1f015b411e4ed45f220bf32deb68a7ab741c",
+        "bytes": 5033,
+        "observedAtUTC": "2026-12-17T12:19:08.696510+00:00",
+        "schemaSHA256": "3e43bcc0c329970f788096c538c9d11ddaebecbceff937baf02a350ac09f9071",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 2,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 1,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-23-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-23/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "95e02c4fdf469c04da3d733904e0a29eb88f88c19978ee7172824fb6091ffb83",
+        "bytes": 124514,
+        "observedAtUTC": "2026-12-17T12:19:47.401567+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-08-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-08/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "743a9742550a8bf5f5fff244a5b3ac3268bf6ae9d87510693345818468d9fb3e",
+        "bytes": 46298,
+        "observedAtUTC": "2026-12-17T12:19:35.397988+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-cc-sunk",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/sunk.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "0e113ce30679428ec24d7e402dc54020c64dcb1b53e0b4ca8d587baf6de253c7",
+        "bytes": 3254,
+        "observedAtUTC": "2026-12-17T12:19:38.228874+00:00",
+        "schemaSHA256": "e6fb38853d9c968f27e3f3675267675048c18561be7d6a2f8c5e4d5b2644a608",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 46,
+        "availableWithinWindow": 5,
+        "copiesRead": 5,
+        "compatibleCurrentContract": 5,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e626487eb462eadc8fdc7e57a90613d1fdf1a814d8740bf26a5b8b9621660107"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-pipe-config",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/config.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "738bccfec9e0ac08631d4723fd786c8d60b4f76741fdbfd165822229f96c6177",
+        "bytes": 2997,
+        "observedAtUTC": "2026-12-17T12:19:43.066314+00:00",
+        "schemaSHA256": "48911a591161447835617503d8f6229d3c5114ed20691876989a48897e132ab0",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 8,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "9fab6fbad6aa0b71aaaee32bcccaefbdafa2fdaf47f7198da7e1c943f648f39b"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-qbo-batches",
+      "path": "Open Construction Projects/Claude outputs/boards/qbo/batches.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "fbd0729c737968e1ca00c761180ed7f5fccda99ceeeb8c52e93561c9a24927cc",
+        "bytes": 92815,
+        "observedAtUTC": "2026-12-17T12:19:15.080447+00:00",
+        "schemaSHA256": "a4bb933bd62c2b4625beed0961fb23f45a50b938483abbb67f2f4be6e4b7c05a",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-spend-flags",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/flags.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "f571ab6b8a65db86b8afa18ccd11f2acabad94eea298cdb0e184881ca60ccd54",
+        "bytes": 589011,
+        "observedAtUTC": "2026-12-17T12:19:34.542821+00:00",
+        "schemaSHA256": "645dd6261acfda2c73f721d7c2ec5439c3e0db4a4c01fd05bc16946be282801e",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 30,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 6,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "bd36c43791ada86a64b94357163426bf293b4c26cad60dcfd3f6dd46cbf718ef"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-mail-folders-3",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-3.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "38024e957170597140ee057e6f04f73cbeda7d1f05e3aa46e89fcc029d937763",
+        "bytes": 179727,
+        "observedAtUTC": "2026-12-17T12:19:32.832155+00:00",
+        "schemaSHA256": "a1fd52c1a259df06d28fa61a3b4ab3dfcd6da599952f899610e3b5752a119b35",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 27,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "bc458eaf93f338ac0c0ef9d1a80cd1fdbc31157c9d77bd79a167146451183076"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-jobs",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/jobs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "c997bae86a37de51d3e255e2d6261f646fb1b7aa2110d183a788ed88e9e3842a",
+        "bytes": 21742,
+        "observedAtUTC": "2026-12-17T12:19:33.649122+00:00",
+        "schemaSHA256": "bd0bf194043730b399effd3392dfb79153e0075b0bb3194d18ced6a0f8352559",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 3,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-followups",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/followups.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "d130f6c293be5af1f605b5ad8c1d072e7b89ae966a89abc11d824a73aa074947",
+        "bytes": 147875,
+        "observedAtUTC": "2026-12-17T12:19:28.782012+00:00",
+        "schemaSHA256": "b09cd9e5d4d8322f36f1357619978db7311257732b4f9481d4ca21898f89d2fd",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 50,
+        "availableWithinWindow": 14,
+        "copiesRead": 14,
+        "compatibleCurrentContract": 14,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "bfd4d236c085e584fe361c49b0b4c63ec9be6d9894f8ce60448e50418b3af5f9"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-cc-replymeta",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/replymeta.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "e1dbc5b0ce4a6269a6cfad642e0ebbc566cef6734c60cf509a37126e5d656616",
+        "bytes": 10636,
+        "observedAtUTC": "2026-12-17T12:19:19.762843+00:00",
+        "schemaSHA256": "b79c6e12d3e8153ee6fd656c32c574a25b21b502e2de08b878da5936c7dd2657",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 99,
+        "availableWithinWindow": 25,
+        "copiesRead": 25,
+        "compatibleCurrentContract": 16,
+        "compatibleVersionedReadContract": 9,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "8b98588af978e8ccabfe800927d308b64d7f0d5e7bbaae247a3e54f66adf3b5c"
+      },
+      "localCopies": {
+        "provenBackupsRead": 2,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 2,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-permits-desk-data",
+      "path": "Open Construction Projects/Claude outputs/permits/desk-data.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "5cf3c91b27ea4fe7bac608361cef9e5f3fab5ba56261cd9b07315aec9409f437",
+        "bytes": 126596,
+        "observedAtUTC": "2026-12-17T12:19:43.612772+00:00",
+        "schemaSHA256": "a3877213171837f61344b8481d5627d6a208ee23de029ed6dafdeee2c8f2f1b5",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 10,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "09b34578ec4227725389d99f28e7c18595bc1be434d70fb7a5c4ea6eb4146c10"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-mail-folders-5",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-5.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "b69059aba284ce29243f2df84f741083a9f6542c277ace2652b6128f4b92c945",
+        "bytes": 35050,
+        "observedAtUTC": "2026-12-17T12:19:25.074979+00:00",
+        "schemaSHA256": "a1fd52c1a259df06d28fa61a3b4ab3dfcd6da599952f899610e3b5752a119b35",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 27,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "5b2d8f2784874707535c3347d9e73d3f3bbe1e008c10167a34689c686c5a58b0"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-people-lucas-barker-omnimechusa-com",
+      "path": "Open Construction Projects/Claude outputs/boards/people/lucas.barker@omnimechusa.com.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "ab2a90e45fabf5e12d4740327b8268881ab3734255ac43106d6e926d1e67cb16",
+        "bytes": 1351,
+        "observedAtUTC": "2026-12-17T12:19:40.214875+00:00",
+        "schemaSHA256": "eddfaaded3da2cd3df552e66c2a2efa8ac49f5c6282029d7fde8c669c39f5064",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 5,
+        "copiesRead": 5,
+        "compatibleCurrentContract": 5,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "809d35745246d0c549627c574b9f4f4b3e7aae89e786a732c54205f35579ab06"
+      },
+      "localCopies": {
+        "provenBackupsRead": 2,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-content-sitechecks",
+      "path": "Open Construction Projects/Claude outputs/boards/content/siteChecks.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "04ff6a6f4331fd6324ec484c7bf6bafc533e87983c6449d5ea5e90777d5e177b",
+        "bytes": 133065,
+        "observedAtUTC": "2026-12-17T12:19:47.981284+00:00",
+        "schemaSHA256": "6730ad5caf6b3b534cff116c89b36831e2e806e7e77504fef81e21a2d26d8ae4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 32,
+        "availableWithinWindow": 6,
+        "copiesRead": 6,
+        "compatibleCurrentContract": 6,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "5dd349c5d1e5cf5dc5d5495558e45bc59efb66d7a7f17231daebf27ad6f5a646"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-operations-wrapup-team",
+      "path": "Open Construction Projects/Claude outputs/boards/operations/wrapup-team.html",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "bfb9536c37af23d52467e159f727eb67075c4c6c9f2684dadde82f148d88479f",
+        "bytes": 119544,
+        "observedAtUTC": "2026-12-17T12:19:08.696510+00:00",
+        "schemaSHA256": "e190c06fd40f7dc3517939a4ae755592f2074c5342cfe7354da3db1ab7df70dd",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": null,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 3,
+        "availableWithinWindow": 3,
+        "copiesRead": 3,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "47d416d83054800d01d51e581b2b7ff0ca08df247d9375cffc6cb4943a3f3bc7"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-permits-source-status26",
+      "path": "Open Construction Projects/Claude outputs/boards/permits/source-status26.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "88a8262855e78e4431fc55c7bfeaa27da37f75c1181e85abe9b02186c335666c",
+        "bytes": 314,
+        "observedAtUTC": "2026-12-17T12:19:41.285150+00:00",
+        "schemaSHA256": "b2c21b7808561f0171599938b52c3c81c0e8122c2f92f6d6e2fcadecd1fd3ae5",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 177,
+        "availableWithinWindow": 177,
+        "copiesRead": 177,
+        "compatibleCurrentContract": 177,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "a7db1a4a8afdf6cb25199c87bac577d18d5d1eaa68404fea4ce9196af000a12e"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-gate-project-docs-last-success26",
+      "path": "Open Construction Projects/Claude outputs/gate/project-docs/last-success26.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "253fb8b17cfd24cc16400de3e716774c6b88b5687558d62d8f8a30f28915e619",
+        "bytes": 45,
+        "observedAtUTC": "2026-12-17T12:19:27.361535+00:00",
+        "schemaSHA256": "3d7f7e22da967a2dec286949227e8d7b4653d852528e3155048e98d2b265b5bc",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 2,
+        "availableWithinWindow": 2,
+        "copiesRead": 2,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "d6b0caccd29dcbf45ced5e3a7b782a7fef2a6e80e81770e6fe08ff7d1eb48be3"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-04-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-04/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "fda9c76545a78b774087d177034e5d2260854a6f3e1cc7467827d90084702440",
+        "bytes": 57387,
+        "observedAtUTC": "2026-12-17T12:19:15.943649+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-people-jack-omnimechusa-com",
+      "path": "Open Construction Projects/Claude outputs/boards/people/jack@omnimechusa.com.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "65af4157bf7f0d2568822100657321dbd91a34b24a1d56b37dec1c285c22f79e",
+        "bytes": 1080,
+        "observedAtUTC": "2026-12-17T12:19:22.162202+00:00",
+        "schemaSHA256": "9613588bba18b5c9f4e0d89f1917e637e8084574024fb7f07fe2bf6c8659c9fe",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 5,
+        "copiesRead": 5,
+        "compatibleCurrentContract": 5,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "3f2a1a58da4e488de1baf6ddd832347ae794690b5b25eec7ee6a3cfb3c9e69d7"
+      },
+      "localCopies": {
+        "provenBackupsRead": 2,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-cc-chats-meta",
+      "path": "Open Construction Projects/Claude outputs/boards/cc/chats-meta.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "0f80cb12c2dc6cf4f251f6726a90e6e9ca7c2ad1590a2554adbfa9b2218a58da",
+        "bytes": 741,
+        "observedAtUTC": "2026-12-17T12:19:38.242820+00:00",
+        "schemaSHA256": "536352437a4d6f4e4d1a0a22c482d5fbd4b654f38324215b389e689c2f7cd038",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 46,
+        "availableWithinWindow": 10,
+        "copiesRead": 10,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 3,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "62a273484ea0effb650323af8019bf032e2be8ff5f0d2f0d8308f1d001bdf0bd"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 2,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-20-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-20/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "e6afd9881784729add25620d3f3c03231b2e04ceab3b44650c2939287ecd943e",
+        "bytes": 53024,
+        "observedAtUTC": "2026-12-17T12:19:40.151424+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-uniform-archive",
+      "path": "Open Construction Projects/Claude outputs/boards/uniform/archive.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "592ab4c307322d219be493b43d841c43b8dde7d5871cf61b17de5fa67023c589",
+        "bytes": 15430,
+        "observedAtUTC": "2026-12-17T12:19:19.302479+00:00",
+        "schemaSHA256": "29cc20d7559a80df5ec0b50d65f6d374e0bbf5529bfcbd7e632f47e0bd402dc1",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 501,
+        "availableWithinWindow": 501,
+        "copiesRead": 501,
+        "compatibleCurrentContract": 501,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "58c8eed81f26b735599d8a3100f1f5883f35ff297deed6964ffe3cddfdb973df"
+      },
+      "localCopies": {
+        "provenBackupsRead": 1,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-11-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-11/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "a1d3ea629a908ab5eb56f7ce5181aa575d378e09af1cac8558f4797b6495699f",
+        "bytes": 30058,
+        "observedAtUTC": "2026-12-17T12:19:17.701979+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "8a5fdbe8dd6d85f5320d0e765f6deacbe708eb261d3045ea1b415ae9bcb7d4d6"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-09-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-09/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "9493d8e28ce7bec599321e62431121f3d72bc402c24b9dc23f8b63d5cf375ca7",
+        "bytes": 37328,
+        "observedAtUTC": "2026-12-17T12:19:26.045572+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-uniform-lines",
+      "path": "Open Construction Projects/Claude outputs/boards/uniform/lines.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "04bd4c32a5fa5f95ab8762dd83a75f5546947fa0360f5bb81347a340581c5928",
+        "bytes": 775,
+        "observedAtUTC": "2026-12-17T12:19:39.224572+00:00",
+        "schemaSHA256": "fe0b059d1b1fc4ac3dfa45735a360832ab8d178782d80b5f7965c1a8c5656b19",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 501,
+        "availableWithinWindow": 501,
+        "copiesRead": 501,
+        "compatibleCurrentContract": 501,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "c467558ab8fecca7c039a87f1a9af0d0cfc6142ca4757932928c65fbd8d6c1dd"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-spend-status",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/status.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "bcd52cd44789e3710354d0ba982bc1f9769d9f55252baf978b9c5aab5737aef9",
+        "bytes": 159955,
+        "observedAtUTC": "2026-12-17T12:19:44.476567+00:00",
+        "schemaSHA256": "884f31a72b4f20584c63e4d0bd7636a4d6aa432df0beeb2ca8b9d5cbf49f53e1",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 30,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "279cbed13352fe4aeb321cdf86b0be68497b2935547145894cd1efbe11eeed06"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-catalog",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/catalog.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "8ab3a6e21994dcc0435ec9fa7d50da535e781d1cfabfd6c6479d7debab1728e7",
+        "bytes": 644018,
+        "observedAtUTC": "2026-12-17T12:19:41.116572+00:00",
+        "schemaSHA256": "6e72ad89a63b429f0a0d2d9fc93a788fce69c05cc5629b621d7fbce8e28a0f82",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 21,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "6919fc5fcafd3701aeda327128762ec3a85a586b121fe5f1e59d2620d8a88036"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-qr-agent",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/agent.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "a6d17494ee318389df50c3e680487103803e5d93a016b5d7f7fc7fc2c0d98d14",
+        "bytes": 732,
+        "observedAtUTC": "2026-12-17T12:19:14.077193+00:00",
+        "schemaSHA256": "38e03c99624f9249dca1be20c1c5ecfa06d734afb585edb90dd67015c6dbba0f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 501,
+        "availableWithinWindow": 501,
+        "copiesRead": 501,
+        "compatibleCurrentContract": 501,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "f893df02f00d530e05123543a0f179d04e187eb2ec733ae64f1b19008e13145c"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-maint-trips",
+      "path": "Open Construction Projects/Claude outputs/boards/maint/trips.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "5d7fbc6bcec1107bdccd908d8fed33f6bd44c78c714b2f7e52e5b3be74596aef",
+        "bytes": 167417,
+        "observedAtUTC": "2026-12-17T12:19:45.643174+00:00",
+        "schemaSHA256": "28dba5b7629080f6a719312ab091a1b9731929c044d1d367f590a003935ee5e3",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 65,
+        "availableWithinWindow": 61,
+        "copiesRead": 61,
+        "compatibleCurrentContract": 61,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "d3293111ef50eb365f48767fbbdba07ac70f8ccee932ad541fa64f97624db61a"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-27-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-27/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "173051852a0031d7e4f5439b1cbfd0a2a80a5076ba3f5b8398d029a37b23acf0",
+        "bytes": 4349,
+        "observedAtUTC": "2026-12-17T12:19:33.538234+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-people-timmitchell-omnimechusa-com",
+      "path": "Open Construction Projects/Claude outputs/boards/people/timmitchell@omnimechusa.com.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "a118b37d213742e2dfc818c121116662f5b8a050d947eb647a17eb318a9e606a",
+        "bytes": 1092,
+        "observedAtUTC": "2026-12-17T12:19:30.887613+00:00",
+        "schemaSHA256": "9613588bba18b5c9f4e0d89f1917e637e8084574024fb7f07fe2bf6c8659c9fe",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 5,
+        "availableWithinWindow": 5,
+        "copiesRead": 5,
+        "compatibleCurrentContract": 5,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "79f55e0f89729a618b8901e491905534fd7fc181418d246ff9e154e5c5048105"
+      },
+      "localCopies": {
+        "provenBackupsRead": 2,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-jobboard-exclusions",
+      "path": "Open Construction Projects/Claude outputs/boards/jobboard/exclusions.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "3fdcf1d675ca56f01d117358b98b2a894923fc95f4f26adc69417aad80f6e469",
+        "bytes": 77,
+        "observedAtUTC": "2026-12-17T12:19:16.920046+00:00",
+        "schemaSHA256": "47239ead3c4227d0c523fb4d1af5152dcdeeb0b97ea518d0c5465621af2f8c6f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 3,
+        "availableWithinWindow": 1,
+        "copiesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "12826eddb4f74d2faf37f80c6089e131a8cd472170dfed1995ac78923ec9341b"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-01-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-01/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "9d56f6eec08badfda5fe6ebeedd994c77f855c702a348a1687e267b0e477032a",
+        "bytes": 42638,
+        "observedAtUTC": "2026-12-17T12:19:43.805333+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-07-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-07/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "55c21abdca4365b990f25e39ed0d0118fce30ead66dbdefe7c43a2b2b3bd52ea",
+        "bytes": 82032,
+        "observedAtUTC": "2026-12-17T12:19:20.273186+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-pipe-runs",
+      "path": "Open Construction Projects/Claude outputs/boards/pipe/runs.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "06e081aefb09f2033a358ecee29afd97ce246bc1fc823e7acf5f28c111902c54",
+        "bytes": 1455,
+        "observedAtUTC": "2026-12-17T12:19:21.176898+00:00",
+        "schemaSHA256": "eb69e89513623a1f7463bea0c92e966ff96aa7f0864c2ce8f84207fccc0fa19f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-24-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-24/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "0dd64f06e7d608b25e686c62577bf976ab07941961e0c76623990a0313a4691a",
+        "bytes": 53062,
+        "observedAtUTC": "2026-12-17T12:19:16.793702+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-marketing-reviews",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/reviews.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "99118d6a666b8baa6f191bf1cba4d0c1cb296185236c7d1e5596b1055c281fc5",
+        "bytes": 21959,
+        "observedAtUTC": "2026-12-17T12:19:45.378339+00:00",
+        "schemaSHA256": "ffe867318829d472f7776e4b6ac4536292449561493ef3cb46cb6126f08cf116",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 83,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-assistant-mail-folders-2",
+      "path": "Open Construction Projects/Claude outputs/assistant/mail-folders-2.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "769729c96798189c232b6edd69a2d9052b1a1b93ba25544c33d75a7380e7a161",
+        "bytes": 180785,
+        "observedAtUTC": "2026-12-17T12:19:37.197562+00:00",
+        "schemaSHA256": "a1fd52c1a259df06d28fa61a3b4ab3dfcd6da599952f899610e3b5752a119b35",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 28,
+        "availableWithinWindow": 7,
+        "copiesRead": 7,
+        "compatibleCurrentContract": 7,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "991aaaae84c754708005f6ae6d4ca78a6ad02cc87a45a822f2f189d1f9b8acd8"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-11-25-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-11-25/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "9c747e1bc88bae849a60359413950fc69be78f8dd7e9b6a7e723a69ca960bd85",
+        "bytes": 38326,
+        "observedAtUTC": "2026-12-17T12:19:23.161061+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-spend-decisions",
+      "path": "Open Construction Projects/Claude outputs/boards/spend/decisions.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "f0cc98f47fd2c21e879fdf7cb65a0164338845b1080435bf5cf562f31e2faefd",
+        "bytes": 106,
+        "observedAtUTC": "2026-12-17T12:19:26.621547+00:00",
+        "schemaSHA256": "1148ea61561a9ebc84308ac9c0ff7408d61066258e55b3db29d25224eba60d5c",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-marketing-social-media-buildops-photos-2026-12-02-manifest",
+      "path": "Marketing/Social Media/BuildOps Photos/2026-12-02/manifest.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "299383dd979f83a5380da57a483f01eef6c975c7ac108d29ccc7017fb511b0ee",
+        "bytes": 61342,
+        "observedAtUTC": "2026-12-17T12:19:47.120636+00:00",
+        "schemaSHA256": "e24f0762155ced27d2ac04c13532fd3128c52e5a94dacc5e3052629ba33bbb64",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-qr-codes",
+      "path": "Open Construction Projects/Claude outputs/boards/qr/codes.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "e0b0c28ce3ef092d7364f276c279dbd0fd19a180a62ccd3c55573f5d7b93cf86",
+        "bytes": 3275,
+        "observedAtUTC": "2026-12-17T12:19:16.057861+00:00",
+        "schemaSHA256": "c9dffd1cd4b286cfc79b2749434df96506f7d3eb029ed51501bbf35f803c3f9f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 4,
+        "availableWithinWindow": 3,
+        "copiesRead": 3,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e5f9014ce6b8849db8fdec79babf4426e31790627dfb52ad71a7746154126266"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 3,
+        "compatibleCurrentContract": 3,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-operations-wrapup-team-status",
+      "path": "Open Construction Projects/Claude outputs/boards/operations/wrapup-team-status.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "57dc2f77284e0fe8b4d1f78a2e235313c0308005d64db1581cf6467ecd7133fc",
+        "bytes": 282,
+        "observedAtUTC": "2026-12-17T12:19:25.861323+00:00",
+        "schemaSHA256": "44fd4da357a9268991e3c653f69fb36b8f2abf12555dbb63cbb7266cc61159b6",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 180,
+        "availableWithinWindow": 180,
+        "copiesRead": 180,
+        "compatibleCurrentContract": 180,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "90cb0aa5ee63191be7448973cd364c63f8dbe51ee7caf2cb8b4ac40eefb00794"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-plumb-config",
+      "path": "Open Construction Projects/Claude outputs/boards/plumb/config.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "7aad49fd88387b05b2d31a262ebae43fc205c9e7da93b00539664d6389a9ca7e",
+        "bytes": 12807,
+        "observedAtUTC": "2026-12-17T12:19:42.014110+00:00",
+        "schemaSHA256": "8ab05698426ce773507d2b12a61eb6358876144016f59543e005af28ea29853f",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 2,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-marketing-settings",
+      "path": "Open Construction Projects/Claude outputs/boards/marketing/settings.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "e26962c5b6cc5aa54b3b1bcf174522780f1ceb219a52f18de0572d8892a468f7",
+        "bytes": 430,
+        "observedAtUTC": "2026-12-17T12:19:31.760351+00:00",
+        "schemaSHA256": "cfba66898ca782e2a0ff8ebd361d43d18d0721b609f2d5598b09220340e3a5c4",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 1,
+        "availableWithinWindow": 0,
+        "copiesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 0,
+        "compatibleCurrentContract": 0,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-mgmt-todos",
+      "path": "Open Construction Projects/Claude outputs/boards/mgmt/todos.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "20405af7e6b9eee8ee81aa964faf010793dfa35ecc3819becfe8066c8df0ebad",
+        "bytes": 21223,
+        "observedAtUTC": "2026-12-17T12:19:21.627035+00:00",
+        "schemaSHA256": "ce6c88f497cfc36a84de0d9a0d5e17ee50357f200df116075533e339f6f90072",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 501,
+        "availableWithinWindow": 501,
+        "copiesRead": 501,
+        "compatibleCurrentContract": 501,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 0,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "9434284518e78676d6fb0087c909ffd5b0b50338724a7417d8974cbf30724915"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    },
+    {
+      "id": "catalog-boards-proposal-meta",
+      "path": "Open Construction Projects/Claude outputs/boards/proposal/meta.json",
+      "current": {
+        "status": "PASS",
+        "HTTP": 200,
+        "sourceSHA256": "229326d33747a9ece4140fbe769c470f9e448df48f2da5af5ddd46dc2fa6ccdb",
+        "bytes": 142346,
+        "observedAtUTC": "2026-12-17T12:19:18.726479+00:00",
+        "schemaSHA256": "b228ee41ee157ea2fb5666bfbe134c1db7b3086cabf044289269474e513995ce",
+        "currentSchemaHashMatchesRead": true,
+        "actualHubGETExercised": true,
+        "browserJSONRead": true,
+        "actualReaderAdapterSHA256": "2736001379956ff23dc46f1b0513f819cc9d3fabfc17cbd4d350ea20e79cd2b8",
+        "runtimeContractSHA256": "b851391e8f1c1e2953882c43de7fb3c9a7bcd50f0193d8ed3e8a45161117c4df"
+      },
+      "sharePointHistory": {
+        "availability": "available",
+        "windowStartUTC": "2026-12-10T08:12:11.286267+00:00",
+        "versionsListedAllAges": 93,
+        "availableWithinWindow": 30,
+        "copiesRead": 30,
+        "compatibleCurrentContract": 29,
+        "compatibleVersionedReadContract": 0,
+        "correctlyRejectedCorrupt": 1,
+        "unavailable": 0,
+        "contentHashSequenceSHA256": "b0d98e714992828da6b42b54462ceff07c62339f5f462ad8690af9bd1c631544"
+      },
+      "localCopies": {
+        "provenBackupsRead": 0,
+        "syncedPrimariesRead": 1,
+        "compatibleCurrentContract": 1,
+        "compatibleVersionedReadContract": 0,
+        "unavailable": 0
+      },
+      "sourceValuesPublished": false
+    }
+  ],
+  "sourceValuesPublished": false,
+  "deployment": {
+    "broadPCGuard": false,
+    "productionFlagsChanged": false,
+    "cutover": false
+  },
+  "artifactQualification": {
+    "file": "artifact-contracts28-evidence.json",
+    "contracts": 10,
+    "actualBodiesQualified": 26,
+    "wirePayloadsUnchanged": true,
+    "programsExecuted": 0,
+    "artifactFormatPending": 0
+  },
+  "currentSourceAdditions": [
+    {
+      "id": "ideas-next-batch-input",
+      "current": "PASS",
+      "all13AvailableHistoryCopiesPassed": true,
+      "actualExistingProducerSemanticValidator": "PASS",
+      "sourceValuesPublished": false
+    }
+  ]
+}

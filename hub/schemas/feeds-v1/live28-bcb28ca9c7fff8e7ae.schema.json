@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ar": {
+      "type": "object",
+      "properties": {
+        "buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "dueByWeek": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amt": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "week": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "amt",
+              "n"
+            ]
+          }
+        },
+        "invoices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "b": {
+                "type": "string"
+              },
+              "c": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "due": {
+                "type": "string"
+              },
+              "late": {
+                "type": "integer"
+              },
+              "num": {
+                "type": "string"
+              },
+              "open": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "date",
+              "b"
+            ]
+          }
+        },
+        "pastDue": {
+          "type": "number"
+        },
+        "pastDueBy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amt": {
+                "type": "number"
+              },
+              "maxLate": {
+                "type": "integer"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "amt"
+            ]
+          }
+        },
+        "pastDueCount": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "total",
+        "buckets"
+      ]
+    },
+    "asOf": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "today": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "ar",
+    "today"
+  ]
+}

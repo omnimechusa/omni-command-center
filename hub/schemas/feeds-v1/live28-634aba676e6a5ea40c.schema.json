@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "checkedAt": {
+      "type": "string"
+    },
+    "lastGoodAsOf": {
+      "type": "string"
+    },
+    "needsSignIn": {
+      "type": "boolean"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "writer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "ok",
+    "lastGoodAsOf"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "at": "2026-12-17T12:50:26.718922+00:00",
+  "status": "FROZEN_PARENTREF_REPAIR_TESTS_PASS_OFFLINE_SOURCE_PROVEN_STRICT_PARITY_FAIL",
+  "actualQboCalls": 0,
+  "actualTokenRefreshes": 0,
+  "deploymentByThisWorker": false,
+  "automaticCutover": false,
+  "originalPurePortFilesFrozen": {
+    "hub/src/jobs/qbo-legacy/ar.mjs": true,
+    "hub/src/jobs/qbo-legacy/cash.mjs": true,
+    "hub/src/jobs/qbo-legacy/coverage.mjs": true,
+    "hub/src/jobs/qbo-legacy/index.mjs": true,
+    "hub/src/jobs/qbo-legacy/publication.mjs": true,
+    "hub/src/jobs/qbo-legacy/source-coverage.json": true
+  },
+  "sourceSHA256": {
+    "hub/package.json": "7e92054f7a796fccfcc7386145b5b3c7a97508db7b9de3366fc7bff1cf0f031e",
+    "hub/package-lock.json": "fd870852a0e97fa34dbd75da337021083dd6c6354c530cdbedee6572d0c6a412",
+    "hub/src/jobs/qbo.mjs": "10dbef9fc8758431fd579f133e8ff808502e2af6e551ec860e4f6e93fa62f2da",
+    "hub/src/jobs/qbo-invoker.mjs": "2c706c3c178c46d4024d8adc7cff95da69db74daf7fbc0bbf18f1168a634e65f",
+    "hub/src/jobs/integration.mjs": "47d7e283ae977267a843566ec44bf87634cad776830baf933d1593dd903917f3",
+    "hub/src/jobs/qbo-workbook.mjs": "ba3a1349e29ca29fb1d140488ec39f78ab3334b380711a4ff1ae1d48aef15856",
+    "hub/src/jobs/qbo-legacy/host.mjs": "395601eaaf660a9689b7762be8808648ca09ddc71c6b887279ea4bafe49576ba",
+    "hub/tests/jobs.test.js": "458107f1f68173f5409bd0e81d1a8abaef8e99e9216fabb7aa5a5110d936a4fe",
+    "hub/tests/fixtures/qbo-legacy28.mjs": "b9b9b2947390500c462949ca115e06d81fbd53ba35b7c693fc46c5cfa015067c",
+    "hub/tests/jobs-qbo-workbook.test.js": "db8138246028c508e40b50b9ff46800d3ef491a4982b293e5712b7a74334ebf7",
+    "hub/tests/jobs-qbo-legacy-integration.test.js": "38df90b083e9b3ee8a73a7ff8a4592e0019ec3cb3201d88bc2ad77c66e5698ab",
+    "hub/tests/jobs-qbo-shadow-five.test.js": "f627ebc23412e7cb6c652616e2ea455b7d8da0dbaeb9a22c3f84a0c55f4f2864",
+    "hub/src/jobs/qbo-legacy/README.md": "4ba419d90c8135bf24ec183747c6625de65517f5e3e9ebda7cf6856ae5a472e7",
+    "docs/qbo-legacy28-integration-results.md": "6de73b2ebdd31758b4cccb55f128a1cf755fae26283dd89d5dcc981c919a115f",
+    "hub/src/jobs/qbo-legacy/values.mjs": "42272b978585d87f2540c3f573aa4b24d6fdf4bf6903497e0cd6591b8dc0871e",
+    "hub/src/jobs/qbo-report-headers.mjs": "6743e704e448b3dfffdaf9047bf51ef6ddf28ddded336465db368b2befb809cb",
+    "hub/tests/jobs-qbo-report-headers.test.js": "f38b807099583bce07918cd2bf0f9ebf1ed32b8841129818205a126ce49a51b5",
+    "hub/src/jobs/qbo-source-capture.mjs": "43600ca913b62f9c4d6b53b11699bb725c4b639d2a806f5bcb85aa14f7a253e8",
+    "tools/replay-qbo-capture28.mjs": "6b15841223f21814e3a3b52d6c790582e89b630be80e6cac85478612c1330d2d",
+    "hub/src/jobs/qbo-legacy/pl-class.mjs": "ce828a21031924ddab260584d37872720c5bbc3d01194f1d25eef77b7a7bf425",
+    "hub/src/jobs/qbo-legacy/projections.test.mjs": "f207d4c8ed3eabe1960d065c691f6877331374e2ad06e53fe60c4e2cc06c939e",
+    "hub/tests/jobs-qbo-python-sum.test.js": "ad4629f5ad9f06bccc5a6d9c4e5646e2013655e179a719d0a5f389e4c28b2ee3",
+    "hub/tests/jobs-qbo-parent-codes.test.js": "79472f57a1466b0e19c5aa9243cbd45f4ed8676ff7664b5184d45ffcaf57f887"
+  },
+  "packageScriptMaintained": "node --test tests/ src/jobs/qbo-legacy/projections.test.mjs",
+  "mainOwnsGitAndStageDeploy": true,
+  "originalReadmeAmendedDocsOnly": true,
+  "hubRolloutRequiresResolvedContractManifest": true,
+  "mainOwnsOuterQboAllowlistChange": true,
+  "testResult": {
+    "node": "20.20.2",
+    "pass": 175,
+    "fail": 0,
+    "skipped": 0,
+    "command": "node --test tests/ src/jobs/qbo-legacy/projections.test.mjs"
+  },
+  "mainOwnedSubsequentAppSecurityTest": "Main owns outer qbo-finance allowlist/security test; included in current 175-test suite.",
+  "actualStage5FirstRun": {
+    "status": "failed-before-publication",
+    "reason": "qbo_legacy_report_name_date_or_basis",
+    "attempts": 1,
+    "byMain": true
+  },
+  "repairWorkerActualQboCalls": 0,
+  "repairWorkerTokenRefreshes": 0,
+  "originalValuesModuleAmended": "strict per-aging-report basis applicability; no report mutation",
+  "actualStage6": {
+    "byMain": true,
+    "headerChecksPassed": 10,
+    "error": "qbo_legacy_sources_or_reconciliation_incomplete",
+    "attempts": 1,
+    "published": false,
+    "oldFullSourceCaptureExists": false
+  },
+  "newPrivateSourceCapture": {
+    "artifacts": 8,
+    "writeOnce": true,
+    "byteReadbackRequired": true,
+    "beforeLegacyCompletenessGate": true,
+    "boardPublication": false,
+    "includesHttpHeadersOrCredentials": false
+  },
+  "actualCapturedSource": {
+    "manifestSHA256": "24e8ea99e867fe942572e9101c3d9f97a9b2a6c31ceb241470eaa4c58f6f12d8",
+    "artifactsVerified": 8,
+    "beforeBlockers": 3,
+    "afterConstructionBlockers": 0,
+    "sameSourcePCFunctionOracleDifferences": {
+      "live": 0,
+      "margins": 0,
+      "bank": 0,
+      "arCash": 0,
+      "plMTD": 0,
+      "plLM": 0,
+      "plYTD": 0
+    },
+    "oracleLimit": "Original named pure functions on API-derived grids/captured bodies; not proof of original XLSX/API representation equality."
+  },
+  "strictSnapshotParity": {
+    "pass": false,
+    "mismatchFiles": 4,
+    "businessFieldDifferences": 1780,
+    "allFieldDifferences": 1794,
+    "categoryCounts": {
+      "sourceDatesAndProvenance": 27,
+      "datedAPAging": 14,
+      "unresolvedPLDisplayRowsAndCodes": 1739
+    },
+    "businessByFile": [
+      23,
+      3,
+      0,
+      8,
+      1746
+    ],
+    "liveTwoRunAcceptancePasses": 0
+  },
+  "sourceCaptureReady": true,
+  "productionCutoverAuthorized": false,
+  "workerAuthCalls": 0,
+  "workerQboCalls": 0,
+  "authorizedOriginalFileAmendments": {
+    "hub/src/jobs/qbo-legacy/values.mjs": "Per-aging-report basis applicability fix",
+    "hub/src/jobs/qbo-legacy/pl-class.mjs": "TOTAL compatibility, duplicate guard, Python float-sum parity and explicit ParentRef source inheritance",
+    "hub/src/jobs/qbo-legacy/projections.test.mjs": "Concrete TOTAL/root regressions",
+    "hub/src/jobs/qbo-legacy/README.md": "Current source/live/parity outcomes"
+  },
+  "activityCountersScope": "This worker only; main coordinated and reported real live shadows separately.",
+  "mainReportedPriorLiveShadow": {
+    "operationId": "qbo28-20261217T124346Z-1-ebc1da10",
+    "httpStatus": 200,
+    "verifiedShadowOutputs": 5,
+    "businessDifferences": [
+      23,
+      3,
+      0,
+      8,
+      1741
+    ],
+    "predatesParentRefRepair": true,
+    "strictParityPass": false,
+    "reportedBy": "main; not rerun by this worker"
+  },
+  "parentRefRepair": {
+    "actualSourceVerified": true,
+    "nearestNumberedAncestorOnly": true,
+    "changedCodeFields": 10,
+    "changedCodeFieldsByPeriod": {
+      "mtd": 1,
+      "lm": 2,
+      "ytd": 7
+    },
+    "allChangedRowsHaveUniqueSourceIDAndChain": true,
+    "onlyCodeFieldsChanged": true,
+    "baselineUsed": false,
+    "amountsDatesLabelsRowsChanged": false,
+    "latestAmendmentLiveVerified": false
+  },
+  "pureClassAdapterAmended": "TOTAL API compatibility, Python float-sum parity, and source-backed ParentRef inheritance"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "actual current task/config/proof plus real public GET, proposed central patch only",
+  "reply": {
+    "eligible": false,
+    "reason": "reply_release_gate_closed",
+    "job": "reply-drafts",
+    "task": "Omni Codex reply-drafts",
+    "slots": {
+      "morning": "05:40",
+      "midday": "12:55",
+      "evening": "19:05"
+    },
+    "graceMinutes": 10,
+    "certificateSHA256": null,
+    "releaseGate": {
+      "allowed": false,
+      "reason": "TOM_merge_v62_required_current_client_v61",
+      "checkedAt": "2026-12-17T09:16:51.880593+00:00",
+      "minimumVersion": 62,
+      "liveVersion": 61
+    }
+  },
+  "proposedCentralSha256": "62d08a533275bcedb85968ec65d34563383f7f944831d590348ba58fb0841dbc",
+  "installedCentralSha256": "e94776ce65bcc0fb2307c903de5ca575908149f31ca5f5aeacd42cfcbad80bc6",
+  "installedCentralModifiedByThisWorker": false,
+  "unitTestsPass": 6,
+  "modelInvoked": false,
+  "ClaudeFired": false,
+  "journalWrites": 0,
+  "businessWrites": 0,
+  "taskStillArmed": true,
+  "remainingOwnerStep": "Complete; closed v61 not eligible and ordinary 05:30 Claude job remains pending; open future slot tested normal reservation",
+  "proposedReleaseRoutingTestsPass": 6,
+  "existingCentralSlotTestsWithGateAwareFixturePass": 10,
+  "patch": "runner/integration/reply-central-release-gate28.patch",
+  "patchIncludes": [
+    "tools/pc28/fallback_pc_slots28.py",
+    "tools/pc28/test_fallback_pc_slots28.py"
+  ],
+  "patchAppliesCleanly": false,
+  "installedProbeCommand": "python -B runner/tests/central_release_probe28.py --source C:/OmniAgent/shifts/fallback_pc_slots28.py",
+  "status": "INSTALLED_RELEASE_ADMISSION_VERIFIED_CURRENT_V61_CLAUDE_ELIGIBLE",
+  "mainAction": "No install of old proposed patch needed; actual owner fix supersedes it",
+  "taskMustRemainArmed": true,
+  "noRunnerModuleOrQualificationHashChanges": true,
+  "actualInstalledReadback": "C:\\OmniAgent\\runner\\_test\\reply-central-release-admission28\\actual-installed-v61-readback.json",
+  "installedSourceSHA256": "52810ed3e6adf6bd35d5cd0339746483533176165ccf7e542fd023486e85606a",
+  "installedFocusedTestsPass": 6,
+  "liveCentralFixedBy": "Dewey",
+  "patchStatus": "Historical proposal; superseded by Dewey installed source. Do not apply old patch.",
+  "actualCurrentCentralEligible": false,
+  "currentPublicVersion": 61,
+  "at0530ClaudeJobRemainsEligible": true,
+  "newPCReservations": 0
+}

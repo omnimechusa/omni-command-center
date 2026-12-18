@@ -1,0 +1,109 @@
+/* Shadow DOM host for the existing SharePoint tool pages. The calculator's deferred
+   text/x-omni-app block is run only after its SharePoint config promise resolves. */
+(function (root) {
+  'use strict';
+  const cssScope = css => css.replace(/:root/g, ':host').replace(/(^|[},\s])html(?![\w-])/g, '$1:host').replace(/(^|[},\s])body(?![\w-])/g, '$1.tool-body');
+  async function mount(key, host, io) {
+    if (!host || host.dataset.mounted === key) return;
+    host.dataset.mounted = key;
+    const aliases = {electrical:'elec'}; key = aliases[key] || key;
+    if(['proposal','catalog','quotes'].includes(key))throw Error('This retired tool is not available.');
+    const prefix = `boards/cc/tools/${key}/`;
+    const read = async file => io.read(prefix + file.replace(/^\.\//, '').replace(/\.(js|css)$/, '.$1.txt'));
+    let html = await io.read(prefix + 'index.html.txt');
+    if (!html) throw new Error('Shared tool source unavailable: ' + key);
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    // Tool-authored presentation is discarded; every calculator uses the board's shared shell.
+    const states=[];
+    for(const node of parsed.querySelectorAll('style')){
+      const sheet=new CSSStyleSheet();sheet.replaceSync(node.textContent);
+      for(const rule of sheet.cssRules)if(rule.selectorText&&/(?:active|hidden|panel|pane|tab|screen)/i.test(rule.selectorText)&&rule.style?.display)states.push(rule.selectorText+'{display:'+rule.style.display+'}');
+    }
+    const appBlocks = [], normal = [];
+    for (const script of [...parsed.querySelectorAll('script')]) {
+      // The QR source appends Tom's publish/PIN/preview administration as its
+      // own script. Team QR builders keep the original code and saved rows;
+      // they never start this owner-only reader or receive customer PINs.
+      if(io.userRoot&&key==='qr'&&/\bconst\s+JP23\s*=/.test(script.textContent))continue;
+      if (script.type === 'text/x-omni-app') { appBlocks.push(script.textContent); continue; }
+      if (script.src) {
+        if (!/spdb\.js/i.test(script.src)) normal.push(await read(script.getAttribute('src')));
+        continue;
+      }
+      if (!/standalone copies may keep spdb|window\.whenSPDB\s*=|window\.SPDB\s*=/.test(script.textContent)) normal.push(script.textContent);
+    }
+    parsed.querySelectorAll('script,style,link,title,meta').forEach(n => n.remove());
+    parsed.querySelectorAll('h1').forEach(n=>n.remove());
+    const presentation=['background','background-color','border','border-color','border-radius','box-shadow','color','font','font-size','font-family','padding','margin'];
+    const normalize=n=>{if(!n.style)return;for(const p of presentation)if(n.style.getPropertyValue(p))n.style.removeProperty(p);};
+    parsed.querySelectorAll('[style]').forEach(normalize);
+    const shadow = host.shadowRoot || host.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style data-tool-shell21>${states.join('\n')}\n${root.CCNativeTool.layout}</style><div class="tool-body tool-shell21">${parsed.body.innerHTML}</div>`;
+    const decorate = () => {
+      shadow.querySelectorAll('style:not([data-tool-shell21]),link[rel=stylesheet]').forEach(n=>n.remove());
+      shadow.querySelectorAll('[style]').forEach(normalize);
+      shadow.querySelectorAll('.card .card').forEach(n=>{n.classList.remove('card');n.classList.add('tool-group21');});
+      shadow.querySelectorAll('button').forEach(n=>n.classList.add('btn'));
+      shadow.querySelectorAll('input,select,textarea').forEach(n=>n.classList.add('input'));
+      shadow.querySelectorAll('table').forEach(n=>{n.classList.add('t6');const headings=[...n.querySelectorAll('tr:first-child th')].map(h=>h.textContent);n.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&headings[i])c.dataset.label=headings[i];c.toggleAttribute('data-native-number',/^-?\$?[0-9,.]+%?$/.test(c.textContent.trim()));}));});
+      shadow.querySelectorAll('.badge').forEach(n=>n.classList.add('pill'));
+    };
+    new MutationObserver(decorate).observe(shadow,{childList:true,subtree:true}); decorate();
+    shadow.addEventListener('click',e=>{const button=e.target.closest('[data-tool]');if(!button||!io.openTool)return;e.preventDefault();e.stopImmediatePropagation();io.openTool(button.dataset.tool);},true);
+    for (const source of appBlocks) {
+      const marker = document.createElement('script'); marker.type = 'text/x-omni-app'; marker.textContent = source;
+      shadow.querySelector('.tool-body').append(marker);
+    }
+    const tabs = new Set();
+    const subscriptions=new Map();
+    const ownPath=p=>p.startsWith('boards/incentives/')?'boards/'+(io.userRoot||'cc')+'/incentives/'+p.slice('boards/incentives/'.length):io.userRoot?'boards/'+io.userRoot+'/tools/'+p.replace(/^boards\//,''):p;
+    const write=(p,text)=>io.write(ownPath(p),text);
+    const transport={
+      read:io.read,personalRead:p=>io.read(ownPath(p)),write,
+      readUri:uri=>{const rel=decodeURIComponent(String(uri)).split('/Claude outputs/')[1];if(!rel)throw Error('Unsupported tool URI');return io.read(rel);},
+      list:p=>io.list?.(p),copy:(...args)=>{if(io.userRoot)throw Error('Team tool copy is not allowed');return io.copy?.(...args);}
+    };
+    const fileFor = board => board === 'permits' ? 'boards/permits/' : `boards/${board}/`;
+    const parse=raw=>JSON.parse(raw)||{docs:{}};
+    const missing=e=>/not.?found|ENOENT|404/i.test(String(e));
+    const load = async(board,col)=>{const p=fileFor(board)+col+'.json';if(io.userRoot){try{return parse(await io.read(ownPath(p)));}catch(e){if(!missing(e))throw e;}}try{return parse(await io.read(p));}catch(e){if(missing(e))return{docs:{}};throw e;}};
+    const save = async (board,col,value) => { value.updatedAt=new Date().toISOString();await write(fileFor(board)+col+'.json',JSON.stringify(value));for(const notify of subscriptions.get(board+'/'+col)||[])void notify();return value; };
+    const subscribe=(board,col,fn,onError)=>{const path=board+'/'+col,tick=()=>Promise.resolve().then(fn).catch(error=>onError?onError(error):io.error?.(error));if(!subscriptions.has(path))subscriptions.set(path,new Set());subscriptions.get(path).add(tick);void tick();return()=>subscriptions.get(path)?.delete(tick);};
+    const snapshot = async (board,col) => {const v=await load(board,col),docs=Object.entries(v.docs||{}).filter(([,x])=>x&&!x._deleted&&!x.removed&&x.source!=='native-host').map(([id,x])=>({id,data:()=>x}));return{docs,missing:!docs.length};};
+    const db = board => {
+      const doc = path => {const [col,...rest]=path.split('/'),id=rest.join('/');return {
+        get:async()=>{const v=await load(board,col),x=v.docs?.[id];return{exists:!!x&&!x._deleted,data:()=>x};},
+        onSnapshot:(cb,onError)=>subscribe(board,col,async()=>cb(await doc(path).get()),onError),
+        set:async(x,o={})=>{const v=await load(board,col);v.docs=v.docs||{};v.docs[id]=o.merge?{...(v.docs[id]||{}),...x}:x;return save(board,col,v);},
+        update:async(x)=>{const v=await load(board,col);if(!v.docs?.[id])throw Error('Saved record not found');v.docs[id]={...v.docs[id],...x};return save(board,col,v);},
+        delete:async()=>{const v=await load(board,'delete-candidates');v.docs=v.docs||{};v.docs[path]={path,requested_at:new Date().toISOString()};await save(board,'delete-candidates',v);throw Error('Deletion candidate recorded; human review required.');}
+      };};
+    const collection = col => ({doc:id=>doc(col+'/'+id),add:async x=>{const id=crypto.randomUUID();await doc(col+'/'+id).set(x);return{id};},get:()=>snapshot(board,col),onSnapshot:(cb,onError)=>subscribe(board,col,async()=>cb(await snapshot(board,col)),onError),orderBy(){return this;},limit(){return this;},where(){return this;}});
+      return{doc,collection,transport,onTab:fn=>tabs.add(fn),announceTabs:(_b,items)=>io.tabs?.(items||[],key=>tabs.forEach(fn=>fn(key)))};
+    };
+    const SPDB={open:db,makeDb:db,onTab:fn=>tabs.add(fn),announceTabs:(_b,items)=>io.tabs?.(items||[],key=>tabs.forEach(fn=>fn(key))),ROOT_PATH:'Open Construction Projects/Claude outputs',DRIVE:io.drive||'native'};
+    const D=new Proxy(document,{get(o,k){if(k==='getElementById')return id=>shadow.getElementById(id);if(k==='querySelector')return q=>shadow.querySelector(q);if(k==='querySelectorAll'||k==='getElementsByTagName')return q=>shadow.querySelectorAll(q);if(k==='getElementsByClassName')return q=>shadow.querySelectorAll('.'+q);if(k==='addEventListener')return(...a)=>shadow.addEventListener(...a);if(k==='removeEventListener')return(...a)=>shadow.removeEventListener(...a);if(k==='activeElement')return shadow.activeElement;if(k==='body')return shadow.querySelector('.tool-body');if(k==='documentElement')return host;if(k==='head')return shadow;const v=o[k];return typeof v==='function'?v.bind(o):v;},set(o,k,v){o[k]=v;return true;}});
+    // A slow config response from a tool just closed must not start the next tool
+    // with the previous tool's prices. Keep deferred config state per mount.
+    const scoped={__PX:undefined,__px:undefined,__STALE:undefined,__omniRunApp:undefined};
+    const W=new Proxy(window,{get(o,k){if(Object.prototype.hasOwnProperty.call(scoped,k))return scoped[k];if(k==='document')return D;if(k==='SPDB')return SPDB;if(k==='__CC__')return true;if(k==='__CCTOOL__')return false;if(k==='parent'||k==='top')return W;if(k==='scrollTo')return()=>host.scrollIntoView({block:'start'});const v=o[k];return typeof v==='function'&&!/^[A-Z]/.test(String(k))?v.bind(o):v;},set(o,k,v){if(Object.prototype.hasOwnProperty.call(scoped,k))scoped[k]=v;else if(k!=='SPDB')o[k]=v;return true;}});
+    const appCode=appBlocks.join('\n;\n');
+    W.__omniRunApp=()=>{if(!host.isConnected)return;new Function('document','window','claude','whenSPDB','parent','top','SPDB','__px',appCode)(D,W,undefined,cb=>cb(SPDB),W,W,SPDB,(...args)=>W.__px(...args));};
+    const normalCode=normal.join('\n;\n');
+    new Function('document','window','claude','whenSPDB','parent','top','SPDB',normalCode)(D,W,undefined,cb=>cb(SPDB),W,W,SPDB);
+    let last='', pending=Promise.resolve();
+    const record=()=>{
+      if(!host.isConnected)return;
+      const inputs=[...shadow.querySelectorAll('input,select,textarea')].map(n=>({id:n.id,name:n.name,type:n.type,value:n.value,checked:n.checked}));
+      const outputs=shadow.querySelector('.tool-body').innerText;
+      const signature=JSON.stringify({inputs,outputs});if(signature===last||!outputs.trim())return;last=signature;
+      pending=pending.then(async()=>{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(signature+'|'+(io.user||'Unknown'))),id='run21-'+[...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join('');const runs=await load(key,'runs');runs.docs=runs.docs||{};if(runs.docs[id])return;runs.docs[id]={inputs,outputs,user:io.user||'Unknown',time:new Date().toISOString(),source:'native-host'};await save(key,'runs',runs);}).catch(e=>io.error?.(e));
+    };
+    let timer;const schedule=()=>{clearTimeout(timer);timer=setTimeout(record,500);};
+    shadow.addEventListener('input',schedule);shadow.addEventListener('change',schedule);
+    shadow.addEventListener('click',e=>{if(e.target.closest('button'))schedule();});
+    new MutationObserver(schedule).observe(shadow.querySelector('.tool-body'),{childList:true,subtree:true,characterData:true});
+    setTimeout(record,1000);
+  }
+  root.CCNativeTool={mount,layout:root.CCToolShell21};
+})(window);
