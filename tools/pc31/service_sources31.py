@@ -82,4 +82,6 @@ def closeout(root,graph=None):
   return {'id':item['id'],'number':no,'name':f.get('Title'),'stage':f.get('Stage'),'progress':number(f.get('PctComplete')),'progressAsOf':f.get('PctUpdated'),'sourceModified':f.get('Modified'),'folderPath':folder,'folderUrl':meta.get('webUrl')if meta else None,'closeoutFolderUrl':closefolder.get('webUrl')if closefolder else None,'closeoutFolderId':closefolder.get('id')if closefolder else None,'folderId':meta.get('id')if meta else None,'packageStatus':f.get('PackageStatus'),'maintenanceNeeded':maintenance in missing if maintenance else None,'items':flags,'missing':missing,'documents':documents,'package':package,'folderReason':None if meta else'Listed SharePoint job folder is missing or moved; original list path retained.'}
  with ThreadPoolExecutor(max_workers=6)as pool:rows=list(pool.map(project,jobs))
  result={'updatedAt':now,'writer':'Omni CC Parking Ingest / Closeout Jobs and Closeout Items Graph GET','cadenceHours':1,'source':'SharePoint Closeout Jobs + Closeout Items; page percentages are source values, never inferred','docs':{r['id']:r for r in rows}};write(root/'boards/operations/closeout31.json',result);return {'jobs':len(rows),'items':len(items),'withFolders':sum(bool(r['folderUrl'])for r in rows),'withCloseouts':sum(bool(r['closeoutFolderUrl'])for r in rows)}
-def run(root):return {'warranty':warranty(root),'closeout':closeout(root)}
+def run(root):
+ from job_money31c import run as job_money31c
+ return {'warranty':warranty(root),'closeout':closeout(root),'moneyRules':job_money31c(root)}

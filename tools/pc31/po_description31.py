@@ -19,7 +19,7 @@ def first(row,*keys):
 
 def describe(row):
  # Existing v61 fields remain unchanged. These fields describe actual PO contents only.
- source=first(row,'lines','lineItems','line_items')
+ source=next((row[k] for k in ('purchaseOrderLines','lines','lineItems','line_items') if row.get(k)),[])
  if isinstance(source,dict):source=first(source,'items','rows','value')
  lines=[]
  for line in source if isinstance(source,list) else []:
@@ -36,7 +36,8 @@ def describe(row):
  memo=plain(first(row,'description','memo','notes','title','desc'))
  full='; '.join(line['text'] for line in lines) if lines else memo
  short=full if len(full)<=160 else full[:157].rstrip()+'…'
- return {'poDescription':short,'poDescriptionFull':full,'poLines':lines,'poDescriptionSource':'BuildOps PO lines' if lines else 'BuildOps PO description/memo' if memo else 'Not supplied by BuildOps','poDescriptionMissingReason':'' if full else 'The PO API returned no line items or description/memo; refresh cannot invent what was purchased.'}
+ empty_record='purchaseOrderLines'in row and not lines and not memo and row.get('totalCost')==0
+ return {'poDescription':short,'poDescriptionFull':full,'poLines':lines,'poDescriptionSource':row.get('poLineSource')or'BuildOps PO lines' if lines else 'BuildOps PO description/memo' if memo else 'Not supplied by BuildOps','poDescriptionMissingReason':'' if full else 'BuildOps contains no line items or memo on this $0 PO record; no purchase contents have been entered.'if empty_record else'The PO API returned no line items or description/memo; refresh cannot invent what was purchased.',**({'poLinesAsOf':row['poLinesAsOf']}if row.get('poLinesAsOf')else{}),**({'poLineRefreshError':row['poLineRefreshError']}if row.get('poLineRefreshError')else{})}
 
 def publish_index(rows,folder,at):
  """Publish only operating descriptions, never raw backups, prices or finance."""
