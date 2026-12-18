@@ -4,39 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omni Command Center</title>
-<script src="lib/update25.js?v=61" defer></script>
+<script src="lib/update25.js?v=63" defer></script>
 <meta name="theme-color" content="#14251C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Command">
-<link rel="apple-touch-icon" href="icons/icon-180.png?v=61">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=61">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=61">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=63">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=63">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=63">
 <meta name="description" content="Omni Mechanical Command Center - sign in with your Omni Microsoft 365 account.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omni Mechanical">
 <meta property="og:title" content="Omni Command Center">
 <meta property="og:description" content="Omni Mechanical's Command Center. Sign in with your Omni Microsoft 365 account.">
 <meta property="og:url" content="https://omnimechusa.github.io/omni-command-center/">
-<meta property="og:image" content="https://omnimechusa.github.io/omni-command-center/icons/og-card.png?v=61">
+<meta property="og:image" content="https://omnimechusa.github.io/omni-command-center/icons/og-card.png?v=63">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Omni Mechanical lion logo - Command Center">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://omnimechusa.github.io/omni-command-center/icons/og-card.png?v=61">
+<meta name="twitter:image" content="https://omnimechusa.github.io/omni-command-center/icons/og-card.png?v=63">
 <link rel="canonical" href="https://omnimechusa.github.io/omni-command-center/">
-<link rel="manifest" href="manifest.webmanifest?v=61">
-<link rel="stylesheet" href="styles.css?v=61">
-<link rel="stylesheet" href="round6.css?v=61">
-<link rel="stylesheet" href="round9.css?v=61">
-<link rel="stylesheet" href="round10.css?v=61">
-<link rel="stylesheet" href="round11.css?v=61">
+<link rel="manifest" href="manifest.webmanifest?v=63">
+<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="round6.css?v=63">
+<link rel="stylesheet" href="round9.css?v=63">
+<link rel="stylesheet" href="round10.css?v=63">
+<link rel="stylesheet" href="round11.css?v=63">
 <style>.cc-route-asof{margin:4px 0 10px;padding:5px 9px;border-left:3px solid #1686ff;color:#4b6073;font-size:.78rem;background:#eaf4ff;border-radius:4px}.cc-route-asof.is-stale{border-color:#d21f2b;color:#b01520;background:#fff0f1;font-weight:700}#cc-lightbox[hidden]{display:none}#cc-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center}#cc-lightbox img{max-width:96vw;max-height:90vh;object-fit:contain;touch-action:pinch-zoom}#cc-lightbox button{position:absolute;border:0;border-radius:50%;background:#183955;color:white;font-size:2rem;width:48px;height:48px;cursor:pointer}#cc-lightbox .cc-lb-close{top:16px;right:16px}#cc-lightbox .cc-lb-prev{left:12px;top:50%}#cc-lightbox .cc-lb-next{right:12px;top:50%}#cc-lightbox .cc-lb-count{position:absolute;bottom:15px;color:white;background:#0009;padding:5px 12px;border-radius:20px}.cc-lb-open{overflow:hidden}</style>
 </head>
 <body class="cc-design cc-phone" data-cc-section="command">
 <header id="top" class="cc-brand-header">
-  <div class="brand"><span class="cc-brand-mark" role="img" aria-label="Omni Mechanical"></span><span class="cc-brand-title">Command Center</span><small id="build-version" class="build-version">v61</small></div>
+  <div class="brand"><span class="cc-brand-mark" role="img" aria-label="Omni Mechanical"></span><span class="cc-brand-title">Command Center</span><small id="build-version" class="build-version">v63</small></div>
   <div class="topright"><span id="seatbadge" class="seatbadge" onclick="OMNI.go('command','seats')"></span><span id="stamp"></span><button id="account-chip23" aria-label="Account menu" aria-expanded="false">Account ▾</button><button id="refresh" aria-label="Refresh">⟳</button></div>
 </header>
 <div id="account-menu23" role="menu" hidden><p id="account-email23"></p><button class="btn" role="menuitem" id="switch-account23">Switch account</button><button class="btn" role="menuitem" id="sign-out23">Sign out</button></div>
@@ -53,72 +53,77 @@
   <button data-tab="tools" data-cc-section="tools"><i>⚙</i>Tools</button>
 </nav>
 <div id="sheet" hidden><div class="sheetbox"><button class="close" id="sheetclose">✕</button><div id="sheetbody"></div></div></div>
-<script src="config.js?v=61"></script>
+<script src="config.js?v=63"></script>
 <script src="lib/msal-browser.min.js"></script>
-<script src="lib/leadtime.js?v=61"></script>
-<script src="lib/tool-catalog.js?v=61"></script>
-<script src="lib/signature.js?v=61"></script>
-<script src="lib/freshness.js?v=61"></script>
-<script src="lib/presentation.js?v=61"></script>
-<script src="lib/round9.js?v=61"></script>
-<script src="lib/queue.js?v=61"></script>
-<script src="lib/badge-inventory.js?v=61"></script>
-<script src="lib/incentives21.js?v=61"></script>
-<script src="lib/teams21.js?v=61"></script>
-<script src="lib/layout21.js?v=61"></script>
-<script src="lib/cadence21.js?v=61"></script>
-<script src="lib/tool-shell21.js?v=61"></script>
-<script src="lib/owner22.js?v=61"></script>
-<script src="lib/ops-todo24.js?v=61"></script>
-<script src="lib/profiles18.js?v=61"></script>
-<script src="lib/maint.js?v=61"></script>
-<script src="lib/storage23.js?v=61"></script>
-<script src="lib/auth23.js?v=61"></script>
-<script src="app.js?v=61"></script>
-<script src="app2.js?v=61"></script>
-<script src="lib/schedule21.js?v=61"></script>
-<script src="app3.js?v=61"></script>
-<script src="app4.js?v=61"></script>
-<script src="app5.js?v=61"></script>
-<script src="cc/lib/dash.js?v=61"></script>
-<script src="cc/lib/ccv.js?v=61"></script>
-<script src="lib/ccv-host.js?v=61"></script>
-<script src="app6.js?v=61"></script>
-<script src="app7.js?v=61"></script>
-<script src="lib/spend-core.js?v=61"></script>
-<script src="spend.js?v=61"></script>
-<script src="app8.js?v=61"></script><script src="lib/lightbox.js?v=61"></script>
-<script src="lib/native-tools.js?v=61"></script>
-<script src="app17.js?v=61"></script>
-<script src="lib/command24.js?v=61"></script>
-<script src="app18.js?v=61"></script>
-<script src="app19.js?v=61"></script>
-<link rel="stylesheet" href="round18.css?v=61">
-<script src="app21.js?v=61"></script>
-<script src="lib/operations21.js?v=61"></script>
-<script src="app21c.js?v=61"></script>
-<link rel="stylesheet" href="round21.css?v=61">
-<script src="lib/feeds22.js?v=61"></script>
-<script src="lib/sales-restore22.js?v=61"></script>
-<script src="app22.js?v=61"></script>
-<link rel="stylesheet" href="round22.css?v=61">
-<script src="app23.js?v=61"></script>
-<link rel="stylesheet" href="round23.css?v=61">
-<script src="lib/chat-controls28.js?v=61"></script>
-<script src="app24.js?v=61"></script>
-<script src="team24.js?v=61"></script>
-<script src="ops24.js?v=61"></script>
-<script src="sidebar24.js?v=61"></script>
-<script src="app25.js?v=61"></script>
-<script src="lib/team-finish26.js?v=61"></script>
-<script src="lib/bank26.js?v=61"></script>
-<script src="lib/compose26.js?v=61"></script>
-<script src="lib/user-send26.js?v=61"></script>
-<link rel="stylesheet" href="round24.css?v=61">
-<script src="lib/restore27.js?v=61"></script>
-<script src="lib/team-drive27.js?v=61"></script>
-<script src="app27.js?v=61"></script>
-<script src="lib/owner-requests27.js?v=61"></script>
-<link rel="stylesheet" href="round27.css?v=61">
+<script src="lib/leadtime.js?v=63"></script>
+<script src="lib/tool-catalog.js?v=63"></script>
+<script src="lib/signature.js?v=63"></script>
+<script src="lib/freshness.js?v=63"></script>
+<script src="lib/presentation.js?v=63"></script>
+<script src="lib/round9.js?v=63"></script>
+<script src="lib/queue.js?v=63"></script>
+<script src="lib/badge-inventory.js?v=63"></script>
+<script src="lib/incentives21.js?v=63"></script>
+<script src="lib/teams21.js?v=63"></script>
+<script src="lib/layout21.js?v=63"></script>
+<script src="lib/cadence21.js?v=63"></script>
+<script src="lib/tool-shell21.js?v=63"></script>
+<script src="lib/owner22.js?v=63"></script>
+<script src="lib/ops-todo24.js?v=63"></script>
+<script src="lib/profiles18.js?v=63"></script>
+<script src="lib/maint.js?v=63"></script>
+<script src="lib/storage23.js?v=63"></script>
+<script src="lib/auth23.js?v=63"></script>
+<script src="app.js?v=63"></script>
+<script src="app2.js?v=63"></script>
+<script src="lib/schedule21.js?v=63"></script>
+<script src="app3.js?v=63"></script>
+<script src="app4.js?v=63"></script>
+<script src="app5.js?v=63"></script>
+<script src="cc/lib/dash.js?v=63"></script>
+<script src="cc/lib/ccv.js?v=63"></script>
+<script src="lib/ccv-host.js?v=63"></script>
+<script src="app6.js?v=63"></script>
+<script src="app7.js?v=63"></script>
+<script src="lib/spend-core.js?v=63"></script>
+<script src="spend.js?v=63"></script>
+<script src="app8.js?v=63"></script><script src="lib/lightbox.js?v=63"></script>
+<script src="lib/native-tools.js?v=63"></script>
+<script src="app17.js?v=63"></script>
+<script src="lib/command24.js?v=63"></script>
+<script src="app18.js?v=63"></script>
+<script src="app19.js?v=63"></script>
+<link rel="stylesheet" href="round18.css?v=63">
+<script src="app21.js?v=63"></script>
+<script src="lib/operations21.js?v=63"></script>
+<script src="app21c.js?v=63"></script>
+<link rel="stylesheet" href="round21.css?v=63">
+<script src="lib/feeds22.js?v=63"></script>
+<script src="lib/sales-restore22.js?v=63"></script>
+<script src="app22.js?v=63"></script>
+<link rel="stylesheet" href="round22.css?v=63">
+<script src="app23.js?v=63"></script>
+<link rel="stylesheet" href="round23.css?v=63">
+<script src="lib/chat-controls28.js?v=63"></script>
+<script src="app24.js?v=63"></script>
+<script src="team24.js?v=63"></script>
+<script src="ops24.js?v=63"></script>
+<script src="sidebar24.js?v=63"></script>
+<script src="app25.js?v=63"></script>
+<script src="lib/team-finish26.js?v=63"></script>
+<script src="lib/bank26.js?v=63"></script>
+<script src="lib/compose26.js?v=63"></script>
+<script src="lib/user-send26.js?v=63"></script>
+<link rel="stylesheet" href="round24.css?v=63">
+<script src="lib/restore27.js?v=63"></script>
+<script src="lib/team-drive27.js?v=63"></script>
+<script src="app27.js?v=63"></script>
+<script src="lib/owner-requests27.js?v=63"></script>
+<link rel="stylesheet" href="round27.css?v=63">
+<script src="lib/action-results31.js?v=63"></script>
+<script src="app31-shell.js?v=63"></script>
+<script src="app31-results.js?v=63"></script>
+<link rel="stylesheet" href="shell31.css?v=63">
+<link rel="stylesheet" href="round31.css?v=63">
 </body>
 </html>

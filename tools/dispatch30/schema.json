@@ -48,12 +48,20 @@
               "maxLength": 16000
             },
             "inputs": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              },
-              "maxItems": 20
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "maxItems": 20
+                },
+                {
+                  "type": "string",
+                  "maxLength": 8000
+                }
+              ]
             },
             "done_when": {
               "type": "string",
@@ -127,7 +135,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^Open Construction Projects/Claude outputs/dispatch/(test|artifacts)/[^|\\r\\n]+$"
+            "pattern": "^Open Construction Projects/Claude outputs/dispatch/(?:(?:test|artifacts)/[^|\\r\\n]+|results/[A-Za-z0-9_.-]+\\.md)$"
           }
         },
         "worker": {

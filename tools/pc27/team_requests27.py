@@ -88,4 +88,7 @@ def run(root,graph,model=Path('C:/OmniAgent/command-center24/leadtime-model27.cj
                 except Exception as error:
                     receipt['docs'][key]={'status':'rejected','kind':kind,'actor':person,'reason':str(error)[:180] if isinstance(error,ValueError) else type(error).__name__}
     receipt.update(updatedAt=datetime.now(timezone.utc).isoformat(),writer='Existing PC Parking Ingest / team_requests27.py',sources=sources);write(target,receipt)
+    try:from action_receipts31 import publish as publish_results31
+    except ModuleNotFoundError:from pc31.action_receipts31 import publish as publish_results31
+    publish_results31(root,receipt,write)
     return {'accepted':applied,'sources':sources}

@@ -29,3 +29,7 @@ COO dispatch runner (claude-eng). Every run: list SharePoint OmniMech "Claude ou
 ## Operation
 
 Codex and gpt run on the existing ChatGPT plan. claude-eng is never claimed by this PC. Files younger than ten seconds, still syncing, or changed during reread are left untouched. Source job and result receipt are separate files; collisions use a .job-<hash> name and never overwrite. Every terminal event has a durable single Teams attempt. Job outputs stay on their explicit draft/test allowlist. Never run customer sends, deletes or QBO/BuildOps writes.
+
+## Ticket author checks (Round31)
+
+brief.inputs should be an array of exact selected-site paths. Legacy comma-separated path strings are accepted; a later bare filename uses the first path's parent. The two named archive verification tickets may also read the three explicitly approved local archive receipt JSON files. No general local-file or credential access is granted. Internal Markdown reports may use Claude outputs/dispatch/results/<name>.md. Never ask an internal worker to Publish; write the named internal artifact. Readiness uses a stable bounded JSON read; OneDrive recall flags alone do not prove a file is still syncing. A ticket waiting more than10 minutes raises one deduplicated daily Teams alert.
