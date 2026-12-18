@@ -12,14 +12,7 @@ body.cc-design.cc-phone {
   isolation: isolate;
 }
 body.cc-design.cc-phone::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url('icons/brand/omni-mark-hd.png') center / min(60vw, 32rem) auto no-repeat;
-  filter: brightness(4.4) saturate(.6);
-  opacity: .05;
+  content: none; /* The shared plain IMG watermark replaces the old filtered art. */
 }
 body.cc-design.cc-phone #top.cc-brand-header {
   min-height: 68px;
@@ -28,7 +21,7 @@ body.cc-design.cc-phone #top.cc-brand-header {
 body.cc-design.cc-phone #top .cc-brand-mark {
   inline-size: 48px;
   block-size: 48px;
-  background-image:url("icons/brand/omni-mark-hd.png");
+  background-image:none;
   filter: none;
 }
 body.cc-design.cc-phone #top .brand {gap: 10px}

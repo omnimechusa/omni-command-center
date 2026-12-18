@@ -319,7 +319,7 @@ V.finance_log = async () => { const b = docsOf(await dbLoad('qbo', 'batches', 30
 /* ================= MARKETING & SYSTEMS (boards/content/*.json, boards/marketing/*.json, Outlook leads) ================= */
 const MK = {open: {}, typed: {}};
 const mPosts = async () => {
-  const source = await dbLoad('content', 'posts', 5);
+  const source = window.CCContent33?await CCContent33.read():await dbLoad('content', 'posts', 5);
   if (source.__missing) throw new Error('The shared Content Queue is unavailable.');
   return docsOf(source).map(post => ({...post, status: String(post.status || '').trim().toLowerCase()}));
 };
@@ -470,7 +470,7 @@ V.marketing_act = async () => { const [posts, ideasJ, qsJ, checksJ, rv, leads] =
   return `<div class="kpis">${kpi(posts.filter(p => p.status === 'pending' || p.status === 'new').length, 'Posts to approve', 'hot')}${kpi(leads.length, 'Web leads (14 days)')}${kpi(c ? (c.scorecard || []).filter(s => s.status === 'fix').length : '–', 'Site fixes')}${kpi(K.gscClicks28 != null ? K.gscClicks28 : '–', 'Google clicks (28d)')}${kpi(K.ga4Sessions28 != null ? K.ga4Sessions28 : '–', 'GA4 sessions (28d)')}${kpi(openIdeas(docsOf(ideasJ)).length, 'Ideas waiting')}${kpi(rv.reviews.filter(r => r.status === 'proposed').length, 'Review emails to send')}</div>
   <div class="muted">Content approvals, site fixes, review emails, Claude's questions, new web leads, high-priority ideas.</div><h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Marketing right now.'); };
 V.marketing_content = async () => { const ps = await mPosts(); await loadSunk(); const waiting = typeof contentWaitingTom12 === 'function' ? contentWaitingTom12(ps) : ps.filter(p => (p.status === 'pending' || p.status === 'new') && !isSunk('post_' + p.id)); const pend = waiting.filter(p => p.status === 'pending' || p.status === 'new'), appr = ps.filter(p => p.status === 'approved').sort((a, b) => (a.date || '').localeCompare(b.date || '')), chg = ps.filter(p => p.status === 'changes'), posted = ps.filter(p => p.status === 'posted').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  return `<div class="kpis">${kpi(waiting.length, 'Waiting on you', waiting.length ? 'hot' : '')}${kpi(appr.length, 'Approved')}${kpi(chg.length, 'Claude is revising')}${kpi(posted.filter(p => daysUntil(p.date) > -8).length, 'Posted last 7 days')}</div>`
+  return `<div class="kpis">${kpi(waiting.length, 'Waiting on you', waiting.length ? 'hot' : '')}${kpi(appr.length, 'Approved')}${kpi(chg.length, 'Claude is revising')}${kpi(window.CCContentPolicy33?CCContentPolicy33.summary(ps).published.filter(p=>Date.parse(p.delivery.at)>Date.now()-7*864e5).length:0, 'Verified posts last 7 days')}</div>`
   + (pend.length ? '<h2>Needs your OK</h2>' + lanes(pend.map(p => ({k: 'post_' + p.id, h: postCard(p)}))) : '<div class="empty">All clear. No posts need your approval.</div>') + (chg.length ? '<h2>Claude is revising</h2>' + chg.map(postCard).join('') : '') + (appr.length ? '<h2>Approved content</h2>' + appr.map(postCard).join('') : '')
   + (ps.some(p => p.status === 'skipped') ? `<details class="handled"><summary>Skipped (${ps.filter(p => p.status === 'skipped').length})</summary>${ps.filter(p => p.status === 'skipped').map(postCard).join('')}</details>` : '')
   + `<details class="handled"><summary>Posted (${posted.length})</summary>${posted.slice(0, 40).map(postCard).join('')}</details>`; };

@@ -45,7 +45,7 @@ def upload_photo(settings, path):
         raise RuntimeError('Meta photo upload failed; inspect unpublished media before retrying.') from None
 
 def run(content, path, settings, status, dry):
-    rows = content.queue_data(path.read_bytes())[1]
+    rows = content.queue_data(path.read_bytes(), path.parent)[1]
     planned, _, errors = content.classify(rows, content.now())
     if errors:
         raise content.PushError('; '.join(errors))
@@ -57,7 +57,7 @@ def run(content, path, settings, status, dry):
         if missing:
             item['blocked'] = 'Missing ' + ', '.join(missing)
             if not dry:
-                content.write_receipt(path, item['id'], rows[item['id']], {'status':'waiting on Meta token',
+                content.write_receipt(path, item['id'], rows[item['id']], {
                     'metaStatus':'waiting on Meta token', 'scheduleNote':item['blocked'], '_at':content.stamp(content.now())})
             continue
         elif item['service'] == 'instagram':
@@ -80,7 +80,7 @@ def run(content, path, settings, status, dry):
         seconds = due - datetime.now(timezone.utc).timestamp()
         if not 600 <= seconds <= 30 * 86400:
             raise content.PushError('Meta schedule must be 10 minutes to 30 days ahead.')
-        if content.queue_data(path.read_bytes())[1].get(item['id']) != row:
+        if content.queue_data(path.read_bytes(), path.parent)[1].get(item['id']) != row:
             raise content.PushError('Approved Meta item changed before scheduling.')
         try:
             fields = {'message':text, 'published':'false', 'scheduled_publish_time':due}

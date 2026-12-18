@@ -58,7 +58,9 @@
    if(/\/(?:cc\/(?:queue|inbox)\.json|assistant\/(?:mail-actions|todo-actions)\/)/.test(decoded)){row.queueKind=/mail-actions/.test(decoded)?'mail':/todo-actions/.test(decoded)?'todo':'claude';const request=decoded.match(/\/(?:mail-actions|todo-actions)\/([^/]+)\.json/);if(request)row.jobId=body?.requestId||request[1];}
   }
   try{const result=await write.call(this,p,opt,...args);if(tracked)row.evidence={...row.evidence,saved:true};return result;}
-  catch(e){if(tracked)row.evidence={...row.evidence,failed:true,failedStatus:e.status};throw e;}
+  // An explicitly bounded CAS retry is not a final action failure. Exhaustion
+  // still throws to the foreground handler, which records the real failure.
+  catch(e){if(tracked&&!(opt?.ccRetryConflict33&&[409,412].includes(Number(e.status))))row.evidence={...row.evidence,failed:true,failedStatus:e.status};throw e;}
  };
  function observeWriter(fn){return async function(...args){const row=active;try{const value=await fn.apply(this,args);if(row)row.evidence={...row.evidence,saved:true};return value;}catch(e){if(row)row.evidence={...row.evidence,failed:true,failedStatus:e.status};throw e;}};}
  if(typeof dbWrite==='function')dbWrite=observeWriter(dbWrite);

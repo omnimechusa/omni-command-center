@@ -1,4 +1,8 @@
 """Schedule approved social posts through Buffer at their approved times."""
+# OMNI-SYNCED-IO-BOOTSTRAP-v1: scoped filesystem policy; args/exit remain native.
+if __name__ == "__main__":
+    import runpy as _omni_guard_runpy28
+    _omni_guard_runpy28.run_path("C:/OmniAgent/common/synced_io_bootstrap.py")["guard_entrypoint"](__file__)
 import argparse
 from base64 import b64encode
 from contextlib import contextmanager
@@ -11,6 +15,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import policy33
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -137,16 +142,16 @@ def object_fields(text, start):
         start += 1
 
 
-def queue_data(raw):
+def queue_data(raw, folder=None):
     text = raw.decode("utf-8-sig")
     doc = json.loads(text)
     if not isinstance(doc, dict) or not isinstance(doc.get("docs"), dict):
         raise PushError("posts.json is missing its docs object.")
-    return text, doc["docs"]
+    return text, policy33.rows(doc["docs"], folder)
 
 
-def patch_queue(raw, post_id, receipt, expected_row):
-    text, rows = queue_data(raw)
+def patch_queue(raw, post_id, receipt, expected_row, folder=None):
+    text, rows = queue_data(raw, folder)
     row = rows.get(post_id)
     if row != expected_row or row.get("status") not in {"approved", "waiting on Meta token"} or row.get("scheduledIn"):
         raise PushError(f"{post_id}: queue row changed. Check the receipt before retrying.")
@@ -168,9 +173,9 @@ def patch_queue(raw, post_id, receipt, expected_row):
 def write_receipt(path, post_id, row, receipt):
     for _ in range(3):
         raw = path.read_bytes()
-        payload = patch_queue(raw, post_id, receipt, row)
+        payload = patch_queue(raw, post_id, receipt, row, path.parent)
         if atomic_write(path, payload, expected=raw):
-            if all(queue_data(path.read_bytes())[1][post_id].get(key) == value for key, value in receipt.items()):
+            if all(queue_data(path.read_bytes(), path.parent)[1][post_id].get(key) == value for key, value in receipt.items()):
                 return
             break
     raise PushError(f"{post_id}: SharePoint did not confirm the receipt.")
@@ -246,11 +251,21 @@ def post_content(row, folder):
         raise PushError("Unsupported photo field.")
     names = list(dict.fromkeys([*([primary] if primary else []), *photos]))
     root = folder.resolve()
+    manifest = folder / 'photofiles.json'
+    aliases = json.loads(manifest.read_text('utf-8-sig')).get('files', {}) if manifest.exists() else {}
+    trace_file = folder / 'phototrace.json'
+    trace = json.loads(trace_file.read_text('utf-8-sig')).get('files', {}) if trace_file.exists() else {}
     files, missing = [], []
     for name in names:
-        path = (root / name).resolve()
-        if Path(name).name != name or not path.is_relative_to(root):
+        if Path(name).name != name:
             raise PushError("Approved photo is outside the content folder.")
+        key = Path(name).stem.lower()
+        mapped = aliases.get(key) or (trace.get(key) or {}).get('name') or name
+        if not isinstance(mapped, str) or Path(mapped).name != mapped:
+            raise PushError('Approved photo mapping is outside the content folder.')
+        path = (root / mapped).resolve()
+        if not path.is_relative_to(root):
+            raise PushError('Approved photo mapping is outside the content folder.')
         if not path.is_file():
             missing.append(name)
         elif path.suffix.lower() not in IMAGE_TYPES:
@@ -395,7 +410,7 @@ def discover(buffer, settings):
 
 
 def run(path, settings, status, dry):
-    rows = queue_data(path.read_bytes())[1]
+    rows = queue_data(path.read_bytes(), path.parent)[1]
     planned, excluded, errors = classify(rows, now())
     status.update(planned=planned, excluded=excluded, scheduled=[])
     buffer = Buffer(settings)
@@ -411,7 +426,7 @@ def run(path, settings, status, dry):
                 missing_meta = [key for key in ("META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN") if not settings.get(key)]
                 item["blocked"] = "waiting on Meta token" if missing_meta else "Use the dedicated Meta schedule path; Buffer is LinkedIn/Google only."
                 if missing_meta and not dry:
-                    write_receipt(path, post_id, rows[post_id], {"status":"waiting on Meta token", "metaStatus":"waiting on Meta token", "scheduleNote":"Missing " + ", ".join(missing_meta), "_at":stamp(now())})
+                    write_receipt(path, post_id, rows[post_id], {"metaStatus":"waiting on Meta token", "scheduleNote":"Missing " + ", ".join(missing_meta), "_at":stamp(now())})
                 status["needsChannel"].append(post_id)
                 continue
             route = routes.get(item["service"])
@@ -457,7 +472,7 @@ def run(path, settings, status, dry):
     for item in ready:
         post_id = item["id"]
         try:
-            row = queue_data(path.read_bytes())[1].get(post_id)
+            row = queue_data(path.read_bytes(), path.parent)[1].get(post_id)
             if row != rows[post_id]:
                 raise PushError("Queue row changed after the plan was read.")
             digest = hashlib.sha256(pack(row).encode("utf-8")).hexdigest()
@@ -468,7 +483,7 @@ def run(path, settings, status, dry):
             else:
                 text, media, missing = prepared[post_id]
                 assets = [buffer.upload(source) for source in media]
-                if queue_data(path.read_bytes())[1].get(post_id) != row or datetime.fromisoformat(item["dueAt"]) <= now():
+                if queue_data(path.read_bytes(), path.parent)[1].get(post_id) != row or datetime.fromisoformat(item["dueAt"]) <= now():
                     raise PushError("Queue row or scheduling window changed before submitting.")
                 journal[post_id] = {"state":"submitted","digest":digest,"dueAt":item["dueAt"]}
                 state_write(journal_path, journal)
@@ -515,7 +530,7 @@ def wordpress_request(url, settings, payload=None):
 
 
 def website_drafts(path, settings, status, dry):
-    candidates = list(approved_website_posts(queue_data(path.read_bytes())[1]))
+    candidates = list(approved_website_posts(queue_data(path.read_bytes(), path.parent)[1]))
     status["websiteDrafts"] = [{"id":post_id, "date":row.get("date"), "channel":row.get("channel"),
                                 "action":"WordPress draft"} for post_id, row in candidates]
     status["websiteDrafted"] = []
@@ -526,7 +541,7 @@ def website_drafts(path, settings, status, dry):
     for post_id, row in candidates:
         if not all(isinstance(row.get(key), str) and row[key].strip() for key in ("title", "body")):
             raise PushError(f"{post_id}: Approved website draft needs a title and body.")
-        if queue_data(path.read_bytes())[1].get(post_id) != row:
+        if queue_data(path.read_bytes(), path.parent)[1].get(post_id) != row:
             raise PushError(f"{post_id}: Queue row changed after planning.")
         slug = "omni-content-" + hashlib.sha256(post_id.encode()).hexdigest()[:24]
         query = urlencode({"slug":slug, "context":"edit", "status":"any", "_fields":"id,slug,status"})

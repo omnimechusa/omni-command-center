@@ -22,7 +22,7 @@ class MetaWaitTests(unittest.TestCase):
                 meta.run(content,path,settings,status,False)
                 request.assert_not_called()
             docs=json.loads(path.read_text())['docs']
-            self.assertEqual(docs['sample-fb']['status'],'waiting on Meta token')
+            self.assertEqual(docs['sample-fb']['status'],'approved')
             self.assertNotIn('scheduledIn',docs['sample-fb'])
             self.assertEqual(docs['other'],other)
             self.assertEqual(len(status['metaMissing']),3)
@@ -40,6 +40,6 @@ class MetaWaitTests(unittest.TestCase):
             with patch.object(content,'Buffer') as client, patch.object(content,'discover',return_value=({}, {'source':'api'})):
                 content.run(path,settings,status,False)
                 client.return_value.create.assert_not_called()
-            self.assertEqual(json.loads(path.read_text())['docs']['sample-ig']['status'],'waiting on Meta token')
+            self.assertEqual(json.loads(path.read_text())['docs']['sample-ig']['status'],'approved')
 
 if __name__=='__main__':unittest.main()
