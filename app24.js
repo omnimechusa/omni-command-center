@@ -106,7 +106,8 @@
  const baseCard=rqCard;
  rqCard=function(c,key,rest){
   if(!owner()&&!window.CCTeamData24)return baseCard(c,key,rest);
-  const candidates=core.folderSuggestions({folders:FOLDERS_NOW()||[],subject:c.subject,sender:c.from||'',history:folderHistory[c.conversationId||normSubj(c.subject)]||[],draft:c.folder,model:filingMap18,predictor:originalPredictor(FOLDERS_NOW(),c.subject,c.from),learn:senderLearn});
+  const sourceReviewed=String(c.draftedBy||'').startsWith('pc-codex/');
+  const candidates=core.folderSuggestions({folders:FOLDERS_NOW()||[],subject:c.subject,sender:c.from||'',history:folderHistory[c.conversationId||normSubj(c.subject)]||[],draft:c.folder,draftWhy:c.folderWhy,draftedBy:c.draftedBy,model:filingMap18,predictor:sourceReviewed?null:originalPredictor(FOLDERS_NOW(),c.subject,c.from),learn:senderLearn});
   const copy={...c,options:Array.isArray(c.options)?c.options.slice(0,3):[],status:c.status==='sent'?'open':c.status,folder:candidates[0]||c.folder,folderWhy:candidates[0]?.why||c.folderWhy,alts:candidates.slice(1)};Object.assign(c,{folder:copy.folder,folderWhy:copy.folderWhy,alts:copy.alts});
   // Use the pre-R18 card: later wrappers must not discard these ordered suggestions.
   const html=rqCard18(copy,key,rest),doc=new DOMParser().parseFromString(html,'text/html'),card=doc.querySelector('[data-card]')||doc.body.firstElementChild;
