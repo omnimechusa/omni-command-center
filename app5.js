@@ -502,7 +502,7 @@ X.fieldPhoto1204=async d=>{
   CCPhotoLightbox.openGroup(items,Math.max(0,rows.findIndex(r=>r.path===d.path&&r.url===d.url)));
 };
 
-boot().then(()=>{if(account||DEMO)void bgBadges();});
+const startApp33=()=>window.CCBoot33=boot().then(()=>{if(account||DEMO)void bgBadges();});if(document.readyState==='complete')startApp33();else document.addEventListener('DOMContentLoaded',startApp33,{once:true});
 
 /* Timestamp the actual backing source named in each tab. Manual catalogs do not expire. */
 const routeSources = {

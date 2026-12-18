@@ -2,7 +2,7 @@
    A view = cc/<name>/view.html + view.css + view.js, all owned and edited here. It draws inside its own root (so its styles
    can't leak), is kept alive across renders, and reads the shared SharePoint database (SPDB / CC.ccDirect). */
 (function(){
-const VER="76",DEF={},LIVE={},LOADING={};
+const VER="77",DEF={},LIVE={},LOADING={};
 const get=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+"?v="+VER);x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
 const script=p=>LOADING[p]||(LOADING[p]=new Promise(res=>{const s=document.createElement("script");s.src=p+"?v="+VER;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)}));
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -20,6 +20,7 @@ async function attach(slot){
  if(!M.current())return;
  if(html==null||css==null||!DEF[name]){root.innerHTML=`<p style="color:#ff5c5c;font:13px Inter,system-ui">Couldn't load the ${esc(name)} view (${html==null?"view.html ":""}${css==null?"view.css ":""}${!DEF[name]?"view.js":""}).</p>`;delete LIVE[name];return}
  root.innerHTML=`<style>${css}</style><div class="ccv-note" id="ccvNote" hidden></div><div class="pg-body">${html}</div>`;
+ window.CCBrand33?.plain(root);
  // links: claude.ai only opens clicks on links in the page itself, so re-click a copy out there
  root.addEventListener("click",e=>{if(e.defaultPrevented||e.button>0)return;const a=e.composedPath().find(n=>n&&n.tagName=="A"&&n.getAttribute&&n.getAttribute("href"));if(!a)return;const h=a.getAttribute("href");
   if(!h||h[0]=="#"||/^javascript:/i.test(h)||a.hasAttribute("download"))return;e.preventDefault();try{open(new URL(h,location.href).href)}catch(x){}});

@@ -3,8 +3,8 @@
 (() => {
  const order={
   command:['today','email','work','personal','todo','admin','incidents'],
-  construction:['act','week','todo','materials','closeout','warranty','timecards','review','field','visits','checkins','reports18','kpis','metrics'],
-  service:['act','dispatch','materials','callbacks','closing','timecards','review','reports','maintenance','metrics'],
+  construction:['act','week','materials','visits','field','checkins','reports18','timecards','todo','closeout','warranty','kpis','metrics','review'],
+  service:['act','dispatch','materials','reports','maintenance','timecards','callbacks','closing','metrics','review'],
   sales:['act','due','mightbid','followups','submitted','hold'],
   marketing:['act','content','reviews','leads','site','ideas','systems']
  };
