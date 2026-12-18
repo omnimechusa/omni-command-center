@@ -282,3 +282,7 @@ Proof: closeout policy test PASS (fullPDF+9 section PDFs, no invented metrics), 
 One REAL internal draft acceptance is queued (not complete): cc-closeout31-3de853e2-0551-4730-ab9b-11aeeaeb8dbe, existing job26105 iSmash. Actor is codex-round31-acceptance, not a pretend human click.11 named outputs, contract/host path checks PASS, exact SharePoint request readback PASS. Work stays in the dispatch draft allowlist; no customer send, deletion or QBO/BuildOps write. Completion will be checked while the remaining parts proceed.
 
 TEAM-BOARD-CHANGES (AUTO):2026-12-17 ? shared Construction Closeout/Warranty/Materials added on existing team boards; all other main-tab and finance/Bonus/personal access locks retained. Team builds are private identity-checked requests; completed PDFs remain internal drafts.
+
+
+### Live closeout filename repair ?20:50 PT
+The first real acceptance failed safely before execution: installed dispatcher requires YYYYMMDD-HHMM-slug.json, while the new producers used the plain job ID as filename. Both owner and team producers now use the correct timestamped filename while retaining the immutable job ID for done receipts. Added policy tests and validated against the ACTUAL installed engine30.py filename expression. Owner/Lucas Closeout browser checks re-pass; no full-suite repeat for this targeted fix. Follow-up acceptance: cc-closeout31-3a032e85-13ae-41ff-a2a4-ec459de68046 (queued, not complete). v68 is this corrective shell build; the failed ticket and reason are preserved.
