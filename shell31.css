@@ -24,7 +24,7 @@ body.cc-design :is(#tabs,#sub) button>.n,body.cc-design .card>.badge,body.cc-des
 @media(min-width:900px){body.cc-design.cc-phone #tabs{align-items:flex-start;gap:10px;padding:12px 8px}body.cc-design.cc-phone #tabs [data-tab]{min-height:38px;max-height:48px;width:fit-content;max-width:calc(100% - 8px);padding:7px 9px;gap:8px}body.cc-design.cc-phone #tabs [data-main-label]{font-size:15px;letter-spacing:0;line-height:20px}body.cc-design.cc-phone #tabs .main-icon21{font-size:21px;line-height:22px}body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-tab]{padding:6px;gap:2px;min-height:44px;max-height:48px;align-self:center}body.cc-design.cc-phone.sidebar-collapsed24 #tabs [data-main-label]{font-size:12px;line-height:15px}body.cc-design.cc-phone.sidebar-collapsed24 #tabs .main-icon21{font-size:19px;line-height:19px}body.cc-design.cc-phone #top .brand{grid-template-columns:72px minmax(0,1fr) auto}body.cc-design.cc-phone #top .brand .cc-brand-mark{width:72px;height:auto;inline-size:72px;block-size:auto}}
 @media(max-width:899px){body.cc-design.cc-phone #top .brand{grid-template-columns:54px minmax(0,1fr) auto}body.cc-design.cc-phone #top .brand .cc-brand-mark{width:54px;height:auto;inline-size:54px;block-size:auto}body.cc-design.cc-phone #tabs{padding-top:11px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));overflow-y:visible}body.cc-design.cc-phone #tabs [data-tab]{padding:6px 9px;min-width:65px}}
 
-body.cc-design .card,body.cc-design #view button:has(>.n){position:relative}
+body.cc-design .card:not(.toast24),body.cc-design #view button:has(>.n){position:relative}
 
 /* Round32 shared visual tokens: every existing control stays in place. */
 :root{--omni-ink32:#091f18;--omni-panel32:#104532;--omni-line32:#356c51;--omni-neon32:#9bff65;--omni-radius32:9px}
@@ -62,3 +62,7 @@ body.cc-design #view :is(.btn,button):focus-visible{outline:2px solid #a5ff72;ou
 body.cc-design #view .card :is(.row,.acts){gap:10px}
 body.cc-design #view :is(.card,.dashboard-box24,.section31){scroll-margin-top:125px}
 .photo-strip31{min-height:110px}.photo-strip31 img{display:block;width:160px;height:110px;aspect-ratio:16/11;flex:0 0 160px;object-fit:cover}
+/* Status uses the shared card system; short labels stay readable on phones. */
+.status-row33{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3fr);gap:8px;padding:9px 0;border-bottom:1px solid #ffffff16;overflow-wrap:anywhere}
+.content-status33 h2,.website-status33 h2{margin-top:0}
+@media(max-width:599px){.status-row33{grid-template-columns:1fr;gap:3px}}

@@ -4,7 +4,7 @@ CCV.define("content",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LOC
 
 const CH_ORDER=["LinkedIn","Facebook","Instagram","Google Business Profile","Blog","Site update"];
 const CH_SHORT={"LinkedIn":"LinkedIn","Facebook":"Facebook","Instagram":"Instagram","Google Business Profile":"Google profile","Blog":"Blog","Site update":"Website / FAQs"};
-const ST_LABEL={pending:"Waiting on you",approved:"Approved",changes:"Changes asked",skipped:"Skipped",posted:"Scheduled / posted"};
+const ST_LABEL={pending:"Waiting on you",approved:"Approved",changes:"Changes asked",skipped:"Skipped",posted:"Posted record; see delivery receipt"};
 let db=null, canWrite=true, posts=[], filter="All", week="", openEdit=null, openReq=null, expanded=new Set();
 const $=id=>VROOT.getElementById(id);
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -40,6 +40,7 @@ function card(p){
     <div class="head"><span class="ch">${esc(CH_SHORT[p.channel]||p.channel)}</span><span class="meta">${esc(p.format||"")} · ${esc(p.pillar||"")}</span><span class="pill ${esc(p.status)}">${esc(ST_LABEL[p.status]||p.status)}</span></div>
     ${isCS?`<div class="realjob">⚠ Real job — review extra carefully<small>Check every name, address, suite number, sign or logo in the photos, GC/landlord/tenant name, dollar figure and anything under NDA before you approve.</small></div>`:isReal?`<div class="realjob soft">Real job photo / story<small>Quick check: no customer names, addresses, signage or NDA work, and the way we did the work is described right.</small></div>`:""}
     <h2 class="t">${esc(p.title||"")}</h2>
+    ${window.CCContentPolicy33?`<p class="meta">${esc(CCContentPolicy33.delivery(p).label)}${p.metaReason?': '+esc(p.metaReason):''}</p>`:''}
     ${picBlock(p)}
     ${editing?`<textarea id="ed-${esc(p.id)}" aria-label="Post text">${esc(p.body)}</textarea>`:
       `<p class="body${long&&!isOpen?" clamp":""}">${esc(p.body)}</p>${long?`<button class="more" type="button" data-act="more">${isOpen?"Show less":"Read the whole thing"}</button>`:""}`}

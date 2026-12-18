@@ -1,46 +1,45 @@
 // Owner chat controls hotfix 2026-12-17; v61 transport retained.
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v77';
-const VERSION = 77;
+const SHELL = 'omni-cc-v78';
+const VERSION = 78;
 const FILES = [
- 'app33.js?v=77','lib/brand33.js?v=77','icons/brand/logo33.png','icons/brand/site-icon33.png',
- 'lib/timecards31.js?v=77','app31-timecards.js?v=77','lib/pages31.js?v=77','app31-pages.js?v=77','icons/brand/wordmark32.png','cc/lib/controls32.css','lib/job-money31c.js?v=77','app31-money.js?v=77','lib/badges31.js?v=77','app31-badges.js?v=77','lib/uniform31.js?v=77','app31-uniforms.js?v=77','tools/merchology-cart31.js',
- 'app31-billing.js?v=77',
- 'lib/closeout31.js?v=77','app31-construction.js?v=77',
- 'lib/presentation31.js?v=77',
- 'app31-closeout.js?v=77',
- 'lib/board31.js?v=77','app31-service.js?v=77',
- 'app31-purchases.js?v=77',
- 'lib/sales31.js?v=77','app31-sales.js?v=77','lib/sales-send31.js?v=77',
- 'lib/action-results31.js?v=77','app31-shell.js?v=77','app31-results.js?v=77','shell31.css?v=77','round31.css?v=77',
- 'lib/chat-controls28.js?v=77',
- 'lib/owner-requests27.js?v=77','lib/team-drive27.js?v=77','app27.js?v=77','lib/restore27.js?v=77','round27.css?v=77',
-  'lib/team-finish26.js?v=77', 'lib/bank26.js?v=77',
- 'lib/compose26.js?v=77',
-  'lib/user-send26.js?v=77',
-  'lib/update25.js?v=77','app25.js?v=77',
-  'lib/ops-todo24.js?v=77','ops24.js?v=77','sidebar24.js?v=77',
-  'lib/command24.js?v=77','app24.js?v=77','team24.js?v=77','round24.css?v=77',
-  'lib/storage23.js?v=77','lib/auth23.js?v=77','app23.js?v=77','round23.css?v=77',
-  'shared21/boards/cc/tools/rebates/index.html.txt?v=77','shared21/boards/cc/tools/loadcalc/index.html.txt?v=77','shared21/boards/cc/tools/loadcalc/core.js.txt?v=77',
-  'lib/sales-restore22.js?v=77','lib/feeds22.js?v=77','lib/owner22.js?v=77','app22.js?v=77','round22.css?v=77',
-  'lib/operations21.js?v=77','app21c.js?v=77',
-  'lib/cadence21.js?v=77',
-  'lib/schedule21.js?v=77',
-  'lib/incentives21.js?v=77','lib/teams21.js?v=77',
-  'app21.js?v=77','round21.css?v=77','lib/layout21.js?v=77','lib/tool-shell21.js?v=77',
-  'app19.js?v=77',
-  'app18.js?v=77','round18.css?v=77','lib/profiles18.js?v=77','lib/maint.js?v=77',
-  'lib/native-tools.js?v=77', 'app17.js?v=77',
-  'lib/spend-core.js?v=77', 'spend.js?v=77',
-  'index.html', 'round11.css?v=77', 'styles.css?v=77', 'round6.css?v=77', 'round9.css?v=77', 'config.js?v=77',
-  'app.js?v=77', 'app2.js?v=77', 'app3.js?v=77', 'app4.js?v=77', 'app5.js?v=77', 'app7.js?v=77', 'app8.js?v=77', 'lib/lightbox.js?v=77',  'lib/tool-catalog.js?v=77', 'lib/signature.js?v=77', 'lib/presentation.js?v=77', 'lib/round9.js?v=77',
-  'lib/freshness.js?v=77', 'lib/leadtime.js?v=77', 'lib/badge-inventory.js?v=77', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=77', 'manifest.webmanifest?v=77', 'round10.css?v=77', 'app6.js?v=77', 'cc/lib/dash.js?v=77', 'cc/lib/ccv.js?v=77', 'lib/ccv-host.js?v=77',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=77')),
-  ...[48,72,96,128,144,180,192,256,384,512].map(size => 'icons/icon-' + size + '.png?v=77'),
-  'icons/icon-maskable-512.png?v=77', 'icons/icon-32.png?v=77', 'icons/brand/omni-mark-hd.png',
-  ...['mark','lockup'].flatMap(kind => [1,2,3].map(scale => 'icons/brand/omni-' + kind + '@' + scale + 'x.png')),
+ 'lib/content33.js?v=78','app33-content.js?v=78',
+ 'app33.js?v=78','lib/brand33.js?v=78','icons/brand/logo33.png','icons/brand/site-icon33.png',
+ 'lib/timecards31.js?v=78','app31-timecards.js?v=78','lib/pages31.js?v=78','app31-pages.js?v=78','cc/lib/controls32.css','lib/job-money31c.js?v=78','app31-money.js?v=78','lib/badges31.js?v=78','app31-badges.js?v=78','lib/uniform31.js?v=78','app31-uniforms.js?v=78','tools/merchology-cart31.js',
+ 'app31-billing.js?v=78',
+ 'lib/closeout31.js?v=78','app31-construction.js?v=78',
+ 'lib/presentation31.js?v=78',
+ 'app31-closeout.js?v=78',
+ 'lib/board31.js?v=78','app31-service.js?v=78',
+ 'app31-purchases.js?v=78',
+ 'lib/sales31.js?v=78','app31-sales.js?v=78','lib/sales-send31.js?v=78',
+ 'lib/action-results31.js?v=78','app31-shell.js?v=78','app31-results.js?v=78','shell31.css?v=78','round31.css?v=78',
+ 'lib/chat-controls28.js?v=78',
+ 'lib/owner-requests27.js?v=78','lib/team-drive27.js?v=78','app27.js?v=78','lib/restore27.js?v=78','round27.css?v=78',
+  'lib/team-finish26.js?v=78', 'lib/bank26.js?v=78',
+ 'lib/compose26.js?v=78',
+  'lib/user-send26.js?v=78',
+  'lib/update25.js?v=78','app25.js?v=78',
+  'lib/ops-todo24.js?v=78','ops24.js?v=78','sidebar24.js?v=78',
+  'lib/command24.js?v=78','app24.js?v=78','team24.js?v=78','round24.css?v=78',
+  'lib/storage23.js?v=78','lib/auth23.js?v=78','app23.js?v=78','round23.css?v=78',
+  'shared21/boards/cc/tools/rebates/index.html.txt?v=78','shared21/boards/cc/tools/loadcalc/index.html.txt?v=78','shared21/boards/cc/tools/loadcalc/core.js.txt?v=78',
+  'lib/sales-restore22.js?v=78','lib/feeds22.js?v=78','lib/owner22.js?v=78','app22.js?v=78','round22.css?v=78',
+  'lib/operations21.js?v=78','app21c.js?v=78',
+  'lib/cadence21.js?v=78',
+  'lib/schedule21.js?v=78',
+  'lib/incentives21.js?v=78','lib/teams21.js?v=78',
+  'app21.js?v=78','round21.css?v=78','lib/layout21.js?v=78','lib/tool-shell21.js?v=78',
+  'app19.js?v=78',
+  'app18.js?v=78','round18.css?v=78','lib/profiles18.js?v=78','lib/maint.js?v=78',
+  'lib/native-tools.js?v=78', 'app17.js?v=78',
+  'lib/spend-core.js?v=78', 'spend.js?v=78',
+  'index.html', 'round11.css?v=78', 'styles.css?v=78', 'round6.css?v=78', 'round9.css?v=78', 'config.js?v=78',
+  'app.js?v=78', 'app2.js?v=78', 'app3.js?v=78', 'app4.js?v=78', 'app5.js?v=78', 'app7.js?v=78', 'app8.js?v=78', 'lib/lightbox.js?v=78',  'lib/tool-catalog.js?v=78', 'lib/signature.js?v=78', 'lib/presentation.js?v=78', 'lib/round9.js?v=78',
+  'lib/freshness.js?v=78', 'lib/leadtime.js?v=78', 'lib/badge-inventory.js?v=78', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=78', 'manifest.webmanifest?v=78', 'round10.css?v=78', 'app6.js?v=78', 'cc/lib/dash.js?v=78', 'cc/lib/ccv.js?v=78', 'lib/ccv-host.js?v=78',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=78')),
+
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 const entry = new URL('index.html', self.registration.scope).href;
@@ -64,7 +63,7 @@ async function optionalPut(key,response){
   }
 }
 self.addEventListener('activate', event => {
-  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();await upgradeClients();})());
+  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();await removeOld();await upgradeClients();})());
 });
 function clientBuild(client){return new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(0);},800);channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(Number(event.data?.version)||0);};try{client.postMessage({type:'OMNI_BUILD_QUERY'},[channel.port2]);}catch{clearTimeout(timer);resolve(0);}});}
 async function upgradeClients(only){
@@ -89,7 +88,7 @@ function checkVersion(clientId){
     const response=await fetch(url,{cache:'no-store'});if(!response.ok)return;const latest=await response.json();
     if(!Number.isInteger(latest.version))return;
     if(latest.version>VERSION){await self.registration.update();self.registration.waiting?.postMessage({type:'SKIP_WAITING'});}
-    else if(latest.version===VERSION&&clientId)await upgradeClients(clientId);
+    else if(latest.version===VERSION&&clientId){await removeOld();await upgradeClients(clientId);}
   }catch{/* Keep the last good shell offline. */}})().finally(()=>checkingVersion=null);return checkingVersion;
 }
 self.addEventListener('message',event=>{
@@ -108,7 +107,7 @@ self.addEventListener('fetch', event => {
   if(navigation&&event.waitUntil)event.waitUntil(checkVersion());
   event.respondWith((async () => {
     const key = navigation ? entry : request;
-    let saved;try{saved=await (await caches.open(SHELL)).match(key);}catch{/* Network remains available when disk is full. */}
+    let saved;try{if((await caches.keys()).includes(SHELL))saved=await (await caches.open(SHELL)).match(key);}catch{/* Network remains available when disk is full. */}
     if (!navigation) return saved || fetch(request);
     try {
       const freshURL=new URL(request.url);freshURL.searchParams.set('v',String(VERSION));freshURL.searchParams.set('ccShell',String(Date.now()));
