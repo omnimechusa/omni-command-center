@@ -18,7 +18,26 @@ Production remains v61 for all six existing seats. Nobody has been flipped or ma
 | Jack | Same one-minute PC/iPhone sign out/in. | Jack, your board is updated. Sign out/in once on PC and iPhone, then reopen it; your access is unchanged. | v61; Hub off |
 | Tim | Same one-minute PC/iPhone sign out/in. | Tim, your board update is ready. Sign out/in once on PC and iPhone and reopen it; your access stays the same. | v61; Hub off |
 
-No availability was invented and no messages were sent to team members. Post-merge per-person rollback is being repaired and tested; rollout is still gated.
+No availability was invented and no messages were sent to team members. Post-merge per-person flag/undo checks pass; rollout is still gated by the acceptance failures below.
+
+## Add-on5 current checkpoint - 12/17 16:35 PT
+
+**READY TO MERGE: NO.** Chats are live; profile rollout is held. No production profile changed and PR38 remains unmerged. This checkpoint supersedes the historical morning waiting table below: a real Lucas sign-in and a physical iPhone are not release gates under Tom's14:41 instruction.
+
+| Check | Current result | Evidence |
+|---|---|---|
+| Four real stored team profiles: permissions, Construction/Service writes and exact undo | PASS85 checks | local addon5/team-api.json |
+| Owner-only profile flag change, exact read-back/undo for all four profiles | PASS | addon5/profile-flag-live.json |
+| Current repaired-source Chromium browser sweep | NOT READY; Lucas132, Josh106, Tim106 route/width checks completed; Jack stopped after53 phone routes at a policy-mode mismatch | addon5/kept-server/*/run.log; complete receipts for Lucas/Josh/Tim |
+| iPhone WebKit emulation |12 route/width checks; photo native tap/next/close, blue refresh stops, bottom tabs/header PASS;5 route checks still fail | addon5/kept-server/webkit-lucas/team-live-addon5.json |
+| Browser exceptions / page-width overflow |0 JavaScript exceptions and0 document overflow in the three completed Chromium receipts and WebKit receipt | addon5/kept-server/classified-summary.json |
+| Page/source failures retained | Lucas37, Josh26, Tim22 route checks have errors; WebKit5. Includes deliberately unavailable personal Graph and unverified first-login settings, plus source/loading waits. These are not reclassified as passes. | Full per-route receipts retain exact source/error text |
+| Production backend package | PASS backend only after repair; authenticated owner and three live sources200, unauthenticated401 and production acceptance override403. Timers off; profiles untouched. | addon5/production-deploy.json |
+| Regression suites | Windows npm PASS; Hub211 PASS; runner543 PASS;176 JSON+12 artifact contracts PASS; workflow187 PASS | addon5/final-*.log |
+
+The operator-owned Hub token tests real server-side team locks and shared operating data. It cannot supply another person's personal Graph token. Browser personal mail/To Do/calendar requests are explicitly aborted rather than replaced with owner data or fixtures; auto migration is disabled in this operator-only harness to avoid copying the operator's drive into a team board. Consequently this run does not certify a normal signed-in team's first-login migration. Migration/unit checks and safe-fallback tests remain separate evidence. The normal product retains its existing Microsoft sign-in and automatic migration/fallback path. This is an acceptance coverage gap, not a request for Lucas or Tom to sign in for someone else.
+
+The WebKit real-photo open/next/close test passed. The first parallel Chromium sweep had two missing-thumbnail checks and one timeout. Root cause in the acceptance harness: native navigation continued before the previous asynchronous render finished. The corrected harness tracks active renders and waits between native tab taps. A focused Lucas Chromium rerun now passes actual photo open/next/close (1 /8), blue refresh stops, safe header and bottom navigation. The real390px Field Reports screenshot was viewed and shows loaded thumbnail strips. The rerun retains first-login state errors and one desktop thumbnail loading check; those remain FAIL. The precise shared-thumbnail guard now returns a real25,798-byte JPEG as Lucas; JSON and photo writes stay blocked.
 
 ## Add-on5 A - real-data checks and repair status
 
@@ -29,6 +48,16 @@ The selected-site live roster contains exactly the six seats above; no board was
 Lucas initial real-data browser pass:132 route/width captures, zero JavaScript exceptions. Failures are retained, not relabeled: un-migrated personal settings, a live Follow-ups integer job-number contract mismatch, and expected personal Graph unavailability in an owner-operated test. All four profile browser/emulator passes are being completed against repaired source. No owner personal data or fixture inbox replaces a team member's.
 
 Root repairs implemented: automatic first-sign-in migration preserving exact original bytes (including missing own folders), own-profile-only rollback and a118-asset pinned v61 shell, and the precise integer job-number schema extension. Focused migration/core tests69 PASS, frontend guards PASS, fallback byte/asset checks PASS and workflow187 PASS. Fresh deployment and live rechecks are still required; no readiness claim yet.
+
+### Production host repair and release disposition
+
+PASS backend-only deployment of immutable CI72bee4c package (SHA256 a9972367048fefe77027cf5bf0279500938f8c341c4d08c6d5715b1309d180f3). The production host still had legacy `WEBSITE_CONTENTAZUREFILECONNECTIONSTRING`, `WEBSITE_CONTENTSHARE` and content-share validation settings, while the working staging host uses an external immutable package with managed identity. First attempts retained that mount and failed host startup; their settings were reverted automatically. The repaired deployment matches the working staging pattern: retires those three obsolete mount configuration entries, sets an explicit unique production host ID, uses the existing managed identity and exact package URL, and leaves all timers/alerts disabled. No storage account, share, blob, file, credential key, resource or profile was deleted, rotated or created. Prior settings stayed only in process memory for failure rollback. [Microsoft's supported external-package storage configuration](https://learn.microsoft.com/en-us/azure/azure-functions/storage-considerations) supports the managed-identity package pattern without Azure Files.
+
+Live verification: no-token health401; actual tcm@ profile200 with writeMode production; service/jobs-index.json200 (628,426 bytes), leadtime/items.json200 (399,863 bytes), proposal/followups.json200 (148,390 bytes); production staging-acceptance header403. The separate trigger-sync request returned400 during startup; that is retained in the receipt, not described as a successful sync. The HTTP function subsequently registered and served the live checks. Timers remain disabled and no timer readiness is claimed.
+
+A separate live read of all six production profile files returned200, with Hub flag absent/off and all role/tab locks retained. **No rollout occurred.** PR38 stays draft/NOT READY: remaining page/first-login coverage failures plus the previously unqualified FK/publisher/API-output parity gates remain. The installed runner/PC sources are retained; no unqualified replacement is switched on. These are not replaced with a request for Lucas's password or a human-iPhone acceptance gate.
+
+Latest checkpoint npm test PASS on Windows after the harness/report changes. Existing full Hub211, runner543, contracts176 JSON+12 artifact and workflow187 passes remain valid for unchanged product source72bee4c. The fixed harness additionally proves Chromium and WebKit native photo taps, refresh stopping and safe header/bottom tabs; the full multi-profile browser run remains FAIL as documented. All receipts/screenshots stay outside sync under C:/OmniAgent/local/addon5/.
 
 ## Add-on5 C - CHATS LIVE (12/17 14:50 PT)
 
