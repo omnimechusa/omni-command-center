@@ -286,3 +286,14 @@ TEAM-BOARD-CHANGES (AUTO):2026-12-17 ? shared Construction Closeout/Warranty/Mat
 
 ### Live closeout filename repair ?20:50 PT
 The first real acceptance failed safely before execution: installed dispatcher requires YYYYMMDD-HHMM-slug.json, while the new producers used the plain job ID as filename. Both owner and team producers now use the correct timestamped filename while retaining the immutable job ID for done receipts. Added policy tests and validated against the ACTUAL installed engine30.py filename expression. Owner/Lucas Closeout browser checks re-pass; no full-suite repeat for this targeted fix. Follow-up acceptance: cc-closeout31-3a032e85-13ae-41ff-a2a4-ec459de68046 (queued, not complete). v68 is this corrective shell build; the failed ticket and reason are preserved.
+
+
+## Piece6 Finance billing ? qualified12/17 20:55 PT
+
+Owner-only company monthly card is added to every Finance page and Construction/Service Metrics, Construction KPIs/Closeout where billing is shown. Existing calculations/data stay intact. Four unit cases PASS: year boundary, paid invoices included, payments+direct sales, duplicates/future/missing amounts. Browser:13 owner routes at1440/390 PASS, Lucas Scorecard/Payment Mix have no card and make ZERO requests for the private cash feed. A duplicate-card race during overlapping renders was fixed and re-tested.61 existing suites PASS once.
+
+Real existing Omni QBO Live job ran successfully at20:50 PT. All accounting requests are GET; normal existing OAuth refresh uses the same job lock. Current12/1-12/17: invoice billings$62,939.79 (45 invoices), customer cash$315,978.06 (38 payments). Previous11/1-11/30: billings$364,873.19 (52 invoices), cash$232,359.29 (35 payments). No SalesReceipts in either returned period. Gross invoice totals include tax; customer cash is Payment+SalesReceipt totals before fees, not all bank deposits or net revenue. All pages state the basis and cutoff.
+
+Existing QBO source remains compatible: only an additive billing31Status is added. New boards/finance/billing31.json is858 bytes and verified exact in SharePoint. An INDEPENDENT read of existing finance/qbo/live.json reports20:50:53 with monthlyStatus ok20:50:41, proving normal publication is working. Existing schedule unchanged; last-good monthly totals are preserved if a later query fails. Backups: C:/OmniAgent/local/round31/billing-before/20261217-205031. Screenshots: shots-31/piece6-<area>-<page>-1440/390.png. No QBO accounting write and no send.
+
+TEAM-BOARD-CHANGES (AUTO):2026-12-17 ? monthly company cash/billings card remains owner-only; existing team Scorecard and Payment Mix are unchanged.
