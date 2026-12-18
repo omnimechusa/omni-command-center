@@ -340,7 +340,7 @@ function phPump() { while (PH.run < 3 && PH.q.length) { const job = PH.q.shift()
 async function phFill() { if (DEMO) return; const imgs = [...view.querySelectorAll('img[data-ph]:not([src])')]; if (!imgs.length) return;
   let tr; try { tr = await phTrace(); } catch (_) { return; }
   imgs.forEach(im => { const k = im.dataset.ph; if (PH.url[k]) { im.src = PH.url[k]; return; } if (PH.bad[k] === 'busy') return;
-    const base = phSrcPath(tr[k]); if (!base) { im.alt = 'No SharePoint file for ' + k; return; } PH.bad[k] = 'busy';
+    const base = phSrcPath(tr[k]); if (!base) { const note=document.createElement('span');note.className='photo-missing31';note.textContent='Photo source missing: '+k+'. content/phototrace.json has no file mapping. Use Change photo to choose a published image.';im.replaceWith(note);return; } PH.bad[k] = 'busy';
     PH.q.push(async () => { try { let r = await g(base + '/thumbnails/0/large/content', {raw: true}).catch(() => null);
         if (!r || !r.ok) r = await g(base + '/content', {raw: true});
         PH.url[k] = URL.createObjectURL(await r.blob()); delete PH.bad[k];

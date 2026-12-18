@@ -226,7 +226,7 @@
   return '<small class="source-age24" data-source24="'+esc(path)+'" title="'+esc(health.writer+'; '+reason+'; last-good source '+(health.asOf||'unknown'))+'">'+esc(path)+' · '+esc(date)+' · '+esc(health.writer||'Source writer')+' · '+esc(reason)+'</small>';
  }
  // Dashboard rows retain an exact item target; source counts are not action counts.
- const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${sourceAge24(r.sec,r.sub)}</button>`;
+ const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${r.photos?.length&&window.CCPageViews31?CCPageViews31.photoStrip(r):''}${sourceAge24(r.sec,r.sub)}</button>`;
  const box=(id,title,rows,tab,s,extra='')=>`<details class="dashboard-box24 band24-${id}" data-fold24="today.${id}"${store.get('fold24.today.'+id,true)?' open':''}><summary>${title}</summary><div class="dashboard-scroll24">${rows.map(dashboardRow).join('')||(!extra?'<p class="hint">Nothing needs you here.</p>':'')}${extra}</div><footer>${id==='calendar'?'<a class="btn" href="https://outlook.office.com/calendar/view/day" target="_blank" rel="noopener">Open Calendar</a>':routeButton('Open '+(TABS[tab]?.find(([key])=>key===s)?.[1]||names18[tab]||tab),tab,s)}</footer></details>`;
  const systemMap24=new Map(),eventMap24=new Map();
  V.command_incidents=async()=>{
@@ -249,7 +249,7 @@
    for(const card of cards.filter(n=>!cards.some(p=>p!==n&&p.contains(n)))){
     const t=card.querySelector('.t')?.textContent||card.querySelector('h3')?.textContent;if(!t)continue;
     const control=card.querySelector('[data-id],[data-ref],[data-t]'),ref=card.querySelector('[data-x="sink"]')?.dataset.k||card.dataset.id||control?.dataset.id||t;
-    rows.push({sec:tab,sub:control?.dataset.s||s,ref,t,why:card.querySelector('.s')?.textContent||'',key:tab+':'+ref,lvl:/late|past due|overdue/i.test(card.textContent)?'late':/hold|blocked/i.test(card.textContent)?'hold':'needs-you'});
+    rows.push({sec:tab,sub:control?.dataset.s||s,ref,t,photos:[...card.querySelectorAll('img')].map(img=>img.dataset.ph||img.getAttribute('src')).filter(Boolean),why:card.querySelector('.s')?.textContent||'',key:tab+':'+ref,lvl:/late|past due|overdue/i.test(card.textContent)?'late':/hold|blocked/i.test(card.textContent)?'hold':'needs-you'});
    }
   }
   return core.unique(rows);

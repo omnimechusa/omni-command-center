@@ -221,6 +221,6 @@ body.cc-design .cc-chat-freshness{margin-inline-start:auto}
 body.cc-phone #view>.cc-source-status{margin-block:0 8px}
 @media(max-width:650px){body.cc-desktop .cc-chat-freshness{max-width:38%;text-wrap:balance}}
 
-body.cc-phone{--cc-mark:image-set(url("icons/brand/omni-mark@1x.png") 1x, url("icons/brand/omni-mark@2x.png") 2x, url("icons/brand/omni-mark@3x.png") 3x)}
+body.cc-phone{--cc-mark:url("icons/brand/wordmark31.png")}
 
-body.cc-phone{--cc-lockup:image-set(url("icons/brand/omni-lockup@1x.png") 1x, url("icons/brand/omni-lockup@2x.png") 2x, url("icons/brand/omni-lockup@3x.png") 3x)}
+body.cc-phone{--cc-lockup:url("icons/brand/wordmark31.png")}

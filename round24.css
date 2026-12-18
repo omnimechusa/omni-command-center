@@ -2,10 +2,10 @@
 body.cc-design{--text:#fff;--muted:#b8cfbf;--card:#075a36;--good:#76ff35;--bad:#ff4265;--warn:#ffce37;background:#003b23;color:#fff}
 body.cc-design input:not([type=checkbox]):not([type=radio]),body.cc-design textarea,body.cc-design select{background:#fff;color:#063e27;border:2px solid #8ee7b1;color-scheme:light}
 body.cc-design .n{background:#ef2449;color:#fff;font-weight:900;border-radius:999px}
-body.cc-design #tabs button:not(.on){background:#fff;color:#06452b}
+body.cc-design #tabs button:not(.on){background:#103f2d;color:#edfff2}
 body.cc-design #tabs button.on{background:var(--accent,#16b95c);color:#fff}
-body.cc-design.cc-phone nav#tabs button:not(.on){background:#fff;color:#06452b}
-body.cc-design.cc-phone nav#tabs button:not(.on) [data-main-label]{color:#06452b}
+body.cc-design.cc-phone nav#tabs button:not(.on){background:#103f2d;color:#edfff2}
+body.cc-design.cc-phone nav#tabs button:not(.on) [data-main-label]{color:#edfff2}
 body.cc-design.cc-phone nav#tabs button.on{background:#087844;color:#fff}
 body.cc-design #sub button{border-radius:999px}
 body.cc-design .btn{white-space:normal;overflow-wrap:anywhere}body.cc-design #refresh{background:#0875ff;color:#fff}
@@ -58,7 +58,7 @@ body.cc-design.cc-phone #top .brand{display:grid;grid-template-columns:72px minm
 /* The full approved 3-24 lockup, including MECHANICAL, fits below the safe area. */
 body.cc-design.cc-phone #top .brand .cc-brand-mark{background-image:var(--cc-lockup);width:72px;height:56px;inline-size:72px;block-size:56px}
 @media(max-width:899px){body.cc-design.cc-phone #top .brand{grid-template-columns:54px minmax(0,1fr) auto;gap:0 5px}body.cc-design.cc-phone #top .brand .cc-brand-mark{width:54px;height:44px;inline-size:54px;block-size:44px}}
-.send-preview26{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#06452b;padding:14px;border-radius:8px;max-height:45vh;overflow:auto}
+.send-preview26{white-space:pre-wrap;overflow-wrap:anywhere;background:#103f2d;color:#edfff2;padding:14px;border-radius:8px;max-height:45vh;overflow:auto}
 
 .bank-accounts26 .bank-good26{color:var(--good)}
 .bank-accounts26 .bank-bad26{color:var(--bad)}

@@ -121,7 +121,7 @@ def body_text(first, kind="follow", job=""):
     hi = f"Hi {first}," if first else "Hi,"
     if kind == "lost":
         return f"{hi}\n\nThanks again for the shot at {job}. Anything else you guys have coming up we can take a look at for you?\n\nThank you!"
-    return f"{hi}\n\nJust checking in, any update on this one?\n\nThank you!"
+    return f"{hi}\n\nAny update on {job or 'our proposal'}? Let me know if you need anything else from us!"
 
 
 def html_of(text):
@@ -666,7 +666,7 @@ def _run(graph=None, force_com=False):
                     if old:  # never overwrite a card made by hand or by the board
                         docs[bid] = old
                         continue
-                    d["draft"] = {"body": body_text(""), "state": "open", "thread_note": "No proposal email found in Sent Items: copy this into a reply."}
+                    d["draft"] = {"body": body_text("", job=b.get("title") or b.get("job") or "our proposal"), "state": "open", "thread_note": "No proposal email found in Sent Items: copy this into a reply."}
                 else:
                     if it is None:
                         if isinstance(mail, GraphMail):
@@ -747,7 +747,7 @@ def _run(graph=None, force_com=False):
                     continue
                 if need:
                     first = (d.get("contact") or {}).get("first", "")
-                    text = body_text(first)
+                    text = body_text(first, job=d.get("job") or b.get("title") or "our proposal")
                     nd_ = {"body": text, "step": step, "made_at": NOW, "state": "open"}
                     ctx = (d.get("context_line") or "").strip()
                     if ctx:
@@ -802,7 +802,7 @@ def _run(graph=None, force_com=False):
                        amount=q.get("totalAmount") or q.get("total"), sent_date=sd.isoformat(), step=step, next_date=nd.isoformat(),
                        status=status, updated_at=NOW, _at=NOW)
             if status == "due" and not (old.get("draft") or {}).get("body"):
-                old["draft"] = {"body": body_text(""), "step": step, "state": "open",
+                old["draft"] = {"body": body_text("", job=old.get("job") or q.get("description") or "our proposal"), "step": step, "state": "open",
                                 "thread_note": "BuildOps quote (sent from BuildOps): copy this into a reply to the customer."}
             docs[qid] = old
     except Exception as e:

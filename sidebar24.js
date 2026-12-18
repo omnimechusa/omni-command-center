@@ -9,8 +9,8 @@
   for(const node of document.querySelectorAll('.toast24')){node.style.left=left+'px';node.style.width=Math.max(0,right-left)+'px';}
  }
  function apply(){
-  document.documentElement.style.setProperty('--cc-sidebar-width',collapsed?'112px':'224px');
-  document.documentElement.style.setProperty('--cc-sidebar-inset24',desktop()?(collapsed?'112px':'224px'):'0px');
+  document.documentElement.style.setProperty('--cc-sidebar-width',collapsed?'112px':'176px');
+  document.documentElement.style.setProperty('--cc-sidebar-inset24',desktop()?(collapsed?'112px':'176px'):'0px');
   document.body.classList.toggle('sidebar-collapsed24',collapsed);
   const nav=document.getElementById('tabs');let toggle=document.getElementById('sidebar-toggle24');
   if(!toggle){toggle=document.createElement('button');toggle.id='sidebar-toggle24';toggle.type='button';toggle.onclick=()=>set(!collapsed);nav.prepend(toggle);}

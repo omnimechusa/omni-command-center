@@ -648,7 +648,7 @@ X.photoedit9 = async d => {
   if (contentPhotoOpen9.has(d.id)) contentPhotoOpen9.delete(d.id);
   else {
     const manifest = await contentPhotoManifest9();
-    contentPhotoFiles9 = (manifest.files || []).filter(name => typeof name === 'string' &&
+    contentPhotoFiles9 = (Array.isArray(manifest.files)?manifest.files:Object.keys(manifest.files||{}).map(name=>name+'.jpg')).filter(name => typeof name === 'string' &&
       /^[\w.-]+\.(?:jpe?g|png|webp|gif)$/i.test(name)).sort();
     if (!contentPhotoFiles9.length) throw new Error('The approved photo library is unavailable.');
     contentPhotoOpen9.add(d.id);
