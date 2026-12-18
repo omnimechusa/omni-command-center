@@ -1,0 +1,7 @@
+/* Shared controls across isolated native views; no view buttons are removed. */
+:host{--omni-control32:#123f30;--omni-line32:#3e745c;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:#f4fff8}
+:host button,:host .btn{font-family:inherit;font-size:13px;line-height:1.35;border:1px solid var(--omni-line32);border-radius:7px;padding:7px 10px;background:var(--omni-control32);color:#f4fff8;text-shadow:none;box-shadow:0 1px 2px #00160d22;cursor:pointer}
+:host button:hover,:host .btn:hover{background:#205c40}:host button:focus-visible,:host .btn:focus-visible{outline:2px solid #9bff65;outline-offset:2px}
+button.pri,.btn.pri{background:#087844;color:#fff;border-color:#62ad7d}
+input:not([type=checkbox]):not([type=radio]),textarea,select{background:#fff;color:#123222;font-family:inherit}
+@media(max-width:599px){:host button,:host .btn{min-height:40px}}

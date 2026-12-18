@@ -2,7 +2,7 @@
    A view = cc/<name>/view.html + view.css + view.js, all owned and edited here. It draws inside its own root (so its styles
    can't leak), is kept alive across renders, and reads the shared SharePoint database (SPDB / CC.ccDirect). */
 (function(){
-const VER="74",DEF={},LIVE={},LOADING={};
+const VER="75",DEF={},LIVE={},LOADING={};
 const get=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+"?v="+VER);x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
 const script=p=>LOADING[p]||(LOADING[p]=new Promise(res=>{const s=document.createElement("script");s.src=p+"?v="+VER;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)}));
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -16,7 +16,7 @@ async function attach(slot){
  M=LIVE[name]={name,host,root,fns:[],hash:opt.dash?tab:"",current(){return LIVE[name]===this&&window.CCProfiles?.epoch===identity},go(t){if(!t||!this.current())return;if(opt.dash){if(t!==this.hash){this.hash=t;try{window.dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){}}}else this.fns.forEach(f=>{try{f(t)}catch(e){console.warn(e)}})}};
  root.innerHTML=`<p style="color:#9fb3a5;font:13px Inter,system-ui">Loading…</p>`;
  const base="cc/"+name+"/";
- const [html,css,ok,d3]=await Promise.all([get(base+"view.html"),get(base+"view.css"),DEF[name]?true:script(base+"view.js"),opt.dash?script("boards/lib/d3.min.js").then(()=>window.d3):null,opt.dash?script("cc/lib/dash.js"):null]);
+ const [html,css,ok,d3]=await Promise.all([get(base+"view.html"),get(base+"view.css").then(css=>css==null?null:get("cc/lib/controls32.css").then(shared=>css+"\n"+(shared||""))),DEF[name]?true:script(base+"view.js"),opt.dash?script("boards/lib/d3.min.js").then(()=>window.d3):null,opt.dash?script("cc/lib/dash.js"):null]);
  if(!M.current())return;
  if(html==null||css==null||!DEF[name]){root.innerHTML=`<p style="color:#ff5c5c;font:13px Inter,system-ui">Couldn't load the ${esc(name)} view (${html==null?"view.html ":""}${css==null?"view.css ":""}${!DEF[name]?"view.js":""}).</p>`;delete LIVE[name];return}
  root.innerHTML=`<style>${css}</style><div class="ccv-note" id="ccvNote" hidden></div><div class="pg-body">${html}</div>`;
