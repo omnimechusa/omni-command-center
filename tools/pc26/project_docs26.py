@@ -7,6 +7,7 @@ from datetime import datetime,timezone,timedelta
 import hashlib,json,os,sys
 
 TARGETS={
+ 'CloseOut Documents':['skills/omni-closeout-package/SKILL.md', 'package-build-standard-v3.md', 'daikincity-library-api.md', 'manufacturer-warranty-process.md', 'STATE.md', 'tools/build_multi.py', 'tools/cover_letter.py', 'startup-commissioning-09.md', 'library-file-ops.md', 'buildops-integration.md', 'tools/build_package.py', 'tools/split_package.py', 'tools/trim_manual.py', 'tools/make_warranties.py'],
  'Permit Application Agent':['WEEKLY-CHECK-V5.md','STATE.md'],
  'BuildOps Entry & Admin':['runbook-sop-sync.md'],
  'Proposal Engine':['MASTER-INSTRUCTIONS.md','Profile-Tom.md','Profile-Lucas.md','Filing-Rules-v2.md'],

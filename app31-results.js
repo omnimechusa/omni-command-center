@@ -7,7 +7,7 @@
  const storageKey=()=> 'omni.results31.pending.'+encodeURIComponent(who()),place=()=>({tab:cur.tab,sub:sub()});
  function local(){try{return JSON.parse(localStorage.getItem(storageKey())||'{}');}catch{return {};}}
  function keep(row){
-  if(!can()||row.board!==who())return;records.set(row.id,row);pending.set(row.id,row);
+  if(!can()||row.board!==who())return;const previousStatus=records.get(row.id)?.status;records.set(row.id,row);pending.set(row.id,row);if(previousStatus!==row.status&&row.handler==='closeoutRun31'&&['done','blocked'].includes(row.status))dispatchEvent(new CustomEvent('cc-closeout-result31',{detail:{id:row.id}}));
   try{localStorage.setItem(storageKey(),JSON.stringify({...local(),[row.id]:row}));}catch{}
   clearTimeout(saveTimer);saveTimer=setTimeout(()=>void flush(),700);
  }
@@ -89,7 +89,7 @@
   }
  }
  function section(title,list,done){
-  return '<section class="results-box31 '+(done?'done-results31':'unfinished-results31')+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="results-scroll31">'+(list.length?list.map(r=>'<article class="result31 '+(!done&&r.severity==='urgent'?'urgent31':'')+'"><b>'+esc(r.title)+'</b><small>'+esc(dts(r.completedAt||r.at))+'</small><p>'+esc(r.message)+'</p>'+(r.localOnly?'<small>Result saved on this device; the cloud log is unavailable.</small>':'')+(!done?'<button class="btn" data-result-open31="'+esc(r.id)+'">Open item / finish it</button>':'')+(r.details?'<details><summary>Details</summary>'+esc(r.details)+'</details>':'')+'</article>').join(''):'<p>'+(done?'Successful results stay here for four days.':'Nothing is waiting for you here.')+'</p>')+'</div></section>';
+  return '<section class="results-box31 '+(done?'done-results31':'unfinished-results31')+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="results-scroll31">'+(list.length?list.map(r=>'<article class="result31 '+(!done&&r.severity==='urgent'?'urgent31':'')+'"><b>'+esc(r.title)+'</b><small>'+esc(dts(r.completedAt||r.at))+'</small><p>'+esc(r.message)+'</p>'+(window.CCCloseout31?.outputLinks(r.outputs)||'')+(r.localOnly?'<small>Result saved on this device; the cloud log is unavailable.</small>':'')+(!done?'<button class="btn" data-result-open31="'+esc(r.id)+'">Open item / finish it</button>':'')+(r.details?'<details><summary>Details</summary>'+esc(r.details)+'</details>':'')+'</article>').join(''):'<p>'+(done?'Successful results stay here for four days.':'Nothing is waiting for you here.')+'</p>')+'</div></section>';
  }
  function paint(){
   if(!can()||!((cur.tab==='command'&&sub()==='today')||sub()==='act'))return;let host=document.getElementById('action-results31');if(!host){host=document.createElement('div');host.id='action-results31';view.prepend(host);}
@@ -116,15 +116,15 @@
       }else if(r.queueKind==='todo'){/* Snapshot changes are reconciled by the To Do controller; never infer completion from a missing request file. */}
       else if(!CCProfiles.owner()){
        const result=(await feed('operations/results31/'+CCProfiles.profile.dataRoot+'.json'))?.docs?.[r.jobId];
-       if(result?.complete===true&&result.by===r.actor)proof={jobId:r.jobId,complete:true,status:'done',actor:r.actor,board:r.board};
+       if(result?.complete===true&&result.by===r.actor){proof={jobId:r.jobId,complete:true,status:'done',actor:r.actor,board:r.board};r.workerSummary=clean(result.summary);r.outputs=result.outputs||[];}
        else if(result?.status==='rejected'&&r.status!=='blocked'){keep({...r,status:'blocked',message:'Your request could not be applied. Refresh the original item and try again.',details:clean(result.reason)});}
       }else{
        const done=await spJSON(ROOT+'/dispatch/done/'+r.jobId+'.json','no-store');
-       if(done.status==='done')proof={jobId:r.jobId,complete:true,status:'done',board:r.board};
+       if(done.status==='done'){proof={jobId:r.jobId,complete:true,status:'done',board:r.board};r.workerSummary=clean(done.summary);r.outputs=(done.outputs||[]).filter(p=>typeof p==='string'&&p.startsWith('Open Construction Projects/Claude outputs/dispatch/artifacts/cc-closeout31-')&&!p.includes('..')&&!p.includes('\\'));}
        else if(['blocked','failed'].includes(done.status)&&r.status!=='blocked')keep({...r,status:'blocked',message:clean(done.needs_tom||done.summary),details:clean(done.status)});
       }
      }
-     CCProfiles.stable(epoch);if(proof&&Core.resolved(r,proof))keep({...r,status:'done',completedAt:at(),message:'The source confirms this is complete.'});
+     CCProfiles.stable(epoch);if(proof&&Core.resolved(r,proof))keep({...r,status:'done',completedAt:at(),message:r.workerSummary||'The source confirms this is complete.'});
     }catch(e){if(e?.status===403&&!readErrors.has(r.id)){readErrors.add(r.id);keep({...r,status:'blocked',severity:'urgent',message:'The result source could not be read. Open the original item and check access.',details:clean(e.requestPath)});}}
    }
   }finally{polling=false;paint();}

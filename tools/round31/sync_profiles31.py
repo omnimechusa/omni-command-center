@@ -7,11 +7,14 @@ def tabs(value):
  if 'service'in value['tabs']:
   value['tabs']['service']=[k for k in value['tabs']['service']if k not in ['jobs','agreements','quotes']]
   if 'closing'not in value['tabs']['service']:value['tabs']['service'].append('closing')
+ if 'construction'in value['tabs']:
+  for key in ['materials','closeout','warranty']:
+   if key not in value['tabs']['construction']:value['tabs']['construction'].append(key)
  # No other profile field or area is permitted to change.
  for key in set(old)|set(value):
   if key!='tabs':assert old.get(key)==value.get(key)
  for key in set(old.get('tabs',{}))|set(value['tabs']):
-  if key not in {'sales','service'}:assert old['tabs'].get(key)==value['tabs'].get(key)
+  if key not in {'sales','service','construction'}:assert old['tabs'].get(key)==value['tabs'].get(key)
  return value
 names=['jack@omnimechusa.com.json','josh.beggs@omnimechusa.com.json','lucas.barker@omnimechusa.com.json','timmitchell@omnimechusa.com.json','roles.json']
 for name in names:

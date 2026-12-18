@@ -3,7 +3,7 @@
 (() => {
  const order={
   command:['today','email','work','personal','todo','admin','incidents'],
-  construction:['act','week','todo','leadtime','spend','timecards','review','field','visits','checkins','reports18','kpis','metrics'],
+  construction:['act','week','todo','materials','closeout','warranty','timecards','review','field','visits','checkins','reports18','kpis','metrics'],
   service:['act','dispatch','materials','callbacks','closing','timecards','review','reports','maintenance','metrics'],
   sales:['act','due','mightbid','followups','submitted','hold'],
   marketing:['act','content','reviews','leads','site','ideas','systems']
