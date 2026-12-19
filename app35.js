@@ -210,3 +210,139 @@
   matchMedia('(min-width: 900px)').addEventListener('change',()=>{setOpen(isDesktop());buildNav();});
   window.CCLayout35={buildNav};
 })();
+
+/* Command keeps existing draft and task controls and gives each record a jump target. */
+(() => {
+  const menu=subsOf;
+  subsOf=function(tab){
+    const rows=menu(tab);
+    if(tab!=='command')return rows;
+    const fixed=['today','todo'];
+    return [...fixed.flatMap(id=>rows.filter(([key])=>key===id)),...rows.filter(([id])=>!fixed.includes(id))];
+  };
+
+  const inbox=L.inboxFull;
+  const firstQuery='/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,conversationId,parentFolderId,webLink,hasAttachments';
+  let mailbox=null;
+  const inEmail=()=>cur.tab==='command'&&sub()==='email';
+  function merge(a,b){return [...new Map([...a,...b].filter(m=>m.id).map(m=>[m.id,m])).values()];}
+  L.inboxFull=async()=>{
+    if(!inEmail())return inbox();
+    const epoch=CCProfiles.epoch;
+    const result=await data('firstInbox35',()=>g(firstQuery),2);
+    CCProfiles.stable(epoch);
+    if(!mailbox||mailbox.epoch!==epoch||mailbox.first!==result){
+      mailbox={epoch,first:result,value:result.value||[],next:result['@odata.nextLink']||null,busy:false};
+    }
+    return {value:mailbox.value,'@odata.nextLink':mailbox.next};
+  };
+
+  function word(subject){
+    if(/\binvoice|remit|payment|receipt\b/i.test(subject))return 'Payment';
+    if(/\bquote|estimate|proposal|bid\b/i.test(subject))return 'Quote';
+    if(/\bpermit|inspection\b/i.test(subject))return 'Permit';
+    if(/\border|purchase|delivery|shipment\b/i.test(subject))return 'Order';
+    if(/\bschedule|appointment|calendar|meeting\b/i.test(subject))return 'Schedule';
+    if(/^re:/i.test(subject))return 'Reply';
+    if(/\breport|summary|update\b/i.test(subject))return 'Update';
+    return 'Email';
+  }
+  const previousEmail=V.command_email;
+  V.command_email=async()=>{
+    const html=await previousEmail();
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const card of doc.querySelectorAll('[data-card]')){
+      const mail=RQ.cards[card.dataset.card];
+      if(!mail)continue;
+      card.dataset.emailJump35=mail.subject||'(No subject)';
+      card.dataset.emailKind35=word(mail.subject||'');
+      card.dataset.emailId35=mail.gid;
+    }
+    for(const note of doc.querySelectorAll('[data-reply-backlog26],.reply-backlog-details26'))note.classList.add('source31');
+    return doc.body.innerHTML+(mailbox?.next?'<button class="btn" data-x="moreEmail35">Load older email</button>':'');
+  };
+  X.moreEmail35=async()=>{
+    const page=mailbox;
+    if(!inEmail()||!page?.next||page.busy)return;
+    CCProfiles.stable(page.epoch);
+    const next=new URL(page.next);
+    const expected=/^\/v1\.0\/me\/mailFolders(?:\/inbox|\('inbox'\))\/messages$/i;
+    if(next.origin!==new URL(GRAPH).origin||!expected.test(decodeURIComponent(next.pathname)))
+      throw Error('Outlook returned an invalid inbox continuation.');
+    page.busy=true;
+    try{
+      const response=await g(next.href);
+      CCProfiles.stable(page.epoch);
+      if(mailbox!==page)return;
+      page.value=merge(page.value,response.value||[]);
+      page.next=response['@odata.nextLink']===page.next?null:response['@odata.nextLink']||null;
+      if(inEmail())await render();
+    }finally{page.busy=false;}
+  };
+
+  const today=V.command_today;
+  V.command_today=async()=>{
+    const doc=new DOMParser().parseFromString(await today(),'text/html');
+    const summary=doc.querySelector('.needs-summary34'),grid=doc.querySelector('.needs-board34');
+    if(grid){
+      const sections=[...grid.querySelectorAll(':scope > .dashboard-box24')];
+      const empty=card=>!card.querySelector('.dashboard-scroll24 :is(button,a,article)');
+      sections.sort((a,b)=>Number(empty(a))-Number(empty(b)));
+      for(const card of sections){
+        card.toggleAttribute('data-empty35',empty(card));
+        grid.append(card);
+        const step=summary?.querySelector('[href="#'+CSS.escape(card.id)+'"]');
+        if(step)summary.append(step);
+      }
+    }
+    return doc.body.innerHTML;
+  };
+
+  for(const key of ['work','personal']){
+    const viewPage=V['command_'+key];
+    V['command_'+key]=async()=>{
+      const doc=new DOMParser().parseFromString(await viewPage(),'text/html');
+      for(const card of doc.querySelectorAll('.card')){
+        if(card.closest('details.handled')||card.matches('.fade'))continue;
+        const title=card.querySelector('.t,h3')?.textContent.trim();
+        if(title&&card.querySelector('[data-chat],a[href*="/chat/"]'))card.dataset.chatJump35=title;
+      }
+      return doc.body.innerHTML;
+    };
+  }
+  const management=V.command_admin;
+  V.command_admin=async()=>{
+    const doc=new DOMParser().parseFromString(await management(),'text/html');
+    for(const button of doc.querySelectorAll('[data-k="mgmtWho18"]')){
+      button.dataset.ownerJump35='';
+      button.closest('.seg')?.classList.add('management-people35');
+    }
+    return doc.body.innerHTML;
+  };
+  const incidents=V.command_incidents;
+  V.command_incidents=async()=>{
+    const doc=new DOMParser().parseFromString(await incidents(),'text/html');
+    for(const card of doc.querySelectorAll('.card[data-item24]')){
+      const title=card.querySelector('.t'),lines=[...card.querySelectorAll(':scope > p')];
+      const problem=lines[0]?.textContent.replace(/^What broke:\s*/i,'').trim();
+      if(title&&/watchdog|content\s*\//i.test(title.textContent)&&problem&&problem!==title.textContent.trim()){
+        title.textContent=problem.length>125?problem.split(/[.!?]\s/)[0].slice(0,125):problem;
+      }
+      if(lines.at(-1)?.textContent.startsWith('Approve the repair'))lines.at(-1).remove();
+    }
+    return doc.body.innerHTML;
+  };
+})();
+
+(() => {
+ const salesPage=V.sales_construction;
+ V.sales_construction=async()=>{
+  const html=await salesPage();
+  if(!CCProfiles.owner())return html;
+  const records=docsOf(await boardRead18('parking/bid-reference35.json').catch(()=>({docs:{}})));
+  if(!records.length)return html;
+  return html+'<details class="section31"><summary>Filed bid references</summary>'+
+    records.map(row=>'<article class="card"><h3>'+esc(String(row.title||row.name||'Bid').replace(/^title\s*·\s*/i,''))+'</h3>'+
+      (row.text?'<p>'+esc(row.text)+'</p>':'')+source1204(row.sourceLink,'Open record')+'</article>').join('')+'</details>';
+ };
+})();
