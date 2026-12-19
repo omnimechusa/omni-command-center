@@ -246,3 +246,13 @@ body.cc-design:not([data-review-frozen35]) #view .drawer-head33 button {min-heig
   }
   body.cc-design:not([data-review-frozen35]) #view .drawer-shell18 > .drawer-panel18 {padding:5px;}
 }
+
+body[data-cc-section="command"]:not([data-review-frozen35]) #view:has(.needs-board34) .needs-board34 {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:13px;
+}
+.needs-board34 .dashboard-box24[data-empty35] {opacity:.78;}
+#sub:has([data-s="work"].on) ~ #view :is(.card,.list18),#sub:has([data-s="personal"].on) ~ #view :is(.card,.list18) {max-width:43rem;}
+body:has(#sub [data-s="admin"].on) #view .card {max-width:42rem;}
+body:has(#sub .jump-list35) #view .management-people35 {display:none;}
