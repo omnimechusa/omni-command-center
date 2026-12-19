@@ -151,3 +151,7 @@ body.cc-design #view .lead-controls27 label { min-width: 0; }
 .counts34{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
 .counts34 dd{font-weight:700;margin:0}
 body.cc-design #view [data-drawer18^="marketing34-"]>.drawer-edge18 b{display:none}
+
+.ideas-columns34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ideas-columns34>.section31{margin:0}
+@media(max-width:850px){.ideas-columns34{grid-template-columns:minmax(0,1fr)}}
