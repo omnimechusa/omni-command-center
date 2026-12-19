@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 SETTINGS = ('META_PAGE_ID', 'META_IG_USER_ID', 'META_PAGE_TOKEN')
 
 def request(settings, path, fields=None):
-    req = Request('https://graph.facebook.com/v27.0/' + path,
+    req = Request('https://graph.facebook.com/v25.0/' + path,
                   data=None if fields is None else urlencode(fields).encode(),
                   headers={'Authorization':'Bearer ' + settings['META_PAGE_TOKEN'],
                            'User-Agent':'OmniContentPush/1.0'})
@@ -32,7 +32,7 @@ def upload_photo(settings, path):
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="published"\r\n\r\nfalse\r\n'
             f'--{boundary}\r\nContent-Disposition: form-data; name="source"; filename="{name}"\r\n'
             f'Content-Type: {media_type}\r\n\r\n').encode() + path.read_bytes() + f'\r\n--{boundary}--\r\n'.encode()
-    req = Request('https://graph.facebook.com/v27.0/' + settings['META_PAGE_ID'] + '/photos', data=body,
+    req = Request('https://graph.facebook.com/v25.0/' + settings['META_PAGE_ID'] + '/photos', data=body,
                   headers={'Authorization':'Bearer ' + settings['META_PAGE_TOKEN'],
                            'Content-Type':'multipart/form-data; boundary=' + boundary})
     try:
