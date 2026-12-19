@@ -1,7 +1,7 @@
 """Publish only the already-approved Meta queue and verify each provider receipt."""
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -145,9 +145,41 @@ def due_at(content, row):
     return time
 
 
+def schedule_facebook(content, rows, instant):
+    reserved = set()
+    backlog = []
+    assignments = {}
+    for key, row in rows.items():
+        if str(row.get('channel','')).casefold() != 'facebook':
+            continue
+        try:
+            requested = due_at(content, row)
+            if row.get('scheduledFor'):
+                requested = datetime.fromisoformat(row['scheduledFor'].replace('Z','+00:00'))
+        except (TypeError, ValueError, KeyError):
+            continue
+        if row.get('scheduledIn') or requested.timestamp() >= instant.timestamp() + 600:
+            reserved.add(int(requested.timestamp()))
+        elif row.get('status') == 'approved':
+            backlog.append((requested, key))
+    tomorrow = instant.astimezone(content.pacific()).date() + timedelta(days=1)
+    day = tomorrow
+    for requested, key in sorted(backlog):
+        clock=requested.astimezone(content.pacific()).time().replace(tzinfo=None)
+        candidate=datetime.combine(day, clock, content.pacific())
+        while int(candidate.timestamp()) in reserved:
+            day += timedelta(days=1)
+            candidate=datetime.combine(day, clock, content.pacific())
+        assignments[key]=candidate
+        reserved.add(int(candidate.timestamp()))
+        day += timedelta(days=1)
+    return assignments
+
+
 def run(content, path, settings, status, dry, instagram=True):
     rows = content.queue_data(path.read_bytes(), path.parent)[1]
     instant = content.now()
+    catchup = schedule_facebook(content,rows,instant)
     report = {'observedAt': content.stamp(instant), 'state': 'ready', 'reason': ''}
     status['meta'] = report
     board_status = path.parent / 'meta-status35.json'
@@ -176,13 +208,16 @@ def run(content, path, settings, status, dry, instagram=True):
         if channel == 'instagram' and not instagram:
             continue
         ref = str(row.get('scheduledIn') or '')
-        remote = ref.removeprefix('meta:') if ref.startswith('meta:') else ledger.get(key)
+        previous = ledger.get(key)
+        prior_id = previous.get('id') if isinstance(previous,dict) else previous
+        remote = ref.removeprefix('meta:') if ref.startswith('meta:') else prior_id
         if ref and not ref.startswith('meta:'):
             continue
         if row.get('status') == 'posted' and not remote:
             continue
         try:
-            due = due_at(content, row)
+            saved = row.get('scheduledFor') or (previous.get('due') if isinstance(previous,dict) else None)
+            due = datetime.fromisoformat(saved.replace('Z','+00:00')) if saved else catchup.get(key) or due_at(content, row)
             remaining = (due - instant).total_seconds()
             if remote == 'attempt':
                 raise MetaFailure('Publication outcome needs verification before another attempt.')
@@ -206,7 +241,7 @@ def run(content, path, settings, status, dry, instagram=True):
                 if missing:
                     raise MetaFailure('An approved image is missing.')
                 remote = create_post(settings, channel, ig, page, row, message, images, due, lambda value: remember(key, value))
-                remember(key, remote)
+                remember(key, {"id":remote,"due":due.isoformat()})
             receipt = check_post(settings, remote, channel, due, content.now())
             receipt['metaVerifiedAt'] = content.stamp(content.now())
             if not ref:
