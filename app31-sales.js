@@ -1,7 +1,7 @@
 /* R31 Sales: existing construction views, consolidated Service sales, guarded own-mail compose. */
 'use strict';
 (() => {
- const P=CCSalesPolicy31,old={...V},lower=[['due','Active bids'],['mightbid','Might bid'],['followups','Follow-ups'],['submitted','Submitted'],['hold','On hold']],pending=new Map();
+ const P=CCSalesPolicy31,old={...V},lower=[['followups','Follow-ups'],['due','Active bids'],['mightbid','Might bid'],['submitted','Submitted'],['hold','On hold']],pending=new Map();
  const canEdit=()=>P.canEdit(CCProfiles.profile,CCProfiles.email),buttons=new Set(['fu','sact','bid','bact','biddone','sold24','salesSend31','salesDraft31']);
  function guard(){if(!canEdit())throw Error('Sales is view only for this account. Tom, Jack and Lucas can edit.');}
  const previousSubs=subsOf;subsOf=function(tab){if(tab==='sales')return [['act','Needs you'],['construction','Construction'],['service','Service']];return (previousSubs(tab)||[]).filter(([key])=>tab!=='service'||!['jobs','agreements','quotes'].includes(key));};
@@ -36,7 +36,7 @@
   return doc.body.innerHTML;
  };
  V.sales_construction=async()=>{
-  const saved=store.get('salesPage31','due'),selected=lower.some(([key])=>key===saved)?saved:'due';
+  const saved=store.get('salesPage31','followups'),selected=lower.some(([key])=>key===saved)?saved:'followups';
   return '<div class="seg sales-pages31">'+lower.map(([key,label])=>'<button class="btn '+(selected===key?'on':'')+'" data-x="salesPage31" data-page="'+key+'">'+label+'</button>').join('')+'</div>'+await (selected==='followups'?leadDrawer18('construction',await V.sales_followups()):old['sales_'+selected]());
  };
  X.salesPage31=async d=>{store.set('salesPage31',d.page);await render();return {result31:{status:'done',message:'Opened '+(lower.find(([k])=>k===d.page)?.[1]||'Sales')+'.'}};};
