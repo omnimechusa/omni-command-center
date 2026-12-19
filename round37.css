@@ -48,6 +48,13 @@ body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)) !important;
   gap: 12px !important;
 }
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(.card-grid31,.kpis,.review-grid31) > :is(.card,.kpi,.cc-card) {
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
 body.cc-design:not([data-review-frozen35]) #view :is(.job-number34,.job-number35) { color: var(--r37-job) !important; }
 body.cc-design:not([data-review-frozen35]) #tabs button i { color: var(--r37-neon) !important; }
 body.cc-design:not([data-review-frozen35]) #tabs button.on i { color: var(--r37-black) !important; }
