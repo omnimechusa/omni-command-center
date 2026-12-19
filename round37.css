@@ -579,6 +579,35 @@ body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="metrics"]
   width: 100%;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)) !important;
 }
+/* Management To Do counts stay together at the top of the list. */
+body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #view .kpis.cc-layout-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 10px !important;
+  width: 100%;
+  align-items: stretch !important;
+}
+body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #view .kpis.cc-layout-metrics > .kpi {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+}
+@media(max-width:700px){
+  body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #view .kpis.cc-layout-metrics {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 2px 0 5px;
+  }
+  body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #view .kpis.cc-layout-metrics > .kpi {
+    flex: 0 0 124px;
+    min-width: 124px;
+  }
+}
 body.cc-design:not([data-review-frozen35]) #view .todo-actions37 {
   display: flex;
   flex-wrap: wrap;
