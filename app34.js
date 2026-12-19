@@ -662,15 +662,26 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   V.marketing_systems=async()=>{
     const [html,feed]=await Promise.all([systems(),dbLoad('content','findings',5).catch(()=>({docs:{}}))]);
     const docs=docsOf(feed),parsed=new DOMParser().parseFromString(html,'text/html');
+    const resolved=parsed.createElement('details');resolved.className='systems-resolved37';
+    const resolvedTitle=parsed.createElement('summary');resolved.append(resolvedTitle);
+    const decisions=[];
     for(const card of parsed.querySelectorAll('.card')){
       const title=card.querySelector('.t')?.textContent.trim();
       const row=docs.find(r=>(r.title||r.subject)===title);
       if(!row)continue;
-      const when=row.checkedAt||row.lastVerifiedAt;
-      const stamp=when?new Date(when).toLocaleString():'Not recorded';
-      card.insertAdjacentHTML('beforeend',fact18('Last source recheck',stamp)+
-        fact18('Fix',row.proposedFix||row.fix)+fact18('Consequence',row.consequence||row.impact));
+      const status=card.querySelector('.system-status31'),pill=status?.querySelector('.pill');
+      if(status&&pill)status.replaceChildren(pill);
+      for(const p of card.querySelectorAll('p'))if(/^(?:What it affects:\s*The source named above|Already tried:\s*No repair attempt|Approve the repair to queue)/i.test(p.textContent.trim()))p.remove();
+      const fix=row.proposedFix||row.fix||row.recommendedHome,consequence=row.consequence||row.impact||row.why;
+      if(fix||consequence){const extra=(fix?fact18('Fix',fix):'')+(consequence?fact18('Consequence',consequence):'');
+        const actions=card.querySelector(':scope > .acts');if(actions)actions.insertAdjacentHTML('beforebegin',extra);else card.insertAdjacentHTML('beforeend',extra);}
+      if(/^(?:done|skipped|resolved)$/i.test(row.status||'')){
+        card.querySelectorAll('[data-action="fix"],[data-action="dismiss"],[data-action="snooze"]').forEach(button=>button.remove());
+        resolved.append(card);
+      }else if(/needs (?:a )?decision/i.test(card.textContent))decisions.push(card);
     }
+    for(const card of decisions.reverse())card.parentElement?.prepend(card);
+    if(resolved.children.length>1){resolvedTitle.textContent='Resolved and skipped ('+(resolved.children.length-1)+')';parsed.body.append(resolved);}
     return parsed.body.innerHTML;
   };
 })();

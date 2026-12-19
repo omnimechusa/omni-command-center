@@ -56,7 +56,15 @@
  const priorFollow=old.sales_followups;V.sales_followups=async()=>{
   const source=await L.followups(),selected=store.get('fuWho',CCProfiles.owner()?'Tom':CCProfiles.profile.name),groups=fuLists(P.rows(source),selected),original=new DOMParser().parseFromString(await priorFollow(),'text/html'),closed=[...original.querySelectorAll('details')].find(d=>/Closed out/.test(d.querySelector('summary')?.textContent||''));
   BADGE.sales_followups=fuLists(P.rows(source),CCProfiles.owner()?'Tom':CCProfiles.profile.name).due.length;
-  return '<div class="seg">'+['Tom','Lucas','Jack','All'].map(name=>'<button class="btn '+(name===selected?'on':'')+'" data-x="salesWho31" data-person="'+name+'">'+name+'</button>').join('')+'</div><div class="kpis">'+kpi(groups.due.length,'Need you today')+kpi(groups.up.length,'Waiting on the customer')+'</div><h2>Needs you</h2>'+ (groups.due.map(r=>fuCard(r,selected)).join('')||'<p>No follow-ups due.</p>')+'<h2>Coming up</h2>'+(groups.up.map(r=>fuCard(r,selected)).join('')||'<p>Nothing waiting.</p>')+(closed?.outerHTML||'');
+  const active=groups.all.filter(row=>fLive(row)&&row.status!=='lost');
+  active.sort((a,b)=>String(b.sent_date||b._at||'').localeCompare(String(a.sent_date||a._at||''))||
+    String(b.next_date||'').localeCompare(String(a.next_date||'')));
+  const months=new Map();for(const row of active){const month=String(row.sent_date||row._at||'').slice(0,7)||'No sent date';if(!months.has(month))months.set(month,[]);months.get(month).push(row);}
+  const list=[...months].map(([month,rows])=>'<div class="sales-month37"><h3>'+esc(month)+'</h3>'+rows.map(row=>fuCard(row,selected)).join('')+'</div>').join('');
+  return '<div class="kpis">'+kpi(active.length,'Open follow-ups')+kpi(groups.due.length,'Due now')+
+    kpi(groups.up.length,'Waiting on the customer')+'</div><div class="seg">'+
+    ['Tom','Lucas','Jack','All'].map(name=>'<button class="btn '+(name===selected?'on':'')+'" data-x="salesWho31" data-person="'+name+'">'+name+'</button>').join('')+
+    '</div><h2>Follow-ups</h2><div class="sales-followups37">'+(list||'<p>No open follow-ups.</p>')+'</div>'+(closed?.outerHTML||'');
  };
  X.salesWho31=async d=>{store.set('fuWho',d.person);return render();};
  let signatureKey='',signature='';const signatureLoads=new Map();

@@ -400,7 +400,8 @@
     service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','closing','metrics','review']
   };
   subsOf=function(area){
-    const old=originalMenu(area),order=sequence[area];
+    const old=originalMenu(area).filter(([key])=>area==='command'||key!=='act'&&!(area==='permits'&&key==='portals'));
+    const order=sequence[area];
     if(area==='service')for(const [key,label] of [['todo','To Do'],['checkins','Daily Check-ins']]){
       if(CCProfiles.allowedTab('service',key)&&!old.some(([id])=>id===key))old.push([key,label]);
     }
