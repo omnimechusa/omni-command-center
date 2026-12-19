@@ -8,7 +8,7 @@ async function mountNative17(id){
     const styles=(await Promise.all(sheets.map(async n=>{try{return await (await fetch(n.href)).text();}catch{return '';}}))).join('\n');
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
-      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=81');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
+      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=82');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
       user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs||!host.isConnected)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
     });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();host.dataset.nativeReady27='1';if(status)status.textContent='';
@@ -37,11 +37,23 @@ function reportJob17(report,index){
 }
 async function visitReports17(kind){
   const index=await L.serviceIndex17(),groups=new Map();let unmatched=0;
-  const reports=(index.reports||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.id||'').localeCompare(String(a.id||'')));
+  const noIssues=r=>/^no issues[.!]?$/i.test(String(r.text||'').trim());
+  const reports=(index.reports||[]).slice().sort((a,b)=>String(b.date||'').slice(0,10).localeCompare(String(a.date||'').slice(0,10))||
+   Number(noIssues(a))-Number(noIssues(b))||String(b.id||'').localeCompare(String(a.id||'')));
+  const facts=[
+   ['Visit description',['visitDescription','visit_description','description']],
+   ['Tech notes',['techNotes','tech_notes','technicianNotes','text']],
+   ['Recommendations',['recommendations','recommendation']],
+   ['Internal notes',['internalNotes','internal_notes']]
+  ];
+  const visitFacts=report=>facts.map(([label,keys])=>{
+   const detail=keys.map(k=>report[k]).find(v=>typeof v==='string'&&v.trim());
+   return '<div class="visit-fact34"><b>'+label+'</b><span>'+esc(detail||'Not recorded')+'</span></div>';
+  }).join('');
   const cards=new Map();
   for(const report of reports){const job=reportJob17(report,index);if(!job){unmatched++;continue;}if(job.jobType!==kind)continue;
     const photos=[]; // R27 loads photo manifests only when this report becomes visible.
-    const content=`<div class="s">${esc(dayS(report.date))} · ${esc(report.author||'Technician unavailable')}</div>${report.text?`<div class="p">${esc(report.text)}</div>`:''}${report.url?source1204(report.url,'Open visit report'):''}<div data-visit-photos27="${esc(JSON.stringify({id:report.id,visit_id:report.visit_id,visitId:report.visitId,photos:report.photos||[],date:report.date,job_no:job.jobNumber,photoMode:kind==='construction'?'field':'service'}))}" class="photo-strip27"></div>`;
+    const content=`<div class="s">${esc(dayS(report.date))} · ${esc(report.author||'Technician unavailable')}</div>${kind==='service'?visitFacts(report):noIssues(report)?'<strong class="no-issues34">No issues</strong>':report.text?`<div class="p">${esc(report.text)}</div>`:''}${report.url?source1204(report.url,'Open job form for #'+esc(job.jobNumber)):''}<div data-visit-photos27="${esc(JSON.stringify({id:report.id,visit_id:report.visit_id,visitId:report.visitId,photos:report.photos||[],date:report.date,job_no:job.jobNumber,photoMode:kind==='construction'?'field':'service'}))}" class="photo-strip27"></div>`;
     cards.set(report,content);if(!groups.has(job.jobId))groups.set(job.jobId,{job,reports:[]});groups.get(job.jobId).reports.push(report);
   }
   window.CC_REPORT_AUDIT17=window.CC_REPORT_AUDIT17||{};window.CC_REPORT_AUDIT17[kind]={unmatched,total:[...groups.values()].reduce((n,g)=>n+g.reports.length,0)};

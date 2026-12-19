@@ -129,3 +129,9 @@ body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 > .drawer-edg
 .needs-board34 .dashboard-scroll24 { height: auto; max-height: min(300px, 45vh); min-height: 70px; }
 .needs-board34 .dashboard-scroll24 > .btn { display: block; margin-block: 6px; }
 body.cc-design #view #action-results31 { margin-block: 24px 0; }
+
+body.cc-design #view .no-issues34 { color: #c6f887; display: inline-block; padding: 4px 0; }
+.visit-fact34 { display: grid; grid-template-columns: minmax(105px, .8fr) 2fr; gap: 10px; padding: 5px 0; }
+.dispatch-facts34 { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+body.cc-design #view .section31 .stack-table27 :is(td,th) { padding-block: 5px; }
+body.cc-design #view .lead-controls27 label { min-width: 0; }

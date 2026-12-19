@@ -35,6 +35,14 @@ for(const person of ['lucas','josh','jack','tim']){
   assert.throws(()=>guard.assertRead(b+area+'/todo-state.json',{method:'PUT',body:{...doc,actor:'tcm'}}));checks++;
   assert.throws(()=>guard.assertRead(b+area+'/jobs-index.json',{method:'PUT',body:doc}));checks++;
  }
+ const closeoutDecision='/drives/d/root:/'+b+'operations/closeout-not-needed-lucas34.json:/content';
+ const waiver={method:'PUT',body:{docs:{'item:101:22':{by:p.email,at:'2026-12-18T08:00:00Z'}}}};
+ assert.doesNotThrow(()=>guard.assertRead(closeoutDecision));checks++;
+ if(person==='lucas')assert.doesNotThrow(()=>guard.assertRead(closeoutDecision,waiver));
+ else assert.throws(()=>guard.assertRead(closeoutDecision,waiver),/permit/);
+ checks++;
+ assert.throws(()=>guard.assertRead(closeoutDecision,{method:'PUT',body:{docs:{'job:101':{by:p.email,at:'2026-12-18T08:00:00Z'}}}}),/permit/);checks++;
+ assert.throws(()=>guard.assertRead(closeoutDecision.replace('lucas34','tom34'),waiver),/permit/);checks++;
  assert.throws(()=>guard.assertRead('/me/messages/m/send',{method:'POST'}),/Sending|Drafts only/);checks++;
  assert.doesNotThrow(()=>guard.assertRead('/me/messages/m/createReply',{method:'POST'}));checks++;
  assert.doesNotThrow(()=>guard.assertRead(b+person+'/settings.json',{method:'PUT'}));checks++;
