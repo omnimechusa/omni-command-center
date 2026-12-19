@@ -57,3 +57,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R35 3: Needs You and To Do lead Command. Email and chat jump lists, management task people and a private bid-reference shelf preserve the original destinations.
 - 2026-12-18 R35 4: Shared Dispatch and report presentation, inline job KPI report, PO and timecard readability, and owner Finance billing isolation.
 - 2026-12-18 R35 5: Show commission totals per person and month, native uniform tables and simpler portal cards. Finance checks the dated QuickBooks bank-feed observation.
+- 2026-12-18 R35 6: Recover returning Microsoft sessions and bring service agreement source status into the shared board. Plugin 1.16.0 preserves the installed 1.15.0 base.
+- 2026-12-18 R35 A1–A3: Show verified Meta publication and scheduling, dated QuickBooks bank-feed observations, and service-agreement customer follow-up cards across the shared board.

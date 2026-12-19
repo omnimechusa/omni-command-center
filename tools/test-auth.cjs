@@ -12,16 +12,18 @@ function fixture(options = {}) {
     getActiveAccount: () => options.active || null,
     getAllAccounts: () => options.accounts || [],
     setActiveAccount: account => { state.active = account; },
+    ssoSilent: async request => { state.silent=request.loginHint; return options.silentResult||null; },
     acquireTokenSilent: async () => { if (options.tokenError) throw options.tokenError; return {accessToken: 'test-only'}; },
     acquireTokenRedirect: async () => { state.redirects++; },
     loginRedirect: async request => { state.redirects++; state.request = request; if (options.loginError) throw options.loginError; },
     clearCache: async () => { state.clears++; }
   };
   const session=new Map();
+  const persisted=options.persisted||new Map();
   const ctx = {CCAuth23:require('../lib/auth23.js'),CCOwner22:{backup:()=>false},sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v)},window: {msal: {PublicClientApplication: function(config) {state.config = config; return pca;}, InteractionRequiredAuthError}},
     C: {clientId: 'test-client', tenant: 'example.invalid', paths: {boards: 'boards'}}, DEMO: false,
-    SCOPES: ['User.Read'], location: {origin: 'https://example.invalid', pathname: options.path || '/omni-command-center/'},
-    store: {get: () => ''}, $: () => null, mem: {}, CCProfiles: {set: () => {}, profile: null},
+    SCOPES: ['User.Read'], location: {origin: 'https://example.invalid', pathname: options.path || '/omni-command-center/', search:options.search||''},
+    store: {get: k => persisted.get(k)||'', set:(k,v)=>persisted.set(k,v)}, $: () => null, mem: {}, CCProfiles: {set: () => {}, profile: null},
     spJSON: async () => { state.reads++; return null; },
     signInScreen: error => state.screens.push(error)};
   vm.createContext(ctx); vm.runInContext(auth, ctx);
@@ -35,6 +37,12 @@ function fixture(options = {}) {
   const old = {username: 'old@example.invalid'}, current = {username: 'current@example.invalid'};
   let f = fixture({accounts: [old], active: current}); await f.run('initAuth()'); assert.equal(f.state.active, current);
   f = fixture({accounts: [old], result: {account: current}}); await f.run('initAuth()'); assert.equal(f.state.active, current);
+  const returning={username:'sample@omnimechusa.com'},persisted=new Map();
+  f=fixture({accounts:[returning],persisted}); await f.run('initAuth()');
+  f=fixture({persisted,silentResult:{account:returning}}); await f.run('initAuth()');
+  assert.equal(f.state.silent,returning.username);assert.equal(f.state.active,returning);
+  f=fixture({persisted,search:'?signedout=1',accounts:[returning]}); await f.run('initAuth()');
+  assert.equal(f.state.silent,undefined);assert.equal(f.state.active,null);
   f = fixture({accounts: [old], returnError: Object.assign(new Error('Return failed'), {errorCode: 'state_not_found'})});
   await assert.rejects(f.run('initAuth()'), /Return failed/); assert.equal(f.state.reads, 0); assert.equal(f.state.redirects, 0);
   f = fixture({tokenError: new Error('Network unavailable')}); await f.run('initAuth()');

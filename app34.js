@@ -277,7 +277,15 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const quotes=CCMaint.docs(quoteFeed);
     const agreements=CCMaint.docs(agreementFeed);
     const pipeline=CCMaint.docs(pipelineFeed||{});
+    const folders=Object.values(pipelineFeed?.folders||{});
     const staged=key=>pipeline.filter(row=>row.pipeline===key);
+    const customerCards=items=>items.map(row=>'<article class="card"'+(row.followup||row.unsentReview?' data-tone35="amber"':'')+
+      '><h3>'+esc(row.name)+'</h3><span class="pill">'+esc(row.status)+'</span>'+
+      (row.followup?'<span class="pill">Follow up</span>':row.unsentReview?'<span class="pill">Check whether sent</span>':'')+
+      (row.sentDate?fact18('Last sent',dts(row.sentDate)):'')+(row.viewedDate?fact18('Viewed',dts(row.viewedDate)):'')+
+      (row.completedDate?fact18('Signed',dts(row.completedDate)):'')+
+      (row.declinedDate?fact18('Declined',dts(row.declinedDate)):'')+
+      (row.sentDate?fact18('Days since sent',row.daysSince):'')+'</article>').join('');
     const pending=CCSalesPolicy31.rows(followupFeed).filter(row=>/^(?:service|maintenance|agreement)$/i.test(row.kind||''));
     const agreementRows=pending.filter(row=>row.agreementId||row.serviceAgreementId||
       /agreement/i.test([row.kind,row.job,row.summary].filter(Boolean).join(' ')));
@@ -288,16 +296,17 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const quoteFollow=follow(quotes).map(q=>({...q,sentDate:quoteDate18(q)}));
     const agreementFollow=[...follow(agreementRows),...staged('submitted')];
     const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
+    const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage));
     const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
-      '<h3>Sent agreements</h3>'+(fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
+      '<h3>Sent agreements</h3>'+customerCards(folders.filter(row=>row.followup))+(fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
       section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
-      section('Active bidding agreements',simple([...agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),...staged('bidding')],'Service agreement'))+
+      section('Active bidding agreements',simple([...agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),...staged('bidding')],'Service agreement')+byStage('bidding'))+
       deferred('Quotes awaiting approval and quote reference','approvals');
     const right=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+
-      section('Submitted agreements',simple([...agreementRows.filter(sent),...staged('submitted')],'Service agreement'))+
+      section('Submitted agreements',simple([...agreementRows.filter(sent),...staged('submitted')],'Service agreement')+byStage('submitted'))+
       deferred('Sold jobs and existing job records','jobs')+
-      section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement'))+deferred('Agreement scheduling and visit history','agreements')+
-      section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal'));
+      section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements')+
+      section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
     return leadDrawer18('service',layout(left,right));
   };
 })();

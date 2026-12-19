@@ -124,8 +124,15 @@ function metaReceipts11(posts) {
   const social = posts.filter(post => /^(facebook|instagram)$/i.test(post.channel || ''));
   if (!social.length) return '';
   return '<h2>Meta publishing status</h2>' + social.map(post => {
-    const state = post.metaStatus || (String(post.scheduledIn || '').startsWith('meta:') ? 'scheduled' : post.status === 'posted' ? 'posted (queue receipt)' : 'not scheduled');
-    return `<article class="card"><div class="t">${esc(post.title || post.id)}</div><div class="s">${esc(post.channel)} · ${esc(state)}</div>${post.metaReason ? `<p>${esc(post.metaReason)}</p>` : ''}</article>`;
+    const isPublished=post.metaPublicationVerified===true&&/^meta:[0-9_]+$/.test(post.scheduledIn||'')&&
+      /^https:\/\/(?:www\.)?(?:facebook|instagram)\.com\//.test(post.publishedUrl||'');
+    const isScheduled=post.metaStatus==='scheduled'&&/^meta:[0-9_]+$/.test(post.scheduledIn||'')&&post.scheduledFor;
+    const state=isPublished?'Posted':post.metaStatus==='failed'?'Failed':isScheduled?'Scheduled':'To post';
+    return '<article class="card"'+(state==='Failed'?' data-tone35="red"':'')+'><h3>'+esc(post.title||post.id)+'</h3>'+
+      '<span class="pill">'+esc(post.channel)+' · '+state+'</span>'+
+      (isPublished?' <a class="btn" href="'+esc(post.publishedUrl)+'" target="_blank" rel="noopener">View post</a>':'')+
+      (isScheduled?' <time datetime="'+esc(post.scheduledFor)+'">'+esc(dts(post.scheduledFor))+'</time>':'')+
+      (state==='Failed'?'<p>'+esc(post.metaReason||'Meta could not confirm this post.')+'</p>':'')+'</article>';
   }).join('');
 }
 

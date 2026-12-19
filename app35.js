@@ -506,3 +506,11 @@
       projections.map(row=>'<article class="card"><h3>'+esc(row.payee)+' · '+esc(row.month)+'</h3>'+fact18('Projected',fmt(row.amount))+fact18('Job',row.job)+'</article>').join('')+'</div></section>':'');
   };
 })();
+
+(() => {
+  const content=V.marketing_content;
+  V.marketing_content=async()=>{
+    const [html,health]=await Promise.all([content(),boardRead18('content/meta-status35.json').catch(()=>null)]);
+    return (health?.state==='failed'?'<article class="card" data-tone35="red"><h3>Facebook and Instagram</h3><p>'+esc(health.reason)+'</p></article>':'')+html;
+  };
+})();
