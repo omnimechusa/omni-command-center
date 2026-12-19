@@ -234,6 +234,32 @@ body.cc-design[data-cc-section="service"]:has(#sub button[data-s="todo"].on) #vi
   min-width: 120px;
   max-width: 190px;
 }
+body.cc-design[data-cc-section="sales"] #view .sales-followups37 .card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0;
+}
+body.cc-design[data-cc-section="sales"] #view .sales-followups37 .sales-month37 {
+  margin: 13px 0 23px;
+}
+body.cc-design[data-cc-section="sales"] #view .sales-followups37 h3 {
+  color: var(--r37-neon);
+  font-size: .88rem;
+  margin: 8px 0;
+}
+body.cc-design[data-cc-section="sales"] #view .drawer-main18 > .kpis {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+body.cc-design[data-cc-section="sales"] #view .drawer-main18 > .kpis > * {
+  flex: 0 0 auto;
+  min-width: 120px;
+  max-width: 190px;
+}
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
     display: flex;
