@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={toolCatalog:[],salesNeeds1204:async()=>'',TABS:{service:[['field','Field Reports'],['reports','Job reports']],construction:[['field','Field Reports'],['checkins','Daily Check-Ins']]},V:{},W:{},L:{},DYN:{},window:{},toolInline:null};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('app17.js','utf8'),ctx);
-assert.deepEqual(JSON.parse(JSON.stringify(ctx.TABS.service)),[['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]);
+assert.deepEqual(JSON.parse(JSON.stringify(ctx.TABS.service)),[['reports','Visit Reports'],['maintenance','Maintenance Reports']]);
 assert(ctx.TABS.construction.some(([k,n])=>k==='visits'&&n==='Job/Visit Reports'));
 const jobs=[{jobId:'j1',jobNumber:'9260395',projectId:'p1',reportIds:['r1']},{jobId:'j2',jobNumber:'9260396',projectId:'p2',reportIds:[]}];
 assert.equal(ctx.reportJob17({id:'r1'}, {jobs}).jobNumber,'9260395');
