@@ -137,6 +137,17 @@ body.cc-design:not([data-review-frozen35]) #view .drawer-shell18 > :is(.drawer-p
 body.cc-design:not([data-review-frozen35]) #view .drawer-shell18 > .drawer-panel18 {
   max-height: calc(100dvh - var(--r35-header-height) - 64px);
 }
+body.cc-design:not([data-review-frozen35]) #view:has(> .drawer-shell18) {
+  padding-top: 0;
+}
+body.cc-design:not([data-review-frozen35]) #view > .drawer-shell18 > .drawer-main18 {
+  padding-top: 16px;
+}
+@media (min-width: 900px) {
+  body.cc-design:not([data-review-frozen35]) #view > .drawer-shell18 > .drawer-panel18 {
+    margin-right: calc(-1 * clamp(14px, 1.5vw, 26px));
+  }
+}
 body.cc-design:not([data-review-frozen35]) #view [data-waiting-order35] {
   background: linear-gradient(90deg, #f3b9572b, #112017) !important;
 }
