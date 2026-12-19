@@ -50,6 +50,10 @@
       if(node.children.length||node.closest('.board-notes35')||!node.textContent.trim())continue;
       if(/^(?:source(?:\s*[:·]| writer)|writer\s*:|input(?:s)?\s*:|last (?:source|export|successful pull)?\s*(?:refresh|recheck|checked)|pulled\s*\(pc|feed path\s*:)/i.test(node.textContent.trim()))notes.push(node);
     }
+    for(const node of root.querySelectorAll('.timecard-person31 .record-bullets35 > li,.section31 > p,.r24-list > p,.reference31 > p.s')){
+      if(node.children.length||node.closest('.board-notes35'))continue;
+      if(/^(?:source updated\b|scheduled versus used\b|designated approvers\b|only completed clock intervals\b|\d+ saved report exports\b|live buildops initial\/updated entries\b)/i.test(node.textContent.trim()))notes.push(node);
+    }
     if(!notes.length)return;
     let footer=root.querySelector(':scope > details.board-notes35');
     if(!footer){
@@ -148,7 +152,23 @@
     }
     if(['command/work','command/personal'].includes(key)){
       const exact=[...root.querySelectorAll('[data-chat-jump35]')];
-      if(exact.length)return exact.map(node=>({node,label:node.dataset.chatJump35}));
+      if(exact.length)return exact.filter(node=>!node.closest('details.handled')&&
+        !/^(?:done|archived|closed)$/i.test(text(node.querySelector('.pill')))).map(node=>{
+        const section=node.closest('details');
+        let heading=section?.querySelector(':scope > summary');
+        if(!heading){heading=node.previousElementSibling;while(heading&&!heading.matches('h2'))heading=heading.previousElementSibling;}
+        return {node,label:node.dataset.chatJump35,group:key==='command/work'?text(heading?.firstChild).replace(/\s*\d+$/,'')||'Other':'Personal'};
+      });
+    }
+    if(['construction/timecards','service/timecards'].includes(key)){
+      const cards=[...root.querySelectorAll('.card')].filter(node=>!node.closest('details:not([open])'));
+      const seen=new Set();
+      return cards.map(node=>{
+        const title=text(node.querySelector(':scope > .row .t,:scope > .t,:scope > h3,:scope > h2'));
+        const person=title.match(/(?:^|\b)([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})(?:\b|$)/)?.[1]||'';
+        if(!person||seen.has(person))return null;
+        seen.add(person);return {node,label:person};
+      }).filter(Boolean);
     }
     if(['command/admin','construction/todo','service/todo'].includes(key)){
       const filters=[...root.querySelectorAll('.todo-chips27 button,[data-owner-jump35],.management-people35 button')];
@@ -176,8 +196,8 @@
     if(!items.length)return;
     const list=document.createElement('div');list.className='jump-list35';
     list.append(button('Top',top));
-    const days=new Map();
-    for(const {node,label,note,day,run} of items){
+    const days=new Map(),groups=new Map();
+    for(const {node,label,note,day,group,run} of items){
       const entry=button(label,run||(()=>scrollToNode(node)),note);
       if(day){
         if(!days.has(day)){
@@ -189,6 +209,13 @@
           list.append(group);
         }
         days.get(day).append(entry);
+      }else if(group){
+        if(!groups.has(group)){
+          const groupBox=document.createElement('div');groupBox.className='jump-group37';
+          const heading=document.createElement('div');heading.className='jump-group-title37';heading.textContent=group;
+          groupBox.append(heading);groups.set(group,groupBox);list.append(groupBox);
+        }
+        groups.get(group).append(entry);
       }else list.append(entry);
       entry.dataset.jumpItem35='';entry._jumpTarget35=node;
     }

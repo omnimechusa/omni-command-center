@@ -73,6 +73,24 @@ body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35 {
 body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35:is(:hover,.current35) {
   background: #31563c !important;
 }
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-group37 {
+  margin-top: 9px;
+  padding-top: 6px;
+  border-top: 1px solid #ffffff24;
+}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-group-title37 {
+  padding: 3px 7px 5px;
+  color: var(--r37-neon);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-group37 .jump-target35 {
+  padding-left: 15px !important;
+}
 body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 {
   min-height: 66px;
   height: auto;
@@ -108,6 +126,20 @@ body.cc-design:not([data-review-frozen35]) #view .dispatch-matrix21 tbody th {
   overflow: visible !important;
   text-overflow: clip !important;
   overflow-wrap: anywhere;
+}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31,
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 > .card {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden;
+}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 :is(.review-scroll31,.tbl) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
 }
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
