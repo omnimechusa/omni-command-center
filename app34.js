@@ -860,3 +860,164 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     return prior.call(this,path,{...options,body},...args);
   };
 })();
+
+/* Field calculators and internal build requests share the regular Tools shell. */
+(() => {
+  const toolNames=[['gas34','Gas pipe sizer'],['ductulator34','Ductulator'],['geometry34','Geometry'],['fittings34','Duct fittings'],['buildfile34','Build and file']];
+  const routes=subsOf,previous=VD.tools,calcs=CCFieldCalcs34,toolNav=DYN.tools;
+  DYN.tools=()=>{const rows=toolNav();return rows.concat(toolNames.filter(([id])=>!rows.some(r=>r[0]===id)));};
+  const seattle='https://www.seattle.gov/documents/Departments/SDCI/Codes/FuelGasCode/2021SFGCChapter4.pdf';
+  const field=(label,name,value,step='any')=>'<label>'+label+'<input type="number" min="0.001" required step="'+step+'" name="'+name+'" value="'+value+'"></label>';
+  const choice=(label,name,values)=>'<label>'+label+'<select name="'+name+'">'+values.map(([key,text])=>'<option value="'+key+'">'+text+'</option>').join('')+'</select></label>';
+  const shell=(title,help,form)=>'<section class="section31 field-tool34"><h2>'+title+'</h2><p>'+help+
+   '</p><form data-calc34="'+form.key+'"><div class="field-grid34">'+form.fields+'</div><button class="btn pri" type="submit">Calculate</button>'+
+   '<output class="calc-output34" aria-live="polite"></output></form></section>';
+  const approvals='<label class="field-check34"><input type="checkbox" name="confirmed" required> These conditions match the design.</label>';
+  function gasPage(){
+   const table=(id,title,help)=>shell(title,help,{
+    key:id,fields:field('Developed design length (ft)','length',40)+field('Demand (CFH at 0.60 specific gravity)','flow',120)+approvals
+   });
+   return '<h2>Gas pipe sizer</h2><p>Reference sizing for Schedule 40 steel pipe and natural gas. Use the design length required by the selected sizing method. Confirm available pressure, regulator layout, gas properties, allowable loss, and local requirements before installation.</p>'+
+    source1204(seattle,'Seattle Fuel Gas Code, Chapter 4')+
+    '<div class="two31">'+table('gas-low','Less than 2 psi','Table 402.4(2). 0.5 in. w.c. allowable drop.')+
+    table('gas-two','2 psi','Table 402.4(5). 1.0 psi allowable drop in a qualifying distribution section with the required regulators.')+'</div>'+
+    shell('Water pipe velocity','Use the actual inside diameter. The output is velocity, and does not size a system for friction or pressure.',{key:'water',fields:field('US gallons per minute','gpm',10)+field('Inside diameter (in)','diameter',1)});
+  }
+  function slider(name,text,min,max,value,step=1){
+   return '<label>'+text+'<input name="'+name+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" required><input type="range" min="'+min+'" max="'+max+'" step="'+step+
+    '" value="'+value+'" data-calc-slider34="'+name+'" aria-label="'+text+' slider"></label>';
+  }
+  function ductPage(){
+   return '<div class="seg" role="group" aria-label="Duct cross section">'+[['round','Round'],['rect','Rectangular'],['flex','Flex'],['oval','Flat oval']]
+    .map(([id,title])=>'<button class="btn" data-x="ductShape34" data-shape="'+id+'" aria-pressed="'+(ductShape===id)+'">'+title+'</button>').join('')+'</div>'+
+    shell('Ductulator','Slide or enter airflow and size. The result separates FPM and straight-run static pressure loss. Fittings, equipment and installed flex conditions require their own data.',
+    {key:'duct',fields:slider('cfm','Airflow (CFM)',10,12000,500)+slider('width',ductShape==='round'||ductShape==='flex'?'Inside diameter (in)':'Width (in)',2,96,10,.25)+
+     (['rect','oval'].includes(ductShape)?slider('height','Height (in)',2,96,8,.25):'')+
+     field('Run length (ft)','length',100)+(ductShape==='flex'?'<label>Manufacturer rating (in. w.c. per 100 ft at this flow/size)<input type="number" name="rated" min="0" step="any"></label>':'')});
+  }
+  function geoPage(){
+   const blocks=[
+    ['angle','Angle and slope',field('Rise','a',3)+field('Run','b',4)],
+    ['circle','Circle',field('Radius','a',6)],
+    ['square','Square',field('Side','a',6)],
+    ['triangle','Triangle',field('Side A','a',3)+field('Side B','b',4)+field('Side C','c',5)]
+   ];
+   return '<div class="two31">'+blocks.map(([key,title,fields])=>shell(title,'Use a consistent length unit. Area will use the square of that unit.',{key,fields})).join('')+'</div>';
+  }
+  const fittingPage=()=>shell('Duct fittings','Estimate centered fitting dimensions and sheet area for quoting. Confirm seams, allowances and shop tolerances with QuickTin.',{
+    key:'fitting',fields:choice('Fitting','kind',[['straight','Rectangular straight'],['transition','Centered rectangular transition'],['elbow','90° elbow']])+
+    field('Inlet width (in)','width',12)+field('Inlet height (in)','height',8)+field('Outlet width (in, transition)','width2',10)+
+    field('Outlet height (in, transition)','height2',6)+field('Length or elbow centerline radius (in)','length',18)
+   })+'<button class="btn" data-x="go" data-tab="tools" data-s="duct">Open QuickTin Duct Pricer</button>';
+  let ductShape='round';
+  X.ductShape34=d=>{if(['round','rect','flex','oval'].includes(d.shape)){ductShape=d.shape;return render();}};
+  document.addEventListener('input',event=>{
+    const slider=event.target.closest('[data-calc-slider34]');
+    if(slider){slider.parentElement.querySelector('input[name="'+slider.dataset.calcSlider34+'"]').value=slider.value;return;}
+    const node=event.target;
+    const paired=node.form?.querySelector('[data-calc-slider34="'+CSS.escape(node.name||'')+'"]');
+    if(paired)paired.value=node.value;
+  });
+  document.addEventListener('submit',event=>{
+    const form=event.target,mode=form.dataset?.calc34;
+    if(!mode)return;
+    event.preventDefault();
+    const input=new FormData(form),n=key=>input.get(key)===''||input.get(key)==null?NaN:Number(input.get(key));
+    const output=form.querySelector('output'), fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:3});
+    let values;
+    if(mode.startsWith('gas-')){
+      if(input.get('confirmed')!=='on')return;
+      const size=calcs.gas(mode.slice(4),n('length'),n('flow'));
+      if(!size||size.reason){output.textContent=size?.reason||'Enter valid positive inputs.';return;}
+      values={'Table size':size.diameter+' in','Length row':size.length+' ft','Table capacity':fmt.format(size.capacity)+' CFH'};
+    }else if(mode==='duct'){
+      const r=calcs.duct(ductShape,n('cfm'),n('width'),n('height'),n('length'),n('rated'));
+      if(r)values={'Velocity':fmt.format(r.velocity)+' FPM','Area':fmt.format(r.area)+' sq ft',
+       'Friction rate':r.rate===null?'Enter a manufacturer rating':fmt.format(r.rate)+' in. w.c. per 100 ft',
+       'Straight-run loss':r.loss===null?'Not calculated':fmt.format(r.loss)+' in. w.c.'};
+    }else if(mode==='water'){
+      const speed=calcs.water(n('gpm'),n('diameter'));
+      if(speed!==null)values={'Velocity':fmt.format(speed)+' ft/s'};
+    }else if(mode==='fitting')values=calcs.fitting(input.get('kind'),n('width'),n('height'),n('width2'),n('height2'),n('length'));
+    else values=calcs.geometry(mode,n('a'),n('b'),n('c'));
+    output.innerHTML=values?Object.entries(values).map(([key,value])=>fact18(key,typeof value==='number'?fmt.format(value):value)).join(''):
+     '<p>Enter valid dimensions for this shape.</p>';
+  });
+  const builders={
+   controls:{label:'Controls drawings / project builder',skill:'omni-plan-takeoff-and-quotes',reference:'controls-set-gen/README.md'},
+   manual:{label:'Project manual',skill:'omni-installer-manual',reference:'job-manuals/Job Manual SOP.md'},
+   closeout:{label:'Closeout package',skill:'omni-closeout-package',reference:'dispatch/README.md'}
+  };
+  let jobs34=new Map();
+  function resultLink(file,id){
+   if(typeof file!=='string'||!file.startsWith(ROOT+'/dispatch/artifacts/'+id+'/')||file.includes('..')||file.includes('\\'))return '';
+   const url='https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+file.split('/').map(encodeURIComponent).join('/');
+   return '<p>'+source1204(url,'Open '+esc(file.split('/').pop()))+'</p>';
+  }
+  const renderBuild=async()=>{
+   if(!CCProfiles.owner())return '<h2>Build and file</h2><p>Tom’s board can submit internal engineering build requests.</p>';
+   const data=await L.jobBoard();
+   const jobs=(data.jobs||[]).filter(row=>row.key||row.number||row.jobNumber);
+   jobs34=new Map(jobs.map(row=>[String(row.key||row.number||row.jobNumber),row]));
+   const recent=[...CCResults31.records.values()].filter(r=>r.handler==='buildFile34'&&r.jobId).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,20);
+   const ledger=recent.map(r=>'<article class="card"><h3>'+esc(r.title)+'</h3>'+fact18('Status',r.status)+
+    '<button class="btn" data-x="buildReceipt34" data-id="'+esc(r.jobId)+'">Check result</button></article>').join('');
+   return '<h2>Build and file</h2><p>Internal engineering artifacts are filed to the job request’s private SharePoint output folder.</p><div class="card-grid31">'+
+    Object.entries(builders).map(([key,task])=>'<article class="card"><h3>'+esc(task.label)+'</h3><label>Job<select data-builder-job34><option value="">Choose a job</option>'+
+    [...jobs34].map(([id,r])=>'<option value="'+esc(id)+'">'+esc('#'+id+' '+(r.name||r.jobName||''))+'</option>').join('')+
+    '</select></label><label>Notes<textarea data-builder-notes34 rows="4" maxlength="2000"></textarea></label><button class="btn pri" data-x="buildFile34" data-build="'+key+'">Build</button></article>').join('')+
+    '</div><h2>Recent requests</h2>'+ledger;
+  };
+  X.buildFile34=async(d,button)=>{
+   const task=builders[d.build],card=button.closest('.card'),jobNo=card?.querySelector('[data-builder-job34]')?.value;
+   const epoch=CCProfiles.epoch,row=jobs34.get(jobNo);
+   if(!CCProfiles.owner()||!task||!row)throw Error('Select an available job on Tom’s board.');
+   const notes=String(card.querySelector('[data-builder-notes34]').value||'').trim().slice(0,2000);
+   const title=task.label+' #'+jobNo+' '+String(row.name||row.jobName||'').slice(0,120);
+   const id='r34-build-'+crypto.randomUUID(),folder=ROOT+'/dispatch/artifacts/'+id;
+   const base=ROOT+'/plugin/omni-mechanical-1.13.0.plugin';
+   const spec={id,lane:'claude-eng',title,brief:{
+    what:'Use '+task.skill+' and the supplied procedure to prepare '+title+'. File internal output to SharePoint only. No email, Teams, text, deletion, customer-facing output, QuickBooks writes, or BuildOps writes. Read the matching verified job source and keep actual supplied inputs and design assumptions explicit. '+(notes?'Operator notes: '+notes:''),
+    inputs:[base,ROOT+'/'+task.reference,ROOT+'/dispatch/README.md'],
+    done_when:'A verified internal artifact for the selected job is filed to the output folder and the dispatcher result links to it.',
+    return_lines:8
+   },outputs:[folder+'/'],approvals:'none',created_by:CCProfiles.email,created_at:new Date().toISOString()};
+   const path=spItem(ROOT+'/dispatch/inbox/'+id+'.json')+'/content?@microsoft.graph.conflictBehavior=fail';
+   await gw(path,{method:'PUT',headers:{'If-Match':'0','Content-Type':'application/json'},body:spec},['Files.ReadWrite.All'],'Queueing the internal build');
+   CCProfiles.stable(epoch);
+   const receipt=await spJSON(ROOT+'/dispatch/inbox/'+id+'.json','no-store').catch(()=>null);
+   if(receipt?.id&&receipt.id!==id)throw Error('Dispatch intake returned the wrong request ID.');
+   sheet('<h2>Build queued</h2><p>'+esc(title)+'</p><p>Track it under Recent requests.</p>');
+   return {result31:{pending:true,jobId:id,message:'Engineering build queued for '+jobNo+'.'}};
+  };
+  X.buildReceipt34=async d=>{
+   if(!CCProfiles.owner()||!/^r34-build-[0-9a-f-]{36}$/.test(d.id))throw Error('Build request identity is invalid.');
+   const receipt=await spJSON(ROOT+'/dispatch/done/'+d.id+'.json','no-store').catch(error=>{
+    if(error.status===404||/itemNotFound/.test(error.message))return null;
+    throw error;
+   });
+   if(!receipt){sheet('<h2>Awaiting engineering</h2><p>No terminal receipt has been written yet.</p>');return;}
+   if(receipt.id!==d.id)throw Error('The dispatcher result belongs to another request.');
+   sheet('<h2>'+esc(receipt.status)+'</h2><p>'+esc(String(receipt.summary||''))+'</p>'+
+    (receipt.needs_tom?'<p>'+esc(receipt.needs_tom)+'</p>':'')+(receipt.outputs||[]).map(p=>resultLink(p,d.id)).join(''));
+  };
+  subsOf=function(tab){
+    const rows=routes(tab);
+    return tab==='tools'?rows.concat(toolNames.filter(([id])=>!rows.some(r=>r[0]===id))):rows;
+  };
+  const custom={gas34:gasPage,ductulator34:ductPage,geometry34:geoPage,fittings34:fittingPage,buildfile34:renderBuild};
+  VD.tools=async id=>custom[id]?custom[id]():previous(id);
+  const before=CCNativeTool.mount;
+  CCNativeTool.mount=async function(id,host,options){
+    const result=await before.call(this,id,host,options);
+    const root=host?.shadowRoot;
+    if(root&&!root.querySelector('[data-tools-style34]')){
+      const style=document.createElement('style');style.dataset.toolsStyle34='';
+      style.textContent='label{line-height:1.45} :is(input,select,textarea){box-sizing:border-box;max-width:100%} :is(button,.btn){min-height:36px} summary{cursor:pointer} :is(.row,.acts){gap:8px}';
+      root.append(style);
+    }
+    return result;
+  };
+  const changed=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){jobs34.clear();return changed?.apply(this,args);};
+})();
