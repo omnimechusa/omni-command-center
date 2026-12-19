@@ -4,11 +4,13 @@ for (const [id,name] of [['qr','QR Codes']]) if(!toolCatalog.some(t=>t.id===id))
 async function mountNative17(id){
   const host=document.getElementById('native-tool'),status=document.getElementById('toolstat');if(!host)return;
   try{
-    const sheets=[...document.querySelectorAll('link[rel="stylesheet"]')];
+    const originalLayout=['hpwh','codes','pipe'].includes(id);
+    const sheets=[...document.querySelectorAll('link[rel="stylesheet"]')].filter(link=>
+      !originalLayout||!new URL(link.href).pathname.endsWith('/round34.css'));
     const styles=(await Promise.all(sheets.map(async n=>{try{return await (await fetch(n.href)).text();}catch{return '';}}))).join('\n');
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
-      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=93');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
+      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=94');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
       user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs||!host.isConnected)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
     });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();host.dataset.nativeReady27='1';if(status)status.textContent='';

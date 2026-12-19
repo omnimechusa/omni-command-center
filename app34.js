@@ -212,6 +212,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
 /* Keep the original Sales controls and organize their homes into two columns. */
 (() => {
   const original=CCSales31.old;
+  const constructionPages=V.sales_construction;
   const section=(title,body)=>'<section class="section31"><h2>'+title+'</h2>'+body+'</section>';
   const deferred=(title,key)=>'<details class="section31" data-sales-detail34="'+key+'"><summary>'+title+'</summary><div role="status">Loading…</div></details>';
   const layout=(a,b)=>'<div class="two31 sales-columns34"><div>'+a+'</div><div>'+b+'</div></div>';
@@ -261,11 +262,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     });
   },true);
 
-  V.sales_construction=async()=>{
-    const followups=strip(await V.sales_followups());
-    return leadDrawer18('construction',layout(section('Follow-ups',followups)+deferred('Active bids','due')+deferred('Might bid','mightbid'),
-      deferred('Submitted','submitted')+deferred('On hold','hold')));
-  };
+  V.sales_construction=constructionPages;
   V.sales_service=async()=>{
     const [quoteFeed,agreementFeed,followupFeed,pipelineFeed]=await Promise.all([
       boardRead18('maint/quotes.json'),boardRead18('maint/agreements.json'),L.followups(),
@@ -322,7 +319,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     if(area!=='finance')return rows;
     if(!CCProfiles.owner())return rows.filter(([key])=>key!=='score');
     const order=['cash','ar','collections','pl','plan','paymix','log'];
-    const names={'cash':'Cash','ar':'A/R & A/P','collections':'Collections','pl':'P&L','plan':'2027 Plan','paymix':'Payment Mix','log':'QBO change log'};
+    const names={'cash':'Cash & cashflow','ar':'A/R & A/P','collections':'Collections','pl':'P&L & 2027 Plan','plan':'2027 Plan','paymix':'Payment Mix','log':'QBO change log'};
     return order.filter(key=>key==='collections'||key==='plan'||rows.some(r=>r[0]===key)).map(key=>[key,names[key]]);
   };
   home18=function(tab,key){
@@ -506,10 +503,6 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        esc(row.due)+'</td><td>'+esc(label)+'</td><td>'+cashLabel(+row.open)+'</td></tr>';
     });
     const doc=new DOMParser().parseFromString(html,'text/html');
-    for(const h of doc.querySelectorAll('h2'))if(/Invoices by due week|Past due by customer/i.test(h.textContent)){
-      if(h.nextElementSibling?.matches('table,.tbl,.tblwrap6'))h.nextElementSibling.remove();
-      h.remove();
-    }
     return '<section class="section31"><h2>Open invoice detail</h2><p>'+financialDate(ledger.at)+
       ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bankReceiptStatus(ledger)+bars('Open invoices by age',[...buckets])+
       table('Invoice detail',['Customer','Invoice','Due','Age','Open'],lines)+'</section>'+doc.body.innerHTML;
@@ -679,11 +672,10 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const baseSubs=subsOf;
   subsOf=function(area){
     const rows=baseSubs(area);
-    if(area==='permits'&&rows.some(([key])=>key==='review'))return rows.filter(([key])=>key!=='portals');
     if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],...rows.filter(([key])=>key!=='commissions').map(([key,label])=>[key,key==='review'?'Bonus':label])];
     return rows;
   };
-  names18.bonus='Profit bonus and commissions';
+  names18.bonus='Bonus';
 
   const uniformPage=V.hr_uniforms;
   V.hr_uniforms=async()=>{
