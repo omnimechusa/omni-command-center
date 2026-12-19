@@ -220,6 +220,37 @@ body.cc-design:not([data-review-frozen35]) #view .visit-grid37 {
   gap: 12px;
   max-width: 100%;
 }
+body.cc-design:not([data-review-frozen35]) #view .field-grid37 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  max-width: 100%;
+}
+body.cc-design:not([data-review-frozen35]) #view .field-grid37 > .field-report-current {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+body.cc-design:not([data-review-frozen35]) #view .field-grid37 .field-report-current > .seg:has([data-x="fieldPhoto1204"]) {
+  grid-auto-columns: minmax(105px, 1fr);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="field"].on) #view > .kpis {
+  display: flex !important;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+}
+body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="field"].on) #view > .kpis > * {
+  flex: 1 0 180px;
+  min-width: 180px;
+}
 body.cc-design:not([data-review-frozen35]) #view .visit-grid37 > .visit-report35 {
   width: 100%;
   max-width: none;
@@ -266,7 +297,7 @@ body.cc-design:not([data-review-frozen35]) #view .visit-grid37 .photo-strip27 im
   object-fit: cover;
 }
 @media (max-width: 760px) {
-  body.cc-design:not([data-review-frozen35]) #view .visit-grid37 {
+  body.cc-design:not([data-review-frozen35]) #view :is(.visit-grid37,.field-grid37) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
