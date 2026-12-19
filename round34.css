@@ -122,3 +122,10 @@ body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 > .drawer-edg
   }
   body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 { padding-right: 340px; }
 }
+
+.needs-summary34 { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.needs-summary34 .btn b { margin-inline-start: 6px; }
+.needs-board34 .dashboard-box24 { padding: 10px 12px; }
+.needs-board34 .dashboard-scroll24 { height: auto; max-height: min(300px, 45vh); min-height: 70px; }
+.needs-board34 .dashboard-scroll24 > .btn { display: block; margin-block: 6px; }
+body.cc-design #view #action-results31 { margin-block: 24px 0; }
