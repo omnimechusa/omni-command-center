@@ -154,6 +154,81 @@ body.cc-design:not([data-review-frozen35]) #view .po-description31 {
   white-space: normal;
   overflow-wrap: break-word;
 }
+body.cc-design:not([data-review-frozen35]) #view .tool-accounts37 > .kpis {
+  display: flex !important;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+}
+body.cc-design:not([data-review-frozen35]) #view .tool-accounts37 > .kpis > * {
+  flex: 1 0 160px;
+  min-width: 160px;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 :is(th,td) {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #54715b;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 th {
+  color: var(--r37-neon);
+  background: #1c3826;
+  white-space: nowrap;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 tr[data-tone35="red"] {
+  background: #ff696925;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 details > summary {
+  cursor: pointer;
+  color: var(--r37-neon);
+  white-space: nowrap;
+}
+body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 details > .card {
+  width: min(480px, 100%);
+  max-width: none;
+  margin-block: 9px;
+}
+body.cc-design:not([data-review-frozen35]) #view .tool-accounts37 h2 small { margin-left: 8px; }
+body.cc-design:not([data-review-frozen35]) #view .content-status33 h2 {
+  color: var(--r37-neon) !important;
+}
+@media (max-width: 599px) {
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 {
+    display: table;
+    width: 100%;
+    min-width: 760px;
+    max-width: none;
+  }
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 thead { display: table-header-group; }
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 tbody { display: table-row-group; }
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 tr {
+    display: table-row;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 td {
+    display: table-cell;
+    width: auto;
+    max-width: none;
+    padding: 10px 12px;
+    border-bottom: 1px solid #54715b;
+    white-space: normal;
+    font-size: inherit;
+  }
+  body.cc-design:not([data-review-frozen35]) #view .hr-tool-table37 table.stack-table27 td::before { content: none; }
+}
 body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
   flex-wrap: nowrap;
   overflow-x: auto;
