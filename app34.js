@@ -78,7 +78,7 @@
   const draw = drawer18;
   drawer18 = function (id, label, count, body, main) {
     const html = draw(id, label, count, body, main);
-    if (label !== 'Needs attention' && label !== 'Leads' && !id.startsWith('marketing34-')) return html;
+    if (label !== 'Needs attention' && label !== 'Leads' && !id.startsWith('marketing34-') && !id.startsWith('permits34-') && !id.startsWith('uniforms34-')) return html;
     const open = store.get('drawer18.' + id, matchMedia('(min-width: 900px)').matches);
     const template = document.createElement('template');
     template.innerHTML = html;
@@ -650,5 +650,213 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
         fact18('Fix',row.proposedFix||row.fix)+fact18('Consequence',row.consequence||row.impact));
     }
     return parsed.body.innerHTML;
+  };
+})();
+
+/* People and permits reuse the same board shell. */
+(() => {
+  const permitPortal=V.permits_portals;
+  for(const key of ['review','insp','permits']){
+    const renderPage=V['permits_'+key];
+    if(!renderPage||!permitPortal)continue;
+    V['permits_'+key]=async()=>{
+      const [html,portals]=await Promise.all([renderPage(),permitPortal().catch(err)]);
+      return drawer18('permits34-'+key,'Portals',0,portals,html);
+    };
+  }
+  const baseSubs=subsOf;
+  subsOf=function(area){
+    const rows=baseSubs(area);
+    if(area==='permits'&&rows.some(([key])=>key==='review'))return rows.filter(([key])=>key!=='portals');
+    if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],...rows.filter(([key])=>key!=='commissions').map(([key,label])=>[key,key==='review'?'Bonus':label])];
+    return rows;
+  };
+  names18.bonus='Profit bonus and commissions';
+
+  const uniformPage=V.hr_uniforms;
+  V.hr_uniforms=async()=>{
+    const [html,source]=await Promise.all([uniformPage(),L.uniLines()]);
+    const rows=[...(source.live||[]),...(source.arch||[])].filter(CCPages31.realUniform);
+    const now=new Date(),current=now.getFullYear()*4+Math.floor(now.getMonth()/3);
+    function periodIndex(value){
+      const match=String(value).match(/(20\d\d)[^0-9]*Q?([1-4])\b/i);
+      if(match)return +match[1]*4+Number(match[2])-1;
+      const reverse=String(value).match(/Q([1-4])[^0-9]*(20\d\d)/i);
+      return reverse?+reverse[2]*4+Number(reverse[1])-1:null;
+    }
+    function cost(group) {
+      const explicit=group.map(row=>Number(row.OrderCost??row.ExtendedCost));
+      const actual=group.length&&group.every((row,index)=>Number.isFinite(explicit[index])&&explicit[index]>=0);
+      if(actual)return {n:explicit.reduce((n,v)=>n+v,0),label:'Published order cost'};
+      const estimate=CCUniform31.plan(group,'reference').lines;
+      return estimate.length&&estimate.every(line=>Number.isFinite(line.referencePrice))?
+        {n:estimate.reduce((n,line)=>n+line.quantity*line.referencePrice,0),label:'Catalog estimate before decoration and tax'}:null;
+    }
+    const previous=rows.filter(r=>periodIndex(CCPages31.period(r))===current-1);
+    const carried=previous.length?previous:rows.filter(r=>periodIndex(CCPages31.period(r))===current-2);
+    const last=cost(previous),base=cost(carried);
+    const estimate=base?base.n*(previous.length?1:2):null;
+    const panel='<article class="card"><h3>Prior quarter</h3>'+fact18('Cost',last?money(last.n,2):'No published order cost')+
+      (last?'<small>'+esc(last.label)+'</small>':'')+'</article><article class="card"><h3>Next quarter</h3>'+
+      fact18('Projected',estimate===null?'No usable cost reference':money(estimate,2))+
+      (base?'<small>'+esc(base.label+(previous.length?'':' · includes one missed quarter'))+'</small>':'')+'</article>';
+    const doc=new DOMParser().parseFromString(html,'text/html'),history=doc.querySelector('[data-uniform-period31]')?.closest('label');
+    const counts='<div class="kpis">'+kpi(rows.length,'Recorded order lines')+kpi(new Set(rows.map(CCPages31.period)).size,'Order periods')+'</div>';
+    if(history)history.insertAdjacentHTML('beforebegin',counts);
+    return drawer18('uniforms34-cost','Quarter costs',0,panel,doc.body.innerHTML);
+  };
+
+  V.bonus_commissions=async()=>{
+    if(!CCProfiles.owner())throw Error('Commissions is restricted to the owner board.');
+    const feed=await boardRead18('bonus/commissions34.json');
+    const entries=feed.commissionEntries||[],pay=feed.jobPaidSnapshots||[];
+    const monthly=new Map();
+    const first=String(feed.coverageMonths?.[0]||todayYMD()).slice(0,7);
+    const cursor=new Date(first+'-01T12:00:00Z'),through=new Date();
+    through.setUTCMonth(through.getUTCMonth()+3);
+    for(let i=0;i<120&&Number.isFinite(cursor.getTime())&&cursor<=through;i++){
+      monthly.set(cursor.toISOString().slice(0,7),[]);
+      cursor.setUTCMonth(cursor.getUTCMonth()+1);
+    }
+    for(const row of entries)if(monthly.has(row.month))monthly.get(row.month).push(row);
+    const months=[...monthly].reverse().map(([period,rows])=>{
+      const depts=[...new Set(rows.map(row=>row.department||'Unspecified'))];
+      const body=depts.map(name=>{
+        const cards=rows.filter(row=>row.department===name).map(row=>
+         '<article class="card"><h3>'+esc(row.payee)+'</h3>'+fact18('Job',row.job)+fact18('Invoice',row.invoice)+
+         fact18(row.component,money(row.earned,2))+fact18('Applied',row.appliedAt)+'</article>').join('');
+        return '<section><h3>'+esc(name)+'</h3>'+cards+'</section>';
+      }).join('');
+      return '<details class="section31"'+(rows.length?' open':'')+'><summary>'+esc(period)+(rows.length?' · '+rows.length+' sourced components':'')+'</summary>'+
+       (body?'<div class="two31">'+body+'</div>':'<p>No calculated entries were published for this month.</p>')+'</details>';
+    }).join('');
+    const paid='<details class="section31"><summary>QuickBooks payments shown in the worksheet · by job</summary>'+
+      '<p>These are dated source snapshots. The export does not assign each payment to a payee or a paid period.</p>'+
+      '<div class="card-grid31">'+pay.map(row=>'<article class="card"><h3><span class="job-number34">'+esc('#'+row.job)+'</span></h3>'+
+       fact18('Department',row.department)+fact18('Paid by job',Number.isFinite(row.paid)?money(row.paid,2):'Not published')+
+       fact18('Owed by job',Number.isFinite(row.owed)?money(row.owed,2):'Not published')+
+       fact18('Balance at worksheet date',Number.isFinite(row.owed)&&!row.sourceConflict?money(row.owed-row.paid,2):'Cannot reconcile')+
+       (row.sourceConflict?'<p>Conflicting job totals in the workbook.</p>':'')+'</article>').join('')+'</div></details>';
+    return '<h2>Commissions</h2><p>Workbook through '+esc(feed.asOf||'date not supplied')+'</p>'+
+      source1204(feed.sourceUrl,'Open commission workbook')+
+      '<div class="card-grid31">'+(feed.rules||[]).map(rule=>'<article class="card"><h3>'+esc(rule.label)+'</h3><p>'+esc(rule.basis)+'</p></article>').join('')+'</div>'+
+      '<p>'+(feed.limitations||[]).map(esc).join(' ')+'</p>'+paid+months;
+  };
+
+  const ideaGroups={idea:'Ideas',parking:'Parked',suggestion:'Suggested'};
+  const itemCol=lane=>lane==='suggestion'?'suggested27':'items';
+  const ideaRows=new Map();
+  V.ideas_parking=async()=>{
+    if(!CCProfiles.owner())throw Error('Ideas is restricted to its existing board profile.');
+    const [main,suggestions,source]=await Promise.all([
+      dbLoad('parking','items',2),dbLoad('parking','suggested27',2),
+      boardRead18('parking/suggestions-source34.json').catch(()=>({docs:{}}))
+    ]);
+    const saved=new Map([...docsOf(source),...docsOf(suggestions)].map(row=>[row.id,row]));
+    const lane=row=>row.lane==='idea'?'idea':'parking';
+    const groups={
+      idea:docsOf(main).filter(row=>lane(row)==='idea'),
+      parking:docsOf(main).filter(row=>lane(row)==='parking'),
+      suggestion:[...saved.values()]
+    };
+    ideaRows.clear();
+    return '<div class="acts"><button class="btn pri" data-x="idea24" data-id="">New idea</button></div><div class="ideas-columns34">'+
+     Object.entries(groups).map(([group,rows])=>{
+      const sorted=rows.filter(r=>!r.movedTo&&!r._deleted).sort((a,b)=>Number(Boolean(a.skippedAt))-Number(Boolean(b.skippedAt))||String(b.createdAt||b.sourceDate||'').localeCompare(String(a.createdAt||a.sourceDate||'')));
+      const card=r=>{
+        ideaRows.set(group+'|'+r.id,r);
+        return '<article class="card"><h3>'+esc(r.title||r.name||r.text||'Idea')+'</h3>'+
+         (r.text&&r.text!==r.title?'<p>'+esc(r.text)+'</p>':'')+(r.why?'<p>'+esc(r.why)+'</p>':'')+
+         source1204(r.sourceLink,'Open source')+'<div class="acts">'+(group==='suggestion'?
+          '<button class="btn" data-x="ideaAction34" data-group="suggestion" data-action="keep" data-id="'+esc(r.id)+'">Keep</button>':'')+
+         ['done','skip','delete'].map(action=>'<button class="btn" data-x="ideaAction34" data-action="'+action+
+          '" data-group="'+group+'" data-id="'+esc(r.id)+'">'+({done:'Done',skip:'Skip',delete:'Delete'}[action])+'</button>').join('')+'</div></article>';
+      };
+      const live=sorted.filter(row=>!/^done|dismissed|kept$/i.test(row.status||''));
+      const done=sorted.filter(row=>!live.includes(row));
+      return '<section class="section31"><h2>'+ideaGroups[group]+'</h2>'+(live.map(card).join('')||'<p>No open items.</p>')+
+       (done.length?'<details><summary>Completed ('+done.length+')</summary>'+done.map(card).join('')+'</details>':'')+'</section>';
+     }).join('')+'</div>';
+  };
+  X.ideaAction34=async(d,b)=>{
+    const row=ideaRows.get(d.group+'|'+d.id);
+    if(!CCProfiles.owner()||!row||!['done','skip','delete','keep'].includes(d.action))throw Error('Refresh Ideas to verify this record.');
+    const at=new Date().toISOString(),collection=itemCol(d.group);
+    if(d.action==='delete'){
+      if(!armed(b,'idea-move34-'+d.id,'Confirm move'))return;
+      await dbUpdate('parking','_to_delete',d.group+'-'+d.id,{...row,archivedAt:at,originalCollection:collection});
+      await dbUpdate('parking',collection,d.id,{...row,movedTo:'parking/_to_delete',archivedAt:at});
+    }else if(d.action==='keep'&&d.group==='suggestion'){
+      await dbUpdate('parking','items','r34-kept-'+d.id,{...row,lane:'idea',status:'Parked',keptAt:at});
+      await dbUpdate('parking',collection,d.id,{...row,status:'kept',keptAt:at});
+    }else await dbUpdate('parking',collection,d.id,{...row,...(d.action==='done'?{status:'Done',doneAt:at}:{skippedAt:at})});
+    await render();
+    return {result31:{status:'done',message:d.action==='delete'?'Moved to _to_delete.':'Idea updated.'}};
+  };
+  const change=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){ideaRows.clear();return change?.apply(this,args);};
+})();
+
+/* The original Outlook picture is stored only in private SharePoint. */
+(() => {
+  const signatureLoad=tomSignature.load.bind(tomSignature);
+  const signatureCurrent=tomSignature.current.bind(tomSignature);
+  let pictureHtml='',signatureEpoch=-1,previewSource='',previewUrl='';
+  const signature34=async()=>{
+    const epoch=CCProfiles.epoch;
+    const [html,picture]=await Promise.all([signatureLoad(),data('signaturePicture34',()=>spJSON(board('cc/sig-picture34.json')),1440).catch(()=>null)]);
+    CCProfiles.stable(epoch);
+    if(picture&&/^image\/(?:png|jpeg)$/.test(picture.mime)&&/^[A-Za-z0-9+/=]+$/.test(picture.body)&&
+       picture.body.length<350000&&Number.isInteger(picture.width)&&picture.width>0&&picture.width<=240&&
+       Number.isInteger(picture.height)&&picture.height>0&&picture.height<=400){
+      pictureHtml='<p><img data-omni-signature34="yes" alt="Omni Mechanical" style="display:block" width="'+picture.width+
+       '" height="'+picture.height+'" src="data:'+picture.mime+';base64,'+picture.body+'"></p>';
+      signatureEpoch=epoch;
+    }
+    return html+(signatureEpoch===epoch?pictureHtml:'');
+  };
+  tomSignature.load=signature34;
+  tomSignature.current=()=>signatureCurrent()+(signatureEpoch===CCProfiles.epoch?pictureHtml:'');
+  const prior=gw;
+  const picturePattern=/(<img\b[^>]*data-omni-signature34="yes"[^>]*\bsrc=")data:(image\/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)(")/i;
+  const previousSanitize=sanitize;
+  sanitize=function(html){
+    const marker=picturePattern.exec(String(html||''));
+    if(!marker)return previousSanitize(html);
+    if(previewSource!==marker[3]){
+      if(previewUrl)URL.revokeObjectURL(previewUrl);
+      previewSource=marker[3];
+      previewUrl=URL.createObjectURL(new Blob([Uint8Array.from(atob(previewSource),c=>c.charCodeAt(0))],{type:marker[2]}));
+    }
+    return previousSanitize(String(html).replace(picturePattern,'$1'+previewUrl+'$4'));
+  };
+  const profileChange=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewSource='';previewUrl='';pictureHtml='';signatureEpoch=-1;
+    return profileChange?.apply(this,args);
+  };
+  gw=async function(path,options,...args){
+    const method=String(options?.method||'POST').toUpperCase();
+    if(!CCProfiles.owner()||!/^\/(?:me|users\/[^/]+)\/messages(?:\/[^/?]+)?(?:\?|$)/i.test(path)||
+       !['POST','PATCH'].includes(method))return prior.call(this,path,options,...args);
+    let value=options?.body;
+    if(typeof value==='string'){try{value=JSON.parse(value);}catch{return prior.call(this,path,options,...args);}}
+    const marker=picturePattern.exec(value?.body?.content||'');
+    if(!marker)return prior.call(this,path,options,...args);
+    const cid='omni-signature-'+crypto.randomUUID();
+    const inline={'@odata.type':'#microsoft.graph.fileAttachment',contentId:cid,isInline:true,
+       name:'omni-signature.'+(marker[2]==='image/png'?'png':'jpg'),contentType:marker[2],contentBytes:marker[3]};
+    if(method==='PATCH'){
+      const identity=CCProfiles.epoch;
+      const draft=await g(path.split('?')[0]+'?$select=isDraft');
+      CCProfiles.stable(identity);
+      if(draft?.isDraft!==true)throw Error('Outlook did not confirm this message is a draft.');
+      await prior.call(this,path.split('?')[0]+'/attachments',{method:'POST',body:inline},...args);
+      CCProfiles.stable(identity);
+    }
+    const body={...value,body:{...value.body,content:value.body.content.replace(picturePattern,'$1cid:'+cid+'$4')}};
+    if(method==='POST')body.attachments=[...(body.attachments||[]),inline];
+    return prior.call(this,path,{...options,body},...args);
   };
 })();

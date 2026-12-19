@@ -42,3 +42,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 E: Construction and Service Sales show follow-ups first in two desktop columns, keep Leads available, and retain each existing source section and action on one page.
 - 2026-12-18 R34 F: Owner Finance shows bank-sourced checking, separate plan and Collections, an invoice table with payment evidence checks, and class P&L with charts. Scorecard and Payment Mix share a page and the change log stays last.
 - 2026-12-18 R34 G: Marketing shares the requested page ordering and status sidebars, shows platform-specific confirmed content, and keeps a private lead list with source assignment.
+- 2026-12-18 R34 H: Shared Permits portals drawers, HR order-cost view, private Commissions, three Ideas columns and Tom’s approved signature picture on board drafts.
