@@ -362,6 +362,12 @@
     for(const section of doc.querySelectorAll('details.r24-list')){
       if(/^Drafts\b/i.test(section.querySelector(':scope > summary')?.textContent.trim()||''))section.open=true;
     }
+    const statsHint=doc.querySelector('.reply-stats26 + small.hint');
+    if(statsHint){
+      let notes=doc.body.querySelector(':scope > details.board-notes35');
+      if(!notes){notes=doc.createElement('details');notes.className='board-notes35';notes.innerHTML='<summary>Board notes</summary><ul></ul>';doc.body.append(notes);}
+      const item=doc.createElement('li');item.append(statsHint);notes.querySelector('ul').append(item);
+    }
     for(const note of doc.querySelectorAll('[data-reply-backlog26],.reply-backlog-details26'))note.classList.add('source31');
     return doc.body.innerHTML+(mailbox?.next?'<button class="btn" data-x="moreEmail35">Load older email</button>':'');
   };
