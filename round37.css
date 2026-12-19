@@ -89,6 +89,29 @@ body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24
   -webkit-line-clamp: unset !important;
   overflow-wrap: anywhere;
 }
+body.cc-design:not([data-review-frozen35]) #view .reply-stats26 {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  gap: 8px !important;
+  overflow-x: auto;
+  max-width: 100%;
+}
+body.cc-design:not([data-review-frozen35]) #view .reply-stats26 > .kpi {
+  flex: 0 0 auto;
+  min-width: 132px;
+  max-width: 190px;
+}
+@media (max-width: 899px) {
+  body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    max-width: 100%;
+  }
+  body.cc-design:not([data-review-frozen35]) #view .needs-summary34 > * { flex: 0 0 auto; }
+}
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #sub { justify-content: flex-start !important; }
   body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view { padding-inline: 12px; }
