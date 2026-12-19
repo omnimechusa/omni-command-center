@@ -142,7 +142,7 @@ async function initAuth() {
   }
   if(account){
     pca.setActiveAccount(account);
-    store.set('microsoft.lastAccount35',account.username.toLowerCase());
+    store.set?.('microsoft.lastAccount35',account.username.toLowerCase());
   }
   if (account) {
     profileLoadFailure22 = null;
