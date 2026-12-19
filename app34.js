@@ -623,7 +623,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        source1204(row.url,'Open source')+controls+'</article>';
     });
     return side('leads','Leads by source',totals(count(ordered,r=>r.source)),
-      '<h2>Permanent lead list</h2>'+(cards.join('')||'<p>No lead records are published.</p>')+
+      '<h2>Permanent lead list</h2><div class="lead-grid37">'+(cards.join('')||'<p>No lead records are published.</p>')+'</div>'+
       '<details><summary>Existing inbox lead views</summary>'+html+'</details>');
   };
   X.leadSource34=async(d,b)=>{

@@ -428,6 +428,18 @@
   V.construction_week=()=>dispatchWithCalendar('Construction');
   V.service_dispatch=()=>dispatchWithCalendar('Service');
 
+  const serviceTimecards=V.service_timecards;
+  V.service_timecards=async()=>{
+    const doc=new DOMParser().parseFromString(await serviceTimecards(),'text/html');
+    for(const table of doc.querySelectorAll('details.reference31 table')){
+      const header=[...table.querySelectorAll('thead th')];
+      const index=header.findIndex(cell=>/^visit report$/i.test(cell.textContent.trim()));
+      if(index<0)continue;
+      for(const row of table.querySelectorAll('tr'))row.children[index]?.remove();
+    }
+    return doc.body.innerHTML;
+  };
+
   const loadIndex=L.serviceIndex17;
   L.serviceIndex17=async()=>{
     const [index,extra]=await Promise.all([loadIndex(),boardRead18('service/visit-details35.json').catch(()=>null)]);
