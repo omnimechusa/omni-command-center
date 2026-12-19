@@ -495,6 +495,74 @@ body.cc-design:not([data-review-frozen35]) #view .lead-grid37 > .card {
   height: 100%;
   margin: 0;
 }
+/* Commission months read as compact Review-style ledgers, with one line per person. */
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view > h2 {
+  margin: 14px 0 10px;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view > details.section31 {
+  box-sizing: border-box;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 1px solid #496d52 !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg,#183d29,#102719) !important;
+  box-shadow: 0 6px 16px #0007,inset 0 1px #ffffff20 !important;
+  overflow: hidden;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view > details.section31 > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  color: #e9ffdf;
+  font-weight: 800;
+  font-size: 1rem;
+  background: #234b31;
+  border-bottom: 1px solid transparent;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view > details.section31[open] > summary {
+  border-bottom-color: #52785b;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 {
+  margin: 8px 12px;
+  padding: 0;
+  border: 1px solid #4c7256;
+  border-radius: 9px;
+  background: linear-gradient(155deg,#244532,#193523);
+  box-shadow: 0 4px 10px #0006,inset 0 1px #ffffff22;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary {
+  display: grid;
+  grid-template-columns: minmax(145px,1.4fr) repeat(3,minmax(110px,1fr));
+  align-items: center;
+  gap: 8px 14px;
+  padding: 11px 14px;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary > b {
+  min-width: 0;
+  color: #ffffff;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary > span {
+  color: #d2ecd3;
+  white-space: nowrap;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary strong {
+  color: #baff69;
+  font-size: 1.08rem;
+}
+body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > .review-scroll31 {
+  margin: 0 12px 12px;
+}
+@media(max-width:700px){
+  body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
+  }
+  body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary > b {
+    grid-column: 1/-1;
+  }
+  body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on) #view .commission-person35 > summary > span {
+    white-space: normal;
+  }
+}
 body.cc-design:not([data-review-frozen35]) #view .todo-actions37 {
   display: flex;
   flex-wrap: wrap;
