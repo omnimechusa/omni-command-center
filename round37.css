@@ -227,6 +227,25 @@ body.cc-design:not([data-review-frozen35]) #view .field-grid37 {
   gap: 12px;
   max-width: 100%;
 }
+body.cc-design:not([data-review-frozen35]) #view .incident-grid37 {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: 12px;
+  max-width: 100%;
+}
+body.cc-design:not([data-review-frozen35]) #view .incident-grid37 > .card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+@media(max-width:760px) {
+  body.cc-design:not([data-review-frozen35]) #view .incident-grid37 {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
 body.cc-design:not([data-review-frozen35]) #view [data-closeout-job31].warn {
   background: #173b2b !important;
   box-shadow: 0 4px 11px #0008, inset 0 0 0 999px #c5a72d0b;
