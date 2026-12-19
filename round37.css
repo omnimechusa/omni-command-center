@@ -92,20 +92,46 @@ body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-group37 .jump-targ
   padding-left: 15px !important;
 }
 body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 {
-  min-height: 66px;
+  display: block;
+  min-height: 0;
   height: auto;
+  max-height: none;
   padding: 12px 14px;
   overflow: visible;
   text-align: left;
+  white-space: normal;
 }
 body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 b {
   display: block;
+  height: auto;
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: clip !important;
   max-height: none !important;
   -webkit-line-clamp: unset !important;
   overflow-wrap: anywhere;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-summary34 > * { flex: 0 0 auto; }
+body.cc-design[data-cc-section="command"]:not([data-review-frozen35]) #view:has(.needs-board34) .needs-board34 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+body.cc-design[data-cc-section="command"]:not([data-review-frozen35]) #view .needs-board34 .dashboard-box24 {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  grid-column: auto;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-scroll24 {
+  max-height: min(450px, 58vh);
+}
+@media (max-width: 760px) {
+  body.cc-design[data-cc-section="command"]:not([data-review-frozen35]) #view:has(.needs-board34) .needs-board34 { grid-template-columns: minmax(0, 1fr); }
 }
 body.cc-design:not([data-review-frozen35]) #view .reply-stats26 {
   display: flex !important;
@@ -151,6 +177,19 @@ body.cc-design:not([data-review-frozen35]) #view .bubble24.human24 {
 }
 body.cc-design:not([data-review-frozen35]) #view .drawer-head33 h2 {
   color: var(--r37-neon) !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .cc-card[data-cc-kind] {
+  --kind-edge: var(--r37-neon) !important;
+  border-block-start-width: 1px !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .cc-card[data-cc-kind]::before {
+  color: var(--r37-neon) !important;
+}
+body.cc-design:not([data-review-frozen35]) #tabs .main-icon21 {
+  filter: grayscale(1) brightness(0) invert(79%) sepia(54%) saturate(731%) hue-rotate(40deg);
+}
+body.cc-design:not([data-review-frozen35]) #tabs [data-tab].on .main-icon21 {
+  filter: grayscale(1) brightness(0) invert(9%) sepia(12%) saturate(882%) hue-rotate(80deg);
 }
 body.cc-design:not([data-review-frozen35]) #view .lead-grid37 {
   display: grid;
