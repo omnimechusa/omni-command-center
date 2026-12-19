@@ -137,7 +137,7 @@
   if(button.dataset.x)return;const row=begin(button);if(!row)return;const uiState=()=>JSON.stringify({route:place(),expanded:button.getAttribute('aria-expanded'),sheet:document.getElementById('sheet')?.hidden,accountMenu:document.getElementById('account-menu23')?.hidden});const before=uiState();
   setTimeout(()=>{if(!can()||row.board!==who())return;const after=uiState(),alreadyHere=button.dataset.tab?cur.tab===button.dataset.tab:button.dataset.s?sub()===button.dataset.s:false;finish(row,null,{confirmedUiChange:before!==after||alreadyHere});},250);
  },true);
- const before=render;render=async function(...args){await before(...args);wrap();await load();paint();void poll();};
+ const before=render;render=async function(...args){await before(...args);wrap();paint();void load().then(poll);};
  addEventListener('focus',()=>{void load(true).then(poll);});setInterval(()=>void poll(),60000);
  window.CCResults31={records,remember:keep,finish,paint,flush,poll,load,begin};wrap();const ready=()=>{if(can()){paintNav();void load().then(()=>{paint();void poll();});}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

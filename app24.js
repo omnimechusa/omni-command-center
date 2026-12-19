@@ -129,18 +129,27 @@
  X.saveDraft24=async(d,b)=>{await reply19({...d,kind:'reply'},b);if(owner()&&RQ.cards[d.c]?.draftRequestId)startReplyPoll24();if(!liveBusy())await render();};
  const draftRequest=X.rqdraft;X.rqdraft=async(d,b)=>{await draftRequest(d,b);if(owner())startReplyPoll24();};
  let replyTimer=0;
- function startReplyPoll24(){clearInterval(replyTimer);let turns=0;replyTimer=setInterval(async()=>{if(!owner()||cur.tab!=='command'||sub()!=='email'||++turns>40)return clearInterval(replyTimer);delete mem['db.cc.replyq'];if(!liveBusy())await render();},15000);}
+ function startReplyPoll24(){clearInterval(replyTimer);let turns=0;replyTimer=setInterval(async()=>{if(!owner()||cur.tab!=='command'||sub()!=='email'||++turns>40)return clearInterval(replyTimer);delete mem['db.cc.replyq'];if(!liveBusy()){await replyReceipts19().catch(()=>{});if(cur.tab==='command'&&sub()==='email'&&!liveBusy())await render();}},15000);}
  V.command_email=async()=>{
   if(!owner()&&!window.CCTeamData24)return original.command_email();
-  await replyReceipts19();const [inbox,rq,learn]=await Promise.all([L.inboxFull(),owner()?dbLoad('cc','replyq',2):Promise.resolve({docs:{}}),owner()?dbLoad('cc','rlearn',30).catch(()=>({docs:{}})):Promise.resolve({docs:{}})]);
-  signature24=owner()?await tomSignature.load():await CCTeamData24.signature();senderLearn=docsOf(learn);filingMap18=owner()?await boardRead18('cc/filing-map.json').catch(()=>null):null;await loadFolders();if(owner())await loadSunk();
+  const epoch = CCProfiles.epoch;
+  const isOwner = owner();
+  const [inbox, rq, learn] = await Promise.all([
+   L.inboxFull(), isOwner ? dbLoad('cc','replyq',2) : Promise.resolve({docs:{}}),
+   isOwner ? dbLoad('cc','rlearn',30).catch(()=>({docs:{}})) : Promise.resolve({docs:{}}),
+   isOwner ? loadSunk() : Promise.resolve()
+  ]);
+  CCProfiles.stable(epoch);
+  senderLearn = docsOf(learn);
   const drafts=docsOf(rq),byIm=new Map(drafts.map(r=>[r.imid,r]));folderHistory={};
   for(const r of drafts)if(r.filedTo&&r.folder?.id){const k=r.conversationId||normSubj(r.subject);(folderHistory[k]||=[]).push({...r.folder,name:r.filedTo});}
-  const threadHistory=await data('filingHistory24',async()=>{
-   const result={},ids=[...new Set((inbox.value||[]).map(m=>m.conversationId).filter(Boolean))],folders=new Map((FOLDERS_NOW()||[]).map(f=>[f.id,f]));
-   for(let i=0;i<ids.length;i+=4)await Promise.all(ids.slice(i,i+4).map(async id=>{try{const history=await CCLayout21.allPages('/me/messages?$filter='+encodeURIComponent("conversationId eq '"+id.replaceAll("'","''")+"'")+'&$top=100&$select=parentFolderId,receivedDateTime',g);result[id]=[...new Set(history.value.sort((a,b)=>String(b.receivedDateTime).localeCompare(String(a.receivedDateTime))).map(m=>m.parentFolderId))].filter(key=>!(inbox.value||[]).some(m=>m.parentFolderId===key)).map(key=>folders.get(key)).filter(f=>f&&!/^inbox$/i.test(f.path||f.name||''));}catch{result[id]=[];}}));return result;
-  },10);
-  for(const [id,folders] of Object.entries(threadHistory))if(folders.length)folderHistory[id]=folders;
+  void (isOwner ? tomSignature.load() : CCTeamData24.signature()).then(signature=>{
+   if (epoch!==CCProfiles.epoch) return;
+   signature24=signature;
+   if (cur.tab==='command' && sub()==='email') {
+    for (const node of view.querySelectorAll('.signature24')) node.innerHTML=sanitize(signature);
+   }
+  }).catch(()=>{});
   const groups=new Map();for(const m of inbox.value||[]){const r=byIm.get(m.internetMessageId)||{},fa=m.from?.emailAddress||{},c={...r,rqid:r.id||'',imid:m.internetMessageId,gid:m.id,subject:m.subject,conversationId:m.conversationId,from:fa.address||'',fromName:fa.name||fa.address||'',received:m.receivedDateTime,isRead:m.isRead,webLink:m.webLink,preview:m.bodyPreview,body:m.body};c.status=/^(open|new|error|sent)$/.test(c.status)?c.status:(c.needsReply===false||c.draft||c.options?.length?'open':'new');const k=m.conversationId||normSubj(m.subject)||m.id;(groups.get(k)||groups.set(k,[]).get(k)).push(c);}
   RQ.cards={};RQ.groups={};let i=0;const items=[...groups.values()].flatMap(list=>{list.sort((a,b)=>String(a.received).localeCompare(String(b.received)));return list.map((mail,index)=>{const gp={key:'e'+i++,k:normSubj(mail.subject)||mail.imid,top:mail,rest:list.slice(0,index)};RQ.cards[gp.key]=mail;RQ.groups[gp.key]=gp;return gp;});});
   const sort=(a,b)=>ymd(b.top.received).localeCompare(ymd(a.top.received))||String(a.top.received).localeCompare(String(b.top.received));items.sort(sort);
@@ -148,7 +157,7 @@
   const cleared=g=>!core.mailNeedsAction(g.top,g.top);
   BADGE.command_email=actionCounts.command_email=new Set(items.filter(g=>!sunk(g)&&!cleared(g)).map(g=>g.top.conversationId||g.top.gid)).size;
   const one=g=>{let html=rqCard(g.top,g.key,g.rest);const doc=new DOMParser().parseFromString(html,'text/html'),body=doc.querySelector('.fold .quote');if(body)body.innerHTML=sanitize(g.top.body?.content||g.top.preview||'');return doc.body.innerHTML;};
-  const metaFile=owner()?await boardRead18('cc/replymeta.json').catch(()=>null):null,meta=metaFile?.docs?.status||metaFile?.status||metaFile;
+  const metaFile=owner()?await data('mailMeta34',()=>boardRead18('cc/replymeta.json'),5).catch(()=>null):null,meta=metaFile?.docs?.status||metaFile?.status||metaFile;
   let backlog='';
   if(meta&&meta.threadsChecked!=null){
    backlog='<small class="hint" data-reply-backlog26>Reply writer: '+esc(String(meta.threadsChecked))+' of '+esc(String(meta.inboxThreads??'not reported'))+' threads checked; '+esc(String(meta.drafted??'not reported'))+' drafted'+(meta.complete===false?' - backlog remains':'')+'. '+esc(String(meta.lastRun||metaFile?.updatedAt||'date not reported'))+'. Last writer receipt; current Inbox coverage may differ.</small>';
@@ -160,10 +169,49 @@
   const main=withDates(items.filter(g=>!sunk(g)&&!cleared(g)),g=>g.top.received,one)||'<p class="empty">Nothing needs a reply or filing.</p>';
   const noReply=items.filter(g=>!sunk(g)&&cleared(g));
   const done=noReply.length?fold('email-done26','Done / no reply needed ('+noReply.length+')',withDates(noReply,g=>g.top.received,g=>{const doc=new DOMParser().parseFromString(one(g),'text/html'),card=doc.querySelector('[data-card]')||doc.body.firstElementChild;return '<details class="card completed-mail26" data-card="'+esc(g.key)+'"><summary>'+esc(g.top.subject||'(no subject)')+' <small>No reply needed</small></summary>'+(card?.innerHTML||'')+'</details>';})):'';
-  return toolbar+fold('reply-queue24','Email',main,true)+done+fold('sunk-email','Dropped to bottom',items.filter(sunk).map(one).join(''))+fold('drafts24','Drafts · last 14 days',await drafts18().catch(err));
+  return toolbar+fold('reply-queue24','Email',main,true)+done+fold('sunk-email','Dropped to bottom',items.filter(sunk).map(one).join(''))+fold('drafts24','Drafts · last 14 days','<div data-drafts34 role="status">Loading drafts&#8230;</div>');
  };
+ const chooseFolder34 = X.rqelse;
+ X.rqelse=async (d, button)=>{
+  const epoch=CCProfiles.epoch, card=RQ.cards[d.c];
+  await chooseFolder34(d,button);
+  if (!card?.conversationId || !RQ.fe[card.imid]) return;
+  const box=view.querySelector('[data-fe="'+CSS.escape(d.c)+'"]');
+  if (!box || box.querySelector('.thread-folders34')) return;
+  const status=document.createElement('div');
+  status.className='thread-folders34';
+  box.prepend(status);
+  try {
+   const filter=encodeURIComponent("conversationId eq '"+card.conversationId.replaceAll("'","''")+"'");
+   const [history, folders, model]=await Promise.all([
+    CCLayout21.allPages('/me/messages?$filter='+filter+'&$top=100&$select=parentFolderId,receivedDateTime',g),
+    loadFolders(),
+    owner()?data('filingModel34',()=>boardRead18('cc/filing-map.json'),30).catch(()=>null):null
+   ]);
+   if(epoch!==CCProfiles.epoch||!box.isConnected||RQ.cards[d.c]!==card)return;
+   filingMap18=model;
+   const byId=new Map(folders.map(f=>[f.id,f]));
+   const previous=[...new Set(history.value.sort((a,b)=>String(b.receivedDateTime).localeCompare(String(a.receivedDateTime))).map(m=>m.parentFolderId))]
+    .map(id=>byId.get(id)).filter(f=>f&&!/^inbox$/i.test(f.path||f.name||''));
+   const suggestions=core.folderSuggestions({folders,subject:card.subject,sender:card.from,history:previous,draft:card.folder,model,learn:senderLearn});
+   status.innerHTML=suggestions.slice(0,3).map(f=>button(esc(f.name),'rqpick','data-c="'+esc(d.c)+'" data-fid="'+esc(f.id)+'"')).join(' ');
+  } catch {
+   if (status.isConnected) status.textContent='Conversation suggestions could not load. Search folders below.';
+  }
+ };
+ async function loadDraftPanel34(panel) {
+  const host=panel?.querySelector('[data-drafts34]');
+  if (!panel?.open || !host || host.dataset.loading) return;
+  host.dataset.loading='true';
+  const epoch=CCProfiles.epoch;
+  const html=await drafts18().catch(err);
+  if (epoch===CCProfiles.epoch && host.isConnected) host.innerHTML=html;
+ }
+ document.addEventListener('toggle', event=>{
+  if(event.target.dataset?.fold24==='drafts24') void loadDraftPanel34(event.target);
+ },true);
  X.emailFilter24=async d=>{if(d.filter==='queue')return render();const rows=(await L.inboxFull()).value||[];sheet('<h2>All inbox</h2>'+rows.map(m=>`<article class="card">${button(esc(m.subject||'(no subject)'),'mail',`data-id="${esc(m.id)}"`)}<p>${esc(m.from?.emailAddress?.name||'')}</p></article>`).join(''));};
- X.drafts24=()=>{const d=view.querySelector('[data-fold24="drafts24"]');if(d){d.open=true;d.scrollIntoView({block:'start'});}};
+ X.drafts24=()=>{const d=view.querySelector('[data-fold24="drafts24"]');if(d){d.open=true;void loadDraftPanel34(d);d.scrollIntoView({block:'start'});}};
  async function projects(){const exported=await boardRead18('cc/projects.json').catch(()=>null);const rows=exported?.projects||exported?.value||[];return rows.length?rows.map(r=>Array.isArray(r)?{name:r[0],id:r[1],seat:r[2]}:{name:r.name,id:r.uuid||r.id,seat:r.seat}):PROJECTS.map(([name,id])=>({name:name==='Personal Assistant'?'Personal Command':name,id}));}
  function chooseProject(rows,id,personal=false){
   const list=rows.filter(r=>!personal||/Personal Command|Personal Assistant/.test(r.name)),short=s=>String(s||'').replace('omnimechusa.com',''),current=short(SEAT.primary);
@@ -382,7 +430,7 @@
   paintNav();
  }};
  const toastBefore24=toast;toast=function(message){if(owner()&&/AADSTS|invalid_grant|consent_required|interaction_required|access denied|HTTP [45]\d\d|Microsoft 365: [45]\d\d/.test(String(message))){sheet(err(new Error(String(message))));return;}toastBefore24(message);};
- render=async function(){configure();uiDecisions24=await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
+ render=async function(){configure();if(owner())uiDecisions24=await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
  document.addEventListener('toggle',e=>{const id=e.target.dataset?.fold24||e.target.dataset?.list18;if(id)store.set('fold24.'+id,e.target.open);},true);
  document.addEventListener('change',e=>{if(e.target.matches('#project24,#idea-project24'))e.target.dataset.picked24='true';});
  document.addEventListener('input',e=>{if(!e.target.matches('#new-chat24,#idea-text24')||sub()==='personal')return;const sel=document.getElementById(e.target.id==='new-chat24'?'project24':'idea-project24');if(!sel||sel.dataset.picked24)return;const list=[...sel.options].map(o=>({name:o.dataset.name||o.textContent,id:o.value})),pick=core.projectFor(e.target.value,list);if(pick)sel.value=pick.id;});
