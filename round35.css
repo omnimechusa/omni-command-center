@@ -256,3 +256,28 @@ body[data-cc-section="command"]:not([data-review-frozen35]) #view:has(.needs-boa
 #sub:has([data-s="work"].on) ~ #view :is(.card,.list18),#sub:has([data-s="personal"].on) ~ #view :is(.card,.list18) {max-width:43rem;}
 body:has(#sub [data-s="admin"].on) #view .card {max-width:42rem;}
 body:has(#sub .jump-list35) #view .management-people35 {display:none;}
+
+body:not([data-review-frozen35]) #view :is(.field-report-current,.previous-report) > .seg:has([data-x="fieldPhoto1204"]) {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:max-content;
+  grid-template-rows:repeat(2,minmax(65px,auto));
+  justify-content:start;
+  overflow:auto;
+  gap:6px;
+  max-width:100%;
+}
+body:not([data-review-frozen35]) #view .field-report-current {max-width:42rem;}
+body:not([data-review-frozen35]) #view .visit-report35 {position:relative;max-width:44rem;}
+body:not([data-review-frozen35]) #view .visit-report35 > .row:first-child {justify-content:space-between;}
+body:not([data-review-frozen35]) #view .lead-po-cell35 label {display:inline-flex;align-items:center;gap:5px;margin-right:4px;}
+body:not([data-review-frozen35]) #view .lead-po-cell35 input[type="checkbox"] {width:15px;height:15px;min-height:0;padding:0;}
+body:not([data-review-frozen35]) #view .lead-po-cell35 a.btn {display:inline-block;min-height:0;padding:4px 5px;}
+body:not([data-review-frozen35]) #view [data-waiting-order35] {background:#3d3018;}
+body:not([data-review-frozen35]) #view [data-lead-row27] .acts {display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;}
+body:not([data-review-frozen35]) #view .closeout-title35 {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+body:not([data-review-frozen35]) #view .closeout-title35 .closeout-x34 {margin:0;flex:0 0 auto;}
+body:not([data-review-frozen35]) #view .closeout-x34:has(span) {display:inline-flex;align-items:center;gap:8px;margin:4px 6px 3px 0;width:auto;}
+body:not([data-review-frozen35]) #view .job-kpi-inline35 {grid-column:1/-1;width:100%;min-width:0;padding:12px 0;}
+body:not([data-review-frozen35]) #view.checkins-view35 .card {padding:6px 9px;margin-block:4px;}
+body:not([data-review-frozen35]) #view.checkins-view35 .card :is(.p,p) {margin-block:4px;}

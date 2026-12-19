@@ -10,7 +10,7 @@ async function mountNative17(id){
     const styles=(await Promise.all(sheets.map(async n=>{try{return await (await fetch(n.href)).text();}catch{return '';}}))).join('\n');
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
-      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=97');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
+      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=98');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
       user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs||!host.isConnected)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
     });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();host.dataset.nativeReady27='1';if(status)status.textContent='';
@@ -44,14 +44,16 @@ async function visitReports17(kind){
    Number(noIssues(a))-Number(noIssues(b))||String(b.id||'').localeCompare(String(a.id||'')));
   const facts=[
    ['Visit description',['visitDescription','visit_description','description']],
+   ['Tech description',['techDescription','technicianDescription']],
    ['Tech notes',['techNotes','tech_notes','technicianNotes','text']],
    ['Recommendations',['recommendations','recommendation']],
    ['Internal notes',['internalNotes','internal_notes']]
   ];
   const visitFacts=report=>facts.map(([label,keys])=>{
    const detail=keys.map(k=>report[k]).find(v=>typeof v==='string'&&v.trim());
-   return '<div class="visit-fact34"><b>'+label+'</b><span>'+esc(detail||'Not recorded')+'</span></div>';
+   return detail?'<div class="visit-fact34"><b>'+label+'</b><span>'+esc(detail)+'</span></div>':'';
   }).join('');
+  const jobKey=r=>reportJob17(r,index)?.property||reportJob17(r,index)?.jobNumber||r.jobNumber||'Job report';
   const cards=new Map();
   for(const report of reports){const job=reportJob17(report,index);if(!job){unmatched++;continue;}if(job.jobType!==kind)continue;
     const photos=[]; // R27 loads photo manifests only when this report becomes visible.
@@ -59,8 +61,8 @@ async function visitReports17(kind){
     cards.set(report,content);if(!groups.has(job.jobId))groups.set(job.jobId,{job,reports:[]});groups.get(job.jobId).reports.push(report);
   }
   window.CC_REPORT_AUDIT17=window.CC_REPORT_AUDIT17||{};window.CC_REPORT_AUDIT17[kind]={unmatched,total:[...groups.values()].reduce((n,g)=>n+g.reports.length,0)};
-  const olderBatches=new Map();X.moreVisits17=async(d,b)=>{const remaining=olderBatches.get(d.key)||[],batch=remaining.splice(0,30);b.closest('details').querySelector('[data-previous-list]').insertAdjacentHTML('beforeend',batch.map(r=>`<article class="previous-report">${cards.get(r)}</article>`).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));};
-  const html=[...groups.values()].map(({job,reports})=>{const [current,...older]=reports;olderBatches.set(job.jobId,older.slice(7));return `<article class="card"><div class="row"><b>#${esc(job.jobNumber)} ${esc(job.property||job.customer||'')}</b><span class="pill">${esc(job.department)}</span></div><div class="s">${esc(job.customer||'')}</div>${cards.get(current)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${older.slice(0,7).map(r=>`<article class="previous-report">${cards.get(r)}</article>`).join('')}</div>${older.length>7?`<button class="btn" data-x="moreVisits17" data-key="${esc(job.jobId)}">+30 more (${older.length-7} remaining)</button>`:''}</details>`:''}</article>`;}).join('');
+  const olderBatches=new Map();X.moreVisits17=async(d,b)=>{const remaining=olderBatches.get(d.key)||[],batch=remaining.splice(0,30);b.closest('details').querySelector('[data-previous-list]').insertAdjacentHTML('beforeend',batch.map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));};
+  const html=[...groups.values()].map(({job,reports})=>{const [current,...older]=reports;olderBatches.set(job.jobId,older.slice(7));return `<article class="card visit-report35" data-report-jump35="${esc(job.property||job.jobNumber)}" data-report-day35="${esc(String(current.date).slice(0,10))}"><div class="row"><b>#${esc(job.jobNumber)} ${esc(job.property||job.customer||'')}</b><span class="pill">${esc(job.department)}</span></div><div class="s">${esc(job.customer||'')}</div>${cards.get(current)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${older.slice(0,7).map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join('')}</div>${older.length>7?`<button class="btn" data-x="moreVisits17" data-key="${esc(job.jobId)}">+30 more (${older.length-7} remaining)</button>`:''}</details>`:''}</article>`;}).join('');
   return `<h2>${kind==='maintenance'?'Maintenance Reports':'Job/Visit Reports'}</h2>`+(html||'<div class="empty">No visit reports available.</div>');
 }
 V.service_reports=()=>visitReports17('service');V.service_maintenance=()=>visitReports17('maintenance');V.construction_visits=()=>visitReports17('construction');

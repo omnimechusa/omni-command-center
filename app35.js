@@ -151,7 +151,12 @@
     }
     if(/\/(?:reports|field|visits|maintenance)$/.test(key)){
       const records=[...root.querySelectorAll('[data-report-jump35]')];
-      if(records.length)return records.map(node=>({node,label:node.dataset.reportJump35,day:node.dataset.reportDay35}));
+      const cutoff=new Date(todayYMD()+'T12:00:00Z');
+      cutoff.setUTCDate(cutoff.getUTCDate()-6);
+      const first=cutoff.toISOString().slice(0,10);
+      const recent=records.filter(node=>node.dataset.reportDay35>=first);
+      if(recent.length)return recent.sort((a,b)=>b.dataset.reportDay35.localeCompare(a.dataset.reportDay35))
+        .map(node=>({node,label:node.dataset.reportJump35,day:node.dataset.reportDay35}));
     }
     const sectionNodes=[...root.querySelectorAll('h2,.section-title31,section > h3,details > summary')].filter(node=>
       !node.closest('.card,.board-notes35,.drawer-head33,.drawer-panel18')&&
@@ -345,4 +350,88 @@
     records.map(row=>'<article class="card"><h3>'+esc(String(row.title||row.name||'Bid').replace(/^title\s*·\s*/i,''))+'</h3>'+
       (row.text?'<p>'+esc(row.text)+'</p>':'')+source1204(row.sourceLink,'Open record')+'</article>').join('')+'</details>';
  };
+})();
+
+/* Construction and Service share the same report and task navigation patterns. */
+(() => {
+  const originalMenu=subsOf;
+  const sequence={
+    construction:['week','todo','materials','visits','field','checkins','timecards','closeout','warranty','kpis','metrics','review'],
+    service:['dispatch','todo','materials','reports','maintenance','timecards','callbacks','closing','metrics','review']
+  };
+  subsOf=function(area){
+    const old=originalMenu(area),order=sequence[area];
+    if(!order)return old;
+    return [...order.flatMap(id=>old.filter(([key])=>key===id)),...old.filter(([id])=>!order.includes(id)&&id!=='act')];
+  };
+
+  const loadIndex=L.serviceIndex17;
+  L.serviceIndex17=async()=>{
+    const [index,extra]=await Promise.all([loadIndex(),boardRead18('service/visit-details35.json').catch(()=>null)]);
+    if(!extra?.docs)return index;
+    return {...index,reports:(index.reports||[]).map(row=>{
+      const visitId=row.visitId||row.visit_id||(row.kind==='visit'?row.id:null),data=visitId&&extra.docs[visitId];
+      if(!data||String(data.jobId)!==String(row.jobId||row.job_id))return row;
+      return {...row,...Object.fromEntries(['visitDescription','techDescription','techNotes','recommendations','internalNotes']
+       .filter(key=>typeof data[key]==='string'&&data[key].trim())
+       .map(key=>[key,data[key]]))};
+    })};
+  };
+
+  const kpiPick=X.kpiPick6;
+  X.kpiPick6=async(d,b)=>{
+    const parent=b?.closest('.card');
+    if(cur.tab!=='construction'||sub()!=='kpis'||!parent)return kpiPick(d,b);
+    const live=CCV.live('jobboard');
+    if(!live?.host?.isConnected||typeof live.pickJob!=='function'){
+      toast('The job report is still loading. Try again in a moment.');
+      return;
+    }
+    let dock=view.querySelector('[data-kpi-dock35]');
+    if(!dock){dock=document.createElement('span');dock.dataset.kpiDock35='';live.host.before(dock);}
+    const previous=view.querySelector('.job-kpi-inline35');
+    if(previous){
+      const previousButton=previous.parentElement.querySelector('[data-x="kpiPick6"]');
+      if(previousButton)previousButton.setAttribute('aria-expanded','false');
+      if(dock.isConnected)dock.after(live.host);
+      previous.remove();
+      if(previousButton===b)return;
+    }
+    const target=document.createElement('section');
+    target.className='job-kpi-inline35';
+    target.setAttribute('aria-label','Full job KPI report');
+    const close=document.createElement('button');
+    close.className='btn';close.type='button';close.textContent='Close full report';
+    close.onclick=()=>{
+      if(dock.isConnected)dock.after(live.host);
+      target.remove();b.setAttribute('aria-expanded','false');b.focus();
+    };
+    target.append(close,live.host);
+    parent.after(target);
+    b.setAttribute('aria-expanded','true');
+    if(!live.pickJob(d.k)){
+      close.click();
+      toast('This report is not available yet.');
+    }
+  };
+  const renderPage=render;
+  render=async function(...args){
+    await renderPage.apply(this,args);
+    if(cur.tab==='construction'&&sub()==='kpis'){
+      for(const b of view.querySelectorAll('[data-x="kpiPick6"]')){
+        if(!b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded','false');
+        b.textContent='Job KPI report ▾';
+      }
+    }
+    if(['construction','service'].includes(cur.tab)&&sub()==='metrics'){
+      for(const title of view.querySelectorAll('h2,h3,summary,[role=heading]')){
+        if(/^commercial and residential$/i.test(title.textContent.trim())&&cur.tab==='construction'){
+          title.textContent='Commercial / Residential';
+        }
+      }
+    }
+    if(cur.tab==='construction'&&sub()==='checkins')view.classList.add('checkins-view35');
+    else view.classList.remove('checkins-view35');
+    window.CCLayout35?.buildNav();
+  };
 })();
