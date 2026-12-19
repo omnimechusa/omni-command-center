@@ -39,3 +39,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 B: Shared page design adds higher-contrast controls, status borders, job-number emphasis, section jumps, wider desktop pages and accessible drawers on desktop and phone.
 - 2026-12-18 R34 C: Shared Command moves To Do first, groups Needs You by board, places request outcomes at the bottom of Needs You, and expires three-day check-in attention bubbles.
 - 2026-12-18 R34 D: Shared Construction and Service dispatch use the current visit and material feeds, report facts are labelled, warranty sorts by date and separates older jobs, and Lucas and Josh are excluded from listed time cards.
+- 2026-12-18 R34 E: Construction and Service Sales show follow-ups first in two desktop columns, keep Leads available, and retain each existing source section and action on one page.

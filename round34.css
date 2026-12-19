@@ -135,3 +135,8 @@ body.cc-design #view .no-issues34 { color: #c6f887; display: inline-block; paddi
 .dispatch-facts34 { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 body.cc-design #view .section31 .stack-table27 :is(td,th) { padding-block: 5px; }
 body.cc-design #view .lead-controls27 label { min-width: 0; }
+
+.sales-columns34 { align-items: start; }
+.sales-columns34 > div { min-width: 0; }
+.sales-columns34 summary { min-height: 34px; padding-block: 6px; font-weight: 700; }
+@media(max-width:799px) { .sales-columns34 { grid-template-columns: minmax(0,1fr); } }
