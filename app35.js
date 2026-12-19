@@ -248,6 +248,19 @@
       if(recent.length)return recent.sort((a,b)=>b.dataset.reportDay35.localeCompare(a.dataset.reportDay35))
         .map(node=>({node,label:node.dataset.reportJump35,day:node.dataset.reportDay35}));
     }
+    if(key==='construction/metrics'){
+      const sections=[...root.querySelectorAll(':scope > details.r24-list')];
+      return sections.flatMap(section=>{
+        const summary=section.querySelector(':scope > summary');
+        const rows=summary?[{node:summary,label:text(summary)}]:[];
+        if(/commercial\s*\/\s*residential/i.test(text(summary))){
+          rows.push(...[...section.querySelectorAll(':scope > article.card')]
+            .map(card=>card.querySelector(':scope > h3')).filter(Boolean)
+            .map(node=>({node,label:text(node),indent:true})));
+        }
+        return rows;
+      });
+    }
     const sectionNodes=[...root.querySelectorAll('h2,.section-title31,section > h3,details > summary')].filter(node=>
       !node.closest('.card,.board-notes35,.drawer-head33,.drawer-panel18')&&
       (!node.closest('details:not([open])')||node.matches('summary')));
@@ -259,8 +272,9 @@
     const list=document.createElement('div');list.className='jump-list35';
     list.append(button('Top',top));
     const days=new Map(),groups=new Map();
-    for(const {node,label,note,day,group,run} of items){
+    for(const {node,label,note,day,group,run,indent} of items){
       const entry=button(label,run||(()=>scrollToNode(node)),note);
+      if(indent)entry.classList.add('jump-child35');
       if(day){
         if(!days.has(day)){
           const group=document.createElement('details');
@@ -283,7 +297,7 @@
     }
     list.append(button('Bottom',bottom));container.append(list);
     const entries=[...list.querySelectorAll('[data-jump-item35]')];
-    const highlight=()=>{let current=entries[0];for(const entry of entries){if(entry._jumpTarget35?.getBoundingClientRect().top<=window.innerHeight*.38)current=entry;}for(const entry of entries)entry.classList.toggle('current35',entry===current);};
+    const highlight=()=>{let current=entries[0];for(const entry of entries){if(entry._jumpTarget35?.getBoundingClientRect().top<=window.innerHeight*.5)current=entry;}for(const entry of entries)entry.classList.toggle('current35',entry===current);};
     window.removeEventListener('scroll',window._jumpScroll35);window._jumpScroll35=highlight;window.addEventListener('scroll',highlight,{passive:true});highlight();
   }
   function buildNav(){
