@@ -464,6 +464,32 @@ body.cc-design:not([data-review-frozen35]) #view .timecard-person31 :is(.review-
   max-width: 100%;
   overflow-x: auto;
 }
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 {
+  width: 100%;
+  min-width: 850px;
+  table-layout: fixed;
+}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td) {
+  box-sizing: border-box;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  padding-inline: 6px;
+  vertical-align: top;
+}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(1) {width:9%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(2) {width:22%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(3),
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(4) {width:13%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(5) {width:12%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(6) {width:19%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 :is(th,td):nth-child(7) {width:12%;}
+body.cc-design:not([data-review-frozen35]) #view .timecard-person31 .review-table31 td:nth-child(5) > small {
+  display: block;
+  margin-top: 3px;
+  font-size: .72rem;
+  line-height: 1.4;
+}
 body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view .section31 {
   border-left-width: 1px !important;
 }
