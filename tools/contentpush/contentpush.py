@@ -34,7 +34,7 @@ WEBSITE = {"blog", "site update", "faq"}
 FALLBACK = {"linkedin": "BUFFER_LINKEDIN_CHANNEL_ID",
             "googlebusiness": "BUFFER_GOOGLE_BUSINESS_CHANNEL_ID"}
 REQUIRED = ("BUFFER_API_KEY", "BUFFER_ORGANIZATION_ID")
-SETTINGS = (*REQUIRED, *FALLBACK.values(), "WP_USERNAME", "WP_APPLICATION_PASSWORD", "META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN")
+SETTINGS = (*REQUIRED, *FALLBACK.values(), "WP_USERNAME", "WP_APPLICATION_PASSWORD", "META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN", "META_TOKEN")
 WP_POSTS = "https://omnimechusa.com/wp-json/wp/v2/posts"
 API = "https://api.buffer.com"
 GET_CHANNELS = """query Channels($organizationId: OrganizationId!) {
@@ -159,13 +159,15 @@ def patch_queue(raw, post_id, receipt, expected_row, folder=None):
                       str(row.get("channel", "")).casefold() in {"facebook", "instagram"} and
                       row.get("status") in {"approved", "posted"} and
                       receipt.keys() <= {"metaStatus", "metaReason", "metaVerifiedAt",
-                                         "metaPublicationVerified", "publishedAt", "publishedUrl"})
+                                         "metaPublicationVerified", "publishedAt", "publishedUrl", "status"})
     if not receipt_update and (row.get("status") not in {"approved", "waiting on Meta token"} or row.get("scheduledIn")):
         raise PushError(f"{post_id}: row already scheduled or not approved.")
     top, _ = object_fields(text, SPACE.match(text).end())
     docs, _ = object_fields(text, top["docs"][0])
     start, _ = docs[post_id]
     fields, end = object_fields(text, start)
+    if receipt.get("status") == "posted" and not (receipt.get("metaPublicationVerified") and receipt.get("publishedUrl")):
+        raise PushError("An observed Meta post ID and URL are required.")
     if not receipt.keys() <= {*FIELDS, "status"}:
         raise PushError("Unexpected queue receipt fields.")
     replacements = [(fields[key], pack(value)) for key, value in receipt.items() if key in fields]
@@ -590,14 +592,14 @@ def main():
                 if issue := credential_problem(settings):
                     raise PushError(issue)
             elif options.schedule_meta:
-                import contentpush_meta
+                import contentpush_meta35 as contentpush_meta
                 contentpush_meta.run(sys.modules[__name__], QUEUE, settings, status, dry=False)
             elif options.draft_website:
                 website_drafts(QUEUE, settings, status, dry=False)
             else:
                 if options.dry:
                     website_drafts(QUEUE, settings, status, dry=True)
-                    import contentpush_meta
+                    import contentpush_meta35 as contentpush_meta
                     contentpush_meta.run(sys.modules[__name__], QUEUE, settings, status, dry=True)
                 run(QUEUE, settings, status, options.dry)
             status["ok"] = True

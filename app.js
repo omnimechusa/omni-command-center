@@ -128,8 +128,22 @@ async function initAuth() {
   await pca.initialize();
   // A failed return must not silently reuse an old account and redirect again.
   const r = await pca.handleRedirectPromise();
-  account = (r && r.account) || pca.getActiveAccount() || pca.getAllAccounts()[0] || null;
-  if (account) pca.setActiveAccount(account);
+  const cached=pca.getAllAccounts();
+  const hint=store.get('microsoft.lastAccount35','');
+  const loggedOut=/(?:^|[?&])signedout(?:=|&|$)/.test(location.search||'');
+  account=loggedOut?null:(r?.account||pca.getActiveAccount()||
+    cached.find(candidate=>hint&&candidate.username?.toLowerCase()===hint)||
+    (cached.length===1?cached[0]:null));
+  if(!account&&!loggedOut&&/^[^@\s]+@omnimechusa\.com$/i.test(hint)&&typeof pca.ssoSilent==='function'){
+    try{
+      const renewed=await pca.ssoSilent({loginHint:hint,scopes:['User.Read','offline_access'],redirectUri:authRedirectUri()});
+      if(renewed?.account?.username?.toLowerCase()===hint)account=renewed.account;
+    }catch{/* Microsoft may require an interactive sign-in. */}
+  }
+  if(account){
+    pca.setActiveAccount(account);
+    store.set?.('microsoft.lastAccount35',account.username.toLowerCase());
+  }
   if (account) {
     profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
