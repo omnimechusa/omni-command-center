@@ -242,7 +242,17 @@
   const paint=paintNav;
   paintNav=function(...args){const result=paint.apply(this,args);const tabs=[...nav.querySelectorAll('button[data-s]')];const first=tabs.filter(b=>Number(BADGE[cur.tab+'_'+b.dataset.s])>0);nav.prepend(...first);return result;};
   const renderPage=render;
-  render=async function(...args){await renderPage.apply(this,args);buildNav();};
+  render=async function(...args){
+    await renderPage.apply(this,args);
+    const shell=view.querySelector(':scope > .drawer-shell18');
+    if(shell){
+      const main=shell.querySelector(':scope > .drawer-main18');
+      const preceding=[];
+      for(let node=shell.previousElementSibling;node;node=node.previousElementSibling)preceding.unshift(node);
+      main?.prepend(...preceding);
+    }
+    buildNav();
+  };
   if(header)new ResizeObserver(()=>document.body.style.setProperty('--r35-header-height',header.getBoundingClientRect().height+'px')).observe(header);
   matchMedia('(min-width: 900px)').addEventListener('change',()=>{setOpen(isDesktop());buildNav();});
   window.CCLayout35={buildNav};
