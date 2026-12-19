@@ -435,3 +435,74 @@
     window.CCLayout35?.buildNav();
   };
 })();
+
+/* Finance uses only a dated observation of the signed-in QBO bank-feed tile. */
+(() => {
+  const previousCash=V.finance_cash,previousCollections=V.finance_collections;
+  async function balance(){
+    if(!CCProfiles.owner())return null;
+    try{
+      const row=await boardRead18('finance/bank-home35.json');
+      const time=Date.parse(row?.observedAt);
+      return row?.source==='QuickBooks Online bank-feed balance'&&Number.isFinite(time)&&time<=Date.now()?row:null;
+    }catch{return null;}
+  }
+  function tile(row){
+    const accounts=(row?.accounts||[]).filter(account=>account.name&&Number.isFinite(account.bankBalance));
+    const warning=row?.status==='signed_out'?'QuickBooks is signed out in Chrome.':row?.status==='failed'?'QuickBooks bank balance could not be read.':!accounts.length?'The first QuickBooks bank balance is pending.':'';
+    return (warning?'<article class="card" data-tone35="red"><h3>QuickBooks bank balances</h3><p>'+esc(warning)+'</p></article>':'')+
+      accounts.map(account=>'<article class="card"><h3>'+esc(account.name)+'</h3>'+
+        fact18('Bank balance',money(account.bankBalance,2))+
+        (Number.isFinite(account.bookBalance)?fact18('In QuickBooks',money(account.bookBalance,2)):'')+
+        fact18('Observed',dts(row.observedAt))+fact18('Bank update',account.updatedLabel)+'</article>').join('');
+  }
+  V.finance_cash=async()=>{
+    const [html,row]=await Promise.all([previousCash(),balance()]);
+    if(!CCProfiles.owner())return html;
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const card of doc.querySelectorAll('article.card')){
+      if(/^Checking account\s*·\s*bank balance$/i.test(card.querySelector('h3')?.textContent.trim()||''))card.remove();
+    }
+    return tile(row)+doc.body.innerHTML;
+  };
+  V.finance_collections=async()=>tile(await balance())+await previousCollections();
+
+  V.bonus_commissions=async()=>{
+    if(!CCProfiles.owner())throw Error('Commissions is restricted to Tom’s board.');
+    const data=await boardRead18('bonus/commissions34.json');
+    const current=todayYMD().slice(0,7),date=new Date(current+'-01T12:00:00Z');
+    date.setUTCMonth(date.getUTCMonth()-1);
+    const last=date.toISOString().slice(0,7);
+    const periods=new Map();
+    for(const month of [current,last,...data.coverageMonths||[]]){
+      if(/^\d{4}-\d\d$/.test(month)&&month<=current)periods.set(month,[]);
+    }
+    for(const entry of data.commissionEntries||[])if(periods.has(entry.month))periods.get(entry.month).push(entry);
+    const fmt=value=>Number.isFinite(value)?money(value,2):'—';
+    function person(name,items){
+      const earned=items.filter(row=>Number.isFinite(row.earned));
+      const owed=earned.length?earned.reduce((sum,row)=>sum+row.earned,0):null;
+      const paid=items.length&&items.every(row=>Number.isFinite(row.paid))?items.reduce((sum,row)=>sum+row.paid,0):null;
+      return '<details class="commission-person35"><summary><b>'+esc(name)+'</b>'+
+        '<span>Owed <strong>'+fmt(owed)+'</strong></span><span>Paid <strong>'+fmt(paid)+'</strong></span>'+
+        '<span>Back owed <strong>'+fmt(owed===null||paid===null?null:owed-paid)+'</strong></span></summary>'+
+        (items.length?'<div class="review-scroll31"><table class="review-table31" data-keep-table31><thead><tr><th>Job</th><th>Item</th><th>Owed</th><th>Paid</th><th>Paid date</th></tr></thead><tbody>'+
+          items.map(row=>'<tr><td>'+esc(row.job)+(row.jobName?' '+esc(row.jobName):'')+'</td><td>'+esc(row.component)+'</td><td>'+fmt(row.earned)+
+            '</td><td>'+fmt(row.paid)+'</td><td>'+esc(row.paidDate||'')+'</td></tr>').join('')+'</tbody></table></div>':'')+'</details>';
+    }
+    const history=[...periods].sort(([a],[b])=>b.localeCompare(a)).map(([month,entries])=>{
+      const people=new Map();
+      if(month===current||month===last)people.set('Tom Mitchell',[]);
+      for(const row of entries){
+        const raw=String(row.payee||'').trim(),who=/^tom(?: mitchell)?$/i.test(raw)?'Tom Mitchell':raw||'Unassigned';
+        if(!people.has(who))people.set(who,[]);
+        people.get(who).push(row);
+      }
+      return '<details class="section31"'+([current,last].includes(month)?' open':'')+'><summary>'+esc(month)+'</summary>'+
+        ([...people].map(([name,items])=>person(name,items)).join('')||'<p>No calculations for this month.</p>')+'</details>';
+    }).join('');
+    const projections=(data.projections||[]).filter(row=>/^[0-9]{4}-[0-9]{2}$/.test(row.month)&&row.month>current&&Number.isFinite(row.amount));
+    return '<h2>Commissions</h2>'+history+(projections.length?'<section><h2>Projections</h2><div class="card-grid31">'+
+      projections.map(row=>'<article class="card"><h3>'+esc(row.payee)+' · '+esc(row.month)+'</h3>'+fact18('Projected',fmt(row.amount))+fact18('Job',row.job)+'</article>').join('')+'</div></section>':'');
+  };
+})();

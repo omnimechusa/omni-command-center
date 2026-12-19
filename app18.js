@@ -116,7 +116,14 @@ W.sales_submitted=()=>{wire18.sales_submitted?.();wire18.sales_crm?.();wire18.sa
 V.permits_permits=async()=>await safe18('construction_permits')+await wrap18(/PERMITS/);
 V.permits_insp=old18.construction_insp;
 V.permits_review=async()=>{const {permits}=await cPermits();return '<h2>Plan review / corrections / resubmittal</h2>'+permits.filter(p=>/review|correction|resubmi/i.test([p.portalStatus,p.stage,p.lastChangeNote].join(' '))).map(cPermitCard).join('');};
-V.permits_portals=async()=>{const p=await L.permits();return '<h2>Jurisdiction portals</h2>'+Object.entries(p.portals||{}).map(([id,x])=>`<article class="card"><div class="t">${esc(x.jurisdiction||id)}</div>${Object.entries(x).filter(([k])=>!/(password|secret|token)/i.test(k)).map(([k,v])=>fact18(k,v)).join('')}<div class="acts">${source1204(x.url,'Open portal')}<button class="btn" data-x="portalRefresh18" data-id="${esc(id)}">Refresh</button></div></article>`).join('')+fold18('permit-desk18','Permit Desk records',await safe18('construction_permitdesk'));};
+V.permits_portals=async()=>{
+ const p=await L.permits();
+ return '<h2>Jurisdiction portals</h2><div class="portal-grid35">'+Object.entries(p.portals||{}).map(([id,x])=>
+  '<article class="card"><h3>'+esc(x.jurisdiction||String(id).replaceAll('-',' '))+'</h3>'+
+  (x.loginStatus?'<span class="pill">'+esc(String(x.loginStatus).replaceAll('_',' '))+'</span>':'')+
+  fact18('Last checked',x.lastChecked?dts(x.lastChecked):null)+
+  '<div class="acts">'+source1204(x.url,'Open portal')+'<button class="btn" data-x="portalRefresh18" data-id="'+esc(id)+'">Check status</button></div></article>').join('')+'</div>'+fold18('permit-desk18','Permit Desk records',await safe18('construction_permitdesk'));
+};
 W.permits_portals=wire18.construction_permitdesk;
 X.portalRefresh18=async d=>{delete mem.permits;const p=await L.permits();toast((p.portals?.[d.id]?.jurisdiction||d.id)+' refreshed');render();};
 
