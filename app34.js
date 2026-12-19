@@ -295,3 +295,213 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     return leadDrawer18('service',layout(left,right));
   };
 })();
+
+/* Finance data comes from private JSON accessed by the signed-in board account. */
+(() => {
+  const routes=subsOf,home=home18,cashBefore=V.finance_cash,score=V.finance_score,paymentMix=V.finance_paymix;
+  const labels={mtd:'This month',lm:'Last month',ytd:'Year to date'};
+  const isTom=()=>CCProfiles.owner()&&CCOwner22.boardIdentity()==='tcm@omnimechusa.com';
+  const cashLabel=value=>Number.isFinite(value)?money(value,2):'Not published';
+  const readPrivate=(file,age=5)=>data('finance34.'+file,()=>spJSON(board('finance/'+file),'no-store'),age);
+  const previousQfeed=L.qfeed;
+  L.qfeed=()=>cur.tab==='finance'?readPrivate('qbo/feed.json',30):previousQfeed();
+  const optional=file=>data('finance34.'+file,async()=>{
+    try { return await spJSON(board('finance/'+file),'no-store'); }
+    catch(error) {
+      if(error.status===404||/not found|itemNotFound/i.test(error.message))return null;
+      throw error;
+    }
+  },5);
+  const financialDate=timestamp=>timestamp?esc(String(timestamp).slice(0,10)):'Date not supplied';
+
+  subsOf=function(area){
+    const rows=routes(area);
+    if(area!=='finance')return rows;
+    if(!CCProfiles.owner())return rows.filter(([key])=>key!=='score');
+    const order=['cash','ar','collections','pl','plan','paymix','log'];
+    const names={'cash':'Cash','ar':'A/R & A/P','collections':'Collections','pl':'P&L','plan':'2027 Plan','paymix':'Payment Mix','log':'QBO change log'};
+    return order.filter(key=>key==='collections'||key==='plan'||rows.some(r=>r[0]===key)).map(key=>[key,names[key]]);
+  };
+  home18=function(tab,key){
+    if(tab==='finance'&&key==='score')return [tab,'paymix'];
+    if(tab==='finance'&&key==='act')return ['command','today'];
+    if(tab==='finance'&&key==='plan'&&CCProfiles.owner())return [tab,key];
+    return home(tab,key);
+  };
+  CCHomes18.resolve=home18;
+
+  function bars(title,values) {
+    const finite=values.filter(([,n])=>Number.isFinite(n));
+    if(!finite.length)return '';
+    const max=Math.max(...finite.map(([,n])=>Math.abs(n)),1);
+    return '<section class="card chart34"><h3>'+esc(title)+'</h3>'+finite.map(([label,n])=>
+     '<div class="chart-row34"><span>'+esc(label)+'</span><meter min="0" max="100" value="'+
+      Math.round(Math.abs(n)/max*100)+'" class="'+(n<0?'negative34':'')+'" aria-label="'+esc(label)+'"></meter><b>'+
+      cashLabel(n)+'</b></div>').join('')+'</section>';
+  }
+  function table(title,headers,lines) {
+    return '<div class="review-scroll31"><table class="review-table31" data-keep-table31><caption>'+esc(title)+
+     '</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+     lines.join('')+'</tbody></table></div>';
+  }
+  V.finance_cash=async()=>{
+    if(!CCProfiles.owner())return cashBefore();
+    const [html,source]=await Promise.all([cashBefore(),readPrivate('ar-latest.json').catch(()=>null)]);
+    const doc=new DOMParser().parseFromString(html,'text/html'),bank=source?.cash;
+    // The QuickBooks register reports ledger balances. Keep Savings separate.
+    const checking=[...doc.querySelectorAll('.bank-accounts26 > article')].find(node=>/checking/i.test(node.querySelector('h3')?.textContent||''));
+    checking?.remove();
+    const head='<article class="card"><h3>Checking account · bank balance</h3><p class="amt">'+cashLabel(bank?.wafd)+
+      '</p><small>WaFd bank amount in the dated AP approval report · '+financialDate(bank?.reportDate)+'</small></article>';
+    return head+doc.body.innerHTML;
+  };
+  V.finance_paymix=async()=>{
+    const own=await paymentMix();
+    if(!CCProfiles.allowedTab('finance','score'))return own;
+    return own+'<section class="section31"><h2>Scorecard</h2>'+await score()+'</section>';
+  };
+  V.finance_pl=async()=>{
+    if(!CCProfiles.owner())throw Error('P&L is restricted to the owner board.');
+    const report=await L.pl();
+    if(!report?.periods)throw Error('The private department P&L feed is missing.');
+    return ['ytd','mtd','lm'].map(key=>{
+      const period=report.periods[key],rows=period?.rows||[];
+      const classes=[...new Set(rows.flatMap(row=>Object.keys(row.amounts||{})))];
+      const depts=classes.filter(c=>!/^total$|^unspecified$|^not specified$/i.test(c));
+      const unknown=classes.find(c=>/^unspecified$|^not specified$/i.test(c));
+      const total=classes.find(c=>/^total$/i.test(c));
+      const cols=[...depts,unknown||'Unspecified',total||'Total'];
+      const sections=[...new Set(rows.map(row=>row.section))];
+      const values=(section,col)=>rows.filter(row=>row.section===section).reduce((n,row)=>n+(Number(row.amounts?.[col])||0),0);
+      const formatted=sections.flatMap(section=>{
+        const group=rows.filter(row=>row.section===section);
+        return ['<tr><th colspan="'+(cols.length+1)+'" scope="colgroup">'+esc(section)+'</th></tr>',...group.map(row=>{
+          const company=row.amounts?.[total||'Total'];
+          const issue=/^(income|revenue)$/i.test(section)&&company<0;
+          return '<tr'+(issue?' class="pl-concern34"':'')+'><th scope="row">'+esc([row.code,row.name].filter(Boolean).join(' '))+
+           (issue?' <small>Negative income</small>':'')+'</th>'+cols.map(col=>'<td>'+cashLabel(row.amounts?.[col])+'</td>').join('')+'</tr>';
+        })];
+      });
+      return '<details class="section31"'+(key==='ytd'?' open':'')+'><summary>'+labels[key]+
+       ' · '+esc(period?.dateRange||'')+'</summary>'+bars('Department revenue',depts.map(c=>[c,values('Income',c)]))+
+       bars('Department gross profit',depts.map(c=>[c,values('Income',c)-values('Cost of Goods Sold',c)]))+table('Profit & loss',[ 'Account',...cols],formatted)+'</details>';
+    }).join('');
+  };
+
+  const statePath='collections-state34.json';
+  const invoiceId=row=>[row.id||row.num,row.c||row.customer,row.date||row.issued].map(v=>String(v||'').trim()).join('|');
+  const cents=value=>Number.isFinite(+value)?Math.round(+value*100):0;
+  const normalize=value=>String(value||'').toLowerCase().trim().replace(/\s+/g,' ');
+  function exactPaid(row, reportAt, receipts) {
+    const id=String(row.num||row.id||'').trim();
+    const customer=normalize(row.c||row.customer);
+    if(!id||!customer||!Number.isFinite(Date.parse(reportAt)))return false;
+    const after=Date.parse(reportAt),matched=new Map();
+    for(const receipt of receipts||[]){
+      const on=Date.parse(receipt.confirmedAt||receipt.date);
+      if(!receipt.id||receipt.status!=='cleared'||String(receipt.invoiceNumber)!==id||
+       normalize(receipt.customer)!==customer||on<after||!Number.isFinite(on)||cents(receipt.appliedAmount)<=0)continue;
+      matched.set(String(receipt.id),cents(receipt.appliedAmount));
+    }
+    return [...matched.values()].reduce((a,b)=>a+b,0)>=cents(row.open);
+  }
+  const loadInvoiceData=async()=>{
+    const [seed,legacy,receipts,state,aggregate]=await Promise.all([
+      optional('collections-invoices34.json'),readPrivate('qbo/feed.json').catch(()=>null),
+      optional('collections-deposits34.json'),optional(statePath),readPrivate('ar-latest.json')
+    ]);
+    const fresh=[aggregate.collections,seed].filter(row=>row?.verifiedComplete).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf))[0];
+    const rows=fresh?.invoices||legacy?.ar?.invoices||[], at=fresh?.asOf||legacy?.asOf;
+    const current=Boolean(fresh?.verifiedComplete&&Date.now()-Date.parse(at)<4*86400000);
+    const open=rows.filter(row=>cents(row.open)>0).filter(row=>!exactPaid(row,at,receipts?.receipts));
+    return {open,at,current,state:state?.docs||{},reconciled:rows.length-open.length};
+  };
+  const byDue=(a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.num||'').localeCompare(String(b.num||''));
+  const rowText=row=>'Could you confirm the payment status for invoice '+String(row.num||row.id||'')+
+   ' for '+cashLabel(+row.open)+(row.due?' (due '+row.due+')':'')+'? If payment is already on the way, please share the date and reference. Thanks!';
+  const draftSubject=row=>'Payment follow-up · invoice '+String(row.num||row.id||'');
+  let invoiceMap=new Map();
+  V.finance_collections=async()=>{
+    if(!isTom())throw Error('Collections is restricted to Tom’s board.');
+    const ledger=await loadInvoiceData();
+    invoiceMap=new Map(ledger.open.map(row=>[invoiceId(row),row]));
+    const now=Date.now();
+    const cards=ledger.open.filter(row=>{
+      const state=ledger.state[invoiceId(row)];
+      return state?.status!=='dismissed'&&!(Date.parse(state?.until)>now);
+    }).sort(byDue);
+    const controls=(id,current)=>(current?'<button class="btn pri" data-x="collectionsDraft34" data-id="'+esc(id)+'">Create draft</button>':'')+
+      '<button class="btn" data-x="collectionsState34" data-action="dismissed" data-id="'+esc(id)+'" aria-label="Dismiss invoice follow-up">&#215;</button>'+
+      [1,3,7,14,30].map(n=>'<button class="btn" data-x="collectionsState34" data-action="snooze" data-days="'+n+'" data-id="'+esc(id)+'">'+n+' day'+(n===1?'':'s')+'</button>').join('');
+    return '<h2>Collections</h2><p>Invoice detail '+financialDate(ledger.at)+'</p>'+
+     (ledger.current?'':'<article class="card warn"><h3>Invoice detail needs a fresh, complete export</h3><p>Historical invoice references are shown below. Draft creation is paused.</p></article>')+
+     '<div class="card-grid31">'+(cards.map(row=>{
+      const id=invoiceId(row);
+      return '<article class="card"><h3>'+esc(row.c||row.customer||'Customer')+'</h3>'+fact18('Invoice',row.num||row.id)+
+       fact18('Open',cashLabel(+row.open))+fact18('Due',row.due)+'<label>Subject<input data-collections-subject34 value="'+esc(draftSubject(row))+
+       '"></label><label>Draft<textarea data-collections-body34 rows="4">'+esc(rowText(row))+'</textarea></label><div class="acts">'+controls(id,ledger.current)+'</div></article>';
+     }).join('')||'<p>No open collection cards in the current data.</p>')+'</div>';
+  };
+  X.collectionsDraft34=async(d,button)=>{
+    if(!isTom())throw Error('Collections is restricted to Tom’s board.');
+    const ledger=await loadInvoiceData(),row=ledger.open.find(v=>invoiceId(v)===d.id);
+    if(!ledger.current||!row)throw Error('Refresh Collections; this invoice is no longer confirmed open.');
+    const card=button.closest('.card'),subject=card.querySelector('[data-collections-subject34]').value.trim();
+    const body=card.querySelector('[data-collections-body34]').value.trim();
+    if(!subject||!body)throw Error('Enter a subject and message.');
+    const signature=await tomSignature.load();
+    if(!signature)throw Error('Tom’s signature is not available.');
+    const message={subject,body:{contentType:'HTML',content:htmlBody(body)+signature}};
+    const result=await gw('/me/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:message},
+     [CCOwner22.backup()?'Mail.ReadWrite.Shared':'Mail.ReadWrite'],'Saving a collection draft');
+    if(!result?.id)throw Error('Outlook did not confirm the draft.');
+    sheet('<h2>Draft saved</h2><p>Check the recipient and payment status before sending.</p>'+
+     source1204(result.webLink||'https://outlook.office.com/mail/deeplink/compose/'+encodeURIComponent(result.id),'Open draft'));
+    return {result31:{status:'done',message:'Collection draft saved for review.'}};
+  };
+  X.collectionsState34=async(d,button)=>{
+    const epoch=CCProfiles.epoch,days=Number(d.days);
+    if(!isTom()||!invoiceMap.has(d.id)||!['dismissed','snooze'].includes(d.action)||
+      d.action==='snooze'&&![1,3,7,14,30].includes(days))throw Error('Refresh Collections before changing this card.');
+    const path=spItem(board('finance/'+statePath));
+    const row={status:d.action,at:new Date().toISOString(),until:d.action==='snooze'?new Date(Date.now()+days*86400000).toISOString():null};
+    const read=async()=>{
+      try {
+        const meta=await g(path+'?$select=eTag'),value=await g(path+'/content');
+        if(!meta.eTag)throw Error('SharePoint did not supply a version.');
+        return {value:typeof value==='string'?safeJSON(value):value,etag:meta.eTag};
+      }catch(error){if(error.status===404||/itemNotFound/.test(error.message))return {value:{docs:{}},etag:null};throw error;}
+    };
+    await CCActionResults31.mergeCAS(read,async(value,etag)=>{
+      CCProfiles.stable(epoch);
+      await gw(path+'/content'+(etag?'':'?@microsoft.graph.conflictBehavior=fail'),{
+       method:'PUT',headers:{'Content-Type':'application/json','If-Match':etag||'0'},body:value,ccRetryConflict33:true
+      },['Files.ReadWrite.All'],'Saving collection card');
+    },{[d.id]:row});
+    delete mem['finance34.'+statePath];
+    await render();
+    return {result31:{status:'done',message:d.action==='dismissed'?'Collection card dismissed.':'Collection card snoozed.'}};
+  };
+  const arBefore=V.finance_ar;
+  V.finance_ar=async()=>{
+    if(!isTom())return arBefore();
+    const [html,ledger]=await Promise.all([arBefore(),loadInvoiceData()]);
+    const buckets=new Map();
+    const lines=ledger.open.slice().sort(byDue).map(row=>{
+      const label=row.b||'Not aged';
+      buckets.set(label,(buckets.get(label)||0)+Number(row.open));
+      return '<tr><td>'+esc(row.c||row.customer)+'</td><td>'+esc(row.num||row.id)+'</td><td>'+
+       esc(row.due)+'</td><td>'+esc(label)+'</td><td>'+cashLabel(+row.open)+'</td></tr>';
+    });
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const h of doc.querySelectorAll('h2'))if(/Invoices by due week|Past due by customer/i.test(h.textContent)){
+      if(h.nextElementSibling?.matches('table,.tbl,.tblwrap6'))h.nextElementSibling.remove();
+      h.remove();
+    }
+    return '<section class="section31"><h2>Open invoice detail</h2><p>'+financialDate(ledger.at)+
+      ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bars('Open invoices by age',[...buckets])+
+      table('Invoice detail',['Customer','Invoice','Due','Age','Open'],lines)+'</section>'+doc.body.innerHTML;
+  };
+  const changed=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){invoiceMap.clear();return changed?.apply(this,args);};
+})();

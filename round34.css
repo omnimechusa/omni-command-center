@@ -140,3 +140,10 @@ body.cc-design #view .lead-controls27 label { min-width: 0; }
 .sales-columns34 > div { min-width: 0; }
 .sales-columns34 summary { min-height: 34px; padding-block: 6px; font-weight: 700; }
 @media(max-width:799px) { .sales-columns34 { grid-template-columns: minmax(0,1fr); } }
+
+.chart34 { margin-block: 12px; }
+.chart-row34 { display:grid;grid-template-columns:minmax(90px,1fr) minmax(65px,2fr) minmax(70px,1fr);gap:10px;align-items:center;padding-block:4px; }
+.chart-row34 meter { width:100%;height:18px;accent-color:#91e9b6; }
+.chart-row34 meter.negative34 { accent-color:#ff7787; }
+.chart-row34 b { text-align:right; }
+.pl-concern34 th { color: #ff9caa; }
