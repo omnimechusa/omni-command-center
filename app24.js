@@ -377,10 +377,34 @@
   if(!owner())return todoViewBefore();
   const lists=(await L.lists()).value||[],list=await mainList();if(!list)return '<p>No To Do list returned.</p>';
   const tasks=(await L.tasks(list.id)).value||[],my=tasks.filter(t=>core.open(t)&&!otherAction18(t.title));
-  const saved=mem['tasks.'+list.id];const htmlFor=async(rows,controls=true)=>{mem['tasks.'+list.id]={v:{value:rows},t:Date.now()};try{const doc=new DOMParser().parseFromString(await todoView(list,[list],null),'text/html');if(!controls)doc.querySelectorAll('.kpis,.addrow').forEach(n=>n.remove());return doc.body.innerHTML;}finally{if(saved)mem['tasks.'+list.id]=saved;else delete mem['tasks.'+list.id];}};
+  const saved=mem['tasks.'+list.id];const htmlFor=async(rows,controls=true)=>{mem['tasks.'+list.id]={v:{value:rows},t:Date.now()};try{
+    const doc=new DOMParser().parseFromString(await todoView(list,[list],null),'text/html');
+    const byId=new Map(rows.map(task=>[String(task.id),task]));
+    [...doc.querySelectorAll('.card.todo')].forEach(card=>{
+      const id=card.querySelector('.check')?.getAttribute('onclick')?.match(/,'([^']+)'\)$/)?.[1];
+      const task=byId.get(id);if(!task)return;
+      card.classList.replace('bad','warn');
+      const due=task.dueDateTime?.dateTime?.slice(0,10)||'';
+      const actions=doc.createElement('div');actions.className='acts todo-actions37';
+      const date=doc.createElement('input');date.type='date';date.setAttribute('value',due);date.dataset.td=task.id;date.setAttribute('aria-label','Due date for '+task.title);actions.append(date);
+      const action=(label,name,extra={})=>{const button=doc.createElement('button');button.type='button';button.className='btn';button.textContent=label;button.dataset.x=name;button.dataset.list=list.id;button.dataset.id=task.id;for(const [key,value] of Object.entries(extra))button.dataset[key]=value;actions.append(button);};
+      action('Set date','tdate');action('+1 day','tpush',{n:'1'});action('+1 week','tpush',{n:'7'});
+      const details=doc.createElement('details');details.className='todo-details37';const summary=doc.createElement('summary');summary.textContent='Open task';details.append(summary);
+      const title=doc.createElement('strong');title.textContent=task.title;details.append(title);
+      if(task.body?.content){const body=doc.createElement('p');body.textContent=task.body.content;details.append(body);}
+      if(due){const dueLine=doc.createElement('p');dueLine.textContent='Due '+dayS(due);details.append(dueLine);}
+      const grow=card.querySelector('.grow')||card;grow.append(actions,details);
+    });
+    doc.querySelectorAll('.kpis').forEach(n=>n.remove());
+    if(!controls)doc.querySelectorAll('.addrow').forEach(n=>n.remove());return doc.body.innerHTML;
+  }finally{if(saved)mem['tasks.'+list.id]=saved;else delete mem['tasks.'+list.id];}};
   const urgent=my.filter(t=>core.due(t,todayYMD())).sort((a,b)=>String(a.dueDateTime.dateTime).localeCompare(String(b.dueDateTime.dateTime))),upcoming=my.filter(t=>!core.due(t,todayYMD()));
   BADGE.command_todo=actionCounts.command_todo=urgent.length;const waiting=await waiting18(false),waitingTasks=waiting?(await L.tasks(waiting.id)).value||[]:[];
-  return drawer18('waiting','Waiting on others',waitingTasks.filter(core.open).length,waiting?await todoView(waiting,lists,null):'<p>Nothing waiting.</p>',fold('todo-due24','Due today / late',await htmlFor(urgent))+fold('todo-upcoming24','Upcoming',await htmlFor(upcoming,false)));
+  return drawer18('waiting','Waiting on others',waitingTasks.filter(core.open).length,waiting?await todoView(waiting,lists,null):'<p>Nothing waiting.</p>',
+    '<div class="kpis todo-summary37">'+kpi(urgent.filter(t=>t.dueDateTime?.dateTime?.slice(0,10)<todayYMD()).length,'Overdue','hot')+
+    kpi(urgent.filter(t=>t.dueDateTime?.dateTime?.slice(0,10)===todayYMD()).length,'Due today')+
+    kpi(my.length,'Open')+kpi(esc(list.displayName),'List')+'</div>'+
+    fold('todo-due24','Due today / late',await htmlFor(urgent))+fold('todo-upcoming24','Upcoming',await htmlFor(upcoming,false)));
  };
  async function reportList24(kind){const rows=await savedReports9(kind);return rows.map(r=>`<details class="card"><summary>${esc(r.subject||kind)}</summary>${r.html?sanitize(r.html):r.file&&/\.xlsx$/i.test(r.file)?'<div data-report-sheet24="'+esc(r.file)+'">'+button('Show Excel table','inlineReport24',`data-path="${esc(r.file)}"`)+'</div>':'<p>'+esc(r.text||'')+'</p>'}<div class="acts">${r.mailUrl?source1204(r.mailUrl,'Open source'):''}${button('Mark reviewed','timecardReview10',`data-id="${esc(r.id)}"`)}</div></details>`).join('')||'<p>No saved '+esc(kind)+' reports.</p>';}
  X.inlineReport24=async(d,b)=>{if(!d.path?.startsWith(reportFolder9)||d.path.split('/').includes('..'))throw Error('Invalid saved report path');await loadXlsx();const book=XLSX.read(await spBuf(d.path),{type:'array'});b.parentElement.innerHTML=book.SheetNames.map(name=>'<h3>'+esc(name)+'</h3>'+sanitize(XLSX.utils.sheet_to_html(book.Sheets[name]))).join('');};

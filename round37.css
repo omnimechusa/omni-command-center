@@ -164,6 +164,48 @@ body.cc-design:not([data-review-frozen35]) #view .lead-grid37 > .card {
   height: 100%;
   margin: 0;
 }
+body.cc-design:not([data-review-frozen35]) #view .todo-actions37 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-actions37 input[type="date"] {
+  max-width: 170px;
+  min-height: 36px;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-details37 {
+  margin-top: 8px;
+  padding: 5px 0;
+  border-top: 1px solid #ffffff24;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-details37 > summary {
+  color: var(--r37-neon);
+  cursor: pointer;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-details37 p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-summary37 {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-summary37 > * {
+  flex: 0 0 auto;
+  min-width: 110px;
+  max-width: 220px;
+}
+body.cc-design:not([data-review-frozen35]) #view .card.todo {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
     display: flex;
