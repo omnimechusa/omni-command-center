@@ -95,8 +95,19 @@
   return '<section class="results-box31 '+(done?'done-results31':'unfinished-results31')+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="results-scroll31">'+(list.length?list.map(r=>'<article class="result31 '+(!done&&r.severity==='urgent'?'urgent31':'')+'"><b>'+esc(r.title)+'</b><small>'+esc(dts(r.completedAt||r.at))+'</small><p>'+esc(r.message)+'</p>'+(window.CCCloseout31?.outputLinks(r.outputs)||'')+(r.localOnly?'<small>Result saved on this device; the cloud log is unavailable.</small>':'')+(!done?'<button class="btn" data-result-open31="'+esc(r.id)+'">Open item / finish it</button>':'')+(r.details?'<details><summary>Details</summary>'+esc(r.details)+'</details>':'')+'</article>').join(''):'<p>'+(done?'Successful results stay here for four days.':'Nothing is waiting for you here.')+'</p>')+'</div></section>';
  }
  function paint(){
-  if(!can()||!((cur.tab==='command'&&sub()==='today')||sub()==='act'))return;let host=document.getElementById('action-results31');if(!host){host=document.createElement('div');host.id='action-results31';view.prepend(host);}
-  const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&!r.uiOnly&&(cur.tab==='command'||r.route?.tab===cur.tab))),visible=Core.visible(all);host.innerHTML=section('Done',visible.done,true)+section('Results that need finishing',visible.waiting,false);
+  if (!can() || cur.tab!=='command' || sub()!=='today') return;
+  let host=document.getElementById('action-results31');
+  if (!host) {
+   host=document.createElement('div');
+   host.id='action-results31';
+   view.append(host);
+  }
+  const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&!r.uiOnly));
+  const visible=Core.visible(all);
+  const html=section('Results that need finishing',visible.waiting,false)+section('Done',visible.done,true);
+  if (host.resultsMarkup34===html) return;
+  host.resultsMarkup34=html;
+  host.innerHTML=html;
   for(const b of host.querySelectorAll('[data-result-open31]'))b.onclick=()=>{const r=records.get(b.dataset.resultOpen31);if(r&&CCProfiles.allowedTab(r.route.tab,r.route.sub))go(r.route.tab,r.route.sub);};
  }
  async function poll(){

@@ -1,4 +1,4 @@
-﻿/* Shared controls and navigation for the public shell and installed board. */
+/* Shared controls and navigation for the public shell and installed board. */
 'use strict';
 (() => {
   const nav = document.getElementById('sub');
@@ -92,10 +92,65 @@
   };
 
   const paint = paintNav;
-  paintNav = function () { paint(); addJump(); };
+  paintNav = function () {
+    paint();
+    if (cur.tab !== 'command') nav.querySelector('[data-s="act"]')?.remove();
+    addJump();
+  };
   const previousRender = render;
   render = async function (...args) {
     await previousRender.apply(this, args);
     decorate();
+  };
+})();
+
+/* Command aggregates the existing role-scoped action sources. */
+(() => {
+  const renderToday=V.command_today;
+  V.command_today=async function () {
+    const identity=CCProfiles.epoch;
+    const [html,messages]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[]]);
+    CCProfiles.stable(identity);
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const previous=doc.querySelector('.dashboard24');
+    if (!previous) return html;
+    const now=Date.now();
+    const checkins=messages.filter(m=>Date.parse(m.receivedDateTime)>now-3*86400000)
+      .flatMap(m=>parseCheckins(m).map(r=>String(r.title||'')).filter(Boolean));
+    const panels=new Map(main18.filter(tab=>CCProfiles.allowedTab(tab)).map(tab=>[tab,[]]));
+    const seen=new Set();
+    const countRows=(tab, rows)=>{
+      for(const row of rows) {
+        const key=tab+'|'+row.textContent.trim();
+        if (!seen.has(key)) {
+          seen.add(key);
+          panels.get(tab)?.push(row.outerHTML);
+        }
+      }
+    };
+    for(const row of previous.querySelectorAll('[data-x="openItem24"]')) {
+      if(row.dataset.s==='checkins'&&!checkins.some(title=>row.textContent.trim().startsWith(title)))continue;
+      countRows(row.dataset.tab,[row]);
+    }
+    if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
+    const inventory=[];
+    for(const [tab,rows] of panels) {
+      const name=names18[tab]||tab;
+      const existing=new Set([...previous.querySelectorAll('[data-x="openItem24"][data-tab="'+tab+'"]')].map(n=>n.dataset.s));
+      for(const [key,label] of subsOf(tab)) {
+        if (['act','today','checkins'].includes(key) || existing.has(key)) continue;
+        const count=Number(BADGE[tab+'_'+key]);
+        if(count>0)rows.push('<button class="btn" data-x="go" data-tab="'+esc(tab)+'" data-s="'+esc(key)+'">'+esc(label)+' ('+count+')</button>');
+      }
+      inventory.push({tab,name,rows});
+    }
+    const summary='<div class="needs-summary34" aria-label="Needs You by board">'+inventory.map(({tab,name,rows})=>
+      '<a class="btn" href="#needs34-'+esc(tab)+'">'+esc(name)+' <b>'+rows.length+'</b></a>').join('')+'</div>';
+    const boxes='<div class="dashboard24 needs-board34">'+inventory.map(({tab,name,rows})=>
+      '<section class="dashboard-box24" id="needs34-'+esc(tab)+'"><h2>'+esc(name)+'</h2><div class="dashboard-scroll24">'+(rows.join('')||'<p>No items awaiting you.</p>')+'</div></section>').join('')+'</div>';
+    const errors=previous.querySelector('.band24-source-errors')?.outerHTML||'';
+    previous.insertAdjacentHTML('beforebegin',summary+boxes+errors);
+    previous.remove();
+    return doc.body.innerHTML;
   };
 })();
