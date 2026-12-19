@@ -147,3 +147,7 @@ body.cc-design #view .lead-controls27 label { min-width: 0; }
 .chart-row34 meter.negative34 { accent-color:#ff7787; }
 .chart-row34 b { text-align:right; }
 .pl-concern34 th { color: #ff9caa; }
+
+.counts34{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
+.counts34 dd{font-weight:700;margin:0}
+body.cc-design #view [data-drawer18^="marketing34-"]>.drawer-edge18 b{display:none}

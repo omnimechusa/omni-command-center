@@ -43,7 +43,7 @@ GET_CHANNELS = """query Channels($organizationId: OrganizationId!) {
   }
 }"""
 BEARER = re.compile(r"[A-Za-z0-9._~+/\-]+=*")
-FIELDS = ("scheduledIn", "scheduleNote", "_at", "metaStatus", "metaReason")
+FIELDS = ("scheduledIn", "scheduleNote", "_at", "metaStatus", "metaReason", "metaVerifiedAt", "metaPublicationVerified", "publishedAt", "publishedUrl", "scheduledFor")
 IMAGE_TYPES = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".heic", ".heif", ".hif", ".avif", ".gif"}
 PLACEHOLDER = re.compile(r"^[a-z][a-z0-9_-]{0,127}$", re.I)
 DECODER = json.JSONDecoder()
@@ -153,8 +153,15 @@ def queue_data(raw, folder=None):
 def patch_queue(raw, post_id, receipt, expected_row, folder=None):
     text, rows = queue_data(raw, folder)
     row = rows.get(post_id)
-    if row != expected_row or row.get("status") not in {"approved", "waiting on Meta token"} or row.get("scheduledIn"):
+    if row != expected_row:
         raise PushError(f"{post_id}: queue row changed. Check the receipt before retrying.")
+    receipt_update = (str(row.get("scheduledIn", "")).startswith("meta:") and
+                      str(row.get("channel", "")).casefold() in {"facebook", "instagram"} and
+                      row.get("status") in {"approved", "posted"} and
+                      receipt.keys() <= {"metaStatus", "metaReason", "metaVerifiedAt",
+                                         "metaPublicationVerified", "publishedAt", "publishedUrl"})
+    if not receipt_update and (row.get("status") not in {"approved", "waiting on Meta token"} or row.get("scheduledIn")):
+        raise PushError(f"{post_id}: row already scheduled or not approved.")
     top, _ = object_fields(text, SPACE.match(text).end())
     docs, _ = object_fields(text, top["docs"][0])
     start, _ = docs[post_id]

@@ -48,6 +48,18 @@ class Content33Tests(unittest.TestCase):
             fields=calls[0][1];self.assertEqual(fields['published'],'false');self.assertEqual(len(json.loads(fields['attached_media'])),2)
             result=json.loads(q.read_text())['docs']['sample'];self.assertEqual(result['status'],'approved');self.assertEqual(result['metaStatus'],'scheduled')
 
+    def test_meta_publication_requires_remote_identity_and_platform_link(self):
+        row={'scheduledIn':'meta:123_456','channel':'Facebook'}
+        with patch.object(meta,'request',return_value={'id':'123_456','is_published':True,'permalink_url':'https://example.com/posted','created_time':'2026-12-01T12:00:00Z'}):
+            self.assertIsNone(meta.confirmed_publication(row,{}))
+        with patch.object(meta,'request',return_value={'id':'123_456','is_published':False,'permalink_url':'https://www.facebook.com/posts/456','created_time':'2026-12-01T12:00:00Z'}):
+            self.assertIsNone(meta.confirmed_publication(row,{}))
+        with patch.object(meta,'request',return_value={'id':'123_456','is_published':True,'permalink_url':'https://www.facebook.com/posts/456','created_time':'2026-12-01T12:00:00Z'}):
+            proof=meta.confirmed_publication(row,{})
+        self.assertTrue(proof['metaPublicationVerified'])
+        self.assertIsNotNone(policy33.publication({**row,**proof}))
+        self.assertIsNone(policy33.publication({**row,'status':'posted','publishedAt':proof['publishedAt'],'publishedUrl':proof['publishedUrl']}))
+
     def test_schedule_or_legacy_status_is_not_publication(self):
         self.assertIsNone(policy33.publication({'status':'posted','date':'2026-12-01'}))
         self.assertIsNotNone(policy33.publication({'publishedAt':'2026-12-01T12:00:00Z','permalink':'https://example.com/post'}))

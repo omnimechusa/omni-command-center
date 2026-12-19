@@ -78,7 +78,7 @@
   const draw = drawer18;
   drawer18 = function (id, label, count, body, main) {
     const html = draw(id, label, count, body, main);
-    if (label !== 'Needs attention' && label !== 'Leads') return html;
+    if (label !== 'Needs attention' && label !== 'Leads' && !id.startsWith('marketing34-')) return html;
     const open = store.get('drawer18.' + id, matchMedia('(min-width: 900px)').matches);
     const template = document.createElement('template');
     template.innerHTML = html;
@@ -504,4 +504,151 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   };
   const changed=window.CCProfileChanged;
   window.CCProfileChanged=function(...args){invoiceMap.clear();return changed?.apply(this,args);};
+})();
+
+/* Source and status panels for Marketing. */
+(() => {
+  const routes=subsOf;
+  subsOf=function(area){
+    const rows=routes(area);
+    return area==='marketing'?rows.map(([key,label])=>[key,key==='ideas'?'Marketing ideas':label]):rows;
+  };
+  const side=(id,title,body,html)=>drawer18('marketing34-'+id,title,0,body,html);
+  const entries=rows=>Object.entries(rows).sort((a,b)=>b[1]-a[1]);
+  const count=(rows,field)=>rows.reduce((out,row)=>{
+    const key=field(row)||'Unspecified';
+    out[key]=(out[key]||0)+1;
+    return out;
+  },Object.create(null));
+  const totals=object=>'<dl class="counts34">'+entries(object).map(([key,n])=>'<dt>'+esc(key)+'</dt><dd>'+esc(n)+'</dd>').join('')+'</dl>';
+
+  const previousContent=V.marketing_content;
+  V.marketing_content=async()=>{
+    const [html,posts]=await Promise.all([previousContent(),mPosts()]);
+    const doc=new DOMParser().parseFromString(html,'text/html'),existing=doc.querySelector('.content-status33');
+    const status=CCContentPolicy33.summary(posts);
+    const group=posts.reduce((map,row)=>(map.add(row.channel||'Unknown'),map),new Set());
+    const weekStart=days1204(todayYMD(),-((new Date(todayYMD()+'T12:00:00Z').getUTCDay()+6)%7));
+    const end=days1204(weekStart,6);
+    const week=posts.filter(p=>p.date&&p.date>=weekStart&&p.date<=end);
+    const latest=[...group].map(platform=>{
+      const recent=status.published.find(p=>p.channel===platform);
+      const metrics=posts.filter(p=>p.channel===platform);
+      const engage=metrics.filter(p=>Number.isFinite(p.likes)||Number.isFinite(p.comments)||Number.isFinite(p.engagement));
+      const of=key=>engage.reduce((n,p)=>n+(Number(p[key])||0),0);
+      return '<article class="card"><h3>'+esc(platform)+'</h3><p>'+ (recent?
+        esc(dts(recent.delivery.at))+' '+source1204(recent.delivery.url,'View last post'):
+        'No verified publication')+'</p><small>'+ (engage.length?esc(of('likes')+' likes · '+of('comments')+' comments'):'Engagement not published')+'</small></article>';
+    }).join('');
+    const list=week.map(post=>{
+      const state=CCContentPolicy33.delivery(post);
+      const label=state.kind==='published'?'Posted':state.kind==='failed'?'Failed':'To post';
+      return '<li><b>'+esc(label)+'</b> · '+esc(post.channel||'')+' · '+esc(post.date)+' · '+esc(post.title||'Untitled')+'</li>';
+    }).join('');
+    const panel=(existing?.outerHTML||'')+latest+
+      '<details><summary>This week’s posts ('+week.length+')</summary><ul>'+list+'</ul></details>';
+    existing?.remove();
+    return side('content','Content status',panel,doc.body.innerHTML);
+  };
+
+  const previousSite=V.marketing_site;
+  V.marketing_site=async()=>{
+    const doc=new DOMParser().parseFromString(await previousSite(),'text/html');
+    const card=doc.querySelector('.website-status33');
+    if(!card)return doc.body.innerHTML;
+    const panel=card.outerHTML;
+    card.remove();
+    return side('website','Website status',panel,doc.body.innerHTML);
+  };
+  const previousReviews=V.marketing_reviews;
+  V.marketing_reviews=async()=>{
+    const [html,source]=await Promise.all([previousReviews(),mRev()]);
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const note of doc.querySelectorAll('.card .s,.card .p')){
+      if(/^\s*(?:source unavailable|draft not found)\s*$/i.test(note.textContent))note.hidden=true;
+    }
+    const site=row=>{
+      if(row.site||row.platform)return row.site||row.platform;
+      try{return new URL(row.reviewLink||source.link||'').hostname;}
+      catch{return '';}
+    };
+    return side('reviews','Review counts',totals(count(source.reviews,site)),doc.body.innerHTML);
+  };
+
+  const sources=['Website','Referral','Google','Facebook','Instagram','LinkedIn','Phone','Email','Other'];
+  const leadPath='marketing/leads34.json';
+  const leadSource=()=>data('leads34',async()=>{
+    try {return await spJSON(board(leadPath),'no-store');}
+    catch(error){if(error.status===404||/itemNotFound|not found/i.test(error.message))return {docs:{}};throw error;}
+  },5);
+  const previousLeads=V.marketing_leads;
+  const leads34=new Map();
+  V.marketing_leads=async()=>{
+    const [saved,html,mail]=await Promise.all([leadSource(),previousLeads(),CCProfiles.owner()?L.leads().catch(()=>[]):[]]);
+    const epoch=CCProfiles.epoch;
+    const live=mail.filter(m=>m.id).map(m=>({id:m.id,title:m.subject,date:m.receivedDateTime,url:m.webLink}));
+    const values=new Map(live.map(row=>[row.id,row]));
+    for(const row of docsOf(saved))values.set(row.id,{...values.get(row.id),...row});
+    CCProfiles.stable(epoch);
+    leads34.clear();
+    const ordered=[...values.values()].sort((a,b)=>Number(Boolean(a.source))-Number(Boolean(b.source))||String(b.date||'').localeCompare(String(a.date||'')));
+    const cards=ordered.map(row=>{
+      leads34.set(row.id,row);
+      const controls=!row.source&&CCProfiles.owner()?'<div class="acts">'+sources.map(source=>
+       '<button class="btn" data-x="leadSource34" data-id="'+esc(row.id)+'" data-source="'+esc(source)+'">'+esc(source)+'</button>').join('')+'</div>':'';
+      return '<article class="card '+(!row.source?'warn':'')+'"><h3>'+esc(row.title||'Lead')+'</h3>'+
+       fact18('Source',row.source||'Choose source')+fact18('Date',String(row.date||'').slice(0,10))+
+       source1204(row.url,'Open source')+controls+'</article>';
+    });
+    return side('leads','Leads by source',totals(count(ordered,r=>r.source)),
+      '<h2>Permanent lead list</h2>'+(cards.join('')||'<p>No lead records are published.</p>')+
+      '<details><summary>Existing inbox lead views</summary>'+html+'</details>');
+  };
+  X.leadSource34=async(d,b)=>{
+    if(!CCProfiles.owner()||!sources.includes(d.source)||!leads34.has(d.id))throw Error('Refresh Leads to verify this record.');
+    const row={...leads34.get(d.id),source:d.source,sourceUpdatedAt:new Date().toISOString()};
+    const epoch=CCProfiles.epoch,path=spItem(board(leadPath));
+    const read=async()=>{
+      try{
+        const meta=await g(path+'?$select=eTag'),value=await g(path+'/content');
+        if(!meta.eTag)throw Error('SharePoint did not supply a lead-list version.');
+        return {value:typeof value==='string'?safeJSON(value):value,etag:meta.eTag};
+      }catch(error){if(error.status===404||/itemNotFound/.test(error.message))return {value:{docs:{}},etag:null};throw error;}
+    };
+    await CCActionResults31.mergeCAS(read,async(value,etag)=>{
+      CCProfiles.stable(epoch);
+      await gw(path+'/content'+(etag?'':'?@microsoft.graph.conflictBehavior=fail'),{
+       method:'PUT',headers:{'If-Match':etag||'0','Content-Type':'application/json'},body:value,ccRetryConflict33:true
+      },['Files.ReadWrite.All'],'Saving lead source');
+    },{[d.id]:row});
+    delete mem.leads34;
+    await render();
+    return {result31:{status:'done',message:'Lead source saved.'}};
+  };
+  const changed=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){leads34.clear();return changed?.apply(this,args);};
+})();
+
+(() => {
+  const ideas=V.marketing_ideas,systems=V.marketing_systems;
+  V.marketing_ideas=async()=>{
+    const [html,research]=await Promise.all([ideas(),boardRead18('marketing/research34.json').catch(()=>null)]);
+    const cards=(research?.ideas||[]).map(r=>'<article class="card"><h3>'+esc(r.title)+'</h3>'+
+      fact18('Audience',r.audience)+'<p>'+esc(r.angle)+'</p>'+source1204(r.source,'Research source')+'</article>').join('');
+    return (cards?'<section class="section31"><h2>Recently researched ideas</h2><small>'+esc(research.checkedAt.slice(0,10))+'</small><div class="card-grid31">'+cards+'</div></section>':'')+html;
+  };
+  V.marketing_systems=async()=>{
+    const [html,feed]=await Promise.all([systems(),dbLoad('content','findings',5).catch(()=>({docs:{}}))]);
+    const docs=docsOf(feed),parsed=new DOMParser().parseFromString(html,'text/html');
+    for(const card of parsed.querySelectorAll('.card')){
+      const title=card.querySelector('.t')?.textContent.trim();
+      const row=docs.find(r=>(r.title||r.subject)===title);
+      if(!row)continue;
+      const when=row.checkedAt||row.lastVerifiedAt;
+      const stamp=when?new Date(when).toLocaleString():'Not recorded';
+      card.insertAdjacentHTML('beforeend',fact18('Last source recheck',stamp)+
+        fact18('Fix',row.proposedFix||row.fix)+fact18('Consequence',row.consequence||row.impact));
+    }
+    return parsed.body.innerHTML;
+  };
 })();

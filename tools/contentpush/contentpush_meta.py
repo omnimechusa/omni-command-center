@@ -5,7 +5,7 @@ import re
 import mimetypes
 import uuid
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 SETTINGS = ('META_PAGE_ID', 'META_IG_USER_ID', 'META_PAGE_TOKEN')
@@ -44,16 +44,66 @@ def upload_photo(settings, path):
     except (HTTPError, URLError, ValueError):
         raise RuntimeError('Meta photo upload failed; inspect unpublished media before retrying.') from None
 
+def confirmed_publication(row, settings):
+    reference = str(row.get('scheduledIn') or '')
+    channel = str(row.get('channel') or '').casefold()
+    if not re.fullmatch(r'meta:[0-9_]+', reference) or channel not in ('facebook','instagram'):
+        return None
+    remote = reference.partition(':')[2]
+    fields = 'id,is_published,permalink_url,created_time' if channel == 'facebook' else 'id,permalink,timestamp'
+    data = request(settings, remote+'?fields='+fields)
+    if str(data.get('id')) != remote or (channel=='facebook' and data.get('is_published') is not True):
+        return None
+    link = data.get('permalink_url') or data.get('permalink') or ''
+    parsed = urlsplit(link)
+    valid = ('facebook.com','www.facebook.com','m.facebook.com','fb.com','www.fb.com') if channel=='facebook' else ('instagram.com','www.instagram.com')
+    if parsed.scheme!='https' or parsed.hostname not in valid:
+        return None
+    raw = data.get('created_time') if channel=='facebook' else data.get('timestamp')
+    try:
+        published = datetime.fromisoformat(str(raw).replace('Z','+00:00'))
+        if published.tzinfo is None or published > datetime.now(timezone.utc):
+            return None
+    except (ValueError, TypeError):
+        return None
+    return {'metaStatus':'published','metaReason':'','metaPublicationVerified':True,
+            'metaVerifiedAt':datetime.now(timezone.utc).isoformat(),
+            'publishedAt':published.isoformat(),'publishedUrl':link}
+
+
+def reconcile(content,path,settings,status,dry):
+    rows=content.queue_data(path.read_bytes(),path.parent)[1]
+    results=[]
+    if not settings.get('META_PAGE_TOKEN'):
+        return results
+    for post_id,row in rows.items():
+        if not str(row.get('scheduledIn','')).startswith('meta:') or row.get('metaPublicationVerified'):
+            continue
+        if row.get('status') not in ('approved','posted'):
+            continue
+        try:
+            receipt=confirmed_publication(row,settings)
+            if receipt and not dry:
+                content.write_receipt(path,post_id,row,receipt)
+            results.append({'id':post_id,'verifiedPublication':bool(receipt)})
+        except (RuntimeError, ValueError):
+            results.append({'id':post_id,'verifiedPublication':False,'error':'Meta readback unavailable'})
+    status['metaReadback']=results
+    return results
+
 def run(content, path, settings, status, dry):
+    rows = content.queue_data(path.read_bytes(), path.parent)[1]
+    reconcile(content,path,settings,status,dry)
     rows = content.queue_data(path.read_bytes(), path.parent)[1]
     planned, _, errors = content.classify(rows, content.now())
     if errors:
         raise content.PushError('; '.join(errors))
     planned = [item for item in planned if item['service'] in ('facebook', 'instagram')]
-    missing = [key for key in SETTINGS if not settings.get(key)]
-    status['metaMissing'] = missing
+    status['metaMissing'] = [key for key in SETTINGS if not settings.get(key)]
     status['metaPlan'] = planned
     for item in planned:
+        required = ('META_PAGE_ID','META_PAGE_TOKEN') if item['service']=='facebook' else SETTINGS
+        missing = [key for key in required if not settings.get(key)]
         if missing:
             item['blocked'] = 'Missing ' + ', '.join(missing)
             if not dry:
@@ -94,7 +144,7 @@ def run(content, path, settings, status, dry):
             if verified.get('is_published') is not False or int(verified.get('scheduled_publish_time', 0)) != due:
                 raise RuntimeError('Meta did not confirm the requested unpublished schedule.')
             content.write_receipt(path, item['id'], row, {'scheduledIn':'meta:' + str(post_id),
-                'metaStatus':'scheduled', 'metaReason':'', 'scheduleNote':'Scheduled in Meta for ' + item['dueAt'],
+                'metaStatus':'scheduled', 'metaReason':'', 'metaVerifiedAt':content.stamp(content.now()), 'scheduledFor':item['dueAt'], 'scheduleNote':'Scheduled in Meta for ' + item['dueAt'],
                 '_at':content.stamp(content.now())})
         except RuntimeError as error:
             raise content.PushError(str(error)) from None
