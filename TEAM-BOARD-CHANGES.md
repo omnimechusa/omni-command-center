@@ -50,3 +50,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 54: Shared PO displays show source-confirmed BuildOps type labels, including in Materials and PO details.
 - 2026-12-18 R34 53: Owner Commissions shows historical calculations and source-labeled payroll or pending ACH evidence in the private board.
 - 2026-12-18 R34 J: Omni Mechanical plugin 1.14.0 adds the secure vendor sign-in workflow and December 18 chat changeover rules.
+- 2026-12-18 R34 19: Shared construction To Do reads explicit task completions in the current Weekly Wrap-Up and retains published actions and manual corrections.

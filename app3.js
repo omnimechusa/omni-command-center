@@ -19,7 +19,7 @@ const wChip = c => `<span class="pill" style="${WCHIP[c.sev] || ''}">${esc(c.t)}
 function wrapParse(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html'); const all = [...doc.querySelectorAll('td')];
   const isH = td => /border-left:\s*8px solid #39FF14/i.test(td.getAttribute('style') || ''); const heads = all.filter(isH);
-  const M = {sections: [], kpis: [], date: '', actions: [], done: {}, who: null, heads: [], scores: [], markers: [], src: ''};
+  const M = {sections: [], kpis: [], date: '', actions: [], done: {}, doneActionIds: [], who: null, heads: [], scores: [], markers: [], src: ''};
   const dl = [...doc.querySelectorAll('div,td')].find(e => e.children.length === 0 && /^Week of /i.test(wT(e.textContent))); M.date = dl ? wT(dl.textContent) : '';
   doc.querySelectorAll('div[style*="font:bold 30px"]').forEach(v => { const l = v.nextElementSibling, s = l && l.nextElementSibling; M.kpis.push({v: wT(v.textContent), l: wT(l && l.textContent), s: wT(s && s.textContent)}); });
   const pos = (a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING;
@@ -42,7 +42,9 @@ function wrapParse(html) {
         const m = done.match(/id=(\d+)/) || edit.match(/ID=(\d+)/); const ow = (done.match(/owner=(\w+)/) || [])[1] || '';
         let grp = ''; for (const s of sec.subs) if (pos(s.el, n)) grp = s.name;
         M.actions.push({n: wT(n.textContent), group: grp, owner: ow, text: wT(c.textContent), due: chip.find(x => /^DUE/.test(x)) || chip[0] || '', chips: chip, id: m ? m[1] : '', edit}); });
-      tds.filter(td => td.getAttribute('colspan') === '3' && /Done since last email/i.test(td.textContent)).forEach(td => { let grp = ''; for (const s of sec.subs) if (pos(s.el, td)) grp = s.name; M.done[grp] = wT(td.textContent).replace(/^Done since last email:\s*/i, ''); });
+      tds.filter(td => td.getAttribute('colspan') === '3' && /Done since last email/i.test(td.textContent)).forEach(td => { let grp = ''; for (const s of sec.subs) if (pos(s.el, td)) grp = s.name; const completion=wT(td.textContent).replace(/^Done since last email:\s*/i, '');
+        M.done[grp]=completion;
+        M.doneActionIds.push(...CCOpsTodo24.completedIds(completion)); });
     }
     if (/WHO IS WHERE/.test(name)) { const ppl = tds.filter(td => /font:\s*bold 12px/.test(td.getAttribute('style') || ''));
       M.who = {days: sec.cols.slice(1), rows: ppl.map(p => { const d = []; let x = p.nextElementSibling; while (x && d.length < 7) { d.push({t: wT(x.textContent), bg: wBg(x), isNew: /border-left:\s*4px solid #39FF14/i.test(x.getAttribute('style') || '')}); x = x.nextElementSibling; } return {p: wT(p.textContent), d}; })}; }

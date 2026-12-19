@@ -64,7 +64,7 @@
 
  const priorTodo=V.construction_todo;
  V.construction_todo=async()=>{
-  const originalHTML=await priorTodo(),model=await CCOperatingTodo24.rawModel();if(!model)return originalHTML;const state=await CCOperatingTodo24.read('construction'),rows=model.actions.map(r=>({...r,_stateKey27:CCOpsTodo24.key(r)}));
+  const originalHTML=await priorTodo(),model=await CCOperatingTodo24.rawModel();if(!model)return originalHTML;const state=CCOpsTodo24.reconcile(model,await CCOperatingTodo24.read('construction')),rows=model.actions.map(r=>({...r,_stateKey27:CCOpsTodo24.key(r)}));
   const available=CCOpsTodo24.apply(model.actions,state),active=r=>!isSunk(wKey(r)),filterKey='actionWho27.'+encodeURIComponent(CCProfiles.owner()?CCOwner22.boardIdentity():CCProfiles.email),saved=store.get(filterKey,null),preferred=saved||core.person(CCProfiles.profile,CCProfiles.email),people=['All','Tom','Josh','Lucas','Crew','Jack','Tim'];
   const who=people.includes(preferred)&&(saved||available.some(r=>core.actionOwner(r,preferred)))?preferred:'All',selected=core.todoRows(rows,state,who);
   setCount('construction','todo',core.todoRows(rows,state,core.person(CCProfiles.profile,CCProfiles.email)).filter(active).length);
