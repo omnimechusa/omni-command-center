@@ -194,6 +194,15 @@ def run(content, path, settings, status, dry, instagram=True):
         report.update(state='failed', reason=str(error))
         content.state_write(board_status, report)
         return
+    if page and not dry:
+        try:
+            page_token=request(settings,page+'?fields=access_token').get('access_token')
+            if not page_token:raise MetaFailure('Meta did not return a Page access token.')
+            settings={**settings,'META_TOKEN':page_token}
+        except MetaFailure as error:
+            report.update(state='failed',reason=str(error))
+            content.state_write(board_status,report)
+            return
     ledger_path = content.HERE / 'meta-attempts35.json'
     ledger = json.loads(ledger_path.read_text(encoding='utf-8-sig')) if ledger_path.exists() else {}
     def remember(key, value):
@@ -205,7 +214,7 @@ def run(content, path, settings, status, dry, instagram=True):
             continue
         if row.get('metaPublicationVerified') and row.get('publishedUrl'):
             continue
-        if channel == 'instagram' and not instagram:
+        if channel == 'instagram':
             continue
         ref = str(row.get('scheduledIn') or '')
         previous = ledger.get(key)

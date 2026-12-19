@@ -60,3 +60,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R35 6: Recover returning Microsoft sessions and bring service agreement source status into the shared board. Plugin 1.16.0 preserves the installed 1.15.0 base.
 - 2026-12-18 R35 A1–A3: Show verified Meta publication and scheduling, dated QuickBooks bank-feed observations, and service-agreement customer follow-up cards across the shared board.
 - 2026-12-18 R35 A1 follow-up: Put missed approved Facebook posts into upcoming daily schedule slots and retain their verified Meta dates on the shared board.
+- 2026-12-18 R35 resume2: Stop Instagram publishing pending API schedule support; keep verified Facebook schedule receipts in shared Marketing.
