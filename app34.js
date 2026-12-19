@@ -611,7 +611,9 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     for(const row of docsOf(saved))values.set(row.id,{...values.get(row.id),...row});
     CCProfiles.stable(epoch);
     leads34.clear();
-    const ordered=[...values.values()].sort((a,b)=>Number(Boolean(a.source))-Number(Boolean(b.source))||String(b.date||'').localeCompare(String(a.date||'')));
+    const ordered=[...values.values()].filter(row=>!/\[TEST\]/i.test(String(row.title||''))&&
+      !/^(?:test|testing|sample)(?:\s|$)/i.test(String(row.title||'')))
+      .sort((a,b)=>Number(Boolean(a.source))-Number(Boolean(b.source))||String(b.date||'').localeCompare(String(a.date||'')));
     const cards=ordered.map(row=>{
       leads34.set(row.id,row);
       const controls=!row.source&&CCProfiles.owner()?'<div class="acts">'+sources.map(source=>
