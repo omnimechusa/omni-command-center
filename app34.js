@@ -398,27 +398,36 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   function exactPaid(row, reportAt, receipts) {
     const id=String(row.num||row.id||'').trim();
     const customer=normalize(row.c||row.customer);
-    if(!id||!customer||!Number.isFinite(Date.parse(reportAt)))return false;
-    const after=Date.parse(reportAt),matched=new Map();
+    const issued=Date.parse(row.date||row.issued);
+    const reportDay=Date.parse(String(reportAt||'').slice(0,10));
+    if(!id||!customer||!Number.isFinite(issued)||!Number.isFinite(reportDay))return false;
+    const matched=new Map();
     for(const receipt of receipts||[]){
-      const on=Date.parse(receipt.confirmedAt||receipt.date);
+      const on=Date.parse(String(receipt.confirmedAt||receipt.date||'').slice(0,10));
       if(!receipt.id||receipt.status!=='cleared'||String(receipt.invoiceNumber)!==id||
-       normalize(receipt.customer)!==customer||on<after||!Number.isFinite(on)||cents(receipt.appliedAmount)<=0)continue;
-      matched.set(String(receipt.id),cents(receipt.appliedAmount));
+       normalize(receipt.customer)!==customer||on<issued||on>Date.now()||!Number.isFinite(on)||cents(receipt.appliedAmount)<=0)continue;
+      const amount=cents(receipt.appliedAmount),key=String(receipt.id);
+      const prior=matched.get(key);
+      if(prior&&(prior.amount!==amount||prior.on!==on))matched.set(key,{amount:0,on:0});
+      else if(!prior)matched.set(key,{amount,on});
     }
-    return [...matched.values()].reduce((a,b)=>a+b,0)>=cents(row.open);
+    const entries=[...matched.values()];
+    const sinceReport=entries.reduce((sum,receipt)=>sum+(receipt.on>reportDay?receipt.amount:0),0);
+    const cleared=entries.reduce((sum,receipt)=>sum+receipt.amount,0),original=cents(row.original);
+    return sinceReport>=cents(row.open)||(original>=cents(row.open)&&cleared>=original);
   }
   const loadInvoiceData=async()=>{
     const [seed,legacy,receipts,state,aggregate]=await Promise.all([
       optional('collections-invoices34.json'),readPrivate('qbo/feed.json').catch(()=>null),
       optional('collections-deposits34.json'),optional(statePath),readPrivate('ar-latest.json')
     ]);
-    const fresh=[aggregate.collections,seed].filter(row=>row?.verifiedComplete).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf))[0];
+    const fresh=[seed,aggregate.collections].filter(row=>row?.verifiedComplete).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf))[0];
     const rows=fresh?.invoices||legacy?.ar?.invoices||[], at=fresh?.asOf||legacy?.asOf;
     const current=Boolean(fresh?.verifiedComplete&&Date.now()-Date.parse(at)<4*86400000);
     const open=rows.filter(row=>cents(row.open)>0).filter(row=>!exactPaid(row,at,receipts?.receipts));
-    return {open,at,current,state:state?.docs||{},reconciled:rows.length-open.length};
+    return {open,at,current,state:state?.docs||{},reconciled:rows.length-open.length,bankAsOf:receipts?.updatedAt};
   };
+  const bankReceiptStatus=ledger=>ledger.bankAsOf?'<p>Verified bank deposit reconciliation '+financialDate(ledger.bankAsOf)+'</p>':'<p>Awaiting a bank transaction export and verified invoice references. Review the bank before chasing payment.</p>';
   const byDue=(a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.num||'').localeCompare(String(b.num||''));
   const rowText=row=>'Could you confirm the payment status for invoice '+String(row.num||row.id||'')+
    ' for '+cashLabel(+row.open)+(row.due?' (due '+row.due+')':'')+'? If payment is already on the way, please share the date and reference. Thanks!';
@@ -436,7 +445,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const controls=(id,current)=>(current?'<button class="btn pri" data-x="collectionsDraft34" data-id="'+esc(id)+'">Create draft</button>':'')+
       '<button class="btn" data-x="collectionsState34" data-action="dismissed" data-id="'+esc(id)+'" aria-label="Dismiss invoice follow-up">&#215;</button>'+
       [1,3,7,14,30].map(n=>'<button class="btn" data-x="collectionsState34" data-action="snooze" data-days="'+n+'" data-id="'+esc(id)+'">'+n+' day'+(n===1?'':'s')+'</button>').join('');
-    return '<h2>Collections</h2><p>Invoice detail '+financialDate(ledger.at)+'</p>'+
+    return '<h2>Collections</h2><p>Invoice detail '+financialDate(ledger.at)+'</p>'+bankReceiptStatus(ledger)+
      (ledger.current?'':'<article class="card warn"><h3>Invoice detail needs a fresh, complete export</h3><p>Historical invoice references are shown below. Draft creation is paused.</p></article>')+
      '<div class="card-grid31">'+(cards.map(row=>{
       const id=invoiceId(row);
@@ -502,7 +511,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       h.remove();
     }
     return '<section class="section31"><h2>Open invoice detail</h2><p>'+financialDate(ledger.at)+
-      ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bars('Open invoices by age',[...buckets])+
+      ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bankReceiptStatus(ledger)+bars('Open invoices by age',[...buckets])+
       table('Invoice detail',['Customer','Invoice','Due','Age','Open'],lines)+'</section>'+doc.body.innerHTML;
   };
   const changed=window.CCProfileChanged;
