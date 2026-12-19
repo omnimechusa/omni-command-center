@@ -625,6 +625,42 @@ body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #v
   margin: 0;
   padding: 10px 12px;
 }
+/* A full day of check-ins fits across the desktop canvas. */
+@media(min-width:1150px){
+  body.cc-design:not([data-review-frozen35]):is([data-cc-section="construction"],[data-cc-section="service"]):has(#sub button[data-s="checkins"].on) #view .checkin-grid37 {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+  body.cc-design:not([data-review-frozen35]):is([data-cc-section="construction"],[data-cc-section="service"]):has(#sub button[data-s="checkins"].on) #view .checkin-grid37 > article.card {
+    box-sizing: border-box;
+    width: 100%;
+    max-inline-size: none;
+    margin: 0;
+  }
+  body.cc-design:not([data-review-frozen35]):is([data-cc-section="construction"],[data-cc-section="service"]):has(#sub button[data-s="checkins"].on) #view .checkin-grid37 > article.card > .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-inline-size: none;
+  }
+}
+body.cc-design:not([data-review-frozen35]) #view .checkin-grid37 .no-issues37 {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid #84b86d;
+  border-radius: 999px;
+  background: #1b5531;
+  color: #ecffe1;
+  font-weight: 750;
+  box-shadow: inset 0 1px #ffffff28,0 3px 7px #0006;
+}
+body.cc-design:not([data-review-frozen35]) #view .checkin-grid37 > article.card:has(.card.flag),
+body.cc-design:not([data-review-frozen35]) #view .checkin-grid37 .card.flag {
+  background: linear-gradient(145deg,#f3b9572b,#112017 80%) !important;
+}
 @media(max-width:700px){
   body.cc-design[data-cc-section="command"]:has(#sub button[data-s="admin"].on) #view .kpis.cc-layout-metrics {
     display: flex !important;

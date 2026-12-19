@@ -689,6 +689,18 @@
     }
     if(cur.tab==='construction'&&sub()==='checkins')view.classList.add('checkins-view35');
     else view.classList.remove('checkins-view35');
+    if(['construction','service'].includes(cur.tab)&&sub()==='checkins'){
+      const list=view.querySelector(':scope > details.r24-list');
+      const cards=[...list?.querySelectorAll(':scope > article.card')||[]];
+      if(cards.length>1){
+        const grid=document.createElement('div');grid.className='checkin-grid37';
+        list.querySelector(':scope > summary')?.after(grid);
+        grid.append(...cards);
+        for(const note of grid.querySelectorAll('.card > .s')){
+          if(/^no issues$/i.test(note.textContent.trim()))note.classList.add('no-issues37');
+        }
+      }
+    }
     window.CCLayout35?.buildNav();
   };
 })();
