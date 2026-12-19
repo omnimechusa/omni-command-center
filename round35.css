@@ -1,0 +1,129 @@
+/* Review-inspired palette and hierarchy for regular board content. */
+body.cc-design:not([data-review-frozen35]) {
+  --r35-surface: #171f1a;
+  --r35-text: #f2f8f3;
+  --r35-muted: #c6d5ca;
+  --r35-line: #496452;
+  --r35-edge: #678774;
+  --r35-bright: #bcf182;
+  --r35-jobs: #9be9ff;
+  --r35-shadow: 0 2px 0 #09120d, 0 5px 12px #050b0770;
+}
+body.cc-design:not([data-review-frozen35]) :is(#tabs, #sub, #view) :is(button,.btn) {
+  color: var(--r35-text);
+  background: linear-gradient(#304638,#22352a);
+  border: 1px solid var(--r35-edge);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #09120d, inset 0 1px #ffffff20;
+  min-height: 33px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body.cc-design:not([data-review-frozen35]) :is(#tabs,#sub,#view) :is(button,.btn):hover:enabled {
+  color: #fff;
+  background: #3f5b48;
+  border-color: #b5d7bb;
+}
+body.cc-design:not([data-review-frozen35]) :is(#tabs,#sub,#view) :is(button,.btn):is(.on,.pri,[aria-pressed="true"]) {
+  background: var(--r35-bright);
+  border-color: #cfeeac;
+  color: #162011;
+  box-shadow: 0 2px 0 #354820;
+}
+body.cc-design:not([data-review-frozen35]) :is(#tabs,#sub,#view) :is(button,.btn):active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px #0005;
+}
+body.cc-design:not([data-review-frozen35]) :is(#tabs,#sub) button { margin-block: 2px; }
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view {
+  color: var(--r35-text);
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.dashboard-box24,.previous-report,.chart34) {
+  --r35-card-surface: var(--r35-surface);
+  border: 1px solid var(--r35-line);
+  border-radius: 11px;
+  background: var(--r35-card-surface);
+  color: var(--r35-text);
+  box-shadow: var(--r35-shadow);
+  align-self: start;
+  align-content: start;
+  justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: min(100%, 44rem);
+  padding: 11px 14px;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report):is(.warn,.amber,.due,.soon,[data-tone35=amber]) { --r35-card-surface: #3d3018; }
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report):is(.bad,.red,.fix-card34,[data-tone35=red]) { --r35-card-surface: #4b262c; }
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report):is(.excellent,[data-tone35=green]) {
+  --r35-card-surface: #adf06c;
+  --r35-text: #152011;
+  --r35-muted: #334629;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report) > :is(.s,.muted,.p,small) {color:var(--r35-muted);}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report) :is(h3,.t) {
+  font-size: 1rem;
+  line-height: 1.33;
+  color: var(--r35-text);
+  margin-block: 0 6px;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.kpis,.card-grid31,.two31) {align-items:start;}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card-grid31,.kpis) {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),max-content));
+  justify-content: start;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view .section31 {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.cc-design:not([data-review-frozen35]) #view :is(.job-number34,.job-number35) {color:var(--r35-jobs);font-weight:800;white-space:nowrap;}
+body.cc-design:not([data-review-frozen35]) #view :is(.card,.kpi,.previous-report) :is(.pill,.badge,.chip) {
+  display: inline-block;
+  border: 1px solid #829e87;
+  color: #f4fbf1;
+  background: #354a39;
+  border-radius: 999px;
+  box-shadow: inset 0 1px #ffffff35,0 2px 3px #0008;
+  padding: 2px 8px;
+}
+body.cc-design:not([data-review-frozen35]) #view :is(.pill,.badge,.chip):is(.warn,.amber,[data-tone35=amber]) { background:#ffe0a0;color:#392507;border-color:#ffd382; }
+body.cc-design:not([data-review-frozen35]) #view :is(.pill,.badge,.chip):is(.bad,.red,[data-tone35=red]) { background:#ffc4cb;color:#481820;border-color:#ffa9b4; }
+body.cc-design:not([data-review-frozen35]) #view :is(input,textarea,select) {color:var(--r35-text);background:#101b15;border-color:var(--r35-edge);}
+body.cc-design:not([data-review-frozen35]) #view :is(input,textarea)::placeholder {color:#b2c1b5;}
+.record-bullets35 { margin:8px 0;padding-inline-start:18px; }
+.record-bullets35 > li+li { margin-block-start:5px; }
+.board-notes35 { margin:28px 0 10px;color:var(--r35-muted);font-size:.85rem; }
+.board-notes35 > summary { cursor:pointer;font-weight:700; }
+.board-notes35 li {padding-block:2px;}
+@media(max-width:599px) {
+  body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card,.kpi,.dashboard-box24,.previous-report,.chart34) {
+    padding: 8px 11px;
+    max-inline-size:100%;
+  }
+}
+
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view :is(.card > header,.card > .row,.card > .t) {
+  background: transparent;
+  padding-inline: 0;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view article.card:is(.closeout-needed31,.maintenance-needed31) {
+  border-inline-start: 1px solid var(--r35-line);
+  box-shadow: var(--r35-shadow);
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view article.card.closeout-needed31 {
+  --r35-card-surface: #4b262c;
+}
+body.cc-design:not([data-review-frozen35]):not([data-legacy-tool35]) #view article.card.maintenance-needed31 {
+  --r35-card-surface: #3d3018;
+}
+body.cc-design:not([data-review-frozen35]) #tabs button[data-tab]:not(.on),
+body.cc-design:not([data-review-frozen35]) #sub button[data-s]:not(.on) {
+  background:linear-gradient(#304638,#22352a);
+  border:1px solid var(--r35-edge);
+  color:var(--r35-text);
+}
+body.cc-design:not([data-review-frozen35]) #view .warranty-columns31 > section {
+  border:1px solid var(--r35-line);
+  background:transparent;
+}
