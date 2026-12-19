@@ -141,6 +141,29 @@ body.cc-design:not([data-review-frozen35]) #view .timecard-person31 :is(.review-
   max-width: 100%;
   overflow-x: auto;
 }
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view .section31 {
+  border-left-width: 1px !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .bubble24.human24 {
+  background: #315b3d !important;
+  border: 1px solid #a8f35b80;
+  box-shadow: 0 5px 14px #0008;
+}
+body.cc-design:not([data-review-frozen35]) #view .drawer-head33 h2 {
+  color: var(--r37-neon) !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .lead-grid37 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,480px),1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+body.cc-design:not([data-review-frozen35]) #view .lead-grid37 > .card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
     display: flex;
