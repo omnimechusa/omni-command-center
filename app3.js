@@ -180,11 +180,14 @@ V.construction_insp = async () => { const {insp} = await cPermits(); const rank 
 /* Field Reports: boards/field/reports.json (PC job "Omni Field Reports": BuildOps daily reports + the photos already pulled) */
 L.field = () => data('field', () => spJSON(board('field/reports.json')), 15);
 V.construction_field = async () => { let d; try { d = await L.field(); } catch (e) { if (missing(e)) return '<div class="empty">No field reports yet. The PC job "Omni Field Reports" writes them each morning.</div>'; throw e; }
-  const all=(d.reports||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.id||'').localeCompare(String(a.id||''))), media=await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
+  const noIssues=r=>/^no issues[.!]?$/i.test(String(r.text||'').trim());
+  const byDay=(a,b)=>String(b.date||'').slice(0,10).localeCompare(String(a.date||'').slice(0,10))||
+   Number(noIssues(a))-Number(noIssues(b))||String(b.id||'').localeCompare(String(a.id||''));
+  const all=(d.reports||[]).slice().sort(byDay), media=await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
   const jobKey=r=>String(r.job_no||r.job||'?'), groups=new Map(); for(const r of all){const key=jobKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const photoRows=new Map(await Promise.all(all.map(async r=>[r,await fieldDropPhotos1204(r,'field')])));
   const meta=r=>[r.author,r.crew?'crew '+r.crew:'',r.hours?r.hours+' hrs':'',r.weather].filter(Boolean).map(esc).join(' · ');
-  const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (r.text?`<div class="p">${esc(r.text)}</div>`:'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
+  const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (noIssues(r)?'<strong class="no-issues34">No issues</strong>':r.text?`<div class="p">${esc(r.text)}</div>`:'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
   const mini=r=>`<article class="previous-report" data-report-key27="${esc(String(r.id||jobKey(r)+'|'+r.date))}" data-report-title27="${esc((r.job_no||r.job||'Field report')+' '+r.date)}"><div class="s"><b>${esc(dayS(r.date))}</b> · ${meta(r)}</div>${body(r)}</article>`;
   const moreByJob=new Map();
   X.fieldMoreReports15=async(d0,b)=>{const remaining=moreByJob.get(d0.key)||[], batch=remaining.splice(0,30), list=b.closest('details')?.querySelector('[data-previous-list]');if(list&&batch.length)list.insertAdjacentHTML('beforeend',batch.map(mini).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';};

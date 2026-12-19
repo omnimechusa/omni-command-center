@@ -154,3 +154,57 @@
     return doc.body.innerHTML;
   };
 })();
+
+/* Dispatch and warranty share one ordering policy across departments. */
+function lastWarrantyDate34(row) {
+  return Math.max(0,...[row.date,row.completedAt,row.closedAt,...(row.visits||[]).map(v=>v.date)]
+    .map(value=>Date.parse(value)).filter(Number.isFinite));
+}
+function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34(a); }
+(() => {
+  function dispatchCard(visit) {
+    visitCard21(visit);
+    const severity=visit.on_hold?'bad':visit.delayed?'warn':'';
+    return '<article class="card '+severity+'"><h3><span class="job-number34">'+
+      esc(visit.job_number?'#'+visit.job_number:'')+'</span> '+esc(CCRestore27.visitLabel(visit))+'</h3>'+
+      '<div class="dispatch-facts34"><span>'+esc(visitWhen21(visit.scheduled_local))+'</span><span>'+esc(visit.status||'Scheduled')+'</span></div>'+
+      (visit.description?'<p>'+esc(visit.description)+'</p>':'')+
+      (visit.hold_reason||visit.delay_reason?'<p><b>Readiness</b> '+esc(visit.hold_reason||visit.delay_reason)+'</p>':'')+
+      '<button class="btn" data-x="visit27" data-id="'+esc(visit.id)+'">Open visit</button></article>';
+  }
+  function area(title, rows, empty) {
+    return '<section class="section31"><h2>'+title+'</h2><div class="card-grid31">'+
+      (rows.map(dispatchCard).join('')||'<p>'+empty+'</p>')+'</div></section>';
+  }
+  async function dispatch(family) {
+    const [feed,lead]=await Promise.all([opsRead21('dispatch/week.json'),L.lead().catch(()=>null)]);
+    const dayOf=v=>String(v.scheduled_local||'').slice(0,10);
+    const today=todayYMD(),last=feed.week_end||today;
+    const visits=(feed.visits||[]).filter(v=>CCOperations21.inFamily(v.department,family)&&dayOf(v))
+      .sort((a,b)=>String(a.scheduled_local).localeCompare(String(b.scheduled_local)));
+    const active=visits.filter(v=>!/^\s*(?:completed|complete|closed|cancelled|canceled|resolved)\s*$/i.test(v.status||''));
+    const needs=lead?leadTimes.rowsFrom(lead,family.toLowerCase()).filter(r=>!CCRestore27.leadClosed(r)&&r.neededBy&&r.neededBy<=last):[];
+    const materials='<section class="section31"><h2>Needed this week</h2><div class="card-grid31">'+
+      (needs.map(row=>'<article class="card warn"><h3>'+esc(row.job||'Unassigned')+'</h3><p>'+esc(row.item||'')+'</p><p>'+
+       esc(row.neededBy)+' · '+esc(row.status||'')+'</p><button class="btn" data-x="go" data-tab="'+family.toLowerCase()+
+       '" data-s="materials">Open Materials</button></article>').join('')||(lead?'<p>No open material needs are dated in this range.</p>':'<p>Materials source unavailable.</p>'))+'</div></section>';
+    return CCService31.freshness('dispatch/week.json',feed)+
+      area('Today',active.filter(v=>dayOf(v)===today),'No remaining visits today.')+
+      area('This week',active.filter(v=>dayOf(v)>=today&&dayOf(v)<=last),'No remaining visits in this feed week.')+
+      materials+area('Site readiness',active.filter(v=>v.on_hold||v.delayed),'No active hold or delay in the feed.')+
+      area('Coming up',active.filter(v=>dayOf(v)>last),'The dispatch feed has no later visits.');
+  }
+  V.construction_week=()=>dispatch('Construction');
+  V.service_dispatch=()=>dispatch('Service');
+  const kpis=V.construction_kpis;
+  V.construction_kpis=async function () {
+    const doc=new DOMParser().parseFromString(await kpis(),'text/html');
+    for(const heading of doc.querySelectorAll('h2,h3,summary')) {
+      if(!/^construction,?\s+all jobs$/i.test(heading.textContent.trim()))continue;
+      const group=heading.closest('details,section');
+      if(group)group.remove();
+      else heading.remove();
+    }
+    return doc.body.innerHTML;
+  };
+})();
