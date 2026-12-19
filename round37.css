@@ -517,6 +517,26 @@ body.cc-design:not([data-review-frozen35]) #view .todo-summary37 {
   overflow-x: auto;
   max-width: 100%;
 }
+body.cc-design:not([data-review-frozen35]) #view .reply-stats26 {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+body.cc-design:not([data-review-frozen35]) #view .reply-stats26 > * {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  grid-column: auto !important;
+}
+@media(max-width:760px) {
+  body.cc-design:not([data-review-frozen35]) #view .reply-stats26 > * {
+    flex: 0 0 135px !important;
+  }
+}
 body.cc-design:not([data-review-frozen35]) #view .todo-summary37 > * {
   flex: 1 1 0 !important;
   width: auto !important;
