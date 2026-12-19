@@ -442,11 +442,50 @@
     for(const card of doc.querySelectorAll('.card[data-item24]')){
       const title=card.querySelector('.t'),lines=[...card.querySelectorAll(':scope > p')];
       const problem=lines[0]?.textContent.replace(/^What broke:\s*/i,'').trim();
-      if(title&&/watchdog|content\s*\//i.test(title.textContent)&&problem&&problem!==title.textContent.trim()){
+      const original=title?.textContent.trim()||'';
+      if(/content\/watchdog-status\.json/i.test(original)){
+        title.textContent='Marketing content status check failed';
+        if(lines[0])lines[0].innerHTML='<b>What broke:</b> The marketing content monitor reported a failure.';
+        const impact=lines.find(line=>/^What it affects:/i.test(line.textContent.trim()));
+        if(impact)impact.innerHTML='<b>What it affects:</b> Published and scheduled post status may be stale.';
+      }else if(/\b\d+ of your flow\(s\) have failed/i.test(original)){
+        title.textContent=original.replace('flow(s)','Power Automate flows')+' this week';
+        if(lines[0])lines[0].innerHTML='<b>What broke:</b> The listed Power Automate flows failed during the past week.';
+        const impact=lines.find(line=>/^What it affects:/i.test(line.textContent.trim()));
+        if(impact)impact.innerHTML='<b>What it affects:</b> Updates produced by those flows may be delayed.';
+      }else if(/mailbox.*\.log|mailbox.*error/i.test(original)){
+        title.textContent='Outlook archive process stopped';
+        const detail=card.querySelector('details p')?.textContent||'';
+        const code=detail.match(/0x[0-9a-f]{8}/i)?.[0];
+        if(lines[0])lines[0].innerHTML='<b>What broke:</b> Outlook stopped the archive process'+(code?' with error '+esc(code):'')+'.';
+      }else if(/^Repair marketing content$/i.test(original)&&/Microsoft 365:\s*429/i.test(card.querySelector('details p')?.textContent||'')){
+        title.textContent='Microsoft 365 delayed the Marketing Content update';
+        if(lines[0])lines[0].innerHTML='<b>What broke:</b> Microsoft 365 limited the request, so this content update did not finish.';
+        const impact=lines.find(line=>/^What it affects:/i.test(line.textContent.trim()));
+        if(impact)impact.innerHTML='<b>What it affects:</b> The content queue may be stale until a successful retry.';
+      }else if(/^LOST:/i.test(original)){
+        const detail=card.querySelector('details p')?.textContent||'';
+        const reason=detail.match(/Reason:\s*([^.;]+)/i)?.[1]?.trim();
+        if(lines[0])lines[0].innerHTML='<b>What happened:</b> This bid was marked lost; its sales closeout is still waiting.';
+        if(reason){const note=doc.createElement('p');note.innerHTML='<b>Reason:</b> '+esc(reason);lines[0]?.after(note);}
+      }else if(title&&/watchdog|content\s*\//i.test(original)&&problem&&problem!==original){
         title.textContent=problem.length>125?problem.split(/[.!?]\s/)[0].slice(0,125):problem;
       }
+      for(const line of lines)if(/^(?:What it affects:\s*The source named above|Already tried:\s*No repair attempt)/i.test(line.textContent.trim()))line.remove();
       if(lines.at(-1)?.textContent.startsWith('Approve the repair'))lines.at(-1).remove();
     }
+    const cards=[...doc.body.querySelectorAll(':scope > .card[data-item24]')];
+    const firstByText=new Map();
+    for(const card of cards){
+      const key=(card.querySelector('.t')?.textContent||'')+'|'+(card.querySelector('details p')?.textContent||'');
+      const first=firstByText.get(key);
+      if(!first){firstByText.set(key,card);continue;}
+      let related=first.querySelector(':scope > details.duplicate-incidents37');
+      if(!related){related=doc.createElement('details');related.className='duplicate-incidents37';related.innerHTML='<summary>Matching reports</summary>';const actions=first.querySelector(':scope > .acts');if(actions)actions.before(related);else first.append(related);}
+      related.append(card);
+      related.querySelector('summary').textContent='Matching reports ('+(related.querySelectorAll(':scope > .card').length+1)+')';
+    }
+    if(cards.length){const grid=doc.createElement('div');grid.className='incident-grid37';cards[0].before(grid);grid.append(...cards.filter(card=>!card.closest('.duplicate-incidents37')));}
     return doc.body.innerHTML;
   };
 })();
