@@ -54,6 +54,11 @@
       if(node.children.length||node.closest('.board-notes35'))continue;
       if(/^(?:source updated\b|scheduled versus used\b|designated approvers\b|only completed clock intervals\b|\d+ saved report exports\b|live buildops initial\/updated entries\b)/i.test(node.textContent.trim()))notes.push(node);
     }
+    if(cur.tab==='construction'&&sub()==='metrics'){
+      for(const node of root.querySelectorAll('.r24-list > p.s,.r24-list > article.card > p.s')){
+        if(/^(?:finance scorecard source\b|input\s*:|existing payment mix export\b|(?:month|quarter|year) to date margin source\b|billings and billed\/field hours\b)/i.test(node.textContent.trim()))notes.push(node);
+      }
+    }
     if(!notes.length)return;
     let footer=root.querySelector(':scope > details.board-notes35');
     if(!footer){

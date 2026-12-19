@@ -563,6 +563,22 @@ body.cc-design[data-cc-section="bonus"]:has(#sub button[data-s="commissions"].on
     white-space: normal;
   }
 }
+/* Construction Metrics tables and their KPI chips use the entire main column. */
+body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="metrics"].on) #view > details.r24-list {
+  width: 100%;
+  box-sizing: border-box;
+}
+body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="metrics"].on) #view > details.r24-list > article.card {
+  display: block;
+  width: 100%;
+  max-inline-size: none;
+  box-sizing: border-box;
+  margin: 10px 0;
+}
+body.cc-design[data-cc-section="construction"]:has(#sub button[data-s="metrics"].on) #view > details.r24-list > article.card > .kpis {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)) !important;
+}
 body.cc-design:not([data-review-frozen35]) #view .todo-actions37 {
   display: flex;
   flex-wrap: wrap;
