@@ -688,3 +688,24 @@
     return '<div class="tool-accounts37">'+doc.body.innerHTML+'</div>';
   };
 })();
+
+/* Field reports keep their records and actions in an evenly sized report grid. */
+(() => {
+  const previous=V.construction_field;
+  V.construction_field=async()=>{
+    const doc=new DOMParser().parseFromString(await previous(),'text/html');
+    const cards=[...doc.body.querySelectorAll(':scope > .field-report-current')];
+    if(cards.length){
+      const grid=doc.createElement('div');grid.className='field-grid37';
+      cards[0].before(grid);grid.append(...cards);
+    }
+    const summary=doc.body.querySelector(':scope > .kpis');
+    const source=[...summary?.children||[]].find(node=>/Pulled\s*\(PC/i.test(node.textContent));
+    if(source){
+      let notes=doc.body.querySelector(':scope > details.board-notes35');
+      if(!notes){notes=doc.createElement('details');notes.className='board-notes35';notes.innerHTML='<summary>Board notes</summary><ul></ul>';doc.body.append(notes);}
+      const item=doc.createElement('li');item.textContent=source.textContent.trim();notes.querySelector('ul').append(item);source.remove();
+    }
+    return doc.body.innerHTML;
+  };
+})();
