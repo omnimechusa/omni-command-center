@@ -113,6 +113,54 @@
   }).observe(view,{childList:true,subtree:true});
   window.CCBoard35={frozen,legacyTool,polish};
 })();
+/* Closeout facts use the same raised value/label rhythm as Review. */
+(() => {
+  const previous=V.construction_closeout;
+  V.construction_closeout=async()=>{
+    const doc=new DOMParser().parseFromString(await previous(),'text/html');
+    const sourceNotes=[];
+    for(const card of doc.body.querySelectorAll('[data-closeout-job31]')){
+      const stage=card.querySelector(':scope > .s');
+      const heading=card.querySelector('.closeout-title35');
+      if(stage&&heading){
+        stage.classList.add('closeout-stage37');
+        stage.textContent=stage.textContent.replace(/^Stage\s*/i,'').trim();
+        const waive=heading.querySelector('.closeout-x34');
+        if(waive)waive.before(stage);else heading.append(stage);
+      }
+      const facts=[...card.querySelectorAll(':scope > .closeout-metrics31 > .s')];
+      if(facts.length){
+        const chips=doc.createElement('div');chips.className='closeout-chips37';
+        for(const fact of facts){
+          const label=fact.querySelector('b')?.textContent?.trim()||'';
+          const value=fact.textContent.slice(label.length).trim();
+          const chip=doc.createElement('div');chip.className='closeout-chip37';
+          const amount=doc.createElement('strong');amount.textContent=value.replace(/Not published(?: by this job report; completion percentage above is not billing\.)?/gi,'—');
+          const caption=doc.createElement('small');caption.textContent=label==='Billing percentage'?'Billing %':label;
+          chip.append(amount,caption);chips.append(chip);fact.remove();
+        }
+        card.querySelector('.closeout-metrics31 h4')?.after(chips);
+      }
+      for(const note of card.querySelectorAll('.closeout-metrics31 > small,.source31')){
+        if(sourceNotes.length<1)sourceNotes.push(note.textContent.trim());
+        note.remove();
+      }
+      const loose=[...card.children].filter(n=>n.tagName==='P'&&/^(No closeout documents|Full package not identified)/i.test(n.textContent.trim()));
+      if(loose.length){
+        const details=doc.createElement('details');details.className='closeout-document-notes37';
+        details.innerHTML='<summary>Documents and package status</summary>';
+        loose[0].before(details);details.append(...loose);
+      }
+    }
+    if(sourceNotes.length){
+      let notes=doc.body.querySelector(':scope > details.board-notes35');
+      if(!notes){notes=doc.createElement('details');notes.className='board-notes35';notes.innerHTML='<summary>Board notes</summary><ul></ul>';doc.body.append(notes);}
+      for(const note of sourceNotes){const item=doc.createElement('li');item.textContent=note;notes.querySelector('ul').append(item);}
+      const missing=doc.createElement('li');missing.textContent='A dash means that the job report did not supply that budget or billing figure; completion is a separate measure.';notes.querySelector('ul').append(missing);
+    }
+    return doc.body.innerHTML;
+  };
+})();
 
 /* A persistent section menu and ordinary in-flow side panels. */
 (() => {
