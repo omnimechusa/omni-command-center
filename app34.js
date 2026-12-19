@@ -180,8 +180,13 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   async function dispatch(family) {
     const [feed,lead]=await Promise.all([opsRead21('dispatch/week.json'),L.lead().catch(()=>null)]);
     const dayOf=v=>String(v.scheduled_local||'').slice(0,10);
-    const today=todayYMD(),last=feed.week_end||today;
-    const visits=(feed.visits||[]).filter(v=>CCOperations21.inFamily(v.department,family)&&dayOf(v))
+    const today=todayYMD(),day=new Date(today+'T12:00:00Z').getUTCDay();
+    const offset=(day+6)%7;
+    const shift=(date,days)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);};
+    const start=shift(today,-offset),nextStart=shift(start,7),nextEnd=shift(start,13);
+    const rolled=day===5;
+    const first=rolled?nextStart:start,last=rolled?nextEnd:shift(start,6);
+    const visits=[...(feed.visits||[]),...(feed.nextVisits||[])].filter(v=>CCOperations21.inFamily(v.department,family)&&dayOf(v))
       .sort((a,b)=>String(a.scheduled_local).localeCompare(String(b.scheduled_local)));
     const active=visits.filter(v=>!/^\s*(?:completed|complete|closed|cancelled|canceled|resolved)\s*$/i.test(v.status||''));
     const needs=lead?leadTimes.rowsFrom(lead,family.toLowerCase()).filter(r=>!CCRestore27.leadClosed(r)&&r.neededBy&&r.neededBy<=last):[];
@@ -190,10 +195,10 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        esc(row.neededBy)+' · '+esc(row.status||'')+'</p><button class="btn" data-x="go" data-tab="'+family.toLowerCase()+
        '" data-s="materials">Open Materials</button></article>').join('')||(lead?'<p>No open material needs are dated in this range.</p>':'<p>Materials source unavailable.</p>'))+'</div></section>';
     return CCService31.freshness('dispatch/week.json',feed)+
-      area('Today',active.filter(v=>dayOf(v)===today),'No remaining visits today.')+
-      area('This week',active.filter(v=>dayOf(v)>=today&&dayOf(v)<=last),'No remaining visits in this feed week.')+
-      materials+area('Site readiness',active.filter(v=>v.on_hold||v.delayed),'No active hold or delay in the feed.')+
-      area('Coming up',active.filter(v=>dayOf(v)>last),'The dispatch feed has no later visits.');
+      area('Today',visits.filter(v=>dayOf(v)===today),'No visits were scheduled for today in this department.')+
+      area(rolled?'Next week':'This week',visits.filter(v=>dayOf(v)>=first&&dayOf(v)<=last),'No visits were scheduled in this range.')+
+      materials+area('Site readiness',active.filter(v=>dayOf(v)>=nextStart&&dayOf(v)<=nextEnd&&(v.on_hold||v.delayed)),'No holds or delays for next week.')+
+      area('Coming up',active.filter(v=>dayOf(v)>=nextStart&&dayOf(v)<=nextEnd),'No visits are scheduled for next week.');
   }
   V.construction_week=()=>dispatch('Construction');
   V.service_dispatch=()=>dispatch('Service');
