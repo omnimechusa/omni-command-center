@@ -44,3 +44,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 G: Marketing shares the requested page ordering and status sidebars, shows platform-specific confirmed content, and keeps a private lead list with source assignment.
 - 2026-12-18 R34 H: Shared Permits portals drawers, HR order-cost view, private Commissions, three Ideas columns and Tom’s approved signature picture on board drafts.
 - 2026-12-18 R34 I: Shared Tools add pressure-specific gas lookup, duct slide sizing, geometry, fitting estimates, consistent tool controls, and internal SharePoint build requests.
+- 2026-12-18 R34 56: Shared Construction Materials opens with one expanded group and loads owner spending when expanded.
