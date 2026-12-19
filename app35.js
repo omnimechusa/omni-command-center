@@ -757,3 +757,68 @@
     return doc.body.innerHTML;
   };
 })();
+
+/* Keep the source task in Completed when moving it to another To Do list. */
+(() => {
+  const previous=V.command_todo;
+  V.command_todo=async()=>{
+    const html=await previous();
+    if(!CCProfiles.owner())return html;
+    const lists=(await L.lists()).value||[];
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const actions of doc.body.querySelectorAll('.todo-actions37')){
+      const task=actions.querySelector('[data-x="tdate"]');
+      if(!task)continue;
+      const targets=lists.filter(list=>list.id!==task.dataset.list);
+      if(!targets.length)continue;
+      const select=doc.createElement('select');select.setAttribute('aria-label','Move task to list');
+      select.dataset.moveList37=task.dataset.id;
+      select.innerHTML='<option value="">Move to list…</option>';
+      for(const list of targets){const option=doc.createElement('option');option.value=list.id;option.textContent=list.displayName;select.append(option);}
+      const button=doc.createElement('button');button.type='button';button.className='btn';button.textContent='Move list';
+      button.dataset.x='moveTodo37';button.dataset.list=task.dataset.list;button.dataset.id=task.dataset.id;
+      actions.append(select,button);
+    }
+    return doc.body.innerHTML;
+  };
+  X.moveTodo37=async(d,button)=>{
+    if(!CCProfiles.owner())throw Error('This task belongs to another board account.');
+    const targetId=button.parentElement.querySelector('[data-move-list37]')?.value;
+    if(!targetId)throw Error('Choose the destination list first.');
+    const lists=(await L.lists()).value||[];
+    if(!lists.some(list=>list.id===targetId&&list.id!==d.list))throw Error('Refresh the list selection.');
+    const sourceTasks=(await L.tasks(d.list)).value||[];
+    const original=sourceTasks.find(task=>task.id===d.id&&task.status!=='completed');
+    if(!original)throw Error('Refresh this task before moving it.');
+    if(original.hasAttachments)throw Error('This task has attachments. Move it in Microsoft To Do to keep its files attached.');
+    const source='/me/todo/lists/'+encodeURIComponent(d.list)+'/tasks/'+encodeURIComponent(d.id);
+    const destination='/me/todo/lists/'+encodeURIComponent(targetId)+'/tasks';
+    const marker='Source task: '+d.list+'/'+d.id;
+    const existing=((await L.tasks(targetId)).value||[]).find(task=>task.body?.content?.includes(marker));
+    const payload={};
+    for(const key of ['title','importance','dueDateTime','startDateTime','recurrence','isReminderOn','reminderDateTime','categories'])
+      if(original[key]!=null)payload[key]=original[key];
+    payload.body={contentType:original.body?.contentType||'text',content:(original.body?.content||'')+'\n\n'+marker};
+    const copied=existing||await g(destination,{method:'POST',body:payload});
+    const target=destination+'/'+encodeURIComponent(copied.id);
+    for(const collection of ['checklistItems','linkedResources']){
+      const [sourceRows,targetRows]=await Promise.all([g(source+'/'+collection),g(target+'/'+collection)]);
+      const fields=collection==='checklistItems'?['displayName','isChecked']:['applicationName','displayName','externalId','webUrl'];
+      const present=(targetRows.value||[]).map(item=>fields.map(key=>item[key]||'').join('\u0000'));
+      for(const item of sourceRows.value||[]){
+        const signature=fields.map(key=>item[key]||'').join('\u0000');
+        const match=present.indexOf(signature);
+        if(match>=0){present.splice(match,1);continue;}
+        const body=Object.fromEntries(fields.filter(key=>item[key]!=null).map(key=>[key,item[key]]));
+        await g(target+'/'+collection,{method:'POST',body});
+      }
+    }
+    const confirmed=await g(target);
+    if(confirmed.title!==original.title||!confirmed.body?.content?.includes(marker))
+      throw Error('The destination task was not confirmed. The original remains open.');
+    await g(source,{method:'PATCH',body:{status:'completed'}});
+    delete mem['tasks.'+d.list];delete mem['tasks.'+targetId];delete mem.todoBoard1204;
+    toast('Moved to '+lists.find(list=>list.id===targetId).displayName+'. Original kept in Completed.');
+    await render();
+  };
+})();

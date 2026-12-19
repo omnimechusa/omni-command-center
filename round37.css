@@ -487,6 +487,15 @@ body.cc-design:not([data-review-frozen35]) #view .todo-actions37 input[type="dat
   max-width: 170px;
   min-height: 36px;
 }
+body.cc-design:not([data-review-frozen35]) #view .todo-actions37 [data-move-list37] {
+  max-width: min(100%, 190px);
+  min-height: 36px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid #698a6d;
+  background: #173a2b;
+  color: #f2f8f3;
+}
 body.cc-design:not([data-review-frozen35]) #view .todo-details37 {
   margin-top: 8px;
   padding: 5px 0;
