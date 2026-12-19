@@ -48,3 +48,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 50: Shared Service Sales adds source-labeled BuildOps CRM+ agreement stages and qualified PandaDoc document status when available.
 - 2026-12-18 R34 52: Owner Finance reconciles verified bank deposits against exact invoices in both Collections and A/R and shows the data date.
 - 2026-12-18 R34 54: Shared PO displays show source-confirmed BuildOps type labels, including in Materials and PO details.
+- 2026-12-18 R34 53: Owner Commissions shows historical calculations and source-labeled payroll or pending ACH evidence in the private board.
+- 2026-12-18 R34 J: Omni Mechanical plugin 1.14.0 adds the secure vendor sign-in workflow and December 18 chat changeover rules.

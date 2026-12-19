@@ -736,7 +736,8 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const body=depts.map(name=>{
         const cards=rows.filter(row=>row.department===name).map(row=>
          '<article class="card"><h3>'+esc(row.payee)+'</h3>'+fact18('Job',row.job)+fact18('Invoice',row.invoice)+
-         fact18(row.component,money(row.earned,2))+fact18('Applied',row.appliedAt)+'</article>').join('');
+         fact18(row.component,money(row.earned,2))+fact18('Customer funds received',row.appliedAt)+
+         fact18('Commission status',row.paymentStatus)+fact18('Scheduled ACH date',row.scheduledAt)+fact18('Source',row.evidence)+'</article>').join('');
         return '<section><h3>'+esc(name)+'</h3>'+cards+'</section>';
       }).join('');
       return '<details class="section31"'+(rows.length?' open':'')+'><summary>'+esc(period)+(rows.length?' · '+rows.length+' sourced components':'')+'</summary>'+
@@ -749,10 +750,17 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        fact18('Owed by job',Number.isFinite(row.owed)?money(row.owed,2):'Not published')+
        fact18('Balance at worksheet date',Number.isFinite(row.owed)&&!row.sourceConflict?money(row.owed-row.paid,2):'Cannot reconcile')+
        (row.sourceConflict?'<p>Conflicting job totals in the workbook.</p>':'')+'</article>').join('')+'</div></details>';
-    return '<h2>Commissions</h2><p>Workbook through '+esc(feed.asOf||'date not supplied')+'</p>'+
+    const evidence=feed.paymentEvidence||[];
+    const payHistory=evidence.length?'<section class="section31"><h3>Payment evidence</h3><div class="two31">'+
+      evidence.map(row=>'<article class="card"><h3>'+esc(row.payee)+'</h3>'+fact18('Status',row.status)+
+       fact18('Job',row.job)+fact18('Period',row.period)+fact18('Paid date',row.paidAt)+
+       fact18('Paid amount',Number.isFinite(row.paid)?money(row.paid,2):null)+
+       fact18('Scheduled amount',Number.isFinite(row.scheduled)?money(row.scheduled,2):null)+
+       fact18('Scheduled ACH date',row.scheduledAt)+fact18('Source',row.source)+'</article>').join('')+'</div></section>':'';
+    return '<h2>Commissions</h2><p>Latest calculated workbook through '+esc(feed.asOf||'date not supplied')+'</p>'+
       source1204(feed.sourceUrl,'Open commission workbook')+
       '<div class="card-grid31">'+(feed.rules||[]).map(rule=>'<article class="card"><h3>'+esc(rule.label)+'</h3><p>'+esc(rule.basis)+'</p></article>').join('')+'</div>'+
-      '<p>'+(feed.limitations||[]).map(esc).join(' ')+'</p>'+paid+months;
+      '<p>'+(feed.limitations||[]).map(esc).join(' ')+'</p>'+payHistory+paid+months;
   };
 
   const ideaGroups={idea:'Ideas',parking:'Parked',suggestion:'Suggested'};
