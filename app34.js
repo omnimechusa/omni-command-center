@@ -23,6 +23,7 @@
   let sections = [];
   function addJump() {
     nav.querySelector('.jump-menu34')?.remove();
+    if (window.CCLayout35 && !window.CCBoard35.frozen()) return;
     if (sections.length < 2 || !sections[0].node.isConnected) return;
     const menu = document.createElement('select');
     menu.className = 'jump-menu34';
