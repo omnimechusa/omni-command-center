@@ -32,6 +32,9 @@ def rows(values, folder):
     return result
 
 def publication(row):
+    platform = str(row.get('channel','')).strip().casefold()
+    if platform in ('facebook','instagram') and row.get('metaPublicationVerified') is not True:
+        return None
     when = row.get('publishedAt') or row.get('postedAt')
     link = row.get('publishedUrl') or row.get('permalink') or row.get('url')
     if instant(when) and str(link).startswith('https://'):
