@@ -5,12 +5,29 @@
  const teamConfigure=window.CCTeamConfigure24;window.CCTeamConfigure24=function(...a){const result=teamConfigure?.(...a);configure();return result;};
  const previousSubs=subsOf;subsOf=function(tab){return tab==='construction'?TABS.construction.filter(([k])=>CCProfiles.allowedTab(tab,k)):previousSubs(tab);};const nav=paintNav;paintNav=function(){configure();return nav();};const home=home18;home18=function(tab,key){if(tab==='construction'&&['leadtime','spend'].includes(key))return [tab,'materials'];if(tab==='construction'&&['materials','closeout','warranty'].includes(key))return [tab,key];return home(tab,key);};CCHomes18.resolve=home18;
  V.construction_materials=async()=>{
-  const [incoming,spending]=await Promise.all([
-   old.construction_leadtime(),CCProfiles.owner()?old.construction_spend():null
-  ]);
+  const incoming=await old.construction_leadtime();
   return CCService31.section('construction-incoming','What is coming',CCService31.noLeads(incoming))+
-   (spending===null?'':CCService31.section('construction-spend','What we are spending',CCService31.noLeads(spending)));
+   (CCProfiles.owner()?'<details data-construction-spend34><summary>What we are spending</summary><div role="status"></div></details>':'');
  };
+ document.addEventListener('toggle',async event=>{
+  const details=event.target;
+  if(!details.matches?.('[data-construction-spend34]')||!details.open||details.dataset.loading||!CCProfiles.owner())return;
+  const body=details.querySelector('[role="status"]'),epoch=CCProfiles.epoch;
+  details.dataset.loading='true';
+  body.textContent='Loading spending…';
+  try {
+   const content=await old.construction_spend();
+   if(details.isConnected&&CCProfiles.epoch===epoch&&CCProfiles.owner()){
+    body.innerHTML=CCService31.noLeads(content);
+    CCPresentation31.polish(body);
+    W.construction_spend?.();
+    void CCPurchases31.decorate();
+   }
+  } catch(error) {
+   if(details.isConnected&&CCProfiles.epoch===epoch)body.innerHTML=err(error);
+   details.dataset.loading='';
+  }
+ },true);
  W.construction_materials=()=>W.construction_leadtime?.();
  V.construction_warranty=async()=>{
   const [feed,board,links]=await Promise.all([boardRead18('maint/warranty31.json'),L.jobBoard().catch(()=>null),dbLoad('maint','callback-links27',0)]),rows=CCBoard31.rows(feed).map(r=>({...r,...links.docs?.[r.id]})).filter(r=>CCService31.column(r)==='project').sort(warrantyNewest34),cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-1);

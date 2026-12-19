@@ -14,6 +14,6 @@
  }
  const flag=spendFlagCard;spendFlagCard=function(row){const doc=new DOMParser().parseFromString(flag(row),'text/html'),card=doc.body.firstElementChild;if(card)card.dataset.poRefs31=(row.poNumbers||[]).join(',');return doc.body.innerHTML;};
  const po=X.spendPO;X.spendPO=async function(d,...args){await po(d,...args);const value=await load(),host=document.getElementById('sheet');if(host&&value?.docs?.[d.po])host.insertAdjacentHTML('beforeend',html(value.docs[d.po]));};
- const before=render;render=async function(...args){await before(...args);await decorate();};window.CCPurchases31={load,decorate,html};
+ const before=render;render=async function(...args){const materials=['construction','service'].includes(cur.tab)&&sub()==='materials';if(materials)void load();await before(...args);if(materials)void decorate();else await decorate();};window.CCPurchases31={load,decorate,html};
  document.getElementById('refresh')?.addEventListener('click',()=>{feed=null;loadedAt=0;},{capture:true});
 })();

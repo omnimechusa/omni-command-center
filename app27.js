@@ -89,7 +89,7 @@
  document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-lead-deferred33]')&&e.target.open)void loadLeadDeferred33(e.target);},true);
  X.leadDeferredRetry33=(_,button)=>loadLeadDeferred33(button.closest('[data-lead-deferred33]'));
 
- const originalLead=L.lead;L.lead=async()=>{const feed=await originalLead();const [directory,links]=await Promise.all([data('leadJobStatus27',()=>spJSON(board('leadtime/job-status27.json')),5).catch(()=>({})),data('leadPoLinks27',()=>spJSON(board('leadtime/po-links27.json')),5).catch(()=>({}))]);return {...feed,docs:Object.fromEntries(Object.entries(feed.docs||{}).map(([id,r])=>[id,{...r,jobStatus:(directory.jobs?.[String(r.jobId)]||directory.jobs?.[String(r.job||'').match(/\b(?:SA[- ]?)?\d{5,8}\b/i)?.[0]])?.status||r.jobStatus,poUrl:links.docs?.[String(r.po)]?.url||r.poUrl}]))};};
+ const originalLead=L.lead;L.lead=async()=>{const [feed,directory,links]=await Promise.all([originalLead(),data('leadJobStatus27',()=>spJSON(board('leadtime/job-status27.json')),5).catch(()=>({})),data('leadPoLinks27',()=>spJSON(board('leadtime/po-links27.json')),5).catch(()=>({}))]);return {...feed,docs:Object.fromEntries(Object.entries(feed.docs||{}).map(([id,r])=>[id,{...r,jobStatus:(directory.jobs?.[String(r.jobId)]||directory.jobs?.[String(r.job||'').match(/\b(?:SA[- ]?)?\d{5,8}\b/i)?.[0]])?.status||r.jobStatus,poUrl:links.docs?.[String(r.po)]?.url||r.poUrl}]))};};
  const input27=(label,key,value,type='text')=>'<label>'+label+'<input type="'+type+'" data-lead-filter27="'+key+'" value="'+esc(value||'')+'"></label>';
  async function leadView27(area){
   if(leadSelectionArea27!==area){leadSelection.clear();leadSelectionArea27=area;}
@@ -125,7 +125,7 @@
   const groupHtml=sections.map(([name,items],index)=>{
    const title=esc(name)+' ('+items.length+')';
    const content=()=>'<button class="btn" data-x="leadDraft27" data-vendor="'+esc(state.group==='vendor'?name:'')+'">Draft ETA request per vendor</button>'+table(items);
-   if(index<2)return '<details class="lead-group27" open><summary>'+title+'</summary>'+content()+'</details>';
+   if(index===0)return '<details class="lead-group27" open><summary>'+title+'</summary>'+content()+'</details>';
    const id='group-'+index;
    deferred[id]=content;
    return '<details class="lead-group27" data-lead-deferred33="'+id+'" data-area33="'+area+'"><summary>'+title+'</summary><div data-deferred-body33></div></details>';
