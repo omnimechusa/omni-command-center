@@ -52,3 +52,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R34 J: Omni Mechanical plugin 1.14.0 adds the secure vendor sign-in workflow and December 18 chat changeover rules.
 - 2026-12-18 R34 19: Shared construction To Do reads explicit task completions in the current Weekly Wrap-Up and retains published actions and manual corrections.
 - 2026-12-18 R35 0: Restore Sales destinations, the Permits Portals tab and Finance invoice details. Restore the Bonus name and isolate legacy calculators from Round 34 layout styles.
+- 2026-12-18 R35 1: Shared card contrast, button affordances, whole-card states and job number styling. Review design stays frozen.
