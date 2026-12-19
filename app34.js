@@ -208,3 +208,90 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     return doc.body.innerHTML;
   };
 })();
+
+/* Keep the original Sales controls and organize their homes into two columns. */
+(() => {
+  const original=CCSales31.old;
+  const section=(title,body)=>'<section class="section31"><h2>'+title+'</h2>'+body+'</section>';
+  const deferred=(title,key)=>'<details class="section31" data-sales-detail34="'+key+'"><summary>'+title+'</summary><div role="status">Loading…</div></details>';
+  const layout=(a,b)=>'<div class="two31 sales-columns34"><div>'+a+'</div><div>'+b+'</div></div>';
+  const strip=html=>CCService31.noLeads(html);
+  const empty=message=>'<p>'+esc(message)+'</p>';
+  function simple(rows,category){
+    return rows.map(row=>{
+      const name=row.job||row.jobName||row.customerPropertyName||row.name||row.quoteNumber||row.no||category;
+      const number=row.jobNumber||row.job_no||row.quoteNumber||row.quote_no||row.no;
+      const detail=row.description||row.issueDescription||row.summary;
+      return '<article class="card"><h3>'+(number?'<span class="job-number34">'+esc('#'+number)+'</span> ':'')+
+        esc(name)+'</h3>'+fact18('Status',row.status||row.internalApprovalStatus)+
+        fact18('Sent',row.sent_date||row.sentDate)+
+        (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open source')+'</article>';
+    }).join('')||empty('No matching records in the current source.');
+  }
+
+  const views={
+    due:original.sales_due,
+    mightbid:original.sales_mightbid,
+    submitted:original.sales_submitted,
+    hold:original.sales_hold,
+    jobs:original.service_jobs,
+    agreements:original.service_agreements,
+    approvals:original.service_quotes
+  };
+  document.addEventListener('toggle',event=>{
+    const details=event.target, key=details.dataset?.salesDetail34, load=views[key];
+    if(!details.open||!load||details.dataset.loading34)return;
+    details.dataset.loading34='true';
+    const epoch=CCProfiles.epoch;
+    const host=details.querySelector('div[role="status"]');
+    Promise.resolve().then(load).then(html=>{
+      if(epoch===CCProfiles.epoch&&details.isConnected){
+        host.innerHTML=strip(html);
+        CCPresentation31.polish(host);
+        if(!CCSales31.canEdit())for(const control of host.querySelectorAll('button[data-x]')) {
+          if(!['go','salesDetail24','fucopy'].includes(control.dataset.x))control.disabled=true;
+        }
+        for(const name of key==='jobs'||key==='agreements'||key==='approvals'?['service_'+({approvals:'quotes'}[key]||key)]:['sales_'+key])W[name]?.();
+      }
+    }).catch(error=>{
+      if (epoch===CCProfiles.epoch&&details.isConnected) {
+        host.innerHTML=err(error);
+        details.dataset.loading34='';
+      }
+    });
+  },true);
+
+  V.sales_construction=async()=>{
+    const followups=strip(await V.sales_followups());
+    return leadDrawer18('construction',layout(section('Follow-ups',followups)+deferred('Active bids','due')+deferred('Might bid','mightbid'),
+      deferred('Submitted','submitted')+deferred('On hold','hold')));
+  };
+  V.sales_service=async()=>{
+    const [quoteFeed,agreementFeed,followupFeed]=await Promise.all([
+      boardRead18('maint/quotes.json'),boardRead18('maint/agreements.json'),L.followups()
+    ]);
+    const quotes=CCMaint.docs(quoteFeed);
+    const agreements=CCMaint.docs(agreementFeed);
+    const pending=CCSalesPolicy31.rows(followupFeed).filter(row=>/^(?:service|maintenance|agreement)$/i.test(row.kind||''));
+    const agreementRows=pending.filter(row=>row.agreementId||row.serviceAgreementId||
+      /agreement/i.test([row.kind,row.job,row.summary].filter(Boolean).join(' ')));
+    const sent=row=>Boolean(row.sent_date||row.sentDate)||/sent|submitted/i.test(row.status||'');
+    const won=row=>/sold|won|approved|accepted|complete/i.test(row.status||'');
+    const lost=row=>/lost|cancel|declin|reject|expired/i.test(row.status||'');
+    const follow=rows=>rows.filter(row=>sent(row)&&!won(row)&&!lost(row));
+    const quoteFollow=follow(quotes).map(q=>({...q,sentDate:quoteDate18(q)}));
+    const agreementFollow=follow(agreementRows);
+    const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
+    const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
+      '<h3>Sent agreements</h3>'+(fromPending(agreementFollow)||empty('No agreement follow-up is identified by the available sent records.')))+
+      section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
+      section('Active bidding agreements',simple(agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service agreement'))+
+      deferred('Quotes awaiting approval and quote reference','approvals');
+    const right=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+
+      section('Submitted agreements',simple(agreementRows.filter(sent),'Service agreement'))+
+      deferred('Sold jobs and existing job records','jobs')+
+      section('Sold agreements',simple(agreements,'Service agreement'))+deferred('Agreement scheduling and visit history','agreements')+
+      section('Lost',simple([...quotes,...agreementRows].filter(lost),'Service proposal'));
+    return leadDrawer18('service',layout(left,right));
+  };
+})();
