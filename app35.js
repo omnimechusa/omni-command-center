@@ -40,7 +40,7 @@
     }
   }
 
-  const technical='.cc-route-asof,.source-age27,.source31,.report1204,.report-asof1204,.band24-source-errors';
+  const technical='.cc-route-asof,.source-age24,.source-age27,.source31,.report1204,.report-asof1204,.band24-source-errors,[data-source24]';
   function boardNotes(root){
     const notes=[...root.querySelectorAll(technical)].filter(node=>
       !node.closest('.board-notes35')&&!node.matches('.band24-source-errors')&&
@@ -60,7 +60,7 @@
     const items=footer.querySelector('ul'),existing=new Set([...items.children].map(n=>n.textContent.trim()));
     for(const node of new Set(notes)){
       const text=node.textContent.trim();
-      if(existing.has(text)){node.hidden=true;continue;}
+      if(existing.has(text)){node.hidden=true;node.style.display='none';continue;}
       existing.add(text);
       const item=document.createElement('li');
       item.append(node);
@@ -87,8 +87,7 @@
     if(frozen()||legacyTool())return;
     numberLabels(root);
     plainBullets(root);
-    const content=view.querySelector(':scope > .drawer-shell18 > .drawer-main18')||view;
-    boardNotes(content);
+    boardNotes(view);
   }
 
   const paint=paintNav;
@@ -100,6 +99,14 @@
     markRoute();
     polish();
   };
+  let pendingPolish=false;
+  new MutationObserver(records=>{
+    if(pendingPolish||frozen()||legacyTool())return;
+    if(!records.some(record=>[...record.addedNodes].some(node=>
+      node.nodeType===Node.ELEMENT_NODE&&(node.matches?.('.source-age24,[data-source24]')||node.querySelector?.('.source-age24,[data-source24]')))))return;
+    pendingPolish=true;
+    setTimeout(()=>{pendingPolish=false;polish();},0);
+  }).observe(view,{childList:true,subtree:true});
   window.CCBoard35={frozen,legacyTool,polish};
 })();
 
@@ -460,6 +467,10 @@
     const [html,row]=await Promise.all([previousCash(),balance()]);
     if(!CCProfiles.owner())return html;
     const doc=new DOMParser().parseFromString(html,'text/html');
+    // Historical AP cash and the QBO ledger total are not bank-feed balances.
+    for(const item of doc.querySelectorAll('.kpis > *')){
+      if(/^(?:WaFd total|QuickBooks book cash)\b/i.test(item.querySelector('.l')?.textContent.trim()||''))item.remove();
+    }
     for(const card of doc.querySelectorAll('article.card')){
       if(/^Checking account\s*·\s*bank balance$/i.test(card.querySelector('h3')?.textContent.trim()||''))card.remove();
     }
