@@ -123,7 +123,7 @@ async function initAuth() {
   if (!clientId()) return false;
   pca = new window.msal.PublicClientApplication({
     auth: {clientId: clientId(), authority: 'https://login.microsoftonline.com/' + C.tenant, redirectUri: authRedirectUri()},
-    cache: {cacheLocation: 'sessionStorage', temporaryCacheLocation:'sessionStorage', cacheMigrationEnabled:false}
+    cache: {cacheLocation: 'localStorage', temporaryCacheLocation:'sessionStorage', cacheMigrationEnabled:false}
   });
   await pca.initialize();
   // A failed return must not silently reuse an old account and redirect again.
@@ -413,9 +413,10 @@ function scheduleRouteRefresh12(key, reads) {
   // A failed source waits for an explicit Retry/refresh instead of a silent loop.
   if(view.querySelector('.actionable-error24')||[...reads].some(name=>mem[name]?.v?.__sourceFailure||sourceBackoff27.has(CCProfiles.cacheKey+'|'+name)))return;
   const ages=[...reads].map(name=>mem[name]?.maxAgeMin).filter(Number.isFinite);
-  const delay=Math.max(30000,Math.min(ages.length?Math.min(...ages)*60000:120000,30*60000));
+  const delay=Math.max(5*60000,Math.min(ages.length?Math.min(...ages)*60000:5*60000,30*60000));
   routeRefreshTimer12=setTimeout(()=>{
-    if(document.hidden||cur.tab+'_'+sub()!==key){scheduleRouteRefresh12(key,reads);return;}
+    if(cur.tab+'_'+sub()!==key)return;
+    if(document.hidden||liveBusy()){scheduleRouteRefresh12(key,reads);return;}
     for(const name of reads)if(!String(name).startsWith('Graph:')&&mem[name])mem[name].forceRefresh27=true;
     void render();
   },delay);
@@ -424,11 +425,20 @@ async function render() {
   if(!DEMO&&!account)return signInScreen();
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
   document.body.classList.remove('account-blocked23');
-  if(Object.values(mem).some(m=>m.forceRefresh27))CCRouteCache33.invalidate();
   const my = ++seq; refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
-  if (!same) { rememberDOM33(); lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
+  const cached = routeDOM33.get(key);
+  const showCached = !same && cached && cached.epoch === CCProfiles.epoch &&
+    cached.person === CCProfiles.cacheKey && cached.generation === routeGeneration33;
+  if (showCached) {
+    rememberDOM33();
+    view.replaceChildren(cached.fragment);
+    routeDOM33.delete(key);
+    lastPaintedHtml = cached.html;
+    view.inert = true;
+    view.setAttribute('aria-busy', 'true');
+  } else if (!same) { rememberDOM33(); lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
   lastKey = key;
   $('#refresh').classList.add('spin');
   const reads = new Set(); activeReads1204 = reads;
@@ -437,10 +447,13 @@ async function render() {
     if (!fn) throw new Error('This tab is not built yet: ' + key);
     const html = await fn();
     if (my !== seq) return;
-    const wire = W[key] || W[cur.tab],cached=routeDOM33.get(key);
-    const reuse=!same&&cached&&cached.html===html&&cached.epoch===CCProfiles.epoch&&cached.person===CCProfiles.cacheKey&&cached.generation===routeGeneration33;
-    if(reuse){view.replaceChildren(cached.fragment);routeDOM33.delete(key);lastPaintedHtml=html;}
-    else if(!same||html!==lastPaintedHtml){view.innerHTML=html;lastPaintedHtml=html;wire?.();}
+    const wire = W[key] || W[cur.tab];
+    const reuse = showCached && cached.html === html;
+    if (!reuse && (!same || html !== lastPaintedHtml)) {
+      view.innerHTML = html;
+      lastPaintedHtml = html;
+      wire?.();
+    }
     paintedEpoch33=CCProfiles.epoch;paintedPerson33=CCProfiles.cacheKey;paintedGeneration33=routeGeneration33;
     if(!reuse){window.CCPresentation.present();CCRound9.present(view,cur.tab,sub());}
     showRouteSource(cur.tab);
@@ -454,7 +467,7 @@ async function render() {
   } }
   finally {
     if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; }
-    if (my === seq) { $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
+    if (my === seq) { view.inert = false; view.removeAttribute('aria-busy'); $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
   }
 }
 const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy from ${esc(d.__stale)}</div>` : '';
@@ -1276,19 +1289,10 @@ async function boot() {
     if (!useLeadLink()) render();
   } catch (e) { authFailure = e; if(e.redirectPending23){paintNav();view.innerHTML='<p role="status">Completing Microsoft permission approval?</p>';}else if (pca && !account) signInScreen(e); else {paintNav();view.innerHTML = err(e);} }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && (account || DEMO)) { const last = store.get('lastShow', 0); if (Date.now() - last > 2 * 6e4 && !liveBusy()) { Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); render(); } store.set('lastShow', Date.now()); } });
-/* LIVE REFRESH (ORG-044, Tom 12/2 "the command center, today isn't live updating which it should be"): before this the app only reloaded
-   when it came back to the front after 5+ minutes, so a screen left open never changed. Now every 2 minutes while it's on screen it drops
-   the quick-changing data (mail, calendar, bids, chats, queue, drafts) and redraws in place. It waits while you're typing, a tool is open,
-   or a sheet is up, and skips the Tools tab (redrawing would reload the tool). Heavy reads (QuickBooks emails, job board, wrap-up) keep their own timers. */
-const LIVE_KEEP = /^(me|lists|jobboard|qbolive|wrap|plan|ref|pl|score|scoreStatus|apReport|sigma|tool\.|qfeed|incidents|db\.cc\.rlearn|db\.cc\.replymeta)/;
 function liveBusy() { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
   if (!$('#sheet').hidden) return true; const tb = document.getElementById('toolbox'); if (tb && !tb.hidden) return true;
   if ([...document.querySelectorAll('textarea[data-wt],textarea[data-bt],#ptext,#aqtext,#newTask,input[data-rqf]')].some(x => x.value && x.value.trim())) return true;
   return document.querySelector('.febox:not([hidden])') != null || cur.tab === 'tools'; }
-function liveTick() { if (document.hidden || !(account || DEMO) || liveBusy()) return;
-  Object.keys(mem).forEach(k => { if (!LIVE_KEEP.test(k)) delete mem[k]; }); store.set('lastShow', Date.now()); render(); }
-setInterval(liveTick, 2 * 6e4);
 let queuePollBusy = false;
 setInterval(async () => {
   if (queuePollBusy || document.hidden || !(account || DEMO) || cur.tab !== 'command' || sub() !== 'queue' || liveBusy()) return;

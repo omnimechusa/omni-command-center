@@ -4,7 +4,13 @@
  const old={...V};function configure(){TABS.construction=TABS.construction.filter(([k])=>!['materials','closeout','warranty','leadtime','spend'].includes(k));const at=TABS.construction.findIndex(([k])=>k==='todo');TABS.construction.splice(at<0?2:at+1,0,['materials','Materials'],['closeout','Closeout'],['warranty','Warranty']);}
  const teamConfigure=window.CCTeamConfigure24;window.CCTeamConfigure24=function(...a){const result=teamConfigure?.(...a);configure();return result;};
  const previousSubs=subsOf;subsOf=function(tab){return tab==='construction'?TABS.construction.filter(([k])=>CCProfiles.allowedTab(tab,k)):previousSubs(tab);};const nav=paintNav;paintNav=function(){configure();return nav();};const home=home18;home18=function(tab,key){if(tab==='construction'&&['leadtime','spend'].includes(key))return [tab,'materials'];if(tab==='construction'&&['materials','closeout','warranty'].includes(key))return [tab,key];return home(tab,key);};CCHomes18.resolve=home18;
- V.construction_materials=async()=>CCService31.section('construction-incoming','What is coming',CCService31.noLeads(await old.construction_leadtime()))+(CCProfiles.owner()?CCService31.section('construction-spend','What we are spending',CCService31.noLeads(await old.construction_spend())):'');
+ V.construction_materials=async()=>{
+  const [incoming,spending]=await Promise.all([
+   old.construction_leadtime(),CCProfiles.owner()?old.construction_spend():null
+  ]);
+  return CCService31.section('construction-incoming','What is coming',CCService31.noLeads(incoming))+
+   (spending===null?'':CCService31.section('construction-spend','What we are spending',CCService31.noLeads(spending)));
+ };
  W.construction_materials=()=>W.construction_leadtime?.();
  V.construction_warranty=async()=>{
   const [feed,board,links]=await Promise.all([boardRead18('maint/warranty31.json'),L.jobBoard().catch(()=>null),dbLoad('maint','callback-links27',0)]),rows=CCBoard31.rows(feed).map(r=>({...r,...links.docs?.[r.id]})).filter(r=>CCService31.column(r)==='project'),closed=r=>/cancel|complete|closed/i.test(r.status||''),statuses=[...new Set(rows.map(r=>r.status).filter(Boolean))],state=store.get('constructionWarranty31',{}),visible=rows.filter(r=>(!state.status||r.status===state.status)&&(!state.job||r.number===state.job));

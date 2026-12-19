@@ -16,13 +16,15 @@ for(const person of ['lucas','josh','jack','tim']){
  for(const area of ['construction','service']){assert.equal(guard.allowedTab(area,'review'),true);checks++;}
  for(const tool of ['hpwh','pipe','plumb','duct','elec','credits','heatwise','codes','rebates','catalog','quotes','qr','proposal','loadcalc']){assert.equal(guard.allowedTab('tools',tool),true);checks++;}
  const allow=['/me/messages','/me/messages/m/createReply','/me/mailFolders','/me/drafts','/me/todo/lists','/me/calendarView',
-  'https://graph.microsoft.com/v1.0/me/messages?$skip=100',b+'field/index.json',b+'field/photos.json',b+'service/jobs-index.json',
+  'https://graph.microsoft.com/v1.0/me/messages?$skip=100',
+  "https://graph.microsoft.com/v1.0/me/mailFolders('inbox')/messages?$skip=100",b+'field/index.json',b+'field/photos.json',b+'service/jobs-index.json',
   b+'cc/tools/pipe/view.js',b+'cc/code/addons/tools.txt',base+'shared21/rules.js','shared21/rules.js',
   'Marketing/Social Media/BuildOps Photos/123/photo.jpg',b+'finance/scorecard/summary.csv',b+'finance/paymix.json',b+'finance/paymix-pc.json',
   b+person+'/settings.json',b+'operations/wrapup-team.html'];
  for(const path of allow){assert.doesNotThrow(()=>guard.assertRead(path),person+': '+path);checks++;}
  for(const path of [b+'bonus/items.json',b+'jobboard/exception-requests.json',b+'jobboard/exclusions.json',b+'jobboard/scores.json',b+'jobboard/team-score.json',b+person+'/bonus/private.json',
-  'Accounting/Tom/JobBoard/publish/current/file-copy.pdf','/users/tcm@omnimechusa.com/messages',b+'cc/inbox.json',b+'cc/replyq.json',b+'cc/chats.json',base+'assistant/todo-snapshot.json',
+  'Accounting/Tom/JobBoard/publish/current/file-copy.pdf','/users/tcm@omnimechusa.com/messages',
+  "https://graph.microsoft.com/v1.0/users/tcm@omnimechusa.com/mailFolders('inbox')/messages?$skip=100",b+'cc/inbox.json',b+'cc/replyq.json',b+'cc/chats.json',base+'assistant/todo-snapshot.json',
   b+'finance/ar-latest.json',b+'finance/pl_class.json',b+'finance/scorecard/private.xlsx',b+'finance/cash.json',base+'wrapup/wrapup.html',
   ...['lucas','josh','jack','tim'].filter(id=>id!==person).map(id=>b+id+'/settings.json')]){assert.throws(()=>guard.assertRead(path),/permit/,person+': '+path);checks++;}
  for(const area of ['construction','service']){
