@@ -224,7 +224,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const detail=row.description||row.issueDescription||row.summary;
       return '<article class="card"><h3>'+(number?'<span class="job-number34">'+esc('#'+number)+'</span> ':'')+
         esc(name)+'</h3>'+fact18('Status',row.status||row.internalApprovalStatus)+
-        fact18('Sent',row.sent_date||row.sentDate)+
+        fact18('Sent',row.sent_date||row.sentDate)+fact18('Source',row.source)+
         (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open source')+'</article>';
     }).join('')||empty('No matching records in the current source.');
   }
@@ -267,11 +267,14 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       deferred('Submitted','submitted')+deferred('On hold','hold')));
   };
   V.sales_service=async()=>{
-    const [quoteFeed,agreementFeed,followupFeed]=await Promise.all([
-      boardRead18('maint/quotes.json'),boardRead18('maint/agreements.json'),L.followups()
+    const [quoteFeed,agreementFeed,followupFeed,pipelineFeed]=await Promise.all([
+      boardRead18('maint/quotes.json'),boardRead18('maint/agreements.json'),L.followups(),
+      boardRead18('maint/agreement-pipeline34.json').catch(()=>null)
     ]);
     const quotes=CCMaint.docs(quoteFeed);
     const agreements=CCMaint.docs(agreementFeed);
+    const pipeline=CCMaint.docs(pipelineFeed||{});
+    const staged=key=>pipeline.filter(row=>row.pipeline===key);
     const pending=CCSalesPolicy31.rows(followupFeed).filter(row=>/^(?:service|maintenance|agreement)$/i.test(row.kind||''));
     const agreementRows=pending.filter(row=>row.agreementId||row.serviceAgreementId||
       /agreement/i.test([row.kind,row.job,row.summary].filter(Boolean).join(' ')));
@@ -280,18 +283,18 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const lost=row=>/lost|cancel|declin|reject|expired/i.test(row.status||'');
     const follow=rows=>rows.filter(row=>sent(row)&&!won(row)&&!lost(row));
     const quoteFollow=follow(quotes).map(q=>({...q,sentDate:quoteDate18(q)}));
-    const agreementFollow=follow(agreementRows);
+    const agreementFollow=[...follow(agreementRows),...staged('submitted')];
     const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
     const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
-      '<h3>Sent agreements</h3>'+(fromPending(agreementFollow)||empty('No agreement follow-up is identified by the available sent records.')))+
+      '<h3>Sent agreements</h3>'+(fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
       section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
-      section('Active bidding agreements',simple(agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service agreement'))+
+      section('Active bidding agreements',simple([...agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),...staged('bidding')],'Service agreement'))+
       deferred('Quotes awaiting approval and quote reference','approvals');
     const right=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+
-      section('Submitted agreements',simple(agreementRows.filter(sent),'Service agreement'))+
+      section('Submitted agreements',simple([...agreementRows.filter(sent),...staged('submitted')],'Service agreement'))+
       deferred('Sold jobs and existing job records','jobs')+
-      section('Sold agreements',simple(agreements,'Service agreement'))+deferred('Agreement scheduling and visit history','agreements')+
-      section('Lost',simple([...quotes,...agreementRows].filter(lost),'Service proposal'));
+      section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement'))+deferred('Agreement scheduling and visit history','agreements')+
+      section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal'));
     return leadDrawer18('service',layout(left,right));
   };
 })();
