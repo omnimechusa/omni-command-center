@@ -222,6 +222,11 @@
       return [...root.querySelectorAll('.hr-tool-table37 tbody tr')]
         .map(node=>({node,label:text(node.cells[0])})).filter(item=>item.label);
     }
+    if(key==='bonus/commissions'){
+      return [...root.querySelectorAll('details.section31 > summary')]
+        .filter(node=>/^\d{4}-\d{2}$/.test(text(node)))
+        .map(node=>({node,label:text(node)}));
+    }
     if(['command/admin','construction/todo','service/todo'].includes(key)){
       const filters=[...root.querySelectorAll('.todo-chips27 button,[data-owner-jump35],.management-people35 button')];
       if(filters.length)return filters.map(node=>({node,label:text(node),run:()=>node.click()}));
