@@ -1,0 +1,96 @@
+﻿/* Round 37 shared board components. Review cards and Service Metrics are frozen. */
+body.cc-design:not([data-review-frozen35]) {
+  --r37-green: #183d28;
+  --r37-neon: #a8f35b;
+  --r37-black: #0b1710;
+  --r37-white: #f3f8f1;
+  --r37-amber: #f3b957;
+  --r37-red: #ff6969;
+  --r37-job: #7fd9d3;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #sub {
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  background: var(--r37-green) !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view {
+  width: min(100%, 1800px) !important;
+  max-width: 1800px !important;
+  padding-inline: clamp(14px, 1.5vw, 26px);
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report,.dashboard-box24) {
+  min-width: 0;
+  max-width: none;
+  background: linear-gradient(145deg, #203a28, #112017 75%) !important;
+  color: var(--r37-white);
+  border: 1px solid #5d7761;
+  border-radius: 12px;
+  box-shadow: inset 0 1px #ffffff32, 0 8px 18px #0009;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report,.dashboard-box24):is(.warn,.amber,.due,[data-tone35="amber"]) {
+  background: linear-gradient(145deg, #f3b9572b, #f3b9570b 80%), #112017 !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report,.dashboard-box24):is(.bad,.red,.flag,[data-tone35="red"]) {
+  background: linear-gradient(145deg, #ff69692f, #ff696909 80%), #112017 !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)):not([data-legacy-tool35]) #view :is(.card,.kpi,.previous-report,.dashboard-box24):is(.good,[data-tone35="green"]) {
+  background: linear-gradient(145deg, #31682c, #173718 80%) !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(.card,.kpi,.previous-report) :is(p,.p,.t,h2,h3,small,.s) {
+  overflow-wrap: break-word;
+  white-space: normal;
+  text-overflow: clip;
+  max-height: none;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(.card-grid31,.kpis,.review-grid31) {
+  align-items: stretch !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)) !important;
+  gap: 12px !important;
+}
+body.cc-design:not([data-review-frozen35]) #view :is(.job-number34,.job-number35) { color: var(--r37-job) !important; }
+body.cc-design:not([data-review-frozen35]) #tabs button i { color: var(--r37-neon) !important; }
+body.cc-design:not([data-review-frozen35]) #tabs button.on i { color: var(--r37-black) !important; }
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(.section31,.kpi.cc-card,.metric.cc-card,.tile.cc-card,.stat.cc-card,.dash.cc-card,.dashboard-box24 > summary) {
+  border-top-color: #5d7761 !important;
+  border-left-color: #5d7761 !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(.section31,.cc-hero) {
+  background: #13251a !important;
+  border-bottom-color: #5d7761 !important;
+}
+body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view :is(h2,h3,.dbreak) {
+  border-bottom-color: #5d7761 !important;
+}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 {
+  background: #13251a;
+  border-right: 1px solid #43634b;
+}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35 {
+  padding-block: 7px !important;
+  border-bottom: 1px solid #ffffff1a !important;
+}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35:is(:hover,.current35) {
+  background: #31563c !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 {
+  min-height: 66px;
+  height: auto;
+  padding: 12px 14px;
+  overflow: visible;
+  text-align: left;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 b {
+  display: block;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-height: none !important;
+  -webkit-line-clamp: unset !important;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 899px) {
+  body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #sub { justify-content: flex-start !important; }
+  body.cc-design:not([data-review-frozen35]):not([data-cc-section="service"]:has(#sub button[data-s="metrics"].on)) #view { padding-inline: 12px; }
+}
+

@@ -363,7 +363,8 @@
 (() => {
   const originalMenu=subsOf;
   const sequence={
-    construction:['week','todo','materials','visits','field','checkins','timecards','closeout','warranty','kpis','metrics','review'],
+    command:['today','todo','email','incidents','work','personal','admin'],
+    construction:['week','todo','materials','field','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
     service:['dispatch','todo','materials','reports','maintenance','timecards','callbacks','closing','metrics','review']
   };
   subsOf=function(area){
