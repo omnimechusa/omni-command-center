@@ -444,10 +444,16 @@
  const salesPage=V.sales_construction;
  V.sales_construction=async()=>{
   const html=await salesPage();
-  if(!CCProfiles.owner())return html;
+  const selected=store.get('salesPage31','followups');
+  const pipeline=selected==='followups'?'<div class="two31 sales-columns34 sales-pipeline37">'+
+    '<div><details class="section31" data-sales-detail34="due"><summary>Active bids</summary><div role="status">Open to load active bids.</div></details>'+
+    '<details class="section31" data-sales-detail34="submitted"><summary>Submitted</summary><div role="status">Open to load submitted bids.</div></details></div>'+
+    '<div><details class="section31" data-sales-detail34="mightbid"><summary>Might bid</summary><div role="status">Open to load possible bids.</div></details>'+
+    '<details class="section31" data-sales-detail34="hold"><summary>On hold</summary><div role="status">Open to load held bids.</div></details></div></div>':'';
+  if(!CCProfiles.owner())return html+pipeline;
   const records=docsOf(await boardRead18('parking/bid-reference35.json').catch(()=>({docs:{}})));
-  if(!records.length)return html;
-  return html+'<details class="section31"><summary>Filed bid references</summary>'+
+  if(!records.length)return html+pipeline;
+  return html+pipeline+'<details class="section31"><summary>Filed bid references</summary>'+
     records.map(row=>'<article class="card"><h3>'+esc(String(row.title||row.name||'Bid').replace(/^title\s*·\s*/i,''))+'</h3>'+
       (row.text?'<p>'+esc(row.text)+'</p>':'')+source1204(row.sourceLink,'Open record')+'</article>').join('')+'</details>';
  };
