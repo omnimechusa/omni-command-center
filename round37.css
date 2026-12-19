@@ -518,9 +518,22 @@ body.cc-design:not([data-review-frozen35]) #view .todo-summary37 {
   max-width: 100%;
 }
 body.cc-design:not([data-review-frozen35]) #view .todo-summary37 > * {
-  flex: 0 0 auto;
-  min-width: 110px;
-  max-width: 220px;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  grid-column: auto !important;
+}
+body.cc-design:not([data-review-frozen35]) #view .todo-summary37 > .kpi:last-child .v {
+  font-size: 1rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media(max-width:760px) {
+  body.cc-design:not([data-review-frozen35]) #view .todo-summary37 > * {
+    flex: 0 0 135px !important;
+  }
 }
 body.cc-design:not([data-review-frozen35]) #view .card.todo {
   box-sizing: border-box;
