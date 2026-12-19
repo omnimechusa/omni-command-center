@@ -36,3 +36,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 | 2026-12-11 work order | Live shared Dispatch/Time Cards/department Metrics feeds; file-only dayplan refresh and Feature Watch; no team P&L exposure | Existing Maintenance/QBO plus PC dayplan/feature-watch jobs | Guarded owner/team projections; zero new Claude runs; native app release still pending |
 
 - 2026-12-18 R34 A: Shared board and phone shell consolidate refreshes, show return-route snapshots while sources load, use the MSAL persistent cache, and defer Email drafts and conversation filing lookups until requested.
+- 2026-12-18 R34 B: Shared page design adds higher-contrast controls, status borders, job-number emphasis, section jumps, wider desktop pages and accessible drawers on desktop and phone.

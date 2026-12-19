@@ -1,0 +1,124 @@
+﻿/* Shared controls and page layout. */
+body.cc-design {
+  --r34-action: #d0f0df;
+  --r34-action-text: #13392b;
+  --r34-job-number: #8de7ff;
+  --r34-problem: #ff7787;
+  --r34-due: #ffd166;
+  --r34-coming: #a4e88f;
+  --r34-fine: #498f71;
+}
+body.cc-design :is(.btn, #view button:not(.check, .main-tab21, .photo-close27, .day-event31)) {
+  background: var(--r34-action);
+  color: var(--r34-action-text);
+  border-color: var(--r34-action);
+  font-weight: 650;
+}
+body.cc-design :is(.btn, #view button:not(.check, .main-tab21, .photo-close27, .day-event31)):hover:enabled {
+  background: #a9dfc5;
+  color: #13392b;
+}
+body.cc-design :is(.btn, #view button:not(.check, .main-tab21, .photo-close27, .day-event31)):active {
+  background: #8dd2b0;
+  color: #112b21;
+}
+body.cc-design :is(.btn.pri, #view button.pri, #view button[aria-pressed="true"]) {
+  background: #bcf37a;
+  border-color: #bcf37a;
+  color: #213911;
+}
+body.cc-design :is(button, a, select):focus-visible {
+  outline: 3px solid #8de7ff;
+  outline-offset: 2px;
+}
+body.cc-design #view .acts { flex-wrap: wrap; align-items: center; }
+body.cc-design #view :is([data-x="timecardApprove31"], .drawer-head33 button) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+body.cc-design #view :is(td, th):has([data-x="timecardApprove31"]) { min-width: 96px; }
+body.cc-design #view :is(.card,.dashboard-box24,.section31) {
+  --card-status34: var(--r34-fine);
+  border: 1px solid #54836c;
+  border-inline-start: 4px solid var(--card-status34);
+  border-radius: 12px;
+  background: #153f32;
+  color: #f4fff8;
+}
+body.cc-design #view :is(.bad,.red,.actionable-error24,.fix-card34) { --card-status34: var(--r34-problem); }
+body.cc-design #view :is(.warn,.amber,.due,.soon) { --card-status34: var(--r34-due); }
+body.cc-design #view :is(.upcoming,.coming-up,.light-green) { --card-status34: var(--r34-coming); }
+body.cc-design #view :is(.card,.section31) :is(.s,.p,.muted,.hint) { color: #d6eae0; }
+body.cc-design #view :is(.card,.section31) :is(.kv,.fact,.p) > b:first-child { color: #f5fff9; }
+body.cc-design #view :is(.card,.section31) .t { font-size: 17px; line-height: 1.35; font-weight: 700; }
+body.cc-design #view .job-number34 { color: var(--r34-job-number); font-weight: 750; white-space: nowrap; }
+body.cc-design #view [data-fix34] { background: #ff7787; color: #3e0a13; border-color: #ff7787; }
+body.cc-design #view [data-fix34]:hover:enabled { background: #ff9eab; color: #3e0a13; }
+body.cc-design #sub {
+  justify-content: flex-start;
+  gap: 6px;
+  background: #122f26;
+  padding-inline: 12px;
+}
+body.cc-design #sub button {
+  background: transparent;
+  color: #e4f8eb;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.cc-design #sub button.on {
+  color: #c6f887;
+  background: #1a4030;
+  border-bottom-color: #c6f887;
+  box-shadow: none;
+}
+body.cc-design #sub button:hover { background: #285340; }
+body.cc-design #sub .jump-menu34 {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  width: min(145px,35vw);
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 1px solid #8cd1ae;
+  border-radius: 6px;
+  flex: 0 0 auto;
+}
+body.cc-design #view [data-jump34] { scroll-margin-top: 130px; }
+body.cc-design #view [data-drawer18^="attention31-"] > .drawer-panel18 {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 76;
+  width: min(340px,90vw);
+  max-height: none;
+  height: 100dvh;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: #173e31;
+  padding: 12px;
+}
+body.cc-design #view [data-drawer18^="attention31-"] > .drawer-edge18 {
+  position: fixed;
+  inset: 0 0 auto auto;
+  z-index: 65;
+  width: auto;
+  min-height: 34px;
+  writing-mode: horizontal-tb;
+  padding: 6px 12px;
+  border-radius: 0 0 0 8px;
+}
+body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 {
+  grid-template-columns: minmax(0,1fr);
+}
+body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 > .drawer-edge18 { visibility: hidden; }
+@media (min-width: 900px) {
+  body.cc-design.cc-phone #view {
+    max-width: none;
+    margin: 0;
+    padding-inline: 14px;
+  }
+  body.cc-design #view [data-drawer18^="attention31-"].drawer-open18 { padding-right: 340px; }
+}
