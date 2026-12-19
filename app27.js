@@ -82,7 +82,7 @@
   const source=leadDeferred33.get(details.dataset.area33),host=details.querySelector('[data-deferred-body33]');
   if(!source||!host||details.dataset.loaded33==='true'||details.dataset.loading33==='true')return;
   const epoch=CCProfiles.epoch;details.dataset.loading33='true';host.innerHTML='<p role="status">Loading saved reference...</p>';
-  try{const html=await source[details.dataset.leadDeferred33]();CCProfiles.stable(epoch);if(!details.isConnected)return;host.innerHTML=html;details.dataset.loaded33='true';CCPresentation.present(host);CCRound9.present(host,cur.tab,sub());CCPresentation31.polish(host);readableTables(host);W[(source.area)+'_leadtime']?.();}
+  try{const html=await source[details.dataset.leadDeferred33]();CCProfiles.stable(epoch);if(!details.isConnected)return;host.innerHTML=html;details.dataset.loaded33='true';CCPresentation.present(host);CCRound9.present(host,cur.tab,sub());CCPresentation31.polish(host);readableTables(host);W[(source.area)+'_leadtime']?.();void CCPurchases31.decorate();}
   catch(e){if(details.isConnected&&epoch===CCProfiles.epoch)host.innerHTML='<p>The reference could not load. '+esc(e.message||'Retry the source.')+'</p><button class="btn" data-x="leadDeferredRetry33">Retry reference</button>';}
   finally{delete details.dataset.loading33;}
  }
@@ -111,7 +111,7 @@
   function purchaseDescription34(row) {
    const type=row.poType||row.po_type||row.purchaseOrderType;
    const description=row.poDescriptionFull||row.poDescription||row.item;
-   return (row.po?'<small class="po-type34">PO type: '+esc(type||'Not recorded')+'</small>':'')+
+   return (row.po?'<div data-lead-po-type34>'+(type?'<small class="po-type34">PO type: '+esc(type)+'</small>':'')+'</div>':'')+
     (description?'<details><summary>'+esc(String(description).slice(0,95))+'</summary>'+esc(description)+'</details>':'');
   }
   const row=r=>'<tr data-lead-row27="'+esc(r.id)+'" class="'+(core.leadQuiet(r,todayYMD())?'lead-quiet27':'')+'"><td><label><input type="checkbox" data-lead-select27="'+esc(r.id)+'"'+(leadSelection.has(r.id)?' checked':'')+'> '+esc(r.po||'Not ordered')+'</label>'+(r.poUrl||r.poRefs?.find?.(p=>p.url)?.url?source1204(r.poUrl||r.poRefs.find(p=>p.url).url,'Open PO'):'<a class="btn" href="https://live.buildops.com/purchaseOrder/list" target="_blank" rel="noopener">Find PO '+esc(r.po||'')+' in BuildOps</a>')+'</td><td>'+purchaseJob34(r)+'</td><td>'+esc(r.vendor)+'</td><td>'+purchaseDescription34(r)+'</td><td class="short27">'+esc(String(r.orderedAt||'').slice(0,10)||'Unavailable')+'</td><td class="short27">'+esc(core.age(r,todayYMD())??'Unavailable')+'</td><td class="short27">'+esc(r.eta||'Ask for ETA')+'</td><td>'+esc(String(r.etaAskedAt||'').slice(0,10))+' '+esc(r.etaAskedBy||'')+'</td><td>'+esc(r.status)+'</td><td>'+r.notes.map(n=>'<p>'+esc(typeof n==='string'?n:n.text)+' <small>'+esc(n.who||'')+' '+esc(String(n.at||'').slice(0,10))+'</small></p>').join('')+actionButtons(r)+(leadResults.has(r.id)?'<p role="status">'+esc(leadResults.get(r.id))+'</p>':'')+'</td></tr>';
