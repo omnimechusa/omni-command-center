@@ -170,6 +170,10 @@
         seen.add(person);return {node,label:person};
       }).filter(Boolean);
     }
+    if(key==='hr/tools'){
+      return [...root.querySelectorAll('.hr-tool-table37 tbody tr')]
+        .map(node=>({node,label:text(node.cells[0])})).filter(item=>item.label);
+    }
     if(['command/admin','construction/todo','service/todo'].includes(key)){
       const filters=[...root.querySelectorAll('.todo-chips27 button,[data-owner-jump35],.management-people35 button')];
       if(filters.length)return filters.map(node=>({node,label:text(node),run:()=>node.click()}));
@@ -645,5 +649,41 @@
   V.marketing_content=async()=>{
     const [html,health]=await Promise.all([content(),boardRead18('content/meta-status35.json').catch(()=>null)]);
     return (health?.state==='failed'?'<article class="card" data-tone35="red"><h3>Facebook and Instagram</h3><p>'+esc(health.reason)+'</p></article>':'')+html;
+  };
+})();
+
+/* Keep the Tool Accounts record and its existing actions, presented as one table. */
+(() => {
+  const previous=V.hr_tools;
+  V.hr_tools=async()=>{
+    const doc=new DOMParser().parseFromString(await previous(),'text/html');
+    const heading=[...doc.body.querySelectorAll('h2')].find(node=>/^Accounts/.test(node.textContent.trim()));
+    if(!heading)return doc.body.innerHTML;
+    const cards=[];
+    for(let node=heading.nextElementSibling;node?.matches('.card');node=node.nextElementSibling)cards.push(node);
+    if(!cards.length)return doc.body.innerHTML;
+    const wrap=doc.createElement('div');wrap.className='hr-tool-table37';
+    const table=doc.createElement('table');
+    table.innerHTML='<thead><tr><th>Employee</th><th>Owed</th><th>Available / deduction</th><th>Use of cap</th><th>Details and actions</th></tr></thead><tbody></tbody>';
+    const tbody=table.tBodies[0];
+    for(const card of cards){
+      const tr=doc.createElement('tr');
+      if(card.matches('.bad,.flag'))tr.dataset.tone35='red';
+      for(const value of [card.querySelector('.row .t')?.textContent||'',card.querySelector('.row .amt')?.textContent||'',card.querySelector('.s')?.textContent||'']){
+        const td=doc.createElement('td');td.textContent=value.trim();tr.append(td);
+      }
+      const usage=doc.createElement('td');usage.innerHTML=card.querySelector('.bar')?.outerHTML||'';tr.append(usage);
+      const cell=doc.createElement('td'),details=doc.createElement('details'),summary=doc.createElement('summary');
+      summary.textContent='View / actions';details.append(summary,card);cell.append(details);tr.append(cell);tbody.append(tr);
+    }
+    wrap.append(table);heading.after(wrap);
+    const source=[...doc.body.querySelectorAll('.muted')].find(node=>/^From Tool_Account_Master/i.test(node.textContent.trim()));
+    if(source){
+      const notes=doc.createElement('details');notes.className='board-notes35';
+      notes.innerHTML='<summary>Board notes</summary>';
+      notes.append(source);
+      doc.body.append(notes);
+    }
+    return '<div class="tool-accounts37">'+doc.body.innerHTML+'</div>';
   };
 })();
