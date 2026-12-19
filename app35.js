@@ -106,6 +106,7 @@
 /* A persistent section menu and ordinary in-flow side panels. */
 (() => {
   const nav=document.getElementById('sub');
+  const rail=document.createElement('aside');rail.id='jump-rail35';rail.setAttribute('aria-label','Jump to');document.body.append(rail);
   const header=document.getElementById('top');
   const isDesktop=()=>matchMedia('(min-width: 900px)').matches;
   let opened;
@@ -116,7 +117,7 @@
   function setOpen(value){
     opened=value;
     document.body.toggleAttribute('data-secondary-open35',opened&&!CCBoard35.frozen());
-    nav.querySelector('.secondary-handle35')?.setAttribute('aria-expanded',String(opened));
+    rail.querySelector('.secondary-handle35')?.setAttribute('aria-expanded',String(opened));
   }
   function scrollToNode(node){
     if(!node?.isConnected)return;
@@ -167,8 +168,7 @@
     const items=targets().filter(item=>item.label);
     if(!items.length)return;
     const list=document.createElement('div');list.className='jump-list35';
-    const caps=()=>{const head=document.createElement('div');head.className='jump-ends35';head.append(button('Top',top),button('Bottom',bottom));return head;};
-    list.append(caps());
+    list.append(button('Top',top));
     const days=new Map();
     for(const {node,label,note,day,run} of items){
       const entry=button(label,run||(()=>scrollToNode(node)),note);
@@ -183,32 +183,30 @@
         }
         days.get(day).append(entry);
       }else list.append(entry);
+      entry.dataset.jumpItem35='';entry._jumpTarget35=node;
     }
-    list.append(caps());container.append(list);
+    list.append(button('Bottom',bottom));container.append(list);
+    const entries=[...list.querySelectorAll('[data-jump-item35]')];
+    const highlight=()=>{let current=entries[0];for(const entry of entries){if(entry._jumpTarget35?.getBoundingClientRect().top<=window.innerHeight*.38)current=entry;}for(const entry of entries)entry.classList.toggle('current35',entry===current);};
+    window.removeEventListener('scroll',window._jumpScroll35);window._jumpScroll35=highlight;window.addEventListener('scroll',highlight,{passive:true});highlight();
   }
   function buildNav(){
     if(!nav)return;
-    for(const extra of nav.querySelectorAll('.jump-menu34,.secondary-handle35,.jump-list35'))extra.remove();
-    if(CCBoard35.frozen()){
-      document.body.removeAttribute('data-secondary-open35');
-      return;
-    }
-    let pages=nav.querySelector('.secondary-pages35');
-    if(!pages){
-      pages=document.createElement('div');pages.className='secondary-pages35';pages.id='secondary-pages35';
-      pages.append(...nav.querySelectorAll(':scope > button[data-s]'));
-      nav.append(pages);
-    }
+    rail.replaceChildren();
+    nav.querySelectorAll('.jump-menu34,.secondary-handle35,.jump-list35,.secondary-pages35').forEach(node=>node.remove());
+    if(CCBoard35.frozen()){document.body.removeAttribute('data-secondary-open35');return;}
+    const items=targets().filter(item=>item.label);
+    if(items.length<2){document.body.removeAttribute('data-secondary-open35');return;}
     if(opened===undefined)opened=isDesktop();
-    const handle=button(isDesktop()?'Section menu':(names18[cur.tab]||'Section')+' pages',()=>setOpen(!opened));
+    const handle=button(isDesktop()?'‹':'Jump',()=>setOpen(!opened));
     handle.className='btn secondary-handle35';
-    handle.setAttribute('aria-controls',pages.id);
-    nav.prepend(handle);
-    jumpMenu(nav);
+    handle.setAttribute('aria-controls',rail.id);
+    rail.append(handle);
+    jumpMenu(rail);
     setOpen(opened);
   }
   const paint=paintNav;
-  paintNav=function(...args){const result=paint.apply(this,args);buildNav();return result;};
+  paintNav=function(...args){const result=paint.apply(this,args);const tabs=[...nav.querySelectorAll('button[data-s]')];const first=tabs.filter(b=>Number(BADGE[cur.tab+'_'+b.dataset.s])>0);nav.prepend(...first);return result;};
   const renderPage=render;
   render=async function(...args){await renderPage.apply(this,args);buildNav();};
   if(header)new ResizeObserver(()=>document.body.style.setProperty('--r35-header-height',header.getBoundingClientRect().height+'px')).observe(header);
@@ -322,6 +320,8 @@
       button.dataset.ownerJump35='';
       button.closest('.seg')?.classList.add('management-people35');
     }
+    const heading=doc.querySelector('h1,h2');if(heading)heading.textContent='Management To Do';
+    for(const card of doc.querySelectorAll('.card')){const label=card.textContent.toLowerCase();card.dataset.tone35=/\bblocked\b|\bfailed\b/.test(label)?'red':/\boverdue\b/.test(label)?'amber':'normal';}
     return doc.body.innerHTML;
   };
   const incidents=V.command_incidents;

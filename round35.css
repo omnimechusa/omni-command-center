@@ -287,3 +287,22 @@ body:not([data-review-frozen35]) #view.checkins-view35 .card :is(.p,p) {margin-b
 .commission-person35 > summary > b {min-width:min(12rem,100%);}
 .commission-person35 > summary > span > strong {margin-inline-start:4px;}
 .uniform-sort35 {display:flex;flex-wrap:wrap;gap:6px;}
+
+/* Round 35 C. Top tabs and a separate compact jump list. */
+body.cc-design:not([data-review-frozen35]) #sub{position:sticky!important;inset:auto!important;top:var(--r35-header-height)!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;width:auto!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:7px 12px!important;background:#17271c!important;border-bottom:1px solid #46654a!important;z-index:8!important}
+body.cc-design:not([data-review-frozen35]) #sub button[data-s]{flex:none;white-space:nowrap!important;overflow-wrap:normal!important;border-radius:9px!important;background:#294432!important;border:1px solid #63806a!important;color:#f4faef!important;padding:7px 12px!important;font-size:.86rem!important;box-shadow:inset 0 1px #ffffff20,0 2px 5px #0005!important}
+body.cc-design:not([data-review-frozen35]) #sub button[data-s].on{background:#b9f174!important;color:#142517!important;border-color:#d5ff9c!important;box-shadow:inset 0 -3px #418c22,0 3px 8px #0008!important}
+body.cc-design:not([data-review-frozen35]) #sub button[data-s] .n{margin-left:6px;background:#c94444;color:white;border-radius:999px;padding:1px 5px}
+body.cc-design:not([data-review-frozen35]) #jump-rail35{position:fixed;top:calc(var(--r35-header-height) + 47px);bottom:0;left:var(--cc-sidebar-width,176px);width:200px;z-index:6;background:#15231a;border-right:1px solid #49604b;overflow:hidden}
+body.cc-design:not([data-review-frozen35]):not([data-secondary-open35]) #jump-rail35{width:27px}
+body.cc-design:not([data-review-frozen35]) #jump-rail35:empty{display:none}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .secondary-handle35{display:block;width:100%;border:0;background:#304c37;color:#e7f5df;font-size:.75rem;padding:5px}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-list35{display:block;overflow:auto;height:calc(100% - 30px);padding:7px 5px;border:0}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35{display:block;width:100%;min-height:0;padding:5px 7px!important;background:transparent!important;border:0!important;border-radius:5px!important;color:#d8e7d6!important;text-align:left;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:.78rem!important;box-shadow:none!important}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35.current35{background:#365643!important;color:#edffdd!important}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 .jump-target35 span{display:block;overflow:hidden;text-overflow:ellipsis}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 small{display:block;overflow:hidden;text-overflow:ellipsis;color:#aac8ad;font-size:.68rem}
+body.cc-design:not([data-review-frozen35]) #jump-rail35 details summary{font-size:.76rem;padding:6px;color:#cce4cc;cursor:pointer}
+@media(min-width:900px){body.cc-design:not([data-review-frozen35])[data-secondary-open35] #view{width:min(100%,1230px);margin-left:0;margin-right:0}body.cc-design:not([data-review-frozen35]) #sub{margin-left:0!important}}
+@media(max-width:899px){body.cc-design:not([data-review-frozen35]) #jump-rail35{left:0;top:calc(var(--r35-header-height) + 45px);width:min(82vw,280px);bottom:0;box-shadow:8px 0 24px #0009}body.cc-design:not([data-review-frozen35]):not([data-secondary-open35]) #jump-rail35{width:auto;bottom:auto}body.cc-design:not([data-review-frozen35]):not([data-secondary-open35]) #jump-rail35 .jump-list35{display:none}body.cc-design:not([data-review-frozen35]) #sub{top:var(--r35-header-height)!important}}
+#view[data-cc-section=command] .management-people35 button{padding:4px 8px}#view .card[data-tone35=normal]{background:#213327!important}#view .card[data-tone35=amber]{background:#493c23!important}#view .card[data-tone35=red]{background:#552b31!important}
