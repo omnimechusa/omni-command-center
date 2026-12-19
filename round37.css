@@ -111,6 +111,22 @@ body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24
   -webkit-line-clamp: unset !important;
   overflow-wrap: anywhere;
 }
+body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24 small:not(.source-age24) {
+  display: block;
+  height: auto;
+  max-height: none;
+  margin-top: 5px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.35;
+}
+body.cc-design:not([data-review-frozen35]) #view .needs-board34 .dashboard-row24:hover {
+  background: #31563c;
+}
+body.cc-design:not([data-review-frozen35]) #view [data-waiting-order35] {
+  background: linear-gradient(90deg, #f3b9572b, #112017) !important;
+}
 body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
   flex-wrap: nowrap;
   overflow-x: auto;
