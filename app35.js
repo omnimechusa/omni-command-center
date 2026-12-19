@@ -232,7 +232,7 @@
   };
 
   const inbox=L.inboxFull;
-  const firstQuery='/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,bodyPreview,conversationId,parentFolderId,webLink,hasAttachments';
+  const firstQuery='/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,body,bodyPreview,conversationId,parentFolderId,webLink,hasAttachments';
   let mailbox=null;
   const inEmail=()=>cur.tab==='command'&&sub()==='email';
   function merge(a,b){return [...new Map([...a,...b].filter(m=>m.id).map(m=>[m.id,m])).values()];}
@@ -247,15 +247,15 @@
     return {value:mailbox.value,'@odata.nextLink':mailbox.next};
   };
 
-  function word(subject){
-    if(/\binvoice|remit|payment|receipt\b/i.test(subject))return 'Payment';
-    if(/\bquote|estimate|proposal|bid\b/i.test(subject))return 'Quote';
-    if(/\bpermit|inspection\b/i.test(subject))return 'Permit';
-    if(/\border|purchase|delivery|shipment\b/i.test(subject))return 'Order';
-    if(/\bschedule|appointment|calendar|meeting\b/i.test(subject))return 'Schedule';
-    if(/^re:/i.test(subject))return 'Reply';
-    if(/\breport|summary|update\b/i.test(subject))return 'Update';
-    return 'Email';
+  function description(mail){
+    const content=String(mail.gist||mail.summary||mail.preview||mail.subject||'')
+      .replace(/<[^>]+>/g,' ').replace(/\b(?:re|fw|fwd):\s*/ig,'')
+      .replace(/\s+/g,' ').trim()
+      .replace(/^(?:(?:hi|hey|hello|good morning|good afternoon)\s+(?:tom|team)[,!.]?\s*)+/i,'')
+      .replace(/^please\s+(?:see|find)\s+(?:the\s+)?attached\s+/i,'');
+    const words=content.split(' ').filter(Boolean);
+    const summary=words.slice(0,Math.min(6,Math.max(3,words.length))).join(' ');
+    return summary?summary[0].toUpperCase()+summary.slice(1):'No description supplied';
   }
   const previousEmail=V.command_email;
   V.command_email=async()=>{
@@ -265,8 +265,13 @@
       const mail=RQ.cards[card.dataset.card];
       if(!mail)continue;
       card.dataset.emailJump35=mail.subject||'(No subject)';
-      card.dataset.emailKind35=word(mail.subject||'');
+      card.dataset.emailKind35=description(mail);
       card.dataset.emailId35=mail.gid;
+      const body=card.querySelector('details.fold');
+      if(body)body.open=true;
+    }
+    for(const section of doc.querySelectorAll('details.r24-list')){
+      if(/^Drafts\b/i.test(section.querySelector(':scope > summary')?.textContent.trim()||''))section.open=true;
     }
     for(const note of doc.querySelectorAll('[data-reply-backlog26],.reply-backlog-details26'))note.classList.add('source31');
     return doc.body.innerHTML+(mailbox?.next?'<button class="btn" data-x="moreEmail35">Load older email</button>':'');
