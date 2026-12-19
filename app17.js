@@ -10,7 +10,7 @@ async function mountNative17(id){
     const styles=(await Promise.all(sheets.map(async n=>{try{return await (await fetch(n.href)).text();}catch{return '';}}))).join('\n');
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
-      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=121');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
+      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=122');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
       user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs||!host.isConnected)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
     });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();host.dataset.nativeReady27='1';if(status)status.textContent='';
@@ -20,13 +20,13 @@ toolInline=async key=>mountNative17(key);
 V.sales_act=salesNeeds1204;
 W.sales_act=()=>{};
 
-TABS.service=TABS.service.filter(([k])=>!['field','reports','maintenance'].includes(k)).concat([['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]);
+TABS.service=TABS.service.filter(([k])=>!['field','reports','maintenance'].includes(k)).concat([['reports','Visit Reports'],['maintenance','Maintenance Reports']]);
 TABS.construction=TABS.construction.filter(([k])=>k!=='visits').map(([k,n])=>[k,k==='field'?'Field Reports':k==='checkins'?'Daily Check-Ins':n]).concat([['visits','Job/Visit Reports']]);
 // Spend Watch captures the original tab arrays; extend its dynamic routes too.
 for(const section of ['service','construction']){
   const previous=DYN[section];DYN[section]=()=>{
     const rows=previous?previous():TABS[section];
-    return section==='service'?rows.filter(([k])=>!['field','reports','maintenance'].includes(k)).concat([['reports','Job/Visit Reports'],['maintenance','Maintenance Reports']]):rows.filter(([k])=>k!=='visits').concat([['visits','Job/Visit Reports']]);
+    return section==='service'?rows.filter(([k])=>!['field','reports','maintenance'].includes(k)).concat([['reports','Visit Reports'],['maintenance','Maintenance Reports']]):rows.filter(([k])=>k!=='visits').concat([['visits','Job/Visit Reports']]);
   };
 }
 delete V.service_field;delete W.service_field;
@@ -63,7 +63,8 @@ async function visitReports17(kind){
   window.CC_REPORT_AUDIT17=window.CC_REPORT_AUDIT17||{};window.CC_REPORT_AUDIT17[kind]={unmatched,total:[...groups.values()].reduce((n,g)=>n+g.reports.length,0)};
   const olderBatches=new Map();X.moreVisits17=async(d,b)=>{const remaining=olderBatches.get(d.key)||[],batch=remaining.splice(0,30);b.closest('details').querySelector('[data-previous-list]').insertAdjacentHTML('beforeend',batch.map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));};
   const html=[...groups.values()].map(({job,reports})=>{const [current,...older]=reports;olderBatches.set(job.jobId,older.slice(7));return `<article class="card visit-report35" data-report-jump35="${esc(job.property||job.jobNumber)}" data-report-day35="${esc(String(current.date).slice(0,10))}"><div class="row"><b>#${esc(job.jobNumber)} ${esc(job.property||job.customer||'')}</b><span class="pill">${esc(job.department)}</span></div><div class="s">${esc(job.customer||'')}</div>${cards.get(current)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${older.slice(0,7).map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join('')}</div>${older.length>7?`<button class="btn" data-x="moreVisits17" data-key="${esc(job.jobId)}">+30 more (${older.length-7} remaining)</button>`:''}</details>`:''}</article>`;}).join('');
-  return `<h2>${kind==='maintenance'?'Maintenance Reports':'Job/Visit Reports'}</h2>`+(html||'<div class="empty">No visit reports available.</div>');
+  return `<h2>${kind==='maintenance'?'Maintenance Reports':kind==='service'?'Visit Reports':'Job/Visit Reports'}</h2>`+
+    (html?'<div class="visit-grid37">'+html+'</div>':'<div class="empty">No visit reports available.</div>');
 }
 V.service_reports=()=>visitReports17('service');V.service_maintenance=()=>visitReports17('maintenance');V.construction_visits=()=>visitReports17('construction');
 for(const route of ['service_reports','service_maintenance','construction_visits'])W[route]=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));

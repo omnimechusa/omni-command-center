@@ -107,7 +107,7 @@
   new MutationObserver(records=>{
     if(pendingPolish||frozen()||legacyTool())return;
     if(!records.some(record=>[...record.addedNodes].some(node=>
-      node.nodeType===Node.ELEMENT_NODE&&(node.matches?.('.source-age24,[data-source24]')||node.querySelector?.('.source-age24,[data-source24]')))))return;
+      node.nodeType===Node.ELEMENT_NODE&&(node.matches?.('.source-age24,.source-age27,[data-source24]')||node.querySelector?.('.source-age24,.source-age27,[data-source24]')))))return;
     pendingPolish=true;
     setTimeout(()=>{pendingPolish=false;polish();},0);
   }).observe(view,{childList:true,subtree:true});
@@ -420,7 +420,8 @@
       if(CCProfiles.allowedTab('service',key)&&!old.some(([id])=>id===key))old.push([key,label]);
     }
     if(!order)return old;
-    return [...order.flatMap(id=>old.filter(([key])=>key===id)),...old.filter(([id])=>!order.includes(id)&&id!=='act')];
+    const arranged=[...order.flatMap(id=>old.filter(([key])=>key===id)),...old.filter(([id])=>!order.includes(id)&&id!=='act')];
+    return area==='service'?arranged.map(([key,label])=>[key,key==='reports'?'Visit Reports':label]):arranged;
   };
 
   const dispatchCards={Construction:V.construction_week,Service:V.service_dispatch};
