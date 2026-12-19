@@ -378,6 +378,29 @@
     return [...order.flatMap(id=>old.filter(([key])=>key===id)),...old.filter(([id])=>!order.includes(id)&&id!=='act')];
   };
 
+  const dispatchCards={Construction:V.construction_week,Service:V.service_dispatch};
+  const shiftDay=(value,days)=>{const date=new Date(value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+days);return date.toISOString().slice(0,10);};
+  async function dispatchWithCalendar(family){
+    const feed=await opsRead21('dispatch/week.json');
+    const today=todayYMD(),weekday=new Date(today+'T12:00:00Z').getUTCDay();
+    const next=weekday>=5||today>feed.week_end;
+    const week=next?{...feed,visits:feed.nextVisits||[],week_start:shiftDay(feed.week_start,7),week_end:shiftDay(feed.week_end,7)}:feed;
+    const calendarDoc=new DOMParser().parseFromString(weekMatrix21(week,family).replace('This week’s dispatch',next?'Next week’s dispatch':'This week’s dispatch'),'text/html');
+    const sourceLine=calendarDoc.querySelector('p.s');
+    if(sourceLine){
+      const note=sourceLine.cloneNode(true);note.classList.add('source31');
+      sourceLine.textContent=week.week_start+' – '+week.week_end;
+      calendarDoc.body.append(note);
+    }
+    const detail=new DOMParser().parseFromString(await dispatchCards[family](),'text/html');
+    for(const section of detail.querySelectorAll('section.section31')){
+      if(/^(?:Today|This week|Next week)$/.test(section.querySelector(':scope > h2')?.textContent.trim()||''))section.remove();
+    }
+    return CCDayCalendar31(feed,family)+calendarDoc.body.innerHTML+detail.body.innerHTML;
+  }
+  V.construction_week=()=>dispatchWithCalendar('Construction');
+  V.service_dispatch=()=>dispatchWithCalendar('Service');
+
   const loadIndex=L.serviceIndex17;
   L.serviceIndex17=async()=>{
     const [index,extra]=await Promise.all([loadIndex(),boardRead18('service/visit-details35.json').catch(()=>null)]);

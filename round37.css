@@ -102,6 +102,13 @@ body.cc-design:not([data-review-frozen35]) #view .reply-stats26 > .kpi {
   min-width: 132px;
   max-width: 190px;
 }
+body.cc-design:not([data-review-frozen35]) #view .dispatch-matrix21 .dispatch-visit27 > :is(b,span,small),
+body.cc-design:not([data-review-frozen35]) #view .dispatch-matrix21 tbody th {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 899px) {
   body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
     display: flex;
