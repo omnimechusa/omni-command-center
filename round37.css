@@ -133,6 +133,20 @@ body.cc-design:not([data-review-frozen35]) #view .drawer-shell18 > .drawer-panel
 body.cc-design:not([data-review-frozen35]) #view [data-waiting-order35] {
   background: linear-gradient(90deg, #f3b9572b, #112017) !important;
 }
+body.cc-design:not([data-review-frozen35]) #view .lead-po-cell35 {
+  white-space: nowrap;
+}
+body.cc-design:not([data-review-frozen35]) #view .lead-po-cell35 :is(label,a.btn) {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+}
+body.cc-design:not([data-review-frozen35]) #view .po-description31 {
+  display: block;
+  min-width: 200px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
 body.cc-design:not([data-review-frozen35]) #view .needs-summary34 {
   flex-wrap: nowrap;
   overflow-x: auto;
