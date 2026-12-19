@@ -372,7 +372,11 @@ function phView(k) { const ov = document.createElement('div'); ov.id = 'phview';
     phTrace().then(tr => { const base = phSrcPath(tr[k]); if (!base) throw new Error('no file'); return g(base + '/content', {raw: true}); }).then(r => r.blob()).then(b => { PH.full[k] = URL.createObjectURL(b); if (!closed) { ov.querySelector('img').src = PH.full[k]; cap.textContent = ''; } }).catch(() => { cap.textContent = PH.url[k] ? '' : "Couldn't load this photo."; }); } }
 document.addEventListener('click', ev => { const im = ev.target.closest && ev.target.closest('img[data-ph]'); if (!im) return; ev.preventDefault(); ev.stopPropagation(); phView(im.dataset.ph); }, true);
 function postCard(p) { const k = 'post_' + p.id, ed = MK.open['ed_' + p.id], rq = MK.open['rq_' + p.id]; const pend = p.status === 'pending' || p.status === 'new';
-  return `<div class="card ${pend ? 'flag' : p.status === 'approved' ? 'good' : ''}"><div class="row"><div><div class="t">${esc(p.channel || '')} · ${esc(p.title || p.id)}</div><div class="s">${esc(p.week || '')} · goes out ${esc(dayS(p.date) || '')} ${esc(p.time || '')}${p.pillar ? ' · ' + esc(p.pillar) : ''}${p.format ? ' · ' + esc(p.format) : ''}</div></div><span class="pill ${pend ? 'y' : 'g'}">${pend ? 'Needs your OK' : esc(p.status)}</span></div>
+  const social=/^(facebook|instagram)$/i.test(p.channel||'');
+  const delivery=social&&window.CCContentPolicy33?.delivery(p);
+  const label=delivery?.kind==='published'?'Posted':delivery?.kind==='scheduled'?'Scheduled':
+    delivery?.kind==='failed'?'Failed':social&&p.status==='posted'?'Publication unverified':p.status;
+  return `<div class="card ${pend ? 'flag' : p.status === 'approved' ? 'good' : ''}"><div class="row"><div><div class="t">${esc(p.channel || '')} · ${esc(p.title || p.id)}</div><div class="s">${esc(p.week || '')} · goes out ${esc(dayS(p.date) || '')} ${esc(p.time || '')}${p.pillar ? ' · ' + esc(p.pillar) : ''}${p.format ? ' · ' + esc(p.format) : ''}</div></div><span class="pill ${pend ? 'y' : 'g'}">${pend ? 'Needs your OK' : esc(label)}</span></div>
   ${phStrip(p)}
   ${contentPhotoEditor9(p)}
   ${ed ? `<textarea data-mk="med_${esc(p.id)}" rows="10">${esc(MK.typed['med_' + p.id] != null ? MK.typed['med_' + p.id] : p.body || '')}</textarea>` : `<details class="fold" ${String(p.body || '').length < 500 ? 'open' : ''}><summary>Post text (${String(p.body || '').length} chars)</summary><div class="p">${esc(p.body || '')}</div></details>`}
