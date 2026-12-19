@@ -397,10 +397,13 @@
   const sequence={
     command:['today','todo','email','incidents','work','personal','admin'],
     construction:['week','todo','materials','field','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
-    service:['dispatch','todo','materials','reports','maintenance','timecards','callbacks','closing','metrics','review']
+    service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','closing','metrics','review']
   };
   subsOf=function(area){
     const old=originalMenu(area),order=sequence[area];
+    if(area==='service')for(const [key,label] of [['todo','To Do'],['checkins','Daily Check-ins']]){
+      if(CCProfiles.allowedTab('service',key)&&!old.some(([id])=>id===key))old.push([key,label]);
+    }
     if(!order)return old;
     return [...order.flatMap(id=>old.filter(([key])=>key===id)),...old.filter(([id])=>!order.includes(id)&&id!=='act')];
   };
@@ -428,6 +431,46 @@
   V.construction_week=()=>dispatchWithCalendar('Construction');
   V.service_dispatch=()=>dispatchWithCalendar('Service');
 
+  V.service_todo=async()=>{
+    const feed=await opsRead21('maint/trips.json');
+    const rows=docsOf(feed).filter(row=>!['done','canceled','skipped'].includes(row.lane)&&
+      (['late','unscheduled'].includes(row.lane)||row.needsOrder&&!row.ordered));
+    rows.sort((a,b)=>Number(b.lane==='late')-Number(a.lane==='late')||
+      Number(b.needsOrder&&!b.ordered)-Number(a.needsOrder&&!a.ordered)||String(a.due||a.next||'').localeCompare(String(b.due||b.next||'')));
+    const cards=rows.map(row=>{
+      const number=String(row.job||'').trim(),title=row.property||row.customer||'Maintenance visit';
+      const flags=[row.lane==='late'?'<span class="pill">Past due</span>':'',row.lane==='unscheduled'?'<span class="pill">Needs scheduling</span>':'',row.needsOrder&&!row.ordered?'<span class="pill">Parts to order</span>':''].filter(Boolean).join('');
+      return '<article class="card cc-card '+(row.lane==='late'?'bad':'warn')+'"><h3><span class="job-number35">#'+esc(number)+'</span> '+esc(title)+'</h3>'+
+        '<p>'+esc(row.agreement||'Maintenance agreement visit')+'</p><div class="service-task-facts37">'+
+        fact18('Due',row.due||row.next||'No date')+fact18('Status',row.status||row.lane)+'</div><div class="acts">'+flags+
+        source1204('https://live.buildops.com/job/view/'+encodeURIComponent(number),'Open job in BuildOps')+
+        '<button class="btn" data-x="go" data-tab="service" data-s="materials">Materials</button></div></article>';
+    }).join('');
+    return '<div class="kpis">'+kpi(rows.length,'Open actions')+kpi(rows.filter(row=>row.lane==='late').length,'Past due','bad')+
+      kpi(rows.filter(row=>row.needsOrder&&!row.ordered).length,'Parts to order','hot')+'</div><h2>Service To Do</h2>'+
+      '<div class="card-grid31 service-task-grid37">'+(cards||'<p>No open maintenance visit or parts actions.</p>')+'</div>';
+  };
+
+  V.service_checkins=async()=>{
+    const index=await L.serviceIndex17(),jobs=new Map((index.jobs||[]).map(job=>[String(job.jobId),job]));
+    const cutoff=new Date(todayYMD()+'T12:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-6);
+    const first=cutoff.toISOString().slice(0,10);
+    const reports=(index.reports||[]).filter(row=>String(row.date||'').slice(0,10)>=first)
+      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    const cards=reports.map(row=>{const job=jobs.get(String(row.jobId))||{};
+      const notes=[['Visit',row.visitDescription||row.text],['Technician work',row.techDescription],['Tech notes',row.techNotes],['Recommendations',row.recommendations],['Internal notes',row.internalNotes]]
+        .filter(([,value])=>typeof value==='string'&&value.trim());
+      return '<article class="card cc-card"><h3><span class="job-number35">#'+esc(row.jobNumber||job.jobNumber||'')+'</span> '+
+        esc(job.property||job.customer||'Service visit')+'</h3>'+fact18('Day',String(row.date||'').slice(0,10))+
+        fact18('Technician',row.author||'')+(notes.length?'<ul class="record-bullets35">'+notes.map(([label,value])=>
+          '<li><b>'+esc(label)+':</b> '+esc(value)+'</li>').join('')+'</ul>':'')+
+        '<div class="acts">'+source1204(row.url,'Open visit report')+'</div></article>';
+    }).join('');
+    return '<div class="kpis">'+kpi(reports.length,'Visit records in 7 days')+'</div><h2>Daily service visits</h2>'+
+      '<div class="card-grid31 service-daily-grid37">'+(cards||'<p>No service visit reports in the last 7 days.</p>')+'</div>'+
+      '<p class="source31">Service technicians use BuildOps visit reports for their daily record; the Construction daily check-in email is a separate process.</p>';
+  };
+
   const serviceTimecards=V.service_timecards;
   V.service_timecards=async()=>{
     const doc=new DOMParser().parseFromString(await serviceTimecards(),'text/html');
@@ -447,7 +490,7 @@
     return {...index,reports:(index.reports||[]).map(row=>{
       const visitId=row.visitId||row.visit_id||(row.kind==='visit'?row.id:null),data=visitId&&extra.docs[visitId];
       if(!data||String(data.jobId)!==String(row.jobId||row.job_id))return row;
-      return {...row,...Object.fromEntries(['visitDescription','techDescription','techNotes','recommendations','internalNotes']
+      return {...row,...Object.fromEntries(['jobDescription','visitDescription','techDescription','techNotes','recommendations','internalNotes']
        .filter(key=>typeof data[key]==='string'&&data[key].trim())
        .map(key=>[key,data[key]]))};
     })};
