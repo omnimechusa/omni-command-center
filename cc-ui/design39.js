@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['sales','command','construction','service','bonus']);
+ const ui=CCUI, areas=new Set(['finance','sales','command','construction','service','bonus']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -271,7 +271,24 @@
   tiles(main);if(cur.tab==='sales'){const nav=main.querySelector(':scope>.sales-pages31');
 if(nav)main.prepend(nav);
 for(const c of all(main,'article.card,.cc-email-card,.card:has([data-x="bid"])'))c.classList.add('frame39');
-for(const n of all(main,'.seg:not(.sales-pages31)'))n.classList.add('filter39');}cards();words(view);
+for(const n of all(main,'.seg:not(.sales-pages31)'))n.classList.add('filter39');}if(cur.tab==='finance'){for(const card of all(main,'article.card,.cc-email-card,.card[data-tone35]')){
+ card.classList.add('frame39');
+ if(card.dataset.tone35==='red')card.dataset.ccState='problem';
+}
+for(const group of all(main,'.stats38')){
+ const count=group.children.length;
+ if(count>2)group.style.setProperty('--cols39',count%3===0?3:2);
+ for(const n of all(group,'.value39'))if(n.textContent.length>7){
+ n.style.setProperty('font-size',n.textContent.length>11?'clamp(15px,4vw,19px)':'clamp(17px,4.4vw,22px)','important');
+ if(n.textContent.trim()==='Unavailable')n.textContent='Pending';
+}
+}
+for(const table of all(main,'table')){
+ const heads=all(table,'thead th').map(t=>t.textContent.trim());
+ if(!heads.length||!table.tBodies.length)continue;
+ table.classList.add('finance39');
+ for(const row of table.tBodies[0].rows)[...row.cells].forEach((cell,i)=>cell.dataset.col39=heads[i]||'');
+}}cards();words(view);
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 
 
