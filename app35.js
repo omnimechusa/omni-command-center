@@ -99,8 +99,8 @@
     boardNotes(view);
   }
 
-  const paint=paintNav;
-  paintNav=function(...args){markRoute();return paint.apply(this,args);};
+
+  boardNavigation.markRoute=markRoute;
   const renderPage=render;
   render=async function(...args){
     markRoute();
@@ -312,7 +312,6 @@
   function buildNav(){
     if(!nav)return;
     rail.replaceChildren();
-    nav.querySelectorAll('.jump-menu34,.secondary-handle35,.jump-list35,.secondary-pages35').forEach(node=>node.remove());
     if(CCBoard35.frozen()){document.body.removeAttribute('data-secondary-open35');return;}
     const items=targets().filter(item=>item.label);
     if(items.length<2){document.body.removeAttribute('data-secondary-open35');return;}
@@ -334,7 +333,6 @@
       for(let node=shell.previousElementSibling;node;node=node.previousElementSibling)preceding.unshift(node);
       main?.prepend(...preceding);
     }
-    buildNav();
   };
   if(header)new ResizeObserver(()=>document.body.style.setProperty('--r35-header-height',header.getBoundingClientRect().height+'px')).observe(header);
   matchMedia('(min-width: 900px)').addEventListener('change',()=>{setOpen(isDesktop());buildNav();});
@@ -708,7 +706,6 @@
         }
       }
     }
-    window.CCLayout35?.buildNav();
   };
 })();
 

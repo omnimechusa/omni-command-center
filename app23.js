@@ -16,21 +16,14 @@ const profileSet23=CCProfiles.set;
 CCProfiles.set=function(p,email){if(p?.role==='owner'&&p?.tabs?.command?.includes('parking'))p={...p,tabs:{...p.tabs,command:p.tabs.command.filter(k=>k!=='parking'),ideas:['parking']}};return profileSet23(p,email);};
 for(const role of Object.values(CCProfiles.roles))if(role===CCProfiles.roles.owner&&role.tabs.command?.includes('parking')){role.tabs.command=role.tabs.command.filter(k=>k!=='parking');role.tabs.ideas=['parking'];}
 const badgeStore23=()=> 'badges23.'+(CCProfiles.owner()?CCOwner22.boardIdentity():CCProfiles.cacheKey);
-const navBefore23=paintNav;
+
 const staleBadges23=new Set();
-paintNav=function(){
+boardNavigation.cache=()=>{
  const last=store.get(badgeStore23(),{}),stale=staleBadges23;
  for(const [key,row] of Object.entries(last))if(!Number.isInteger(BADGE[key])){BADGE[key]=row.count;stale.add(key);}
  for(const key of stale)if(Number.isInteger(BADGE[key])&&BADGE[key]!==last[key]?.count)stale.delete(key);
  for(const [key,count] of Object.entries(BADGE))if(Number.isInteger(count)&&!stale.has(key))last[key]={count,at:Date.now()};
- store.set(badgeStore23(),last);navBefore23();window.CCAccountMenu23();
- for(const badge of document.querySelectorAll('#tabs .n,#sub .n')){
-  const main=badge.closest('[data-tab]')?.dataset.tab,key=main?(main==='command'?'command_today':main+'_act'):cur.tab+'_'+badge.closest('[data-s]')?.dataset.s;
-  if(stale.has(key)){badge.dataset.stale23='';badge.title+=' · Last good count; source refresh is overdue';badge.textContent+=' stale';}
-  if(badge.textContent==='?'){badge.style.cursor='help';badge.onclick=e=>{e.preventDefault();e.stopPropagation();sheet('<h2>Count unavailable</h2><p>This feed has never returned a readable count for this board.</p><p>'+esc(profileLoadFailure22?.message||'Open Feeds for the source writer result.')+'</p><button class="btn" data-x="go" data-tab="command" data-s="feeds">Feeds</button>');};}
- }
- document.querySelector('#tabs [data-tab="ideas"] .n')?.remove();
-};
+ store.set(badgeStore23(),last);};
 const registry23=()=>data('feeds23',()=>spJSON(board('infrastructure/feeds23.json'),'no-store'),2);
 TABS.command.push(['feeds','Feeds']);
 const systemsBefore23=V.command_systems;

@@ -2,7 +2,7 @@
 'use strict';
 (() => {
  const core=CCCommand24,owner=()=>CCProfiles.owner(),baseTabs=structuredClone(TABS),baseMain=[...main18];
- const original={...V},oldHome=home18,oldNav=paintNav,oldRender=render;
+ const original={...V},oldHome=home18,oldRender=render;
  const routes={
   command:[['today','Today'],['email','Email'],['work','Work'],['personal','Personal'],['todo','To Do'],['admin','Mgmt To Do'],['incidents','Incidents']],
   construction:[['act','Needs you'],['week','This week'],['todo','To Do'],['kpis','KPIs'],['field','Field Reports'],['visits','Job/Visit Reports'],['checkins','Daily Check-ins'],['leadtime','Lead Times'],['metrics','Metrics'],['timecards','Time Cards'],['review','Review'],['spend','Spend Watch']],
@@ -43,23 +43,11 @@
   return oldHome(tab,key);
  };CCHomes18.resolve=home18;
  const toolsDyn=DYN.tools;DYN.tools=()=>{const list=toolsDyn();return list.some(([key])=>key==='dash')?list:[...list,['dash','Dashboards']];};
- paintNav=function(){
+ boardNavigation.actions=()=>{
   configure();if(owner()){
    for(const tab of main18)for(const [key] of subsOf(tab)||[]){BADGE[tab+'_'+key]=actionCounts[tab+'_'+key]??0;if(!BADGE[tab+'_'+key])delete BADGE['__urgent_'+tab+'_'+key];}
    for(const [key,count] of Object.entries(actionCounts))BADGE[key]=count;
-  }oldNav();
-  for(const node of document.querySelectorAll('#tabs .n,#sub .n'))if(!/^\d+$/.test(node.textContent)||+node.textContent===0)node.remove();
-  const command=document.querySelector('#tabs [data-tab="command"] .n');if(command)command.textContent=Number.isInteger(BADGE.command_today)?BADGE.command_today:'';
-  if(command&&!+command.textContent)command.remove();
-  if(owner())for(const node of document.querySelectorAll('#tabs [data-tab]')){
-   const tab=node.dataset.tab;if(['command','ideas'].includes(tab)){if(tab==='ideas')node.querySelector('.n')?.remove();continue;}
-   const sourceCount=(subsOf(tab)||[]).filter(([key])=>key!=='act').reduce((sum,[key])=>{const n=actionCounts[tab+'_'+key];return sum+(Number.isInteger(n)&&n>0?n:0);},0);
-   const count=Math.max(actionCounts[tab+'_act']||0,sourceCount);
-   let badge=node.querySelector('.n');if(count){if(!badge){badge=document.createElement('span');badge.className='n';node.append(badge);}badge.textContent=count;}else badge?.remove();
-  }
-  const admin=document.getElementById('boards-admin18');if(admin){admin.textContent='⚙ Admin';admin.onclick=()=>go('admin','feeds');admin.hidden=!owner();}
-  if(owner()&&!admin){const b=document.createElement('button');b.id='boards-admin18';b.className='btn';b.textContent='⚙ Admin';b.onclick=()=>go('admin','feeds');document.querySelector('.topright').append(b);}
- };
+  }};
  for(const key of ['feeds','seats','dash','systems'])V['admin_'+key]=async()=>owner()?original['command_'+key]():'';
  V.admin_boards=async()=>owner()?button('Manage board seats','boards24'):'';X.boards24=()=>{if(owner())boardsAdmin18();};
  let latestGoodRefresh26=0;

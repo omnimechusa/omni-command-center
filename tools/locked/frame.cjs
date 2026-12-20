@@ -1,0 +1,86 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+const expected={
+  "command": "today todo email incidents work personal admin",
+  "construction": "week todo materials field visits checkins timecards closeout warranty kpis metrics review",
+  "service": "dispatch todo materials reports maintenance checkins timecards callbacks metrics review",
+  "bonus": "commissions construction service",
+  "sales": "construction service",
+  "finance": "score cash ar collections pl plan paymix log",
+  "marketing": "site content systems ideas reviews leads",
+  "permits": "review insp permits",
+  "hr": "uniforms tools",
+  "ideas": "parking others",
+  "tools": "hpwh pipe plumb duct weld elec credits codes rebates qr loadcalc gas34 ductulator34 geometry34 fittings34 buildfile34"
+};
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+  for(const width of [1440,1000,390]){
+   const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+   await page.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    if(u.origin!=='http://localhost')return r.abort();
+    if(u.pathname==='/mock.js')return r.fulfill({contentType:'text/javascript',body:'window.MOCK={graph:async()=>({value:[]})}'});
+    const file=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));
+    if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.abort();
+    return r.fulfill({path:file});
+   });
+
+   const errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://localhost/?demo');
+   await page.waitForFunction(()=>window.CCUI?.frames);
+   const checks=await page.evaluate(async expected=>{
+    await window.CCBoot33;
+    const fail=[],check=(v,title)=>{if(!v)fail.push(title)};
+    const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+    const main=q('#tabs'),row=q('#sub'),header=q('#top');
+    let routes=0;
+    for(const person of [null,...Object.keys(CCTeams21.people)]){
+      if(person){const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);window.CCTeamConfigure24?.();}
+      paintNav();
+      const areas=all('#tabs [data-tab]').map(b=>b.dataset.tab);
+      check(areas.length>0,'missing main rail');
+      check(!person||!q('#boards-admin18'),'owner controls leaked');
+      for(const area of areas){
+        check(CCProfiles.allowedTab(area),'permission '+area);
+        const keys=subsOf(area).map(r=>r[0]).filter(k=>area==='command'||k!=='act');
+        if(!person&&expected[area])check(keys.join(' ')===expected[area],area+' order '+keys.join(' '));
+        for(const key of keys){
+          cur.tab=area;cur.sub[area]=key;paintNav();routes++;
+          const label=area+'/'+key+' '+innerWidth;
+          for(const sel of ['#top','#tabs','#sub','#view'])check(all(sel).length===1,label+sel);
+          check(q('#top')===header&&q('#tabs')===main&&q('#sub')===row,label+' replaced frame');
+          const b=q('#sub .on'),r=row.getBoundingClientRect(),h=header.getBoundingClientRect();
+          check(b&&b.dataset.s===key&&b.dataset.badgeSource===area+'_'+key,label+' route');
+          check(h.y===0&&h.height===64&&r.top===64&&r.height===50,label+' shifted');
+          check(r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1,label+' clipping');
+          if(!b)continue;
+          const pos=b.getBoundingClientRect();
+          check(pos.left>=r.left-1&&pos.right<=r.right+1,label+' active tab clipped');
+          check(all('#sub [data-s]').every(btn=>CCProfiles.allowedTab(area,btn.dataset.s)),label+' denied subtab');
+          const x=row.scrollLeft;paintNav();
+          check(b===q('#sub .on')&&x===row.scrollLeft,label+' badge refresh moved selection');
+        }
+      }
+    }
+    view.innerHTML=drawer18('sample','Leads',0,'Panel','Main');
+    const host=q('[data-drawer18]'),toggle=q('.drawer-edge18'),panel=q('.drawer-panel18');
+    check(panel.hidden===(innerWidth<1100),'drawer default');
+    for(const open of [true,false]){
+      setDrawer33(host,open);
+      check(panel.hidden!==open&&toggle.getAttribute('aria-expanded')===String(open)&&toggle.getAttribute('aria-controls')===panel.id,'drawer state');
+    }
+    return {routes,fail:[...new Set(fail)]};
+   },expected);
+   console.log(width,checks.routes,'route checks',checks.fail.length,'failures');
+   assert.deepEqual(errors,[]);
+   assert.deepEqual(checks.fail.slice(0,12),[]);
+   await page.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

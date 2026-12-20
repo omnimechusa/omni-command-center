@@ -3,7 +3,7 @@
 (()=>{
  const old={...V};function configure(){TABS.construction=TABS.construction.filter(([k])=>!['materials','closeout','warranty','leadtime','spend'].includes(k));const at=TABS.construction.findIndex(([k])=>k==='todo');TABS.construction.splice(at<0?2:at+1,0,['materials','Materials'],['closeout','Closeout'],['warranty','Warranty']);}
  const teamConfigure=window.CCTeamConfigure24;window.CCTeamConfigure24=function(...a){const result=teamConfigure?.(...a);configure();return result;};
- const previousSubs=subsOf;subsOf=function(tab){return tab==='construction'?TABS.construction.filter(([k])=>CCProfiles.allowedTab(tab,k)):previousSubs(tab);};const nav=paintNav;paintNav=function(){configure();return nav();};const home=home18;home18=function(tab,key){if(tab==='construction'&&['leadtime','spend'].includes(key))return [tab,'materials'];if(tab==='construction'&&['materials','closeout','warranty'].includes(key))return [tab,key];return home(tab,key);};CCHomes18.resolve=home18;
+ const previousSubs=subsOf;subsOf=function(tab){return tab==='construction'?TABS.construction.filter(([k])=>CCProfiles.allowedTab(tab,k)):previousSubs(tab);};boardNavigation.construction=configure;const home=home18;home18=function(tab,key){if(tab==='construction'&&['leadtime','spend'].includes(key))return [tab,'materials'];if(tab==='construction'&&['materials','closeout','warranty'].includes(key))return [tab,key];return home(tab,key);};CCHomes18.resolve=home18;
  V.construction_materials=async()=>{
   const incoming=await old.construction_leadtime();
   return CCService31.section('construction-incoming','What is coming',CCService31.noLeads(incoming))+

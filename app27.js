@@ -219,14 +219,9 @@
   const current=Promise.allSettled(pending).then(()=>{if(epoch===CCProfiles.epoch){countsAt=Date.now();paintNav();}}).finally(()=>{if(countsPromise===current)countsPromise=null;});countsPromise=current;return current;
  }
  window.CCBadges27={counts,setCount,refresh:refreshCounts27};
- const previousNav=paintNav;
- paintNav=function(){if(!Object.getOwnPropertyDescriptor(BADGE,'command_today')?.get)protectTeamTodayBadge27();previousNav();for(const node of document.querySelectorAll('#tabs [data-tab],#sub [data-s]')){
-  const tab=node.dataset.tab||cur.tab,key=node.dataset.s;let n;
-  if(key)n=counts.has(tab+'_'+key)?counts.get(tab+'_'+key):BADGE[tab+'_'+key];
-  else n=(subsOf(tab)||[]).reduce((sum,[s])=>sum+(Number(counts.has(tab+'_'+s)?counts.get(tab+'_'+s):BADGE[tab+'_'+s])||0),0);
-  if(tab==='ideas')n=key==='others'?counts.get('ideas_others')||0:0;
-  let badge=node.querySelector(':scope > .n');if(Number.isInteger(n)&&n>0){if(!badge){badge=document.createElement('span');badge.className='n';node.append(badge);}badge.textContent=n;}else badge?.remove();
- }};
+
+ boardNavigation.counts=counts;
+ boardNavigation.protect=()=>{if(!Object.getOwnPropertyDescriptor(BADGE,'command_today')?.get)protectTeamTodayBadge27();};
  const badgeRefresh27=bgBadges;bgBadges=async()=>{await badgeRefresh27();await refreshCounts27(team());};
 
  // Convert wide data tables without discarding their live controls or values.

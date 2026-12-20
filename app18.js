@@ -57,10 +57,10 @@ const nativeSlot18=ccvSlot;
 ccvSlot=(name,tab,opt)=>{const html=nativeSlot18(name,tab,opt);if(name==='jobboard'&&tab==='construction')return html;const title={scorecard:'Scorecard',paymix:'Payment Mix',content:'Full content queue',jobboard:tab==='review'?'Bonus review details':'Service performance'}[name]||name;return fold18('native-view18/'+name+'/'+(tab||''),title,html);};
 const split18=(left,right)=>`<div class="split18"><section>${left}</section><section>${right}</section></div>`;
 function drawer18(id,label,count,body,main){
- const open=store.get('drawer18.'+id,false);
- return `<div class="drawer-shell18 ${open?'drawer-open18':''}" data-drawer18="${id}"><div class="drawer-main18">${main}</div><button class="drawer-edge18 btn" data-x="drawer18" data-id="${id}" aria-expanded="${open}">${esc(label)} ${label==='Leads'?'':'<b>'+count+'</b>'} ${open?'▸':'◂'}</button><aside id="drawer-panel18-${esc(id)}" class="drawer-panel18"${open?'':' hidden'} aria-label="${esc(label)}"><div class="drawer-head33"><h2>${esc(label)}</h2><button class="btn" data-x="drawerClose33" aria-label="Close ${esc(label)}">Close</button></div>${body}</aside></div>`;
+ const open=innerWidth>=1100&&store.get('drawer39.'+id,true);
+ return `<div class="drawer-shell18 ${open?'drawer-open18':''}" data-drawer18="${id}"><div class="drawer-main18">${main}</div><button class="drawer-edge18 btn" data-x="drawer18" aria-controls="drawer-panel18-${esc(id)}" data-id="${id}" aria-expanded="${open}">${esc(label)} ${label==='Leads'?'':'<b>'+count+'</b>'} ${open?'▸':'◂'}</button><aside id="drawer-panel18-${esc(id)}" class="drawer-panel18"${open?'':' hidden'} aria-label="${esc(label)}"><div class="drawer-head33"><h2>${esc(label)}</h2><button class="btn" data-x="drawerClose33" aria-label="Close ${esc(label)}">Close</button></div>${body}</aside></div>`;
 }
-function setDrawer33(host,open){if(!host)return;const button=host.querySelector('.drawer-edge18'),panel=host.querySelector('.drawer-panel18');host.classList.toggle('drawer-open18',open);panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-controls',panel.id);store.set('drawer18.'+host.dataset.drawer18,open);if(open)panel.querySelector('[data-x="drawerClose33"]')?.focus({preventScroll:true});else button.focus({preventScroll:true});}
+function setDrawer33(host,open){if(!host)return;const button=host.querySelector('.drawer-edge18'),panel=host.querySelector('.drawer-panel18');host.classList.toggle('drawer-open18',open);panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-controls',panel.id);const tail=button.lastChild;if(tail?.nodeType===3)tail.data=tail.data.replace(/[\u25b8\u25c2]$/,open?'\u25b8':'\u25c2');if(innerWidth>=1100)store.set('drawer39.'+host.dataset.drawer18,open);if(open)panel.querySelector('[data-x="drawerClose33"]')?.focus({preventScroll:true});else button.focus({preventScroll:true});}
 X.drawer18=({id},button)=>setDrawer33(button.closest('[data-drawer18]'),button.getAttribute('aria-expanded')!=='true');
 X.drawerClose33=(_,button)=>setDrawer33(button.closest('[data-drawer18]'),false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const host=document.activeElement?.closest?.('.drawer-open18');if(host){e.preventDefault();setDrawer33(host,false);}}});
@@ -327,18 +327,7 @@ V.marketing_site=async()=>{const site=await L.site(),important=await L.ref().cat
  const recent=stamp&&Date.now()-Date.parse(stamp)<30*864e5,points=(important?.docs?.standOut?.standOut||[]).filter(x=>x.p?.length);
  return await safe18('marketing_site')+(recent?fold18('standout18','How we stand out · recent highlights',points.slice(0,3).map(x=>`<article class="card"><div class="t">${esc(x.h||x.title||x.subject||x.id)}</div>${fact18('Point',(x.p||[]).join(' '))}</article>`).join('')+fold18('standout-source18','Positioning details',await safe18('marketing_standout'))):'');};
 
-paintNav=function(){
- document.body.dataset.ccSection=cur.tab;
- const nav=document.getElementById('tabs'),tabs=main18.filter(tab=>CCProfiles.allowedTab(tab));
- if(nav.nextElementSibling?.id!=='sub')document.getElementById('sub').before(nav);
- if(nav.dataset.layout!=='18-'+tabs.join(',')){nav.dataset.layout='18-'+tabs.join(',');nav.innerHTML=tabs.map(tab=>`<button data-tab="${tab}" data-cc-section="${tab}">${names18[tab]}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.tab));}
- for(const b of nav.querySelectorAll('button')){b.classList.toggle('on',b.dataset.tab===cur.tab);const key=b.dataset.tab==='command'?'command_today':b.dataset.tab+'_act';CCPresentation.badge(b,BADGE[key]||0,true);}
- if(!tabs.includes(cur.tab)&&!(CCProfiles.owner()&&cur.tab==='admin')){cur.tab=tabs[0]||'command';}
- const items=subsOf(cur.tab);if(!items.length)return;const selected=sub();
- document.getElementById('sub').innerHTML=items.map(([key,label])=>`<button data-s="${key}" class="${key===selected?'on':''}" data-badge-source="${cur.tab}_${key}">${esc(label)}${BADGE[cur.tab+'_'+key]>0&&key!=='parking'?`<span class="n">${BADGE[cur.tab+'_'+key]}</span>`:''}</button>`).join('');
- document.getElementById('sub').querySelectorAll('button').forEach(b=>b.onclick=()=>go(cur.tab,b.dataset.s));
- let admin=document.getElementById('boards-admin18');if(CCProfiles.owner()&&!admin){admin=document.createElement('button');admin.id='boards-admin18';admin.className='btn';admin.textContent='⚙ Boards';admin.onclick=()=>boardsAdmin18();document.querySelector('.topright').append(admin);}else if(!CCProfiles.owner())admin?.remove();
-};
+
 const source18=showRouteSource,fresh18=showRouteFreshness;
 let sourceTop18=document.createElement('div');sourceTop18.id='source-top18';sourceTop18.className='source-top18';document.querySelector('.topright').prepend(sourceTop18);
 function moveSources18(){for(const n of view.querySelectorAll('.s,.muted'))if(/^(?:QuickBooks.*(?:emailed|API)|Job Board run|As of )/.test(n.textContent.trim()))n.classList.add('source-fragment18');for(const n of view.querySelectorAll('.cc-route-asof,.cc-route-source,.source-fragment18')){if(n.classList.contains('cc-route-source')){sourceTop18.append(n);continue;}let detail=sourceTop18.querySelector('[data-source-details18]');if(!detail){detail=document.createElement('details');detail.dataset.sourceDetails18='';detail.innerHTML='<summary>Source details</summary>';sourceTop18.append(detail);}detail.append(n);}}

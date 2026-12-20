@@ -168,14 +168,6 @@ V.command_today = async () => {
 /* the saved route may be one of the new master tabs (app.js checks TABS before this file adds them) */
 { const r = store.get('route', null); if (r && TABS[r.tab] && r.tab !== cur.tab && (r.tab === 'bonus' || r.tab === 'service')) cur.tab = r.tab; }
 
-/* ---------- bottom bar: two new master tabs ---------- */
-(function () {
-  const nav = document.getElementById('tabs'); if (!nav || nav.querySelector('[data-tab="bonus"]')) return;
-  const svc = nav.querySelector('[data-tab="service"]'); if (svc) svc.querySelector('i').textContent = '🔧';
-  const b = document.createElement('button'); b.dataset.tab = 'bonus'; b.dataset.ccSection = 'bonus'; b.innerHTML = '<i>★</i>Bonus';
-  b.onclick = () => go('bonus'); (svc ? svc.nextSibling : null) ? nav.insertBefore(b, svc.nextSibling) : nav.appendChild(b);
-})();
-
 /* ---------- Finance build-out (Tom 12/6: "Finance is nowhere near built out") ---------- */
 const sortTbl6 = (id, cols, rows) => { const s = store.get('sort6.' + id, {k: cols[1][0], d: true});
   const r = rows.slice().sort((a, b) => { const x = a[s.k], y = b[s.k]; const v = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? '')); return s.d ? -v : v; });

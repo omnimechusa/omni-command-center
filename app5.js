@@ -329,37 +329,8 @@ bgBadges=async function(){
   BADGE.marketing_systems=docsOf(systems||{}).filter(reviewWaiting1204).length;
   paintNav();
 };
-const navPaint1204=paintNav;
-paintNav=function(){
-  navPaint1204();
-  const inventoryTabs=Object.assign({},TABS,{tools:subsOf('tools')});
-  const inventory=CCBadgeInventory.build(inventoryTabs);
-  for(const button of document.querySelectorAll('#tabs button')){
-    const tab=button.dataset.tab,entries=inventory.filter(x=>x.section===tab&&x.actionable);
-    let sum=entries.reduce((n,x)=>n+(Number(BADGE[x.source])||0),0);
-    let waits=entries.some(x=>Number(BADGE[x.source])>0&&BADGE['__urgent_'+x.source]!==false);
-    if(tab==='wrap'&&WR.model){const action=WR.model.sections.find(x=>/ACTION LISTS/.test(x.name));for(const lane of action?.subs||[]){if(lane.name==='TOM'||/CREW/.test(lane.name)){const count=WR.model.actions.filter(a=>a.group===lane.name&&(lane.name==='TOM'||a.owner==='Tom')&&!isSunk(wKey(a))).length;sum+=count;waits=waits||count>0;}}}
-    window.CCPresentation.badge(button,sum,waits);
-    button.dataset.badgeSource=entries.length?'inventory':'informational';
-    if (tab === cur.tab) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  }
-  for(const button of document.querySelectorAll('#sub button')){
-    const item=inventory.find(x=>x.section===cur.tab&&x.key===button.dataset.s);
-    let value=item?.actionable?(Number(BADGE[item.source])||0):0;
-    let urgent=!!(item?.actionable&&value>0&&BADGE['__urgent_'+item.source]!==false);
-    if(cur.tab==='wrap'&&/^al-/.test(button.dataset.s)){
-      const group=WR.model?.sections.find(x=>/ACTION LISTS/.test(x.name))?.subs.find(x=>wGrpKey(x.name)===button.dataset.s)?.name;
-      const tomLane=group==='TOM'||/CREW/.test(group||'');
-      value=group&&tomLane?WR.model.actions.filter(a=>a.group===group&&(group==='TOM'||a.owner==='Tom')&&!isSunk(wKey(a))).length:0;
-      urgent=value>0;
-      button.dataset.badgeSource=tomLane?'wrap-actions':'informational';
-    }
-    window.CCPresentation.badge(button,value,urgent);
-    if(!(cur.tab==='wrap'&&/^al-/.test(button.dataset.s)))button.dataset.badgeSource=item?.actionable?'inventory':'informational';
-    if (button.dataset.s === sub()) button.setAttribute('aria-current','page');
-  }
-};
+
+
 setInterval(()=>{if(!document.hidden&&(account||DEMO))void bgBadges();},120000);
 
 let down1204=null, refreshing1204=false;
@@ -674,4 +645,10 @@ X.photosave9 = async (d, button) => {
   contentPhotoOpen9.delete(d.id);
   toast('Photos and schedule saved');
   render();
+};
+
+boardNavigation.wrapCount = key => {
+  const group=WR.model?.sections.find(x=>/ACTION LISTS/.test(x.name))?.subs.find(x=>wGrpKey(x.name)===key)?.name;
+  if(!group || !(group==='TOM'||/CREW/.test(group)))return 0;
+  return WR.model.actions.filter(a=>a.group===group&&(group==='TOM'||a.owner==='Tom')&&!isSunk(wKey(a))).length;
 };

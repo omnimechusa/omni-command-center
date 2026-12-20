@@ -76,18 +76,6 @@ body.cc-design #sub button.on {
   box-shadow: none;
 }
 body.cc-design #sub button:hover { background: #285340; }
-body.cc-design #sub .jump-menu34 {
-  position: sticky;
-  left: 0;
-  z-index: 5;
-  width: min(145px,35vw);
-  min-height: 34px;
-  padding: 5px 7px;
-  border: 1px solid #8cd1ae;
-  border-radius: 6px;
-  flex: 0 0 auto;
-}
-body.cc-design #view [data-jump34] { scroll-margin-top: 130px; }
 body.cc-design #view [data-drawer18^="attention31-"] > .drawer-panel18 {
   position: fixed;
   inset: 0 0 0 auto;

@@ -398,17 +398,88 @@ if (!TABS[cur.tab]) cur.tab = 'command';
 function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } catch (_) { return TABS[tab]; } }
 function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
 function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#refresh').onclick = () => { Object.values(mem).forEach(m => {m.forceRefresh27=true;});return render().finally(()=>{if(typeof bgBadges==='function')void bgBadges();}); };
+// Shared frame. Feature modules supply counts and routes, never DOM patches.
+const boardNavigation = {};
 function paintNav() {
-  document.body.dataset.ccSection = cur.tab;
-  const tot = {}; Object.keys(BADGE).forEach(k => { const t = k.split('_')[0]; if (BADGE[k] > 0 && TABS[t] && (t === 'command' || t === 'wrap' || k === t + '_act')) tot[t] = (tot[t] || 0) + BADGE[k]; });
-  document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === cur.tab); let n = b.querySelector('.n'); const v = tot[b.dataset.tab];
-    if (v) { if (!n) { n = document.createElement('b'); n.className = 'n'; b.appendChild(n); } n.textContent = v; } else if (n) n.remove(); });
-  const cs = sub();
-  $('#sub').innerHTML = subsOf(cur.tab).map(([k, l]) => `<button data-s="${k}" class="${k === cs ? 'on' : ''}">${esc(l)}${BADGE[cur.tab + '_' + k] ? `<span class="n">${BADGE[cur.tab + '_' + k]}</span>` : ''}</button>`).join('');
-  $('#sub').querySelectorAll('button').forEach(b => b.onclick = () => go(cur.tab, b.dataset.s));
-  const on = $('#sub .on'); if (on) { const nav = $('#sub'); nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2); }
+  const ui = boardNavigation;
+  if (!ui.icons) return;
+  ui.mergeCounts?.();
+  ui.construction?.();
+  ui.service?.();
+  window.CCShell31?.arrange();
+  ui.protect?.();
+  ui.actions?.();
+  ui.cache?.();
+  const tabs = main18.filter(tab => CCProfiles.allowedTab(tab));
+  if (!tabs.includes(cur.tab) && !(CCProfiles.owner() && cur.tab === 'admin')) cur.tab = tabs[0] || 'command';
+  if (!subsOf(cur.tab)?.length) {
+    document.querySelectorAll("#tabs [data-tab],#sub [data-s],#boards-admin18").forEach(b=>b.remove());
+    ui.route = null;
+    return;
+  }
+  ui.markRoute?.();
+  const area = cur.tab;
+  document.body.dataset.ccSection = area;
+  document.body.dataset.frame39 = area;
+  const main = document.getElementById('tabs'), row = document.getElementById('sub');
+  const count = (tab, key) => {
+    if (tab === 'wrap' && /^al-/.test(key)) return ui.wrapCount(key);
+    const route = tab + '_' + key;
+    const value = tab === 'ideas' ? (key === 'others' && ui.counts?.get(route)) :
+      ui.counts?.has(route) ? ui.counts.get(route) : BADGE[route];
+    return Number.isInteger(value) && value > 0 ? value : 0;
+  };
+  function update(host, entries, primary) {
+    const prop = primary ? 'tab' : 's';
+    const existing = new Map(Array.from(host.querySelectorAll(primary ? '[data-tab]' : '[data-s]'), b => [b.dataset[prop], b]));
+    let previous = primary ? document.getElementById('sidebar-toggle24') : null;
+    for (const [key, label, total] of entries) {
+      let b = existing.get(key);
+      existing.delete(key);
+      if (!b) {
+        b = document.createElement('button');
+        b.dataset[prop] = key;
+        b.onclick = () => primary ? go(key) : go(cur.tab, key);
+      }
+      if (primary) b.dataset.ccSection = key;
+      else b.dataset.badgeSource = area + '_' + key;
+      const active = key === (primary ? area : sub());
+      b.classList.toggle('on', active);
+      if (active) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+      const name = primary ? '<span class="main-icon21" aria-hidden="true">' + (ui.icons[key] || '\u25a6') +
+        '</span><span data-main-label>' + esc(label) + '</span>' : esc(label);
+      const html = name + (total ? '<span class="n">' + total + '</span>' : '');
+      if (b.innerHTML !== html) b.innerHTML = html;
+      const next = previous ? previous.nextElementSibling : host.firstElementChild;
+      if (next !== b) host.insertBefore(b, next);
+      previous = b;
+    }
+    for (const b of existing.values()) b.remove();
+  }
+  const items = tab => (subsOf(tab) || []).filter(([key]) => tab === 'command' || key !== 'act');
+  update(main, tabs.map(tab => [tab, names18[tab] || tab, tab === 'ideas' ? 0 :
+    items(tab).reduce((sum,[key]) => sum + count(tab,key),0)]), true);
+  update(row, items(area).map(([key,label]) => [key,label,count(area,key)]), false);
+  const route = area + '/' + sub();
+  const active = row.querySelector('.on');
+  if (active && ui.route !== route) {
+    const box = row.getBoundingClientRect(), target = active.getBoundingClientRect();
+    row.scrollLeft = Math.max(0, row.scrollLeft + target.left - box.left - (box.width - target.width) / 2);
+    ui.route = route;
+  }
+  let admin = document.getElementById('boards-admin18');
+  if (CCProfiles.owner() && !admin) {
+    admin = document.createElement('button');
+    admin.id = 'boards-admin18';
+    admin.className = 'btn';
+    admin.title = 'Manage board profiles';
+    admin.textContent = '\u2699 Admin';
+    admin.onclick = () => go('admin','feeds');
+    document.querySelector('.topright').append(admin);
+  } else if (!CCProfiles.owner()) admin?.remove();
+  window.CCAccountMenu23?.();
 }
 
 let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;

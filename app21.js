@@ -93,28 +93,10 @@ showRouteFreshness=function(key,reads){
 };
 const route21=go;
 go=function(tab,key){if(tab==='bonus'&&key==='review')key='construction';if(tab==='construction'&&key==='actions')key='todo';return route21(tab,key);};OMNI.go=go;
-const nav21=paintNav;
+
 const badgeRoutes21={...Object.fromEntries(Object.entries(CCBadgeInventory.actionable).flatMap(([area,items])=>Object.keys(items).map(key=>[area+'_'+key,items[key]]))),construction_todo:'Open To Do items in the construction wrap-up.',sales_mightbid:'Open Might Bid items.',permits_act:'Open permits with flags.',permits_permits:'Open permits with flags.',permits_insp:'Required or scheduled inspections.',permits_review:'Permits in review, corrections or resubmittal.',service_quotes:'Quotes awaiting approval.',construction_review:'Pending exception requests for Construction.',service_review:'Pending exception requests for Service.',bonus_construction:'Pending exception requests for Construction.',bonus_service:'Pending exception requests for Service.',bonus_act:'Pending exception requests.'};
 window.CCBadgeRoutes21=badgeRoutes21;
-paintNav=function(){
-  nav21();
-  for(const b of document.querySelectorAll('#sub [data-s]')){
-    const route=cur.tab+'_'+b.dataset.s,criterion=badgeRoutes21[route];
-    b.querySelectorAll('.n').forEach(n=>n.remove());
-    if(criterion){const n=document.createElement('span');n.className='n';n.textContent=CCLayout21.badgeText(BADGE[route]??(route==='construction_todo'?BADGE.wrap_myweek:undefined));n.title=criterion+(n.textContent==='?'?' Count unavailable; check source status.':'');b.append(n);}
-  }
-  for(const b of document.querySelectorAll('#tabs [data-tab]')){
-    if(!b.querySelector('[data-main-label]')){
-      const badge=b.querySelector('.n');
-      b.innerHTML='<span class="main-icon21" aria-hidden="true">'+(icons21[b.dataset.tab]||'▦')+'</span><span data-main-label>'+esc(names18[b.dataset.tab]||b.dataset.tab)+'</span>';
-      if(badge)b.append(badge);
-    }
-    if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
-    const area=b.dataset.tab,key=area==='command'?'command_today':area+'_act';
-    b.querySelectorAll('.n').forEach(n=>n.remove());
-    if(badgeRoutes21[key]&&CCLayout21.mainCount(area,CCProfiles.allowedTab)){const n=document.createElement('span');n.className='n';n.textContent=CCLayout21.badgeText(BADGE[key]);n.title=badgeRoutes21[key]+(n.textContent==='?'?' Count unavailable; check source status.':'');b.append(n);}
-  }
-};
+boardNavigation.icons=icons21;
 const catalog21=syncToolCatalog;
 function catalogFinal21(rows){const result=CCProfiles.profile&&!CCProfiles.owner()?rows.filter(t=>!t.ownerOnly&&!/^(?:finance|qbo|paymix|scorecard)$/.test(t.id)):CCLayout21.visibleTools(rows);if(!result.some(t=>t.id==='loadcalc'))result.push({id:'loadcalc',name:'Omni Design Load',page:'boards/loadcalc/index.html',what:'Native room-by-room engineering review; replaces the legacy HeatWise launcher.'});return result.map(t=>t.id==='rebates'?{...t,page:'boards/rebates/index.html'}:t);}
 toolCatalog=catalogFinal21(toolCatalog);
