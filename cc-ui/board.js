@@ -14,10 +14,35 @@
   if(!order[area])return rows;
   return order[area].filter(k=>rows.some(([s])=>s===k)).map(k=>[k,labels[k]]);
  };
+ function reviewHeader(){
+  const host=view.querySelector('[data-ccview]');
+  if(!host)return;
+  let remaining=40;
+  const decorate=()=>{
+   if(!host.isConnected)return;
+   const shadow=host.shadowRoot;
+   if(!shadow?.querySelector('.pts-table')){
+    if(--remaining)setTimeout(decorate,125);
+    return;
+   }
+   if(shadow.querySelector('link[data-header38]'))return;
+   const style=document.createElement('link');
+   style.dataset.header38='';style.rel='stylesheet';
+   style.href=document.querySelector('link[href*="cc-ui/core.css"]').href.replace('core.css','review.css');
+   shadow.append(style);
+  };
+  decorate();
+ }
  function frames(){
   if(CCBoard35.frozen()){
+   reviewHeader();
    view.querySelectorAll('.review-table31').forEach(t=>t.classList.add('table38'));
    return;
+  }
+  if(cur.tab==='marketing'){
+   for(const img of view.querySelectorAll('img:not(.photo-strip31 img)')){
+    if(/(?:^|[\/_-])logo[.\d_-]/i.test(img.getAttribute('src')||''))img.hidden=true;
+   }
   }
   if(cur.tab==='tools'&&['hpwh','pipe','duct','plumb','weld','codes'].includes(sub()))return;
   if(['field','visits','maintenance','reports'].includes(sub())){
@@ -44,6 +69,8 @@
   if(top&&top!==main.firstElementChild)main.prepend(top);
   for(const el of view.querySelectorAll('article.card,.dashboard-box24,.previous-report,.cc-card')){
    el.classList.add('item38');
+   if(el.matches('.kpi,.tile38'))continue;
+   if(el.querySelector('.closeout-chips37'))el.classList.add('closeout38');
    const p=el.parentElement;
    if(!p.classList.contains('stats38')&&p!==main&&p!==view&&p.childElementCount>1&&[...p.children].every(x=>x.matches('article.card,.cc-card,.dashboard-box24,.previous-report,.job-kpi-inline35')))p.classList.add('grid38');
    for(const text of el.querySelectorAll(':scope > p:not(:has(*)),:scope > .desc:not(:has(*))')){
@@ -60,8 +87,21 @@
   const tree=document.createTreeWalker(view,NodeFilter.SHOW_TEXT);
   const diagnostic=/\b(?:source:|writer\b|agents\b|ok[: ]+(?:false|true)|not recorded|undefined|null|JSON\b)|\.json\b|[A-Z]:\\/i;
   for(let t;t=tree.nextNode();){
+   if(t.parentElement.closest('.bubble24,.mailbody,[contenteditable],textarea,.cc-email-incoming'))continue;
    if(!diagnostic.test(t.data)||t.parentElement.closest('textarea,script,style,.mailbody,[contenteditable],input,option'))continue;
    t.data=t.data.replace(/(?:[A-Z]:\\|\/(?:Users|mnt)\/)[^\n,;]+/gi,'').replace(/\S*\.json\b/gi,'').replace(/\b(?:ok[: ]+(?:false|true)|not recorded|undefined|null|JSON\b|source:|writer\b|agents\b)/gi,'').replace(/[ \t]{2,}/g,' ');
+  }
+  for(const node of view.querySelectorAll('.item38 :is(p,li,h3):not(:has(*))')){
+   if(node.closest('.mailbody,.cc-email-incoming'))continue;
+   if(!/[*]{2}|^\s*\{["']/.test(node.textContent))continue;
+   const raw=node.textContent.trim();
+   if(raw.startsWith('{')){
+    try{
+     const d=JSON.parse(raw);
+     const facts=[d.title,d.reason,d.description,d.nextStep].filter(v=>typeof v==='string');
+     if(facts.length)node.innerHTML=ui.BulletList(facts);
+    }catch{}
+   }else node.innerHTML=esc(raw).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
   }
   CCLayout35.buildNav();
  }
