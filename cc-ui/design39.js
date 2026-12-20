@@ -16,11 +16,11 @@
   if(!ui.actionable(m)||m.needsReply===false||m.status==='sent'||/no.?reply|notifications?@/i.test(m.from||''))return '';
   const content=[m.subject,m.preview].join(' ');
   if(!m.needsReply&&!/\?|\b(?:please|can you|could you|would you|let me know|need your|confirm|review|follow up)\b/i.test(content))return '';
-  if(/schedule|available|meeting|calendar/i.test(content))return 'What time works best on your end? I?ll check my calendar and get back to you.';
+  if(/schedule|available|meeting|calendar/i.test(content))return 'What time works best on your end? I\u2019ll check my calendar and get back to you.';
   if(/quote|estimate|proposal|pricing/i.test(content))return 'Thanks for sending this over. When do you need an answer on the pricing?';
-  if(/invoice|payment|balance/i.test(content))return 'Thanks for the heads-up. I?ll check with accounting and get back to you.';
-  if(/attached|review|drawing|submittal/i.test(content))return 'Thanks for sending this over. I?ll take a look and get back to you with any questions.';
-  return 'Thanks for checking in. I?ll look into this and get back to you.';
+  if(/invoice|payment|balance/i.test(content))return 'Thanks for the heads-up. I\u2019ll check with accounting and get back to you.';
+  if(/attached|review|drawing|submittal/i.test(content))return 'Thanks for sending this over. I\u2019ll take a look and get back to you with any questions.';
+  return 'Thanks for checking in. I\u2019ll look into this and get back to you.';
  };
  const priorTodo=V.command_todo;
  V.command_todo=async function(...args){
@@ -72,7 +72,7 @@
    .replace(/\b[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\b/ig,'')
    .replace(/\b(?:ok[:\s]+(?:false|true)|source:|writer:|board notes|agents?\.json)\b/ig,'')
    .replace(/(?:^|\s)(?:[a-z]:\\|\/(?:mnt|Users)\/)\S+|\S+\.json\b/ig,' ')
-   .replace(/^\s*(?:[>??]+|- )\s*/gm,'');
+   .replace(/^\s*(?:[>\u25b8\u25b6]+|- )\s*/gm,'');
  }
  function words(root){
   const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
@@ -332,7 +332,7 @@ if(!main.querySelector(':scope>.stats38')){
  if(sections.length){main.insertAdjacentHTML('afterbegin',ui.Stats(sections.map((n,i)=>ui.StatTile(all(n,'.card:not(.card .card)').filter(x=>!x.closest('details:not(.r24-list)')).length,['Ideas','Parked','Suggested'][i])).join('')));tiles(main)}
  else {const top=main.querySelector('.stats38');if(top)main.prepend(top)}
 }}cards();words(view);
-  const tablePage=['finance','hr','permits'].includes(cur.tab)||cur.tab==='bonus'&&sub()==='commissions'||['construction','service'].includes(cur.tab)&&['callbacks','timecards','warranty'].includes(sub());
+  const tablePage=['finance','hr','permits'].includes(cur.tab)||cur.tab==='bonus'||['construction','service'].includes(cur.tab)&&['callbacks','timecards','warranty'].includes(sub());
   if(tablePage)for(const table of all(view,'table:not(.materials39)')){
     if(table.closest('[data-ccview]'))continue;
     const head=table.tHead?.rows[0]||table.rows[0];
