@@ -139,11 +139,9 @@ body.cc-design:not([data-review-frozen35]) #view {
   margin-inline:auto;
   padding-inline: clamp(12px,1.6vw,24px);
 }
-body.cc-design:not([data-review-frozen35]) #view [data-jump34],
 body.cc-design:not([data-review-frozen35]) #view :is([data-email-jump35],[data-chat-jump35],[data-report-jump35],h2,h3,summary) {
   scroll-margin-top: calc(var(--r35-header-height) + 16px);
 }
-body.cc-design:not([data-review-frozen35]) #sub .jump-menu34 { display:none; }
 body.cc-design:not([data-review-frozen35]) #sub .secondary-pages35,
 body.cc-design:not([data-review-frozen35]) #sub .jump-list35 { display:none; }
 body.cc-design:not([data-review-frozen35])[data-secondary-open35] #sub :is(.secondary-pages35,.jump-list35) {

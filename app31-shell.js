@@ -19,7 +19,7 @@
  }
  const tools=DYN.tools;DYN.tools=()=>tools().filter(([key])=>!['dash','dashboards','permits'].includes(key));
  const previousHome=home18;home18=function(tab,key){if(tab==='tools'&&['dash','dashboards'].includes(key))return ['command','today'];if(tab==='tools'&&key==='permits')return ['permits','portals'];return previousHome(tab,key);};CCHomes18.resolve=home18;
- const nav=paintNav;paintNav=function(){arrange();nav();const root=document.getElementById('tabs'),tool=root.querySelector('[data-tab="tools"]');if(tool&&root.lastElementChild!==tool)root.append(tool);};
+
  const configure=window.CCTeamConfigure24;window.CCTeamConfigure24=function(...args){const value=configure?.(...args);arrange();return value;};
  const before=render;render=async function(...args){arrange();return before(...args);};
  window.CCShell31={arrange};arrange();

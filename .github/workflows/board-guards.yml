@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install chromium
       - name: Render desktop and phone board contracts
-        run: node tools/test-ui38.cjs
+        run: npm run test:locked
       - run: npm test
       - name: Dispatcher contracts (consolidated)
         run: python -B -m unittest discover -s tools/dispatch30 -p "test_round*.py"

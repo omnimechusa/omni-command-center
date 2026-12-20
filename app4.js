@@ -504,8 +504,8 @@ Object.assign(DASHES, {
 
 /* ================= badges that fill in without opening each tab (light reads only) ================= */
 Object.assign(BADGE, store.get('badge', {}));
-const paintNav0 = paintNav;
-paintNav = function () { paintNav0(); store.set('badge', BADGE); };
+
+
 async function bgBadges() { try { await loadSunk();
     const ib = await L.inboxFull(); const gm = new Map(); (ib.value || []).forEach(m => { const k = normSubj(m.subject) || m.id; if (!gm.has(k)) gm.set(k, m); });
     BADGE.command_email = [...gm.entries()].filter(([k, m]) => { const at = SUNK[sunkKey('m_' + k)]; return !(at && at.slice(0, 19) >= String(m.receivedDateTime || '').slice(0, 19)); }).length; } catch (_) {}

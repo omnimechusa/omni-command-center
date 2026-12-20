@@ -103,7 +103,6 @@
     }catch{}
    }else node.innerHTML=esc(raw).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
   }
-  CCLayout35.buildNav();
  }
  const before=render;
  render=async function(...args){

@@ -100,12 +100,8 @@ for(const [section,dept] of [['construction','Construction'],['service','Service
   CCBadgeInventory.actionable[section].spflags='Unresolved department purchasing flags, including shared Unassigned items on Tom board.';
   CCBadgeInventory.actionable[section].sprecs='New department purchasing recommendations waiting on Tom.';
 }
-const spendBaseNav=paintNav;
-paintNav=function(){
-  const construction=TABS.construction,service=TABS.service;
-  try{TABS.construction=DYN.construction();TABS.service=DYN.service();spendBaseNav();}
-  finally{TABS.construction=construction;TABS.service=service;}
-};
+
+
 const spendBaseBadges=bgBadges;
 bgBadges=async function(){await spendBaseBadges();await spendBadges();};
 if(account)void spendBadges();

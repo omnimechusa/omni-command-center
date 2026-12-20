@@ -111,8 +111,8 @@ liveBidFolders12=async function(){
 document.getElementById('source-top18')?.remove();
 const sourceMoveBefore22=moveSources18;
 moveSources18=function(){sourceMoveBefore22();if(sourceTop18.childNodes.length)view.prepend(sourceTop18);};
-const navBefore22=paintNav;
-paintNav=function(){navBefore22();const admin=document.getElementById('boards-admin18');if(admin)admin.title='Manage board profiles';if(CCProfiles.owner()){const nav=document.getElementById('sub'),selected=nav.querySelector('.on');if(selected)nav.scrollLeft=Math.max(0,selected.offsetLeft-nav.clientWidth/2+selected.offsetWidth/2);}};
+
+
 paintNav();
 
 async function todoMirror22(){

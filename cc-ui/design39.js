@@ -47,22 +47,6 @@
   words(section);
   if(!done)delete section.dataset.busy39;
  },true);
- const beforeDrawer=drawer18;
- drawer18=function(id,...args){
-  const mark='drawer39.'+id;
-  const shouldOpen=innerWidth>=1100&&store.get(mark,true);
-  const doc=new DOMParser().parseFromString(beforeDrawer.call(this,id,...args),'text/html');
-  const panel=doc.querySelector('.drawer-panel18'),button=doc.querySelector('.drawer-edge18');
-  if(!panel||!button)return doc.body.innerHTML;
-  panel.hidden=!shouldOpen;button.setAttribute('aria-expanded',String(shouldOpen));
-  doc.querySelector('.drawer-shell18').classList.toggle('drawer-open18',shouldOpen);
-  return doc.body.innerHTML;
- };
- const setPanel=setDrawer33;
- setDrawer33=function(host,open){
-  if(host&&innerWidth>=1100)store.set('drawer39.'+host.dataset.drawer18,open);
-  return setPanel(host,open);
- };
  function dateLabel(v){
   const d=new Date(v);if(!Number.isFinite(d.getTime()))return '';
   return d.toLocaleDateString('en-US',{weekday:'short'})+' '+(d.getMonth()+1)+'/'+d.getDate();
@@ -357,9 +341,8 @@ if(!main.querySelector(':scope>.stats38')){
  const renderBefore=render;
  render=async function(...args){
   const key=cur.tab+'/'+sub();
-  if(areas.has(cur.tab))document.body.dataset.frame39=cur.tab;else delete document.body.dataset.frame39;
   const result=await renderBefore.apply(this,args);
-  if(key===cur.tab+'/'+sub()&&areas.has(cur.tab))decorate();
+  if(key===cur.tab+'/'+sub()){if(areas.has(cur.tab))decorate();else CCLayout35.buildNav();}
   return result;
  };
  let busy=false;

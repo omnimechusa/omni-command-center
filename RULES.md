@@ -1,0 +1,853 @@
+# Standing board instructions
+
+Read the complete ledger before each area. IDs remain stable across releases. Dates use Pacific time. The newest specific instruction wins. Preserve approved or unchallenged behavior unless a later instruction names it. LOCKED means preserve the behavior. It does not certify a live data source. OPEN needs evidence. Historical conflicts remain in place.
+
+Only public-safe summaries belong here. Private source wording, records and examples stay in Claude outputs. Note references use sentence numbers in the dated private index. Prompt references use original line numbers.
+
+## Source inventory
+
+- AGENTS.md / 30 lines / SHA-256 2a5cf44cc9c91a9c301742c86c37a051f92da77bbe4cbee325431b57f9be2370
+- CODEX-ROUND31-1217.md / 80 lines / SHA-256 eae2ad14767e72b66e342823c67024d2bef9b3d4d9f695d1efcf14fbafff04f7
+- CODEX-ROUND31b-1217.md / 38 lines / SHA-256 bf482ea81b4b74dee6ee9b942776d4203c3499dd99dce9665895c19802717c4d
+- CODEX-ROUND32-FINAL-1218.md / 27 lines / SHA-256 d196a7b36a0d87fb5700411f43f7522fa5e13619a34965c64c8dfe21656fe663
+- CODEX-ROUND36-TOOLS.md / 28 lines / SHA-256 c5c409d92b6242516ec496dd20add088caeff0f5c26693a3a856f4126dcaaf6c
+- CODEX-ROUND37-BOARD.md / 62 lines / SHA-256 6870d9cf844376f26e281d983b3e8d73f49ef4c2e532ccbd09f4206d4a0c60fd
+- CODEX-ROUND38-BOARD.md / 59 lines / SHA-256 c703a52b7470eadf7cab7fd572f4a743d03159ff7129f200ceb611fdc66b6a79
+- CODEX-ROUND39-BOARD.md / 52 lines / SHA-256 20611bcb9aa7962f66b414219682facea49dc1c52dc3542f431e40f1706ca4dc
+- TOM-BOARD-NOTES-1218-2128.md / 4 lines / SHA-256 530971d5b3af1057fcb8aeb25e4c2fa8d3b02a6cd8f9f4bda3759440644b94a9
+- TOM-BOARD-NOTES-1219-0011.md / 4 lines / SHA-256 940c0bf79674cfc458605bf587f39a1c1310cd153d79ad2553669afddb1825ba
+- TOM-BOARD-NOTES-1219-1728.md / 5 lines / SHA-256 c44fd779c92cf214fb5a48643542032d447bee0d82909041370c45a9358fee78
+- TOM-BOARD-NOTES-1219-1819.md / 3 lines / SHA-256 73526261bb09700ef73712c92d02048c706f4137783f8b5dc9b7c6f95c2d9144
+- REGRESSIONS-21.md / 176 lines / SHA-256 c5ced61e12d090782b059098ce1bf2c28747902019f6d2965ed80f5225423876
+- REQUIREMENTS-26.md / 142 lines / SHA-256 cc4c90b57e7db6120f079ae8b8d83ef95d9658fd91f1566d52ad4b533b05eb1a
+- REQUIREMENTS-27.md / 127 lines / SHA-256 539d6e1035744c91b86e0444c6e254d32e404504fb027ca84abcccfe95bb9630
+
+## Earlier regression and acceptance records
+
+- R21-23 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L23 | Prevent recurrence of Finding
+- R21-25 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L25 | Prevent recurrence of Primary lists start collapsed; finished cards get moved into collapsed details
+- R21-26 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L26 | Prevent recurrence of Desktop lacks the former persistent icon sidebar
+- R21-27 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L27 | Prevent recurrence of Email renders reply work instead of the complete inbox
+- R21-28 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L28 | Prevent recurrence of Construction KPI groups lack visible per-job boards
+- R21-29 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L29 | Prevent recurrence of Construction and Service lack Review navigation
+- R21-30 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L30 | Prevent recurrence of Exception checkbox changes memory before verifying persistence
+- R21-31 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L31 | Prevent recurrence of Job Board nextRefresh predates updatedAt
+- R21-32 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L32 | Prevent recurrence of Partial wrap-up projection can strand dynamic sections
+- R21-40 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L40 | Prevent recurrence of Main tab
+- R21-42 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L42 | Keep command reachable for authorized profiles or retain its documented successor.
+- R21-43 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L43 | Keep wrap reachable for authorized profiles or retain its documented successor.
+- R21-44 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L44 | Keep construction reachable for authorized profiles or retain its documented successor.
+- R21-45 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L45 | Keep service reachable for authorized profiles or retain its documented successor.
+- R21-46 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L46 | Keep sales reachable for authorized profiles or retain its documented successor.
+- R21-47 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L47 | Keep finance reachable for authorized profiles or retain its documented successor.
+- R21-48 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L48 | Keep tools reachable for authorized profiles or retain its documented successor.
+- R21-49 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L49 | Keep marketing reachable for authorized profiles or retain its documented successor.
+- R21-50 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L50 | Keep bonus reachable for authorized profiles or retain its documented successor.
+- R21-51 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L51 | Keep permits reachable for authorized profiles or retain its documented successor.
+- R21-52 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L52 | Keep hr reachable for authorized profiles or retain its documented successor.
+- R21-58 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L58 | Keep bonus_review reachable for authorized profiles or retain its documented successor.
+- R21-59 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L59 | Keep command_admin reachable for authorized profiles or retain its documented successor.
+- R21-60 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L60 | Keep command_daily reachable for authorized profiles or retain its documented successor.
+- R21-61 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L61 | Keep command_dash reachable for authorized profiles or retain its documented successor.
+- R21-62 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L62 | Keep command_drafts reachable for authorized profiles or retain its documented successor.
+- R21-63 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L63 | Keep command_email reachable for authorized profiles or retain its documented successor.
+- R21-64 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L64 | Keep command_inbox reachable for authorized profiles or retain its documented successor.
+- R21-65 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L65 | Keep command_incidents reachable for authorized profiles or retain its documented successor.
+- R21-66 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L66 | Keep command_parking reachable for authorized profiles or retain its documented successor.
+- R21-67 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L67 | Keep command_personal reachable for authorized profiles or retain its documented successor.
+- R21-68 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L68 | Keep command_queue reachable for authorized profiles or retain its documented successor.
+- R21-69 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L69 | Keep command_seats reachable for authorized profiles or retain its documented successor.
+- R21-70 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L70 | Keep command_systems reachable for authorized profiles or retain its documented successor.
+- R21-71 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L71 | Keep command_timecards reachable for authorized profiles or retain its documented successor.
+- R21-72 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L72 | Keep command_today reachable for authorized profiles or retain its documented successor.
+- R21-73 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L73 | Keep command_todo reachable for authorized profiles or retain its documented successor.
+- R21-74 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L74 | Keep command_work reachable for authorized profiles or retain its documented successor.
+- R21-75 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L75 | Keep construction_act reachable for authorized profiles or retain its documented successor.
+- R21-76 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L76 | Keep construction_actions reachable for authorized profiles or retain its documented successor.
+- R21-77 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L77 | Keep construction_checkins reachable for authorized profiles or retain its documented successor.
+- R21-78 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L78 | Keep construction_field reachable for authorized profiles or retain its documented successor.
+- R21-79 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L79 | Keep construction_insp reachable for authorized profiles or retain its documented successor.
+- R21-80 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L80 | Keep construction_jobs reachable for authorized profiles or retain its documented successor.
+- R21-81 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L81 | Keep construction_kpis reachable for authorized profiles or retain its documented successor.
+- R21-82 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L82 | Keep construction_leadtime reachable for authorized profiles or retain its documented successor.
+- R21-83 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L83 | Keep construction_permitdesk reachable for authorized profiles or retain its documented successor.
+- R21-84 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L84 | Keep construction_permits reachable for authorized profiles or retain its documented successor.
+- R21-85 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L85 | Keep construction_reports reachable for authorized profiles or retain its documented successor.
+- R21-86 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L86 | Keep construction_reports18 reachable for authorized profiles or retain its documented successor.
+- R21-87 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L87 | Keep construction_review reachable for authorized profiles or retain its documented successor.
+- R21-88 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L88 | Keep construction_service reachable for authorized profiles or retain its documented successor.
+- R21-89 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L89 | Keep construction_spend reachable for authorized profiles or retain its documented successor.
+- R21-90 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L90 | Keep construction_thursday reachable for authorized profiles or retain its documented successor.
+- R21-91 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L91 | Keep construction_visits reachable for authorized profiles or retain its documented successor.
+- R21-92 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L92 | Keep construction_week reachable for authorized profiles or retain its documented successor.
+- R21-93 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L93 | Keep construction_wrap reachable for authorized profiles or retain its documented successor.
+- R21-94 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L94 | Keep finance_act reachable for authorized profiles or retain its documented successor.
+- R21-95 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L95 | Keep finance_ap reachable for authorized profiles or retain its documented successor.
+- R21-96 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L96 | Keep finance_ar reachable for authorized profiles or retain its documented successor.
+- R21-97 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L97 | Keep finance_cash reachable for authorized profiles or retain its documented successor.
+- R21-98 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L98 | Keep finance_cf reachable for authorized profiles or retain its documented successor.
+- R21-99 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L99 | Keep finance_log reachable for authorized profiles or retain its documented successor.
+- R21-100 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L100 | Keep finance_paymix reachable for authorized profiles or retain its documented successor.
+- R21-101 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L101 | Keep finance_pl reachable for authorized profiles or retain its documented successor.
+- R21-102 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L102 | Keep finance_plan reachable for authorized profiles or retain its documented successor.
+- R21-103 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L103 | Keep finance_score reachable for authorized profiles or retain its documented successor.
+- R21-104 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L104 | Keep finance_tools reachable for authorized profiles or retain its documented successor.
+- R21-105 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L105 | Keep hr_tools reachable for authorized profiles or retain its documented successor.
+- R21-106 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L106 | Keep hr_uniforms reachable for authorized profiles or retain its documented successor.
+- R21-107 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L107 | Keep marketing_act reachable for authorized profiles or retain its documented successor.
+- R21-108 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L108 | Keep marketing_content reachable for authorized profiles or retain its documented successor.
+- R21-109 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L109 | Keep marketing_ideas reachable for authorized profiles or retain its documented successor.
+- R21-110 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L110 | Keep marketing_leads reachable for authorized profiles or retain its documented successor.
+- R21-111 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L111 | Keep marketing_reviews reachable for authorized profiles or retain its documented successor.
+- R21-112 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L112 | Keep marketing_site reachable for authorized profiles or retain its documented successor.
+- R21-113 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L113 | Keep marketing_standout reachable for authorized profiles or retain its documented successor.
+- R21-114 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L114 | Keep marketing_systems reachable for authorized profiles or retain its documented successor.
+- R21-115 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L115 | Keep marketing_uniforms reachable for authorized profiles or retain its documented successor.
+- R21-116 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L116 | Keep permits_insp reachable for authorized profiles or retain its documented successor.
+- R21-117 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L117 | Keep permits_permits reachable for authorized profiles or retain its documented successor.
+- R21-118 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L118 | Keep permits_portals reachable for authorized profiles or retain its documented successor.
+- R21-119 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L119 | Keep permits_review reachable for authorized profiles or retain its documented successor.
+- R21-120 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L120 | Keep sales_act reachable for authorized profiles or retain its documented successor.
+- R21-121 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L121 | Keep sales_bidboard reachable for authorized profiles or retain its documented successor.
+- R21-122 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L122 | Keep sales_crm reachable for authorized profiles or retain its documented successor.
+- R21-123 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L123 | Keep sales_due reachable for authorized profiles or retain its documented successor.
+- R21-124 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L124 | Keep sales_filing reachable for authorized profiles or retain its documented successor.
+- R21-125 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L125 | Keep sales_followups reachable for authorized profiles or retain its documented successor.
+- R21-126 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L126 | Keep sales_hold reachable for authorized profiles or retain its documented successor.
+- R21-127 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L127 | Keep sales_jobs reachable for authorized profiles or retain its documented successor.
+- R21-128 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L128 | Keep sales_kit reachable for authorized profiles or retain its documented successor.
+- R21-129 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L129 | Keep sales_mightbid reachable for authorized profiles or retain its documented successor.
+- R21-130 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L130 | Keep sales_submitted reachable for authorized profiles or retain its documented successor.
+- R21-131 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L131 | Keep service_act reachable for authorized profiles or retain its documented successor.
+- R21-132 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L132 | Keep service_agreements reachable for authorized profiles or retain its documented successor.
+- R21-133 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L133 | Keep service_bonus reachable for authorized profiles or retain its documented successor.
+- R21-134 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L134 | Keep service_callbacks reachable for authorized profiles or retain its documented successor.
+- R21-135 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L135 | Keep service_dispatch reachable for authorized profiles or retain its documented successor.
+- R21-136 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L136 | Keep service_jobs reachable for authorized profiles or retain its documented successor.
+- R21-137 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L137 | Keep service_leadtime reachable for authorized profiles or retain its documented successor.
+- R21-138 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L138 | Keep service_maintenance reachable for authorized profiles or retain its documented successor.
+- R21-139 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L139 | Keep service_materials reachable for authorized profiles or retain its documented successor.
+- R21-140 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L140 | Keep service_quotes reachable for authorized profiles or retain its documented successor.
+- R21-141 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L141 | Keep service_reports reachable for authorized profiles or retain its documented successor.
+- R21-142 | 2026-12-10 | HISTORY | REGRESSIONS-21.md L142 | Keep service_spend reachable for authorized profiles or retain its documented successor.
+- R26-A1 | 2026-12-15 | superseded by 2026-12-16 / R27-A1 | REQUIREMENTS-26.md A1 | Saved sub-tab not in current list is dropped
+- R26-A2 | 2026-12-15 | superseded by 2026-12-16 / R27-A2 | REQUIREMENTS-26.md A2 | Clicking a sidebar tab never leaves that tab
+- R26-A3 | 2026-12-15 | superseded by 2026-12-16 / R27-A3 | REQUIREMENTS-26.md A3 | Admin opens only from the gear
+- R26-A4 | 2026-12-15 | superseded by 2026-12-16 / R27-A4 | REQUIREMENTS-26.md A4 | Reset route subs and old list/drawer preferences once
+- R26-A5 | 2026-12-15 | superseded by 2026-12-16 / R27-A5 | REQUIREMENTS-26.md A5 | Every future layout change bumps schema
+- R26-B1 | 2026-12-15 | superseded by 2026-12-16 / R27-B1 | REQUIREMENTS-26.md B1 | Main content opens by default
+- R26-B2 | 2026-12-15 | superseded by 2026-12-16 / R27-B2 | REQUIREMENTS-26.md B2 | Only drafts, settled, history, archive, CRM, filing, reference start closed
+- R26-B3 | 2026-12-15 | superseded by 2026-12-16 / R27-B3 | REQUIREMENTS-26.md B3 | Single-section Field Reports and Bonus have no collapse arrow
+- R26-B4 | 2026-12-15 | superseded by 2026-12-16 / R27-B4 | REQUIREMENTS-26.md B4 | Finished and answered cards become a whole-card Done group
+- R26-B5 | 2026-12-15 | superseded by 2026-12-16 / R27-B5 | REQUIREMENTS-26.md B5 | Use To Do, never Actions
+- R26-B6 | 2026-12-15 | superseded by 2026-12-16 / R27-B6 | REQUIREMENTS-26.md B6 | Newest good refresh in small top bar
+- R26-B7 | 2026-12-15 | superseded by 2026-12-16 / R27-B7 | REQUIREMENTS-26.md B7 | Every actionable sub-tab has a bubble, summed to Today
+- R26-B8 | 2026-12-15 | superseded by 2026-12-16 / R27-B8 | REQUIREMENTS-26.md B8 | Brighter cards, white inputs, green blocks and oval subs, blue refresh
+- R26-B9 | 2026-12-15 | superseded by 2026-12-16 / R27-B9 | REQUIREMENTS-26.md B9 | Larger desktop sidebar labels and icons
+- R26-B10 | 2026-12-15 | superseded by 2026-12-16 / R27-B10 | REQUIREMENTS-26.md B10 | 3-24 full lion logo, OMNI MECHANICAL and faint watermark
+- R26-B11 | 2026-12-15 | superseded by 2026-12-16 / R27-B11 | REQUIREMENTS-26.md B11 | Phone header, bottom icon bar and same pages
+- R26-B12 | 2026-12-15 | superseded by 2026-12-16 / R27-B12 | REQUIREMENTS-26.md B12 | Pull down to refresh
+- R26-B13 | 2026-12-15 | superseded by 2026-12-16 / R27-B13 | REQUIREMENTS-26.md B13 | Photos open in one viewer with arrows/swipe
+- R26-B14 | 2026-12-15 | superseded by 2026-12-16 / R27-B14 | REQUIREMENTS-26.md B14 | Typing in any box survives refresh
+- R26-B15 | 2026-12-15 | superseded by 2026-12-16 / R27-B15 | REQUIREMENTS-26.md B15 | Show current Claude seat; account switch in two clicks
+- R26-B16 | 2026-12-15 | superseded by 2026-12-16 / R27-B16 | REQUIREMENTS-26.md B16 | Stale source, date and reason; no invented values
+- R26-C01 | 2026-12-15 | superseded by 2026-12-16 / R27-C01 | REQUIREMENTS-26.md C01 | Owner Command has exactly seven named pages
+- R26-C02 | 2026-12-15 | superseded by 2026-12-16 / R27-C02 | REQUIREMENTS-26.md C02 | No Queue, Ask Claude, Wrap-Up or Admin pages in Command
+- R26-C03 | 2026-12-15 | superseded by 2026-12-16 / R27-C03 | REQUIREMENTS-26.md C03 | Today is colored dashboard boxes with top four and inside scroll
+- R26-C04 | 2026-12-15 | superseded by 2026-12-16 / R27-C04 | REQUIREMENTS-26.md C04 | Today boxes appear in Tom's order
+- R26-C05 | 2026-12-15 | superseded by 2026-12-16 / R27-C05 | REQUIREMENTS-26.md C05 | Followed calendar events last and faded
+- R26-C06 | 2026-12-15 | superseded by 2026-12-16 / R27-C06 | REQUIREMENTS-26.md C06 | Bids mine/others; field today/tomorrow reason; lead count/top four
+- R26-C07 | 2026-12-15 | superseded by 2026-12-16 / R27-C07 | REQUIREMENTS-26.md C07 | Every Today item opens its exact item and old items clear
+- R26-C08 | 2026-12-15 | superseded by 2026-12-16 / R27-C08 | REQUIREMENTS-26.md C08 | Email counts today/yesterday and 7/30-day weekday averages
+- R26-C09 | 2026-12-15 | superseded by 2026-12-16 / R27-C09 | REQUIREMENTS-26.md C09 | Email is whole Inbox, no grouping, day newest and within-day oldest
+- R26-C10 | 2026-12-15 | superseded by 2026-12-16 / R27-C10 | REQUIREMENTS-26.md C10 | Full email body and earlier chain collapsed at bottom
+- R26-C11 | 2026-12-15 | superseded by 2026-12-16 / R27-C11 | REQUIREMENTS-26.md C11 | Reply already filled in Tom's voice, full signature/options
+- R26-C12 | 2026-12-15 | superseded by 2026-12-16 / R27-C12 | REQUIREMENTS-26.md C12 | Fill-in and IDK use no brackets, add To Do
+- R26-C13 | 2026-12-15 | superseded by 2026-12-16 / R27-C13 | REQUIREMENTS-26.md C13 | Send only when Tom clicks; Reply all primary
+- R26-C14 | 2026-12-15 | superseded by 2026-12-16 / R27-C14 | REQUIREMENTS-26.md C14 | Send acceptance and mailbox permissions work live
+- R26-C15 | 2026-12-15 | superseded by 2026-12-16 / R27-C15 | REQUIREMENTS-26.md C15 | Drop, predicted File with sticky search, Delete confirmation
+- R26-C16 | 2026-12-15 | superseded by 2026-12-16 / R27-C16 | REQUIREMENTS-26.md C16 | Drafts button, last two weeks, full message/signature/attachments
+- R26-C17 | 2026-12-15 | superseded by 2026-12-16 / R27-C17 | REQUIREMENTS-26.md C17 | Real reply backlog, never imply full draft coverage
+- R26-C18 | 2026-12-15 | superseded by 2026-12-16 / R27-C18 | REQUIREMENTS-26.md C18 | Work/Personal full bubbles, grouped by project
+- R26-C19 | 2026-12-15 | superseded by 2026-12-16 / R27-C19 | REQUIREMENTS-26.md C19 | Reply newest chat in its own project; one card per thing across seats
+- R26-C20 | 2026-12-15 | superseded by 2026-12-16 / R27-C20 | REQUIREMENTS-26.md C20 | Answered chats move down; archive and Done groups
+- R26-C21 | 2026-12-15 | superseded by 2026-12-16 / R27-C21 | REQUIREMENTS-26.md C21 | Right panel New chat/project, Queue and Ask Claude
+- R26-C22 | 2026-12-15 | superseded by 2026-12-16 / R27-C22 | REQUIREMENTS-26.md C22 | Both Claude seats export current full messages
+- R26-C23 | 2026-12-15 | superseded by 2026-12-16 / R27-C23 | REQUIREMENTS-26.md C23 | To Do only Tom Current To Do, urgent first, Waiting right
+- R26-C24 | 2026-12-15 | superseded by 2026-12-16 / R27-C24 | REQUIREMENTS-26.md C24 | Live owner To Do writes persist
+- R26-C25 | 2026-12-15 | superseded by 2026-12-16 / R27-C25 | REQUIREMENTS-26.md C25 | Mgmt To Do assignee sort buttons
+- R26-C26 | 2026-12-15 | superseded by 2026-12-16 / R27-C26 | REQUIREMENTS-26.md C26 | Incidents merge problems needing Tom with clear actions
+- R26-C27 | 2026-12-15 | superseded by 2026-12-16 / R27-C27 | REQUIREMENTS-26.md C27 | Incidents approve fix reaches Claude conversation
+- R26-C28 | 2026-12-15 | superseded by 2026-12-16 / R27-C28 | REQUIREMENTS-26.md C28 | Ideas Business/Personal, parked left, ideas right, newest/project picker
+- R26-C29 | 2026-12-15 | superseded by 2026-12-16 / R27-C29 | REQUIREMENTS-26.md C29 | Ideas ingest parking doc, To Do, notes, email, texts
+- R26-C30 | 2026-12-15 | superseded by 2026-12-16 / R27-C30 | REQUIREMENTS-26.md C30 | Construction exact twelve pages
+- R26-C31 | 2026-12-15 | superseded by 2026-12-16 / R27-C31 | REQUIREMENTS-26.md C31 | This week dispatch above wrap-up planning and full wrap link
+- R26-C32 | 2026-12-15 | superseded by 2026-12-16 / R27-C32 | REQUIREMENTS-26.md C32 | Construction To Do Tom/Josh/Lucas/Crew filters
+- R26-C33 | 2026-12-15 | superseded by 2026-12-16 / R27-C33 | REQUIREMENTS-26.md C33 | KPIs cards/table and full report/job boards in app
+- R26-C34 | 2026-12-15 | superseded by 2026-12-16 / R27-C34 | REQUIREMENTS-26.md C34 | Field yesterday open, five previous/job, recent ten-day history
+- R26-C35 | 2026-12-15 | superseded by 2026-12-16 / R27-C35 | REQUIREMENTS-26.md C35 | Every Lead Times status/date/push button saves and reloads
+- R26-C36 | 2026-12-15 | superseded by 2026-12-16 / R27-C36 | REQUIREMENTS-26.md C36 | Lead Times grouped by job, settled nested deeper
+- R26-C37 | 2026-12-15 | superseded by 2026-12-16 / R27-C37 | REQUIREMENTS-26.md C37 | Time Cards latest and last ten/person, original/edit/schedule/visit/Excel
+- R26-C38 | 2026-12-15 | superseded by 2026-12-16 / R27-C38 | REQUIREMENTS-26.md C38 | Spend Watch flags left, recommendations right
+- R26-C39 | 2026-12-15 | superseded by 2026-12-16 / R27-C39 | REQUIREMENTS-26.md C39 | Service exact owner pages, enlarged today/week grid
+- R26-C40 | 2026-12-15 | superseded by 2026-12-16 / R27-C40 | REQUIREMENTS-26.md C40 | Repairs left/maintenance right; Materials lead times/parts split
+- R26-C41 | 2026-12-15 | superseded by 2026-12-16 / R27-C41 | REQUIREMENTS-26.md C41 | Quotes awaiting approval contain actual pending approvals only
+- R26-C42 | 2026-12-15 | superseded by 2026-12-16 / R27-C42 | REQUIREMENTS-26.md C42 | Service Leads right panel
+- R26-C43 | 2026-12-15 | superseded by 2026-12-16 / R27-C43 | REQUIREMENTS-26.md C43 | Permits four pages, inspections soonest, portal Refresh
+- R26-C44 | 2026-12-15 | superseded by 2026-12-16 / R27-C44 | REQUIREMENTS-26.md C44 | Sales exact owner six pages, no Open jobs/Bid Board
+- R26-C45 | 2026-12-15 | superseded by 2026-12-16 / R27-C45 | REQUIREMENTS-26.md C45 | Sent by anyone removes Pending; Sold action
+- R26-C46 | 2026-12-15 | superseded by 2026-12-16 / R27-C46 | REQUIREMENTS-26.md C46 | Follow-ups all actions, reason to CRM, back to January
+- R26-C47 | 2026-12-15 | superseded by 2026-12-16 / R27-C47 | REQUIREMENTS-26.md C47 | Submitted CRM/Filing buttons; On hold current only/Not bidding
+- R26-C48 | 2026-12-15 | superseded by 2026-12-16 / R27-C48 | REQUIREMENTS-26.md C48 | Finance full Scorecard/Payment Mix/Cash/Savings/ARAP/PL/plan
+- R26-C49 | 2026-12-15 | superseded by 2026-12-16 / R27-C49 | REQUIREMENTS-26.md C49 | Marketing seven pages, photos/count/site fixes/delay/Meta
+- R26-C50 | 2026-12-15 | superseded by 2026-12-16 / R27-C50 | REQUIREMENTS-26.md C50 | Tools native/unified; remove Proposal/Catalog/Quote Request
+- R26-C51 | 2026-12-15 | superseded by 2026-12-16 / R27-C51 | REQUIREMENTS-26.md C51 | Job QR typeahead, construction before service, no download approval
+- R26-C52 | 2026-12-15 | superseded by 2026-12-16 / R27-C52 | REQUIREMENTS-26.md C52 | HR Uniforms and Tool accounts
+- R26-C53 | 2026-12-15 | superseded by 2026-12-16 / R27-C53 | REQUIREMENTS-26.md C53 | Bonus owner two tabs, no outer collapse, exceptions persist
+- R26-D1 | 2026-12-15 | superseded by 2026-12-16 / R27-D1 | REQUIREMENTS-26.md D1 | Four team grants exactly 12/15 lock, Lucas Sales/Marketing extra
+- R26-D2 | 2026-12-15 | superseded by 2026-12-16 / R27-D2 | REQUIREMENTS-26.md D2 | No Bonus/Ideas/Work/Spend/Admin visible to team
+- R26-D3 | 2026-12-15 | superseded by 2026-12-16 / R27-D3 | REQUIREMENTS-26.md D3 | Own mail/To Do/calendar; shared Field/Tools/Portals
+- R26-D4 | 2026-12-15 | superseded by 2026-12-16 / R27-D4 | REQUIREMENTS-26.md D4 | Real Lucas token acceptance
+- R26-D5 | 2026-12-15 | superseded by 2026-12-16 / R27-D5 | REQUIREMENTS-26.md D5 | New board creates link/setup prompt, no Bonus setup instruction
+- R26-D6 | 2026-12-15 | superseded by 2026-12-16 / R27-D6 | REQUIREMENTS-26.md D6 | Construction/Service Done/date/assignment persists, actor Lucas
+- R26-E1 | 2026-12-15 | superseded by 2026-12-16 / R27-E1 | REQUIREMENTS-26.md E1 | Every source refreshes logged off or exact block reported
+- R26-E2 | 2026-12-15 | superseded by 2026-12-16 / R27-E2 | REQUIREMENTS-26.md E2 | Reply drafts in all three shifts; preserve existing rules
+- R26-E3 | 2026-12-15 | superseded by 2026-12-16 / R27-E3 | REQUIREMENTS-26.md E3 | Reply drafts actually cover every Inbox thread
+- R26-E4 | 2026-12-15 | superseded by 2026-12-16 / R27-E4 | REQUIREMENTS-26.md E4 | Use PC where possible, no extra Claude run
+- R26-E5 | 2026-12-15 | superseded by 2026-12-16 / R27-E5 | REQUIREMENTS-26.md E5 | At most one problem email/day; problem-only auto-file
+- R26-E6 | 2026-12-15 | superseded by 2026-12-16 / R27-E6 | REQUIREMENTS-26.md E6 | No sends, BuildOps/QBO writes, public publish or data deletes
+- R26-E7 | 2026-12-15 | superseded by 2026-12-16 / R27-E7 | REQUIREMENTS-26.md E7 | No credential or Claude scheduled task changes
+- R26-F1 | 2026-12-15 | superseded by 2026-12-16 / R27-F1 | REQUIREMENTS-26.md F1 | Jobsite Phase 2 all tests pass, ready 26119 preview
+- R26-F2 | 2026-12-15 | superseded by 2026-12-16 / R27-F2 | REQUIREMENTS-26.md F2 | Jobsite pages unpublished and agent disabled
+- R26-F3 | 2026-12-15 | superseded by 2026-12-16 / R27-F3 | REQUIREMENTS-26.md F3 | Native CDN flush and cached-correct redirect exit zero
+- R26-G1 | 2026-12-15 | superseded by 2026-12-16 / R27-G1 | REQUIREMENTS-26.md G1 | npm test on Windows
+- R26-G2 | 2026-12-15 | superseded by 2026-12-16 / R27-G2 | REQUIREMENTS-26.md G2 | Owner/Lucas 1440/390 every main/sub screenshot and view
+- R26-G3 | 2026-12-15 | superseded by 2026-12-16 / R27-G3 | REQUIREMENTS-26.md G3 | Real installed app signed as tcm/engineering/Lucas
+- R26-G4 | 2026-12-15 | superseded by 2026-12-16 / R27-G4 | REQUIREMENTS-26.md G4 | Every historical request semantically audited, nothing missed
+- R26-G5 | 2026-12-15 | superseded by 2026-12-16 / R27-G5 | REQUIREMENTS-26.md G5 | One PR, report, changes line, no merge
+- R26-X1 | 2026-12-15 | superseded by 2026-12-16 / R27-X1 | REQUIREMENTS-26.md X1 | Dispatch detail include technicians, primary then extras
+- R26-X2 | 2026-12-15 | superseded by 2026-12-16 / R27-X2 | REQUIREMENTS-26.md X2 | Remove Bonus from setup prompts
+- R26-X3 | 2026-12-15 | superseded by 2026-12-16 / R27-X3 | REQUIREMENTS-26.md X3 | Repair stopped PC scheduler and prove next good task write
+- R26-X4 | 2026-12-15 | superseded by 2026-12-16 / R27-X4 | REQUIREMENTS-26.md X4 | Engineering 403: give exact renewal clicks, do not fix credentials
+- R26-X5 | 2026-12-15 | superseded by 2026-12-16 / R27-X5 | REQUIREMENTS-26.md X5 | Email real draft backlog from replymeta
+- R26-H1 | 2026-12-11 | superseded by 2026-12-16 / R27-H1 | REQUIREMENTS-26.md H1 | Replace HeatWise with real native load calc
+- R26-H2 | 2026-11-21 | superseded by 2026-12-16 / R27-H2 | REQUIREMENTS-26.md H2 | Real agency/address rebates search, not invented award values
+- R26-ADD6 | 2026-12-15 | superseded by 2026-12-16 / R27-ADD6 | REQUIREMENTS-26.md ADD6 | 15-minute GET classifier, compact packets, no draft cap, real counts
+- R26-ADD7 | 2026-12-15 | superseded by 2026-12-16 / R27-ADD7 | REQUIREMENTS-26.md ADD7 | Nightly project runbooks in SharePoint, procedure reads those copies
+- R26-ADD8 | 2026-12-15 | superseded by 2026-12-16 / R27-ADD8 | REQUIREMENTS-26.md ADD8 | Fresh plan for 12/16 without stale day rules
+- R26-ADD9a | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9a | REQUIREMENTS-26.md ADD9a | Never block own Graph mailbox because of saved route
+- R26-ADD9b | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9b | REQUIREMENTS-26.md ADD9b | Team scopes are personal Microsoft + read-only shared files
+- R26-ADD9c | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9c | REQUIREMENTS-26.md ADD9c | Operating Review back for all teams; keep Metrics/Time Cards
+- R26-ADD9d | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9d | REQUIREMENTS-26.md ADD9d | Dashboards back in Tools, no owner finance for teams
+- R26-ADD9e | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9e | REQUIREMENTS-26.md ADD9e | Shared tool paths; test every active tool for every team
+- R26-ADD9f | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9f | REQUIREMENTS-26.md ADD9f | Permits stale source/date/why
+- R26-ADD9g | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9g | REQUIREMENTS-26.md ADD9g | Team mail/To Do/calendar load live on open and refresh
+- R26-ADD9h | 2026-12-15 | superseded by 2026-12-16 / R27-ADD9h | REQUIREMENTS-26.md ADD9h | No Bonus on any team board
+- R26-ADD10 | 2026-12-15 | superseded by 2026-12-16 / R27-ADD10 | REQUIREMENTS-26.md ADD10 | Dayplan derives jobs/days/order from bottom JOB LIST
+- R26-H3 | 2026-11-23 | superseded by 2026-12-16 / R27-H3 | REQUIREMENTS-26.md H3 | Department P&L periods, efficiency and specific 2027 sales/install assumptions
+- R26-H4 | 2026-11-22 | superseded by 2026-12-16 / R27-H4 | REQUIREMENTS-26.md H4 | Review requests: completed jobs/projects, no existing review, first three maintenance visits, generic company signature
+- R26-H5 | 2026-12-09 | superseded by 2026-12-16 / R27-H5 | REQUIREMENTS-26.md H5 | Complete maintenance parts/cadence, purchases win, no-filter exceptions, future contracts
+- R26-H6 | 2026-12-09 | superseded by 2026-12-16 / R27-H6 | REQUIREMENTS-26.md H6 | Job/Visit reports retain previous reports with more history
+- R26-H7 | 2026-12-15 | superseded by 2026-12-16 / R27-H7 | REQUIREMENTS-26.md H7 | Collect CC bug reports without losing them
+- R26-H8 | 2026-11-21 | superseded by 2026-12-16 / R27-H8 | REQUIREMENTS-26.md H8 | Identify what moves read USPS Informed Delivery messages
+- R26-H9 | 2026-12-15 | superseded by 2026-12-16 / R27-H9 | REQUIREMENTS-26.md H9 | Keep shared Service Job/Visit and Maintenance Reports for team grants
+- R27-A1 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md A1 | Saved sub-tab not in current list is dropped
+- R27-A2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md A2 | Clicking a sidebar tab never leaves that tab
+- R27-A3 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md A3 | Admin opens only from the gear
+- R27-A4 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md A4 | Reset route subs and old list/drawer preferences once
+- R27-A5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md A5 | Every future layout change bumps schema
+- R27-B1 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B1 | Main content opens by default
+- R27-B2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B2 | Only drafts, settled, history, archive, CRM, filing, reference start closed
+- R27-B3 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B3 | Single-section Field Reports and Bonus have no collapse arrow
+- R27-B4 | 2026-12-16 | OPEN | REQUIREMENTS-27.md B4 | Finished and answered cards become a whole-card Done group
+- R27-B5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B5 | Use To Do, never Actions
+- R27-B6 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B6 | Newest good refresh in small top bar
+- R27-B7 | 2026-12-16 | OPEN | REQUIREMENTS-27.md B7 | Every actionable sub-tab has a bubble, summed to Today
+- R27-B8 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B8 | Brighter cards, white inputs, green blocks and oval subs, blue refresh
+- R27-B9 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md B9 | Larger desktop sidebar labels and icons
+- R27-B10 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md B10 | 3-24 full lion logo, OMNI MECHANICAL and faint watermark
+- R27-B11 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B11 | Phone header, bottom icon bar and same pages
+- R27-B12 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B12 | Pull down to refresh
+- R27-B13 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B13 | Photos open in one viewer with arrows/swipe
+- R27-B14 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B14 | Typing in any box survives refresh
+- R27-B15 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md B15 | Show current Claude seat; account switch in two clicks
+- R27-B16 | 2026-12-16 | OPEN | REQUIREMENTS-27.md B16 | Stale source, date and reason; no invented values
+- R27-C01 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C01 | Owner Command has exactly seven named pages
+- R27-C02 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C02 | No Queue, Ask Claude, Wrap-Up or Admin pages in Command
+- R27-C03 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C03 | Today is colored dashboard boxes with top four and inside scroll
+- R27-C04 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C04 | Today boxes appear in Tom's order
+- R27-C05 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C05 | Followed calendar events last and faded
+- R27-C06 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C06 | Bids mine/others; field today/tomorrow reason; lead count/top four
+- R27-C07 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C07 | Every Today item opens its exact item and old items clear
+- R27-C08 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C08 | Email counts today/yesterday and 7/30-day weekday averages
+- R27-C09 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C09 | Email is whole Inbox, no grouping, day newest and within-day oldest
+- R27-C10 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C10 | Full email body and earlier chain collapsed at bottom
+- R27-C11 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C11 | Reply already filled in Tom's voice, full signature/options
+- R27-C12 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C12 | Fill-in and IDK use no brackets, add To Do
+- R27-C13 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C13 | Send only when Tom clicks; Reply all primary
+- R27-C14 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C14 | Send acceptance and mailbox permissions work live
+- R27-C15 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C15 | Drop, predicted File with sticky search, Delete confirmation
+- R27-C16 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C16 | Drafts button, last two weeks, full message/signature/attachments
+- R27-C17 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C17 | Real reply backlog, never imply full draft coverage
+- R27-C18 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C18 | Work/Personal full bubbles, grouped by project
+- R27-C19 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C19 | Reply newest chat in its own project; one card per thing across seats
+- R27-C20 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C20 | Answered chats move down; archive and Done groups
+- R27-C21 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C21 | Right panel New chat/project, Queue and Ask Claude
+- R27-C22 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C22 | Both Claude seats export current full messages
+- R27-C23 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C23 | To Do only Tom Current To Do, urgent first, Waiting right
+- R27-C24 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C24 | Live owner To Do writes persist
+- R27-C25 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C25 | Mgmt To Do assignee sort buttons
+- R27-C26 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C26 | Incidents merge problems needing Tom with clear actions
+- R27-C27 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C27 | Incidents approve fix reaches Claude conversation
+- R27-C28 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C28 | Ideas Business/Personal, parked left, ideas right, newest/project picker
+- R27-C29 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C29 | Ideas ingest parking doc, To Do, notes, email, texts
+- R27-C30 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C30 | Construction exact twelve pages
+- R27-C31 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C31 | This week dispatch above wrap-up planning and full wrap link
+- R27-C32 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C32 | Construction To Do Tom/Josh/Lucas/Crew filters
+- R27-C33 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C33 | KPIs cards/table and full report/job boards in app
+- R27-C34 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C34 | Field yesterday open, five previous/job, recent ten-day history
+- R27-C35 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C35 | Every Lead Times status/date/push button saves and reloads
+- R27-C36 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C36 | Lead Times grouped by job, settled nested deeper
+- R27-C37 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C37 | Time Cards latest and last ten/person, original/edit/schedule/visit/Excel
+- R27-C38 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C38 | Spend Watch flags left, recommendations right
+- R27-C39 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C39 | Service exact owner pages, enlarged today/week grid
+- R27-C40 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C40 | Repairs left/maintenance right; Materials lead times/parts split
+- R27-C41 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C41 | Quotes awaiting approval contain actual pending approvals only
+- R27-C42 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C42 | Service Leads right panel
+- R27-C43 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C43 | Permits four pages, inspections soonest, portal Refresh
+- R27-C44 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C44 | Sales exact owner six pages, no Open jobs/Bid Board
+- R27-C45 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C45 | Sent by anyone removes Pending; Sold action
+- R27-C46 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C46 | Follow-ups all actions, reason to CRM, back to January
+- R27-C47 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C47 | Submitted CRM/Filing buttons; On hold current only/Not bidding
+- R27-C48 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C48 | Finance full Scorecard/Payment Mix/Cash/Savings/ARAP/PL/plan
+- R27-C49 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C49 | Marketing seven pages, photos/count/site fixes/delay/Meta
+- R27-C50 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C50 | Tools native/unified; remove Proposal/Catalog/Quote Request
+- R27-C51 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C51 | Job QR typeahead, construction before service, no download approval
+- R27-C52 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C52 | HR Uniforms and Tool accounts
+- R27-C53 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C53 | Bonus owner two tabs, no outer collapse, exceptions persist
+- R27-D1 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md D1 | Four team grants exactly 12/15 lock, Lucas Sales/Marketing extra
+- R27-D2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md D2 | No Bonus/Ideas/Work/Spend/Admin visible to team
+- R27-D3 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md D3 | Own mail/To Do/calendar; shared Field/Tools/Portals
+- R27-D4 | 2026-12-16 | OPEN | REQUIREMENTS-27.md D4 | Real Lucas token acceptance
+- R27-D5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md D5 | New board creates link/setup prompt, no Bonus setup instruction
+- R27-D6 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md D6 | Construction/Service Done/date/assignment persists, actor Lucas
+- R27-E1 | 2026-12-16 | OPEN | REQUIREMENTS-27.md E1 | Every source refreshes logged off or exact block reported
+- R27-E2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md E2 | Reply drafts in all three shifts; preserve existing rules
+- R27-E3 | 2026-12-16 | OPEN | REQUIREMENTS-27.md E3 | Reply drafts actually cover every Inbox thread
+- R27-E4 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md E4 | Use PC where possible, no extra Claude run
+- R27-E5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md E5 | At most one problem email/day; problem-only auto-file
+- R27-E6 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md E6 | No sends, BuildOps/QBO writes, public publish or data deletes
+- R27-E7 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md E7 | No credential or Claude scheduled task changes
+- R27-F1 | 2026-12-16 | OPEN | REQUIREMENTS-27.md F1 | Jobsite Phase 2 all tests pass, ready 26119 preview
+- R27-F2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md F2 | Jobsite pages unpublished and agent disabled
+- R27-F3 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md F3 | Native CDN flush and cached-correct redirect exit zero
+- R27-G1 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md G1 | npm test on Windows
+- R27-G2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md G2 | Owner/Lucas 1440/390 every main/sub screenshot and view
+- R27-G3 | 2026-12-16 | OPEN | REQUIREMENTS-27.md G3 | Real installed app signed as tcm/engineering/Lucas
+- R27-G4 | 2026-12-16 | OPEN | REQUIREMENTS-27.md G4 | Every historical request semantically audited, nothing missed
+- R27-G5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md G5 | One PR, report, changes line, no merge
+- R27-X1 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md X1 | Dispatch detail include technicians, primary then extras
+- R27-X2 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md X2 | Remove Bonus from setup prompts
+- R27-X3 | 2026-12-16 | OPEN | REQUIREMENTS-27.md X3 | Repair stopped PC scheduler and prove next good task write
+- R27-X4 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md X4 | Engineering 403: give exact renewal clicks, do not fix credentials
+- R27-X5 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md X5 | Email real draft backlog from replymeta
+- R27-H1 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H1 | Replace HeatWise with real native load calc
+- R27-H2 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H2 | Real agency/address rebates search, not invented award values
+- R27-ADD6 | 2026-12-16 | OPEN | REQUIREMENTS-27.md ADD6 | 15-minute GET classifier, compact packets, no draft cap, real counts
+- R27-ADD7 | 2026-12-16 | OPEN | REQUIREMENTS-27.md ADD7 | Nightly project runbooks in SharePoint, procedure reads those copies
+- R27-ADD8 | 2026-12-16 | OPEN | REQUIREMENTS-27.md ADD8 | Fresh plan for 12/16 without stale day rules
+- R27-ADD9a | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9a | Never block own Graph mailbox because of saved route
+- R27-ADD9b | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9b | Team scopes are personal Microsoft + read-only shared files
+- R27-ADD9c | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9c | Operating Review back for all teams; keep Metrics/Time Cards
+- R27-ADD9d | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9d | Dashboards back in Tools, no owner finance for teams
+- R27-ADD9e | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9e | Shared tool paths; test every active tool for every team
+- R27-ADD9f | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9f | Permits stale source/date/why
+- R27-ADD9g | 2026-12-16 | OPEN | REQUIREMENTS-27.md ADD9g | Team mail/To Do/calendar load live on open and refresh
+- R27-ADD9h | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD9h | No Bonus on any team board
+- R27-ADD10 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md ADD10 | Dayplan derives jobs/days/order from bottom JOB LIST
+- R27-H3 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H3 | Department P&L periods, efficiency and specific 2027 sales/install assumptions
+- R27-H4 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H4 | Review requests: completed jobs/projects, no existing review, first three maintenance visits, generic company signature
+- R27-H5 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H5 | Complete maintenance parts/cadence, purchases win, no-filter exceptions, future contracts
+- R27-H6 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H6 | Job/Visit reports retain previous reports with more history
+- R27-H7 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md H7 | Collect CC bug reports without losing them
+- R27-H8 | 2026-12-16 | OPEN | REQUIREMENTS-27.md H8 | Identify what moves read USPS Informed Delivery messages
+- R27-H9 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md H9 | Keep shared Service Job/Visit and Maintenance Reports for team grants
+
+## CODEX-ROUND31-1217.md
+
+- R31-3-9-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 3-9 | Verify deployments and CI with concrete evidence
+- R31-3-9-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 3-9 | Keep dispatch requests reachable
+- R31-3-9-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 3-9 | Preserve mail data and diagnose restarts without changing accounts
+- R31-12-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 12 | Run background jobs without visible command windows
+- R31-15-18-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 15-18 | Audit every route, button and data date on phone and desktop
+- R31-15-18-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 15-18 | Suppress diagnostics in cards
+- R31-15-18-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 15-18 | Show actual website checks
+- R31-21-25-1 | 2026-12-17 | superseded by 2026-12-19 | CODEX-ROUND31-1217.md 21-25 | Sort action tabs before reports everywhere
+- R31-21-25-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 21-25 | Keep Dashboards off the main navigation
+- R31-21-25-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 21-25 | Move permits out of Tools
+- R31-21-25-4 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 21-25 | Limit the leads drawer to Sales
+- R31-21-25-5 | 2026-12-17 | superseded by 2026-12-18 | CODEX-ROUND31-1217.md 21-25 | Keep Needs You on every main page
+- R31-28-32-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 28-32 | Separate construction and service sales
+- R31-28-32-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 28-32 | Preserve seat-specific sales write limits
+- R31-28-32-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 28-32 | Use actionable correspondence for follow-ups
+- R31-35-39-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 35-39 | Combine lead times and materials
+- R31-35-39-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 35-39 | Distinguish report types
+- R31-35-39-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 35-39 | Show scheduled dispatch
+- R31-35-39-4 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 35-39 | Keep warranty summaries
+- R31-35-39-5 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 35-39 | Preserve closing projects coverage
+- R31-42-47-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 42-47 | Sort closeouts by urgency
+- R31-42-47-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 42-47 | Group warranty by job
+- R31-42-47-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 42-47 | Preserve purchase monitoring
+- R31-42-47-4 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 42-47 | Label billing periods and values
+- R31-50-55-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 50-55 | Scope time cards by department
+- R31-50-55-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 50-55 | Group time by person and job
+- R31-50-55-3 | 2026-12-17 | superseded by 2026-12-17T17:00 | CODEX-ROUND31-1217.md 50-55 | Require extra approval workflow
+- R31-50-55-4 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 50-55 | Keep review information readable on phones
+- R31-58-62-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 58-62 | Display queued photos
+- R31-58-62-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 58-62 | Use Marketing ideas
+- R31-58-62-3 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 58-62 | Show systems needing attention
+- R31-65-69-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 65-69 | Keep order history and supplier controls
+- R31-65-69-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 65-69 | Use original duct pricing behavior
+- R31-72-80-1 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 72-80 | Reduce automation noise and duplicate work
+- R31-72-80-2 | 2026-12-17 | LOCKED | CODEX-ROUND31-1217.md 72-80 | Keep shared functionality across permitted seats
+
+## CODEX-ROUND31b-1217.md
+
+- R31b-3-8-1 | 2026-12-17 17:00 | superseded by 2026-12-18 | CODEX-ROUND31b-1217.md 3-8 | Handle archive operations under the original task
+- R31b-9-14-1 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 9-14 | Verify job results beyond scheduler exit codes
+- R31b-9-14-2 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 9-14 | Keep dispatch current
+- R31b-15-23-1 | 2026-12-17 17:00 | superseded by 2026-12-19 | CODEX-ROUND31b-1217.md 15-23 | Use action-first ordering after Needs You and Dispatch
+- R31b-15-23-2 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 15-23 | Show action outcomes in Command
+- R31b-24-38-1 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 24-38 | Preserve readable desktop sizing
+- R31b-24-38-2 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 24-38 | Retain time approval controls
+- R31b-24-38-3 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 24-38 | Show purchase contents
+- R31b-24-38-4 | 2026-12-17 17:00 | LOCKED | CODEX-ROUND31b-1217.md 24-38 | Keep order and proof actions
+
+## CODEX-ROUND32-FINAL-1218.md
+
+- R32-1-7-1 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 1-7 | Preserve completed work
+- R32-1-7-2 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 1-7 | Never publish customer or company records
+- R32-9-16-1 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 9-16 | Keep private figures out of history
+- R32-9-16-2 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 9-16 | Preserve confirmed closeout decisions
+- R32-9-16-3 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 9-16 | Select relevant company photos
+- R32-9-16-4 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 9-16 | Keep approved logo
+- R32-9-16-5 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 9-16 | Preserve completed supplier cart
+- R32-18-27-1 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 18-27 | Keep the board responsive on phone and desktop
+- R32-18-27-2 | 2026-12-18 | superseded by 2026-12-19 | CODEX-ROUND32-FINAL-1218.md 18-27 | Use Materials immediately after Dispatch
+- R32-18-27-3 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 18-27 | Confirm actual publishing status
+- R32-18-27-4 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 18-27 | Maintain website checks
+- R32-18-27-5 | 2026-12-18 | LOCKED | CODEX-ROUND32-FINAL-1218.md 18-27 | Apply changes across authorized profiles
+
+## Round 34 prompt in chat
+
+- R34-1-3-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 1-3 | First paint below 2 s
+- R34-1-3-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 1-3 | Tab switches below 300 ms
+- R34-1-3-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 1-3 | Cached email and attention views usable within 1.5 s
+- R34-1-3-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 1-3 | Prevent refresh loops
+- R34-1-3-5 | 2026-12-18 | OPEN | Round 34 prompt in chat 1-3 | Verify session reuse after browser restart
+- R34-1-3-6 | 2026-12-18 | LOCKED | Round 34 prompt in chat 1-3 | Support authorized paged inbox reads and team access
+- R34-4-8-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 4-8 | Keep AA contrast and distinct button states
+- R34-4-8-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 4-8 | Avoid overlapping actions
+- R34-4-8-3 | 2026-12-18 | superseded by 2026-12-19 | Round 34 prompt in chat 4-8 | Use colored border stripes by status
+- R34-4-8-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 4-8 | Remove filler text
+- R34-4-8-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 4-8 | Use readable desktop space
+- R34-4-8-6 | 2026-12-18 | LOCKED | Round 34 prompt in chat 4-8 | Provide collapsible side panels
+- R34-9-12-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 9-12 | Suppress single-section jump controls
+- R34-9-12-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 9-12 | Keep consistent secondary tabs
+- R34-9-12-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 9-12 | Use one job number color
+- R34-9-12-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 9-12 | Include job name, job number, PO number, kind and description
+- R34-9-12-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 9-12 | Prioritize actionable problems
+- R34-13-15-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 13-15 | Group attention by board on Command only
+- R34-13-15-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 13-15 | Put outcomes and completed actions last
+- R34-13-15-3 | 2026-12-18 | superseded by 2026-12-18T21:28 | Round 34 prompt in chat 13-15 | Put To Do before Needs You
+- R34-13-15-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 13-15 | Expire daily check-in reminders after three days
+- R34-16-19-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 16-19 | Drop resolved dispatch needs and obsolete location sections
+- R34-16-19-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 16-19 | Keep dense materials rows
+- R34-16-19-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 16-19 | Prioritize exceptions within the report date
+- R34-16-19-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 16-19 | Show visit notes and recommendations
+- R34-16-19-5 | 2026-12-18 | OPEN | Round 34 prompt in chat 16-19 | Verify linked job forms
+- R34-16-19-6 | 2026-12-18 | OPEN | Round 34 prompt in chat 16-19 | Reconcile tasks after schedule meetings and completion evidence
+- R34-20-23-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 20-23 | Limit whole-job dismissal to owner and item exceptions to authorized leads
+- R34-20-23-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 20-23 | Order closeouts by status and date
+- R34-20-23-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 20-23 | Show rolling-year warranties
+- R34-20-23-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 20-23 | Preserve full inline KPI reports
+- R34-20-23-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 20-23 | Keep excluded staff out of time approval
+- R34-24-25-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 24-25 | Restore all sales views
+- R34-24-25-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 24-25 | Lead with follow-ups
+- R34-24-25-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 24-25 | Keep job and agreement pipelines separate by status
+- R34-26-31-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Collections supports editing, drafting, snoozing and removal without replacing AR
+- R34-26-31-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Keep charts with figures
+- R34-26-31-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Separate bank and ledger
+- R34-26-31-4 | 2026-12-18 | OPEN | Round 34 prompt in chat 26-31 | Exclude confirmed paid invoices
+- R34-26-31-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Put unspecified and totals last
+- R34-26-31-6 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Show complete monthly and year comparisons
+- R34-26-31-7 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Keep plan separate
+- R34-26-31-8 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Change log last
+- R34-26-31-9 | 2026-12-18 | LOCKED | Round 34 prompt in chat 26-31 | Avoid duplicate cash and payable views
+- R34-32-38-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Keep Site health, Content, Systems, Marketing ideas, Reviews and Leads in order
+- R34-32-38-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Show contextual marketing panels
+- R34-32-38-3 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Keep weekly post history
+- R34-32-38-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Preserve lead origin and prioritize missing origins
+- R34-32-38-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Verify request and engagement counts
+- R34-32-38-6 | 2026-12-18 | OPEN | Round 34 prompt in chat 32-38 | Refresh ideas and system checks daily
+- R34-32-38-7 | 2026-12-18 | LOCKED | Round 34 prompt in chat 32-38 | Require platform confirmation before showing publication
+- R34-39-43-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 39-43 | Portals belong in the permits panel
+- R34-39-43-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 39-43 | Use uniform tables and order projections
+- R34-39-43-3 | 2026-12-18 | superseded by 2026-12-18T21:28 | Round 34 prompt in chat 39-43 | Rename Bonus
+- R34-39-43-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 39-43 | Keep compensation restricted
+- R34-39-43-5 | 2026-12-18 | LOCKED | Round 34 prompt in chat 39-43 | Ideas supports completion, deferral and recoverable removal
+- R34-39-43-6 | 2026-12-18 | OPEN | Round 34 prompt in chat 39-43 | Use full verified signatures
+- R34-44-49-1 | 2026-12-18 | LOCKED | Round 34 prompt in chat 44-49 | Keep existing calculators usable
+- R34-44-49-2 | 2026-12-18 | LOCKED | Round 34 prompt in chat 44-49 | Preserve per-job QR
+- R34-44-49-3 | 2026-12-18 | superseded by 2026-12-19 | Round 34 prompt in chat 44-49 | Build new calculators and dispatch tools immediately
+- R34-44-49-4 | 2026-12-18 | LOCKED | Round 34 prompt in chat 44-49 | Keep future proposals separate
+- R34-44-49-5 | 2026-12-18 | superseded by 2026-12-19 | Round 34 prompt in chat 44-49 | Package the extension
+
+## Round 34 add-on in chat
+
+- R34A-50-52-1 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 50-52 | Verify agreement delivery through authoritative records
+- R34A-50-52-2 | 2026-12-18 20:07 | superseded by 2026-12-19 | Round 34 add-on in chat 50-52 | Use a bank export
+- R34A-50-52-3 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 50-52 | Reconcile deposited payments by evidence only
+- R34A-53-56-1 | 2026-12-18 20:07 | superseded by 2026-12-19 | Round 34 add-on in chat 53-56 | Pull payroll directly from workstation accounting reports
+- R34A-53-56-2 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 53-56 | Show actual PO types
+- R34A-53-56-3 | 2026-12-18 20:07 | OPEN | Round 34 add-on in chat 53-56 | Backfill report attachments
+- R34A-53-56-4 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 53-56 | Keep initial materials opening below 300 ms
+- R34A-57-60-1 | 2026-12-18 20:07 | superseded by 2026-12-19 | Round 34 add-on in chat 57-60 | Change handoff extension files
+- R34A-57-60-2 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 57-60 | Recheck previous gaps
+- R34A-57-60-3 | 2026-12-18 20:07 | LOCKED | Round 34 add-on in chat 57-60 | Record live versions and remaining evidence
+
+## Round 35 prompt in chat
+
+- R35-0-1 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 0 | Compare v78 inventory to later versions
+- R35-0-2 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 0 | Do not remove routes without a specific instruction
+- R35-0-3 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 0 | Restore Bonus name
+- R35-0-4 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 0 | Keep Review job cards unchanged
+- R35-0-5 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 0 | Preserve original tool behavior
+- R35-1-2-1 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 1-2 | Use meaningful highlights, bubbles, compact text and consistent job numbers
+- R35-1-2-2 | 2026-12-18 21:28 | superseded by 2026-12-18T22:21 | Round 35 prompt in chat 1-2 | Move subpages to the left
+- R35-1-2-3 | 2026-12-18 21:28 | superseded by 2026-12-19 | Round 35 prompt in chat 1-2 | Shift content when right panels open
+- R35-1-2-4 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 1-2 | Prevent navigation resets
+- R35-3-4-1 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Keep Needs You before To Do
+- R35-3-4-2 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Sort empty groups last
+- R35-3-4-3 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Show every inbox message and active chat in jump lists
+- R35-3-4-4 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Keep incident explanations readable
+- R35-3-4-5 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Separate bid references from ideas
+- R35-3-4-6 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Advance Friday planning views
+- R35-3-4-7 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Keep reports adjacent
+- R35-3-4-8 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Preserve approval and closeout role boundaries
+- R35-3-4-9 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 3-4 | Preserve private finance access
+- R35-5-6-1 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 5-6 | Keep previous and current compensation periods open
+- R35-5-6-2 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 5-6 | Use projection cards for future periods
+- R35-5-6-3 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 5-6 | Preserve customer and bid history
+- R35-5-6-4 | 2026-12-18 21:28 | LOCKED | Round 35 prompt in chat 5-6 | Keep AP detail below the dashboard
+- R35-5-6-5 | 2026-12-18 21:28 | superseded by 2026-12-18T22:21 | Round 35 prompt in chat 5-6 | Make Planner primary
+- R35-5-6-6 | 2026-12-18 21:28 | superseded by 2026-12-19 | Round 35 prompt in chat 5-6 | Build the extension
+
+## Round 35 add-on A in chat
+
+- R35A-A1-1 | 2026-12-18 21:42 | superseded by 2026-12-18T22:21 | Round 35 add-on A in chat A1 | Publish at the scheduled time using a PC fallback
+- R35A-A1-2 | 2026-12-18 21:42 | LOCKED | Round 35 add-on A in chat A1 | Check publication by ID and link
+- R35A-A1-3 | 2026-12-18 21:42 | LOCKED | Round 35 add-on A in chat A1 | Report failures without duplicate posting
+- R35A-A2-1 | 2026-12-18 21:42 | superseded by 2026-12-19T21:08 | Round 35 add-on A in chat A2 | Automate bank homepage reads
+- R35A-A2-2 | 2026-12-18 21:42 | LOCKED | Round 35 add-on A in chat A2 | Preserve bank and book labels and timestamps
+- R35A-A2-3 | 2026-12-18 21:42 | LOCKED | Round 35 add-on A in chat A2 | Never retry a signed-out session in a loop
+- R35A-A3-1 | 2026-12-18 21:42 | superseded by 2026-12-18T22:21 | Round 35 add-on A in chat A3 | Flag follow-up at seven days
+- R35A-A3-2 | 2026-12-18 21:42 | superseded by 2026-12-18T23:18 | Round 35 add-on A in chat A3 | Read another user mailbox
+- R35A-A3-3 | 2026-12-18 21:42 | LOCKED | Round 35 add-on A in chat A3 | Track each agreement folder by customer and outcome
+
+## Round 35 add-on C and resume corrections in chat
+
+- R35C-1-2-1 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 1-2 | Keep subtabs on top
+- R35C-1-2-2 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 1-2 | Use equal button shapes, clear selection and attached counts
+- R35C-1-2-3 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 1-2 | Never wrap a tab label
+- R35C-1-2-4 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 1-2 | Prioritize notified pages after fixed ordering
+- R35C-3-1 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Keep the left rail jump-only
+- R35C-3-2 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Use compact ellipsized text
+- R35C-3-3 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Omit short single-section lists
+- R35C-3-4 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Keep endpoints and active tracking
+- R35C-3-5 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Use expandable people, project and date groups
+- R35C-3-6 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 3 | Collapse the phone jump drawer
+- R35C-4-5-1 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 4-5 | Respect approved spacing and hierarchy
+- R35C-4-5-2 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 4-5 | Keep management task heading, standard checkboxes, grouped counts and amber overdue state
+- R35C-6-1 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Schedule approved posts on the platform only
+- R35C-6-2 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Stop on scheduling rejection
+- R35C-6-3 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Use fourteen-day follow-up
+- R35C-6-4 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Keep Omni-created launchers hidden
+- R35C-6-5 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Exclude sandbox documents
+- R35C-6-6 | 2026-12-18 22:21 | LOCKED | Round 35 add-on C and resume corrections in chat 6 | Use approved folder, CRM, document and owner CC evidence
+
+## CODEX-ROUND36-TOOLS.md
+
+- R36-1-8-1 | 2026-12-18 | LOCKED | CODEX-ROUND36-TOOLS.md 1-8 | Preserve source calculations and safety boundaries
+- R36-9-16-1 | 2026-12-18 | superseded by 2026-12-19 | CODEX-ROUND36-TOOLS.md 9-16 | Build additional gas, duct, fittings, geometry and load tools now
+- R36-9-16-2 | 2026-12-18 | LOCKED | CODEX-ROUND36-TOOLS.md 9-16 | Preserve job QR access
+- R36-17-26-1 | 2026-12-18 | superseded by 2026-12-19 | CODEX-ROUND36-TOOLS.md 17-26 | Build new controls, drawing, manual, closeout and submission launchers immediately
+- R36-17-26-2 | 2026-12-18 | superseded by 2026-12-19 | CODEX-ROUND36-TOOLS.md 17-26 | Update extension skills
+- R36-17-26-3 | 2026-12-18 | LOCKED | CODEX-ROUND36-TOOLS.md 17-26 | Defer repeat-work scan
+
+## CODEX-ROUND37-BOARD.md
+
+- R37-4-18-1 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 4-18 | Inventory all earlier requirements, screenshots, blockers and profile-specific access before changes
+- R37-19-29-1 | 2026-12-19 00:11 | superseded by 2026-12-19T18:23 | CODEX-ROUND37-BOARD.md 19-29 | Use older palette and component dimensions
+- R37-19-29-2 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 19-29 | Preserve approved review cards and original logo
+- R37-19-29-3 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 19-29 | Share components and mobile behavior
+- R37-30-36-1 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 30-36 | Keep secondary pages in the top row
+- R37-30-36-2 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 30-36 | Keep group jumps on the left
+- R37-30-36-3 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 30-36 | Prevent settings and page overlap
+- R37-37-56-1 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 37-56 | Keep actionable Command items, readable job data, full inline reports, complete sales navigation, private Finance, uniform detail and original tools
+- R37-37-56-2 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 37-56 | Verify every reported gap with data
+- R37-57-62-1 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 57-62 | Preserve approved behavior on every seat
+- R37-57-62-2 | 2026-12-19 00:11 | LOCKED | CODEX-ROUND37-BOARD.md 57-62 | No extension work
+
+## CODEX-ROUND38-BOARD.md
+
+- R38-1-12-1 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 1-12 | Read every linked source
+- R38-1-12-2 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 1-12 | Inventory the earlier partial rows
+- R38-1-12-3 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 1-12 | Keep existing user work
+- R38-13-30-1 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 13-30 | Use shared cc-ui controls and cards
+- R38-13-30-2 | 2026-12-19 17:28 | superseded by 2026-12-19T18:23 | CODEX-ROUND38-BOARD.md 13-30 | Use previous design tokens
+- R38-13-30-3 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 13-30 | No per-page frame variations
+- R38-31-38-1 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 31-38 | Enforce CI navigation, readability, mobile and component checks
+- R38-39-56-1 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 39-56 | Validate each feed against its real source
+- R38-39-56-2 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 39-56 | Preserve signed-in profile boundaries
+- R38-39-56-3 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 39-56 | Keep changes shared
+- R38-57-59-1 | 2026-12-19 17:28 | superseded by 2026-12-19T17:36 | CODEX-ROUND38-BOARD.md 57-59 | Park existing tools
+- R38-57-59-2 | 2026-12-19 17:28 | LOCKED | CODEX-ROUND38-BOARD.md 57-59 | Park new tools, HR proposals and the repeat-work scan
+
+## Round 38 add-on T and correction in chat
+
+- R38T-T-1 | 2026-12-19 17:36 | LOCKED | Round 38 add-on T and correction in chat T | Preserve all five original tools including calculations, inputs, results, data and behavior
+- R38T-T-2 | 2026-12-19 17:36 | LOCKED | Round 38 add-on T and correction in chat T | The pipe and plumbing originals are single HTML files
+- R38T-T-3 | 2026-12-19 17:36 | LOCKED | Round 38 add-on T and correction in chat T | The remaining three originals come from ZIPs
+- R38T-T-4 | 2026-12-19 17:36 | LOCKED | Round 38 add-on T and correction in chat T | Keep private copies and desktop and phone comparisons
+- R38T-T-5 | 2026-12-19 17:36 | LOCKED | Round 38 add-on T and correction in chat T | Use shared tools for every eligible profile
+
+## TOM-BOARD-NOTES-1218-2128.md
+
+- N1-3-17-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 3-17 | Keep controls readable and stationary
+- N1-3-17-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 3-17 | Put Needs You first with empty groups last
+- N1-3-17-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 3-17 | Start side panels below the header
+- N1-3-17-4 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 3-17 | Do not duplicate Needs attention on Needs You
+- N1-18-35-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 18-35 | Condense email by sender and subject
+- N1-18-35-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 18-35 | Preserve chat jumps and endpoints
+- N1-18-35-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 18-35 | Keep Bonus name
+- N1-18-35-4 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 18-35 | Explain incidents plainly
+- N1-18-35-5 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 18-35 | Put people in the management list
+- N1-36-52-1 | 2026-12-18 21:28 | OPEN | TOM-BOARD-NOTES-1218-2128.md 36-52 | Include all permitted idea channels
+- N1-36-52-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 36-52 | Explain deferred work
+- N1-36-52-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 36-52 | Keep meaningful card emphasis
+- N1-53-80-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 53-80 | Include the original daily and weekly schedule
+- N1-53-80-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 53-80 | Preview next week
+- N1-53-80-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 53-80 | Count elapsed PO days from creation
+- N1-53-80-4 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 53-80 | Keep order state separate from search controls
+- N1-81-112-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 81-112 | Group reports by job and day
+- N1-81-112-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 81-112 | Keep the approval action
+- N1-81-112-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 81-112 | Highlight changed time and missed lunch in amber
+- N1-81-112-4 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 81-112 | Preserve approved week view and compact daily view
+- N1-113-165-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 113-165 | Keep role-limited exemptions, complete KPI reports and department navigation
+- N1-113-165-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 113-165 | Align Service with Construction
+- N1-166-201-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 166-201 | Preserve service notes and actual form access
+- N1-166-201-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 166-201 | Count only current maintenance cycles
+- N1-166-201-3 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 166-201 | Keep financial totals private
+- N1-202-245-1 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 202-245 | Restore sales pages and finance sections
+- N1-202-245-2 | 2026-12-18 21:28 | LOCKED | TOM-BOARD-NOTES-1218-2128.md 202-245 | Preserve permit order, employee uniform details and original calculator layouts
+
+## TOM-BOARD-NOTES-1219-0011.md
+
+- N2-2-40-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 2-40 | Keep approved tabs, use visible actions and limit each page to one header
+- N2-41-80-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 41-80 | Preserve left jump and right attention behavior without losing space
+- N2-41-80-2 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 41-80 | Keep the phone controls usable
+- N2-81-132-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 81-132 | Keep closeout and report layouts consistent
+- N2-81-132-2 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 81-132 | Preserve metric symmetry and card depth
+- N2-81-132-3 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 81-132 | Match operations across departments
+- N2-133-170-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 133-170 | Keep Bonus name, follow-ups first and no duplicate Needs You
+- N2-133-170-2 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 133-170 | Center the secondary row
+- N2-133-170-3 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 133-170 | No pink or arbitrary status color
+- N2-171-204-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 171-204 | Make cash issues actionable
+- N2-171-204-2 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 171-204 | Keep the right panel clear
+- N2-171-204-3 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 171-204 | Hide unnecessary content metadata
+- N2-205-241-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 205-241 | Verify decisions, suggestions and test lead filtering
+- N2-205-241-2 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 205-241 | Put portals on the right
+- N2-205-241-3 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 205-241 | Park HR proposals
+- N2-242-269-1 | 2026-12-19 00:11 | LOCKED | TOM-BOARD-NOTES-1219-0011.md 242-269 | Keep original tools intact, employee uniform orders readable and earlier approvals protected
+
+## TOM-BOARD-NOTES-1219-1728.md
+
+- N3-2-24-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 2-24 | Restore legible symbols and distinct main icons
+- N3-2-24-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 2-24 | Preserve side navigation and approved page dimensions
+- N3-25-50-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 25-50 | Keep inbox totals first
+- N3-25-50-2 | 2026-12-19 17:28 | OPEN | TOM-BOARD-NOTES-1219-1728.md 25-50 | Verify visible delivery within fifteen minutes
+- N3-25-50-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 25-50 | Separate signature preview from reply text
+- N3-25-50-4 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 25-50 | Keep incident width
+- N3-51-80-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 51-80 | Preserve To Do groups and drawer positions
+- N3-51-80-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 51-80 | Exclude archived chats
+- N3-51-80-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 51-80 | Keep project groups expandable
+- N3-81-114-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 81-114 | Source real suggestions
+- N3-81-114-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 81-114 | Keep current dispatch needs and future starts separate
+- N3-81-114-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 81-114 | Preserve user actions
+- N3-115-147-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 115-147 | Keep materials as one sortable table
+- N3-115-147-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 115-147 | Separate project reports from service visits
+- N3-115-147-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 115-147 | Open actual attachments
+- N3-148-174-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 148-174 | Put amber exceptions first
+- N3-148-174-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 148-174 | Preserve closeout cards and compact warranty content
+- N3-175-206-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 175-206 | Preserve inline KPI details
+- N3-175-206-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 175-206 | Balance metrics
+- N3-175-206-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 175-206 | Keep Review cards and improve summary and exception action
+- N3-207-232-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 207-232 | Keep reports before time cards
+- N3-207-232-2 | 2026-12-19 17:28 | OPEN | TOM-BOARD-NOTES-1219-1728.md 207-232 | Base compensation totals on verified records and distinguish projections
+- N3-233-263-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 233-263 | Put sales totals below the tab row and above filters
+- N3-233-263-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 233-263 | Use consistent follow-up cards
+- N3-233-263-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 233-263 | Backfill leads only from authorized sources
+- N3-264-299-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 264-299 | Keep invoices below summary and vendor cards equal
+- N3-264-299-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 264-299 | Keep collections separate
+- N3-264-299-3 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 264-299 | Restore Scorecard and retain the plan
+- N3-300-310-1 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 300-310 | Preserve original tools
+- N3-300-310-2 | 2026-12-19 17:28 | LOCKED | TOM-BOARD-NOTES-1219-1728.md 300-310 | Apply mobile equivalents everywhere
+
+## TOM-BOARD-NOTES-1219-1819.md
+
+- N4-2-15-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 2-15 | Remove redundant Command buttons, routine notices and decorative card logos
+- N4-2-15-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 2-15 | Keep complementary area colors
+- N4-16-34-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 16-34 | Show reply suggestions, date counts and open chats
+- N4-16-34-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 16-34 | Separate editable text from signature
+- N4-35-41-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 35-41 | Use plain descriptions and short dates in Ideas
+- N4-42-61-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 42-61 | Include dispatch holidays
+- N4-42-61-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 42-61 | Keep material rows together
+- N4-42-61-3 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 42-61 | Show field reports and service visits in their own views
+- N4-62-84-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 62-84 | Keep approved check-ins, clear severity, equal warranty cards and department filters
+- N4-85-95-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 85-95 | Balance metrics and preserve Review job cards
+- N4-85-95-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 85-95 | Remove redundant refresh text
+- N4-96-114-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 96-114 | Keep service report order and distinguish real forms from visit PDFs
+- N4-115-126-1 | 2026-12-19 18:19 | OPEN | TOM-BOARD-NOTES-1219-1819.md 115-126 | Use verified payment evidence
+- N4-115-126-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 115-126 | Keep active bids as cards and leads visible
+- N4-127-139-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 127-139 | Restore top-line Scorecard
+- N4-127-139-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 127-139 | Keep header and tab row stationary
+- N4-127-139-3 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 127-139 | Share email editing across sections
+- N4-140-156-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 140-156 | Remove duplicate site checks
+- N4-140-156-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 140-156 | Dock permit panel handle to its edge
+- N4-140-156-3 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 140-156 | Show current and last uniform orders by person
+- N4-157-176-1 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 157-176 | Preserve every original calculator tab
+- N4-157-176-2 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 157-176 | No tool frames or inner page scroll
+- N4-157-176-3 | 2026-12-19 18:19 | LOCKED | TOM-BOARD-NOTES-1219-1819.md 157-176 | Prevent overlapping electrical controls
+
+## Round 39 shared contract
+
+- R39-11-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L11 | COLORS (green is the base, color is used everywhere for meaning and per-tab identity; no brown, no magenta/pink, no muddy amber, no "75 shades of green"):
+- R39-12-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L12 | Page bg #0B1410; surface #13201A; surface-2 #1A2C23; border #2A4436; text #F2F5F3; muted text #A9B8AF.
+- R39-13-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L13 | Brand: dark Kelly #1F7A3F (primary buttons), neon #39FF6A (selected states, small highlights only).
+- R39-14-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Tab accents (icons, section headers, left-menu group headers, top-tile values, chart series): Command #39FF6A, Ideas #A3E635, Construction #FF8A3D, Service #4DA3FF, Sales #2EC4B6, Finance #FFC83D, Marketing #9B8CFF, Permits #34D399, HR #22D3EE, Bonus #F4D35E, Tools #818CF8.
+- R39-14-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Restore the main-menu icons (the colored icons Tom had before Round 37) in these colors.
+- R39-15-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L15 | Status: good #22C55E, attention #F59E0B (clean amber, never brownish), problem #EF4444, info #3B82F6.
+- R39-16-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L16 | Job/project numbers: #4DD0E1, bold, EVERYWHERE a job or project number appears (cards, tables, lists, menus, emails previews).
+- R39-17-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L17 | CARD (base = the Construction Review job card, which stays untouched):
+- R39-18-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L18 | bg linear-gradient(180deg,#1A2C23,#13201A); border 1px #2A4436; radius 14px; shadow 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); padding 16px.
+- R39-19-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L19 | Header: job # (job color) + title 15px/700 white + status bubble right-aligned.
+- R39-19-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L19 | Then a 1-2 line description in muted text.
+- R39-20-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L20 | KPI chips row: chip bg #0F1A15, 1px border in the chip's color at 40%, radius 10px; value 20-22px/700 in status or tab-accent color; label 11px uppercase muted.
+- R39-21-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L21 | Bubbles (flags/tags): pill radius 999px, background = color at 18%, border = color at 55%, text = color, 12px/600, small shadow.
+- R39-22-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L22 | Lists inside cards: bullets with a small accent-colored dot, short lines, bold lead word.
+- R39-22-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L22 | NEVER white caret (▸ / >) lists, never paragraph blobs.
+- R39-23-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L23 | Footer: buttons ALWAYS in the same place and order on every card: [primary action] [Ask Claude] [Snooze] [Dismiss] [Open] right-aligned on one row.
+- R39-23-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L23 | Primary = #1F7A3F filled; others = outline #3A5A48. 13px/600, radius 8px, height 32px.
+- R39-24-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L24 | Equal heights in a grid: body clamps at 220px with a "See more" link.
+- R39-24-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L24 | Photos: PhotoStrip fills card width, 2 rows, click to enlarge.
+- R39-25-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L25 | Attention card: 2px border #F59E0B + bg rgba(245,158,11,.10); problem card: #EF4444 same way.
+- R39-25-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L25 | Attention/problem cards sort to the TOP of their list.
+- R39-26-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L26 | GRID: repeat(auto-fill,minmax(340px,1fr)); gap 16px; rows balanced (6 tiles = 6 or 3+3, never 5+1).
+- R39-27-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | STAT TILES: one row at the very top of every page (counts, "emails today/yesterday", totals).
+- R39-27-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Value 28px/800 in tab accent or status color, label muted.
+- R39-27-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Never at the bottom of a page.
+- R39-28-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L28 | LAYOUT (identical on every tab, nothing jumps between tabs):
+- R39-29-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L29 | Header 64px.
+- R39-29-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L29 | Subtab row: its own centered line directly under the header, SAME position on every tab.
+- R39-30-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L30 | Left: main menu rail (colored icons) + jump menu 230px.
+- R39-30-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L30 | Jump menu = designed panel: group headers in the tab accent color, collapsible groups (projects in Work/Personal), active row with neon left marker, Top/Bottom as small icon buttons.
+- R39-31-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L31 | Content column: fixed max width 1440px, centered in the space between the left and right panels, SAME width on every tab.
+- R39-32-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L32 | Right panel 300px lives in the RIGHT gutter (free space), open by default, never pushes or covers content.
+- R39-32-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L32 | Its tab handle is attached to the panel edge and moves with it; closed = slim tab at the screen edge.
+- R39-33-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L33 | Phone 390px: menus become drawers; cards 1 per row; no sideways scroll anywhere.
+- R39-34-1 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L34 | EMAIL (one EmailCard used on Email, follow-ups, collections, reviews, agreements): To / Subject / body (starts "Hi <first name>,", Tom's voice from the tom-live-voice profile) / a "Signature: Tom Mitchell (Outlook)" chip with preview.
+- R39-34-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L34 | Sent mail carries the exact Outlook signature (images, colors, links).
+- R39-34-3 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L34 | Collections use an AR/billing signature built from Tom's exact signature layout with AR details swapped.
+- R39-34-4 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L34 | Prove signature-on-send with one test DRAFT (not sent) to Tom's own address and a screenshot of the draft in Outlook.
+- R39-35-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L35 | TEXT RULE: no computer speak anywhere (JSON, ok false, true/false, null, ids, file paths, timestamps like 2026-10-13T..., "source", "writer", "board notes", agents).
+- R39-35-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L35 | Dates as "Mon 12/21".
+- R39-37-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L37 | ## PART B - CI (fail the release): palette-only colors; computer-speak regex; tab order; tiles above cards; equal card heights per row; content column same x/width on every tab (measure in screenshot test); no horizontal scroll at 390; no iframe/embedded page for tools.
+- R39-40-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L40 | 1.
+- R39-40-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L40 | Command: Needs You (remove the top row of Command/Sales/Permits... buttons - the left menu does that; email stat tiles at top; only items that need Tom: drop PTO, proposal-sent, password-change, FYI mail); To Do (dones as cards, not a list; right panel per Part A); Email (inbox current within 15 min - fix the lag, drafts generated for mail that needs a reply and shown with the EmailCard); Incidents; Work/Personal (only truly OPEN chats - check is_archived and last activity; projects collapsible; message text formatted like Claude: bullets/bold, no raw carets); Mgmt To Do.
+- R39-41-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | 2.
+- R39-41-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Construction: tab order Dispatch, To Do, Materials, Field Reports, Job/Visit Reports, Daily Check-ins, Time Cards, Closeout, Warranty, KPIs, Metrics, Review.
+- R39-41-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Dispatch shows BuildOps holiday markouts; Needed this week (merged) current only; Coming up = new next week.
+- R39-41-4 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Materials as one DataTable (no per-job file-explorer blocks).
+- R39-41-5 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L41 | Field Reports = project field reports + forms attached; Job/Visit Reports = service-job visits only (no project visits) - both same card.
+- R39-41-6 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Daily check-ins: amber issues clear and on top.
+- R39-41-7 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Warranty: equal cards with See more; visit notes inline.
+- R39-41-8 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | KPIs: delete the empty Commercial/Residential construction summary carets; put department in the filter drop-down; sort cards problems first then by job number; keep the inline KPI report exactly.
+- R39-41-9 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Metrics: centered, symmetric.
+- R39-41-10 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Review: cards untouched; remove the refresh line; top table tighter with more useful columns; Request exception clearly visible.
+- R39-42-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L42 | 3.
+- R39-42-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L42 | Service: mirror Construction exactly (order Dispatch, To Do, Materials, Visit Reports, Maintenance Reports, Daily Check-ins, Time Cards, Warranty, Metrics, Review).
+- R39-42-3 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L42 | To Do: attention items on top. "Open job form" opens the actual BuildOps maintenance/visit FORMS (attachments), not the visit report; show forms on field and maintenance reports.
+- R39-43-1 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L43 | 4.
+- R39-43-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L43 | Bonus: Commissions rebuilt per 5:28 PM notes with real data from SharePoint (HR/Accounting commission files) and QuickBooks payroll/bills, read-only; tiles on top.
+- R39-44-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L44 | 5.
+- R39-44-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L44 | Sales: order = subtab row, then StatTiles, then authorized person and All filter, then content.
+- R39-44-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L44 | Follow-ups use EmailCard.
+- R39-44-4 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L44 | Active bids = cards.
+- R39-44-5 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L44 | Leads (Construction + Service) backfilled as far back as data exists, with sources; delete the [TEST] lead; leads panel per Part A.
+- R39-45-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L45 | 6.
+- R39-45-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L45 | Finance: Scorecard back where it was (top line, as before Round 37); P&L exactly per NEXT-PROMPT-NOTES-R34; 2027 Plan its own tab; AP/AR dashboard first, invoice detail collapsed at bottom; vendor cards equal; Collections uses EmailCard with AR signature; fix-its explain themselves; bank balance from the QBO homepage script (private session required).
+- R39-46-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L46 | 7.
+- R39-46-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L46 | Marketing: no logos in card bodies; one set of site-health cards (remove the duplicate crawl/links/images set); website checks readable; Systems/Ideas/Content queue in cc-ui.
+- R39-47-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L47 | 8.
+- R39-47-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L47 | Permits: portals right panel per Part A (wide, tab moves with it).
+- R39-47-3 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L47 | HR: Uniforms by person view + current order on top, last order second; Tool accounts as a clean table.
+- R39-47-4 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L47 | Ideas: remove all computer speak; equal cards.
+- R39-48-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L48 | 9.
+- R39-48-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L48 | Tools: built INTO the board page (no iframe, no inner scroll window).
+- R39-48-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L48 | HPWH Sizer with ALL its original tabs (Size It, Equipment, Method, Gas to Electric Codes) from tool-originals/HPWH; Pipe, Plumbing, Duct, Welding pricers 1:1 from tool-originals, styled with cc-ui; Electrical pricer: no overlapping words, no sideways scroll.
+- R39-48-4 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L48 | Side-by-side screenshots vs originals.
+- R39-49-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L49 | 10.
+- R39-49-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L49 | Phone pass: every area at 390px.
+
+## Round 40 prompt and 21:05 add-on
+
+- R40-1-1 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 1 | Store only the five approved role, organization, site, phone and mailbox lines in private SharePoint
+- R40-1-2 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 1 | Keep the owner Collections save and preview
+- R40-1-3 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 1 | No individual name in billing
+- R40-2-1 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 2 | Copy the actual Outlook settings signature and verify inline image, colors and links without sending
+- R40-3-1 | 2026-12-19 20:55 | superseded by 2026-12-19T21:05 | Round 40 prompt and 21:05 add-on 3 | Retry local payroll reports
+- R40-3-2 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Use the designated private payroll folder once available
+- R40-3-3 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Keep unresolved payments unallocated
+- R40-3-4 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Verify one real form
+- R40-3-5 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Verify live inbox arrival
+- R40-3-6 | 2026-12-19 20:55 | superseded by 2026-12-19T21:08 | Round 40 prompt and 21:05 add-on 3 | Run one bank check only
+- R40-4-1 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 4 | Run each tools/test-*.cjs and record all outcomes
+- R40-4-2 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 4 | Never infer business success from a screenshot
+
+## AGENTS.md and Tom memory-first correction
+
+- MEM-1-1 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 1 | Read all sources and this ledger before each area
+- MEM-1-2 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 1 | Keep superseded lines with dates
+- MEM-1-3 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 1 | Lock approvals and all unchanged, unchallenged behavior
+- MEM-1-4 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 1 | Update implemented rules in the same commit
+- MEM-2-1 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 2 | Inventory v137 and v152 before code changes
+- MEM-2-2 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 2 | Revert unsupported differences
+- MEM-2-3 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 2 | Link regression evidence and rule IDs in the report
+- MEM-3-1 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 3 | One header, tab row, main rail, jump panel and right panel owner across profiles
+- MEM-3-2 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 3 | Keep the left edge visible
+- MEM-3-3 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 3 | Remove dead overrides at their owners
+- MEM-3-4 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 3 | Do not add numbered scripts or stylesheets
+- MEM-4-1 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 4 | Every implemented instruction needs a locked test
+- MEM-4-2 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 4 | Require npm test and npm run test:locked before merge
+- MEM-4-3 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 4 | Compare all desktop and phone screenshots before merge
+- MEM-4-4 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 4 | No unrelated visual changes
+- MEM-5-1 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 5 | No sends, logins, password entry, external deletion, bank window access or extension changes
+- MEM-5-2 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 5 | Keep all business records and contacts out of Git
+- MEM-5-3 | 2026-12-19 21:08 | LOCKED | AGENTS.md and Tom memory-first correction 5 | Never grant data PASS from layout alone
+
+## Implementation record
+
+- MEM-3-1, MEM-3-2, MEM-3-3, R39-29-1, R39-29-2, R39-30-1, R39-32-1, R39-32-2 (2026-12-19) - The shared frame uses index.html, app.js paintNav, the jump rail in app35.js and the drawer in app18.js. Badge classification moves with the renderer, including its existing assertion. Counts and route permissions remain the responsibility of their data sources.
+- MEM-4-1, MEM-4-2, MEM-4-3, MEM-4-4 (2026-12-19) - Run the locked suite and existing tests before merging. Keep visual comparisons in the private evidence directory.
+- R39-48-3 (2026-12-19) Keep Welding Pricer in the fallback catalog as well as the shared catalog. Classify it as a calculator without pending approvals.

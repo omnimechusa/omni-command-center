@@ -40,7 +40,7 @@ for(const row of inventory){
     assert(direct.test(source)||dynamicLead,'No background badge reader writes '+key);
   }else assert(row.criterion&&row.criterion.length>20,'Informational route needs a reason: '+key);
 }
-assert.match(app5,/data-badge-source|dataset\.badgeSource/,'Sub-tab pills must expose badge source classification');
+assert.match(app,/data-badge-source|dataset\.badgeSource/,'Sub-tab pills must expose badge source classification');
 assert.match(app5,/WR\.model\.actions\.filter/,'Dynamic Wrap-Up lanes must have action-backed badges');
 assert.match(app5,/group==='TOM'\|\|a\.owner==='Tom'/,'Wrap-Up badges must count Tom-owned actions only');
 assert.match(app6,/a\.severity === 'red' \|\| a\.severity === 'amber'/,'Service Needs You must include amber alerts');
