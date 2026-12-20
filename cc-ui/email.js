@@ -250,7 +250,7 @@
   const previousCollections=V.finance_collections;
   V.finance_collections=async function(...args){
     const html=await previousCollections.apply(this,args);
-    return billingAllowed()?'<button type="button" class="btn" data-x="setupBilling38">Set up billing signature</button>'+html:html;
+    return billingAllowed()?'<button type="button" class="btn" data-x="setupBilling38">Billing signature</button>'+html:html;
   };
   X.setupBilling38=async()=>{
     if(!billingAllowed())return;
@@ -260,7 +260,7 @@
       throw error;
     });
     CCProfiles.stable(epoch);
-    const fields=[['name','Name','text'],['title','Title','text'],['email','Email','email'],['phone','Phone','tel']];
+    const fields=[['title','Role','text'],['company','Company','text'],['website','Website','text'],['phone','Office phone','tel'],['email','Email','email']];
     sheet('<h2>Accounts Receivable</h2><p>Use the approved billing contact. This changes the signature on future collection drafts. It does not change the sending mailbox.</p>'+
       '<form id="billing-identity38" class="cc-email-fields">'+fields.map(([key,label,type])=>
        '<label>'+label+'<input type="'+type+'" name="'+key+'" required maxlength="100" value="'+escape(existing?.[key]||'')+'"></label>').join('')+
@@ -270,8 +270,8 @@
       e.preventDefault();
       const message=form.querySelector('[role="status"]'),button=form.querySelector('button');
       const profile=Object.fromEntries(fields.map(([key])=>[key,form.elements.namedItem(key).value.trim()]));
-      if(Object.values(profile).some(v=>!v)||!/^[+().\d\s-]{7,25}$/.test(profile.phone)){
-        message.textContent='Fill all four fields and check the phone number.';return;
+      if(!validBilling40(profile)){
+        message.textContent='Enter the role, company, website, phone and email.';return;
       }
       button.disabled=true;
       try{
@@ -279,34 +279,29 @@
         if(existing)await rpcOp('write',{path:'boards/finance/billing-signature38-backup-'+Date.now()+'.json',content:JSON.stringify(existing)});
         CCProfiles.stable(epoch);
         await rpcOp('write',{path:'boards/'+billingPath,content:JSON.stringify(profile)});
-        message.textContent='Saved. Close this window and choose Preview signature on a collection draft.';
+        CCProfiles.stable(epoch);
+        delete mem['r18.'+billingPath];
+        message.textContent='Saved.';
+        const preview=document.createElement('button');
+        preview.className='btn';preview.type='button';preview.dataset.ccSignature='billing';
+        preview.textContent='Preview';form.append(preview);
       }catch{message.textContent='The signature could not be saved. Check your SharePoint connection.';button.disabled=false;}
     };
   };
+  function validBilling40(p) {
+    return p && ['title','company','website','phone','email'].every(k=>typeof p[k]==='string' && p[k].trim() && !/[\r\n]/.test(p[k])) &&
+      /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(p.website) && /^(?:O-)?[+().\d\s-]{7,25}$/.test(p.phone) &&
+      /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(p.email);
+  }
   async function billingSignature() {
-    const profile = await boardRead18('finance/billing-signature38.json').catch(() => null);
-    if (!profile?.name || !profile.title || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '') ||
-        !/^[+().\d\s-]{7,25}$/.test(profile.phone || '')) {
-      throw Error('Accounts Receivable needs a confirmed signature name, title, email and phone.');
-    }
-    const html = await tomSignature.load();
-    const doc = markup(html);
-    const signature = doc.getElementById('Signature');
-    if (!signature) throw Error('The Outlook signature is unavailable.');
-    const walk = doc.createTreeWalker(signature, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) {
-      const node = walk.currentNode;
-      node.data = node.data.replace(/\bTom Mitchell\b/gi, () => profile.name)
-        .replace(/\b(?:President|Owner)\b/gi, () => profile.title)
-        .replace(/\b(?:tcm|tom\.mitchell)@[^\s<]+/gi, () => profile.email)
-        .replace(/(?:[OM]-)?\(425\)\s*(?:906|443)[-\s]*\d{4}/g, () => profile.phone);
-    }
-    for (const link of signature.querySelectorAll('a[href]')) {
-      const href = link.getAttribute('href');
-      if (/^mailto:(?:tcm|tom\.mitchell)@/i.test(href)) link.href = 'mailto:' + profile.email;
-      if (/^tel:.*(?:9067700|4432093)/i.test(href.replace(/[^\d:a-z+]/gi, ''))) link.href = 'tel:' + profile.phone.replace(/[^\d+]/g, '');
-    }
-    return doc.body.innerHTML;
+    if(!billingAllowed())throw Error('Billing is restricted to the owner.');
+    const profile=await boardRead18(billingPath).catch(()=>null);
+    if(!validBilling40(profile))throw Error('Open Billing signature to confirm the billing details.');
+    const {title,company,website,phone,email}=profile;
+    const link=(href,text)=>'<a href="'+escape(href)+'">'+escape(text)+'</a>';
+    return '<div id="Signature" style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'+
+      ['<strong>'+escape(title)+'</strong>',escape(company),link('https://'+website,website),
+       link('tel:'+phone.replace(/[^\d+]/g,''),phone),link('mailto:'+email,email)].join('<br>')+'</div>';
   }
 
   document.addEventListener('click', event => {
