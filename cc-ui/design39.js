@@ -332,6 +332,19 @@ if(!main.querySelector(':scope>.stats38')){
  if(sections.length){main.insertAdjacentHTML('afterbegin',ui.Stats(sections.map((n,i)=>ui.StatTile(all(n,'.card:not(.card .card)').filter(x=>!x.closest('details:not(.r24-list)')).length,['Ideas','Parked','Suggested'][i])).join('')));tiles(main)}
  else {const top=main.querySelector('.stats38');if(top)main.prepend(top)}
 }}cards();words(view);
+  const tablePage=['finance','hr','permits'].includes(cur.tab)||cur.tab==='bonus'&&sub()==='commissions'||['construction','service'].includes(cur.tab)&&['callbacks','timecards','warranty'].includes(sub());
+  if(tablePage)for(const table of all(view,'table:not(.materials39)')){
+    if(table.closest('[data-ccview]'))continue;
+    const head=table.tHead?.rows[0]||table.rows[0];
+    if(!head)continue;
+    const labels=all(head,'th').map(n=>n.textContent.trim());
+    table.classList.add('phone39');
+    if(labels.length&&!head.querySelector('button,a,select,input,[data-x],[onclick]'))head.classList.add('phoneHead39');
+    for(const row of table.rows)if(row!==head||!labels.length)[...row.cells].forEach((cell,i)=>{
+      const title=cell.dataset.label||cell.dataset.col39||cell.dataset.hr39||labels[i];
+      if(title&&cell.colSpan===1)cell.dataset.phone39=title;
+    });
+  }
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 
 
