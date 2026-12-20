@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['command','construction','service','bonus']);
+ const ui=CCUI, areas=new Set(['sales','command','construction','service','bonus']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -268,7 +268,10 @@
   if(['construction','service','bonus'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();
   const main=view.querySelector('.drawer-main18')||view;
-  tiles(main);cards();words(view);
+  tiles(main);if(cur.tab==='sales'){const nav=main.querySelector(':scope>.sales-pages31');
+if(nav)main.prepend(nav);
+for(const c of all(main,'article.card,.cc-email-card,.card:has([data-x="bid"])'))c.classList.add('frame39');
+for(const n of all(main,'.seg:not(.sales-pages31)'))n.classList.add('filter39');}cards();words(view);
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 
 

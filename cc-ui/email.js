@@ -147,13 +147,14 @@
 
   function serviceComposers(root) {
     if (cur.tab !== 'sales' || sub() !== 'service') return;
-    for (const section of root.querySelectorAll('.section31')) {
-      if (section.querySelector(':scope > h2')?.textContent.trim() !== 'Follow-ups') continue;
-      let agreement = false;
+    for (const section of root.querySelectorAll('.section31,details[data-fold24]')) {
+      const label = section.querySelector(':scope > h2,:scope > summary')?.textContent.trim();
+      if (!/^(?:Follow-ups|Quotes|Sent agreements)$/i.test(label || '')) continue;
+      let agreement = /agreement/i.test(label);
       for (const child of [...section.children]) {
         if (child.tagName === 'H3') agreement = /agreement/i.test(child.textContent);
         if (!child.matches('article.card:not(.cc-email-card)')) continue;
-        const title = child.querySelector('h3')?.textContent.trim();
+        const title = child.querySelector('h3,.t,h4,strong')?.textContent.trim();
         if (!title) continue;
         const subject = input('data-cc-service-subject', (agreement ? 'Maintenance agreement' : 'Service quote') + ' for ' + title);
         const to = input('data-cc-service-to');
@@ -513,7 +514,28 @@
     })))};
   }
   const previousLeadDrawer = leadDrawer18;
-  let historical = null;
+  let historical = null, requestedHistory39;
+  function backfill39(epoch) {
+    if(!CCProfiles.owner() || requestedHistory39===epoch) return;
+    requestedHistory39=epoch;
+    launchLeadSearch().then(feed=>{
+      CCProfiles.stable(epoch);
+      historical={epoch,feed};
+      if(cur.tab!=='sales'||!feed.rows.length)return;
+      const dept=sub(),box=view.querySelector('.cc-sales-leads');
+      if(!box)return;
+      const doc=markup(leadItems([],feed.rows,dept).html);
+      const grid=box.querySelector('.grid38');
+      if(!grid)return;
+      const displayed=new Set(Array.from(grid.children,x=>x.querySelector('h3,.t,strong')?.textContent));
+      for(const item of Array.from(doc.body.querySelectorAll('.item38'))){
+        const label=item.querySelector('h3,.t,strong')?.textContent;
+        if(label&&displayed.has(label))continue;
+        item.classList.add('frame39');grid.append(item);
+      }
+      box.querySelector('h3').textContent=(dept==='service'?'Service':'Construction')+' leads ('+grid.children.length+')';
+    }).catch(()=>{});
+  }
   leadDrawer18 = async (dept, main) => {
     if (cur.tab !== 'sales') return previousLeadDrawer(dept, main);
     const epoch = CCProfiles.epoch;
@@ -522,6 +544,7 @@
       CCProfiles.owner() ? L.leads().catch(() => []) : []
     ]);
     CCProfiles.stable(epoch);
+    setTimeout(()=>backfill39(epoch),400);
     const live = historical?.epoch === epoch ? historical.feed : null;
     const messages = recent.map(m => ({id:m.id,title:m.subject,date:m.receivedDateTime,preview:m.bodyPreview,url:m.webLink,source:originLead(m)}));
     const listing = leadItems(saved || [], [...messages,...(live?.rows || [])], dept);
