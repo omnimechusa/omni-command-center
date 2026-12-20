@@ -67,14 +67,24 @@
       ? total(entries.filter(row => /^\d{4}-\d{2}-\d{2}$/.test(row.paidDate || '') &&
         row.paidDate.slice(0, 7) >= quarterStart && row.paidDate <= todayYMD() && Number.isFinite(row.paid))
         .map(row => row.paid)) : null;
+    const ledger = data.jobPaidSnapshots || [];
+    const purchases = (data.commissionPurchases39 || []).filter(r => Number.isFinite(r.paid));
+    const payroll = (data.paymentEvidence || []).filter(r => Number.isFinite(r.paid) && r.period);
+    const asOf = new Date(day(data.asOf) + 'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const amount = n => Number.isFinite(n) ? usd(n) : '\u2014';
+    const quarterPurchases = purchases.filter(r => r.paidDate.slice(0,7)>=quarterStart && r.paidDate<=todayYMD());
     const tiles = Stats([
-      StatTile(usd(backOwed), 'Total back owed'),
-      StatTile(usd(completeTotal(prior.map(row => row.earned))), 'Last month’s commissions'),
-      StatTile(usd(paidThisQuarter), 'Paid this quarter'),
-      StatTile(usd(next ? total(projections.filter(row => row.month === next).map(row => row.amount)) : null),
-        next ? 'Next projection · ' + monthLabel(next) : 'Next projection')
+      StatTile(amount(backOwed ?? completeTotal(ledger.map(x=>x.owed))), backOwed == null ? 'Job balances owed ? '+asOf : 'Total back owed'),
+      StatTile(amount(completeTotal(prior.map(row => row.earned))), monthLabel(last)+' commissions'),
+      StatTile(amount(paidThisQuarter ?? completeTotal(quarterPurchases.map(r=>r.paid))), paidThisQuarter==null?'Quarter payments ? purchases only':'Paid this quarter'),
+      StatTile(amount(next ? total(projections.filter(row => row.month === next).map(row => row.amount)) : null),
+        next ? 'Next projection ? ' + monthLabel(next) : 'Next projection')
     ].join(''));
-
+    const terms = data.programRules || {};
+    const rates = [['Standard',terms.salesStandard],['Competitive',terms.salesCompetitive],['Finder',terms.finder],['Manager',terms.salesManager]].filter(([,n])=>Number.isFinite(n));
+    const more = (rates.length ? fold('Commission rates',Stats(rates.map(([k,n])=>StatTile(Number((n*100).toFixed(3))+'%',k)).join(''))) : '') +
+      (ledger.length ? fold('Job balances ? '+asOf,DataTable(['Job','Department','Paid','Owed'],ledger.map(x=>[textCell(x.job),textCell(x.department),amount(x.paid),amount(x.owed)]))) : '') +
+      (purchases.length || payroll.length ? fold('Payments by person',DataTable(['Person','Date or period','Payment','Paid'],[...purchases,...payroll].map(x=>[textCell(x.payee),textCell(x.paidDate||x.period),x.period?'Payroll':'Purchase',amount(x.paid)]))) : '');
     const history = months.map(month => {
       const people = new Map();
       for (const row of entries.filter(item => item.month === month)) {
@@ -88,23 +98,23 @@
         const paid = completeTotal(jobs.map(row => row.paid));
         const jobRows = jobs.map(row => [
           textCell([row.job, row.jobName].filter(Boolean).join(' ')),
-          textCell(row.component), usd(row.earned), usd(row.paid), textCell(day(row.paidDate))
+          textCell(row.component), amount(row.earned), amount(row.paid), textCell(day(row.paidDate))
         ]);
-        return [textCell(name), usd(owed), usd(paid),
-          usd(owed === null || paid === null ? null : Math.max(0, owed - paid)),
+        return [textCell(name), amount(owed), amount(paid),
+          amount(owed === null || paid === null ? null : Math.max(0, owed - paid)),
           fold('Jobs (' + jobs.length + ')', DataTable(['Job', 'Item', 'Owed', 'Paid', 'Paid date'], jobRows))
         ];
       });
-      return fold(month, rows.length
+      return fold(monthLabel(month), rows.length
         ? DataTable(['Person', 'Owed', 'Paid', 'Back owed', 'Jobs'], rows)
-        : '<p>Commission calculations are unavailable for this month.</p>', month === current || month === last);
+        : '<p>Awaiting this month\u2019s calculations.</p>', month === current || month === last);
     }).join('');
 
-    return tiles + '<h2>Commissions</h2>' + history + (projections.length
+    return tiles + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
       ? '<h2>Projections</h2>' + Grid(projections.map(row => ItemCard({
         title: String(row.payee || 'Commission projection'),
         description: monthLabel(row.month),
-        body: Stats(StatTile(usd(row.amount), 'Projected')) + '<p>' + textCell(row.job) + '</p>'
+        body: Stats(StatTile(amount(row.amount), 'Projected')) + '<p>' + textCell(row.job) + '</p>'
       })).join('')) : '');
   };
 

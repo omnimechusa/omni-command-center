@@ -191,3 +191,6 @@ body.cc-design[data-frame39]{
  body.cc-design[data-frame39] #view .warranty-period-values31 b{font:700 18px system-ui!important;color:var(--accent39)!important;white-space:normal!important}
  @media(max-width:899px){body.cc-design[data-frame39] #view .stats38.warranty-summary31{grid-template-columns:1fr!important}}
 }
+
+html body.cc-design[data-frame39="bonus"] #view#view .stats38 {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.cc-design[data-frame39="bonus"] #view#view .value39 {font-size:clamp(17px,4.5vw,28px)!important;white-space:nowrap!important}
