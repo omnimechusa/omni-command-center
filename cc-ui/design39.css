@@ -125,3 +125,49 @@ body.cc-design[data-frame39]{
  body.cc-design[data-frame39] #view .results-scroll31{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))!important;gap:16px!important}
  body.cc-design[data-frame39] #view .result31{padding:16px!important;border:1px solid var(--line39)!important;box-shadow:var(--shadow39)!important;border-radius:14px!important;background:linear-gradient(180deg,var(--raised39),var(--surface39))!important}
 }
+
+@layer board39{
+ body.cc-design[data-frame39] #view {
+  & .grid39>.frame39[hidden]{display:none!important}
+  & :is(.job-number34,.job-number31,.job-no,.job35){color:var(--job39)!important;font-weight:700!important}
+  & .lead-controls27{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important;gap:10px}
+  & .lead-controls27 :is(input,select){width:100%!important;max-width:100%!important}
+  & .materials39{display:block!important;max-width:100%!important;width:100%!important}
+  & .materials39 :is(thead,tbody){display:block!important}
+  & .materials39 thead tr{display:flex!important;gap:5px!important;flex-wrap:wrap!important}
+  & .materials39 th{padding:0!important;width:auto!important}
+  & .materials39 tbody tr[data-lead-row27]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;background:var(--surface39)!important;border-bottom:1px solid var(--line39)!important;padding:8px!important;gap:6px!important;scroll-margin-top:126px}
+  & .materials39 tbody td{display:block!important;padding:5px!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;border:none!important}
+  & .materials39 td[data-label]::before{content:attr(data-label)!important;display:block!important;color:var(--accent39)!important;font:600 11px system-ui!important}
+  & .materials39 td:last-child{grid-column:1/-1}
+  & .materials39 td .acts{display:flex!important;flex-wrap:wrap!important;gap:6px}
+  & .materials39 tr[data-waiting-order35]{border:2px solid var(--attention39)!important}
+  & .grid39{margin:16px 0}
+  & .grid39 .job-kpi-inline35{grid-column:1/-1}
+  & .frame39 :is(.record-bullets35,.visit-fact34){font-size:14px;line-height:1.45}
+  & .frame39 .photos38{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  & .frame39 .photos38 img{width:100%!important;object-fit:cover}
+  & .frame39 .pill{align-self:flex-start}
+  @media(max-width:899px){& .materials39 tbody tr[data-lead-row27]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ }
+}
+
+@layer board39{
+ body.cc-design[data-frame39] #view .materials39 :is(.po-description31,td,td>*,th){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ body.cc-design[data-frame39] #view .materials39 thead tr{padding:0!important;width:100%!important;box-sizing:border-box!important}
+ body.cc-design[data-frame39] #view .materials39 .acts button{white-space:normal!important;height:auto!important}
+ body.cc-design[data-frame39] #view .reference27:has(.source-age27),body.cc-design[data-frame39] #view .photo-strip27 .reference27,body.cc-design[data-frame39] #view .field-report-current .reference27{display:none!important}
+ body.cc-design[data-frame39] #view .grid39>.frame39[hidden]{display:none!important}
+ body.cc-design[data-frame39] #view .frame39 .footer39 :is(.btn,button){padding-inline:6px!important}
+ body.cc-design[data-frame39] #view .day-calendar31{background:var(--raised39)!important;border-color:var(--line39)!important}
+ body.cc-design[data-frame39] #view .frame39 .pill{width:auto!important;max-width:100%!important}
+ body.cc-design[data-frame39] #view .frame39 .closeout-chip37{background:var(--chip39)!important}
+}
+
+@layer board39{
+ @media(max-width:899px){
+  body.cc-design[data-frame39] #view .dispatch-matrix21,body.cc-design[data-frame39] #view .dispatch-matrix21 :is(tbody,tr,td,th){display:block!important;position:static!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  body.cc-design[data-frame39] #view .dispatch-matrix21 :is(thead,td.empty39){display:none!important}
+  body.cc-design[data-frame39] #view .dispatch-matrix21 td[data-day39]::before{display:block;content:attr(data-day39);color:var(--accent39);font-weight:700}
+ }
+}

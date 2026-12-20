@@ -132,7 +132,8 @@
       }
     });
     const todayFeed = {...feed, visits: [...(feed.visits || []), ...(feed.nextVisits || [])]};
-    return CCDayCalendar31(todayFeed, family) +
+    const closures=markouts.filter(m=>inRange(dateKey(m),start,end)).map(m=>new Date(dateKey(m)+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}));
+    return (closures.length?'<p class="tag39 hot">Holiday markouts: '+esc([...new Set(closures)].join(' and '))+'</p>':'')+CCDayCalendar31(todayFeed, family) +
       (holidayOn(today).length ? '<p><b>Today</b> · ' + holidayOn(today).map(row => esc(row.title || row.job_name || 'Holiday')).join(' · ') + '</p>' : '') +
       doc.body.innerHTML;
   }

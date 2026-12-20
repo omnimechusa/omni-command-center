@@ -189,7 +189,7 @@ V.construction_field = async () => { let d; try { d = await L.field(); } catch (
   const jobKey=r=>String(r.job_no||r.job||'?'), groups=new Map(); for(const r of all){const key=jobKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const photoRows=new Map(await Promise.all(all.map(async r=>[r,await fieldDropPhotos1204(r,'field')])));
   const meta=r=>[r.author,r.crew?'crew '+r.crew:'',r.hours?r.hours+' hrs':'',r.weather].filter(Boolean).map(esc).join(' · ');
-  const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (noIssues(r)?'<strong class="no-issues34">No issues</strong>':r.text?`<div class="p">${esc(r.text)}</div>`:'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
+  const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (noIssues(r)?'<strong class="no-issues34">No issues</strong>':r.text?`<div class="p">${esc(r.text)}</div>`:'')+(globalThis.CCUI?.forms39?.(r,jobKey(r))||'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
   const mini=r=>`<article class="previous-report" data-report-jump35="${esc(r.job||r.job_no)}" data-report-day35="${esc(String(r.date).slice(0,10))}" data-report-key27="${esc(String(r.id||jobKey(r)+'|'+r.date))}" data-report-title27="${esc((r.job_no||r.job||'Field report')+' '+r.date)}"><div class="s"><b>${esc(dayS(r.date))}</b> · ${meta(r)}</div>${body(r)}</article>`;
   const moreByJob=new Map();
   X.fieldMoreReports15=async(d0,b)=>{const remaining=moreByJob.get(d0.key)||[], batch=remaining.splice(0,30), list=b.closest('details')?.querySelector('[data-previous-list]');if(list&&batch.length)list.insertAdjacentHTML('beforeend',batch.map(mini).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';};

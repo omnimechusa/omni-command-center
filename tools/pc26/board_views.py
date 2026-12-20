@@ -184,7 +184,10 @@ def build(output=OUTPUT,today=None,ui_source=None):
  metrics=metrics_projection(summary,read(boards/'finance/pl_class.json'),read(boards/'finance/paymix-pc.json'),read(boards/'finance/scorecard/status.json'),today,read(boards/'finance/department-margins.json') if (boards/'finance/department-margins.json').exists() else None)
  timecards=timecard_projection(read(boards/'reports/items.json'),index,SYNC)
  source=ui_source or AGENT/'maint/ui-fields.json'
- if source.exists():dispatch,timecards=apply_ui_fields(dispatch,timecards,read(source),index)
+ if source.exists():
+  ui=read(source)
+  dispatch,timecards=apply_ui_fields(dispatch,timecards,ui,index)
+  dispatch['markouts']=ui.get('markouts',[])
  return {'dispatch/week.json':dispatch,'metrics/departments.json':metrics,'metrics/team-departments.json':team_metrics_projection(metrics),'timecards/people.json':timecards}
 def run(dry=False,target=None,ui_source=None):
  with lock(HOME,dry):

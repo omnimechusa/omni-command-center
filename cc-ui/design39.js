@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['command']);
+ const ui=CCUI, areas=new Set(['command','construction']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -159,8 +159,77 @@
   }
   for(const chip of all(view,'.cc-email-receipt span:first-child'))chip.classList.add('tag39');
  }
+ ui.forms39=(r,number)=>{
+  const files=[...(Array.isArray(r.forms)?r.forms:[]),...(Array.isArray(r.attachments)?r.attachments.filter(f=>/form/i.test(f.kind||f.type||f.name||'')):[])];
+  if(r.formUrl)files.push({url:r.formUrl});
+  return files.map(f=>{const url=f.url||f.webUrl||f.downloadUrl||f.formUrl;
+   return /^https:\/\//i.test(url||'')&&url!==r.url?source1204(url,'Open job form #'+number+(f.name?' - '+f.name:'')):''}).join('');
+ };
+ function operations(){
+  if(sub()==='kpis'){
+   view.querySelector(':scope>.muted')?.remove();
+   const groups=all(view,':scope>.kpi-group21');
+   if(!groups.length)return;
+   const controls=document.createElement('label'),filter=document.createElement('select'),grid=document.createElement('div');
+   grid.className='grid39';filter.id='department39';controls.textContent='Department ';controls.append(filter);filter.add(new Option('All departments',''));
+   groups[0].before(controls,grid);
+   const jobs=[],summaries=[];
+   for(const group of groups){
+    const label=group.querySelector('summary,h2')?.textContent.trim()||'Other';
+    filter.add(new Option(label,label));
+    for(const card of all(group,'.grid38>.card')){
+     const title=card.querySelector('h3')?.textContent||'';
+     const problem=card.matches('.warn,.bad,[data-tone=amber],[data-tone=red]')||/problem|behind|over budget|at risk|negative|losing/i.test(card.textContent);
+     if(problem)card.dataset.tone='amber';
+     jobs.push({card,label,no:Number(title.match(/\d{4,}/)?.[0]||Infinity),problem});
+    }
+    const details=group.querySelector(':scope>details');
+    if(details){const title=details.querySelector('summary');if(title)title.textContent=label+' totals';details.open=false;summaries.push(details)}
+   }
+   if(!jobs.length){controls.remove();grid.remove();return}
+   jobs.sort((a,b)=>Number(b.problem)-Number(a.problem)||a.no-b.no);
+   grid.append(...jobs.map(r=>r.card));grid.after(...summaries);groups.forEach(n=>n.remove());
+   filter.onchange=()=>{for(const {card,label} of jobs)card.hidden=!!filter.value&&label!==filter.value;CCLayout35.buildNav()};
+  }
+  if(sub()==='week'||sub()==='dispatch'){
+   for(const table of all(view,'table.dispatch-matrix21')){
+    const labels=all(table,'thead th').map(n=>n.textContent);
+    for(const row of all(table,'tbody tr'))[...row.cells].slice(1).forEach((c,i)=>{c.dataset.day39=labels[i+1];if(!c.textContent.trim())c.classList.add('empty39')});
+   }
+   const dates=all(view,'thead th').filter(n=>/holiday/i.test(n.textContent)).map(n=>n.textContent.replace(/holiday/ig,'').trim());
+   if(dates.length&&!view.querySelector('.tag39.hot')){const chip=document.createElement('p');chip.className='tag39 hot';chip.textContent='Holiday markouts: '+dates.join(' and ');view.prepend(chip)}
+  }
+  if(sub()==='checkins')for(const n of all(view,'.item38'))if(/issue|concern/i.test(n.querySelector('.pill')?.textContent||'')&&!/no issue/i.test(n.textContent))n.dataset.tone='amber';
+  if(sub()==='materials')for(const t of all(view,'table:has([data-lead-row27])')){
+   t.classList.add('materials39');const headings=all(t,'thead th').map(h=>h.textContent);
+   for(const row of all(t,'tr[data-lead-row27]'))[...row.cells].forEach((c,i)=>c.dataset.label=headings[i]);
+  }
+  if(sub()==='review'){
+   const host=view.querySelector('[data-ccview]');
+   let attempts=0,watch;
+   const tighten=()=>{
+    if(!host?.isConnected)return;
+    const r=host.shadowRoot,t=r?.querySelector('.pts-table');
+    if(!t&&++attempts<40){setTimeout(tighten,125);return;}
+    if(r&&!watch){watch=new MutationObserver(tighten);watch.observe(r,{subtree:true,childList:true})}
+    if(!t||t.dataset.tighter39)return;
+    t.dataset.tighter39='1';
+    for(const n of all(r,'.ccv-note,.stamp,.asof,.dir-meta,small,p'))if(/^refreshed|^refresh(?:ed)?\s*[:]/i.test(n.textContent.trim())&&!n.closest('.rv-check,.card'))n.hidden=true;
+    const header=t.querySelector('thead tr');if(!header||header.cells.length!==5)return;
+    const h=document.createElement('th');h.textContent='Change';header.append(h);
+    for(const row of t.tBodies[0].rows){
+     if(row.cells.length!==5)continue;
+     const [a,b]=[2,3].map(i=>row.cells[i].textContent.trim());
+     const change=row.insertCell();if(a.endsWith('%')&&b.endsWith('%')&&[a,b].every(x=>Number.isFinite(parseFloat(x)))){
+      const diff=parseFloat(b)-parseFloat(a);change.textContent=(diff>0?'+':'')+Number(diff.toFixed(2))+' pts';
+     }
+    }
+   };tighten();
+  }
+ }
  function decorate(){
   if(cur.tab==='command')command();
+  if(['construction','service'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();
   const main=view.querySelector('.drawer-main18')||view;
   tiles(main);cards();words(view);

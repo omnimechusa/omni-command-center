@@ -17,7 +17,7 @@
  V.service_dispatch=async()=>{const feed=await opsRead21('dispatch/week.json');return dayCalendar(feed,'Service')+freshness('dispatch/week.json',feed)+weekMatrix21(feed,'Service');};
  V.construction_week=async()=>{const feed=await opsRead21('dispatch/week.json');return dayCalendar(feed,'Construction')+noLeads(await old.construction_week());};
  // Project visit reports live in the field export, not the Service job index.
- V.construction_visits=async()=>'<h2>Construction project visit reports</h2>'+noLeads(await old.construction_field())+'<details><summary>Construction service-job visit history</summary>'+noLeads(await old.construction_visits())+'</details>';
+ V.construction_visits=async()=>noLeads(await old.construction_visits());
  const visitWire=W.construction_visits;W.construction_visits=()=>{visitWire?.();W.construction_field?.();};
  const filters=store.get('warrantyColumns31',{}),column=r=>P.warrantyColumn({...r,jobType:r.type});
  V.service_callbacks=async()=>{

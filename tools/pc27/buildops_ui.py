@@ -50,6 +50,16 @@ def dept(value):
  value=str(value or '').replace('/Maintenance','').replace('/Maintennace','').strip()
  return value if value in ('Commercial Construction','Residential Construction','Commercial Service','Residential Service') else value
 
+def holiday_marks39(dispatch):
+ # Publish dates only. Employee lists and other absences stay private.
+ counts={}
+ for event in dispatch.get('nonVisitEvents',[]) or []:
+  if event.get('_deleted') or event.get('isActive') is False or event.get('deletedDateTime'):continue
+  if str(event.get('name','')).strip().casefold()!='holiday' or str(event.get('status','')).casefold() in ('cancelled','canceled','deleted'):continue
+  start=iso(event.get('plannedStartTimeUTC'))
+  if start:counts[start[:10]]=counts.get(start[:10],0)+1
+ return [{'title':'Holiday','date':day,'event_type':'Holiday','assignments':count} for day,count in sorted(counts.items())]
+
 def normalize_dispatch(payload,employees,departments,projects,jobs):
  names={r['id']:name(r) for r in employees};result=[]
  for kind in ('manDays','visits'):
@@ -126,7 +136,7 @@ def collect(bo,now=None,requester=None,days=77,raw_target=None):
    cursor=stop
  if raw_target:atomic(raw_target,{'entries':entries,'payroll':payroll,'events':events,'employees':employees,'source_updated_at':now.isoformat()})
  index=read(OUTPUT/'boards/service/jobs-index.json')
- return {'version':1,'source_updated_at':now.isoformat(),'events':events,'people':timecards(entries,payroll,events,employees,index),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
+ return {'version':1,'source_updated_at':now.isoformat(),'events':events,'markouts':holiday_marks39(dispatch),'people':timecards(entries,payroll,events,employees,index),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
 
 def run(dry=False,target=None):
  if dry:
