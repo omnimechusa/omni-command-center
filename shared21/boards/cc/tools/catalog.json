@@ -24,6 +24,12 @@
     "full": "https://claude.ai/artifact/R5LuNWXNvoAP7k975G6nhC"
   },
   {
+    "id": "weld",
+    "name": "Welding Pricer",
+    "page": "boards/weld/index.html",
+    "what": "Price fabricated welding work."
+  },
+  {
     "id": "elec",
     "name": "Electrical Pricer",
     "page": "boards/elec/index.html",

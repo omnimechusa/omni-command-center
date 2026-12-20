@@ -37,6 +37,12 @@
     "where": "Duct-Pricer-Tool.md"
   },
   {
+    "id": "weld",
+    "name": "Welding Pricer",
+    "page": "boards/weld/index.html",
+    "what": "Price fabricated welding work."
+  },
+  {
     "id": "elec",
     "name": "Electrical Pricer",
     "what": "Electrical sub cost to Omni (what Apex Power Systems would charge), off Apex's real proposals and paid invoices: one number + 15%, confidence on every line. Sub cost; the bid sheet marks it up.",
