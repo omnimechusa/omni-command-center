@@ -508,12 +508,6 @@ body.cc-design:not([data-review-frozen35]) #view .cc-card[data-cc-kind] {
 body.cc-design:not([data-review-frozen35]) #view .cc-card[data-cc-kind]::before {
   color: var(--r37-neon) !important;
 }
-body.cc-design:not([data-review-frozen35]) #tabs .main-icon21 {
-  filter: grayscale(1) brightness(0) invert(79%) sepia(54%) saturate(731%) hue-rotate(40deg);
-}
-body.cc-design:not([data-review-frozen35]) #tabs [data-tab].on .main-icon21 {
-  filter: grayscale(1) brightness(0) invert(9%) sepia(12%) saturate(882%) hue-rotate(80deg);
-}
 body.cc-design:not([data-review-frozen35]) #view .lead-grid37 {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,480px),1fr));
