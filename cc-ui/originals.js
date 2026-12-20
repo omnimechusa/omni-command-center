@@ -1,80 +1,22 @@
 (() => {
-async function port38(key,host,io){
-  const prefix='boards/cc/tools/'+key+'/';
-  let html=await io.read(prefix+'index.html.txt');
-  if(!html)throw Error('The original tool has not synced yet.');
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  doc.documentElement.classList.add('cc');
-  doc.documentElement.setAttribute('data-theme','dark');
-  if(key==='hpwh'&&cur.tab==='tools'&&sub()==='codes'){
-    const select=doc.createElement('script');
-    select.textContent="addEventListener('load',()=>document.getElementById('t-codes')?.click())";
-    doc.body.append(select);
-  }
-  const frame=document.createElement('iframe');
-  frame.className='original38';frame.title=doc.title||key;
-  frame.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-downloads allow-popups');
-  frame.setAttribute('width','100%');frame.setAttribute('height','820');frame.setAttribute('frameborder','0');
-  const inline=source=>source.replace(/<\/script/gi,'<\\/script');
-  const port=async path=>{
-    if(!/^(?:spdb|catalog|data|codes|ins-duct)\.js$/.test(path))throw Error('Unexpected calculator dependency');
-    return io.read(prefix+path+'.txt');
-  };
-  await Promise.all([...doc.querySelectorAll('script[src]')].map(async node=>{
-    const text=await port(node.getAttribute('src'));if(!text)throw Error('Calculator data has not synced.');
-    node.removeAttribute('src');node.textContent=inline(text);
-  }));
-  if(key==='weld'){
-    const cfg=await io.read(prefix+'config.json.txt');
-    JSON.parse(cfg);
-    const prep=doc.createElement('script');
-    prep.textContent='const originalOpen38=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url,...rest){return originalOpen38.call(this,method,url==="config.json"?"data:application/json;charset=utf-8,"+encodeURIComponent('+inline(JSON.stringify(cfg))+'):url,...rest)}';
-    doc.head.prepend(prep);
-  }
-  // The opaque frame only sees the tool's own data. Never pass a board token.
-  const bridge=()=>{
-    let serial=0;const waiting=new Map();
-    window.addEventListener('message',event=>{
-      const d=event.data;if(event.source!==parent||!d?.portReply38)return;
-      const pending=waiting.get(d.portReply38);if(!pending)return;
-      waiting.delete(d.portReply38);
-      if(d.error)pending.reject(Error(d.error));else pending.resolve(d.value);
-    });
-    const request=(path,content)=>new Promise((resolve,reject)=>{
-      const id=++serial;waiting.set(id,{resolve,reject});
-      parent.postMessage({port38:id,path,content},'*');
-    });
-    window.transport38={read:path=>request(path),write:(path,content)=>request(path,content)};
-  };
-  const prep=doc.createElement('script');prep.textContent='('+bridge.toString()+')()';doc.head.prepend(prep);
-  for(const node of doc.scripts)if(node.textContent.includes('window.SPDB.transport()')){
-    node.textContent=node.textContent.replaceAll('window.SPDB.transport()','window.transport38');
-  }
-  const listener=async e=>{
-    if(!frame.isConnected){window.removeEventListener('message',listener);return;}
-    if(e.source!==frame.contentWindow||!Number.isSafeInteger(e.data?.port38))return;
-    const {port38,path,content}=e.data;
-    const reply={portReply38:port38};
-    try{
-      const root='boards/'+key+'/';
-      if(path!==root+'config.json'&&path!==root+'runs.json')throw Error();
-      const dest=io.userRoot&&path.endsWith('/runs.json')?'boards/'+io.userRoot+'/tools/'+key+'/runs.json':path;
-      if(content===undefined)reply.value=await io.read(dest);
-      else if(path===root+'runs.json'&&typeof content==='string'&&JSON.parse(content).docs)reply.value=await io.write(dest,content);
-      else throw Error();
-    }catch{reply.error='This tool could not access its saved data.'}
-    if(frame.isConnected)frame.contentWindow.postMessage(reply,'*');
-  };
-  if(!host.isConnected)return;
-  window.addEventListener('message',listener);
-  host.dataset.mounted=key;
-  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
-  host.replaceChildren(frame);
-}
-
- const mount=CCNativeTool.mount;
- CCNativeTool.mount=function(key,host,io){
-   if(['hpwh','pipe','plumb','duct','weld'].includes(key))return port38(key,host,io);
-   return mount.call(this,key,host,io);
+ 'use strict';
+ const originals=new Set(['hpwh','pipe','plumb','duct','weld']);
+ CCNativeTool.styles39=(key,doc,scope)=>{
+  if(!originals.has(key))return '';
+  const styles=[...doc.querySelectorAll('style')].map(node=>scope(node.textContent.replace(/html\.cc(?:\.cc-tool)?/g,'html'))).join('\n');
+  return styles+CCNativeTool.theme39;
  };
+ CCNativeTool.theme39=[
+ ':host{display:block;min-width:0;max-width:100%;height:auto;container-type:inline-size;color:var(--ink39);color-scheme:dark}',
+ ':host,.tool-body{--ink:var(--ink39)!important;--fg:var(--ink39)!important;--bg:var(--page39)!important;--mute:var(--muted39)!important;--muted:var(--muted39)!important;--field:var(--chip39)!important;--line:var(--line39)!important;--brand:var(--accent39)!important;--neon:var(--neon39)!important;--card:var(--surface39)!important;--panel:var(--surface39)!important;--cc-kelly:var(--primary39)!important;--cc-line:var(--line39)!important;--h2:var(--accent39)!important}',
+ '.tool-body{background:var(--page39)!important;color:var(--ink39)!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;font-family:system-ui,sans-serif!important}',
+ '.tool-body *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}',
+ '.tool-body :is(nav.tabs,nav#tabs){display:flex!important;flex-wrap:wrap!important;position:static!important;gap:5px;overflow:visible!important}',
+ '.tool-body :is(nav.tabs,nav#tabs) button{display:block!important;white-space:normal!important;flex:1 1 auto;padding:8px!important;border-radius:8px!important;background:var(--surface39)!important;color:var(--ink39)!important;border:1px solid var(--outline39)!important}',
+ '.tool-body button:is([aria-selected=true],.on,.active){background:var(--primary39)!important;color:var(--ink39)!important;border-color:var(--neon39)!important}',
+ '.tool-body :is(input,select,textarea){max-width:100%!important;background:var(--chip39)!important;color:var(--ink39)!important;border:1px solid var(--outline39)!important}',
+ '.tool-body :is(.card,.panel){background:var(--surface39)!important;color:var(--ink39)!important;border:1px solid var(--line39)!important;border-radius:14px!important;box-shadow:var(--shadow39)!important}',
+ '.tool-body :is(.wrap,main,section,article,table,canvas,svg,img){max-width:100%!important}',
+ '@container (max-width:780px){.tool-body :is(.layout,.grid,.cols,.two,.wrap,.shell,.split){grid-template-columns:minmax(0,1fr)!important}.tool-body :is(.row,.bar,.actions,.toolbar){flex-wrap:wrap!important}.tool-body :is(th,td,label){white-space:normal!important;line-height:1.35!important}.tool-body table{width:100%!important;min-width:0!important}.tool-body :is(.sticky,.side,aside){position:static!important;max-height:none!important}}'
+ ].join('\n');
 })();
