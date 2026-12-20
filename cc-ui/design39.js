@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['command','construction','service']);
+ const ui=CCUI, areas=new Set(['command','construction','service','bonus']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -37,7 +37,7 @@
   if(!section.matches?.('[data-done39][open]')||section.dataset.busy39||!CCProfiles.owner())return;
   const id=section.dataset.done39,epoch=CCProfiles.epoch;
   section.dataset.busy39='1';
-  const query='/me/todo/lists/'+encodeURIComponent(id)+"/tasks...$filter=status%20eq%20'completed'&$top=100&$select=id,title,status,completedDateTime";
+  const query='/me/todo/lists/'+encodeURIComponent(id)+"/tasks?$filter=status%20eq%20'completed'&$top=100&$select=id,title,status,completedDateTime";
   const done=await data('completed39.'+id,()=>g(query),5).catch(()=>null);
   if(!section.isConnected||CCProfiles.epoch!==epoch)return;
   const rows=(done?.value||[]).filter(t=>t.status==='completed').sort((a,b)=>String(b.completedDateTime?.dateTime).localeCompare(String(a.completedDateTime?.dateTime)));
@@ -99,12 +99,13 @@
   for(const group of all(view,'.stats38,.kpis')){
    if(!group.children.length)continue;
    group.classList.add('stats38');const count=[...group.children].filter(n=>n.lastElementChild?.textContent.trim()!=='List').length;
-   group.style.setProperty('--cols39',count===6?3:count>5?4:count);
+   group.style.setProperty('--cols39',cur.tab==='bonus'?2:count===6?3:count>5?4:count);
    for(const child of group.children){
     const number=child.querySelector('.v,strong,b,.num,.val')||child.firstElementChild;
     if(!number)continue;
     if(number.nextElementSibling?.textContent.trim()==='List'){child.hidden=true;continue}
     number.classList.add('value39');
+    if(cur.tab==='bonus')number.style.setProperty('font-size','clamp(17px,4.5vw,28px)','important');
     for(const label of child.children)if(label!==number)label.classList.add('label39');
    }
   }
@@ -238,12 +239,13 @@
    t.classList.add('materials39');const headings=all(t,'thead th').map(h=>h.textContent);
    for(const row of all(t,'tr[data-lead-row27]'))[...row.cells].forEach((c,i)=>c.dataset.label=headings[i]);
   }
-  if(sub()==='review'){
+  if(sub()==='review'||cur.tab==='bonus'){
    const host=view.querySelector('[data-ccview]');
    let attempts=0,watch;
    const tighten=()=>{
     if(!host?.isConnected)return;
     const r=host.shadowRoot,t=r?.querySelector('.pts-table');
+    if(r)for(const n of all(r,'.dir-meta,.ccv-note,.asof,.stamp'))if(/^refreshed/i.test(n.textContent.trim()))n.style.setProperty('display','none','important');
     if(!t&&++attempts<40){setTimeout(tighten,125);return;}
     if(r&&!watch){watch=new MutationObserver(tighten);watch.observe(r,{subtree:true,childList:true})}
     if(!t||t.dataset.tighter39)return;
@@ -263,7 +265,7 @@
  }
  function decorate(){
   if(cur.tab==='command')command();
-  if(['construction','service'].includes(cur.tab))operations();
+  if(['construction','service','bonus'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();
   const main=view.querySelector('.drawer-main18')||view;
   tiles(main);cards();words(view);
@@ -279,7 +281,7 @@
  const renderBefore=render;
  render=async function(...args){
   const key=cur.tab+'/'+sub();
-  document.body.toggleAttribute('data-frame39',areas.has(cur.tab));
+  if(areas.has(cur.tab))document.body.dataset.frame39=cur.tab;else delete document.body.dataset.frame39;
   const result=await renderBefore.apply(this,args);
   if(key===cur.tab+'/'+sub()&&areas.has(cur.tab))decorate();
   return result;
