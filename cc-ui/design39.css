@@ -194,3 +194,13 @@ body.cc-design[data-frame39]{
 
 html body.cc-design[data-frame39="bonus"] #view#view .stats38 {grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html body.cc-design[data-frame39="bonus"] #view#view .value39 {font-size:clamp(17px,4.5vw,28px)!important;white-space:nowrap!important}
+
+
+body.cc-design[data-frame39="sales"] #view {
+ & .sales-pages31,& .filter39 {display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;margin-bottom:14px!important}
+ & .sales-pages31 button {white-space:nowrap!important}
+ & .cc-sales-leads .grid38 {grid-template-columns:minmax(0,1fr)!important}
+ & .sales-columns34 {display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ & .cc-sales-leads .frame39 {height:auto!important;overflow-wrap:anywhere!important}
+ & .frame39 {min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+}

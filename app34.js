@@ -231,9 +231,9 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const detail=row.description||row.issueDescription||row.summary;
       return '<article class="card"><h3>'+(number?'<span class="job-number34">'+esc('#'+number)+'</span> ':'')+
         esc(name)+'</h3>'+fact18('Status',row.status||row.internalApprovalStatus)+
-        fact18('Sent',row.sent_date||row.sentDate)+fact18('Source',row.source)+
-        (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open source')+'</article>';
-    }).join('')||empty('No matching records in the current source.');
+        fact18('Sent',row.sent_date||row.sentDate)+fact18('Origin',row.source)+
+        (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open record')+'</article>';
+    }).join('')||empty('No matches.');
   }
 
   const views={
@@ -297,6 +297,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const agreementFollow=[...follow(agreementRows),...staged('submitted')];
     const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
     const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage));
+    const totals39=CCUI.Stats([CCUI.StatTile(quoteFollow.length,'Quote follow-ups'),CCUI.StatTile(folders.filter(row=>row.followup).length,'Agreement follow-ups'),CCUI.StatTile(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)).length,'Active quotes')].join(''));
     const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
       '<h3>Sent agreements</h3>'+customerCards(folders.filter(row=>row.followup))+(fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
       section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
@@ -307,7 +308,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       deferred('Sold jobs and existing job records','jobs')+
       section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements')+
       section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
-    return leadDrawer18('service',layout(left,right));
+    return leadDrawer18('service',totals39+layout(left,right));
   };
 })();
 
