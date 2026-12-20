@@ -73,8 +73,6 @@ body.cc-design #view#view .fix38{padding:16px;border-radius:12px;margin:12px 0}
 
 }
 
-body.cc-design #view #native-tool:has(.original38){display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
-.original38{display:block;width:100%;max-width:100%;height:calc(100dvh - 165px);min-height:480px;border:0}
 
 @layer components38 {
  body.cc-design:not([data-review-frozen35]) #view#view .grid38:has(>.closeout38){

@@ -269,3 +269,11 @@ body.cc-design[data-frame39="hr"] #view table.hr39 tr{min-width:0!important;disp
 body.cc-design[data-frame39="hr"] #view table.hr39 td{max-width:100%!important;min-width:0!important;width:100%!important}
 }
 }
+
+@layer board39 {
+body.cc-design[data-frame39="tools"] #view #native-tool{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
+}
+@layer board39 {
+body.cc-design[data-frame39="tools"] #view #tooltabs:empty{display:none!important}
+body.cc-design[data-frame39="tools"] #view :is(.r24-list,.r24-list>div){min-width:0!important;max-width:100%!important}
+}

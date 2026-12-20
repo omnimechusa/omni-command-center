@@ -3,6 +3,10 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
+for(const file of ['cc-ui/originals.js','lib/native-tools.js']){
+ const text=fs.readFileSync(path.join(root,file),'utf8');
+ assert(!/createElement\(\s*['"]iframe|<iframe\b|\.srcdoc\s*=/i.test(text),'Embedded calculator in '+file);
+}
 const palette=new Set(['#f3f8f1','#bbd1c5','#182f25','#446456','#0b1913','#abf36c','#ffc568','#ff858d','#8fcaff','#70ebd4','#233f32','#112219','#ffffff18','#0004','#514024','#542932','#261e24','#0006','#0008']);
 const tokens39=new Set('0B1410 13201A 1A2C23 2A4436 F2F5F3 A9B8AF 1F7A3F 39FF6A A3E635 FF8A3D 4DA3FF 2EC4B6 FFC83D 9B8CFF 34D399 22D3EE F4D35E 818CF8 22C55E F59E0B EF4444 3B82F6 4DD0E1 0F1A15 3A5A48'.split(' '));
 const expected={construction:'week todo materials field visits checkins timecards closeout warranty kpis metrics review',service:'dispatch todo materials reports maintenance checkins timecards callbacks metrics review'};
