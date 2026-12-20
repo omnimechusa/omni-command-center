@@ -46,12 +46,19 @@ for(const name of fs.readdirSync('cc-ui').filter(x=>/\.(css|js)$/.test(x))){
    for(const area of result.areas){
     const failures=await page.evaluate(a=>{
      cur.tab=a;cur.sub[a]=subsOf(a)[0]?.[0];paintNav();
-     document.body.setAttribute('data-frame39','');
+     document.body.dataset.frame39=a;
      const {ItemCard,StatTile,Grid,Stats}=CCUI;
      view.innerHTML=Stats(Array.from({length:6},(_,i)=>StatTile(i,'Total')).join(''))+Grid([1,2,3,4,5,6].map(i=>ItemCard({title:'Sample '+i,description:'Variable length '.repeat(i)})).join(''));
      for(const g of view.querySelectorAll('.stats38'))g.dataset.cols=g.children.length;
      const tiles=view.firstElementChild,cards=[...view.querySelectorAll('.item38')];
      const failures=[];
+     if(innerWidth<=390&&['finance','hr','construction','service','bonus'].includes(a)){
+       const wrapper=document.createElement('div');
+       wrapper.className='review-scroll31';
+       wrapper.innerHTML='<table class="table38 review-table31 phone39"><tbody><tr>'+Array.from({length:8},(_,i)=>'<td data-phone39="Column '+i+'">Line item '+i+'</td>').join('')+'</tr></tbody></table>';
+       view.append(wrapper);
+       if(wrapper.scrollWidth>wrapper.clientWidth+1)failures.push('mobile table overflow');
+     }
      if(document.querySelector('#top').offsetHeight!==64||Math.round(document.querySelector('#sub').getBoundingClientRect().top)!==64)failures.push('header');
      const box=view.getBoundingClientRect(),signature=[box.x,box.width].join('/');
      if(window.testColumn39&&window.testColumn39!==signature)failures.push('column');
