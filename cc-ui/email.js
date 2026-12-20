@@ -67,7 +67,7 @@
       }
     }
     // Existing suggestions and manual edits are the original reply source.
-    if (RQ.edit[mail.imid] == null) body.textContent = withGreeting(body.value, mail.fromName);
+    if (RQ.edit[mail.imid] == null) body.textContent = withGreeting(body.value || ui.suggest39?.(mail), mail.fromName);
     head?.remove();
     original?.remove();
     body.remove();

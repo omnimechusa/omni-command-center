@@ -210,7 +210,7 @@
         const section=node.closest('details');
         let heading=section?.querySelector(':scope > summary');
         if(!heading){heading=node.previousElementSibling;while(heading&&!heading.matches('h2'))heading=heading.previousElementSibling;}
-        return {node,label:node.dataset.chatJump35,group:key==='command/work'?text(heading?.firstChild).replace(/\s*\d+$/,'')||'Other':'Personal'};
+        return {node,label:node.dataset.chatJump35,group:text(heading?.firstChild).replace(/\s*\d+$/,'')||(key==='command/work'?'Other':'Personal')};
       });
     }
     if(['construction/timecards','service/timecards'].includes(key)){
