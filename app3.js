@@ -181,7 +181,44 @@ V.construction_insp = async () => { const {insp} = await cPermits(); const rank 
 
 /* Field Reports: boards/field/reports.json (PC job "Omni Field Reports": BuildOps daily reports + the photos already pulled) */
 L.field = () => data('field', () => spJSON(board('field/reports.json')), 15);
-V.construction_field = async () => { let d; try { d = await L.field(); } catch (e) { if (missing(e)) return '<div class="empty">No field reports yet. The PC job "Omni Field Reports" writes them each morning.</div>'; throw e; }
+// F40. The two grids have separate feeds. Never infer an empty grid from a failed read.
+async function reportForms(area) {
+  if (!CCProfiles.allowedTab(area === 'field' ? 'construction' : 'service',area === 'field' ? 'field' : 'reports')) return new Map();
+  const raw = await boardRead18(area+'/forms40.json');
+  if (!Array.isArray(raw?.groups)) throw Error('Forms unavailable');
+  const groups = CCProfiles.filter(raw.groups).filter(g => g.forms.length || g.kpis.length);
+  return new Map(groups.map(g=>[String(g.number),g]));
+}
+function formList(group,project) {
+  if (!group) return '';
+  const items = [...group.forms,...group.kpis].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const id = encodeURIComponent(project ? group.id : group.number);
+  const source = 'https://live.buildops.com/'+(project ? 'project/view/'+id+'/fieldreport?tab=forms' : 'maintenance/view/'+id+'?tab=forms-attachments');
+  const details = items.map(item=>{
+    const fact = [item.type!==item.name && item.type, item.date, item.tech && (project?'Updating tech: ':'Tech: ')+item.tech,
+      item.updatedBy && item.updatedBy!==item.tech && 'Updated by '+item.updatedBy].filter(Boolean).map(esc).join(' ? ');
+    const valid = /^https:\/\/omnimechusa\.sharepoint\.com\/sites\/OmniMech\/Shared%20Documents\/Open%20Construction%20Projects\/Claude%20outputs\/boards\/reports\/files\/bo-[a-f0-9]{64}\.pdf$/.test(item.pdf||'');
+    const pdf = valid ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(item.pdf)+'">PDF</a>' :
+      item.status==='Draft' ? '' : '<span class="s">PDF unavailable</span>';
+    return '<div class="previous-report" data-form-id="'+esc(item.id)+'"><div class="row"><b>'+esc(item.name)+'</b>'+
+      (item.status ? '<span class="pill">'+esc(item.status)+'</span>' : '')+pdf+'</div><div class="s">'+fact+'</div></div>';
+  }).join('');
+  const title = [group.forms.length && 'Forms ('+group.forms.length+')',group.kpis.length && 'KPI reports ('+group.kpis.length+')'].filter(Boolean).join(' ? ');
+  return '<details class="fold" data-forms-for="'+esc(group.number)+'"><summary>'+title+'</summary>'+details+
+    '<a class="btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open in BuildOps</a></details>';
+}
+function otherFormGroups(groups,project) {
+  if (!groups) return '<p role="status">Forms could not load. Refresh to try again.</p>';
+  if (!groups.size) return '';
+  const cards = Array.from(groups.values(),g=>{
+    const day=[...g.forms,...g.kpis].map(item=>item.date||'').sort().pop();
+    return {day,html:'<article class="card '+(project?'field-report-current':'visit-report35')+'" data-report-day35="'+esc(day)+'" data-report-jump35="'+esc(g.number+' '+g.label)+'"><b>#'+esc(g.number)+' '+esc(g.label)+'</b>'+formList(g,project)+'</article>'};
+  });
+  return '<h2>'+(project?'Project forms':'Maintenance forms and KPI reports')+'</h2><div class="'+(project?'field':'visit')+'-grid37">'+cards.sort((a,b)=>b.day.localeCompare(a.day)).map(c=>c.html).join('')+'</div>';
+}
+V.construction_field = async () => {
+  const [d,forms]=await Promise.all([L.field().catch(e=>{if(missing(e))return {reports:[]};throw e;}),reportForms('field').catch(()=>null)]);
+  if(!d.reports?.length) return otherFormGroups(forms,true)||'<div class="empty">No field reports yet.</div>';
   const noIssues=r=>/^no issues[.!]?$/i.test(String(r.text||'').trim());
   const byDay=(a,b)=>String(b.date||'').slice(0,10).localeCompare(String(a.date||'').slice(0,10))||
    Number(noIssues(a))-Number(noIssues(b))||String(b.id||'').localeCompare(String(a.id||''));
@@ -194,11 +231,12 @@ V.construction_field = async () => { let d; try { d = await L.field(); } catch (
   const moreByJob=new Map();
   X.fieldMoreReports15=async(d0,b)=>{const remaining=moreByJob.get(d0.key)||[], batch=remaining.splice(0,30), list=b.closest('details')?.querySelector('[data-previous-list]');if(list&&batch.length)list.insertAdjacentHTML('beforeend',batch.map(mini).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';};
   const cards=[...groups.entries()].map(([key,reports])=>{const current=reports[0],older=reports.slice(1),first=older.slice(0,5),pageKey=encodeURIComponent(key);if(older.length>5)moreByJob.set(pageKey,older.slice(5));
-    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${esc(dayS(current.date))} · ${meta(current)}</div></div>${(photoRows.get(current)||[]).length?`<span class="pill">${photoRows.get(current).length} photos</span>`:''}</div>${body(current)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div>${older.length>5?`<div class="acts"><button class="btn" data-x="fieldMoreReports15" data-key="${esc(pageKey)}">+30 more (${older.length-5} remaining)</button></div>`:''}</details>`:''}</article>`};
+    const formGroup=forms?.get(key);forms?.delete(key);
+    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${esc(dayS(current.date))} · ${meta(current)}</div></div>${(photoRows.get(current)||[]).length?`<span class="pill">${photoRows.get(current).length} photos</span>`:''}</div>${body(current)}${formList(formGroup,true)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div>${older.length>5?`<div class="acts"><button class="btn" data-x="fieldMoreReports15" data-key="${esc(pageKey)}">+30 more (${older.length-5} remaining)</button></div>`:''}</details>`:''}</article>`};
   });
   const latest=all[0]?.date,yesterday=days1204(todayYMD(),-1),recent=days1204(todayYMD(),-10);
   const primary=cards.filter(c=>c.date>=yesterday),previous=cards.filter(c=>c.date<yesterday&&c.date>=recent),archived=cards.filter(c=>c.date<recent);
   const reports=primary.map(c=>c.html).join('')||'<p class="empty">No field reports for yesterday or today in the last PC publication. Previous job reports remain below; Omni Field Reports supplies the daily source.</p>';
   const history=(previous.length?'<details class="fold"><summary>Previous jobs from the last 10 days ('+previous.length+')</summary>'+previous.map(c=>c.html).join('')+'</details>':'')+(archived.length?'<details class="fold"><summary>Archive: older jobs ('+archived.length+')</summary>'+archived.map(c=>c.html).join('')+'</details>':'');
-  return `<div class="kpis">${kpi(groups.size,'Jobs / projects')}${kpi(all.length,'Field reports')}${kpi(esc(dayS(String(d.updatedAt||'').slice(0,10))||'–'),'Pulled (PC, mornings)')}</div><h2>Field reports<small>Newest report open for each job · ${esc(latest?dayS(latest):'No reports')}</small></h2>` + reports+history;
+  return `<div class="kpis">${kpi(groups.size,'Jobs / projects')}${kpi(all.length,'Field reports')}${kpi(esc(dayS(String(d.updatedAt||'').slice(0,10))||'–'),'Pulled (PC, mornings)')}</div><h2>Field reports<small>Newest report open for each job · ${esc(latest?dayS(latest):'No reports')}</small></h2>` + reports+history+otherFormGroups(forms,true);
 };

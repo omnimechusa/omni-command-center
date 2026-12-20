@@ -819,7 +819,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R40-3-1 | 2026-12-19 20:55 | superseded by 2026-12-19T21:05 | Round 40 prompt and 21:05 add-on 3 | Retry local payroll reports
 - R40-3-2 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Use the designated private payroll folder once available
 - R40-3-3 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Keep unresolved payments unallocated
-- R40-3-4 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Verify one real form
+- R40-3-4 | 2026-12-19 20:55 | superseded by 2026-12-19 21:35 | Round 40 prompt and 21:05 add-on 3 | Verify one real form
 - R40-3-5 | 2026-12-19 20:55 | OPEN | Round 40 prompt and 21:05 add-on 3 | Verify live inbox arrival
 - R40-3-6 | 2026-12-19 20:55 | superseded by 2026-12-19T21:08 | Round 40 prompt and 21:05 add-on 3 | Run one bank check only
 - R40-4-1 | 2026-12-19 20:55 | LOCKED | Round 40 prompt and 21:05 add-on 4 | Run each tools/test-*.cjs and record all outcomes
@@ -851,3 +851,15 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - MEM-3-1, MEM-3-2, MEM-3-3, R39-29-1, R39-29-2, R39-30-1, R39-32-1, R39-32-2 (2026-12-19) - The shared frame uses index.html, app.js paintNav, the jump rail in app35.js and the drawer in app18.js. Badge classification moves with the renderer, including its existing assertion. Counts and route permissions remain the responsibility of their data sources.
 - MEM-4-1, MEM-4-2, MEM-4-3, MEM-4-4 (2026-12-19) - Run the locked suite and existing tests before merging. Keep visual comparisons in the private evidence directory.
 - R39-48-3 (2026-12-19) Keep Welding Pricer in the fallback catalog as well as the shared catalog. Classify it as a calculator without pending approvals.
+
+## BuildOps forms
+
+- F40-1 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Read each project from project list dashboard links and its Field Reports Forms grid. Exclude Legacy Forms and Daily Reports.
+- F40-2 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Collect all project form pages, including zero counts. Use only the PDF action or a captured read for documents.
+- F40-3 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Read the entire maintenance list without the four FINAL exclusions or Skipped exclusion. Include all dates.
+- F40-4 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Wait for the separate Forms grid below Documents. Preserve drafts, submitted forms and Maintenance KPI reports separately.
+- F40-5 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Use the signed-in BuildOps browser and captured read requests including frame and worker traffic. No login, changes, name-cell clicks or submissions.
+- F40-6 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Keep PDFs and all source data private. Store links only in private feeds.
+- F40-7 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Show forms under the matching Construction field report project and maintenance forms and KPI documents under Service visit reports.
+- F40-8 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Display name, type, status, date, technician and available PDF link. Keep genuine missing values distinct.
+- F40-9 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Compare the BuildOps inventory for every project and maintenance visit against published forms by ID and count. Report totals and failures.
