@@ -270,7 +270,14 @@
     const items=targets().filter(item=>item.label);
     if(!items.length)return;
     const list=document.createElement('div');list.className='jump-list35';
-    list.append(button('Top',top));
+    function controls(){
+      const row=document.createElement('div');row.className='ends38';
+      for(const [label,fn,angle] of [['Top',top,0],['Bottom',bottom,180]]){
+        const b=button(label,fn);b.title=label;b.setAttribute('aria-label',label);
+        b.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path transform="rotate('+angle+' 10 10)" d="M3 3H17 M4 13L10 7L16 13 M10 7V18"/></svg>';row.append(b);
+      }return row;
+    }
+    list.append(controls());
     const days=new Map(),groups=new Map();
     for(const {node,label,note,day,group,run,indent} of items){
       const entry=button(label,run||(()=>scrollToNode(node)),note);
@@ -287,15 +294,15 @@
         days.get(day).append(entry);
       }else if(group){
         if(!groups.has(group)){
-          const groupBox=document.createElement('div');groupBox.className='jump-group37';
-          const heading=document.createElement('div');heading.className='jump-group-title37';heading.textContent=group;
+          const groupBox=document.createElement('details');groupBox.open=true;groupBox.className='jump-group37';
+          const heading=document.createElement('summary');heading.className='jump-group-title37';heading.textContent=group;
           groupBox.append(heading);groups.set(group,groupBox);list.append(groupBox);
         }
         groups.get(group).append(entry);
       }else list.append(entry);
       entry.dataset.jumpItem35='';entry._jumpTarget35=node;
     }
-    list.append(button('Bottom',bottom));container.append(list);
+    list.append(controls());container.append(list);
     const entries=[...list.querySelectorAll('[data-jump-item35]')];
     const highlight=()=>{let current=entries[0];for(const entry of entries){if(entry._jumpTarget35?.getBoundingClientRect().top<=window.innerHeight*.5)current=entry;}for(const entry of entries)entry.classList.toggle('current35',entry===current);};
     window.removeEventListener('scroll',window._jumpScroll35);window._jumpScroll35=highlight;window.addEventListener('scroll',highlight,{passive:true});highlight();
@@ -315,8 +322,6 @@
     jumpMenu(rail);
     setOpen(opened);
   }
-  const paint=paintNav;
-  paintNav=function(...args){const result=paint.apply(this,args);const tabs=[...nav.querySelectorAll('button[data-s]')];const first=tabs.filter(b=>Number(BADGE[cur.tab+'_'+b.dataset.s])>0);nav.prepend(...first);return result;};
   const renderPage=render;
   render=async function(...args){
     await renderPage.apply(this,args);
@@ -534,10 +539,10 @@
   const sequence={
     command:['today','todo','email','incidents','work','personal','admin'],
     construction:['week','todo','materials','field','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
-    service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','closing','metrics','review']
+    service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','metrics','review']
   };
   subsOf=function(area){
-    const old=originalMenu(area).filter(([key])=>area==='command'||key!=='act'&&!(area==='permits'&&key==='portals'));
+    const old=originalMenu(area).filter(([key])=>area!=='service'||key!=='closing').filter(([key])=>area==='command'||key!=='act'&&!(area==='permits'&&key==='portals'));
     const order=sequence[area];
     if(area==='service')for(const [key,label] of [['todo','To Do'],['checkins','Daily Check-ins']]){
       if(CCProfiles.allowedTab('service',key)&&!old.some(([id])=>id===key))old.push([key,label]);

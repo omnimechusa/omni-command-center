@@ -1,0 +1,74 @@
+@layer components38 {
+body.cc-design {
+ --ink:#f3f8f1;--muted:#bbd1c5;--surface:#182f25;--line:#446456;--base:#0b1913;--accent:#abf36c;--amber:#ffc568;--red:#ff858d;--blue:#8fcaff;--teal:#70ebd4;
+}
+body[data-cc-section=service],body[data-cc-section=finance]{--accent:var(--blue)}
+body[data-cc-section=construction],body[data-cc-section=marketing]{--accent:var(--teal)}
+body[data-cc-section=sales],body[data-cc-section=bonus]{--accent:var(--amber)}
+body.cc-design.cc-phone #sub#sub{justify-content:safe center!important}
+body.cc-design #jump-rail35 .ends38{display:flex;justify-content:space-between;padding:6px}
+body.cc-design #jump-rail35 .ends38 button.jump-target35{display:grid!important;place-items:center;width:34px!important;height:32px;border-radius:8px;background:var(--surface)!important;color:var(--accent)!important}
+body.cc-design #jump-rail35 .jump-list35 summary.jump-group-title37{color:var(--accent)!important;cursor:pointer;white-space:normal}
+body.cc-design #view .table38{width:100%;border-spacing:0;color:var(--ink);font-size:.9rem}
+body.cc-design #view .table38 :is(td,th){padding:8px 10px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+body.cc-design #view .table38 th{color:var(--accent)!important;background:var(--base)!important;text-align:left}
+body.cc-design #view .table38 tbody tr:nth-child(even){background:var(--surface)}
+body.cc-design #view tr[data-material-details38][hidden]{display:none!important}
+body.cc-design #view .scroll38{max-width:100%;overflow:auto}
+body.cc-design.cc-phone:not([data-review-frozen35]) #view#view {
+ box-sizing:border-box;width:100%!important;max-width:1550px!important;margin-inline:auto;
+ & :is(.stats38,.grid38){display:grid!important;align-items:stretch!important;gap:12px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr))!important;overflow:visible!important}
+ & .grid38.six38{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ & .stats38{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-block:10px 18px}
+ & .stats38[data-cols="1"]{grid-template-columns:minmax(0,1fr)!important}
+ & .stats38[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ & .stats38[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ & .stats38[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ & .stats38>*{min-width:0!important;width:auto!important;max-width:none!important;margin:0!important;overflow-wrap:anywhere}
+ & :is(.item38,.tile38,.stats38>.kpi){box-sizing:border-box;min-width:0;max-width:100%;background:linear-gradient(150deg,#233f32,var(--surface) 62%,#112219)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:inset 0 1px #ffffff18,0 4px 12px #0004!important;padding:15px!important;overflow-wrap:anywhere}
+ & .grid38>.item38{margin:0!important;align-self:stretch!important;width:auto!important;height:auto!important}
+ & :is(.item38[data-tone=amber],.item38.warn,.item38.late){background:linear-gradient(140deg,#514024,var(--surface))!important;border-color:var(--amber)!important}
+ & :is(.item38[data-tone=red],.item38.blocked,.fix38){background:linear-gradient(140deg,#542932,#261e24)!important;border-color:var(--red)!important}
+ & .tile38{display:flex;flex-direction:column;justify-content:center;gap:4px}
+ & .tile38 strong{font-size:clamp(1rem,1.5vw,1.46rem);font-variant-numeric:tabular-nums;color:var(--accent)}
+ & .tile38 small{color:var(--muted);font-size:.82rem}
+ & .item38 h3{margin:0 0 8px;line-height:1.3}
+ & .bubble38{display:inline-block;background:var(--base);box-shadow:0 2px 5px #0006;padding:4px 9px;border-radius:20px;color:var(--accent);font-size:.8rem}
+ & .job38{color:var(--teal)}
+ & .job-kpi-inline35{grid-column:1/-1}
+ & .photos38{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:340px;overflow:auto}
+ & .photos38 img{width:100%!important;height:158px!important;object-fit:cover;border-radius:9px}
+ & .actions38{display:flex;gap:6px;flex-wrap:wrap}
+ & .bullets38{padding-left:1.2em;line-height:1.55}
+ & .bullets38 li::marker{color:var(--accent)}
+ & .board-notes35[hidden],& .source31[hidden]{display:none!important}
+}
+@media(min-width:1200px){
+ body.cc-design.cc-phone:not([data-review-frozen35]) #view#view{--rail38:clamp(206px,17vw,290px);padding-right:calc(var(--rail38) + 48px)!important}
+ body.cc-design.cc-phone:not([data-review-frozen35]) #view#view>.drawer-shell18{margin-right:calc(-1 * var(--rail38) - 44px)!important;grid-template-columns:minmax(0,1fr) 28px var(--rail38)!important}
+ body.cc-design.cc-phone:not([data-review-frozen35]) #view#view>.drawer-shell18>.drawer-panel18{margin-right:0!important}
+}
+@media(max-width:899px){
+ body.cc-design.cc-phone:not([data-review-frozen35]) #view#view {
+  & :is(.grid38,.grid38.six38){grid-template-columns:minmax(0,1fr)!important}
+  & .stats38[data-cols]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  & .stats38[data-cols="1"]{grid-template-columns:minmax(0,1fr)!important}
+  & .drawer-shell18.drawer-open18>.drawer-panel18{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-height:72dvh;z-index:99;box-sizing:border-box;box-shadow:0 -12px 48px #0008}
+ }
+}
+
+body.cc-design.cc-phone:not([data-review-frozen35]) #view#view .grid38 > .item38 {
+ justify-self:stretch!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+body.cc-design #view#view .scroll38{width:100%!important;min-width:0!important;max-width:100%!important;overflow:auto!important}
+body.cc-design #view#view .stats38>*{justify-self:stretch!important;max-width:100%!important}
+@media(min-width:900px){
+ body.cc-design #view#view .stats38[data-cols="6"],body.cc-design #view#view .stats38[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.cc-design #view#view .grid38:not(.stats38):not(.six38){grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))!important}
+}
+body.cc-design #view#view .photos38.seg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.cc-design #view#view .photos38.seg button{width:100%!important;max-width:100%!important;padding:0!important;overflow:hidden}
+body.cc-design #view#view .photos38.seg img{width:100%!important;height:120px!important;object-fit:cover}
+body.cc-design #view#view .fix38{padding:16px;border-radius:12px;margin:12px 0}
+
+}

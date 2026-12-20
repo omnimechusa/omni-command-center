@@ -1,0 +1,530 @@
+/* Shared mail composition and private Sales lead inputs. */
+(() => {
+  'use strict';
+  const ui = window.CCUI;
+  const draftsUrl = 'https://outlook.office.com/mail/drafts';
+  const escape = value => esc(String(value ?? ''));
+  const markup = html => new DOMParser().parseFromString(html, 'text/html');
+  const field = (label, element) => {
+    const wrapper = document.createElement('label');
+    wrapper.append(label, element);
+    return wrapper.outerHTML;
+  };
+  const input = (key, value = '') => {
+    const node = document.createElement('input');
+    node.setAttribute(key, '');
+    node.setAttribute('value', String(value || ''));
+    return node;
+  };
+  const firstName = name => String(name || '').trim().match(/^[\p{L}][\p{L}'’\-]*(?=\s|$)/u)?.[0] || '';
+  const greeting = name => (firstName(name) ? 'Hi ' + firstName(name) : 'Hi') + ',';
+  const withGreeting = (body, name) => {
+    const text = CCSignature.cleanBody(body);
+    if (!text) return '';
+    const hello = /^(?:hi|hello|hey)(?:\s+[^,\n!]+)?[,!]\s*/i.exec(text);
+    if (hello && !firstName(name) && /^hi /i.test(hello[0])) return text;
+    return greeting(name) + '\n\n' + (hello ? text.slice(hello[0].length) : text);
+  };
+  const signatureName = kind => kind === 'billing' ? 'Accounts Receivable (Outlook)' : kind === 'mailbox' ? 'Your Outlook signature' : 'Tom Mitchell (Outlook)';
+
+  function EmailCard({title, description, context = '', fields = '', actions = '', signature = 'tom', delivery = '', draftUrl = draftsUrl}) {
+    const receipt = '<div class="cc-email-receipt">' +
+      (signature ? '<span>Signature: ' + escape(signatureName(signature)) + '</span>' +
+        '<button class="btn cc-email-preview" type="button" data-cc-signature="' + escape(signature) + '">Preview signature</button>' : '') +
+      (delivery ? '<span>' + escape(delivery) + '</span>' : '') +
+      (draftUrl ? '<a href="' + escape(draftUrl) + '" target="_blank" rel="noopener">Outlook Drafts</a>' : '') + '</div>';
+    return ui.ItemCard({
+      title, description,
+      body: '<div class="cc-email">' + context + (fields ? '<div class="cc-email-fields">' + fields + '</div>' : '') + receipt + '</div>',
+      actions
+    });
+  }
+
+  function replace(node, data) {
+    const card = markup(EmailCard(data)).body.firstElementChild;
+    if (!card) return;
+    card.classList.add('cc-email-card');
+    card.classList.toggle('card', node.classList.contains('card'));
+    for (const attr of node.attributes) if (attr.name === 'id' || attr.name.startsWith('data-')) card.setAttribute(attr.name, attr.value);
+    node.replaceWith(card);
+    return card;
+  }
+
+  function inboxCard(card) {
+    const key = card.dataset.card, mail = RQ.cards[key];
+    const body = card.querySelector('[data-rqt]');
+    if (!mail || !body) return;
+    const title = mail.subject || '(No subject)';
+    const head = card.querySelector('.reply-heading26');
+    const original = card.querySelector('details.fold');
+    const status = head?.querySelector('.pill')?.textContent.trim();
+    const to = input('data-cc-reply-to', mail.from);
+    const subject = input('data-cc-reply-subject', /^re:\s/i.test(title) ? title : 'Re: ' + title);
+    const actions = card.querySelector('[data-x="rqreply"], [data-x="saveDraft24"]')?.closest('.acts');
+    if (actions) {
+      for (const control of actions.querySelectorAll('[data-x="rqreply"]')) {
+        control.textContent = control.dataset.kind === 'replyAll' ? 'Draft reply all' : 'Draft reply';
+      }
+    }
+    // Existing suggestions and manual edits are the original reply source.
+    if (RQ.edit[mail.imid] == null) body.textContent = withGreeting(body.value, mail.fromName);
+    head?.remove();
+    original?.remove();
+    body.remove();
+    actions?.remove();
+    card.querySelector('.signature24')?.remove();
+    const incoming = original?.querySelector('.quote');
+    const context = (incoming ? '<section class="cc-email-incoming"><h4>Incoming message</h4><div class="mailbody">' +
+      incoming.innerHTML + '</div>' + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
+    const data = {
+      title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),
+      context, fields: field('To', to) + field('Subject', subject) + field('Reply', body),
+      actions: actions?.outerHTML || '', signature: CCProfiles.owner() ? 'tom' : 'mailbox',
+      delivery: 'Replies are saved to Outlook with this signature.'
+    };
+    if (card.tagName === 'DETAILS') {
+      const summary = card.querySelector(':scope > summary');
+      if (summary) {
+        data.context = data.context.replace(summary.outerHTML, '');
+        const holder = document.createElement('div');
+        card.replaceChildren(summary, holder);
+        card.dataset.ccEmailFrame = '';
+        replace(holder, data);
+        return;
+      }
+    }
+    replace(card, data);
+  }
+
+  function followupCard(card) {
+    const compose = card.querySelector('.followup-compose31');
+    if (!compose) return;
+    const titleNode = card.querySelector('.t,h3');
+    const title = titleNode?.textContent.trim() || 'Follow-up';
+    const fields = [...compose.querySelectorAll('label')].map(node => node.outerHTML).join('');
+    const actions = [compose.querySelector('.acts')?.innerHTML, ...[...card.querySelectorAll(':scope > .acts')].map(row => {
+      const controls = row.innerHTML;
+      row.remove();
+      return controls;
+    })].filter(Boolean).join('');
+    const result = compose.querySelector('[role="status"]')?.outerHTML || '';
+    compose.remove();
+    titleNode?.remove();
+    replace(card, {title, context: card.innerHTML + result, fields, actions,
+      signature: CCProfiles.owner() ? 'tom' : 'mailbox', delivery: 'Send and Save draft both include this signature.'});
+  }
+
+  function reviewCard(card) {
+    const title = card.querySelector('.t')?.textContent.trim() || 'Review request';
+    const description = card.querySelector('.s')?.textContent.trim();
+    const form = card.querySelector('.form'), body = card.querySelector('[data-mk^="mrb_"]');
+    const send = card.querySelector('[data-x="mrevsend"]');
+    const actions = (card.querySelector('.acts')?.innerHTML || '') +
+      (send && isTomMailbox() ? '<button class="btn" data-x="reviewDraft38" data-id="' + escape(send.dataset.id) + '">Save draft</button>' : '');
+    if (!form || !body) return;
+    const fields = form.innerHTML + field('Message', body);
+    const context = card.querySelector('.fold + .p')?.outerHTML || '';
+    replace(card, {title, description, fields, actions, context, delivery: 'Send and Save draft include this signature.'});
+  }
+
+  function collectionCard(card) {
+    const body = card.querySelector('[data-collections-body34]');
+    const subject = card.querySelector('[data-collections-subject34]');
+    const title = card.querySelector('h3')?.textContent.trim() || 'Invoice follow-up';
+    const to = input('data-cc-collections-to');
+    body.textContent = greeting() + '\n\n' + body.value.replace(/^Could you confirm/i, 'Can you please confirm').replace(/\s+Thanks!$/i, '');
+    const actions = card.querySelector('.acts');
+    const button = actions?.querySelector('[data-x="collectionsDraft34"]');
+    if (button) button.dataset.x = 'billingDraft38';
+    card.querySelector('h3')?.remove();
+    const fields = field('To', to) + field('Subject', subject) + field('Message', body);
+    subject.closest('label')?.remove();
+    body.closest('label')?.remove();
+    actions?.remove();
+    replace(card, {title, context: card.innerHTML, fields, actions: actions?.outerHTML || '', signature: 'billing',
+      delivery: 'Save draft includes the billing signature and opens it for review in Outlook.'});
+  }
+
+  function serviceComposers(root) {
+    if (cur.tab !== 'sales' || sub() !== 'service') return;
+    for (const section of root.querySelectorAll('.section31')) {
+      if (section.querySelector(':scope > h2')?.textContent.trim() !== 'Follow-ups') continue;
+      let agreement = false;
+      for (const child of [...section.children]) {
+        if (child.tagName === 'H3') agreement = /agreement/i.test(child.textContent);
+        if (!child.matches('article.card:not(.cc-email-card)')) continue;
+        const title = child.querySelector('h3')?.textContent.trim();
+        if (!title) continue;
+        const subject = input('data-cc-service-subject', (agreement ? 'Maintenance agreement' : 'Service quote') + ' for ' + title);
+        const to = input('data-cc-service-to');
+        const body = document.createElement('textarea');
+        body.setAttribute('data-cc-service-body', '');
+        body.textContent = 'Hi,\n\nCan you let me know if you had a chance to review the ' +
+          (agreement ? 'maintenance agreement' : 'service quote') + ' for ' + title + '?';
+        for (const control of [subject, to, body]) control.readOnly = !CCSales31.canEdit();
+        const fields = field('To', to) + field('Subject', subject) + field('Message', body);
+        child.querySelector('h3')?.remove();
+        replace(child, {title, context:child.innerHTML, fields,
+          actions:CCSales31.canEdit() ? '<button class="btn pri" data-x="serviceDraft38">Save draft</button>' : '',
+          signature:CCProfiles.owner() ? 'tom' : 'mailbox', delivery:'Save draft includes this signature.'});
+      }
+    }
+  }
+
+  function bidFrames(root) {
+    if (cur.tab !== 'sales') return;
+    for (const row of root.querySelectorAll('.kpis:not(.cc-email-card *)')) {
+      const values = [...row.children].map(tile => {
+        const number = tile.querySelector('.v,.n,b,strong')?.textContent.trim();
+        const label = tile.querySelector('.l,small,.s')?.textContent.trim();
+        return number && label ? {number,label:label === 'Bids' ? 'Bids in this view' : label} : null;
+      });
+      if (values.length && values.every(Boolean)) row.replaceWith(markup(ui.Stats(values.map(tile => ui.StatTile(tile.number, tile.label)))).body.firstElementChild);
+    }
+    for (const field of root.querySelectorAll('textarea[data-bt], textarea[data-bidt], button[data-x="bid"]')) {
+      const card = field.closest('.card:not(.item38)');
+      const head = card?.querySelector(':scope > .row');
+      const title = head?.querySelector('.t');
+      if (!card || !title) continue;
+      const description = head.querySelector('.s')?.textContent;
+      const date = head.querySelector('.amt')?.textContent, due = head.querySelector('.center .s')?.textContent;
+      const actions = card.querySelector(':scope > .acts');
+      const actionHtml = actions?.innerHTML || '';
+      const name = title.textContent.trim();
+      const fact = [date,due].filter(Boolean).join(' · ');
+      head.remove();
+      actions?.remove();
+      card.replaceWith(markup(ui.JobCard({
+        title:name, description, status:fact, body:card.innerHTML, actions:actionHtml,
+        tone:card.classList.contains('bad') ? 'red' : card.classList.contains('flag') ? 'amber' : ''
+      })).body.firstElementChild);
+    }
+  }
+
+  function emailFrames(root) {
+    for (const card of root.querySelectorAll('[data-card]:not(.cc-email-card):not([data-cc-email-frame])')) inboxCard(card);
+    for (const card of root.querySelectorAll('[data-followup31]:not(.cc-email-card)')) followupCard(card);
+    for (const form of root.querySelectorAll(':is([data-mk^="mrb_"], [data-collections-body34]):not(.cc-email-card *)')) {
+      const card = form.closest('.card');
+      if (!card) continue;
+      if (form.hasAttribute('data-collections-body34')) collectionCard(card);
+      else reviewCard(card);
+    }
+    serviceComposers(root);
+    bidFrames(root);
+  }
+
+  function followupText(row) {
+    const job = String(row.job || '').trim().replace(/^\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?:\s*[-–:]\s*|\s+|$)/, '').trim();
+    const project = job || String(row.quote_no || '').trim();
+    const name = row.contact?.first || row.contact?.name;
+    const saved = row.draft?.body;
+    const tailored = saved && !/(?:any update|checking in|following up)\s+(?:on\s+)?(?:this one|our proposal|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i.test(saved);
+    if (tailored && !/^(?:Hi[^\n]*\n\s*)?(?:Any updates?\??|Checking in)[\s.!?]*$/i.test(saved.trim())) return withGreeting(saved, name);
+    const what = project ? 'the proposal for ' + project : 'our proposal';
+    const ask = row.kind === 'agreement'
+      ? 'Can you let me know if you had a chance to review the maintenance agreement' + (project ? ' for ' + project : '') + '?'
+      : row.step === '7' || row.step === '14'
+        ? 'Where do we stand on ' + what + '? Let me know if you need anything else from us!'
+        : 'Can you let me know if you had a chance to look at ' + what + '?';
+    return greeting(name) + '\n\n' + ask;
+  }
+  const previousSalesBody = CCSalesPolicy31.body;
+  CCSalesPolicy31.body = row => row.status === 'lost_note'
+    ? withGreeting(previousSalesBody(row), row.contact?.first || row.contact?.name) : followupText(row);
+  const previousReviewCard = revCard;
+  revCard = (review, link) => previousReviewCard({
+    ...review, body:withGreeting(review.body, review.contactName)
+  }, link);
+  const previousCopy = X.fucopy;
+  X.fucopy = async (data, button) => {
+    const field = button?.closest('.cc-email-card')?.querySelector('[data-followup-body31]');
+    if (!field) return previousCopy(data, button);
+    await navigator.clipboard.writeText(field.value);
+    toast('Follow-up copied.');
+  };
+
+  async function billingSignature() {
+    const profile = await boardRead18('finance/billing-signature38.json').catch(() => null);
+    if (!profile?.name || !profile.title || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '') ||
+        !/^[+().\d\s-]{7,25}$/.test(profile.phone || '')) {
+      throw Error('Accounts Receivable needs a confirmed signature name, title, email and phone.');
+    }
+    const html = await tomSignature.load();
+    const doc = markup(html);
+    const signature = doc.getElementById('Signature');
+    if (!signature) throw Error('The Outlook signature is unavailable.');
+    const walk = doc.createTreeWalker(signature, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const node = walk.currentNode;
+      node.data = node.data.replace(/\bTom Mitchell\b/gi, () => profile.name)
+        .replace(/\b(?:President|Owner)\b/gi, () => profile.title)
+        .replace(/\b(?:tcm|tom\.mitchell)@[^\s<]+/gi, () => profile.email)
+        .replace(/(?:[OM]-)?\(425\)\s*(?:906|443)[-\s]*\d{4}/g, () => profile.phone);
+    }
+    for (const link of signature.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (/^mailto:(?:tcm|tom\.mitchell)@/i.test(href)) link.href = 'mailto:' + profile.email;
+      if (/^tel:.*(?:9067700|4432093)/i.test(href.replace(/[^\d:a-z+]/gi, ''))) link.href = 'tel:' + profile.phone.replace(/[^\d+]/g, '');
+    }
+    return doc.body.innerHTML;
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('[data-cc-signature]');
+    if (!button) return;
+    const kind = button.dataset.ccSignature, epoch = CCProfiles.epoch;
+    button.disabled = true;
+    const load = kind === 'billing' ? billingSignature :
+      kind === 'mailbox' ? () => CCTeamData24.signature() : () => tomSignature.load();
+    Promise.resolve().then(load).then(html => {
+      if (epoch === CCProfiles.epoch && button.isConnected) sheet('<h2>' + escape(signatureName(kind)) +
+        '</h2><div class="mailbody cc-email-signature-preview">' + (html ? sanitize(html) : 'Signature unavailable.') + '</div>');
+    }).catch(error => {
+      if (epoch === CCProfiles.epoch && button.isConnected) toast(error.message || 'Signature unavailable.');
+    }).finally(() => { button.disabled = false; });
+  });
+
+  const recipients = value => String(value || '').split(/[;,]/).map(s => s.trim()).filter(Boolean).map(address => {
+    if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(address)) throw Error('Enter a valid To address.');
+    return {emailAddress:{address}};
+  });
+  const draftLink = draft => draft.webLink || 'https://outlook.office.com/mail/deeplink/compose/' + encodeURIComponent(draft.id);
+  const scopes = () => [CCOwner22.backup() ? 'Mail.ReadWrite.Shared' : 'Mail.ReadWrite'];
+  const messageBody = (body, signature) => ({contentType:'HTML', content:htmlBody(CCSignature.cleanBody(body)) + signature});
+  const showDraft = draft => {
+    if (!draft?.id) throw Error('Outlook did not confirm the draft.');
+    sheet('<h2>Draft saved in Outlook</h2>' + source1204(draftLink(draft), 'Open draft'));
+    return {result31:{status:'done',message:'Draft saved in Outlook.'}};
+  };
+
+  const inFlight = new Set();
+  async function once(key, action) {
+    if (inFlight.has(key)) return;
+    inFlight.add(key);
+    try { return await action(); }
+    finally { inFlight.delete(key); }
+  }
+  X.billingDraft38 = async (data, button) => {
+    if (!CCProfiles.owner() || CCOwner22.boardIdentity() !== CCSignature.mailbox) throw Error('Collections is restricted to Tom’s board.');
+    const card = button.closest('.cc-email-card'), epoch = CCProfiles.epoch;
+    const toRecipients = recipients(card.querySelector('[data-cc-collections-to]').value);
+    const subject = card.querySelector('[data-collections-subject34]').value.trim();
+    const body = card.querySelector('[data-collections-body34]').value.trim();
+    if (!toRecipients.length || !subject || !body) throw Error('Enter a recipient, subject and message.');
+    return once(epoch + ':billing:' + data.id, async () => {
+      const fresh = markup(await V.finance_collections());
+      const freshButton = [...fresh.querySelectorAll('[data-x="collectionsDraft34"],[data-x="billingDraft38"]')].find(node => node.dataset.id === data.id);
+      if (!freshButton) throw Error('Refresh Collections. This invoice is no longer confirmed open.');
+      const signature = await billingSignature();
+      CCProfiles.stable(epoch);
+      return showDraft(await gw('/me/messages', {
+        method:'POST', body:{subject, toRecipients, body:messageBody(body, signature)}
+      }, scopes(), 'Saving a collection draft'));
+    });
+  };
+  X.serviceDraft38 = async (_data, button) => {
+    CCSales31.guard();
+    if (cur.tab !== 'sales' || sub() !== 'service') throw Error('Open Service Sales before saving this draft.');
+    const card = button.closest('.cc-email-card'), epoch = CCProfiles.epoch;
+    const toRecipients = recipients(card.querySelector('[data-cc-service-to]').value);
+    const subject = card.querySelector('[data-cc-service-subject]').value.trim();
+    const body = card.querySelector('[data-cc-service-body]').value.trim();
+    if (!toRecipients.length || !subject || !body) throw Error('Enter a recipient, subject and message.');
+    return once(epoch + ':service:' + subject, async () => {
+      const signature = await CCSales31.loadSignature();
+      if (!signature) throw Error('Outlook signature unavailable.');
+      CCProfiles.stable(epoch);
+      return showDraft(await gw('/me/messages', {
+        method:'POST', body:{subject, toRecipients, body:messageBody(body, signature)}
+      }, scopes(), 'Saving a Service Sales draft'));
+    });
+  };
+  X.reviewDraft38 = async (data, button) => {
+    if (!isTomMailbox()) throw Error('Sign in as Tom to save this review request.');
+    const card = button.closest('.cc-email-card'), epoch = CCProfiles.epoch;
+    const toRecipients = recipients(card.querySelector('[data-mk^="mrt_"]').value);
+    const subject = card.querySelector('[data-mk^="mrs_"]').value.trim();
+    const body = card.querySelector('[data-mk^="mrb_"]').value.trim();
+    if (!toRecipients.length || !subject || !body) throw Error('Enter a recipient, subject and message.');
+    return once(epoch + ':review:' + data.id, async () => {
+      const {reviews,link} = await mRev();
+      if (!reviews.some(review => review.id === data.id && review.status === 'proposed')) throw Error('This review request has moved on. Refresh the board.');
+      if (!/^https:\/\//i.test(link)) throw Error('Add the HTTPS Google review link first.');
+      if (!await tomSignature.load()) throw Error('Outlook signature unavailable.');
+      CCProfiles.stable(epoch);
+      return showDraft(await gw('/me/messages', {
+        method:'POST', body:{subject,toRecipients,body:{contentType:'HTML',content:revHtml(body,link)}}
+      }, scopes(), 'Saving a review draft'));
+    });
+  };
+
+  for (const action of ['rqreply', 'saveDraft24']) {
+    const existing = X[action];
+    X[action] = async (data, button) => {
+      const card = button.closest('.cc-email-card'), mail = RQ.cards[data.c];
+      if (!card || !mail) return existing(data, button);
+      const to = card.querySelector('[data-cc-reply-to]');
+      const subject = card.querySelector('[data-cc-reply-subject]');
+      if ((!to || to.value === to.defaultValue) && (!subject || subject.value === subject.defaultValue)) return existing(data, button);
+      const text = card.querySelector('[data-rqt]')?.value.trim();
+      const toRecipients = recipients(to.value);
+      const subjectText = subject.value.trim();
+      if (!toRecipients.length || !subjectText || !text) throw Error('Enter a recipient, subject and reply.');
+      if (data.kind === 'replyAll') throw Error('Use Draft reply or Save draft for a custom recipient or subject.');
+      const epoch = CCProfiles.epoch;
+      return once(epoch + ':reply:' + mail.gid, async () => {
+        const signature = CCProfiles.owner() ? await tomSignature.load() : await CCTeamData24.signature();
+        CCProfiles.stable(epoch);
+        if (!signature) throw Error('Outlook signature unavailable.');
+        const draft = await gw('/me/messages/' + encodeURIComponent(mail.gid) + '/createReply', {method:'POST', body:{}}, scopes(), 'Creating Outlook draft');
+        if (!draft?.id) throw Error('Outlook did not confirm the draft.');
+        try {
+          CCProfiles.stable(epoch);
+          await gw('/me/messages/' + encodeURIComponent(draft.id), {method:'PATCH', body:{
+            toRecipients, subject:subjectText,
+            body:{contentType:'HTML', content:CCSignature.reply(draft.body?.content || '', htmlBody(CCSignature.cleanBody(text)), signature)}
+          }}, scopes(), 'Saving Outlook draft');
+        } catch (error) {
+          if (epoch === CCProfiles.epoch) showDraft(draft);
+          throw error;
+        }
+        delete mem.drafts;
+        return showDraft(draft);
+      });
+    };
+  }
+
+  drafts18 = async () => {
+    const {value = []} = await L.drafts();
+    return value.filter(message => Date.parse(message.createdDateTime || message.lastModifiedDateTime) >= Date.now() - 14 * 864e5)
+      .map(message => {
+        const link = draftLink(message);
+        const to = message.toRecipients?.map(entry => entry.emailAddress?.name || entry.emailAddress?.address).filter(Boolean).join(', ');
+        const contents = markup(message.body?.content || '');
+        const signature = contents.getElementById('Signature');
+        const hasSignature = Boolean(signature || contents.querySelector('[data-omni-signature34]'));
+        signature?.remove();
+        for (const image of contents.querySelectorAll('[data-omni-signature34]')) image.remove();
+        return EmailCard({title:message.subject || '(No subject)', description:to ? 'To ' + to : 'Recipient needed',
+          context:'<div class="mailbody">' + cleanMail(contents.body.innerHTML) + '</div>',
+          signature:hasSignature ? (/^payment follow-up.*invoice/i.test(message.subject || '') ? 'billing' : CCProfiles.owner() ? 'tom' : 'mailbox') : '',
+          delivery:'Saved in Outlook. Open the draft to edit or send.',
+          actions:source1204(link, 'Open Outlook draft') + (message.attachments || []).filter(a => !/^omni-signature\./i.test(a.name || ''))
+            .map(a => source1204(link, escape(a.name || 'Attachment'))).join('')
+        });
+      }).join('') || '<p>No drafts in the last 14 days.</p>';
+  };
+
+  const leadTerms = ['contact form', 'quote request', 'service request', 'new submission', 'request a quote',
+    'buildingconnected', 'new lead', 'customer inquiry', 'request for proposal', 'invitation to bid'];
+  function classifyLead(row) {
+    const labeled = [row.department, row.category, row.type].filter(Boolean).join(' ');
+    const text = labeled || [row.title, row.preview].filter(Boolean).join(' ');
+    return /\b(?:service|repair|maintenance|diagnos\w*|emergency|no heat|no cooling)\b/i.test(text) ? 'service' : 'construction';
+  }
+  function originLead(message) {
+    const sender = message.from?.emailAddress?.address || '';
+    const text = sender + ' ' + message.subject;
+    if (/buildingconnected/i.test(text)) return 'BuildingConnected';
+    if (/\byelp\b/i.test(text)) return 'Yelp';
+    if (/\bgoogle\b/i.test(text)) return 'Google';
+    if (/\b(?:contact form|new submission|website form)\b/i.test(text)) return 'Website';
+    if (/\b(?:voicemail|missed call)\b/i.test(text)) return 'Phone';
+    return 'Email';
+  }
+  const testLead = title => /\[TEST\]|^(?:test|testing|sample)(?:\s|$)/i.test(String(title || '').trim());
+  function launchLeadSearch() {
+    return data('leadHistory38', async () => {
+      const rows = new Map();
+      let completed = 0;
+      for (const term of leadTerms) {
+        const filter = encodeURIComponent('"subject:' + term + '"');
+        const path = '/me/messages?$search=' + filter + '&$top=100&$select=id,subject,from,receivedDateTime,bodyPreview,webLink,internetMessageId';
+        try {
+          const result = await CCLayout21.allPages(path, next => g(next));
+          completed++;
+          for (const message of result.value) {
+            const {id, subject:title, bodyPreview:preview, webLink:url, receivedDateTime:date} = message;
+            const sender = message.from?.emailAddress?.address || '';
+            if (!id || !title || testLead(title) || /\b(?:newsletter|webinar|receipt|invoice|statement)\b|@.*claude/i.test(sender + ' ' + title)) continue;
+            const source = originLead(message);
+            if (source === 'BuildingConnected' && !/\b(?:invite|invitation|bid|quote)\b/i.test(title)) continue;
+            if (!rows.has(message.internetMessageId || id)) rows.set(message.internetMessageId || id, {id,title,preview,url,date,source});
+          }
+        } catch (_) {}
+      }
+      if (!completed) throw Error('Outlook lead history is unavailable.');
+      return {rows:[...rows.values()], completed};
+    }, 60);
+  }
+  function leadItems(saved, messages, dept) {
+    const byKey = new Map();
+    for (const row of [...messages, ...saved]) {
+      if (testLead(row.title) || !row.title) continue;
+      const key = String(row.date || '').slice(0,10) + '|' + String(row.title).trim().toLowerCase();
+      const previous = byKey.get(key);
+      byKey.set(key,{...previous,...row,url:row.url || previous?.url,source:row.source || previous?.source});
+    }
+    const rows = [...byKey.values()].filter(row => classifyLead(row) === dept)
+      .sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return {rows, html:ui.Grid(rows.map(row => ui.ItemCard({
+      title:row.title, description:[row.source || 'Origin unconfirmed', String(row.date || '').slice(0,10)].filter(Boolean).join(' · '),
+      body:row.preview ? '<details><summary>Message preview</summary><p>' + escape(row.preview) + '</p></details>' : '',
+      actions:source1204(row.url, 'Open lead record')
+    })))};
+  }
+  const previousLeadDrawer = leadDrawer18;
+  let historical = null;
+  leadDrawer18 = async (dept, main) => {
+    if (cur.tab !== 'sales') return previousLeadDrawer(dept, main);
+    const epoch = CCProfiles.epoch;
+    const [saved, recent] = await Promise.all([
+      boardRead18('marketing/leads34.json').then(docsOf).catch(() => null),
+      CCProfiles.owner() ? L.leads().catch(() => []) : []
+    ]);
+    CCProfiles.stable(epoch);
+    const live = historical?.epoch === epoch ? historical.feed : null;
+    const messages = recent.map(m => ({id:m.id,title:m.subject,date:m.receivedDateTime,preview:m.bodyPreview,url:m.webLink,source:originLead(m)}));
+    const listing = leadItems(saved || [], [...messages,...(live?.rows || [])], dept);
+    const title = dept === 'service' ? 'Service leads' : 'Construction leads';
+    const search = CCProfiles.owner() ?
+      '<button class="btn" data-x="leadHistory38">Search Outlook lead history</button>' : '';
+    const status = live?.completed < leadTerms.length ? '<p>Some Outlook searches were unavailable. Search again to retry.</p>' : '';
+    const html = '<section class="cc-sales-leads"><h3>' + title + ' (' + listing.rows.length + ')</h3>' + search + status +
+      (!saved ? '<p>The saved lead list could not be read.</p>' : '') +
+      (listing.rows.length ? listing.html : '<p>No leads in the available records.</p>') + '</section>';
+    return drawer18(dept + '-leads', 'Leads', listing.rows.length, html, main);
+  };
+  X.leadHistory38 = async (_data, button) => {
+    if (!CCProfiles.owner() || cur.tab !== 'sales') throw Error('Outlook lead search is restricted to the owner’s Sales view.');
+    const epoch = CCProfiles.epoch;
+    button.disabled = true;
+    return once(epoch + ':leads', async () => {
+      try {
+        const feed = await launchLeadSearch();
+        CCProfiles.stable(epoch);
+        historical = {epoch,feed};
+        if (feed.completed < leadTerms.length) delete mem.leadHistory38;
+        if (cur.tab === 'sales') await render();
+      } finally { button.disabled = false; }
+    });
+  };
+
+  ui.EmailCard = EmailCard;
+  ui.emailFrames = emailFrames;
+
+  // Some Sales sections load their bid lists when the section opens.
+  document.addEventListener('toggle', event => {
+    const details = event.target;
+    if (!details.open || !details.dataset?.salesDetail34 || details.dataset.ccEmailObserver) return;
+    const host = details.querySelector(':scope > div[role="status"]');
+    if (!host) return;
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      if (host.isConnected) emailFrames(host);
+    });
+    details.dataset.ccEmailObserver = '';
+    observer.observe(host, {childList:true});
+  }, true);
+})();

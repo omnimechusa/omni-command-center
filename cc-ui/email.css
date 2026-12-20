@@ -1,0 +1,97 @@
+.cc-email-card,
+.cc-email,
+.cc-email-fields,
+.cc-email-incoming,
+.cc-email-signature-preview {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-email-card .cc-email-incoming {
+  border-block-start: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
+  margin-block: 0.65rem 1rem;
+  padding-block: 0.7rem;
+}
+
+.cc-email-incoming h4 {
+  margin-block: 0 0.5rem;
+  color: var(--muted);
+}
+
+.cc-email-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.72rem;
+  margin-block-start: 0.85rem;
+}
+
+.cc-email-fields label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.cc-email-fields label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.cc-email-fields :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.6rem 0.7rem;
+}
+
+.cc-email-fields textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.cc-email-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  font-size: 0.82rem;
+  margin-block: 0.75rem 0.3rem;
+  color: var(--muted);
+}
+
+.cc-email-receipt > span:first-child {
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 9rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cc-email-receipt :is(a, .cc-email-preview) {
+  color: var(--accent);
+}
+
+.cc-email :is(img, table),
+.cc-email-signature-preview :is(img, table) {
+  max-width: 100%;
+}
+
+.cc-email-signature-preview {
+  overflow-x: auto;
+}
+
+#view .grid38:has(> .cc-email-card),
+.cc-sales-leads .grid38 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 540px) {
+  .cc-email-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
