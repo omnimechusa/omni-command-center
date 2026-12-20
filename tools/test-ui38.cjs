@@ -4,11 +4,15 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const palette=new Set(['#f3f8f1','#bbd1c5','#182f25','#446456','#0b1913','#abf36c','#ffc568','#ff858d','#8fcaff','#70ebd4','#233f32','#112219','#ffffff18','#0004','#514024','#542932','#261e24','#0006','#0008']);
+const tokens39=new Set('0B1410 13201A 1A2C23 2A4436 F2F5F3 A9B8AF 1F7A3F 39FF6A A3E635 FF8A3D 4DA3FF 2EC4B6 FFC83D 9B8CFF 34D399 22D3EE F4D35E 818CF8 22C55E F59E0B EF4444 3B82F6 4DD0E1 0F1A15 3A5A48'.split(' '));
 const expected={construction:'week todo materials field visits checkins timecards closeout warranty kpis metrics review',service:'dispatch todo materials reports maintenance checkins timecards callbacks metrics review'};
 for(const name of fs.readdirSync('cc-ui').filter(x=>/\.(css|js)$/.test(x))){
  const src=fs.readFileSync('cc-ui/'+name,'utf8');
  assert(!/style\s*=\s*["'][^"']*(?:color|background)/i.test(src),name);
- if(name.endsWith('.css'))for(const token of src.match(/#[a-f0-9]{3,8}\b|rgba?\(/gi)||[])assert(palette.has(token.toLowerCase()),name+' '+token);
+ if(name.endsWith('39.css')){
+   for(const hex of src.match(/#[a-f0-9]{3,8}\b/gi)||[])assert(tokens39.has(hex.slice(1).toUpperCase()),hex);
+   for(const color of src.match(/rgba?\([^)]+\)/gi)||[])assert(['rgba(0,0,0,.45)','rgba(255,255,255,.05)','rgba(245,158,11,.10)','rgba(239,68,68,.10)'].includes(color),color);
+ }else if(name.endsWith('.css'))for(const token of src.match(/#[a-f0-9]{3,8}\b|rgba?\(/gi)||[])assert(palette.has(token.toLowerCase()),name+' '+token);
 }
 (async()=>{
  const browser=await chromium.launch();
@@ -38,11 +42,17 @@ for(const name of fs.readdirSync('cc-ui').filter(x=>/\.(css|js)$/.test(x))){
    for(const area of result.areas){
     const failures=await page.evaluate(a=>{
      cur.tab=a;cur.sub[a]=subsOf(a)[0]?.[0];paintNav();
+     document.body.setAttribute('data-frame39','');
      const {ItemCard,StatTile,Grid,Stats}=CCUI;
      view.innerHTML=Stats(Array.from({length:6},(_,i)=>StatTile(i,'Total')).join(''))+Grid([1,2,3,4,5,6].map(i=>ItemCard({title:'Sample '+i,description:'Variable length '.repeat(i)})).join(''));
      for(const g of view.querySelectorAll('.stats38'))g.dataset.cols=g.children.length;
      const tiles=view.firstElementChild,cards=[...view.querySelectorAll('.item38')];
      const failures=[];
+     if(document.querySelector('#top').offsetHeight!==64||Math.round(document.querySelector('#sub').getBoundingClientRect().top)!==64)failures.push('header');
+     const box=view.getBoundingClientRect(),signature=[box.x,box.width].join('/');
+     if(window.testColumn39&&window.testColumn39!==signature)failures.push('column');
+     window.testColumn39=signature;
+     if(a==='tools'&&view.querySelector('iframe'))failures.push('embedded tool');
      if(!tiles.matches('.stats38')||tiles.getBoundingClientRect().bottom>cards[0].getBoundingClientRect().top)failures.push('stats');
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push('overflow');
      if(/\.json\b|ok:|\b(true|false|null|undefined|writer|agents|board notes|not recorded)\b|source:/i.test(view.innerText))failures.push('diagnostic');
