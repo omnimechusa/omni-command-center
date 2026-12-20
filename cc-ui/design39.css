@@ -241,3 +241,31 @@ body.cc-design[data-frame39="marketing"] #view {
  body.cc-design[data-frame39="marketing"] #view .photo-strip31{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 }
+
+@layer board39 {
+body.cc-design[data-frame39="ideas"] #view {
+ & .ideas-columns34 {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ & .ideas-columns34>section{min-width:0!important;padding:0!important}
+ & .ideas-columns34 .frame39{display:flex!important;flex-direction:column!important;min-height:250px!important;max-width:100%!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+ & .frame39 .footer39{flex-wrap:wrap!important}
+}
+body.cc-design[data-frame39="permits"] #view .drawer-panel18 .frame39{width:100%!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){
+ body.cc-design[data-frame39="ideas"] #view .ideas-columns34{grid-template-columns:minmax(0,1fr)!important}
+ body.cc-design[data-frame39="hr"] #view .hr39{
+  &, & tbody,& tr,& td{display:block!important;min-width:0!important;box-sizing:border-box!important;width:100%!important;white-space:normal!important}
+  & thead:not(:has(button)){position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  & tr{margin-bottom:10px!important;background:var(--surface39)!important;border:1px solid var(--line39)!important;border-radius:10px!important}
+  & td{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:7px!important;text-align:right!important;overflow-wrap:anywhere!important}
+  & td:before{content:attr(data-hr39);font-weight:600;color:var(--muted39);text-align:left}
+ }
+}
+}
+@layer board39 {
+@media(max-width:760px){
+body.cc-design:is([data-frame39="permits"],[data-frame39="ideas"]) #view .frame39 .footer39 {flex-wrap:wrap!important;justify-content:flex-start!important;max-width:100%!important}
+body.cc-design:is([data-frame39="permits"],[data-frame39="ideas"]) #view .frame39 .footer39 :is(button,.btn) {white-space:normal!important;height:auto!important;max-width:100%!important}
+body.cc-design[data-frame39="hr"] #view table.hr39 tr{min-width:0!important;display:block!important;max-width:100%!important}
+body.cc-design[data-frame39="hr"] #view table.hr39 td{max-width:100%!important;min-width:0!important;width:100%!important}
+}
+}

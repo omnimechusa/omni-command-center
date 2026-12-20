@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['marketing','finance','sales','command','construction','service','bonus']);
+ const ui=CCUI, areas=new Set(['permits','hr','ideas','marketing','finance','sales','command','construction','service','bonus']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -313,6 +313,24 @@ if(!main.querySelector(':scope>.stats38')){
  const cards=all(main,'.card:not(.systems-resolved37 *)');
  const count=cards.filter(n=>n.matches('.bad,.flag,.warn,[data-tone35="red"],[data-tone35="amber"]')).length;
  if(cards.length){main.insertAdjacentHTML('afterbegin',ui.Stats(ui.StatTile(cards.length,'Total')+ui.StatTile(count,'Needs attention')));tiles(main)}
+}}if(['permits','hr','ideas'].includes(cur.tab)){for(const n of all(view,'.board-notes35'))n.remove();
+for(const c of all(view,'article.card,.item38:not(.kpi)'))c.classList.add('frame39');
+if(cur.tab==='ideas'){
+ const tree=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+ for(let n;n=tree.nextNode();)if(!n.parentElement.closest('script,style,textarea,input'))n.data=n.data.replace(/\b(?:input|writer|source|id):\s*[^\n]*/gi,'').replace(/\bC\d{4,}\b\s*[-:]?/g,'').replace(/\b(?:null|undefined|true|false)\b|\b[\w-]+\.json\b/gi,'').replace(/Open source/gi,'Open original').replace(/\bPARKED:\s*/g,'');
+}
+if(cur.tab==='hr'){
+ for(const table of all(main,'table')){
+  const heads=all(table,'thead th').map(n=>n.textContent.trim());
+  if(!heads.length)continue;
+  table.classList.add('hr39');
+  for(const row of table.tBodies[0]?.rows||[])[...row.cells].forEach((c,i)=>c.dataset.hr39=heads[i]||'');
+ }
+}
+if(!main.querySelector(':scope>.stats38')){
+ const sections=all(main,'.ideas-columns34>section');
+ if(sections.length){main.insertAdjacentHTML('afterbegin',ui.Stats(sections.map((n,i)=>ui.StatTile(all(n,'.card:not(.card .card)').filter(x=>!x.closest('details:not(.r24-list)')).length,['Ideas','Parked','Suggested'][i])).join('')));tiles(main)}
+ else {const top=main.querySelector('.stats38');if(top)main.prepend(top)}
 }}cards();words(view);
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 

@@ -735,7 +735,15 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       (base?'<small>'+esc(base.label+(previous.length?'':' · includes one missed quarter'))+'</small>':'')+'</article>';
     const doc=new DOMParser().parseFromString(html,'text/html'),history=doc.querySelector('[data-uniform-period31]')?.closest('label');
     const counts='<div class="kpis">'+kpi(rows.length,'Recorded order lines')+kpi(new Set(rows.map(CCPages31.period)).size,'Order periods')+'</div>';
-    if(history)history.insertAdjacentHTML('beforebegin',counts);
+    const byPerson39=(group,label)=>{
+      const sorted=[...group].sort((a,b)=>String(a.EmployeeName).localeCompare(String(b.EmployeeName)));
+      const lines=sorted.map(r=>[r.EmployeeName,r.GarmentLabel||r.GarmentType,r.Color,[r.Size,r.Length].filter(Boolean).join(' '),r.Quantity??1].map(v=>esc(String(v??''))));
+      return '<h2>'+label+'</h2>'+(lines.length?CCUI.DataTable(['Person','Item','Color','Size','Qty'],lines):'<p>No orders this quarter.</p>');
+    };
+    const lastPeriod=Math.max(...rows.map(r=>periodIndex(CCPages31.period(r))).filter(v=>v!=null&&v<current));
+    const active=rows.filter(r=>periodIndex(CCPages31.period(r))===current);
+    const lastRows=rows.filter(r=>periodIndex(CCPages31.period(r))===lastPeriod);
+    doc.body.insertAdjacentHTML('afterbegin',counts+byPerson39(active,'Current order by person')+byPerson39(lastRows,'Last order by person'));
     return drawer18('uniforms34-cost','Quarter costs',0,panel,doc.body.innerHTML);
   };
 

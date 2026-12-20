@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const current=JSON.parse(fs.readFileSync('version.json','utf8')).version;
-assert.equal(current,147);assert.equal(JSON.parse(fs.readFileSync('package.json','utf8')).version,'0.0.'+current);
+assert.equal(current,148);assert.equal(JSON.parse(fs.readFileSync('package.json','utf8')).version,'0.0.'+current);
 const sw=fs.readFileSync('sw.js','utf8'),update=fs.readFileSync('lib/update25.js','utf8');
 assert(sw.includes("const SHELL = 'omni-cc-v"+current+"'"));assert(update.includes('const BUILD='+current));
 assert(sw.includes("new URL('version.json'"));assert(sw.includes("cache:'no-store'"));assert(sw.includes('self.skipWaiting()'));assert(sw.includes('self.clients.claim()'));
