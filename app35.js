@@ -725,7 +725,7 @@
   }
   function tile(row){
     const accounts=(row?.accounts||[]).filter(account=>account.name&&Number.isFinite(account.bankBalance));
-    const warning=row?.status==='signed_out'?'QuickBooks is signed out in Chrome.':row?.status==='failed'?'QuickBooks bank balance could not be read.':!accounts.length?'The first QuickBooks bank balance is pending.':'';
+    const warning=row?.status==='signed_out'?'Open Bank Feed Chrome and sign in to QuickBooks. The next morning check will read the bank balances.':row?.status==='failed'?'QuickBooks bank balance could not be read.':!accounts.length?'The first QuickBooks bank balance is pending.':'';
     return (warning?'<article class="card" data-tone35="red"><h3>QuickBooks bank balances</h3><p>'+esc(warning)+'</p></article>':'')+
       accounts.map(account=>'<article class="card"><h3>'+esc(account.name)+'</h3>'+
         fact18('Bank balance',money(account.bankBalance,2))+

@@ -23,7 +23,7 @@
     const withScore = CCProfiles.allowedTab(area, 'score') && !rows.some(([key]) => key === 'score')
       ? [...rows.slice(0, CCProfiles.owner() ? 1 : 0), ['score', 'Scorecard'], ...rows.slice(CCProfiles.owner() ? 1 : 0)]
       : rows;
-    return withScore.map(([key, label]) => [key, key === 'pl' ? 'P&L' : label]);
+    return [...withScore.filter(([k])=>k==='score'),...withScore.filter(([k])=>k!=='score')].map(([key,label])=>[key,key==='pl'?'P&L':key==='plan'?'2027 Plan':label]);
   };
   home18 = function (area, key) {
     if (area === 'finance' && key === 'score') return [area, key];
@@ -179,7 +179,9 @@
         ...values.map(value => usd(company(value)))];
     })));
 
-    return '<h2>Profit &amp; loss</h2>' + periodView('mtd', 'Month to date', false) +
+    const income = rows=>completeTotal(rows.filter(row=>row.section==='Income').map(company));
+    const totals39=Stats([[mtd,'This month'],[lm,'Last month'],[ytd,'Year to date']].map(([rows,label])=>StatTile(usd(income(rows)),label+' revenue')).join(''));
+    return totals39+'<h2>Profit &amp; loss</h2>' + periodView('mtd', 'Month to date', false) +
       periodView('ytd', 'Year to date', true) + periodView('lm', 'Last month', false) +
       fold('Every account · This month, last month and YTD', comparison);
   };

@@ -204,3 +204,21 @@ body.cc-design[data-frame39="sales"] #view {
  & .cc-sales-leads .frame39 {height:auto!important;overflow-wrap:anywhere!important}
  & .frame39 {min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 }
+
+@layer board39 {
+body.cc-design[data-frame39="finance"] #view {
+ & .grid38>.frame39{align-self:stretch!important;height:auto!important}
+ & .frame39 {min-width:0!important;overflow-wrap:anywhere!important;max-width:100%!important}
+ & .value39{font-variant-numeric:tabular-nums!important}
+ & .finance39 td {white-space:normal!important;overflow-wrap:anywhere!important}
+}
+@media(max-width:760px){
+ body.cc-design[data-frame39="finance"] #view .finance39{
+  &, & tbody,& tr,& td{display:block!important;min-width:0!important;box-sizing:border-box!important;width:100%!important}
+  & thead:not(:has(button)){position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  & tr{margin-bottom:10px!important;background:var(--surface39)!important;border:1px solid var(--line39)!important;border-radius:10px!important}
+  & td{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:7px!important;text-align:right!important}
+  & td:before{content:attr(data-col39);font-weight:600;color:var(--muted39);text-align:left}
+ }
+}
+}
