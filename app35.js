@@ -237,7 +237,9 @@
       if(filters.length)return filters.map(node=>({node,label:text(node),run:()=>node.click()}));
     }
     if(key.endsWith('/materials')){
-      return [...root.querySelectorAll('details.lead-group27')].map(node=>({node,label:text(node.querySelector(':scope > summary')).replace(/\s+\(\d+\)$/,'')}));
+      const jobs=new Map();
+      for(const row of root.querySelectorAll('[data-job39]'))if(!jobs.has(row.dataset.job39))jobs.set(row.dataset.job39,row);
+      return [...jobs].map(([label,node])=>({node,label}));
     }
     if(/\/(?:reports|field|visits|maintenance)$/.test(key)){
       const records=[...root.querySelectorAll('[data-report-jump35]')];

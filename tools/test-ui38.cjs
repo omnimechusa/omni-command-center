@@ -9,7 +9,7 @@ const expected={construction:'week todo materials field visits checkins timecard
 for(const name of fs.readdirSync('cc-ui').filter(x=>/\.(css|js)$/.test(x))){
  const src=fs.readFileSync('cc-ui/'+name,'utf8');
  assert(!/style\s*=\s*["'][^"']*(?:color|background)/i.test(src),name);
- if(name.endsWith('39.css')){
+ if(name.endsWith('39.css')||name==='review.css'){
    for(const hex of src.match(/#[a-f0-9]{3,8}\b/gi)||[])assert(tokens39.has(hex.slice(1).toUpperCase()),hex);
    for(const color of src.match(/rgba?\([^)]+\)/gi)||[])assert(['rgba(0,0,0,.45)','rgba(255,255,255,.05)','rgba(245,158,11,.10)','rgba(239,68,68,.10)'].includes(color),color);
  }else if(name.endsWith('.css'))for(const token of src.match(/#[a-f0-9]{3,8}\b|rgba?\(/gi)||[])assert(palette.has(token.toLowerCase()),name+' '+token);

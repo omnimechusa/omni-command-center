@@ -1,6 +1,8 @@
 /* Shadow-root selectors are limited to the summary table and exception action. */
 .pts-table.review-table31 :is(th,td){padding:6px 9px!important;font-variant-numeric:tabular-nums}
 .pts-table.review-table31 th{white-space:normal!important;line-height:1.25}
-.pts-table.review-table31 tbody tr:hover{background:#233f32}
-.rv-check button.btn.rv-request21{color:#0b1913!important;background:#abf36c!important;border:1px solid #abf36c!important;font-weight:750!important;padding:7px 12px!important;border-radius:8px;box-shadow:0 2px 5px #0006}
-.rv-check button.btn.rv-request21:focus-visible{outline:3px solid #8fcaff;outline-offset:3px}
+.pts-table.review-table31 tbody tr:hover{background:#1A2C23}
+.rv-check button.btn.rv-request21{color:#0B1410!important;background:#39FF6A!important;border:1px solid #39FF6A!important;font-weight:750!important;padding:7px 12px!important;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.rv-check button.btn.rv-request21:focus-visible{outline:3px solid #4DA3FF;outline-offset:3px}
+
+.dir-meta[hidden]{display:none!important}
