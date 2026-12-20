@@ -26,6 +26,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install tzdata openpyxl==3.1.5 requests jsonschema
+      - name: Install isolated Chromium test runner
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium
+      - name: Render desktop and phone board contracts
+        run: node tools/test-ui38.cjs
       - run: npm test
       - name: Dispatcher contracts (consolidated)
         run: python -B -m unittest discover -s tools/dispatch30 -p "test_round*.py"

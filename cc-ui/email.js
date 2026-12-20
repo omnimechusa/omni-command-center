@@ -244,6 +244,44 @@
     toast('Follow-up copied.');
   };
 
+  const billingPath='finance/billing-signature38.json';
+  const billingAllowed=()=>CCProfiles.owner()&&CCOwner22.boardIdentity()===CCSignature.mailbox;
+  const previousCollections=V.finance_collections;
+  V.finance_collections=async function(...args){
+    const html=await previousCollections.apply(this,args);
+    return billingAllowed()?'<button type="button" class="btn" data-x="setupBilling38">Set up billing signature</button>'+html:html;
+  };
+  X.setupBilling38=async()=>{
+    if(!billingAllowed())return;
+    const epoch=CCProfiles.epoch;
+    const existing=await boardRead18(billingPath).catch(error=>{
+      if(/404|itemNotFound/i.test(error.message))return null;
+      throw error;
+    });
+    CCProfiles.stable(epoch);
+    const fields=[['name','Name','text'],['title','Title','text'],['email','Email','email'],['phone','Phone','tel']];
+    sheet('<h2>Accounts Receivable</h2><p>Use the approved billing contact. This changes the signature on future collection drafts. It does not change the sending mailbox.</p>'+
+      '<form id="billing-identity38" class="cc-email-fields">'+fields.map(([key,label,type])=>
+       '<label>'+label+'<input type="'+type+'" name="'+key+'" required maxlength="100" value="'+escape(existing?.[key]||'')+'"></label>').join('')+
+       '<button class="btn" type="submit">Save billing signature</button><p role="status"></p></form>');
+    const form=document.getElementById('billing-identity38');
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      const message=form.querySelector('[role="status"]'),button=form.querySelector('button');
+      const profile=Object.fromEntries(fields.map(([key])=>[key,form.elements.namedItem(key).value.trim()]));
+      if(Object.values(profile).some(v=>!v)||!/^[+().\d\s-]{7,25}$/.test(profile.phone)){
+        message.textContent='Fill all four fields and check the phone number.';return;
+      }
+      button.disabled=true;
+      try{
+        CCProfiles.stable(epoch);if(!billingAllowed())return;
+        if(existing)await rpcOp('write',{path:'boards/finance/billing-signature38-backup-'+Date.now()+'.json',content:JSON.stringify(existing)});
+        CCProfiles.stable(epoch);
+        await rpcOp('write',{path:'boards/'+billingPath,content:JSON.stringify(profile)});
+        message.textContent='Saved. Close this window and choose Preview signature on a collection draft.';
+      }catch{message.textContent='The signature could not be saved. Check your SharePoint connection.';button.disabled=false;}
+    };
+  };
   async function billingSignature() {
     const profile = await boardRead18('finance/billing-signature38.json').catch(() => null);
     if (!profile?.name || !profile.title || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '') ||
