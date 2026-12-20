@@ -222,3 +222,22 @@ body.cc-design[data-frame39="finance"] #view {
  }
 }
 }
+
+@layer board39 {
+body.cc-design[data-frame39="marketing"] #view {
+ & .card-grid31{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important;gap:16px!important}
+ & .card{max-width:100%!important;overflow-wrap:anywhere!important}
+ & .card :is(.brand-logo,.logo,.logo21){display:none!important}
+ & .card p,& .card li{line-height:1.5!important}
+ & .card .photo-strip31 img{max-width:100%!important;object-fit:cover!important}
+}
+}
+@layer board39 {
+@media(max-width:760px){
+ body.cc-design[data-frame39="marketing"] #view .frame39 .footer39 :is(button,.btn){
+  flex:0 1 auto!important;white-space:normal!important;padding:3px!important;height:auto!important;min-height:32px!important;overflow-wrap:normal!important;font-size:12px!important
+ }
+ body.cc-design[data-frame39="marketing"] #view .frame39 .footer39 {gap:3px!important;box-sizing:border-box!important;max-width:100%!important}
+ body.cc-design[data-frame39="marketing"] #view .photo-strip31{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+}

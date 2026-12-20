@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['finance','sales','command','construction','service','bonus']);
+ const ui=CCUI, areas=new Set(['marketing','finance','sales','command','construction','service','bonus']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -288,6 +288,31 @@ for(const table of all(main,'table')){
  if(!heads.length||!table.tBodies.length)continue;
  table.classList.add('finance39');
  for(const row of table.tBodies[0].rows)[...row.cells].forEach((cell,i)=>cell.dataset.col39=heads[i]||'');
+}}if(cur.tab==='marketing'){const section=sub();
+for(const n of all(main,'.card p,.card .s'))if(!n.childElementCount&&/^Meta returned HTTP/.test(n.textContent.trim()))n.textContent='Meta did not accept the scheduled post. Check the selected account and post in Business Suite before scheduling again.';
+for(const n of all(view,'.board-notes35,.card img[alt*="logo" i],.card img[src*="logo" i],.card .brand-logo'))n.remove();
+if(section==='site'){
+ const seen=new Set();
+ for(const c of all(main,'.card')){
+  const key=c.querySelector(':scope>h3,:scope>.row>.t')?.textContent.trim().toLowerCase();
+  if(!key)continue;
+  if(seen.has(key)&&c.closest('details')?.querySelector('summary')?.textContent.includes('Full site report')){c.remove();continue}
+  seen.add(key);
+  for(const p of all(c,'p,.s')){
+   if(p.childElementCount)continue;
+   const parts=p.textContent.replace(/\(PC crawl [^)]+\)/gi,'').replace(/\(PC\)/g,'').split(/;\s+/);
+   if(parts.length>1){const list=document.createElement('ul');for(const text of parts){const li=document.createElement('li');li.textContent=text.replace(/^\/ /,'Home ');list.append(li)}p.replaceWith(list)}
+   else p.textContent=parts[0];
+  }
+ }
+ for(const h of all(main,'h2'))if(h.textContent.trim()==='Scorecard'&&!h.nextElementSibling?.querySelector('.card'))h.remove();
+}
+for(const n of all(main,'.card-grid31'))n.classList.add('grid38');
+for(const c of all(main,'.card,.cc-email-card'))c.classList.add('frame39');
+if(!main.querySelector(':scope>.stats38')){
+ const cards=all(main,'.card:not(.systems-resolved37 *)');
+ const count=cards.filter(n=>n.matches('.bad,.flag,.warn,[data-tone35="red"],[data-tone35="amber"]')).length;
+ if(cards.length){main.insertAdjacentHTML('afterbegin',ui.Stats(ui.StatTile(cards.length,'Total')+ui.StatTile(count,'Needs attention')));tiles(main)}
 }}cards();words(view);
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 
