@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const ui=CCUI, areas=new Set(['command','construction']);
+ const ui=CCUI, areas=new Set(['command','construction','service']);
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
@@ -120,28 +120,31 @@
   actions.append(...children);
   const icons=['M5 12h14M13 6l6 6-6 6','M4 4h16v12H9l-5 4z','M12 5v7l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0','M5 5l14 14M19 5L5 19','M9 4H4v16h16v-5M11 13L20 4M13 4h7v7'];
   for(const b of children.slice().reverse()){
-   if(!actions.clientWidth||actions.scrollWidth<=actions.clientWidth+1)break;
+   if(children.length<=3&&children.reduce((count,node)=>count+node.textContent.length,0)<32)break;
    const type=rank(b);if(!type)continue;
    b.title=b.textContent.trim();b.setAttribute('aria-label',b.title);
    b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="'+icons[type]+'"/></svg>';
   }
  }
  function cards(){
-  for(const card of all(view,'.item38:not(.kpi,.cc-email-card),.frame39')){
+  const entries=all(view,'.item38:not(.kpi,.cc-email-card),.frame39');
+  const large=entries.map(card=>all(card,':scope>p,:scope>.desc,:scope>ul')).filter(nodes=>nodes.length&&nodes.reduce((v,n)=>v+n.offsetHeight,0)>220);
+  const longCards=new Map(large.map(parts=>[parts[0].parentElement,parts]));
+  for(const card of entries){
    card.dataset.priority39=card.matches('.blocked,[data-tone="red"],[data-cc-state="problem"]')?2:card.matches('.warn,.hot,.bad,.late,[data-tone="amber"]')?1:0;
    if(card.matches('.todo,.chat-card24,.dashboard-box24'))continue;
    card.classList.add('frame39');
    const buttons=card.querySelector(':scope>.acts,:scope>.actions38');
    if(buttons)footer(buttons);
-   const parts=all(card,':scope>p,:scope>.desc,:scope>ul');
-   if(parts.length&&parts.reduce((v,n)=>v+n.offsetHeight,0)>220){
+   const parts=longCards.get(card);
+   if(parts){
     const body=document.createElement('div');body.className='clamp39';parts[0].before(body);body.append(...parts);
     const more=document.createElement('button');more.textContent='See more';more.className='more39';more.setAttribute('aria-expanded','false');
     more.onclick=()=>{const open=body.classList.toggle('expanded39');more.textContent=open?'Show less':'See more';more.setAttribute('aria-expanded',String(open))};body.after(more);
    }
   }
   for(const g of all(view,'.grid38:not(.stats38)')){
-   if([...g.children].every(n=>n.dataset.priority39!==undefined))g.append(...[...g.children].sort((a,b)=>b.dataset.priority39-a.dataset.priority39));
+   const kids=[...g.children];if(kids.every(n=>n.dataset.priority39!==undefined)&&kids.some((n,i)=>i&&n.dataset.priority39>kids[i-1].dataset.priority39))g.append(...kids.sort((a,b)=>b.dataset.priority39-a.dataset.priority39));
   }
  }
  function command(){
@@ -166,6 +169,33 @@
    return /^https:\/\//i.test(url||'')&&url!==r.url?source1204(url,'Open job form #'+number+(f.name?' - '+f.name:'')):''}).join('');
  };
  function operations(){
+  if(sub()==='todo'&&cur.tab==='service'){
+   const group=view.querySelector('.service-task-grid37');
+   if(group){
+    group.classList.add('grid38');
+    for(const n of all(group,':scope>.card')){
+     n.dataset.tone=n.classList.contains('bad')?'red':'amber';
+     const buttons=all(n,'a.btn,button'),footer=document.createElement('div');
+     footer.className='acts';footer.append(...buttons);n.append(footer);
+    }
+   }
+  }
+  if(['reports','maintenance','visits','field'].includes(sub())){
+   for(const card of all(view,'.visit-report35,.field-report-current')){
+    const links=all(card,':scope>a.btn');
+    if(links.length){
+     const footer=document.createElement('div');footer.className='acts';footer.append(...links);card.append(footer);
+    }
+    const facts=all(card,':scope>.visit-fact34');
+    if(facts.length){
+     const ul=document.createElement('ul');facts[0].before(ul);
+     for(const f of facts){
+      const label=f.querySelector('b');if(label)label.append(': ');
+      const li=document.createElement('li');li.append(...f.childNodes);ul.append(li);f.remove();
+     }
+    }
+   }
+  }
   if(sub()==='kpis'){
    view.querySelector(':scope>.muted')?.remove();
    const groups=all(view,':scope>.kpi-group21');
@@ -200,6 +230,10 @@
    if(dates.length&&!view.querySelector('.tag39.hot')){const chip=document.createElement('p');chip.className='tag39 hot';chip.textContent='Holiday markouts: '+dates.join(' and ');view.prepend(chip)}
   }
   if(sub()==='checkins')for(const n of all(view,'.item38'))if(/issue|concern/i.test(n.querySelector('.pill')?.textContent||'')&&!/no issue/i.test(n.textContent))n.dataset.tone='amber';
+  if(sub()==='materials'&&cur.tab==='service'){
+   const incoming=view.querySelector('[data-service-section31="incoming"]'),order=view.querySelector('[data-service-section31="order"]');
+   if(order&&incoming)order.before(incoming);
+  }
   if(sub()==='materials')for(const t of all(view,'table:has([data-lead-row27])')){
    t.classList.add('materials39');const headings=all(t,'thead th').map(h=>h.textContent);
    for(const row of all(t,'tr[data-lead-row27]'))[...row.cells].forEach((c,i)=>c.dataset.label=headings[i]);

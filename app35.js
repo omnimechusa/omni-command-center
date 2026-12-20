@@ -636,7 +636,7 @@
     return {...index,reports:(index.reports||[]).map(row=>{
       const visitId=row.visitId||row.visit_id||(row.kind==='visit'?row.id:null),data=visitId&&extra.docs[visitId];
       if(!data||String(data.jobId)!==String(row.jobId||row.job_id))return row;
-      return {...row,...Object.fromEntries(['jobDescription','visitDescription','techDescription','techNotes','recommendations','internalNotes']
+      return {...row,forms:data.forms||row.forms,attachments:data.attachments||row.attachments,formUrl:data.formUrl||row.formUrl,...Object.fromEntries(['jobDescription','visitDescription','techDescription','techNotes','recommendations','internalNotes']
        .filter(key=>typeof data[key]==='string'&&data[key].trim())
        .map(key=>[key,data[key]]))};
     })};

@@ -171,3 +171,23 @@ body.cc-design[data-frame39]{
   body.cc-design[data-frame39] #view .dispatch-matrix21 td[data-day39]::before{display:block;content:attr(data-day39);color:var(--accent39);font-weight:700}
  }
 }
+
+@layer board39{
+ body.cc-design[data-frame39] #view .visit-grid37{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))!important;gap:16px!important}
+ body.cc-design[data-frame39] #view .visit-report35 .row{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:6px!important}
+ body.cc-design[data-frame39] #view .visit-report35 .row>b{font:700 15px/1.4 system-ui!important}
+ body.cc-design[data-frame39] #view .visit-report35 .row>.pill{max-width:100%!important;white-space:normal!important}
+ body.cc-design[data-frame39] #view .photo-strip27 .seg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:250px;gap:6px!important}
+ body.cc-design[data-frame39] #view .photo-strip27 :is(button,img){width:100%!important;height:120px!important;object-fit:cover}
+ body.cc-design[data-frame39] #view .photo-strip27:empty{display:none!important}
+ body.cc-design[data-frame39] #view .service-task-facts35{display:flex;gap:6px;flex-wrap:wrap}
+}
+
+@layer board39{
+ body.cc-design[data-frame39] #view .stats38.warranty-summary31{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.cc-design[data-frame39] #view .stats38.warranty-summary31>.card{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important}
+ body.cc-design[data-frame39] #view .warranty-period-values31{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;width:100%!important;min-width:0!important}
+ body.cc-design[data-frame39] #view .warranty-period-values31>div{display:flex!important;justify-content:space-between!important;align-items:baseline;flex-wrap:wrap;gap:6px}
+ body.cc-design[data-frame39] #view .warranty-period-values31 b{font:700 18px system-ui!important;color:var(--accent39)!important;white-space:normal!important}
+ @media(max-width:899px){body.cc-design[data-frame39] #view .stats38.warranty-summary31{grid-template-columns:1fr!important}}
+}
