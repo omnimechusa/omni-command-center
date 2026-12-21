@@ -67,7 +67,7 @@
       title: titleOf(visit),
       job: visit.job_number ? '#' + visit.job_number : '',
       status: visit.status || 'Scheduled',
-      description: visit.description || 'Scope awaiting confirmation',
+      description: [...new Set(String(visit.description || 'Scope awaiting confirmation').split(/\r?\n+/).map(line=>line.trim()).filter(Boolean))].join(' ').replace(/^(.{12,}?[.!?])\s+(.{3,}?)\s+\1\s+\2$/i,'$1 $2').replace(/^(.{12,}?)\s+\1(?=[.\s]|$)/i,'$1').replace(/^(.{12,}?\.)\s+(.+?)\s+\1$/i,'$1 $2'),
       tone: visit.on_hold || visit.delayed ? 'amber' : undefined,
       body: list([
         esc(dayLabel(datePart(visit.scheduled_local)) + ' · ' + visitWhen21(visit.scheduled_local)),

@@ -450,7 +450,7 @@ function paintNav() {
       else b.removeAttribute('aria-current');
       const name = primary ? '<span class="main-icon21" aria-hidden="true">' + (ui.icons[key] || '\u25a6') +
         '</span><span data-main-label>' + esc(label) + '</span>' : esc(label);
-      const html = name + (total ? '<span class="n">' + total + '</span>' : '');
+      const html = name + (total ? '<span class="n" title="' + (primary ? 'Action flags across tabs' : 'Action flags on this tab') + '" aria-label="Action flags: ' + total + '">' + total + '</span>' : '');
       if (b.innerHTML !== html) b.innerHTML = html;
       const next = previous ? previous.nextElementSibling : host.firstElementChild;
       if (next !== b) host.insertBefore(b, next);
@@ -464,6 +464,18 @@ function paintNav() {
   update(row, items(area).map(([key,label]) => [key,label,count(area,key)]), false);
   const route = area + '/' + sub();
   const active = row.querySelector('.on');
+  if (!ui.edges) {
+    ui.edges = () => {
+      row.classList.toggle('moreLeft', row.scrollLeft > 1);
+      row.classList.toggle('moreRight', row.scrollWidth - row.clientWidth - row.scrollLeft > 1);
+    };
+    row.addEventListener('scroll',ui.edges,{passive:true});
+    new ResizeObserver(() => {
+      row.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      ui.edges();
+    }).observe(row);
+  }
+  requestAnimationFrame(ui.edges);
   if (active && ui.route !== route) {
     const box = row.getBoundingClientRect(), target = active.getBoundingClientRect();
     row.scrollLeft = Math.max(0, row.scrollLeft + target.left - box.left - (box.width - target.width) / 2);
@@ -797,7 +809,7 @@ V.marketing_site = async () => {
   const d = await L.site(); const days = Object.values(d.docs || {}).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const s = days[0]; if (!s) return '<div class="empty">No site checks yet.</div>'; const k = s.kpis || {};
   let h = `<div class="muted">omnimechusa.com · check of ${esc(s.date)}</div><div class="kpis">${kpi(k.speedHomeMob ?? '–', 'Phone speed (home)', k.speedHomeMob < 90 ? 'warn' : '')}${kpi(k.gscClicks28 ?? '–', 'Google clicks, 28d')}${kpi(k.ga4Sessions28 ?? '–', 'Site visits, 28d')}${kpi((k.leadsReal ?? '–') + '', 'Real leads (window)', k.leadsReal ? 'hot' : '')}</div>`;
-  h += `<div class="kpis" style="margin-top:8px">${kpi(k.gscImpr28 ?? '–', 'Google impressions')}${kpi(k.aiReferrals28 ?? '–', 'AI referrals')}${kpi(k.socialViews28 ?? '–', 'Social views')}${kpi(k.indexed ?? '–', 'Pages indexed')}</div>`;
+  h += `<div class="kpis" style="margin-top:8px">${kpi(k.gscImpr28?.toLocaleString('en-US') ?? '–', 'Google impressions')}${kpi(k.aiReferrals28 ?? '–', 'AI referrals')}${kpi(k.socialViews28 ?? '–', 'Social views')}${kpi(k.indexed ?? '–', 'Pages indexed')}</div>`;
   if ((s.leads || []).length) h += '<h2>Leads</h2>' + s.leads.map(l => `<div class="card good"><div class="t">${esc(l.name || l.channel || 'Lead')}</div><div class="s">${esc(l.channel || '')} · ${esc(l.source || '')}</div>${l.summary || l.text ? `<div class="p">${esc(l.summary || l.text)}</div>` : ''}</div>`).join('');
   if ((s.issues || []).length) h += '<h2>Issues</h2>' + s.issues.map(i => `<div class="card flag"><div class="t">${esc(i.text)}</div><div class="s">Fix: ${esc(i.fix || '')} (${esc(i.who || '')})</div></div>`).join('');
   if ((s.fixed || []).length) h += '<h2>Fixed</h2>' + s.fixed.map(f => `<div class="card good"><div class="p">${esc(f)}</div></div>`).join('');
@@ -902,14 +914,14 @@ window.addEventListener('message', async e => {
 V.finance_plan = async () => {
   const p = await L.plan(); const g0 = p.goal || {};
   const depts = p.depts || [], sellers = p.sellers || [];
-  let h = `<div class="muted">2027 Business Plan targets (plan.json, read ${esc(p.source && p.source.readAt ? day(p.source.readAt) : '')})</div>
+  let h = `<div class="${Date.now()-Date.parse(p.source?.readAt)>7*864e5?'aged41':'muted'}">2027 Business Plan targets &middot; read ${esc(p.source && p.source.readAt ? day(p.source.readAt) : 'date unavailable')}</div>
   <div class="kpis">${kpi(kmoney(g0.company), '2027 revenue goal', 'hot')}${kpi(kmoney(g0.install), 'Install goal')}${kpi(kmoney(g0.service), 'Service goal')}${kpi(pct((g0.netPct || 0) * 100), 'Net profit target')}</div>`;
   h += '<h2>Departments<small>2026 pace vs 2027 target</small></h2>' + depts.map(d => { const r = d.target ? d.pace2026 / d.target : 0;
     return `<div class="card"><div class="row"><div class="t">${esc(d.name)}</div><div class="amt">${kmoney(d.target)}</div></div><div class="s">2026 YTD ${kmoney(d.ytd2026)} · pace ${kmoney(d.pace2026)} = ${pct(r * 100)} of target · ${esc(d.field || '')} / ${esc(d.office || '')}</div><div class="bar"><i style="width:${Math.min(100, r * 100).toFixed(0)}%"></i></div></div>`; }).join('');
   h += '<h2>Sellers<small>2026 sold vs 2027 quota</small></h2>' + sellers.map(s => { const q = (s.install || 0) + (s.service || 0); const r = q ? s.sold2026 / q : 0;
     return `<div class="card"><div class="row"><div class="t">${esc(s.name)}</div><div class="amt">${kmoney(q)}</div></div><div class="s">2026 sold ${kmoney(s.sold2026)} · install ${kmoney(s.install)} · service ${kmoney(s.service)}</div><div class="bar"><i style="width:${Math.min(100, r * 100).toFixed(0)}%"></i></div></div>`; }).join('');
   if (p.pipeline) { const pl = p.pipeline; h += `<h2>Pipeline needed</h2><div class="kpis">${kpi(kmoney(pl.bidDollarsNeeded), 'Bid $ needed / yr')}${kpi(kmoney(pl.bidPerMonth), 'Bid $ / month')}${kpi(pct((pl.hitRate || 0) * 100), 'Hit rate (plan)')}${kpi(pl.membershipsPerMonth || '–', 'Memberships / month')}</div>`; }
-  if (p.kpis) h += '<h2>KPIs</h2><div class="tbl"><table><tr><th>KPI</th><th>Now</th><th>Target</th><th>Owner</th></tr>' + p.kpis.map(k => `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td><td>${esc(k[2])}</td><td>${esc(k[3])}</td></tr>`).join('') + '</table></div>';
+  if (p.kpis) h += '<h2>KPIs</h2><div class="tbl"><table><tr><th>KPI</th><th>Now</th><th>Target</th><th>Owner</th></tr>' + p.kpis.map(k => `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td><td>${esc(/membership/i.test(k[0])?String(k[2]).replace('722','720'):k[2])}</td><td>${esc(k[3])}</td></tr>`).join('') + '</table></div>';
   if (p.monthly) h += '<h2>Monthly ramp</h2><div class="tbl"><table><tr><th>Month</th><th class="n">Service</th><th class="n">Install</th></tr>' + p.monthly.map(m => `<tr><td>${esc(m[0])}</td><td class="n">${kmoney(m[1])}</td><td class="n">${kmoney(m[2])}</td></tr>`).join('') + '</table></div>';
   if (p.source && p.source.businessPlan) h += `<div class="acts"><a class="btn" href="${esc(p.source.businessPlan)}" target="_blank" rel="noopener">Business Plan</a><a class="btn" href="${esc(p.source.revenuePlan)}" target="_blank" rel="noopener">Revenue Plan</a></div>`;
   return h;
@@ -1272,7 +1284,7 @@ V.command_admin = async () => {
     .sort((a, b) => f === 'done' ? String(b.Modified).localeCompare(String(a.Modified)) : ((pr[a.Priority] ?? 2) - (pr[b.Priority] ?? 2)) || String(a.DueDate || '9').localeCompare(String(b.DueDate || '9'))).slice(0, f === 'done' ? 25 : 200);
   h += show.map(x => { const due = x.DueDate ? x.DueDate.slice(0, 10) : ''; const cls = done(x) ? '' : due && due < t ? 'bad' : x.Priority === 'Critical' ? 'flag' : '';
     return `<div class="card ${cls} todo">${done(x) ? '' : `<button class="check" aria-label="Done" onclick="OMNI.mgmtDone(this,'${x._id}')"></button>`}<div class="grow"><div class="t">${esc(x.Title)}</div><div class="s">${esc(x.Status || '')} · ${esc(x.Priority || 'Normal')}${x._who ? ' · ' + esc(x._who) : ''}${due ? ' · due ' + esc(day(due + 'T12:00:00Z')) : ''}</div>${x.Description ? `<div class="p muted">${esc(String(x.Description).replace(/<[^>]+>/g, ' ').trim().slice(0, 240))}</div>` : ''}<div class="acts">${(done(x) ? [['New','Reopen']] :
-      [['In progress','In progress'],['Blocked','Blocked']].filter(([status]) => status !== x.Status)).map(([status,label]) =>
+      [['In progress','In progress'],['Blocked','Mark blocked']].filter(([status]) => status !== x.Status)).map(([status,label]) =>
       `<button class="btn" data-x="mgmtstatus9" data-id="${esc(x._id)}" data-status="${esc(status)}">${esc(label)}</button>`).join('')}</div></div></div>`; }).join('') || '<div class="empty">All clear.</div>';
   return h;
 };

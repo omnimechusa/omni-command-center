@@ -36,6 +36,8 @@
 
 :host(.cc){--ink:#f2f5f2;--ink-soft:#9fb3a5;--paper:#070b08;--paper-raised:#101911;--line:#20362a;--kelly:#0b6b2f;--kelly-deep:#0b1410;--kelly-tint:#152117;--kelly-text:#39ff14;--neon:#39ff14;--neon-ink:#04110a;--good:#39ff14;--good-tint:rgba(57,255,20,.09);--warn:#ffcc33;--warn-tint:rgba(255,204,51,.1);--critical:#ff5c5c;--critical-tint:rgba(255,92,92,.1);--pending:#9fb3a5;--pending-tint:#152117}
 :host(.cc) .dir .dir-brand,:host(.cc) .dir .dept-tabs{display:none!important}
+:host(.cc) #dir[hidden]{display:none!important}
+:host(.cc) .section-note .aged41{color:var(--cc-warn)!important}
 :host(.cc) .dir{background:var(--cc-panel);border:1px solid var(--cc-line);border-radius:12px;padding:12px 16px;margin:0 0 14px}
 :host(.cc) .dir-inner,:host(.cc) .wrap{max-width:none}
 :host(.cc) .wrap{padding:0 0 32px}

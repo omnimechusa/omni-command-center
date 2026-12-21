@@ -39,10 +39,36 @@ const expected={
     const fail=[],check=(v,title)=>{if(!v)fail.push(title)};
     const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
     const main=q('#tabs'),row=q('#sub'),header=q('#top');
+    // R41-0, R41-6a/b. Exercise the same owners with a three-digit badge and styled email.
+    const sample=document.createElement('div');
+    sample.className='cc-email-card';
+    sample.innerHTML='<div class="mailbody">Text <span style="color:darkblue">Signature</span><span style="color:lightgray">Faint</span><a href="#">Link</a></div><textarea>Draft</textarea>';
+    q('#view').append(sample);
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    const lum=c=>c.match(/\d+/g).slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,b,i)=>a+b*[.2126,.7152,.0722][i],0);
+    for(const el of sample.querySelectorAll('.mailbody,span,a,textarea')){
+      const bg=getComputedStyle(el.closest('.mailbody')||el).backgroundColor;
+      check(!bg.includes('rgba')&&(lum(bg)+.05)/(lum(getComputedStyle(el).color)+.05)>=4.5,'email contrast '+el.tagName+' '+bg+' '+getComputedStyle(el).color);
+    }
+    check(getComputedStyle(sample.querySelector('span')).color==='rgb(0, 0, 139)','signature ink');
+    sample.remove();
     let routes=0;
     for(const person of [null,...Object.keys(CCTeams21.people)]){
       if(person){const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);window.CCTeamConfigure24?.();}
       paintNav();
+      const widths=new Set();
+      for(const button of all('#tabs [data-tab]')){
+        const name=button.querySelector('[data-main-label]');
+        const badge=document.createElement('span');badge.className='n';badge.textContent='888';button.append(badge);
+        const box=button.getBoundingClientRect(),tag=badge.getBoundingClientRect(),range=document.createRange();
+        range.selectNodeContents(name);
+        const text=range.getBoundingClientRect();
+        widths.add(Math.round(box.width));
+        check(text.width>0&&text.left>=box.left-1&&text.right<=box.right+1&&text.bottom<=box.bottom+1&&text.top>=box.top-1,'overflow '+button.dataset.tab+' '+[box.width,text.left-box.left,text.width,box.height,text.bottom-box.top]);
+        check(text.top>=tag.bottom-1||text.right<=tag.left,'badge '+button.dataset.tab+' '+[text.top-box.top,tag.bottom-box.top]);
+        badge.remove();
+      }
+      check(innerWidth<900||widths.size===1,'unequal sidebar buttons');
       const areas=all('#tabs [data-tab]').map(b=>b.dataset.tab);
       check(areas.length>0,'missing main rail');
       check(!person||!q('#boards-admin18'),'owner controls leaked');

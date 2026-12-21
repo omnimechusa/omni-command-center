@@ -69,7 +69,7 @@
   const who=people.includes(preferred)&&(saved||available.some(r=>core.actionOwner(r,preferred)))?preferred:'All',selected=core.todoRows(rows,state,who);
   setCount('construction','todo',core.todoRows(rows,state,core.person(CCProfiles.profile,CCProfiles.email)).filter(active).length);
   const originalDoc=new DOMParser().parseFromString(originalHTML,'text/html'),reference=originalDoc.querySelector('[data-list18="wrap-kpi18"]')?.outerHTML||fold18('wrap-kpi18','This week vs last',(model.kpis||[]).map(k=>kpi(esc(k.v),k.l+(k.s?' · '+k.s:''))).join(''));
-  const html='<h2>Construction To Do</h2><div class="seg todo-chips27">'+people.map(p=>'<button class="'+(p===who?'on':'')+'" data-x="set" data-k="'+esc(filterKey)+'" data-v="'+p+'">'+p+' <span class="n">'+core.todoRows(rows,state,p).filter(active).length+'</span></button>').join('')+'</div><div class="kpis">'+kpi(selected.filter(active).length,'Open for '+who)+kpi(selected.filter(r=>active(r)&&/TODAY/.test(r.due)).length,'Due today')+'</div>'+selected.map(r=>wActCard(r,r.group==='TOM')).join('')+Object.entries(model.done||{}).map(([group,text])=>'<details><summary>Done · '+esc(group)+'</summary>'+esc(text)+'</details>').join('')+reference;
+  const html='<h2>Construction To Do</h2><div class="seg todo-chips27">'+people.map(p=>'<button class="'+(p===who?'on':'')+'" data-x="set" data-k="'+esc(filterKey)+'" data-v="'+p+'">'+p+' <span class="n">'+core.todoRows(rows,state,p).filter(active).length+'</span></button>').join('')+'</div><small>Shared tasks count once for each owner and once under All.</small><div class="kpis">'+kpi(selected.filter(active).length,'Open for '+who)+kpi(selected.filter(r=>active(r)&&/TODAY/.test(r.due)).length,'Due today')+'</div>'+selected.map(r=>wActCard(r,r.group==='TOM')).join('')+Object.entries(model.done||{}).map(([group,text])=>'<details><summary>Done · '+esc(group)+'</summary>'+esc(text)+'</details>').join('')+reference;
   const completed=CCOpsTodo24.apply(model.actions,state).filter(r=>r.opsState24?.status==='done'&&core.actionOwner(r,who));
   return CCOperatingTodo24.decorate(html,{actions:selected})+(completed.length?'<details class="reference27"><summary>Done ('+completed.length+')</summary>'+completed.map(r=>wActCard(r,r.group==='TOM')).join('')+'</details>':'');
  };
@@ -92,8 +92,22 @@
  const input27=(label,key,value,type='text')=>'<label>'+label+'<input type="'+type+'" data-lead-filter27="'+key+'" value="'+esc(value||'')+'"></label>';
  async function leadView27(area){
   if(leadSelectionArea27!==area){leadSelection.clear();leadSelectionArea27=area;}
-  const feed=await L.lead(),state=leadFilters[area]||={search:'',job:'',vendor:'',status:'',age:'',group:'job',sort:'orderedAt',direction:1},all=leadTimes.rowsFrom(feed,area);all.forEach(r=>leadRows.set(r.id,r));
-  const age=r=>r.po&&r.creationDate?core.age({...r,orderedAt:r.creationDate},todayYMD()):null;
+  const feed=await L.lead(),state=leadFilters[area]||={search:'',job:'',vendor:'',status:'',age:'',group:'job',sort:'orderedAt',direction:1},seen=new Set(),aliases={quicktin:'QuickTin',thermalsupply:'Thermal Supply',kele:'Kele',amazon:'Amazon',bigfoot:'Bigfoot',bigfootconstructionsupply:'Bigfoot',captiveaire:'CaptiveAire',captiveairesystems:'CaptiveAire',long:'LONG',longbuildingtechnologies:'LONG',pacificplumbing:'Pacific Plumbing'};
+  const all=leadTimes.rowsFrom(feed,area).map(r=>{
+    const vendor=String(r.vendor||'').trim().replace(/^.*@|^www\.|\.com$/gi,'');
+    const key=vendor.toLowerCase().replace(/\W/g,'').replace(/(?:inc|llc)$/,'');
+    return {...r,vendor:aliases[key]||vendor,job:String(r.job||'').replace(/\b(SA\d{6})\s+(\d+)\b/i,'$1-$2')};
+  }).filter(r=>{
+    if(!r.item||!r.job)return true;
+    const key=[r.job,r.item,r.po,r.status].join('|').toLowerCase().replace(/[^\w|]/g,'');
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  });
+  all.forEach(r=>leadRows.set(r.id,r));
+  const age=r=>{
+    const start=Date.parse(String(r.creationDate||r.orderedAt||'').slice(0,10));
+    return r.po&&Number.isFinite(start)?Math.floor((Date.parse(todayYMD())-start)/864e5):null;
+  };
   let rows=all.filter(r=>!core.leadClosed(r));const closed=all.filter(core.leadClosed),options=key=>[...new Set(rows.map(r=>r[key]).filter(Boolean))].sort();
   const select=(label,key,values)=>'<label>'+label+'<select data-lead-filter27="'+key+'"><option value="">All</option>'+values.map(v=>'<option'+(state[key]===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
   const controls='<div class="lead-controls27">'+input27('Search','search',state.search)+select('Job','job',options('job'))+select('Vendor','vendor',options('vendor'))+select('Status','status',options('status'))+select('Age','age',['0–30','31–90','91–365','366+'])+'<label>Group by<select data-lead-filter27="group"><option value="job"'+(state.group==='job'?' selected':'')+'>Job</option><option value="vendor"'+(state.group==='vendor'?' selected':'')+'>Vendor</option></select></label></div>';
@@ -103,8 +117,8 @@
   const actionButtons=r=>'<div class="acts">'+['eta','received','complete','cancelled','note'].map(action=>'<button class="btn" data-x="leadEdit27" data-id="'+esc(r.id)+'" data-action="'+action+'">'+({asked:'Asked',eta:'Set ETA',received:'Received',complete:'Order complete',cancelled:'Cancelled',note:'Add note'}[action])+'</button>').join('')+[1,7,14,30].map(n=>'<button class="btn" data-x="leadApply27" data-id="'+esc(r.id)+'" data-action="push" data-value="'+n+'">+'+n+' days</button>').join('')+'</div>';
   function purchaseJob34(row) {
    const display=String(row.job||'').trim();
-   const match=display.match(/^((?:SA[- ]?)?\d{5,8})\b\s*[-:]?\s*/i);
-   const number=row.jobNumber||row.job_number||match?.[1];
+   const match=display.match(/^((?:SA[- ]?)?\d{5,8}(?:-\d+)?)\b\s*[-:]?\s*/i);
+   const number=String(row.jobNumber||row.job_number||match?.[1]||'').replace(/^(SA\d+)\s+(\d+)$/i,'$1-$2');
    const name=row.jobName||row.job_name||(match?display.slice(match[0].length):display);
    return (number?'<b class="job-number34">#'+esc(number)+'</b> ':'')+esc(name||'Job name not recorded');
   }
@@ -114,7 +128,7 @@
    return (row.po?'<div data-lead-po-type34>'+(type?'<small class="po-type34">PO type: '+esc(type)+'</small>':'')+'</div>':'')+
     (description?'<span class="po-description31">'+esc(description)+'</span>':'');
   }
-  const row=(r,showVendor)=>'<tr data-job39="'+esc(r.job||'')+'" data-lead-row27="'+esc(r.id)+'"'+(!r.po?' data-waiting-order35':'')+' class="'+(core.leadQuiet(r,todayYMD())?'lead-quiet27':'')+'"><td class="lead-po-cell35"><label><input type="checkbox" data-lead-select27="'+esc(r.id)+'"'+(leadSelection.has(r.id)?' checked':'')+'> '+esc(r.po||'—')+'</label>'+(r.po?r.poUrl||r.poRefs?.find?.(p=>p.url)?.url?source1204(r.poUrl||r.poRefs.find(p=>p.url).url,'Open PO'):'<a class="btn" href="https://live.buildops.com/purchaseOrder/list" target="_blank" rel="noopener">Find PO '+esc(r.po||'')+' in BuildOps</a>':'')+'</td><td>'+purchaseJob34(r)+'</td>'+(showVendor?'<td>'+esc(r.vendor)+'</td>':'')+'<td>'+purchaseDescription34(r)+'</td><td>'+esc(r.po?'Ordered':'Not ordered')+'</td><td class="short27">'+esc(String(r.orderedAt||'').slice(0,10)||'—')+'</td><td class="short27">'+esc(r.po?(core.age(r.creationDate?{...r,orderedAt:r.creationDate}:r,todayYMD())??'—'):'—')+'</td><td class="short27">'+esc(r.eta||'Ask for ETA')+'</td><td>'+esc(String(r.etaAskedAt||'').slice(0,10))+' '+esc(r.etaAskedBy||'')+'</td><td>'+esc(r.status)+'</td><td>'+r.notes.map(n=>'<p>'+esc(typeof n==='string'?n:n.text)+' <small>'+esc(n.who||'')+' '+esc(String(n.at||'').slice(0,10))+'</small></p>').join('')+actionButtons(r)+(leadResults.has(r.id)?'<p role="status">'+esc(leadResults.get(r.id))+'</p>':'')+'</td></tr>';
+  const row=(r,showVendor)=>'<tr data-job39="'+esc(r.job||'')+'" data-lead-row27="'+esc(r.id)+'"'+(!r.po?' data-waiting-order35':'')+' class="'+(core.leadQuiet(r,todayYMD())?'lead-quiet27':'')+'"><td class="lead-po-cell35"><label><input type="checkbox" data-lead-select27="'+esc(r.id)+'"'+(leadSelection.has(r.id)?' checked':'')+'> '+esc(r.po||'—')+'</label>'+(r.po?r.poUrl||r.poRefs?.find?.(p=>p.url)?.url?source1204(r.poUrl||r.poRefs.find(p=>p.url).url,'Open PO'):'<a class="btn" href="https://live.buildops.com/purchaseOrder/list" target="_blank" rel="noopener">Find PO '+esc(r.po||'')+' in BuildOps</a>':'')+'</td><td>'+purchaseJob34(r)+'</td>'+(showVendor?'<td>'+esc(r.vendor)+'</td>':'')+'<td>'+purchaseDescription34(r)+'</td><td>'+esc(r.po?'Ordered':'Not ordered')+'</td><td class="short27">'+esc(String(r.orderedAt||'').slice(0,10)||'—')+'</td><td class="short27">'+esc(r.po?(age(r)??'—'):'—')+'</td><td class="short27">'+esc(r.eta||'Ask for ETA')+'</td><td>'+esc(String(r.etaAskedAt||'').slice(0,10))+' '+esc(r.etaAskedBy||'')+'</td><td>'+esc(r.status)+(age(r)>90?'<span class="pill">Review for closeout</span>':'')+'</td><td>'+r.notes.map(n=>'<p>'+esc(typeof n==='string'?n:n.text)+' <small>'+esc(n.who||'')+' '+esc(String(n.at||'').slice(0,10))+'</small></p>').join('')+actionButtons(r)+(leadResults.has(r.id)?'<p role="status">'+esc(leadResults.get(r.id))+'</p>':'')+'</td></tr>';
   const groups=new Map();for(const r of rows){const key=r[state.group]||'Unassigned';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const table=items=>{const showVendor=items.some(r=>String(r.vendor||'').trim());return '<table class="stack-table27"><thead><tr>'+columns.filter(([key])=>key!=='vendor'||showVendor).map(([key,label])=>'<th><button class="btn" data-x="leadSort27" data-key="'+key+'">'+label+'</button></th>').join('')+'</tr></thead><tbody>'+items.map(r=>row(r,showVendor)).join('')+'</tbody></table>';};
   const sections=[...groups];

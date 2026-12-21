@@ -24,7 +24,15 @@
  };
  const priorTodo=V.command_todo;
  V.command_todo=async function(...args){
-  const html=await priorTodo.apply(this,args);
+  const tasks=new DOMParser().parseFromString(await priorTodo.apply(this,args),'text/html').body;
+  for(const title of tasks.querySelectorAll('.grow .t')){
+    const match=title.textContent.match(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}|\d{2}))?\b/);
+    if(!match)continue;
+    const today=todayYMD(),year=match[3]?match[3].padStart(4,'20'):today.slice(0,4);
+    const day=[year,match[1].padStart(2,'0'),match[2].padStart(2,'0')].join('-');
+    if(day<today&&Number.isFinite(Date.parse(day)))title.insertAdjacentHTML('afterend','<span class="pill aged41">Event date passed '+day+'</span>');
+  }
+  const html=tasks.innerHTML;
   if(!CCProfiles.owner())return html;
   const list=await mainList();if(!list)return html;
   const root=new DOMParser().parseFromString(html,'text/html').body;
@@ -60,7 +68,7 @@
  }
  function words(root){
   const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-  for(let t;t=tree.nextNode();)if(t.data.trim()&&!t.parentElement.closest('script,style,textarea,select,option,.job39,.cc-email-signature-preview,[contenteditable]'))nodes.push(t);
+  for(let t;t=tree.nextNode();)if(t.data.trim()&&!t.parentElement.closest('script,style,textarea,select,option,.job39,.mailbody,.quote,.cc-email-signature-preview,[contenteditable]'))nodes.push(t);
   for(const t of nodes){
    const original=t.data,raw=t.parentElement.closest('.mailbody')?original:readable(original);
    const re=/(?:#\s*|\b(?:job|project)\s*#?\s*)\d{4,8}(?:-\d+)?\b|\b(?:[A-Z]{1,2}-?)?(?:2[0-9]|9[0-9])\d{3,4}(?:-\d+)?(?=\s+[A-Z])/gi;
@@ -203,8 +211,19 @@
    }
    if(!jobs.length){controls.remove();grid.remove();return}
    jobs.sort((a,b)=>Number(b.problem)-Number(a.problem)||a.no-b.no);
-   grid.append(...jobs.map(r=>r.card));grid.after(...summaries);groups.forEach(n=>n.remove());
-   filter.onchange=()=>{for(const {card,label} of jobs)card.hidden=!!filter.value&&label!==filter.value;CCLayout35.buildNav()};
+   const closed=document.createElement('details'),summary=document.createElement('summary'),archive=document.createElement('div');
+   archive.className='grid39';closed.open=true;closed.append(summary,archive);
+   for(const job of jobs){
+    job.closed=/^(complete|completed|closed|void|cancelled|work complete)$/i.test(job.card.querySelector('h3 .bubble38')?.textContent.trim()||'');
+    (job.closed?archive:grid).append(job.card);
+   }
+   grid.after(closed,...summaries);groups.forEach(n=>n.remove());
+   const select=()=>{
+    for(const {card,label} of jobs)card.hidden=!!filter.value&&label!==filter.value;
+    const n=jobs.filter(j=>j.closed&&!j.card.hidden).length;
+    closed.hidden=!n;summary.textContent='Closed jobs ('+n+')';
+   };
+   select();filter.onchange=()=>{select();CCLayout35.buildNav()};
   }
   if(sub()==='week'||sub()==='dispatch'){
    for(const table of all(view,'table.dispatch-matrix21')){
@@ -267,7 +286,7 @@ for(const group of all(main,'.stats38')){
  if(n.textContent.trim()==='Unavailable')n.textContent='Pending';
 }
 }
-for(const table of all(main,'table')){
+for(const table of all(main,'table:not(.aging-mini)')){
  const heads=all(table,'thead th').map(t=>t.textContent.trim());
  if(!heads.length||!table.tBodies.length)continue;
  table.classList.add('finance39');
@@ -318,7 +337,7 @@ if(!main.querySelector(':scope>.stats38')){
 }}cards();words(view);
   const tablePage=['finance','hr','permits'].includes(cur.tab)||cur.tab==='bonus'||['construction','service'].includes(cur.tab)&&['callbacks','timecards','warranty'].includes(sub());
   if(tablePage)for(const table of all(view,'table:not(.materials39)')){
-    if(table.closest('[data-ccview]'))continue;
+    if(table.closest('[data-ccview]')||table.classList.contains('aging-mini'))continue;
     const head=table.tHead?.rows[0]||table.rows[0];
     if(!head)continue;
     const labels=all(head,'th').map(n=>n.textContent.trim());

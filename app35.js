@@ -141,6 +141,7 @@
           const value=fact.textContent.slice(label.length).trim();
           const chip=doc.createElement('div');chip.className='closeout-chip37';
           const amount=doc.createElement('strong');amount.textContent=value.replace(/Not published(?: by this job report; completion percentage above is not billing\.)?/gi,'—');
+          if(label==='Billing percentage'&&!/\d/.test(amount.textContent)){fact.remove();continue;}
           const caption=doc.createElement('small');caption.textContent=label==='Billing percentage'?'Billing %':label;
           chip.append(amount,caption);chips.append(chip);fact.remove();
         }
@@ -576,21 +577,22 @@
   V.service_dispatch=()=>dispatchWithCalendar('Service');
 
   V.service_todo=async()=>{
+    const overdue=row=>(row.due||row.next)?String(row.due||row.next).slice(0,10)<todayYMD():row.lane==='late';
     const feed=await opsRead21('maint/trips.json');
     const rows=docsOf(feed).filter(row=>!['done','canceled','skipped'].includes(row.lane)&&
       (['late','unscheduled'].includes(row.lane)||row.needsOrder&&!row.ordered));
-    rows.sort((a,b)=>Number(b.lane==='late')-Number(a.lane==='late')||
+    rows.sort((a,b)=>Number(overdue(b))-Number(overdue(a))||
       Number(b.needsOrder&&!b.ordered)-Number(a.needsOrder&&!a.ordered)||String(a.due||a.next||'').localeCompare(String(b.due||b.next||'')));
     const cards=rows.map(row=>{
       const number=String(row.job||'').trim(),title=row.property||row.customer||'Maintenance visit';
-      const flags=[row.lane==='late'?'<span class="pill">Past due</span>':'',row.lane==='unscheduled'?'<span class="pill">Needs scheduling</span>':'',row.needsOrder&&!row.ordered?'<span class="pill">Parts to order</span>':''].filter(Boolean).join('');
-      return '<article class="card cc-card '+(row.lane==='late'?'bad':'warn')+'"><h3><span class="job-number35">#'+esc(number)+'</span> '+esc(title)+'</h3>'+
+      const flags=[overdue(row)?'<span class="pill">Past due</span>':'',row.lane==='unscheduled'?'<span class="pill">Needs scheduling</span>':'',row.needsOrder&&!row.ordered?'<span class="pill">Parts to order</span>':''].filter(Boolean).join('');
+      return '<article class="card cc-card '+(overdue(row)?'bad':'warn')+'"><h3><span class="job-number35">#'+esc(number)+'</span> '+esc(title)+'</h3>'+
         '<p>'+esc(row.agreement||'Maintenance agreement visit')+'</p><div class="service-task-facts37">'+
         fact18('Due',row.due||row.next||'No date')+fact18('Status',row.status||row.lane)+'</div><div class="acts">'+flags+
         source1204('https://live.buildops.com/job/view/'+encodeURIComponent(number),'Open job in BuildOps')+
         '<button class="btn" data-x="go" data-tab="service" data-s="materials">Materials</button></div></article>';
     }).join('');
-    return '<div class="kpis">'+kpi(rows.length,'Open actions')+kpi(rows.filter(row=>row.lane==='late').length,'Past due','bad')+
+    return '<div class="kpis">'+kpi(rows.length,'Open actions')+kpi(rows.filter(overdue).length,'Past due','bad')+
       kpi(rows.filter(row=>row.needsOrder&&!row.ordered).length,'Parts to order','hot')+'</div><h2>Service To Do</h2>'+
       '<div class="card-grid31 service-task-grid37">'+(cards||'<p>No open maintenance visit or parts actions.</p>')+'</div>';
   };
@@ -709,41 +711,7 @@
   };
 })();
 
-/* Finance uses only a dated observation of the signed-in QBO bank-feed tile. */
 (() => {
-  const previousCash=V.finance_cash,previousCollections=V.finance_collections;
-  async function balance(){
-    if(!CCProfiles.owner())return null;
-    try{
-      const row=await boardRead18('finance/bank-home35.json');
-      const time=Date.parse(row?.observedAt);
-      return row?.source==='QuickBooks Online bank-feed balance'&&Number.isFinite(time)&&time<=Date.now()?row:null;
-    }catch{return null;}
-  }
-  function tile(row){
-    const accounts=(row?.accounts||[]).filter(account=>account.name&&Number.isFinite(account.bankBalance));
-    const warning=row?.status==='signed_out'?'Open Bank Feed Chrome and sign in to QuickBooks. The next morning check will read the bank balances.':row?.status==='failed'?'QuickBooks bank balance could not be read.':!accounts.length?'The first QuickBooks bank balance is pending.':'';
-    return (warning?'<article class="card" data-tone35="red"><h3>QuickBooks bank balances</h3><p>'+esc(warning)+'</p></article>':'')+
-      accounts.map(account=>'<article class="card"><h3>'+esc(account.name)+'</h3>'+
-        fact18('Bank balance',money(account.bankBalance,2))+
-        (Number.isFinite(account.bookBalance)?fact18('In QuickBooks',money(account.bookBalance,2)):'')+
-        fact18('Observed',dts(row.observedAt))+fact18('Bank update',account.updatedLabel)+'</article>').join('');
-  }
-  V.finance_cash=async()=>{
-    const [html,row]=await Promise.all([previousCash(),balance()]);
-    if(!CCProfiles.owner())return html;
-    const doc=new DOMParser().parseFromString(html,'text/html');
-    // Historical AP cash and the QBO ledger total are not bank-feed balances.
-    for(const item of doc.querySelectorAll('.kpis > *')){
-      if(/^(?:WaFd total|QuickBooks book cash)\b/i.test(item.querySelector('.l')?.textContent.trim()||''))item.remove();
-    }
-    for(const card of doc.querySelectorAll('article.card')){
-      if(/^Checking account\s*·\s*bank balance$/i.test(card.querySelector('h3')?.textContent.trim()||''))card.remove();
-    }
-    return tile(row)+doc.body.innerHTML;
-  };
-  V.finance_collections=async()=>tile(await balance())+await previousCollections();
-
   V.bonus_commissions=async()=>{
     if(!CCProfiles.owner())throw Error('Commissions is restricted to Tom’s board.');
     const data=await boardRead18('bonus/commissions34.json');
@@ -809,7 +777,9 @@
     for(const card of cards){
       const tr=doc.createElement('tr');
       if(card.matches('.bad,.flag'))tr.dataset.tone35='red';
-      for(const value of [card.querySelector('.row .t')?.textContent||'',card.querySelector('.row .amt')?.textContent||'',card.querySelector('.s')?.textContent||'']){
+      const employee=card.querySelector('.row .t');
+      if(employee)employee.textContent=employee.textContent.trim().replace(/^Willhoite,/i,'Wilhoite,');
+      for(const value of [employee?.textContent||'',card.querySelector('.row .amt')?.textContent||'',card.querySelector('.s')?.textContent||'']){
         const td=doc.createElement('td');td.textContent=value.trim();tr.append(td);
       }
       const usage=doc.createElement('td');usage.innerHTML=card.querySelector('.bar')?.outerHTML||'';tr.append(usage);

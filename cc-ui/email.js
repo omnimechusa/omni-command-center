@@ -2,6 +2,24 @@
 (() => {
   'use strict';
   const ui = window.CCUI;
+  // Preserve sender ink only when it is legible on white. Never rewrite outgoing HTML.
+  const ink=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+  function paper(node){
+    if(!node.querySelectorAll)return;
+    for(const el of [node,...node.querySelectorAll('[style*="color" i],font[color]')]){
+      if(!el.closest?.('.mailbody,.quote,.signature24'))continue;
+      const color=el.style?.color||el.getAttribute('color');
+      el.style?.removeProperty('--mail-ink');
+      if(!color||!CSS.supports('color',color)||/var\(|inherit|currentcolor/i.test(color))continue;
+      ink.fillStyle='white';ink.fillRect(0,0,1,1);ink.fillStyle=color;ink.fillRect(0,0,1,1);
+      const [r,g,b]=Array.from(ink.getImageData(0,0,1,1).data,v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+      if(1.05/(.05+.2126*r+.7152*g+.0722*b)>=4.5)el.style.setProperty('--mail-ink',ink.fillStyle);
+    }
+  }
+  new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1&&
+      (node.closest('.mailbody,.quote,.signature24')||node.querySelector('.mailbody,.quote,.signature24')))paper(node);
+  }).observe(document.body,{childList:true,subtree:true});
   const draftsUrl = 'https://outlook.office.com/mail/drafts';
   const escape = value => esc(String(value ?? ''));
   const markup = html => new DOMParser().parseFromString(html, 'text/html');
@@ -137,7 +155,9 @@
     const button = actions?.querySelector('[data-x="collectionsDraft34"]');
     if (button) button.dataset.x = 'billingDraft38';
     card.querySelector('h3')?.remove();
+    const originalLabels=[subject.closest('label'),body.closest('label')];
     const fields = field('To', to) + field('Subject', subject) + field('Message', body);
+    originalLabels.forEach(el=>el?.remove());
     subject.closest('label')?.remove();
     body.closest('label')?.remove();
     actions?.remove();
