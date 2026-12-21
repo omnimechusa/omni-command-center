@@ -271,6 +271,13 @@
   const rows=[...incidents.filter(r=>r.status==='needs-tom').map(r=>({ref:r.id,t:r.subject||r.system,why:r.cause||r.proposedFix||'Review the proposed repair',incident:r})),...docsOf(findings).filter(r=>['needs-tom','proposed','pending'].includes(r.status)).map(r=>({ref:r.id,t:r.title||r.subject,why:r.summary||r.text||'',finding:r})),...docsOf(queue).filter(r=>['needs you','error'].includes(r.status)).map(r=>({ref:r.id,t:r.title,why:r.text||'',project:r.project||r.proj}))];
   for(const [seat,status] of Object.entries(chatStatus.seats||{}))if(!status.ok)rows.push({ref:seat,t:'Sign in to Claude: '+seat,why:status.action||'Renew the stored Claude sign-in',session:seat});
   const visible=rows.filter(r=>{const d=uiDecisions24.docs?.[sunkKey(r.ref)];return !d||d.action!=='dismiss'&&!(d.action==='snooze'&&Date.parse(d.until)>Date.now());});
+  const incidentKeys=new Set();
+  for(let i=0;i<visible.length;i++){
+    const r=visible[i];
+    r.t=String(r.t||'').split(/\s+\u00b7\s+(?=\d+\/\d+|PC:)/i)[0].trim();
+    const key=r.t.toLowerCase().replace(/^workbook totals did not reconcile to the dated.*$/,'workbook totals did not reconcile').replace(/\s+/g,' ').replace(/older than (\d+) business(?: days?)?.*$/,'older than $1 business days');
+    if(incidentKeys.has(key))visible.splice(i--,1);else incidentKeys.add(key);
+  }
   BADGE.command_incidents=actionCounts.command_incidents=visible.length;
   return '<h2>Incidents</h2>'+(visible.map(r=>systemCard24(r).replace('Fix it','Approve fix').replace('Dismiss','Not now').replace('Open source','Open chat')).join('')||'<p class="empty">Nothing needs you.</p>');
  };
@@ -360,7 +367,7 @@
  V.construction_week=async()=>weekMatrix21(await opsRead21('dispatch/week.json'),'Construction')+'<h2>This week</h2>'+await wrapTables24(/NEXT WEEK|WHO IS WHERE|COMING UP|SITE READINESS|HEADS UP/)+(owner()?'<p><a class="btn" href="https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc(ROOT+'/wrapup/wrapup.html')+'" target="_blank" rel="noopener">Full wrap-up</a></p>':'');
  V.construction_leadtime=async()=>await groupedLead18('construction')+await wrapTables24(/ORDERS|EQUIPMENT|LEAD TIMES/);
  V.permits_permits=async()=>await safe18('construction_permits')+await wrapTables24(/^PERMITS$/);
- const bonusConstruction24=V.bonus_construction;V.bonus_construction=async()=>await bonusConstruction24()+(owner()?await wrapTables24(/TEAM SCORE|HOW WE.RE SCORED/):'');
+ const bonusConstruction24=V.bonus_construction;V.bonus_construction=async()=>await bonusConstruction24()+(owner()?await wrapTables24(/HOW WE.RE SCORED/):'');
  const todoViewBefore=V.command_todo;V.command_todo=async()=>{
   if(!owner())return todoViewBefore();
   const lists=(await L.lists()).value||[],list=await mainList();if(!list)return '<p>No To Do list returned.</p>';

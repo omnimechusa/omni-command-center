@@ -234,8 +234,10 @@ W.sales_act=()=>{};
 VD.tools = async id => {
   const tool = toolCatalog.find(item => item.id === id);
   if (!tool) return '';
-  const href = tool.ext || tool.full;
-  const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '';
+  const full=new URL(location.href);
+  full.searchParams.set('tab','tools');full.searchParams.set('sub',id);
+  const href = tool.ext || tool.full || full.href;
+  const external = href && /^https:\/\//i.test(href) ? source1204(href, 'Open full page') : '<a target="_blank" rel="noopener" href="'+esc(full.href)+'">Open full page</a>';
   return '<div class="kpis">' + kpi((DYN.tools?.()||[]).length, 'Tools available') + '</div>' + `<h2>${esc(tool.name)}</h2><div class="acts">${external}${tool.chat ? '<button class="btn" data-x="go" data-tab="command" data-s="queue">Ask Claude</button>' : ''}</div>` +
     (tool.page ? `<div id="toolin" data-k=""><p id="toolstat" class="s" role="status">Loading…</p><div id="tooltabs" class="seg"></div><div id="native-tool"></div></div>` : '');
 };
@@ -383,8 +385,8 @@ async function arTotal1204(){
   return {...latest,balance:report.balance||report.balanceReference,summary:report.summary};
 }
 function arTiles1204(ar) {
-  return (kpi(exactMoney1204(ar?.invoiceTotal??ar?.total),'All unpaid invoices')+
-    kpi(exactMoney1204(ar?.credits),'Unapplied payments/credits')+
+  return (kpi(exactMoney1204(ar?.invoiceDetailTotal??ar?.invoiceTotal??ar?.total),'Open invoices in aging detail')+
+    kpi(exactMoney1204(ar?.credits),'Unapplied payments and credits')+
     kpi(exactMoney1204(ar?.netBookTotal??ar?.summary?.total),'Net A/R (books)')+
     kpi(exactMoney1204(ar?.retainage??ar?.balance?.retainage),'Retainage'))
     .replace(/class="v"/g,'class="v" style="font-size:14px;white-space:nowrap;letter-spacing:-.04em"');
@@ -392,10 +394,8 @@ function arTiles1204(ar) {
 function arDetails1204(ar){
   const lines=[['Current','Current'],['1-30','1-30'],['31-60','31-60'],['61-90','61-90'],['91+','91+']];
   if(ar?.buckets?.Unbucketed!=null)lines.push(['Unbucketed','Unbucketed']);
-  return (ar?.buckets?tbl(['Invoice age','Open invoice balance'],lines.map(([label,key])=>[label,esc(exactMoney1204(ar.buckets[key]))])):'')+
-    (ar?.source==='QuickBooks live API'?'<div class="s">A/R account matches Aged Receivables: '+
-      (ar.checkNetBooks?'yes':'<span style="color:var(--warn)">no — reconcile the Balance Sheet to Aged Receivables</span>')+
-      ' · detail invoice rows '+esc(exactMoney1204(ar.invoiceDetailTotal??ar.total))+'</div>':'')+
+  return (ar?.buckets?'<table class="aging-mini" data-keep-table31><thead><tr><th>Invoice age</th><th>Open invoices</th></tr></thead><tbody>'+lines.map(([label,key])=>'<tr><td>'+label+'</td><td>'+esc(exactMoney1204(ar.buckets[key]))+'</td></tr>').join('')+'</tbody></table>':'')+
+    ([ar?.invoiceDetailTotal,ar?.credits,ar?.netBookTotal].every(Number.isFinite)?'<p>QuickBooks \u00b7 '+esc(dts(ar.asOf))+' &middot; Aged invoices '+exactMoney1204(ar.invoiceDetailTotal)+' minus unapplied '+exactMoney1204(ar.credits)+' + other book differences '+exactMoney1204(ar.netBookTotal-ar.invoiceDetailTotal+ar.credits)+' = net A/R '+exactMoney1204(ar.netBookTotal)+'. Retainage is shown separately.</p>':'')+
     (ar?.asOf?'<div class="s">As of '+esc(dts(ar.asOf))+'</div>':'');
 }
 V.finance_ar=async()=>{

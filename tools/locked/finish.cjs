@@ -1,0 +1,143 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(f,'utf8');
+const rules=read('RULES.md');
+const checks={
+  "app.js": {
+    "A2": "moreRight",
+    "A5": "Action flags across tabs",
+    "C4": "Mark blocked",
+    "F7": "replace('722','720')",
+    "M2": "gscImpr28?.toLocaleString"
+  },
+  "cc-ui/design39.css": {
+    "A3": "justify-content:flex-start!important",
+    "A6": "76px + env",
+    "6a": "--mail-ink",
+    "6b": "[data-main-label]",
+    "T1": "#needs34-tools{--accent39:var(--neon39)"
+  },
+  "cc/jobboard/view.js": {
+    "A4": "getElementById('dir').hidden",
+    "K13": "Date.parse(R.asOf)"
+  },
+  "app2.js": {
+    "C1": "Emails today at last PC count"
+  },
+  "app24.js": {
+    "C2": "incidentKeys.has"
+  },
+  "cc-ui/design39.js": {
+    "K1": "Closed jobs (",
+    "C3": "Event date passed",
+    "F9": "table:not(.aging-mini)"
+  },
+  "app31-results.js":{"I1":"go|personalIdeas|drawer18"},
+  "app34.js": {
+    "I1": "X.personalIdeas",
+    "H1": "item.Quantity+=",
+    "L2": "agreementFollow.length",
+    "F8": "collection-age",
+    "P2": "portals.match",
+    "T2": "r.job?.meta?.jobName",
+    "M3": "received.get(row.title)"
+  },
+  "app3.js": {
+    "K2": "reportAge: last ? dd(String(last).slice(0,10),t)",
+    "K11": "g.label.replace",
+    "B1": "M.markers.filter(m=>m.m!==m.v)"
+  },
+  "app18.js": {
+    "K3": "budget",
+    "F6": "qbo:'QBO change log'",
+    "P1": "Embedded Permit Desk unavailable",
+    "P3": "past(i)?'Result needed'"
+  },
+  "app31-construction.js": {
+    "K4": "CCService31.warrantySummary(feed,rows)"
+  },
+  "app31-service.js": {
+    "K5": "Visit report PDF",
+    "S5": "materials cost with no labor hours"
+  },
+  "app21c.js": {
+    "K6": "margin_pct>60",
+    "S6": "Payment Mix as of"
+  },
+  "app31-closeout.js": {
+    "K7": "Math.min(percent,100)"
+  },
+  "app27.js": {
+    "K8": "aliases={quicktin",
+    "K9": "once under All",
+    "S4": "Review for closeout"
+  },
+  "app31-timecards.js": {
+    "K10": "!g.holiday&&g.date<=todayYMD()",
+    "S2": "pill bad\" data-tone35=\"red\">Overlapping time"
+  },
+  "app17.js": {
+    "K12": "Number(qty).toFixed(2)"
+  },
+  "app35.js": {
+    "S3": "rows.filter(overdue)",
+    "H2": "Willhoite"
+  },
+  "cc-ui/ops.js": {
+    "S1": "new Set(String(visit.description"
+  },
+  "cc-ui/finance.js": {
+    "B2": "Gross commissions paid this quarter",
+    "F4": "row.amounts?.[col]<0",
+    "3b": "privateCommissions"
+  },
+  "app31-sales.js": {
+    "L1": "amounts.size===1"
+  },
+  "app5.js": {
+    "F1": "Open invoices in aging detail",
+    "T1": "Open full page"
+  },
+  "app4.js": {
+    "F2": "QuickBooks balance, as of",
+    "M1": "kpi(pend.length, 'Waiting on you'",
+    "4": "boardRead18('finance/qbo/bank-accounts26.json')"
+  },
+  "app31-billing.js": {
+    "F3": "Invoice totals include tax",
+    "F5": "sub()==='score'"
+  },
+  "tools/locked/frame.cjs": {
+    "0": "replaced frame"
+  }
+};
+for(const [file,tests] of Object.entries(checks)){
+  const code=read(file);
+  for(const [id,term] of Object.entries(tests)){
+    assert(rules.includes('- R41-'+id+' | '),id);
+    assert(code.includes(term),file+' R41-'+id);
+  }
+}
+assert(!/bank-home35|Open-Bank-Feed-Chrome35/.test(['app4.js','app34.js','app35.js','lib/bank26.js'].map(read).join('')));
+assert(rules.includes('R41-3a')&&rules.includes('Saturday mornings'));
+const clock=require('../../lib/timecards31');
+const segment=(job,a,b)=>({work_date:'2026-01-01',job_number:job,clocked_start:'2026-01-01T'+a+':00Z',clocked_end:'2026-01-01T'+b+':00Z'});
+const items=clock.groups({id:'sample'},{id:1,rows:[segment('a','09:00','12:00'),segment('a','09:00','12:00'),segment('b','11:00','14:00'),segment('c','10:30','10:30')]});
+assert.equal(items.length,2);
+assert(items.every(r=>r.overlap&&r.uniqueDayHours===5&&r.visible.length===1));
+const ops=require('../../lib/operations21');
+const visits=[' Tech One','TECH  one  '].map((name,id)=>({id,department:'Service',people:[{id,name}],scheduled_local:'2026-01-01T09:00'}));
+assert.equal(ops.matrix({visits},'Service').length,1);
+const source=read('cc-ui/finance.js');
+async function verifyDrive(){
+  let reads=0;
+  const seat={email:'team',owner:()=>true,stable:()=>{}};
+  const ctx={CCProfiles:seat,CCOwner22:{tom:'owner',boardIdentity:()=>'owner'},URL,
+    g:async(path,opt)=>{reads++;assert(path.startsWith('/me/drive/root:/Omni%20Board%20Private/payroll-2026.json?'));assert.equal(opt.cache,'no-store');return {'@microsoft.graph.downloadUrl':'https://sample-my.sharepoint.com/mock'};},
+    fetch:async(url,opt)=>{assert.equal(opt.credentials,'omit');assert.equal(opt.cache,'no-store');return {ok:true,json:async()=>({meta:{pulled:'example',expected:2},payslips:[{type:'OTHER'},{type:'COMMISSION',id:'mock',employee:'example',gross:1,pay_date:'2026-01-01'}]})}}};
+  vm.runInNewContext(source.slice(source.indexOf('async function privateCommissions'),source.indexOf('V.bonus_commissions =')),ctx);
+  assert.equal(await ctx.privateCommissions(2026),null);assert.equal(reads,0);
+  seat.email='owner';assert.equal((await ctx.privateCommissions(2026)).slips.length,1);
+  seat.stable=()=>{throw Error('seat changed')};await assert.rejects(ctx.privateCommissions(2026),/seat changed/);
+}
+verifyDrive().then(()=>console.log('Round 41 ownership, overlap, roster and private-drive checks passed.'));

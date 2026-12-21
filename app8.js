@@ -14,7 +14,7 @@ const contentWaitingTom12 = posts => posts.filter(p =>
 const refreshBadges12 = bgBadges;
 bgBadges = async function(){ await refreshBadges12(); try { await loadSunk(); BADGE.marketing_content=contentWaitingTom12(await mPosts()).length; paintNav(); } catch(_){} };
 const fullContentView12=V.marketing_content;
-V.marketing_content = async () => { await loadSunk(); const waiting=contentWaitingTom12(await mPosts()); BADGE.marketing_content=waiting.length; return `<div class="kpis">${kpi(waiting.length,'Waiting on Tom',waiting.length?'hot':'')}</div>`+await fullContentView12(); };
+V.marketing_content = async () => { await loadSunk(); const waiting=contentWaitingTom12(await mPosts()); BADGE.marketing_content=waiting.length; return `<div class="kpis">${kpi(waiting.length,'Approvals and channel issues',waiting.length?'hot':'')}</div>`+await fullContentView12(); };
 /* The Claude queue gets a short refresh cadence only while open and visible. */
 setInterval(()=>{if(document.hidden||cur.tab!=='command'||sub()!=='queue')return;for(const k of routeReads1204.get('command_queue')||[])delete mem[k];void render();},15000);
 async function outlookFolders12(){

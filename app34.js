@@ -180,7 +180,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const number=row.jobNumber||row.job_no||row.quoteNumber||row.quote_no||row.no;
       const detail=row.description||row.issueDescription||row.summary;
       return '<article class="card"><h3>'+(number?'<span class="job-number34">'+esc('#'+number)+'</span> ':'')+
-        esc(name)+'</h3>'+fact18('Status',row.status||row.internalApprovalStatus)+
+        esc(name)+'</h3>'+fact18('Status',String(row.status||row.internalApprovalStatus||'').replace(/SentToCustomer/gi,'Sent to customer'))+
         fact18('Sent',row.sent_date||row.sentDate)+fact18('Origin',row.source)+
         (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open record')+'</article>';
     }).join('')||empty('No matches.');
@@ -226,7 +226,16 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     ]);
     const quotes=CCMaint.docs(quoteFeed);
     const agreements=CCMaint.docs(agreementFeed);
-    const pipeline=CCMaint.docs(pipelineFeed||{});
+    const keyFor=r=>String(r.job||r.jobName||r.name||r.customerPropertyName||r.id||'')
+      .toLowerCase().replace(/\b(?:maintenance|membership|agreement|service|contract)\b/g,'').replace(/\W/g,'');
+    const unique=rows=>{const seen=new Set();return rows.filter(row=>{
+      const key=keyFor(row);
+      if(!key)return true;
+      if(seen.has(key))return false;
+      seen.add(key);return true;
+    });};
+    const pipeline=unique(CCMaint.docs(pipelineFeed||{}).filter(row=>!(/draft/i.test(row.status)&&
+      /\b(copy|template|untitled)\b/i.test(row.name))).sort((a,b)=>Number(a.pipeline==='bidding')-Number(b.pipeline==='bidding')));
     const folders=Object.values(pipelineFeed?.folders||{});
     const staged=key=>pipeline.filter(row=>row.pipeline===key);
     const customerCards=items=>items.map(row=>'<article class="card"'+(row.followup||row.unsentReview?' data-tone35="amber"':'')+
@@ -244,17 +253,22 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const lost=row=>/lost|cancel|declin|reject|expired/i.test(row.status||'');
     const follow=rows=>rows.filter(row=>sent(row)&&!won(row)&&!lost(row));
     const quoteFollow=follow(quotes).map(q=>({...q,sentDate:quoteDate18(q)}));
-    const agreementFollow=[...follow(agreementRows),...staged('submitted')];
+    const folderFollow=folders.filter(row=>row.followup);
+    const agreementFollow=unique([...follow(agreementRows),...staged('submitted')]).filter(row=>!folderFollow.some(f=>keyFor(f)===keyFor(row))&&
+      !pipeline.some(p=>keyFor(p)===keyFor(row)&&['sold','lost'].includes(p.pipeline)));
+    const submitted=new Set([...agreementFollow,...folderFollow,...staged('submitted')].map(keyFor));
+    const bidding=unique([...agreementRows.filter(r=>!sent(r)&&!won(r)&&!lost(r)),...staged('bidding')])
+      .filter(r=>!submitted.has(keyFor(r))&&!folders.some(f=>keyFor(f)===keyFor(r)));
     const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
-    const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage));
-    const totals39=CCUI.Stats([CCUI.StatTile(quoteFollow.length,'Quote follow-ups'),CCUI.StatTile(folders.filter(row=>row.followup).length,'Agreement follow-ups'),CCUI.StatTile(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)).length,'Active quotes')].join(''));
+    const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage&&(stage!=='bidding'||!submitted.has(keyFor(row)))));
+    const totals39=CCUI.Stats([CCUI.StatTile(quoteFollow.length,'Quote follow-ups'),CCUI.StatTile((folderFollow.length+agreementFollow.length),'Agreement follow-ups'),CCUI.StatTile(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)).length,'Active quotes')].join(''));
     const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
-      '<h3>Sent agreements</h3>'+customerCards(folders.filter(row=>row.followup))+(fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
+      '<h3>Sent agreements</h3>'+(customerCards(folderFollow)+fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
       section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
-      section('Active bidding agreements',simple([...agreementRows.filter(row=>!sent(row)&&!won(row)&&!lost(row)),...staged('bidding')],'Service agreement')+byStage('bidding'))+
+      section('Active bidding agreements',simple(bidding,'Service agreement')+byStage('bidding'))+
       deferred('Quotes awaiting approval and quote reference','approvals');
     const right=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+
-      section('Submitted agreements',simple([...agreementRows.filter(sent),...staged('submitted')],'Service agreement')+byStage('submitted'))+
+      section('Submitted agreements',simple(agreementFollow,'Service agreement')+byStage('submitted'))+
       deferred('Sold jobs and existing job records','jobs')+
       section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements')+
       section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
@@ -264,7 +278,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
 
 /* Finance data comes from private JSON accessed by the signed-in board account. */
 (() => {
-  const routes=subsOf,home=home18,cashBefore=V.finance_cash,score=V.finance_score,paymentMix=V.finance_paymix;
+  const routes=subsOf,home=home18,score=V.finance_score,paymentMix=V.finance_paymix;
   const labels={mtd:'This month',lm:'Last month',ytd:'Year to date'};
   const isTom=()=>CCProfiles.owner()&&CCOwner22.boardIdentity()==='tcm@omnimechusa.com';
   const cashLabel=value=>Number.isFinite(value)?money(value,2):'Not published';
@@ -310,22 +324,6 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
      '</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
      lines.join('')+'</tbody></table></div>';
   }
-  V.finance_cash=async()=>{
-    if(!CCProfiles.owner())return cashBefore();
-    const [html,source]=await Promise.all([cashBefore(),readPrivate('ar-latest.json').catch(()=>null)]);
-    const doc=new DOMParser().parseFromString(html,'text/html'),bank=source?.cash;
-    // The QuickBooks register reports ledger balances. Keep Savings separate.
-    const checking=[...doc.querySelectorAll('.bank-accounts26 > article')].find(node=>/checking/i.test(node.querySelector('h3')?.textContent||''));
-    checking?.remove();
-    const head='<article class="card"><h3>Checking account · bank balance</h3><p class="amt">'+cashLabel(bank?.wafd)+
-      '</p><small>WaFd bank amount in the dated AP approval report · '+financialDate(bank?.reportDate)+'</small></article>';
-    return head+doc.body.innerHTML;
-  };
-  V.finance_paymix=async()=>{
-    const own=await paymentMix();
-    if(!CCProfiles.allowedTab('finance','score'))return own;
-    return own+'<section class="section31"><h2>Scorecard</h2>'+await score()+'</section>';
-  };
   V.finance_pl=async()=>{
     if(!CCProfiles.owner())throw Error('P&L is restricted to the owner board.');
     const report=await L.pl();
@@ -387,7 +385,12 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const fresh=[seed,aggregate.collections].filter(row=>row?.verifiedComplete).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf))[0];
     const rows=fresh?.invoices||legacy?.ar?.invoices||[], at=fresh?.asOf||legacy?.asOf;
     const current=Boolean(fresh?.verifiedComplete&&Date.now()-Date.parse(at)<4*86400000);
-    const open=rows.filter(row=>cents(row.open)>0).filter(row=>!exactPaid(row,at,receipts?.receipts));
+    const unique=new Map();
+    for(const row of rows){
+      const key=JSON.stringify([row.num||row.id,normalize(row.c||row.customer).replace(/:\s*(?:sa)?\d+(?:-\d+)?$/,''),row.date,cents(row.open)]);
+      if(!unique.has(key)||String(row.c).includes(':'))unique.set(key,row);
+    }
+    const open=[...unique.values()].filter(row=>cents(row.open)>0).filter(row=>!exactPaid(row,at,receipts?.receipts));
     return {open,at,current,state:state?.docs||{},reconciled:rows.length-open.length,bankAsOf:receipts?.updatedAt};
   };
   const bankReceiptStatus=ledger=>ledger.bankAsOf?'<p>Verified bank deposit reconciliation '+financialDate(ledger.bankAsOf)+'</p>':'<p>Awaiting a bank transaction export and verified invoice references. Review the bank before chasing payment.</p>';
@@ -401,6 +404,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const ledger=await loadInvoiceData();
     invoiceMap=new Map(ledger.open.map(row=>[invoiceId(row),row]));
     const now=Date.now();
+    let lastBucket=null;
     const cards=ledger.open.filter(row=>{
       const state=ledger.state[invoiceId(row)];
       return state?.status!=='dismissed'&&!(Date.parse(state?.until)>now);
@@ -411,8 +415,11 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     return '<h2>Collections</h2><p>Invoice detail '+financialDate(ledger.at)+'</p>'+bankReceiptStatus(ledger)+
      (ledger.current?'':'<article class="card warn"><h3>Invoice detail needs a fresh, complete export</h3><p>Historical invoice references are shown below. Draft creation is paused.</p></article>')+
      '<div class="card-grid31">'+(cards.map(row=>{
-      const id=invoiceId(row);
-      return '<article class="card"><h3>'+esc(row.c||row.customer||'Customer')+'</h3>'+fact18('Invoice',row.num||row.id)+
+      const id=invoiceId(row),bucket=row.b||'Other';
+      const heading=bucket===lastBucket?'':'<h3 class="collection-age">'+esc(bucket==='Current'?bucket:bucket+' days past due')+'</h3>';
+      lastBucket=bucket;
+      const title=String(row.c||row.customer||'Customer').replace(/:\s*((?:SA)?\d+(?:-\d+)?)$/i,' / #$1').replace(/:/g,' / ');
+      return heading+'<article class="card"><h3>'+esc(title)+'</h3>'+fact18('Invoice',row.num||row.id)+
        fact18('Open',cashLabel(+row.open))+fact18('Due',row.due)+'<label>Subject<input data-collections-subject34 value="'+esc(draftSubject(row))+
        '"></label><label>Draft<textarea data-collections-body34 rows="4">'+esc(rowText(row))+'</textarea></label><div class="acts">'+controls(id,ledger.current)+'</div></article>';
      }).join('')||'<p>No open collection cards in the current data.</p>')+'</div>';
@@ -469,8 +476,8 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        esc(row.due)+'</td><td>'+esc(label)+'</td><td>'+cashLabel(+row.open)+'</td></tr>';
     });
     const doc=new DOMParser().parseFromString(html,'text/html');
-    return '<section class="section31"><h2>Open invoice detail</h2><p>'+financialDate(ledger.at)+
-      ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bankReceiptStatus(ledger)+bars('Open invoices by age',[...buckets])+
+    return '<section class="section31"><h2>Open invoice detail</h2><p>Separate collections snapshot ? '+financialDate(ledger.at)+
+      ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bankReceiptStatus(ledger)+''+
       table('Invoice detail',['Customer','Invoice','Due','Age','Open'],lines)+'</section>'+doc.body.innerHTML;
   };
   const changed=window.CCProfileChanged;
@@ -555,11 +562,15 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const previousLeads=V.marketing_leads;
   const leads34=new Map();
   V.marketing_leads=async()=>{
-    const [saved,html,mail]=await Promise.all([leadSource(),previousLeads(),CCProfiles.owner()?L.leads().catch(()=>[]):[]]);
+    const [saved,html,mail,history]=await Promise.all([leadSource(),previousLeads(),CCProfiles.owner()?L.leads().catch(()=>[]):[],L.site().catch(()=>null)]);
+    const received=new Map();
+    for(const check of docsOf(history||{}))for(const lead of check.leads||[]){
+      if(lead.what&&lead.when&&!received.has(lead.what))received.set(lead.what,lead.when+(/week|yesterday|today/i.test(lead.when)?' (reported '+check.date+')':''));
+    }
     const epoch=CCProfiles.epoch;
     const live=mail.filter(m=>m.id).map(m=>({id:m.id,title:m.subject,date:m.receivedDateTime,url:m.webLink}));
     const values=new Map(live.map(row=>[row.id,row]));
-    for(const row of docsOf(saved))values.set(row.id,{...values.get(row.id),...row});
+    for(const row of docsOf(saved))values.set(row.id,{...values.get(row.id),...row,date:row.date||row.receivedDateTime||row.receivedAt||values.get(row.id)?.date||mail.find(m=>m.subject&&m.subject===row.title)?.receivedDateTime});
     CCProfiles.stable(epoch);
     leads34.clear();
     const ordered=[...values.values()].filter(row=>!/\[TEST\]/i.test(String(row.title||''))&&
@@ -570,7 +581,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const controls=!row.source&&CCProfiles.owner()?'<div class="acts">'+sources.map(source=>
        '<button class="btn" data-x="leadSource34" data-id="'+esc(row.id)+'" data-source="'+esc(source)+'">'+esc(source)+'</button>').join('')+'</div>':'';
       return '<article class="card '+(!row.source?'warn':'')+'"><h3>'+esc(row.title||'Lead')+'</h3>'+
-       fact18('Source',row.source||'Choose source')+fact18('Date',String(row.date||'').slice(0,10))+
+       fact18('Source',row.source||'Choose source')+fact18('Received',String(row.date||'').slice(0,10)||received.get(row.title)||'')+
        source1204(row.url,'Open source')+controls+'</article>';
     });
     return side('leads','Leads by source',totals(count(ordered,r=>r.source)),
@@ -645,7 +656,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     if(!renderPage||!permitPortal)continue;
     V['permits_'+key]=async()=>{
       const [html,portals]=await Promise.all([renderPage(),permitPortal().catch(err)]);
-      return drawer18('permits34-'+key,'Portals',0,portals,html);
+      return drawer18('permits34-'+key,'Portals',(portals.match(/<article\b/g)||[]).length,portals,html);
     };
   }
   const baseSubs=subsOf;
@@ -687,7 +698,13 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const counts='<div class="kpis">'+kpi(rows.length,'Recorded order lines')+kpi(new Set(rows.map(CCPages31.period)).size,'Order periods')+'</div>';
     const byPerson39=(group,label)=>{
       const sorted=[...group].sort((a,b)=>String(a.EmployeeName).localeCompare(String(b.EmployeeName)));
-      const lines=sorted.map(r=>[r.EmployeeName,r.GarmentLabel||r.GarmentType,r.Color,[r.Size,r.Length].filter(Boolean).join(' '),r.Quantity??1].map(v=>esc(String(v??''))));
+      const combined=new Map();
+      for(const row of sorted){
+        const key=[row.EmployeeName,row.GarmentLabel||row.GarmentType,row.Color,row.Size,row.Length].join('|').trim().toLowerCase();
+        const item=combined.get(key)||{...row,Quantity:0};
+        item.Quantity+=Number(row.Quantity??1);combined.set(key,item);
+      }
+      const lines=[...combined.values()].map(r=>[String(r.EmployeeName||'').toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()),r.GarmentLabel||r.GarmentType,r.Color,[r.Size,r.Length].filter(Boolean).join(' '),r.Quantity??1].map(v=>esc(String(v??''))));
       return '<h2>'+label+'</h2>'+(lines.length?CCUI.DataTable(['Person','Item','Color','Size','Qty'],lines):'<p>No orders this quarter.</p>');
     };
     const lastPeriod=Math.max(...rows.map(r=>periodIndex(CCPages31.period(r))).filter(v=>v!=null&&v<current));
@@ -759,7 +776,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       suggestion:[...saved.values()]
     };
     ideaRows.clear();
-    return '<div class="acts"><button class="btn pri" data-x="idea24" data-id="">New idea</button></div><div class="ideas-columns34">'+
+    return '<div class="acts"><button class="btn pri" data-x="idea24" data-id="">New idea</button><button class="btn" data-x="personalIdeas" aria-pressed="false">Personal</button></div><div class="ideas-columns34">'+
      Object.entries(groups).map(([group,rows])=>{
       const sorted=rows.filter(r=>!r.movedTo&&!r._deleted).sort((a,b)=>Number(Boolean(a.skippedAt))-Number(Boolean(b.skippedAt))||String(b.createdAt||b.sourceDate||'').localeCompare(String(a.createdAt||a.sourceDate||'')));
       const card=r=>{
@@ -776,6 +793,17 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       return '<section class="section31"><h2>'+ideaGroups[group]+'</h2>'+(live.map(card).join('')||'<p>No open items.</p>')+
        (done.length?'<details><summary>Completed ('+done.length+')</summary>'+done.map(card).join('')+'</details>':'')+'</section>';
      }).join('')+'</div>';
+  };
+  X.personalIdeas=(_,button)=>{
+    const on=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(on));button.classList.toggle('pri',on);
+    const match=node=>/\b(personal|deodorant|headphones|call [a-z]+$)\b/i.test(node.textContent.trim());
+    for(const card of view.querySelectorAll('.ideas-columns34 .card')){
+      const lines=[...card.querySelectorAll('li')],found=lines.some(match);
+      card.hidden=on&&!match(card)&&!found;
+      for(const line of lines)line.hidden=on&&found&&!match(line);
+      if(on&&found)for(const fold of card.querySelectorAll('details'))fold.open=true;
+    }
   };
   X.ideaAction34=async(d,b)=>{
     const row=ideaRows.get(d.group+'|'+d.id);
@@ -956,14 +984,14 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const renderBuild=async()=>{
    if(!CCProfiles.owner())return '<h2>Build and file</h2><p>Tom’s board can submit internal engineering build requests.</p>';
    const data=await L.jobBoard();
-   const jobs=(data.jobs||[]).filter(row=>row.key||row.number||row.jobNumber);
+   const jobs=(data.jobs||[]).filter(row=>row.key||row.number||row.jobNumber).sort((a,b)=>String(a.key||a.number||a.jobNumber).localeCompare(String(b.key||b.number||b.jobNumber),'en',{numeric:true}));
    jobs34=new Map(jobs.map(row=>[String(row.key||row.number||row.jobNumber),row]));
    const recent=[...CCResults31.records.values()].filter(r=>r.handler==='buildFile34'&&r.jobId).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,20);
    const ledger=recent.map(r=>'<article class="card"><h3>'+esc(r.title)+'</h3>'+fact18('Status',r.status)+
     '<button class="btn" data-x="buildReceipt34" data-id="'+esc(r.jobId)+'">Check result</button></article>').join('');
    return '<h2>Build and file</h2><p>Internal engineering artifacts are filed to the job request’s private SharePoint output folder.</p><div class="card-grid31">'+
     Object.entries(builders).map(([key,task])=>'<article class="card"><h3>'+esc(task.label)+'</h3><label>Job<select data-builder-job34><option value="">Choose a job</option>'+
-    [...jobs34].map(([id,r])=>'<option value="'+esc(id)+'">'+esc('#'+id+' '+(r.name||r.jobName||''))+'</option>').join('')+
+    [...jobs34].map(([id,r])=>'<option value="'+esc(id)+'">'+esc('#'+id+' '+(r.name||r.jobName||r.job?.meta?.jobName||''))+'</option>').join('')+
     '</select></label><label>Notes<textarea data-builder-notes34 rows="4" maxlength="2000"></textarea></label><button class="btn pri" data-x="buildFile34" data-build="'+key+'">Build</button></article>').join('')+
     '</div><h2>Recent requests</h2>'+ledger;
   };

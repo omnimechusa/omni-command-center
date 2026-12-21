@@ -283,7 +283,7 @@ L.mailStats = () => data('mailStats', async () => {
 const mailAvgKpis = ms => {
   if (!ms) return '';
   const n = v => v == null ? '–' : v, a = x => x ? x.v : '–', sub = x => x ? x.tot.toLocaleString() + ' \u00f7 ' + x.n + ' weekdays' : 'still counting';
-  return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today (so far)')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/weekday \u00b7 last 7 days \u00b7 ' + sub(ms.a7))}${kpi(a(ms.a30), 'Emails/weekday \u00b7 last 30 days \u00b7 ' + sub(ms.a30))}</div>`;
+  return `<div class="kpis" style="margin-top:8px">${kpi(n(ms.today), 'Emails today at last PC count')}${kpi(n(ms.yest), 'Emails yesterday')}${kpi(a(ms.a7), 'Emails/weekday \u00b7 last 7 days \u00b7 ' + sub(ms.a7))}${kpi(a(ms.a30), 'Emails/weekday \u00b7 last 30 days \u00b7 ' + sub(ms.a30))}</div>`;
 };
 
 L.chats = () => data('chats', async () => {

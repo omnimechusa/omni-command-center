@@ -41,6 +41,27 @@
     return root.innerHTML;
   };
 
+  async function privateCommissions(year){
+    if(!CCProfiles.owner()||CCProfiles.email!==CCOwner22.tom||CCOwner22.boardIdentity()!==CCOwner22.tom)return null;
+    const epoch=CCProfiles.epoch;
+    // The browser must not forward a Graph bearer to a redirected content URL.
+    const item=await g('/me/drive/root:/Omni%20Board%20Private/payroll-'+year+'.json?$select=id,@microsoft.graph.downloadUrl',{cache:'no-store'});
+    CCProfiles.stable(epoch);
+    const download=new URL(item['@microsoft.graph.downloadUrl']);
+    if(download.protocol!=='https:'||!download.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected private drive');
+    const response=await fetch(download.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error('Private drive unavailable');
+    const data=await response.json();
+    CCProfiles.stable(epoch);
+    if(!Array.isArray(data?.payslips)||!data.meta?.pulled||data.meta.expected!=null&&Number(data.meta.expected)!==data.payslips.length)throw Error('Incomplete payroll');
+    const ids=new Set();
+    const slips=data.payslips.filter(x=>x.type==='COMMISSION').map(x=>{
+      if(!x.id||ids.has(x.id)||!Number.isFinite(x.gross)||!x.employee||!x.pay_date)throw Error('Invalid commission record');
+      ids.add(x.id);
+      return {payee:x.employee,paid:x.gross,paidDate:x.pay_date,period:x.period_begin+' to '+x.period_end};
+    });
+    return {slips,asOf:data.meta.pulled};
+  }
   V.bonus_commissions = async () => {
     if (!CCProfiles.owner()) throw Error('Commissions is restricted to the owner board.');
     const data = await boardRead18('bonus/commissions34.json');
@@ -69,22 +90,23 @@
         .map(row => row.paid)) : null;
     const ledger = data.jobPaidSnapshots || [];
     const purchases = (data.commissionPurchases39 || []).filter(r => Number.isFinite(r.paid));
-    const payroll = (data.paymentEvidence || []).filter(r => Number.isFinite(r.paid) && r.period);
+    const source=await privateCommissions(current.slice(0,4)).catch(()=>null);
+    const payroll=source?.slips||[];
     const asOf = new Date(day(data.asOf) + 'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric'});
     const amount = n => Number.isFinite(n) ? usd(n) : '\u2014';
-    const quarterPurchases = purchases.filter(r => r.paidDate.slice(0,7)>=quarterStart && r.paidDate<=todayYMD());
+    const quarter=payroll.filter(r=>r.paidDate.slice(0,7)>=quarterStart && r.paidDate<=todayYMD());
     const tiles = Stats([
-      StatTile(amount(backOwed ?? completeTotal(ledger.map(x=>x.owed))), backOwed == null ? 'Job balances owed ? '+asOf : 'Total back owed'),
+      StatTile(amount(backOwed ?? completeTotal(ledger.map(x=>x.owed))), backOwed == null ? 'Job balances owed as of '+asOf : 'Total back owed'),
       StatTile(amount(completeTotal(prior.map(row => row.earned))), monthLabel(last)+' commissions'),
-      StatTile(amount(paidThisQuarter ?? completeTotal(quarterPurchases.map(r=>r.paid))), paidThisQuarter==null?'Quarter payments ? purchases only':'Paid this quarter'),
+      StatTile(amount(source?total(quarter.map(r=>r.paid)):null),'Gross commissions paid this quarter'),
       StatTile(amount(next ? total(projections.filter(row => row.month === next).map(row => row.amount)) : null),
-        next ? 'Next projection ? ' + monthLabel(next) : 'Next projection')
+        next ? 'Next projection - ' + monthLabel(next) : 'Next projection')
     ].join(''));
     const terms = data.programRules || {};
     const rates = [['Standard',terms.salesStandard],['Competitive',terms.salesCompetitive],['Finder',terms.finder],['Manager',terms.salesManager]].filter(([,n])=>Number.isFinite(n));
     const more = (rates.length ? fold('Commission rates',Stats(rates.map(([k,n])=>StatTile(Number((n*100).toFixed(3))+'%',k)).join(''))) : '') +
-      (ledger.length ? fold('Job balances ? '+asOf,DataTable(['Job','Department','Paid','Owed'],ledger.map(x=>[textCell(x.job),textCell(x.department),amount(x.paid),amount(x.owed)]))) : '') +
-      (purchases.length || payroll.length ? fold('Payments by person',DataTable(['Person','Date or period','Payment','Paid'],[...purchases,...payroll].map(x=>[textCell(x.payee),textCell(x.paidDate||x.period),x.period?'Payroll':'Purchase',amount(x.paid)]))) : '');
+      (ledger.length ? fold('Job balances as of '+asOf,DataTable(['Job','Department','Paid','Owed'],ledger.map(x=>[textCell(x.job),textCell(x.department),amount(x.paid),amount(x.owed)]))) : '') +
+      (payroll.length ? fold('Payments by person',DataTable(['Person','Date or period','Payment','Paid'],payroll.map(x=>[textCell(x.payee),textCell(x.paidDate+' / '+x.period),'Commission',amount(x.paid)]))) : '');
     const history = months.map(month => {
       const people = new Map();
       for (const row of entries.filter(item => item.month === month)) {
@@ -105,12 +127,17 @@
           fold('Jobs (' + jobs.length + ')', DataTable(['Job', 'Item', 'Owed', 'Paid', 'Paid date'], jobRows))
         ];
       });
-      return fold(monthLabel(month), rows.length
+      const checks=payroll.filter(r=>r.paidDate.startsWith(month));
+      const gross=checks.length?'<h4>Gross commissions by pay date</h4>'+DataTable(['Person','Pay date','Period','Gross'],checks.map(r=>[textCell(r.payee),textCell(r.paidDate),textCell(r.period),amount(r.paid)])):'';
+      return fold(monthLabel(month), gross+(rows.length
         ? DataTable(['Person', 'Owed', 'Paid', 'Back owed', 'Jobs'], rows)
-        : '<p>Awaiting this month\u2019s calculations.</p>', month === current || month === last);
+        : '<p>Job calculations pending for '+monthLabel(month)+'.</p>'), month === current || month === last);
     }).join('');
 
-    return tiles + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
+    const freshness='<p class="'+(Date.parse(day(data.asOf))<Date.now()-7*864e5?'aged41':'')+'">Job balances as of '+esc(day(data.asOf))+'</p>';
+    const paidNote=source?'<p>'+payroll.length+' commission payslips through '+esc(source.asOf)+'. Purchases excluded from payroll totals.</p>':'<p>Private payroll unavailable for this session.</p>';
+    const pending=purchases.length?fold('Unmatched purchases ('+purchases.length+')',DataTable(['Payee','Purchase date','Amount'],purchases.map(x=>[textCell(x.payee),textCell(x.paidDate),amount(x.paid)]))):'';
+    return tiles + freshness + paidNote + pending + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
       ? '<h2>Projections</h2>' + Grid(projections.map(row => ItemCard({
         title: String(row.payee || 'Commission projection'),
         description: monthLabel(row.month),
@@ -135,7 +162,7 @@
     if (!periods) return ItemCard({ title: 'Department P&L unavailable' });
     const rowsOf = key => periods[key]?.rows || [];
     const cols = rows => {
-      const names = [...new Set(rows.flatMap(row => Object.keys(row.amounts || {})))];
+      const names = [...new Set(rows.flatMap(row => Object.keys(row.amounts || {})))].filter(k=>!/\(deleted\)/i.test(k)||rows.some(r=>Number(r.amounts?.[k])));
       const depts = names.filter(name => !/^(?:total|unspecified|not specified)$/i.test(name));
       return [...depts, names.find(name => /^(?:unspecified|not specified)$/i.test(name)) || 'Unspecified',
         names.find(name => /^total$/i.test(name)) || 'Total'];
@@ -164,10 +191,10 @@
         income - (sum('Cost of Goods Sold', name) ?? 0)]);
       const header = ['Account', ...columns.slice(0, -2), 'Unspecified', 'Total'];
       const range = periods[key]?.dateRange;
-      return fold(label + (range ? ' · ' + range : ''), Grid(chart('Department revenue', revenue) +
+      return fold(label + (range ? ' · ' + range : ''), '<p>QuickBooks recognized revenue &middot; '+esc(range||'selected reporting period')+'</p>'+Grid(chart('Department revenue', revenue) +
         chart('Department gross profit', gross)) + (rows.length
         ? sections(rows, group => DataTable(header, group.map(row => [
-          textCell(lineName(row)) + mark(row), ...columns.map(col => usd(row.amounts?.[col]))
+          textCell(lineName(row)), ...columns.map(col => usd(row.amounts?.[col])+(row.amounts?.[col]<0?' <strong>Negative balance</strong>':''))
         ]))) : '<p>No activity published for this period.</p>'), open);
     };
 
@@ -175,8 +202,8 @@
     const union = [...new Map([...ytd, ...lm, ...mtd].map(row => [rowKey(row), row])).values()];
     const comparison = sections(union, group => DataTable(['Account', 'This month', 'Last month', 'YTD'], group.map(row => {
       const values = indexes.map(index => index.get(rowKey(row)));
-      return [textCell(lineName(row)) + (values.some(issue) ? ' <strong>Negative balance</strong>' : ''),
-        ...values.map(value => usd(company(value)))];
+      return [textCell(lineName(row)),
+        ...values.map(value => usd(company(value))+(company(value)<0?' <strong>Negative balance</strong>':''))];
     })));
 
     const income = rows=>completeTotal(rows.filter(row=>row.section==='Income').map(company));
@@ -202,7 +229,7 @@
       }
       group.remove();
     }
-    for (const table of root.querySelectorAll('table')) {
+    for (const table of root.querySelectorAll('table:not(.aging-mini)')) {
       const heads = [...table.querySelectorAll('thead tr')];
       if (heads.length !== 1 || table.querySelector('[rowspan],[colspan],th[data-x]:not([data-x="sort6"])')) continue;
       const sort = [];
@@ -287,10 +314,10 @@
       }
     }
     const tiles = financeFrames(root);
-    const stale = date && cashAge1204(date) ? FixIt(
+    const stale = date && cashAge1204(date) ? CCUI.ItemCard({tone:'amber',title:
       'Alvina’s AP approval report was last updated ' + date + '. Cashflow will update after the report is rerun.',
-      source1204(AP_LINK1204, 'Open AP approval report')
-    ) : '';
+      body:source1204(AP_LINK1204, 'Open AP approval report')
+    }) : '';
     return (tiles ? Stats(tiles) : '') + stale + root.innerHTML;
   };
 

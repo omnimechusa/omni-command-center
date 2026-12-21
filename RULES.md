@@ -759,7 +759,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-27-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Never at the bottom of a page.
 - R39-28-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L28 | LAYOUT (identical on every tab, nothing jumps between tabs):
 - R39-29-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L29 | Header 64px.
-- R39-29-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L29 | Subtab row: its own centered line directly under the header, SAME position on every tab.
+- R39-29-2 | 2026-12-19 18:23 | superseded by 2026-12-20 19:50 (A3) | CODEX-ROUND39-BOARD.md L29 | Subtab row: its own centered line directly under the header, SAME position on every tab.
 - R39-30-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L30 | Left: main menu rail (colored icons) + jump menu 230px.
 - R39-30-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L30 | Jump menu = designed panel: group headers in the tab accent color, collapsible groups (projects in Work/Personal), active row with neon left marker, Top/Bottom as small icon buttons.
 - R39-31-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L31 | Content column: fixed max width 1440px, centered in the space between the left and right panels, SAME width on every tab.
@@ -863,3 +863,64 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - F40-7 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Show forms under the matching Construction field report project and maintenance forms and KPI documents under Service visit reports.
 - F40-8 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Display name, type, status, date, technician and available PDF link. Keep genuine missing values distinct.
 - F40-9 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Compare the BuildOps inventory for every project and maintenance visit against published forms by ID and count. Report totals and failures.
+
+## Round 41
+
+- R41-0 | 2026-12-20 19:50 | LOCKED | Tom Round 41 prompt 0 | Preserve the approved navigation, page frame, tab structure, top bar, cards and panels. Only listed corrections may change them.
+- R41-A2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md A2 | Reveal active tabs and mark overflow edges
+- R41-A3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md A3 | Align every subtab row left
+- R41-A4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md A4 | Keep rail spacing fixed and suppress empty review bars
+- R41-A5 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md A5 | Label the scope of navigation counts
+- R41-A6 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md A6 | Move phone Jump above bottom navigation, shorten title and brighten Admin
+- R41-C1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md C1 | Clarify the scope of the command email count
+- R41-C2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md C2 | Collapse duplicate incidents and keep source text out of titles
+- R41-C3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md C3 | Flag elapsed dates embedded in task titles
+- R41-C4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md C4 | Label the blocked action as Mark blocked
+- R41-I1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md I1 | Filter personal items in Parking lot
+- R41-K1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K1 | Open KPI jobs precede a collapsible closed group
+- R41-K2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K2 | Compute report age at render using Pacific calendar days
+- R41-K3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K3 | Include the target year and distinguish absent budgets
+- R41-K4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K4 | Use warranty period cards for construction with dated source
+- R41-K5 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K5 | Turn warranty report URLs into secure PDF links
+- R41-K6 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K6 | Explain recognized revenue denominator and flag high margins
+- R41-K7 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K7 | Cap completion display, flag overruns, distinguish equipment and hide missing billing
+- R41-K8 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K8 | Normalize supplier aliases and deduplicate equivalent item rows
+- R41-K9 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K9 | Explain overlapping owner totals
+- R41-K10 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K10 | Suppress invalid approvals, duplicate time and missing-field boilerplate
+- R41-K11 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K11 | Show each project number once in field reports
+- R41-K12 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K12 | Format report material quantities with at most two decimals
+- R41-K13 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K13 | Mark review dates older than seven days amber
+- R41-S1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S1 | Merge equivalent technician names and remove repeated descriptions
+- R41-S2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S2 | Exclude empty segments, count the union of overlapping time and mark conflicts red
+- R41-S3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S3 | Flag each overdue service task consistently
+- R41-S4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S4 | Calendar PO age, agreement hyphens and closeout review for old orders
+- R41-S5 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S5 | Clarify warranty chip period and identify cost without hours
+- R41-S6 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S6 | Explain revenue denominator, high margins and stale payment inputs
+- R41-B1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md B1 | Show actual week labels, comparison and single markers
+- R41-B2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md B2 | Date and flag old balances and label paid commissions precisely
+- R41-L1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md L1 | Use verified opportunity contacts and amounts
+- R41-L2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md L2 | Reconcile sales pipeline counts, normalize statuses and exclude duplicate placeholder drafts
+- R41-F1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F1 | Reconcile receivables using a single deduplicated invoice detail basis
+- R41-F2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F2 | Use dated ledger account balances and a single deposit figure, flag stale AP
+- R41-F3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F3 | Define billing and revenue on each relevant page
+- R41-F4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F4 | Only mark negatives and suppress zero deleted classes
+- R41-F5 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F5 | Keep company billing totals on Scorecard only
+- R41-F6 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F6 | Correct audit title and remove duplicate payment header
+- R41-F7 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F7 | Correct plan source, date, readiness status and membership target
+- R41-F8 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F8 | Group collection drafts by age, show customer and job, separate field labels
+- R41-F9 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md F9 | Preserve compact two-column aging on phones
+- R41-M1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md M1 | Count actual pending cards and flag overdue approved posts
+- R41-M2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md M2 | Format site numbers and suppress empty columns
+- R41-M3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md M3 | Use lead received dates when available
+- R41-P1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md P1 | Finish Permit Desk loading or expose a working recovery link
+- R41-P2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md P2 | Merge portal aliases, count unique portals and format statuses
+- R41-P3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md P3 | Flag overdue inspections and separate internal notes
+- R41-H1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md H1 | Title case uniform names and total identical order lines
+- R41-H2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md H2 | Correct the reviewed technician spelling
+- R41-T1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md T1 | Use green tool titles and full-page access
+- R41-T2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md T2 | Sort build pickers numerically and include job names
+- R41-3a | 2026-12-20 19:50 | LOCKED | Tom Round 41 prompt 3a | Include private payroll refresh on Saturday mornings
+- R41-3b | 2026-12-20 19:50 | LOCKED | Tom Round 41 prompt 3b | Only Tom may read commission slips through personal OneDrive Graph. Never share payroll. No speculative job allocations.
+- R41-4 | 2026-12-20 19:50 | LOCKED | Tom Round 41 prompt 4 | Retire the browser bank check. Use QuickBooks book balances until bank reporting is available.
+- R41-6a | 2026-12-21 00:34 | LOCKED | Tom Round 41 add-on 6a | Render incoming email and draft bodies on light paper with readable links, signature colors and at least 4.5:1 text contrast.
+- R41-6b | 2026-12-21 00:34 | LOCKED | Tom Round 41 add-on 6b | Fit every main label within equal-width sidebar buttons and keep corner badges clear at desktop and phone widths.

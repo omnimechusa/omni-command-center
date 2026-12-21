@@ -56,7 +56,20 @@
  const priorFollow=old.sales_followups;V.sales_followups=async()=>{
   const source=await L.followups(),selected=store.get('fuWho',CCProfiles.owner()?'Tom':CCProfiles.profile.name),groups=fuLists(P.rows(source),selected),original=new DOMParser().parseFromString(await priorFollow(),'text/html'),closed=[...original.querySelectorAll('details')].find(d=>/Closed out/.test(d.querySelector('summary')?.textContent||''));
   BADGE.sales_followups=fuLists(P.rows(source),CCProfiles.owner()?'Tom':CCProfiles.profile.name).due.length;
-  const active=groups.all.filter(row=>fLive(row)&&row.status!=='lost');
+  const crm=docsOf(await dbLoad('proposal','crm',5).catch(()=>({docs:{}}))).filter(x=>x.status==='done'&&x.bid_id&&x.fields);
+  const active=groups.all.filter(row=>fLive(row)&&row.status!=='lost').map(row=>{
+    const matches=crm.filter(x=>x.bid_id===row.bid_id).map(x=>x.fields);
+    const contacts=new Map(matches.filter(x=>x.contact?.email).map(x=>[x.contact.email.toLowerCase(),x.contact]));
+    const amounts=new Set(matches.map(x=>Number(x.amount)).filter(n=>Number.isFinite(n)&&n>0));
+    const job=String(row.job||'').split(' ').map(word=>{
+      if(!/^boiler control/i.test(String(row.job).split(word).pop().trim())||!/^owner direct:/i.test(row.company||''))return word;
+      const similar=String(row.company||'').split(/\W+/).find(w=>w.length>=8&&w.length===word.length&&
+        [...w].filter((c,i)=>c.toLowerCase()!==word[i].toLowerCase()).length===1&&w.slice(0,4)===word.slice(0,4));
+      return similar||word;
+    }).join(' ');
+    return {...row,job,amount:row.amount||(amounts.size===1?[...amounts][0]:null),
+      contact:row.contact?.email?row.contact:contacts.size===1?[...contacts.values()][0]:row.contact};
+  });
   active.sort((a,b)=>String(b.sent_date||b._at||'').localeCompare(String(a.sent_date||a._at||''))||
     String(b.next_date||'').localeCompare(String(a.next_date||'')));
   const months=new Map();for(const row of active){const month=String(row.sent_date||row._at||'').slice(0,7)||'No sent date';if(!months.has(month))months.set(month,[]);months.get(month).push(row);}

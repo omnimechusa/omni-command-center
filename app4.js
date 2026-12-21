@@ -252,16 +252,14 @@ L.apReport = () => data('apReport', async () => {
   return {rd,through,approved,approvedRows,originalApproved,wafd,drafts,accounts,deposits};
 },30);
 V.finance_cash = async () => {
-  const q=await L.qbo().catch(()=>null);
-  const bank=await bankCash(q);
-  const qboDate=bank.bookAsOf?dfmt(bank.bookAsOf,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'unavailable';
-  return '<h2>Bank cash</h2><div class="kpis">'+kpi(kmoney(bank.v),'WaFd total'+(bank.asOf?' · '+dayS(bank.asOf):''),bank.stale?'warn':'')+
-    kpi(kmoney(bank.bookTotal),'QuickBooks book cash · '+qboDate)+kpi(kmoney(bank.paymentsToDeposit),'Payments to deposit · '+qboDate)+'</div>'+
-    (bank.stale?'<p class="card flag">Alvina’s AP report is older than 2 business days: '+esc(dayS(bank.asOf))+'.</p>':'')+
-    '<h2>QuickBooks Bank Accounts</h2>'+report1204(bank.bookAsOf,'QuickBooks')+
-    (bank.accounts.length?tbl(['Account','Book balance'],bank.accounts.map(a=>[esc(a.name),m$(a.amount)])):'<div class="empty">QuickBooks bank account balances unavailable.</div>')+
-    (!Number.isFinite(bank.v)?'<div class="empty">WaFd total is unavailable in Alvina’s AP report.</div>':'')+
-    '<div class="acts"><button class="btn" data-x="go" data-tab="finance" data-s="cf">Cash through Monday</button></div>';
+  if(!CCProfiles.owner())return '';
+  const snapshot=await boardRead18('finance/qbo/bank-accounts26.json');
+  const list=['Checking','Savings'].flatMap(type=>CCBank26.accounts(snapshot,type).map(a=>({...a,type})));
+  const total=list.length&&list.every(a=>Number.isFinite(a.amount))?list.reduce((n,a)=>n+Math.round(a.amount*100),0)/100:null;
+  const stamp=dts(snapshot.asOf);
+  return '<h2>QuickBooks balance, as of '+esc(stamp)+'</h2><div class="kpis">'+
+    kpi(exactMoney1204(total),'Checking + savings')+kpi(exactMoney1204(snapshot.paymentsToDeposit),'Payments to deposit \u00b7 '+dts(snapshot.depositAsOf||snapshot.asOf))+
+    '</div><div class="dashboard-grid24 bank-accounts26">'+list.map(a=>'<article class="card"><h3>'+esc(a.type+' \u00b7 '+a.name)+'</h3><b>'+esc(exactMoney1204(a.amount))+'</b></article>').join('')+'</div>';
 };
 const AP_LINK1204='https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx');
 function cashPayroll1204(cash){
@@ -299,8 +297,8 @@ V.finance_cf=async()=>{
     ((cash.checkDifference||cash.remainingDifference)?'<p class="card flag">Workbook totals did not reconcile to the dated charges.</p>':'')+
     '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'Left after '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
     '<div class="t'+(status.warn?' warn':'')+'"'+(status.warn?' style="color:var(--warn)"':'')+'>'+esc(status.label)+'</div>'+
-    '<div class="s">'+esc(paymentsInfo1204(ar))+'</div>'+
-    '<h2>Running balance</h2>'+cash.days.map(day=>'<details class="card fold"><summary>'+esc(dayS(day.date)+' · '+exactMoney1204(day.balance))+
+    ''+
+    '<h2>AP workbook projection &middot; '+esc(cash.reportDate)+'</h2>'+cash.days.map(day=>'<details class="card fold"><summary>'+esc(dayS(day.date)+' · '+exactMoney1204(day.balance))+
       '</summary>'+tbl(['Charge','Date','Amount','Cells'],day.entries.map(e=>[esc(e.vendor),esc(dayS(e.date)),esc(exactMoney1204(e.amount)),esc(e.cells)])
         .concat(day.approvedAP?[['Approved AP',esc(dayS(day.date)),esc(exactMoney1204(day.approvedAP)),'H5']]:[]))+
       source1204(AP_LINK1204,'Open AP Approval Report')+'</details>').join('');
@@ -311,7 +309,7 @@ V.finance_plan = async () => { let head = ''; try { const [p, bj, pl] = await Pr
     const revY = pl && pl.periods && pl.periods.ytd ? plSum(pl.periods.ytd, 'Income', 'Total') : null; const covered = n.wonTotal + openW;
     head = `<h2>Getting to ${kmoney(G.company)}<small>where we stand</small></h2><div class="kpis">${kpi(kmoney(revY), '2026 revenue booked YTD (P&L by class)')}${kpi(kmoney(n.wonTotal), 'Sold · ' + n.won + ' bids marked Won')}${kpi(kmoney(openW), 'Projected · ' + openAmt.length + ' open bids worth ' + kmoney(openTotal) + ' × odds')}${kpi(G.install ? p0(covered / G.install) : '–', 'Install goal covered · (sold + projected) ÷ ' + kmoney(G.install), 'hot')}
     ${kpi(kmoney(n.out30), 'Bid in 30 days · plan ' + kmoney(H.bidPerMonth) + '/mo' + (H.bidPerMonth ? ' = ' + p0(n.out30 / H.bidPerMonth) : ''), H.bidPerMonth && n.out30 < H.bidPerMonth ? 'warn' : '')}</div>`
-    + (p.tripwires ? `<h2>Tripwires</h2>` + tbl(null, p.tripwires.map(tw => [esc(tw[0]), esc(tw[1])])) : '') + (p.getReady ? `<h2>Get ready for 2027</h2>` + tbl(['What', 'Who', 'Due'], p.getReady.map(gr => [esc(gr[0]), esc(gr[1]), esc(gr[2])])) : ''); } catch (_) {}
+    + (p.tripwires ? `<h2>Tripwires</h2>` + tbl(null, p.tripwires.map(tw => [esc(tw[0]), esc(tw[1])])) : '') + (p.getReady ? `<h2>Get ready for 2027</h2>` + tbl(['What', 'Who', 'Due','Status'], p.getReady.map(gr => [esc(gr[0]), esc(gr[1]), esc(gr[2]),gr[3]===true||/^(done|completed?)$/i.test(gr[3])?'Done':'Open'])) : ''); } catch (_) {}
   return head + await plan0(); };
 V.finance_log = async () => { const b = docsOf(await dbLoad('qbo', 'batches', 30)).sort((a, c) => String(c.at).localeCompare(String(a.at)));
   return `<h2>Every QuickBooks write, logged</h2><div class="muted">Read-only here. Writes only ever happen batch-by-batch after the requester approves each line (qbo-change-log).</div>` + (b.map(x => `<details class="card fold"><summary><b>${esc(String(x.at || '').replace('T', ' ').slice(0, 16))}</b> · ${esc(x.by || '')} <span class="pill">${esc(x.st || '')}</span> <span class="muted">${(x.lines || []).length} lines</span></summary><div class="p muted">${esc(x.note || '')}</div>${tbl(['#', 'Action', 'Object', 'Ref', 'After', 'Status'], (x.lines || []).map(l => [esc(l.n), esc(l.act), esc(l.obj), esc(l.ref), esc(typeof l.after === 'object' ? JSON.stringify(l.after) : l.after), esc(l.st)]))}</details>`).join('') || '<div class="empty">No batches logged.</div>'); };
@@ -474,17 +472,18 @@ V.marketing_act = async () => { const [posts, ideasJ, qsJ, checksJ, rv, leads] =
   return `<div class="kpis">${kpi(posts.filter(p => p.status === 'pending' || p.status === 'new').length, 'Posts to approve', 'hot')}${kpi(leads.length, 'Web leads (14 days)')}${kpi(c ? (c.scorecard || []).filter(s => s.status === 'fix').length : '–', 'Site fixes')}${kpi(K.gscClicks28 != null ? K.gscClicks28 : '–', 'Google clicks (28d)')}${kpi(K.ga4Sessions28 != null ? K.ga4Sessions28 : '–', 'GA4 sessions (28d)')}${kpi(openIdeas(docsOf(ideasJ)).length, 'Ideas waiting')}${kpi(rv.reviews.filter(r => r.status === 'proposed').length, 'Review emails to send')}</div>
   <div class="muted">Content approvals, site fixes, review emails, Claude's questions, new web leads, high-priority ideas.</div><h2>Needs you</h2>` + lanes(it, 'Nothing needs you in Marketing right now.'); };
 V.marketing_content = async () => { const ps = await mPosts(); await loadSunk(); const waiting = typeof contentWaitingTom12 === 'function' ? contentWaitingTom12(ps) : ps.filter(p => (p.status === 'pending' || p.status === 'new') && !isSunk('post_' + p.id)); const pend = waiting.filter(p => p.status === 'pending' || p.status === 'new'), appr = ps.filter(p => p.status === 'approved').sort((a, b) => (a.date || '').localeCompare(b.date || '')), chg = ps.filter(p => p.status === 'changes'), posted = ps.filter(p => p.status === 'posted').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  return `<div class="kpis">${kpi(waiting.length, 'Waiting on you', waiting.length ? 'hot' : '')}${kpi(appr.length, 'Approved')}${kpi(chg.length, 'Claude is revising')}${kpi(window.CCContentPolicy33?CCContentPolicy33.summary(ps).published.filter(p=>Date.parse(p.delivery.at)>Date.now()-7*864e5).length:0, 'Verified posts last 7 days')}</div>`
-  + (pend.length ? '<h2>Needs your OK</h2>' + lanes(pend.map(p => ({k: 'post_' + p.id, h: postCard(p)}))) : '<div class="empty">All clear. No posts need your approval.</div>') + (chg.length ? '<h2>Claude is revising</h2>' + chg.map(postCard).join('') : '') + (appr.length ? '<h2>Approved content</h2>' + appr.map(postCard).join('') : '')
+  return `<div class="kpis">${kpi(pend.length, 'Waiting on you', pend.length ? 'hot' : '')}${kpi(appr.length, 'Approved')}${kpi(chg.length, 'Claude is revising')}${kpi(window.CCContentPolicy33?CCContentPolicy33.summary(ps).published.filter(p=>Date.parse(p.delivery.at)>Date.now()-7*864e5).length:0, 'Verified posts last 7 days')}</div>`
+  + (pend.length ? '<h2>Needs your OK</h2>' + lanes(pend.map(p => ({k: 'post_' + p.id, h: postCard(p)}))) : '<div class="empty">All clear. No posts need your approval.</div>') + (chg.length ? '<h2>Claude is revising</h2>' + chg.map(postCard).join('') : '') + (appr.length ? '<h2>Approved content</h2>' + appr.map(p=>(Date.parse(todayYMD())-Date.parse(String(p.date||'').slice(0,10))>2*864e5?'<strong class="aged41">Approved post overdue</strong>':'')+postCard(p)).join('') : '')
   + (ps.some(p => p.status === 'skipped') ? `<details class="handled"><summary>Skipped (${ps.filter(p => p.status === 'skipped').length})</summary>${ps.filter(p => p.status === 'skipped').map(postCard).join('')}</details>` : '')
   + `<details class="handled"><summary>Posted (${posted.length})</summary>${posted.slice(0, 40).map(postCard).join('')}</details>`; };
 const site0 = V.marketing_site;
 V.marketing_site = async () => { const base = await site0(); const all = docsOf(await L.site()).sort((a, b) => String(a.date || a.id).localeCompare(String(b.date || b.id))); const c = all[all.length - 1]; if (!c) return base;
   const lab = {gscClicks28: 'Google clicks', gscImpr28: 'Impressions', gscPos28: 'Avg position', ga4Sessions28: 'GA4 sessions', bingCites: 'Bing AI cites', indexed: 'Indexed', speedHomeMob: 'Mobile speed'};
+  for(const key of Object.keys(lab))if(!all.slice(-12).some(x=>x.kpis?.[key]!=null&&x.kpis[key]!==''))delete lab[key];
   return (c.summary ? `<div class="card"><div class="t">${esc(c.title || c.date || '')}</div><div class="p">${esc(c.summary)}</div></div>` : '') + base
   + ((c.scorecard || []).length ? '<h2>Scorecard</h2>' + c.scorecard.map(s => `<div class="card ${s.status === 'fix' ? 'bad' : s.status === 'ok' ? 'good' : 'flag'}"><div class="row"><div class="t">${esc(s.area)}</div><span class="pill ${s.status === 'fix' ? 'r' : s.status === 'ok' ? 'g' : 'y'}">${esc(s.status)}</span></div><div class="s">${esc(s.note || '')}</div>${s.status === 'fix' ? `<div class="acts"><button class="btn pri" data-x="ask" data-ref="mk" data-title="Marketing fix" data-proj="AI Branding/Online Presence Optimization" data-q="${esc("Fix the site-check item '" + s.area + "': " + (s.note || '') + ' (omnimechusa.com, check ' + (c.date || c.id) + '). Do safe internal fixes; anything customer-facing comes back to me first.')}">Have Claude fix it ➜</button></div>` : ''}</div>`).join('') : '')
   + ((c.metrics || []).length ? '<h2>Metrics</h2>' + tbl(['Metric', 'Now', 'Before', 'Change'], c.metrics.map(m => [esc(m.metric), esc(m.now), esc(m.prev), esc(m.change)])) : '')
-  + '<h2>Trend</h2>' + tbl(['Check'].concat(Object.values(lab)), all.slice(-12).reverse().map(x => [esc(x.date || x.id)].concat(Object.keys(lab).map(k => esc((x.kpis || {})[k] != null ? (x.kpis || {})[k] : '')))))
+  + '<h2>Trend</h2>' + tbl(['Check'].concat(Object.values(lab)), all.slice(-12).reverse().map(x => [esc(x.date || x.id)].concat(Object.keys(lab).map(k => esc(typeof x.kpis?.[k]==='number'?x.kpis[k].toLocaleString('en-US'):(x.kpis?.[k]??''))))))
   + ((c.sources || []).length ? `<div class="muted">${c.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</div>` : ''); };
 V.marketing_leads = async () => { const [leads, checksJ] = await Promise.all([L.leads(), L.site().catch(() => ({docs: {}})), loadSunk()]); const c = mLatest(docsOf(checksJ));
   return `<div class="muted">Outlook, last 14 days: contact forms, quote and service requests. Replies go out as drafts you send.</div><h2>Web leads<small>${leads.length}</small></h2>` + lanes(leads.map(m => ({k: 'lead_' + (m.internetMessageId || m.id), h: leadCard(m)})), 'No form leads in the last 14 days.')

@@ -370,7 +370,7 @@
     "R39-27-3": "1f5fa1cbc3b809f8025ac3fea86eaec1b9b6f21baa4d4e3d1cdf4e69c5a49e1e",
     "R39-28-1": "0de0c1aa5f72f8605ea004ec1d0e61b6a749062343c0c5256be1b6c16bb90742",
     "R39-29-1": "b6dcf10d438548a3cf1dff9b3a952f73decaa1394c97e2ba39effa2e1274ace6",
-    "R39-29-2": "e4a0a23bb55b12c0dae260d0c38cc7a3f9738d41af6602bb51fe6519f8747014",
+    "R39-29-2": "5ffb6e5ff8e90ca79a05ae246b43c944463ab2268fec2600059be49f925342c7",
     "R39-30-1": "8bc410716852012f706ec352389f2913f5da85dbabb0abe52cb91a5ba366853c",
     "R39-30-2": "5effee6a8a67285aa18e308828bae66f8e2cbcc2f84b97c689a6bb149e73c0c9",
     "R39-31-1": "c1991c8c615e74997102b56e35388cbee576daaac166ba77f2aa7e8b6f702f35",
@@ -440,11 +440,69 @@
     "F40-6": "4cca334648431b3044aeb3e183d4b38eb728284fb2adefdf6a65983e99cb5716",
     "F40-7": "42c4b3c054c00cf89b38961acd22d3eb177269ee301cf89b48c0e3eb64526f6f",
     "F40-8": "b1fe3171a81f96f557fb69e1352fecbb21afafd80fad6013f3faa28d6675f271",
-    "F40-9": "adb9ba8dc24d5b750755e6b378283be20659eb353e2fde6435b9488d979ff035"
+    "F40-9": "adb9ba8dc24d5b750755e6b378283be20659eb353e2fde6435b9488d979ff035",
+    "R41-0": "95748acae09d5a004fe66c05dcb78035b8bf148ce3739ffd8bd7cb4dad821be8",
+    "R41-A2": "b4dcf17823c9000070cdc3cf1be3676781f108b1687cfd5963f99d081254824d",
+    "R41-A3": "d389f6bc5d15ffdd9fde75dfb78fd5e4282268cf9cabb3289e78bcbc93c37556",
+    "R41-A4": "27b6f86499a2ee9fb632f4dfd94a7363708fb3b022b9fc5ff1e82b169acb0bc2",
+    "R41-A5": "fb632d34fede672ecd284a78f2d6941927acc2d7166c7c8e04a69c25c6c2fd33",
+    "R41-A6": "c7e69d435e4963482d4b5cd48250b7b8952cbe9b22475b11e1083d0dc4a21efd",
+    "R41-C1": "117aa303d17de2d4627fb358161c58b1e6f31ba8e782f1f99c051d308dce7c06",
+    "R41-C2": "5f62588aaecd7029266b91ea734abdbbd3b963478cfd82d9131fd2f8609a46d3",
+    "R41-C3": "367246a942fd1d7ae12e90bd1d50674be4fa991ca668fc9b743c388fd2a50b4f",
+    "R41-C4": "b6e360aa862c69a9473d08be532e44047bd915983ac7b293f82789b1ebccd34b",
+    "R41-I1": "e98457cc725d43cf20e8853328b4fc80e46065b9832252238d4d4af695cdfa5c",
+    "R41-K1": "bba4ad2efd5e4040e941820ae74d8748a1de41ac02df17636c0b48a3d56cb075",
+    "R41-K2": "64b49af6b2364754fd8f310c400f845bce4063dc230e72063bb66df7acf050b5",
+    "R41-K3": "e015225292d0c1495caa1b710acaf95b5cb1ed0b629f5695923e6c6f6ce86c45",
+    "R41-K4": "30e2ef9b347912c6a2090fb9eedb3b3672441007a611bc31512e2dc539a62a36",
+    "R41-K5": "c080e9b886a3bef8a9a2a76140b3263d94acff5d322d2377aa233cff3f52443f",
+    "R41-K6": "760062e2355d9332669472c9a18cd1a7ca9fd30c157773d6ff7760d30bb76236",
+    "R41-K7": "5094ff034251f65cce5bf8f98eb85bb601e4fd1340b23643c9392ddc1d151217",
+    "R41-K8": "a0cbfed98d16c61e1003ae218568c328da06459c74af56a85cbdd7b6e35be817",
+    "R41-K9": "7b80eeaf6dc33cfa065f568a6c3b31acff89fdec3c99ab9c7282459eff3e7cab",
+    "R41-K10": "491570bb070343cc0466c7db588fb61ddc54a97350201d93ea438cb87d088fe4",
+    "R41-K11": "fea4f123edbb17daba51ae5a24f53521109da93686193d8be124ea6b9f6bae6f",
+    "R41-K12": "43b9ab115d614081e282f522d08287504bd5c44695f63f78a42008ec94365633",
+    "R41-K13": "853c4ea120d5d5d9a64c307a37afb544fb531957d1e81631e7f68ba085d37c4a",
+    "R41-S1": "982f2634e1e241f984386440bd569ea8f7ca92950c9bb8eb37e3385171d3eaf7",
+    "R41-S2": "78fb4865db7467dd3493e9c1207b5cb4ee3fa198715099dac00fd7248c789e34",
+    "R41-S3": "eb3975731221814bf5837d0a409463cceee79d314ef5ac2bef96ab853d9fb162",
+    "R41-S4": "d223a9a307eea3b4c36975094209c6241c35d2460274c5076549214f5b081ffe",
+    "R41-S5": "cbbeaa2beea3ef629d086adb6b6ac69a2a9f2656818221b3ec28b4fd55cad8ee",
+    "R41-S6": "be665d3bfe0e6bb07cdf3e187678faf969d337ce07f3232f1373ab2c0141e47d",
+    "R41-B1": "76dce0cb8ae34d42e3b101bf907fa436cc71bd73a16123d4de469be828dde36c",
+    "R41-B2": "5f23bec7d81d762eaa0195653601c61d5060ffec5cb519cbfc5c32765f10ded0",
+    "R41-L1": "27062944c2bac02ab5f7f0a85f6ed1ad85a80397a054f84a467850dab7f7e642",
+    "R41-L2": "3527ccc18f4867975fc19a889ce0d450241f7d7b042df456dc9ff5c7b24095d8",
+    "R41-F1": "b17bf39f4ecb79b6165b9f11193dc2c72250bd3f743daff1d1e535d3787eb8e4",
+    "R41-F2": "f8196ec103947c786a800b686dc779e33a4fc8940a4d08eac995044d3ee07d97",
+    "R41-F3": "2e06cd13adde39c3e07643798276dd3b7cf5e23eaa09e0b968a8eaedc2e7bbb4",
+    "R41-F4": "931749962c871321c1a04489e12593227a2b37afcd4b79b430c010a99912ad6b",
+    "R41-F5": "67dc856eb83adfc8d14730174ae3b46b3b1b125e7b64a5fb23eb42924298ec62",
+    "R41-F6": "642ee0cbb68ad9e184836c04013747eba968e5f0ed48a5f1f309cbdb763d16ee",
+    "R41-F7": "34ed8ffc2ee0fce9c6ac532140af602850842bbca57947ecc73731c275a09efc",
+    "R41-F8": "ac4053fe485a66b2acbcec72da2396333f5d59c5caea1c4dcc4f6636389bdba1",
+    "R41-F9": "4527f95561d7beb3a91ef85f80c73cd1eaefb1ba47d8f0fe842b498a1ef4a1ab",
+    "R41-M1": "0245aea91044f682a68422e98e44e6f20426f4faeff377b80a4c51713fe90718",
+    "R41-M2": "a7417e5c22d128a8465a6dbfb48aaafc966f5e80b10dfc86c5776582c706cd23",
+    "R41-M3": "2d55c6fe009e33c3377b0e3346e36b690a9339d051ac2dd5103e8fccc3620bef",
+    "R41-P1": "edc112b683ecc3ef92c39d8ee46a0d810c861d530e2f299bf8fa38488ed5bf39",
+    "R41-P2": "e3686363a460e5623c594ded0f1591a0272a0429f8b27d5f3b46b7cfc5fe0d5b",
+    "R41-P3": "170ea533373255c196ce53c1965eec219965e4e04e1d0ecdb7e3dbf143009349",
+    "R41-H1": "72745942213416ce30d9470e466af818c73282b98164e55338aefc470b554b9a",
+    "R41-H2": "972a8cddeb6149c2a8f36e06be196c982260aff61ea778dc4c3e81ac9359b9e6",
+    "R41-T1": "041074f87f6c4bc25a6abaac7094e5551e97839920367654ae39179f649ab2f9",
+    "R41-T2": "fb8f55497371a484822dd397c77d89776541b9ffd55c58cfba0bdaebcdcb00da",
+    "R41-3a": "f1303b40606c62ccad91c4f1b82932b9146f43dac385d1209a5d66db0b60cd01",
+    "R41-3b": "eab2b5cb22590a371baaf43590e33048077fac5599be630bb8e2c0a4c36668a6",
+    "R41-4": "e1528e6d5191aeee4cc0e998a31b13ad544e04043cfa430499d400b6b44d152a",
+    "R41-6a": "c7abb65c9382d4109dae4e02c9cb3c658d59b0a2f3e3144d007977e638271c76",
+    "R41-6b": "d7dbe9e6afa40b262fbe927975b2c1b97b65d05c371e0cf37d1ecb835cabea68"
   },
   "sources": {
     "app.js": {
-      "sha": "1ee544a5d0c80e7bc13788fd033241c70d1ea223a82a1f8d3a8549f113478ca5",
+      "sha": "ec21e2d87d2dc730a01496a30ee45e2dea17da154e87486bacd8b7b2dbc9043d",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -512,11 +570,16 @@
         "R39-47-2",
         "R39-48-2",
         "R39-48-3",
-        "MEM-3-1"
+        "MEM-3-1",
+        "R41-A2",
+        "R41-A5",
+        "R41-C4",
+        "R41-F7",
+        "R41-M2"
       ]
     },
     "app18.js": {
-      "sha": "ae8907b707ddfcf253fc1326e841d56db098452725e9ebdb5058d61b1a65f23d",
+      "sha": "e486a4bad7d16fbdd30df725483b718d9edd8d808c1ec39b9a4bc1a4ffde9d7e",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -584,11 +647,15 @@
         "R39-47-2",
         "R39-48-2",
         "R39-48-3",
-        "MEM-3-1"
+        "MEM-3-1",
+        "R41-K3",
+        "R41-F6",
+        "R41-P1",
+        "R41-P3"
       ]
     },
     "app35.js": {
-      "sha": "00d5203d3da3da12dcc2c17732fead59a090244b94b0372438e8040b64514869",
+      "sha": "4680a4c6c04b0973ed04ba58f4dbc4fbecea184493220560faf828d612196f01",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -696,7 +763,9 @@
         "R40-1-2",
         "R40-1-3",
         "MEM-3-1",
-        "MEM-5-1"
+        "MEM-5-1",
+        "R41-S3",
+        "R41-H2"
       ]
     },
     "cc-ui/board.js": {
@@ -931,7 +1000,7 @@
       ]
     },
     "cc-ui/design39.css": {
-      "sha": "e2c5d7a3fd6a649cd7535e667006cac0063eead7b1d121040245b12505d367da",
+      "sha": "8ab89698772d372466fb641eb12ea0ddb10388a45c11df288c79e7368fd301dd",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -1062,7 +1131,12 @@
         "R39-48-2",
         "R39-48-3",
         "R40-1-2",
-        "MEM-3-1"
+        "MEM-3-1",
+        "R41-A3",
+        "R41-A6",
+        "R41-6a",
+        "R41-6b",
+        "R41-T1"
       ]
     },
     "sidebar24.js": {
@@ -1138,7 +1212,7 @@
       ]
     },
     "cc-ui/design39.js": {
-      "sha": "5c5dac4355a3c35376f09acc829080dd012bc585aaa9cfed135c4ce6a3da190e",
+      "sha": "919605c895247e2162492a138c57d3181bcc3e2cccc0fc18f321a25f24563f24",
       "ids": [
         "R27-A3",
         "R27-A5",
@@ -1298,11 +1372,14 @@
         "MEM-3-4",
         "MEM-4-4",
         "MEM-5-2",
-        "MEM-5-3"
+        "MEM-5-3",
+        "R41-K1",
+        "R41-C3",
+        "R41-F9"
       ]
     },
     "app27.js": {
-      "sha": "f3c927076698c1e0ac4a17765126a1a0afe3f3d00e7753b474726bd5030f6466",
+      "sha": "7bd9822051ce396074a44ed3cd5435be40e88e789901f970a0fac8e25e7a9fc8",
       "ids": [
         "R27-A3",
         "R27-A5",
@@ -1462,11 +1539,14 @@
         "MEM-3-4",
         "MEM-4-4",
         "MEM-5-2",
-        "MEM-5-3"
+        "MEM-5-3",
+        "R41-K8",
+        "R41-K9",
+        "R41-S4"
       ]
     },
     "app34.js": {
-      "sha": "2f035710523b3e2e6e52831428493d6898bb3155ab265d9624335e23ed3d2728",
+      "sha": "27f52a6914948b62bdf063bd2b4ec050222297a8cb40decd5001e4406ccd0365",
       "ids": [
         "R27-B1",
         "R27-C40",
@@ -1494,7 +1574,14 @@
         "R39-44-2",
         "R39-46-2",
         "R39-47-2",
-        "R39-47-4"
+        "R39-47-4",
+        "R41-I1",
+        "R41-H1",
+        "R41-L2",
+        "R41-F8",
+        "R41-P2",
+        "R41-T2",
+        "R41-M3"
       ]
     },
     "cc-ui/email.css": {
@@ -1528,7 +1615,7 @@
       ]
     },
     "cc-ui/email.js": {
-      "sha": "6051246f9e3ff3a73dfa54709e9a997727053fb3bfd27ede8d812cb1e613ba3e",
+      "sha": "b1e8943dbf5fb0440b9ca9895628773ca2ddb479eef209bd6db36df696beb0b2",
       "ids": [
         "R27-B2",
         "R27-C08",
@@ -1554,11 +1641,13 @@
         "R39-16-1",
         "R39-27-1",
         "R39-44-3",
-        "R40-1-1"
+        "R40-1-1",
+        "R41-6a",
+        "R41-F8"
       ]
     },
     "app31-closeout.js": {
-      "sha": "f2416d2b5f889923ccca5f6ccbbc60781061e76badd5a3b323d442339c71a508",
+      "sha": "85d0f5000610bd6e670e1f5686b2d7aa733077594cb2eb738fbdf2db21425955",
       "ids": [
         "R27-B3",
         "R27-C06",
@@ -1622,11 +1711,12 @@
         "R39-41-8",
         "R39-42-2",
         "R39-44-5",
-        "MEM-2-3"
+        "MEM-2-3",
+        "R41-K7"
       ]
     },
     "app31-construction.js": {
-      "sha": "8b34aa972bd6d31f5797bf48f51c520343d58a9f563b4864e73f8beb561a6518",
+      "sha": "c54cec74777b1cf6b0981daadedd211640d32babe8848ca7f1096b06dfd66f9f",
       "ids": [
         "R27-B3",
         "R27-C06",
@@ -1690,11 +1780,12 @@
         "R39-41-8",
         "R39-42-2",
         "R39-44-5",
-        "MEM-2-3"
+        "MEM-2-3",
+        "R41-K4"
       ]
     },
     "app31-service.js": {
-      "sha": "fd975cb4b5077574b21e5d302ff38b68f772b935ffff70c90e587de741fcb813",
+      "sha": "1eb2f8f0b82b536f49faba0bc6f3c38660b0f010b7450701e906d655da94b6b9",
       "ids": [
         "R27-B3",
         "R27-C06",
@@ -1758,11 +1849,13 @@
         "R39-41-8",
         "R39-42-2",
         "R39-44-5",
-        "MEM-2-3"
+        "MEM-2-3",
+        "R41-K5",
+        "R41-S5"
       ]
     },
     "app31-timecards.js": {
-      "sha": "3b4b2e211bb7ab7684abcdd6213904c8346aaa9a9fb26f171018d5c033581a0f",
+      "sha": "891de7b63239395b63fa1c7cda211826680135028210624eee7886fe067c796c",
       "ids": [
         "R27-B3",
         "R27-C06",
@@ -1826,11 +1919,13 @@
         "R39-41-8",
         "R39-42-2",
         "R39-44-5",
-        "MEM-2-3"
+        "MEM-2-3",
+        "R41-K10",
+        "R41-S2"
       ]
     },
     "cc-ui/finance.js": {
-      "sha": "a54113a9a162c778ea96d89e241fbb927af2079e727236f9b413b28cc854dfca",
+      "sha": "1692e4fa92c243b10156b8d9e1be5cea1a2e3a8a0278e4a43d5587df491755f0",
       "ids": [
         "R27-B3",
         "R27-D2",
@@ -1855,11 +1950,14 @@
         "R39-14-1",
         "R40-1-2",
         "R40-1-3",
-        "MEM-5-1"
+        "MEM-5-1",
+        "R41-B2",
+        "R41-F4",
+        "R41-3b"
       ]
     },
     "cc-ui/ops.js": {
-      "sha": "83cb97624424c8ead630572a1422511ed3f30589614ce520fdac4dbfbd7dda18",
+      "sha": "62292682a0816fa94e0e10eaf8a2b9632ca7e8a18bc682e726356099b8f2f0a2",
       "ids": [
         "R27-B3",
         "R27-C06",
@@ -1923,7 +2021,8 @@
         "R39-41-8",
         "R39-42-2",
         "R39-44-5",
-        "MEM-2-3"
+        "MEM-2-3",
+        "R41-S1"
       ]
     },
     ".github/workflows/board-guards.yml": {
@@ -2401,7 +2500,7 @@
       ]
     },
     "app31-sales.js": {
-      "sha": "d3d05b9b11fb0cd8ee11d62b8eb9e4af0e2b7e880b30a546ac66179c9507f92b",
+      "sha": "8b4345bfb513ae5d6824284fe2e2e74c7174da8d8c26345107ae854e43a5618e",
       "ids": [
         "R27-C06",
         "R27-C40",
@@ -2434,7 +2533,8 @@
         "R39-22-1",
         "R39-44-2",
         "R39-44-3",
-        "R39-44-5"
+        "R39-44-5",
+        "R41-L1"
       ]
     },
     "app31-uniforms.js": {
@@ -2536,6 +2636,80 @@
         "R39-48-2",
         "R39-48-3",
         "R40-4-1"
+      ]
+    },
+    "app31-billing.js": {
+      "sha": "b93a34a9c100aff992ba1a891d795f25656fecd322bacdefb410d499045aed2f",
+      "ids": [
+        "R41-F3",
+        "R41-F5"
+      ]
+    },
+    "app21c.js": {
+      "sha": "06d845693f4c130ec1107643d9867dc80bc0b56a0eacc3f2e90bccbf93993396",
+      "ids": [
+        "R41-K6",
+        "R41-S6"
+      ]
+    },
+    "app5.js": {
+      "sha": "abca81649909882041f234f934dc178ea92758a5eda6b72e0570e92c17382ae1",
+      "ids": [
+        "R41-F1",
+        "R41-T1"
+      ]
+    },
+    "app24.js": {
+      "sha": "7ddcbdb7a5fd493724fd2eb3982683ed972e408247f0a0eebacb629bb15e44c9",
+      "ids": [
+        "R41-C2"
+      ]
+    },
+    "app2.js": {
+      "sha": "413902a06f5f82dbea65eb7213f28521dc309133c2ef36e8bc13450718fa0612",
+      "ids": [
+        "R41-C1"
+      ]
+    },
+    "tools/locked/frame.cjs": {
+      "sha": "1be85e86ec9c1829a5df131ca3509e032b9706f7eda468f66d194c546c7b5daa",
+      "ids": [
+        "R41-0"
+      ]
+    },
+    "app17.js": {
+      "sha": "c90784c31fd10e9cf6eecdcb82d23cb8737aebff61f3b31d872a1d84514a7307",
+      "ids": [
+        "R41-K12"
+      ]
+    },
+    "app3.js": {
+      "sha": "5b8b5c45c130a426d52edae9e58eb4c60250909e1a88aac9a3738c36fa4367f6",
+      "ids": [
+        "R41-K2",
+        "R41-K11",
+        "R41-B1"
+      ]
+    },
+    "app4.js": {
+      "sha": "f83fef6514c750c97141efdb5b04fbb10782b355b54ec3b853c30b859fbf1035",
+      "ids": [
+        "R41-F2",
+        "R41-M1",
+        "R41-4"
+      ]
+    },
+    "cc/jobboard/view.js": {
+      "sha": "e63f90c580e1f4542a96769a0dae8138c4618113a1ebca3f90a3bfa09a1dfa7a",
+      "ids": [
+        "R41-A4",
+        "R41-K13"
+      ]
+    },
+    "app31-results.js": {
+      "sha": "62910c9edb012d3404288ef01df061fe81d80042cf7d3ee9994db3a00e73a27d",
+      "ids": [
+        "R41-I1"
       ]
     }
   },
