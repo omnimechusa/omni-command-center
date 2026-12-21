@@ -889,7 +889,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R41-K10 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K10 | Suppress invalid approvals, duplicate time and missing-field boilerplate
 - R41-K11 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K11 | Show each project number once in field reports
 - R41-K12 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K12 | Format report material quantities with at most two decimals
-- R41-K13 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md K13 | Mark review dates older than seven days amber
+- R41-K13 | 2026-12-20 19:50 | SUPERSEDED | BOARD-REVIEW-1220.md K13 | Mark review dates older than seven days amber (R42-A4 sets eight days)
 - R41-S1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S1 | Merge equivalent technician names and remove repeated descriptions
 - R41-S2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S2 | Exclude empty segments, count the union of overlapping time and mark conflicts red
 - R41-S3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S3 | Flag each overdue service task consistently
@@ -924,3 +924,35 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R41-4 | 2026-12-20 19:50 | LOCKED | Tom Round 41 prompt 4 | Retire the browser bank check. Use QuickBooks book balances until bank reporting is available.
 - R41-6a | 2026-12-21 00:34 | LOCKED | Tom Round 41 add-on 6a | Render incoming email and draft bodies on light paper with readable links, signature colors and at least 4.5:1 text contrast.
 - R41-6b | 2026-12-21 00:34 | LOCKED | Tom Round 41 add-on 6b | Fit every main label within equal-width sidebar buttons and keep corner badges clear at desktop and phone widths.
+
+## Round 42
+- R42-A1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A1 | Verify the December 7 publish and failed December 14 harvest in both runner copies.
+- R42-A2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A2 | Preserve API reports after browser failure. Merge covered PC field reports by project and date without duplicate days. Mark only missing sources with last refresh dates.
+- R42-A3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A3 | Check runner login every morning and expose a single owner Needs You action with the exact login command. Never sign in.
+- R42-A4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A4 | Date KPI Reports, Quarterly review and Bonus. Mark data over eight days amber. Monitor actual publish files in feeds23.
+- R42-A5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A5 | After sign-in catch up December 21 once only if there is no good publish.
+- R42-B1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B1 | Move Team Score and How we are scored to a single owner Manager KPIs tab. No duplicate or filter.
+- R42-B2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B2 | Keep five managers together only on the owner board.
+- R42-B3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B3 | Grade score, marker bars, closed trend and record-level drilldowns on one card per manager.
+- R42-B4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B4 | Hide unchecked scores, list pending work once and exclude partial weeks from averages.
+- R42-B5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B5 | Read original markers from wrapup. Compute other measures daily on PC. Only personal OneDrive can store results. Never publish them to the site or mail.
+- R42-B6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B6 | Wednesday 10:30 Pacific boundaries, unweighted marker means, explicit counts and prospective history.
+- R42-C1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C1 | Check next business day technician and time at noon or 5 PM according to booking arrival. Exclude same-day emergencies.
+- R42-C2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C2 | Record each dispatch pull and noon and 5 PM snapshots covering at least three weeks. Measure two business days ahead and show day-before bookings.
+- R42-C3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C3 | Score current quarter maintenance done or scheduled and flag skips lacking reasons.
+- R42-C4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C4 | Score open quotes older than seven days with verified follow-up within seven days.
+- R42-C5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C5 | Stop finished visit handoff at Jack's email to billing within two business days.
+- R42-C6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 C6 | Measure Jack tasks against due dates.
+- R42-D1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D1 | Require both notes and photos on completed service visits.
+- R42-D2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D2 | Require submitted maintenance forms, excluding drafts.
+- R42-D3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D3 | Measure visits free from linked warranty callbacks within thirty days.
+- R42-D4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D4 | Check visit clock coverage, overlaps and zero-length time.
+- R42-D5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D5 | Require a visit PO predating the parts purchase.
+- R42-D6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D6 | Measure Tim tasks against due dates.
+- R42-E1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E1 | Construction proposal duration by estimator uses invite receipt else folder creation with provenance and verified send time.
+- R42-E2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E2 | Service quote duration by owner uses request or discovery visit to actual send.
+- R42-E3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E3 | Measure bids against original or GC-extended deadlines effective at send. Exclude no-bids and list late sends.
+- R42-E4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E4 | Month comparisons with mean and median, plus anonymous timing tiles on both Sales pages without distributing private results.
+- R42-E5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E5 | Compare billing emails to sourced GC cutoffs. Allow Tom to supply a missing cutoff privately and exclude unknowns.
+- R42-E6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E6 | Compare billed to cost per manager and keep jobs above 90 percent visible but unscored.
+- R42-F | 2026-12-21 14:21 | LOCKED | Tom Round 42 F | Hand check three records per marker, hide unsupported scores, report blockers, diff v155 and run locked tests. No sends, sign-ins, deletions or new patch layers.

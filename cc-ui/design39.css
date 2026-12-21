@@ -329,3 +329,20 @@ body.cc-design[data-frame39="tools"] #view :is(.r24-list,.r24-list>div){min-widt
  }
 }
 }
+
+@layer board39 {
+.manager-kpis .manager-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;align-items:start}
+.manager-kpis .manager-person{min-width:0;overflow-wrap:anywhere;padding:18px;display:block!important}
+.manager-kpis [data-grade=neon]{--grade:var(--neon39)}
+.manager-kpis [data-grade=green]{--grade:var(--good39)}
+.manager-kpis [data-grade=amber]{--grade:var(--attention39)}
+.manager-kpis [data-grade=red]{--grade:var(--problem39)}
+.manager-kpis .manager-score{font-size:38px;font-weight:800;color:var(--grade);letter-spacing:-1px}
+.manager-kpis .manager-marker{margin:12px 0!important;padding:0!important}
+.manager-kpis .manager-marker summary{cursor:pointer}
+.manager-kpis .manager-marker progress{display:block;width:100%;height:9px;margin-top:6px;border:0;appearance:none!important;accent-color:var(--grade)!important;background:var(--line39);border-radius:8px;overflow:hidden}
+.manager-kpis progress::-webkit-progress-bar{background:var(--line39)}
+.manager-kpis progress::-webkit-progress-value{background:var(--grade)!important}
+.manager-kpis .manager-person svg{color:var(--good39);width:100%;max-height:58px}
+.manager-kpis small{color:var(--muted39)}
+}

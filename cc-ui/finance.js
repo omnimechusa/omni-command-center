@@ -41,6 +41,87 @@
     return root.innerHTML;
   };
 
+
+  // Owner-only. Keep signed download links, evidence and scores out of board caches.
+  const privateOwner=()=>CCProfiles.owner()&&CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom;
+  const grade=n=>n>=90?'neon':n>=80?'green':n>=70?'amber':'red';
+  const pct=n=>Math.round(n*10)/10+'%';
+  const mean=nums=>nums.reduce((a,b)=>a+b,0)/nums.length;
+  async function managers(){
+    if(!privateOwner())return null;
+    const epoch=CCProfiles.epoch;
+    const item=await g('/me/drive/root:/Omni%20Board%20Private/manager-kpis.json?$select=id,@microsoft.graph.downloadUrl',{cache:'no-store'});
+    CCProfiles.stable(epoch);
+    const url=new URL(item['@microsoft.graph.downloadUrl']);
+    if(url.protocol!=='https:'||!url.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected drive');
+    const response=await fetch(url.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error('Private drive unavailable');
+    const data=await response.json();
+    CCProfiles.stable(epoch);
+    return privateOwner()&&Array.isArray(data?.people)?data:null;
+  }
+  function marker(m){
+    const bar='<progress max="100" value="'+Number(m.score)+'"></progress>';
+    return '<details class="manager-marker" data-grade="'+grade(m.score)+'"><summary>'+esc(m.title)+' <strong>'+m.n+' of '+m.d+' · '+pct(m.score)+'</strong>'+bar+'</summary>'+
+      (m.average!=null?'<p>'+m.average.toFixed(1)+' business days ahead · '+m.measured+' of '+m.d+' timed</p>':'')+
+      (m.before?.length?'<p>Day before · '+esc(m.before.join(', '))+'</p>':'')+
+      m.rows.map(r=>'<p>'+esc(r.label)+' · '+esc(r.ok===false?'Missed · ':r.ok?'Met · ':'')+esc(r.detail)+'</p>').join('')+'</details>';
+  }
+  function personCard(p,data){
+    const hist=data.history.filter(x=>Number.isFinite(x.scores[p.key]));
+    const points=hist.map((x,i)=>[4+192*i/Math.max(1,hist.length-1),44-x.scores[p.key]*0.4]);
+    const trend=points.length?'<svg role="img" aria-label="Closed weeks" viewBox="0 0 200 48"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle fill="currentColor" cx="'+x+'" cy="'+y+'" r="3"><title>'+esc(hist[i].end)+' · '+pct(hist[i].scores[p.key])+'</title></circle>').join('')+'</svg>':'';
+    const checked=p.markers.filter(m=>m.d>0);
+    const score=checked.length?mean(checked.map(m=>m.score)):null;
+    return '<article class="card manager-person"><h3>'+esc(p.name)+'</h3><small>'+esc(p.role)+'</small>'+
+      (score==null?'':'<div class="manager-score" data-grade="'+grade(score)+'">'+pct(score)+'</div>')+
+      '<p>Week · '+checked.length+' of '+(checked.length+p.pending.length)+' checked</p>'+
+      checked.map(marker).join('')+(p.pending.length?'<small>Still to come this week: '+esc(p.pending.join(', '))+'</small>':'')+
+      '<p>Running average · '+(hist.length?pct(mean(hist.map(x=>x.scores[p.key])))+' · ':'')+hist.length+' of '+data.history.length+' closed weeks</p>'+trend+'</article>';
+  }
+  function timingTile(title,values,detail){
+    if(!values?.length)return '';
+    const periods=['This month','Last month'];
+    function summarize(list){
+      return periods.map((label,i)=>{
+        const nums=list.filter(x=>x.period===i).map(x=>x.days).sort((a,b)=>a-b);
+        const n=nums.length;
+        if(!n)return '<p>'+label+' · No verified sends</p>';
+        return '<p>'+label+' · '+mean(nums).toFixed(1)+' days average · '+mean([nums[Math.floor((n-1)/2)],nums[Math.floor(n/2)]]).toFixed(1)+' median · '+n+' of '+list.length+'</p>';
+      }).join('');
+    }
+    return '<article class="card"><h3>'+esc(title)+'</h3>'+summarize(values)+(detail?[...new Set(values.map(v=>v.owner))].map(owner=>{
+      const rows=values.filter(x=>x.owner===owner);
+      return fold(owner,summarize(rows)+rows.map(x=>'<p>'+esc(x.label+' · '+x.source+' · '+x.start+' to '+x.sent+' · '+x.days.toFixed(1)+' days')+'</p>').join(''));
+    }).join(''):'')+'</article>';
+  }
+  CCUI.salesTiming=async key=>{
+    if(!privateOwner())return '';
+    const data=await managers().catch(()=>null);
+    return timingTile(key==='construction'?'Time to propose':'Time to quote',data?.timing?.[key],false);
+  };
+  X.managerCutoff=async d=>{
+    if(!privateOwner()||!/^[\w-]+$/.test(d.job))return;
+    const input=document.getElementById('cutoff-'+d.job);
+    if(!input?.value||!input.reportValidity())return;
+    const status=input.parentNode.querySelector('output');
+    try{
+      await g('/me/drive/root:/Omni%20Board%20Private/cutoff-'+d.job+'-'+input.value.slice(0,7)+'.json:/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({job:d.job,date:input.value,source:'Owner entry'})});
+      status.textContent='Saved for the next refresh';
+    }catch{status.textContent='Could not save. Try again.';}
+  };
+  V.bonus_managers=async()=>{
+    if(!privateOwner())return '';
+    const data=await managers().catch(()=>null);
+    if(!data)return '<p>Waiting for private Manager KPIs.</p>';
+    return '<section class="manager-kpis"><h2>Team score</h2><p>'+esc(day(data.start)+' to '+day(data.end))+' · Wednesday 10:30 AM Pacific · Data as of '+esc(day(data.updated))+'</p>'+
+      '<div class="manager-grid">'+data.people.map(p=>personCard(p,data)).join('')+'</div>'+
+      fold("How we're scored",'<p>Each checked marker has equal weight. Only complete, closed weeks affect the running average.</p>'+data.rules.map(x=>'<p>'+esc(x)+'</p>').join(''))+
+      timingTile('Time to propose',data.timing.construction,true)+timingTile('Time to quote',data.timing.service,true)+
+      (data.bids?.length?fold('Bids out on time',data.bids.map(x=>'<p>'+esc(x.label+' · '+x.detail)+'</p>').join('')):'')+
+      (data.excluded?.length?fold('Over 90% billed - excluded',data.excluded.map(x=>'<p>'+esc(x.label+' / '+x.detail)+'</p>').join('')):'')+
+      (data.cutoffs?.length?fold('Progress billing',data.cutoffs.map(x=>'<p>'+esc(x.job+' · '+x.name+' · ')+(x.date?esc(x.date+' · '+x.source):'<label>Cutoff needed <input type="date" id="cutoff-'+esc(x.job)+'"></label> <button class="btn" data-x="managerCutoff" data-job="'+esc(x.job)+'">Save</button><output></output>')+'</p>').join('')):'')+'</section>';
+  };
   async function privateCommissions(year){
     if(!CCProfiles.owner()||CCProfiles.email!==CCOwner22.tom||CCOwner22.boardIdentity()!==CCOwner22.tom)return null;
     const epoch=CCProfiles.epoch;
@@ -137,7 +218,7 @@
     const freshness='<p class="'+(Date.parse(day(data.asOf))<Date.now()-7*864e5?'aged41':'')+'">Job balances as of '+esc(day(data.asOf))+'</p>';
     const paidNote=source?'<p>'+payroll.length+' commission payslips through '+esc(source.asOf)+'. Purchases excluded from payroll totals.</p>':'<p>Private payroll unavailable for this session.</p>';
     const pending=purchases.length?fold('Unmatched purchases ('+purchases.length+')',DataTable(['Payee','Purchase date','Amount'],purchases.map(x=>[textCell(x.payee),textCell(x.paidDate),amount(x.paid)]))):'';
-    return tiles + freshness + paidNote + pending + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
+    return tiles + publishDate(data.asOf) + freshness + paidNote + pending + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
       ? '<h2>Projections</h2>' + Grid(projections.map(row => ItemCard({
         title: String(row.payee || 'Commission projection'),
         description: monthLabel(row.month),

@@ -33,7 +33,7 @@
   if(loadKey!==key){records.clear();pending.clear();readErrors.clear();for(const [id,r]of Object.entries(local()))if(r.board===key){records.set(id,r);pending.set(id,r);}}loadKey=key;
   const epoch=CCProfiles.epoch;loading=(async()=>{try{const current=await read();CCProfiles.stable(epoch);if(who()!==key)return;for(const [id,r]of Object.entries(current.value?.docs||{}))if(r.board===key&&!pending.has(id))records.set(id,r);loadedAt=Date.now();}catch(e){console.warn('[Action history source unavailable]',e.status||e.name);}finally{if(epoch===CCProfiles.epoch)loading=null;paint();}})();return loading;
  }
- const uiOnly=name=>/^(?:go|personalIdeas|drawer18|drawerClose33|contentRetry33|leadDeferredRetry33|photoRetry33|chatSide33|chatSideClose33|salesPage31|merchResult31|merchProof31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
+ const uiOnly=name=>/^(?:managerCutoff|go|personalIdeas|drawer18|drawerClose33|contentRetry33|leadDeferredRetry33|photoRetry33|chatSide33|chatSideClose33|salesPage31|merchResult31|merchProof31|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
  function begin(button){
   if(!can())return null;const title=clean(button.innerText||button.getAttribute('aria-label')||button.title||'Board action'),d={...button.dataset};
   if(!d.x||uiOnly(d.x))return null; // Navigation exposes its result immediately; it is not unfinished business work.

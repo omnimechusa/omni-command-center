@@ -518,7 +518,8 @@
 (() => {
  const salesPage=V.sales_construction;
  V.sales_construction=async()=>{
-  const html=await salesPage();
+  const [timing,main]=await Promise.all([CCUI.salesTiming('construction'),salesPage()]);
+  const html=timing+main;
   const selected=store.get('salesPage31','followups');
   const pipeline=selected==='followups'?'<div class="two31 sales-columns34 sales-pipeline37">'+
     '<div><details class="section31" data-sales-detail34="due"><summary>Active bids</summary><div role="status">Open to load active bids.</div></details>'+
