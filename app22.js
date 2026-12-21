@@ -24,7 +24,7 @@ const todayBefore22=V.command_today;
 V.command_today=async()=>await todayBefore22()+(CCProfiles.owner()?fold18('today-detail-reference22','Detailed action rows',await safe18('command_today'),false):'');
 for(const area of ['construction','service']){
  const bonusView=V['bonus_'+area];
- V['bonus_'+area]=async()=>await bonusView()+(CCProfiles.owner()?fold18('bonus-summary-reference22','Bonus summary and scoring',(await metricSections18()).bonus+await wrap18(/TEAM SCORE|HOW WE.RE SCORED/),false):'');
+ V['bonus_'+area]=async()=>await bonusView()+(CCProfiles.owner()?fold18('bonus-summary-reference22','Bonus summary and scoring',(await metricSections18()).bonus,false):'');
 }
 // These are explicit navigation entries; native R21 calculators retain their shell.
 const toolsBefore22=DYN.tools;

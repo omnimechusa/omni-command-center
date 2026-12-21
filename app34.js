@@ -60,7 +60,8 @@
   const renderToday=V.command_today;
   V.command_today=async function () {
     const identity=CCProfiles.epoch;
-    const [html,messages]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[]]);
+    const [html,messages,runner]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[],
+      CCProfiles.owner()?boardRead18('infrastructure/jobboard-login.json').catch(()=>null):null]);
     CCProfiles.stable(identity);
     const doc=new DOMParser().parseFromString(html,'text/html');
     const previous=doc.querySelector('.dashboard24');
@@ -84,6 +85,8 @@
       countRows(row.dataset.tab,[row]);
     }
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
+    if(runner?.state==='signed-out')panels.get('construction')?.unshift(
+      '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>');
     const inventory=[];
     for(const [tab,rows] of panels) {
       const name=names18[tab]||tab;
@@ -272,7 +275,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       deferred('Sold jobs and existing job records','jobs')+
       section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements')+
       section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
-    return leadDrawer18('service',totals39+layout(left,right));
+    return leadDrawer18('service',(await CCUI.salesTiming('service'))+totals39+layout(left,right));
   };
 })();
 
@@ -662,7 +665,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const baseSubs=subsOf;
   subsOf=function(area){
     const rows=baseSubs(area);
-    if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],...rows.filter(([key])=>key!=='commissions').map(([key,label])=>[key,key==='review'?'Bonus':label])];
+    if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],...rows.filter(([key])=>key!=='commissions'&&(key!=='managers'||(CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom))).map(([key,label])=>[key,key==='review'?'Bonus':label])];
     return rows;
   };
   names18.bonus='Bonus';

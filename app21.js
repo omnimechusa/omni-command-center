@@ -33,9 +33,9 @@ V.construction_actions=V.construction_todo;W.construction_actions=W.construction
 if(cur.sub?.construction==='actions')cur.sub.construction='todo';
 for(const tabs of Object.values(TABS))for(const entry of tabs)if(entry[1]==='Payment mix')entry[1]='Payment Mix';
 const profileSet21=CCProfiles.set;
-CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat(['review']))];if(p.role==='owner')tabs.bonus=['construction','service'];else delete tabs.bonus;p={...p,tabs};}return profileSet21(p,identity);};
+CCProfiles.set=function(p,identity){if(p){const tabs={...p.tabs};for(const area of ['construction','service'])if(tabs[area])tabs[area]=[...new Set(tabs[area].map(k=>k==='actions'?'todo':k).concat(['review']))];if(p.role==='owner')tabs.bonus=['construction','service','managers'];else delete tabs.bonus;p={...p,tabs};}return profileSet21(p,identity);};
 if(CCProfiles.profile?.role==='owner')CCProfiles.set(CCProfiles.profile,CCProfiles.email);
-TABS.bonus=[['construction','Construction'],['service','Service']];
+TABS.bonus=[['construction','Construction'],['service','Service'],['managers','Manager KPIs']];
 if(cur.sub?.bonus==='review')cur.sub.bonus='construction';
 V.bonus_construction=()=>nativeSlot18('jobboard','review-construction');
 V.bonus_service=()=>nativeSlot18('jobboard','review-service');
@@ -53,7 +53,7 @@ V.marketing_site=async()=>{
 V.construction_kpis=async()=>{
  const {B,jobs}=await cJobs();
  const groups=[['Construction, all jobs',jobs],['Commercial construction',jobs.filter(j=>/commercial/i.test(j.dept))],['Residential construction',jobs.filter(j=>/residential/i.test(j.dept))]];
- return '<p class="muted">Job Board data '+esc(B.updatedAt||'unknown')+' · next refresh '+esc(CCSchedule21.upcoming(B.updatedAt,B.nextRefresh)||'unknown')+'</p>'+groups.map(([title,list])=>'<section class="kpi-group21"><h2>'+esc(title)+'</h2>'+cTiles(cDept(list),'Summary')+(list.length?jobRows18(list):'<p>No jobs in this group in the current source.</p>')+'</section>').join('')+'<section><h2>Full job KPI board</h2>'+nativeSlot18('jobboard','construction')+'</section>';
+ return publishDate(B.updatedAt,B.staleParts)+groups.map(([title,list])=>'<section class="kpi-group21"><h2>'+esc(title)+'</h2>'+cTiles(cDept(list),'Summary')+(list.length?jobRows18(list):'<p>No jobs in this group in the current source.</p>')+'</section>').join('')+'<section><h2>Full job KPI board</h2>'+nativeSlot18('jobboard','construction')+'</section>';
 };
 // B1: render every wrap-up section; the old regex projection stranded sections.
 V.construction_week=async()=>{

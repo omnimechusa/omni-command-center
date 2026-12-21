@@ -367,7 +367,6 @@
  V.construction_week=async()=>weekMatrix21(await opsRead21('dispatch/week.json'),'Construction')+'<h2>This week</h2>'+await wrapTables24(/NEXT WEEK|WHO IS WHERE|COMING UP|SITE READINESS|HEADS UP/)+(owner()?'<p><a class="btn" href="https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc(ROOT+'/wrapup/wrapup.html')+'" target="_blank" rel="noopener">Full wrap-up</a></p>':'');
  V.construction_leadtime=async()=>await groupedLead18('construction')+await wrapTables24(/ORDERS|EQUIPMENT|LEAD TIMES/);
  V.permits_permits=async()=>await safe18('construction_permits')+await wrapTables24(/^PERMITS$/);
- const bonusConstruction24=V.bonus_construction;V.bonus_construction=async()=>await bonusConstruction24()+(owner()?await wrapTables24(/HOW WE.RE SCORED/):'');
  const todoViewBefore=V.command_todo;V.command_todo=async()=>{
   if(!owner())return todoViewBefore();
   const lists=(await L.lists()).value||[],list=await mainList();if(!list)return '<p>No To Do list returned.</p>';

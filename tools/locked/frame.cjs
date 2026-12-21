@@ -7,7 +7,7 @@ const expected={
   "command": "today todo email incidents work personal admin",
   "construction": "week todo materials field visits checkins timecards closeout warranty kpis metrics review",
   "service": "dispatch todo materials reports maintenance checkins timecards callbacks metrics review",
-  "bonus": "commissions construction service",
+  "bonus": "commissions construction service managers",
   "sales": "construction service",
   "finance": "score cash ar collections pl plan paymix log",
   "marketing": "site content systems ideas reviews leads",
