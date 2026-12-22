@@ -346,3 +346,6 @@ body.cc-design[data-frame39="tools"] #view :is(.r24-list,.r24-list>div){min-widt
 .manager-kpis .manager-person svg{color:var(--good39);width:100%;max-height:58px}
 .manager-kpis small{color:var(--muted39)}
 }
+
+:root{--yellow43:#F2FF1A}
+body.cc-design #view .ap-aged{color:var(--yellow43)!important}

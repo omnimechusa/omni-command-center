@@ -18,3 +18,17 @@ Only listed behavior changes. PC paths below start at C:/OmniAgent. Evidence inc
 |9|shifts/project_docs26.py registry and copy filters, existing gate/project-docs tree and manifest|Only approved safe docs and missing list. No UI change.|
 |10|Construction To Do renderer in app35.js. Metrics read only|Schedule becomes a full-width line below the same number tiles. No Metrics edit.|
 |11|Private proof43 scripts, logs, captures, v156 reference extraction and both reports|Evidence only. Compare every route at both widths before each merge, then inspect the deployed site.|
+
+## 5a and 5g separate delivery
+- qbolive/qbolive.py run and shifts/shifts.py run invoke finance-data/cash43.py during real pulls and dayplans. Existing triggers are unchanged. Read Alvina's workbook directly into private cash-2026.json with save/read times and last good fallback.
+- cc-ui/finance.js finance_cash reads the live file at refresh and the private PC snapshot as fallback. app4.js finance_cf takes the same current information. Display saved and read times, a one-business-day freshness warning, and retained balance with failure reason. cc-ui/design39.css supplies the single neon token for the new warning. tools/locked/finish.cjs verifies these contracts.
+
+5g requires the explicit #F2FF1A token before 4. tools/test-ui38.cjs permits it solely as that token, keeps all other palette restrictions, and verifies a single definition.
+
+## December 21 add-ons and file-level ownership
+- 3b. finance-data/commissions43.py and cc-ui/finance.js privateCommissions and bonus_commissions use only COMMISSION payslips, unify Tom's two names and keep Tim distinct. Update an open half period from fresh payroll only.
+- 7f. The reader needs a durable version receipt. Claude outputs/gate/procedures/pricer.txt describes how to acknowledge actually read versions in gate/pricer-read.json. gate/gate.py merges those with gate/pricer-state.json and publishes all pending names, dates, vendors and paths. Existing gate.log receives the normal run result.
+- 12. pricer-data/pricer_data.py map_spec, build_sku_map, top_up_sku_map, pipe_pull and Claude outputs/pricer-data/pipe/sku-map.json, boards/pipe/config.json. Adjust only the three valve rates, middle connector and first insulation mapping. Keep the latter price pending both variants. Adjacent two concerns are report-only.
+- 13 and 7f. Claude outputs/boards/duct/config.json docs.prices._at returns to December 9. The Duct tool mutate routine and gate/procedures/pricer.txt preserve the date on unchanged rates.
+- 5b?f. qbolive/qbolive.py snapshot passes the existing read-only API session to finance-data/cash43.py. Only private cash-2026.json gets the daily bridge and AP evidence.
+- 6?9. Backup and run evidence stays in private proof43. Only the already named operational scripts may change, plus corresponding private receipts. No signed qualification or authority files are replaced without source verification.

@@ -141,3 +141,5 @@ async function verifyDrive(){
   seat.stable=()=>{throw Error('seat changed')};await assert.rejects(ctx.privateCommissions(2026),/seat changed/);
 }
 verifyDrive().then(()=>console.log('Round 41 ownership, overlap, roster and private-drive checks passed.'));
+
+for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', 'Alvina updated:', 'return count>1','Last good report retained'])assert(source.includes(text),text);
