@@ -28,3 +28,13 @@ Forgetting a past instruction is the #1 failure on this board. It has caused rev
 ## 5. Never
 - Never send email, sign in, type passwords, delete outside this repo, or touch the QuickBooks bank-feed window.
 - Never mark something PASS on layout alone when the row is about data.
+
+## 6. SCOPE LOCK (applies to every line below)
+- Change ONLY what a numbered item names. Nothing else on the board may look, move, sort, read or count differently.
+- Before coding, write SCOPE-43.md: item number > files and functions you will touch > exactly what will change on screen. A file not on that list may not change. If an item truly needs another file, add it with the reason first.
+- No redesign, renaming, moved tabs, new patch files, dependency changes, refactors or "while I was in there" fixes. Structure is LOCKED.
+- Found something else wrong? Don't fix it. List it under NOT ASKED FOR in the report.
+- Before merge: compare v156 and the new build, every route at 1440 and 390. Any difference not tied to an item number gets reverted. Show that table in the report.
+- Locked tests: never loosen one to pass. Change a test only where an item below replaces its rule, and mark the old RULES.md line superseded by 2026-12-21 R43.
+- Add this whole SCOPE LOCK to AGENTS.md as section 6 so it covers every future round.
+- Read only in QuickBooks and BuildOps. No emails sent, no sign-ins, no deletes. The repo is public: never put pay, commission or cash amounts in it, in RULES.md, SCOPE-43.md, test files or a shared folder, including the amounts in this prompt.

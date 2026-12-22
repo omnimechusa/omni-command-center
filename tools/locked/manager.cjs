@@ -66,7 +66,7 @@ for part in ['browser_sources','merge_field_reports','incompleteHarvest','publis
     const people=[90,80,70,69,null].map((score,i)=>({name:'Fixture '+i,key:'k'+i,role:'Role',pending:['Waiting'],markers:score===null?[]:[{title:'Checked',n:score,d:100,score,rows:[{label:'Evidence',ok:true,detail:'Example'}]}]}));
     const data={people,history:[{end:'2026-01-01',scores:{k0:55}}],rules:[],timing:{service:[{days:2,owner:'Example',period:0}],construction:[]},cutoffs:[{job:'001',name:'Example'}]};
     const oldFetch=window.fetch,oldG=g;let calls=0;
-    g=async()=>{calls++;return {'@microsoft.graph.downloadUrl':'https://fixture-my.sharepoint.com/demo'}};
+    g=async(path)=>{calls++;if(path!=='/me/drive/root:/Omni%20Board%20Private/manager-kpis.json?$select=id,content.downloadUrl')return {};return {'@microsoft.graph.downloadUrl':'https://fixture-my.sharepoint.com/demo'}};
     window.fetch=async()=>new Response(JSON.stringify(data));
     const node=document.createElement('div');node.innerHTML=await V.bonus_managers();
     document.querySelector('#view').replaceChildren(node);

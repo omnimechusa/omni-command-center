@@ -133,7 +133,7 @@ async function verifyDrive(){
   let reads=0;
   const seat={email:'team',owner:()=>true,stable:()=>{}};
   const ctx={CCProfiles:seat,CCOwner22:{tom:'owner',boardIdentity:()=>'owner'},URL,
-    g:async(path,opt)=>{reads++;assert(path.startsWith('/me/drive/root:/Omni%20Board%20Private/payroll-2026.json?'));assert.equal(opt.cache,'no-store');return {'@microsoft.graph.downloadUrl':'https://sample-my.sharepoint.com/mock'};},
+    g:async(path,opt)=>{reads++;assert(path.startsWith('/me/drive/root:/Omni%20Board%20Private/payroll-2026.json?'));assert.equal(opt.cache,'no-store');if(!path.endsWith('?$select=id,content.downloadUrl'))return {};return {'@microsoft.graph.downloadUrl':'https://sample-my.sharepoint.com/mock'};},
     fetch:async(url,opt)=>{assert.equal(opt.credentials,'omit');assert.equal(opt.cache,'no-store');return {ok:true,json:async()=>({meta:{pulled:'example',expected:2},payslips:[{type:'OTHER'},{type:'COMMISSION',id:'mock',employee:'example',gross:1,pay_date:'2026-01-01'}]})}}};
   vm.runInNewContext(source.slice(source.indexOf('async function privateCommissions'),source.indexOf('V.bonus_commissions =')),ctx);
   assert.equal(await ctx.privateCommissions(2026),null);assert.equal(reads,0);

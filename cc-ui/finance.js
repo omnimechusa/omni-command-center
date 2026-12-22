@@ -47,15 +47,18 @@
   const grade=n=>n>=90?'neon':n>=80?'green':n>=70?'amber':'red';
   const pct=n=>Math.round(n*10)/10+'%';
   const mean=nums=>nums.reduce((a,b)=>a+b,0)/nums.length;
+  X.retryPrivateDrive=()=>render();
+  const driveIssue=e=>privateOwner()?'<p role="alert">'+esc(e.message||String(e))+' <button class="btn" data-x="retryPrivateDrive">Retry</button></p>':'';
   async function managers(){
     if(!privateOwner())return null;
     const epoch=CCProfiles.epoch;
-    const item=await g('/me/drive/root:/Omni%20Board%20Private/manager-kpis.json?$select=id,@microsoft.graph.downloadUrl',{cache:'no-store'});
+    const item=await g('/me/drive/root:/Omni%20Board%20Private/manager-kpis.json?$select=id,content.downloadUrl',{cache:'no-store'});
     CCProfiles.stable(epoch);
+    if(!item?.['@microsoft.graph.downloadUrl'])throw Error('Graph did not return a download link for Manager KPIs.');
     const url=new URL(item['@microsoft.graph.downloadUrl']);
     if(url.protocol!=='https:'||!url.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected drive');
     const response=await fetch(url.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw Error('Private drive unavailable');
+    if(!response.ok)throw Error('OneDrive download failed (HTTP '+response.status+')');
     const data=await response.json();
     CCProfiles.stable(epoch);
     return privateOwner()&&Array.isArray(data?.people)?data:null;
@@ -97,7 +100,7 @@
   }
   CCUI.salesTiming=async key=>{
     if(!privateOwner())return '';
-    const data=await managers().catch(()=>null);
+    let data;try{data=await managers();}catch(e){return driveIssue(e);}
     return timingTile(key==='construction'?'Time to propose':'Time to quote',data?.timing?.[key],false);
   };
   X.managerCutoff=async d=>{
@@ -112,7 +115,7 @@
   };
   V.bonus_managers=async()=>{
     if(!privateOwner())return '';
-    const data=await managers().catch(()=>null);
+    let data;try{data=await managers();}catch(e){return driveIssue(e);}
     if(!data)return '<p>Waiting for private Manager KPIs.</p>';
     return '<section class="manager-kpis"><h2>Team score</h2><p>'+esc(day(data.start)+' to '+day(data.end))+' · Wednesday 10:30 AM Pacific · Data as of '+esc(day(data.updated))+'</p>'+
       '<div class="manager-grid">'+data.people.map(p=>personCard(p,data)).join('')+'</div>'+
@@ -126,12 +129,13 @@
     if(!CCProfiles.owner()||CCProfiles.email!==CCOwner22.tom||CCOwner22.boardIdentity()!==CCOwner22.tom)return null;
     const epoch=CCProfiles.epoch;
     // The browser must not forward a Graph bearer to a redirected content URL.
-    const item=await g('/me/drive/root:/Omni%20Board%20Private/payroll-'+year+'.json?$select=id,@microsoft.graph.downloadUrl',{cache:'no-store'});
+    const item=await g('/me/drive/root:/Omni%20Board%20Private/payroll-'+year+'.json?$select=id,content.downloadUrl',{cache:'no-store'});
     CCProfiles.stable(epoch);
+    if(!item?.['@microsoft.graph.downloadUrl'])throw Error('Graph did not return a download link for payroll.');
     const download=new URL(item['@microsoft.graph.downloadUrl']);
     if(download.protocol!=='https:'||!download.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected private drive');
     const response=await fetch(download.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw Error('Private drive unavailable');
+    if(!response.ok)throw Error('OneDrive download failed (HTTP '+response.status+')');
     const data=await response.json();
     CCProfiles.stable(epoch);
     if(!Array.isArray(data?.payslips)||!data.meta?.pulled||data.meta.expected!=null&&Number(data.meta.expected)!==data.payslips.length)throw Error('Incomplete payroll');
@@ -171,7 +175,7 @@
         .map(row => row.paid)) : null;
     const ledger = data.jobPaidSnapshots || [];
     const purchases = (data.commissionPurchases39 || []).filter(r => Number.isFinite(r.paid));
-    const source=await privateCommissions(current.slice(0,4)).catch(()=>null);
+    let source,issue;try{source=await privateCommissions(current.slice(0,4));}catch(e){issue=driveIssue(e);}
     const payroll=source?.slips||[];
     const asOf = new Date(day(data.asOf) + 'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric'});
     const amount = n => Number.isFinite(n) ? usd(n) : '\u2014';
@@ -216,7 +220,7 @@
     }).join('');
 
     const freshness='<p class="'+(Date.parse(day(data.asOf))<Date.now()-7*864e5?'aged41':'')+'">Job balances as of '+esc(day(data.asOf))+'</p>';
-    const paidNote=source?'<p>'+payroll.length+' commission payslips through '+esc(source.asOf)+'. Purchases excluded from payroll totals.</p>':'<p>Private payroll unavailable for this session.</p>';
+    const paidNote=source?'<p>'+payroll.length+' commission payslips through '+esc(source.asOf)+'. Purchases excluded from payroll totals.</p>':issue||'';
     const pending=purchases.length?fold('Unmatched purchases ('+purchases.length+')',DataTable(['Payee','Purchase date','Amount'],purchases.map(x=>[textCell(x.payee),textCell(x.paidDate),amount(x.paid)]))):'';
     return tiles + publishDate(data.asOf) + freshness + paidNote + pending + '<p>\u2014 means the amount is still pending. Payments without a job match are listed separately.</p>' + more + '<h2>Commissions</h2>' + history + (projections.length
       ? '<h2>Projections</h2>' + Grid(projections.map(row => ItemCard({

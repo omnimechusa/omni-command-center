@@ -528,7 +528,12 @@
     "R42-E4": "85593b858bc0819b54432a3150fde8c517a9cc799beb4e63ea14f5433444c0d6",
     "R42-E5": "5418e9001d7badba6aa715f4d3de91bdc82b69fed71cf927e77b25afcbb5cfdd",
     "R42-E6": "f8e3a917e8e8c1718bd8dc6e874a3ee73dd3abb3afced18b3186cf4fbb287836",
-    "R42-F": "72232ff587fd9b2abe6118df4a7258fe4a325336a070c2cdf4322ef01879cfb9"
+    "R42-F": "72232ff587fd9b2abe6118df4a7258fe4a325336a070c2cdf4322ef01879cfb9",
+    "R43-Scope": "536d64cf128d1da0599c79af7149fc24afdf0ab92c4cbcac1d7b49a012d5fb37",
+    "R43-1a": "22207f72c8d60d8d02bf6bad653f5787e4f142c04246fc9f7b92d18a6331af5e",
+    "R43-1b": "c53cb1e6efb462230ebc9eb29cec5a8aaa12681ee696074b4211cdf56e6cdc2f",
+    "R43-1c": "b61a334fe6673bcc6f973775e5cd65e0d736b3eb3150f060c1e4e4aa209faf31",
+    "R43-1d": "8a678968d29c91dc02d1dbec64f1aee556e1c111fe9aee99a4c0c7b6e9957296"
   },
   "sources": {
     "app.js": {
@@ -1962,7 +1967,7 @@
       ]
     },
     "cc-ui/finance.js": {
-      "sha": "bade6326854d38f8d9a99aa06e874fef4faa4261378ccd19d729031b239edc3c",
+      "sha": "f5fab470c1306052a5c469469ad2785fe5781154bc9c6c3d58f10813a647967a",
       "ids": [
         "R27-B3",
         "R27-D2",
@@ -2003,7 +2008,10 @@
         "R42-E3",
         "R42-E4",
         "R42-E5",
-        "R42-E6"
+        "R42-E6",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "cc-ui/ops.js": {
@@ -2116,7 +2124,7 @@
       ]
     },
     "AGENTS.md": {
-      "sha": "2a5cf44cc9c91a9c301742c86c37a051f92da77bbe4cbee325431b57f9be2370",
+      "sha": "25f3511afa0fe5f9516b2426187e786fb02fb5950b5d377b8ba5e53bc3f3df53",
       "ids": [
         "R27-B8",
         "R27-C26",
@@ -2152,7 +2160,10 @@
         "MEM-2-3",
         "MEM-4-1",
         "MEM-4-2",
-        "MEM-4-3"
+        "MEM-4-3",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "cc-ui/core.css": {
@@ -2730,10 +2741,13 @@
       ]
     },
     "app17.js": {
-      "sha": "cf2a7a8fab0f5c36850ef688eaa37f72bcf9107ed72ed3ce9c1c4ee4dc64491c",
+      "sha": "e6d45044f685a888c9de914f9da550a9be5218282247df8a328922bffa3729e8",
       "ids": [
         "R41-K12",
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "app3.js": {
@@ -2769,25 +2783,34 @@
       ]
     },
     "lib/update25.js": {
-      "sha": "44b39b60b79c78427d6937cba9d2b9d583a6330f98c1d388c6bcfab88ec04d24",
+      "sha": "f29e28dd7ab9debb767e45bc71f7053b7567974424bad56008e52a0455401245",
       "ids": [
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "sw.js": {
-      "sha": "e6cb357f504affa15cea75caf95ba65d8ea6fae6e5858174c8b15b132d559ab9",
+      "sha": "a4c94eee86b133b6891894aa7323e6ce47435b900c519f9ee4b506ee9345d126",
       "ids": [
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "index.html": {
-      "sha": "7342d2b3044abae7eb79725557edac7d2f16a4bc1cc04fbb9c177ddaa5704cc9",
+      "sha": "65f6a60eecbc6d09943b21ee216595f6c6ebae188b017452c02589eca076548b",
       "ids": [
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "tools/locked/manager.cjs": {
-      "sha": "626c35e97a6caa72a7dfcbaa0c5580bec9e43739a129370adbaaffbf35315bff",
+      "sha": "9b3494bf53bcdde43faa5c78d10161a0a7fc5c794d7ddd906f7d92226cbd8866",
       "ids": [
         "R42-A1",
         "R42-A2",
@@ -2818,7 +2841,10 @@
         "R42-E4",
         "R42-E5",
         "R42-E6",
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     },
     "app21.js": {
@@ -2835,9 +2861,12 @@
       ]
     },
     "cc/lib/ccv.js": {
-      "sha": "ce96d90d516b52220d3144b32c0aa24cc084838ef227b7b96a47832d0bbebfdb",
+      "sha": "c5e4a91f57d0a59c80a14e0eb0f407a79a9e51708f4f32417ca01308d0b7695f",
       "ids": [
-        "R42-F"
+        "R42-F",
+        "R43-1a",
+        "R43-1b",
+        "R43-1c"
       ]
     }
   },
