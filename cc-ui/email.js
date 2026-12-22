@@ -301,17 +301,16 @@
         if (!child.matches('article.card:not(.cc-email-card)')) continue;
         const title = child.querySelector('h3,.t,h4,strong')?.textContent.trim();
         if (!title) continue;
-        const subject = input('data-cc-service-subject', (agreement ? 'Maintenance agreement' : 'Service quote') + ' for ' + title);
+        const subject = input('data-cc-service-subject','');
         const to = input('data-cc-service-to');
         const body = document.createElement('textarea');
         body.setAttribute('data-cc-service-body', '');
-        body.textContent = 'Hi,\n\nCan you let me know if you had a chance to review the ' +
-          (agreement ? 'maintenance agreement' : 'service quote') + ' for ' + title + '?';
+        body.textContent = '';
         for (const control of [subject, to, body]) control.readOnly = !CCSales31.canEdit();
         const fields = field('To', to) + field('Subject', subject) + field('Message', body);
         child.querySelector('h3')?.remove();
         replace(child, {title, context:child.innerHTML, fields,
-          actions:CCSales31.canEdit() ? '<button class="btn pri" data-x="serviceDraft38">Save draft</button>' : '',
+          actions:CCSales31.canEdit() ? '<button class="btn" data-x="threadDraft44" data-id="'+escape(child.dataset.id||title)+'">Have Claude draft it</button><button class="btn pri" data-x="serviceDraft38">Save draft</button>' : '',
           signature:CCProfiles.owner() ? 'tom' : 'mailbox', delivery:'Save draft includes this signature.'});
       }
     }
@@ -360,24 +359,15 @@
     bidFrames(root);
   }
 
-  function followupText(row) {
-    const job = String(row.job || '').trim().replace(/^\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?:\s*[-–:]\s*|\s+|$)/, '').trim();
-    const project = job || String(row.quote_no || '').trim();
-    const name = row.contact?.first || row.contact?.name;
-    const saved = row.draft?.body;
-    const tailored = saved && !/(?:any update|checking in|following up)\s+(?:on\s+)?(?:this one|our proposal|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i.test(saved);
-    if (tailored && !/^(?:Hi[^\n]*\n\s*)?(?:Any updates?\??|Checking in)[\s.!?]*$/i.test(saved.trim())) return withGreeting(saved, name);
-    const what = project ? 'the proposal for ' + project : 'our proposal';
-    const ask = row.kind === 'agreement'
-      ? 'Can you let me know if you had a chance to review the maintenance agreement' + (project ? ' for ' + project : '') + '?'
-      : row.step === '7' || row.step === '14'
-        ? 'Where do we stand on ' + what + '? Let me know if you need anything else from us!'
-        : 'Can you let me know if you had a chance to look at ' + what + '?';
-    return greeting(name) + '\n\n' + ask;
-  }
-  const previousSalesBody = CCSalesPolicy31.body;
-  CCSalesPolicy31.body = row => row.status === 'lost_note'
-    ? withGreeting(previousSalesBody(row), row.contact?.first || row.contact?.name) : followupText(row);
+  X.threadDraft44=async(d,button)=>{
+    if(!CCSales31.canEdit())throw Error('Sales is read only.');
+    if(!d.id)throw Error('A bid or quote reference is required.');
+    button.disabled=true;
+    try{
+      await qAdd('email','followup-'+d.id,'Draft a sales follow-up','Find the exact sent thread for this bid, agreement or quote reference: '+d.id+'. Read it first. Save only a new thread-specific follow-up with conversationId on this board. Never use a folder name. No thread means leave empty. No Outlook write or send.');
+      button.textContent='Draft requested';
+    }catch(error){button.disabled=false;throw error}
+  };
   const previousReviewCard = revCard;
   revCard = (review, link) => previousReviewCard({
     ...review, body:withGreeting(review.body, review.contactName)

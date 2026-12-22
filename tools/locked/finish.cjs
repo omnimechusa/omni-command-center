@@ -185,3 +185,13 @@ for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', '
   for(const term of ['2027-01-15','sources(False,True)','amountPreTaxQuoted','abs(targetSum)*.02','2026-08-15','frozenOver','maintenanceTemplateId','missingReport','Old invoice, commission already paid','warranty','sum(sums.values())+held==total'])assert(py.includes(term),term);
  }
 }
+
+{
+ const cc=read('cc-ui/finance.js'),mail=read('cc-ui/email.js');
+ assert(cc.includes('people.map(headerName)')&&cc.includes('sum(Object.values(owed))!==sum(rows.filter'));
+ assert(!mail.includes('chance to review the')&&!mail.includes('Where do we stand on')&&mail.includes('threadDraft44'));
+ const follow=require('../../lib/sales31.js');
+ assert.equal(follow.body({job:'Folder only'}),'');
+ assert.equal(follow.body({draft:{body:'Text without a source'}}),'');
+ assert.equal(follow.body({conversationId:'x',draft:{conversationId:'y',body:'Wrong thread'}}),'');
+}

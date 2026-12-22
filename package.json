@@ -1,7 +1,7 @@
 {
   "name": "omni-command-center",
   "private": true,
-  "version": "0.0.160",
+  "version": "0.0.161",
   "scripts": {
     "test:locked": "node tools/locked/contracts.cjs && node tools/locked/finish.cjs && node tools/locked/forms.cjs && node tools/locked/frame.cjs && node tools/locked/manager.cjs && node tools/test-ui38.cjs",
     "dev": "python -m http.server 8765 --bind 127.0.0.1",

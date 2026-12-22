@@ -170,10 +170,12 @@
         for(const name of people){
           const earn=r.sums[name]||0,credit=sum(checks.filter(s=>alias(s.payee)===name).map(s=>Math.round(s.paid*100)));
           const dest=r.reported?owed:pending;
-          dest[name]=(dest[name]||0)+Math.max(0,earn-credit);
+          dest[name]=(dest[name]||0)+(earn-credit);
         }
         return {...r,paid,state,dates:[...new Set(checks.map(s=>short(s.paidDate)))].join(', ')};
       });
+      if(sum(Object.values(owed))!==sum(rows.filter(r=>r.reported).map(r=>r.total-r.paid-r.held)))throw Error('Person balances differ from reported unpaid totals.');
+      const headerName=n=>people.filter(x=>x.split(' ')[0]===n.split(' ')[0]).length===1?n.split(' ')[0]:n;
       const bubble=t=>CCUI.bubbles([{text:t,tone:'bad'}]);
       const jobTable=jobs=>{
         const headers=['Job','Name','Type','Amount sold','Received before tax','Base after cap',...['Seller','Finder','Manager'].flatMap(t=>[t,t+' rate',t+' earned']),'Total'];
@@ -185,12 +187,12 @@
         body.push(['Total','','','',fmt(sum(jobs.map(j=>j.received))),fmt(sum(jobs.map(j=>j.base))),...[0,1,2].flatMap(i=>['','',fmt(sum(jobs.map(j=>j.roles[i].earned)))]),fmt(sum(jobs.map(j=>j.total)))]);
         return '<div class="job44">'+DataTable(headers,body)+'</div>';
       };
-      const cards=people.map(n=>ItemCard({title:n,body:'<strong class="due44">'+fmt(owed[n]+pending[n])+'</strong><small>Owed '+fmt(owed[n])+' · Pending '+fmt(pending[n])+'</small>'})).join('');
-      const table=DataTable(['Period','Status',...people,'Total','Paid','Owed','Pay dates'],rows.map((r,i)=>{
+      const cards=people.map(n=>ItemCard({title:n,body:'<strong class="due44"'+(owed[n]+pending[n]<0?' data-negative44="true"':'')+'>'+fmt(owed[n]+pending[n])+'</strong><small>Owed '+fmt(owed[n])+' · Pending '+fmt(pending[n])+'</small>'})).join('');
+      const table=DataTable(['Period','Status',...people.map(headerName),'Total','Paid','Owed','Pay dates'],rows.map((r,i)=>{
         const problems=r.jobs.filter(j=>!r.reported&&j.total>0&&j.flags.length);
         const details='<details><summary>'+esc(label(r))+'</summary>'+jobTable(r.jobs)+'<p>Planned split</p>'+Object.entries(r.payouts).map(([name,list])=>'<div>'+esc(name)+' · '+list.map(fmt).join(' / ')+'</div>').join('')+'</details>';
         const fix=problems.length?'<details><summary>'+bubble('Fix in BuildOps · '+problems.length)+'</summary>'+problems.map(j=>'<p>'+esc(j.job+' '+j.name+' · '+j.flags.join(', '))+' · '+fmt(j.held)+' held</p>').join('')+'</details>':'';
-        return [details,(r.reported?'Joyce · '+r.state:'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.reported?Math.max(0,r.total-r.paid):0),esc(r.dates||'-')];
+        return [details,(r.reported?'Joyce · '+r.state:'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.reported?r.total-r.paid:0),esc(r.dates||'-')];
       }));
       const root=parse(table);
       for(const row of [...root.querySelectorAll(':scope > .scroll38 > table > tbody > tr')]){
