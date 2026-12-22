@@ -500,7 +500,7 @@ let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
 const routeDOM33=new Map();let routeGeneration33=0,paintedGeneration33=-1,paintedEpoch33=-1,paintedPerson33='';
 window.CCRouteCache33={invalidate(){routeGeneration33++;routeDOM33.clear();},get size(){return routeDOM33.size;}};
 function rememberDOM33(){
- if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
+ if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe,[data-week-family]')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
  const fragment=document.createDocumentFragment();fragment.append(...view.childNodes);routeDOM33.set(lastKey,{fragment,html:lastPaintedHtml,epoch:paintedEpoch33,person:paintedPerson33,generation:paintedGeneration33});
  while(routeDOM33.size>6||[...routeDOM33.values()].reduce((n,r)=>n+r.html.length,0)>8000000){routeDOM33.delete(routeDOM33.keys().next().value);}
 }

@@ -57,3 +57,5 @@ Only listed behavior changes. PC paths below start at C:/OmniAgent. Evidence inc
 B add-on 1. Normal Christmas row and card splits. F5. app24.js inbox grouping, lib/command24.js and lib/mailstats26.js waiting counts. D. Shared input delegation covers every newTask row.
 
 G. cc-ui/design39.js and design39.css desktop frame, columns44 and separator controls, lib/storage23.js preference retention. F5 actual PC and tools/pc26/email_classifier26.py classify. A7 PC finance-data/cash43.py vendor query inside existing read.
+
+C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh retains navigation.

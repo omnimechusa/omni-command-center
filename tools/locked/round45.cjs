@@ -53,6 +53,7 @@ for(const word of ['privateOwner()','payoutRows','source.ids','payCards','Balanc
 assert(!finance.includes('Earlier Joyce reports'));
 for(const token of ['calendar_extras','payroll-hour-types','payrollHourTypeId','deletedDateTime','dispatch_end=end+timedelta(days=28)','while cursor<end'])assert(read('tools/pc27/buildops_ui.py').includes(token));
 for(const token of ['Previous week','Next week','offset===-2','offset===4','calendarFailed','savedDispatch'])assert(read('cc-ui/ops.js').includes(token));
+assert(app.slice(app.indexOf('function rememberDOM33'),app.indexOf('function scheduleRouteRefresh12')).includes('[data-week-family]'));
 assert(read('app24.js').includes('answered.has(g.top.conversationId)'));
 assert(read('cc-ui/email.js').includes('Your sent message'));
 for(const token of ['separator','setPointerCapture','ArrowLeft','ArrowRight','panelWidth.','ondblclick','desktop.matches'])assert(read('cc-ui/design39.js').includes(token));
