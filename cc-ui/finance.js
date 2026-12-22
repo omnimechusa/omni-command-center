@@ -388,22 +388,76 @@
   };
 
   const previousCash = V.finance_cash;
-  V.finance_cash = async () => {
-    const [html, report] = await Promise.all([previousCash(), arSource().catch(() => null)]);
-    const root = parse(html);
-    const cash = report?.cash;
-    const date = day(cash?.reportDate);
-    if (date && cashAge1204(date)) {
-      for (const node of root.querySelectorAll('.card.flag')) {
-        if (/AP report is older than/i.test(node.textContent)) node.remove();
+  const pacific43=value=>value?new Date(value).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'short',timeStyle:'short'}):'unknown';
+  const oldAP=ymd=>{
+    const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'});
+    let count=0;
+    for(let t=Date.parse(ymd)+864e5;t<=Date.parse(today)&&count<2;t+=864e5)if(![0,6].includes(new Date(t).getUTCDay()))count++;
+    return count>1;
+  };
+  async function ownerData(file){
+    if(!privateOwner())return null;
+    const epoch=CCProfiles.epoch;
+    const meta=await g('/me/drive/root:/Omni%20Board%20Private/'+file+'?$select=id,content.downloadUrl',{cache:'no-store'});
+    CCProfiles.stable(epoch);
+    if(!meta?.['@microsoft.graph.downloadUrl'])throw Error('No OneDrive download link');
+    const url=new URL(meta['@microsoft.graph.downloadUrl']);
+    if(url.protocol!=='https:'||!url.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected private drive');
+    const res=await fetch(url.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!res.ok)throw Error('OneDrive returned HTTP '+res.status);
+    const result=await res.json();CCProfiles.stable(epoch);return result;
+  }
+  let lastAP;
+  async function currentAP(){
+    const epoch=CCProfiles.epoch;
+    try{
+      const path=spItem('Accounting/AP/INVOICES/AP APPROVAL REPORT.xlsx');
+      const info=await g(path+'?$select=lastModifiedDateTime,eTag',{cache:'no-store'});
+      const response=await g(path+'/content',{cache:'no-store',raw:true});
+      const bytes=await response.arrayBuffer();await loadXlsx();
+      const sheet=XLSX.read(bytes,{type:'array',sheetRows:83}).Sheets['Vendor Balance Detail'];
+      const num=k=>{const n=sheet[k]?.v;if(!Number.isFinite(n))throw Error('Missing AP cell '+k);return Math.round(n*100)};
+      const iso=k=>{const cell=sheet[k];return typeof cell?.v==='number'?new Date(Math.round(cell.v-25569)*864e5).toISOString().slice(0,10):apDate(cell?.w)};
+      const reportDate=iso('G1'),through=iso('N4');
+      if(!reportDate||!through||!/^wafd total$/i.test(String(sheet.N7?.v).trim()))throw Error('Missing dated WaFd summary');
+      const entries=[];let sum=0;
+      for(let i=9;i<=83;i++){
+        const date=iso('O'+i);
+        if(!date||date>through||!sheet['P'+i]?.v)continue;
+        const n=num('P'+i);sum+=n;
+        entries.push({date,vendor:String(sheet['N'+i]?.v||''),amount:n/100,cells:'N'+i+':P'+i});
       }
+      const pay=entries.filter(e=>e.date>=reportDate&&/direct deposit\s*\(pr\)|pr\s*941/i.test(e.vendor));
+      const payrollDate=pay.map(x=>x.date).sort()[0];
+      const remaining=num('I5')/100,approvedAP=num('H5')/100;
+      const cash={wafd:num('P7')/100,through,reportDate,cashAfterCharges:num('G5')/100,remaining,approvedAP,
+        checkDifference:(num('P7')+(sheet.P6?.v?num('P6'):0)-sum-num('G5'))/100,remainingDifference:(num('G5')-num('H5')-num('I5'))/100,
+        payrollDate,payroll:pay.filter(e=>e.date===payrollDate).reduce((a,e)=>a+Math.round(e.amount*100),0)/100,
+        payrollBalance:payrollDate?(num('P7')-entries.reduce((a,e)=>a+(e.date<=payrollDate?Math.round(e.amount*100):0),0))/100:null,
+        days:[{date:through,balance:remaining,entries,approvedAP}],savedAt:info.lastModifiedDateTime,readAt:new Date().toISOString()};
+      CCProfiles.stable(epoch);lastAP={epoch,cash};return {cash};
+    }catch(error){
+      CCProfiles.stable(epoch);
+      const previous=lastAP?.epoch===epoch?lastAP.cash:null;
+      const file=await ownerData('cash-2026.json').catch(()=>null);
+      CCProfiles.stable(epoch);
+      return {cash:previous&&(!file?.cash||previous.readAt>=file.cash.readAt)?previous:file?.cash,reason:error.message};
     }
-    const tiles = financeFrames(root);
-    const stale = date && cashAge1204(date) ? CCUI.ItemCard({tone:'amber',title:
-      'Alvina’s AP approval report was last updated ' + date + '. Cashflow will update after the report is rerun.',
-      body:source1204(AP_LINK1204, 'Open AP approval report')
-    }) : '';
-    return (tiles ? Stats(tiles) : '') + stale + root.innerHTML;
+  }
+  V.finance_cash = async () => {
+    if(!privateOwner())return previousCash();
+    const epoch=CCProfiles.epoch;
+    const result=await currentAP();
+    const cash=result.cash||(await arSource().catch(()=>null))?.cash;
+    CCProfiles.stable(epoch);
+    CCUI.cashSource={epoch,cash};
+    const root=parse(await previousCash());
+    CCProfiles.stable(epoch);
+    const tiles=financeFrames(root);
+    const date=day(cash?.reportDate);
+    const stamp='<p class="'+(oldAP(date)?'ap-aged':'ap-fresh')+'">Alvina updated: '+esc(pacific43(cash?.savedAt))+' PT &middot; Board read it: '+esc(pacific43(cash?.readAt))+' PT &middot; '+esc(date)+'</p>';
+    const issue=result.reason?'<p role="alert">'+esc((cash?'Last good report retained. ':'')+result.reason)+'</p>':'';
+    return stamp+issue+(tiles?Stats(tiles):'')+root.innerHTML;
   };
 
   for (const route of ['finance_plan', 'finance_log']) {

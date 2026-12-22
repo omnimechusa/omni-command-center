@@ -289,7 +289,8 @@ function cashAge1204(day){
   return business>2;
 }
 V.finance_cf=async()=>{
-  const ar=await arSource().catch(()=>null), cash=ar?.cash;
+  const cached=CCUI.cashSource;
+  const cash=cached?.epoch===CCProfiles.epoch&&cached.cash?cached.cash:(await arSource().catch(()=>null))?.cash;
   if(!cash)return '<div class="empty">The AP Approval Report cash snapshot is unavailable.</div>';
   const status=cashPayroll1204(cash), stale=cashAge1204(cash.reportDate);
   return '<h2>Cashflow</h2>'+report1204(cash.reportDate,'AP Approval Report')+

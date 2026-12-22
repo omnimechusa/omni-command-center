@@ -737,7 +737,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-13-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L13 | Brand: dark Kelly #1F7A3F (primary buttons), neon #39FF6A (selected states, small highlights only).
 - R39-14-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Tab accents (icons, section headers, left-menu group headers, top-tile values, chart series): Command #39FF6A, Ideas #A3E635, Construction #FF8A3D, Service #4DA3FF, Sales #2EC4B6, Finance #FFC83D, Marketing #9B8CFF, Permits #34D399, HR #22D3EE, Bonus #F4D35E, Tools #818CF8.
 - R39-14-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Restore the main-menu icons (the colored icons Tom had before Round 37) in these colors.
-- R39-15-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L15 | Status: good #22C55E, attention #F59E0B (clean amber, never brownish), problem #EF4444, info #3B82F6.
+- R39-15-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L15 | Status: good #22C55E, attention #F59E0B (clean amber, never brownish), problem #EF4444, info #3B82F6. [attention only superseded by 2026-12-21 R43 4 and 5g]
 - R39-16-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L16 | Job/project numbers: #4DD0E1, bold, EVERYWHERE a job or project number appears (cards, tables, lists, menus, emails previews).
 - R39-17-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L17 | CARD (base = the Construction Review job card, which stays untouched):
 - R39-18-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L18 | bg linear-gradient(180deg,#1A2C23,#13201A); border 1px #2A4436; radius 14px; shadow 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); padding 16px.
@@ -961,3 +961,5 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-1b | 2026-12-21 | LOCKED | Tom Round 43 1b | Expose failed reads with reason and Retry.
 - R43-1c | 2026-12-21 | LOCKED | Tom Round 43 1c | Require the exact select in both locked mocks.
 - R43-1d | 2026-12-21 | LOCKED | Tom Round 43 1d | Owner live verification requires a signed-in board with all managers and payroll.
+- R43-5a | 2026-12-21 | LOCKED | Tom Round 43 5a | Recheck Alvina's AP workbook on every half-hour accounting pull.
+- R43-5g | 2026-12-21 | LOCKED | Tom Round 43 5g | Re-read on shifts and Finance Cash refresh. Show both Pacific timestamps, retain last good on error, and mark reports older than one business day neon yellow.
