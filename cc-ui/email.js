@@ -209,7 +209,11 @@
     }
     // Existing suggestions and manual edits are the original reply source.
     if (RQ.edit[mail.imid] == null) body.textContent = mail.draft||mail.options?.length?body.value:'';
-    if(!body.textContent.trim()&&actions&&!actions.querySelector('[data-x="rqdraft"]'))actions.insertAdjacentHTML('beforeend','<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'">Have Claude draft it</button>');
+    if(mail.needsFact){
+      body.textContent='';body.value='';
+      actions?.querySelectorAll('[data-x="rqdraft"],[data-x="rqreply"],[data-x="saveDraft24"]').forEach(n=>n.remove());
+    }
+    if(!mail.needsFact&&mail.needsReply!==false&&!body.textContent.trim()&&actions&&!actions.querySelector('[data-x="rqdraft"]'))actions.insertAdjacentHTML('beforeend','<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'">Have Claude draft it</button>');
 
     head?.remove();
     original?.remove();
@@ -217,7 +221,8 @@
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
+    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p><div class="acts">'+
+      (mail.answerChoices?.length>=2?mail.answerChoices.slice(0,3):['Yes','No','I need to check']).map(answer=>'<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'" data-answer="'+escape(answer)+'">'+escape(answer)+'</button>').join('')+'</div>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
       threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
       title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),

@@ -265,7 +265,7 @@
       });
     }
     const sectionNodes=[...root.querySelectorAll('h2,.section-title31,section > h3,details > summary')].filter(node=>
-      !node.closest('.card,.board-notes35,.drawer-head33,.drawer-panel18')&&
+      !node.closest('.card,.board-notes35,.drawer-head33,.drawer-panel18,.tile38,[data-service-cycle-fold]')&&
       (!node.closest('details:not([open])')||node.matches('summary')));
     return sectionNodes.map(node=>({node,label:text(node)})).filter(item=>item.label&&item.label.length<120);
   }
@@ -577,25 +577,38 @@
   V.construction_week=()=>dispatchWithCalendar('Construction');
   V.service_dispatch=()=>dispatchWithCalendar('Service');
 
+  X.skipTrip=async d=>{
+    const undo=d.undo==='yes',reason=undo?'':document.getElementById('skip-'+d.id)?.value.trim();
+    if(!undo&&!reason)return toast('Enter a reason first.');
+    if(!CCProfiles.allowedTab('service','todo'))return;
+    const event={active:!undo,reason,by:CCProfiles.email,when:new Date().toISOString()};
+    await dbWrite('maint','skips',docs=>{docs[d.id]={...event,events:[...(docs[d.id]?.events||[]),event]};});
+    await render();
+  };
+  X.tripParts=async d=>{CCMaint.focus=d.id;go('service','materials');};
   V.service_todo=async()=>{
-    const overdue=row=>(row.due||row.next)?String(row.due||row.next).slice(0,10)<todayYMD():row.lane==='late';
-    const feed=await opsRead21('maint/trips.json');
-    const rows=docsOf(feed).filter(row=>!['done','canceled','skipped'].includes(row.lane)&&
-      (['late','unscheduled'].includes(row.lane)||row.needsOrder&&!row.ordered));
-    rows.sort((a,b)=>Number(overdue(b))-Number(overdue(a))||
-      Number(b.needsOrder&&!b.ordered)-Number(a.needsOrder&&!a.ordered)||String(a.due||a.next||'').localeCompare(String(b.due||b.next||'')));
-    const cards=rows.map(row=>{
-      const number=String(row.job||'').trim(),title=row.property||row.customer||'Maintenance visit';
-      const flags=[overdue(row)?'<span class="pill">Past due</span>':'',row.lane==='unscheduled'?'<span class="pill">Needs scheduling</span>':'',row.needsOrder&&!row.ordered?'<span class="pill">Parts to order</span>':''].filter(Boolean).join('');
-      return '<article class="card cc-card '+(overdue(row)?'bad':'warn')+'"><h3><span class="job-number35">#'+esc(number)+'</span> '+esc(title)+'</h3>'+
-        '<p>'+esc(row.agreement||'Maintenance agreement visit')+'</p><div class="service-task-facts37">'+
-        fact18('Due',row.due||row.next||'No date')+fact18('Status',row.status||row.lane)+'</div><div class="acts">'+flags+
-        source1204('https://live.buildops.com/job/view/'+encodeURIComponent(number),'Open job in BuildOps')+
-        '<button class="btn" data-x="go" data-tab="service" data-s="materials">Materials</button></div></article>';
+    const m=await maint18(),{active,older,skipped}=CCMaint.cycles(m.trips);
+    const count=color=>active.filter(t=>t.color===color).length;
+    BADGE.service_todo=count('red')+count('amber');
+    CCBadges27.counts.set('service_todo',BADGE.service_todo);
+    const cards=(rows,mode)=>rows.map(t=>{
+      const id=esc(t.id),title=(t.property||t.customer||'Maintenance visit')+' #'+t.job;
+      const link=label=>source1204('https://live.buildops.com/job/view/'+encodeURIComponent(t.job),label);
+      const skip='<details><summary>Skip</summary>This hides it here. Skip it in BuildOps too. '+link('Open in BuildOps')+
+        '<input id="skip-'+id+'" aria-label="Reason" maxlength="200" placeholder="Reason"><button class="btn" data-x="skipTrip" data-id="'+id+'">Skip</button></details>';
+      const actions=mode==='skipped'?esc(t.skip.reason)+' <button class="btn" data-x="skipTrip" data-undo="yes" data-id="'+id+'">Undo</button>':
+        mode==='older'?link('Open in BuildOps')+skip:link('Schedule')+
+        (t.needsOrder&&!t.ordered?'<button class="btn" data-x="tripParts" data-id="'+id+'">Parts</button>':'')+
+        '<button class="btn" data-x="todo" data-t="'+esc(title)+'" data-due="'+esc(t.due||'')+'">Add to To Do</button>'+skip;
+      return '<article class="card cc-card" data-cycle="'+t.color+'"><h3>'+esc(title)+'</h3><p>'+esc(t.agreement||'Maintenance agreement visit')+
+        '</p><b class="cycle-reason">'+esc(t.reason)+'</b>'+
+        fact18('Due',t.due||'No due date')+fact18('Status',t.status||t.lane)+'<div class="acts">'+actions+'</div></article>';
     }).join('');
-    return '<div class="kpis">'+kpi(rows.length,'Open actions')+kpi(rows.filter(overdue).length,'Past due','bad')+
-      kpi(rows.filter(row=>row.needsOrder&&!row.ordered).length,'Parts to order','hot')+'</div><h2>Service To Do</h2>'+
-      '<div class="card-grid31 service-task-grid37">'+(cards||'<p>No open maintenance visit or parts actions.</p>')+'</div>';
+    const fold=(name,rows,mode)=>'<details data-service-cycle-fold><summary>'+name+' ('+rows.length+')</summary>'+cards(rows,mode)+'</details>';
+    return '<div class="kpis">'+kpi(active.length,'Open actions')+kpi(BADGE.service_todo,'Needs attention','bad')+
+      kpi(active.filter(t=>t.needsOrder&&!t.ordered).length,'Parts to order','hot')+'</div><h2>Service To Do</h2>'+
+      '<div class="card-grid31 service-task-grid37">'+(cards(active)||'<p>No open maintenance visit or parts actions.</p>')+'</div>'+
+      fold('Skipped visits',skipped,'skipped')+fold('Older visits still open in BuildOps',older,'older');
   };
 
   V.service_checkins=async()=>{

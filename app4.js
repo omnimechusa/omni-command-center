@@ -208,7 +208,7 @@ const dueTables = (o, who, label) => !o ? '' : `<h2>${label} by due week<small>n
   + `<h2>Past due by ${who}<small>${o.pastDueCount} · ${kmoney(o.pastDue)}</small></h2>` + tbl([who === 'customer' ? 'Customer / job' : 'Vendor', 'Past due', '#', 'Oldest'], (o.pastDueBy || []).slice(0, 40).map(c => [esc(c.name), m$(c.amt), c.n, c.maxLate + ' days late']));
 const fAging = o => o.buckets ? tbl(Object.keys(o.buckets), [Object.values(o.buckets).map(v => kmoney(v))]) : '';
 V.finance_ap = async () => { const [q, f] = await Promise.all([L.qbo(), L.qfeed().catch(() => null), loadSunk()]); const ap = q.ap || {}; const vs = ap.vendors || []; const fp = f && f.ap; const pd = pdOf(ap);
-  return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${fp ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ap.total), 'A/P we owe')}${kpi(kmoney(pd), 'Past due · ' + (ap.total ? p0(pd / ap.total) : '–') + ' of A/P', pd > 0 ? 'warn' : '')}${kpi(kmoney(ap.over30), 'Over 30 days late', ap.over30 > 0 ? 'warn' : '')}${kpi(vs.length, 'Vendors')}${kpi(kmoney(q.creditCards), 'Credit cards')}</div><h2>A/P aging</h2>${fAging(ap)}`
+  return `<div class="muted">QuickBooks ${esc(q.asOfText || '')} · aging from the 5 AM report email${fp ? ' · ' + feedAge(f) : ''}.</div><div class="kpis">${kpi(kmoney(ap.total), 'A/P we owe')}${kpi(kmoney(pd), 'Past due · ' + (ap.total ? p0(pd / ap.total) : '–') + ' of A/P', pd > 0 ? 'warn' : '')}${kpi(kmoney(ap.over30), 'Over 30 days late', ap.over30 > 0 ? 'warn' : '')}${kpi(vs.length, 'Vendors')}</div><h2>A/P aging</h2>${fAging(ap)}`
   + dueTables(fp, 'vendor', 'Bills') + `<h2>By vendor<small>most past due first</small></h2>`
   + lanes(vs.slice().sort((a, b) => (b.pastDue || 0) - (a.pastDue || 0) || b.total - a.total).map(v => ({k: 'apv_' + v.name, h: `<div class="card ${v.over30 > 0 ? 'flag' : ''}"><div class="row"><div class="t">${esc(v.name)}</div><div class="amt">${m$(v.total)}</div></div>${v.pastDue > 0 ? `<div class="s">${m$(v.pastDue)} past due${v.over30 > 0 ? ' · ' + m$(v.over30) + ' over 30 days' : ''}</div>` : ''}<div class="acts"><button class="btn" data-x="todo" data-t="${esc('Pay ' + v.name + ' ' + m$(v.pastDue > 0 ? v.pastDue : v.total) + (v.pastDue > 0 ? ' past due' : ''))}">To Do</button>${sinkBtn('apv_' + v.name)}</div></div>`})), 'No open bills.'); };
 /* Cash comes from the dated AP workbook. QuickBooks account values are book balances. */
@@ -294,10 +294,10 @@ V.finance_cf=async()=>{
   if(!cash)return '<div class="empty">The AP Approval Report cash snapshot is unavailable.</div>';
   const status=cashPayroll1204(cash), stale=cashAge1204(cash.reportDate);
   return '<h2>Cashflow</h2>'+report1204(cash.reportDate,'AP Approval Report')+
-    (stale?'<p class="card flag">AP report is older than 2 business days.</p>':'')+
+
     (cash.checkDifference?'<p class="card flag">P7 + P6 less '+esc(cash.days.flatMap(d=>d.entries.map(e=>e.cells)).join(', '))+' differs from G5 by '+esc(exactMoney1204(cash.checkDifference))+'</p>':'')+
     (cash.remainingDifference?'<p class="card flag">G5 less H5 differs from I5 by '+esc(exactMoney1204(cash.remainingDifference))+'</p>':'')+
-    '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'Left after '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
+    '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'After approved AP through '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
     '<div class="t'+(status.warn?' warn':'')+'"'+(status.warn?' style="color:var(--warn)"':'')+'>'+esc(status.label)+'</div>'+
     ''+
     '<h2>AP workbook projection &middot; '+esc(cash.reportDate)+'</h2>'+cash.days.map(day=>'<details class="card fold"><summary>'+esc(dayS(day.date)+' · '+exactMoney1204(day.balance))+
