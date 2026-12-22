@@ -30,5 +30,18 @@ Only listed behavior changes. PC paths below start at C:/OmniAgent. Evidence inc
 - 7f. The reader needs a durable version receipt. Claude outputs/gate/procedures/pricer.txt describes how to acknowledge actually read versions in gate/pricer-read.json. gate/gate.py merges those with gate/pricer-state.json and publishes all pending names, dates, vendors and paths. Existing gate.log receives the normal run result.
 - 12. pricer-data/pricer_data.py map_spec, build_sku_map, top_up_sku_map, pipe_pull and Claude outputs/pricer-data/pipe/sku-map.json, boards/pipe/config.json. Adjust only the three valve rates, middle connector and first insulation mapping. Keep the latter price pending both variants. Adjacent two concerns are report-only.
 - 13 and 7f. Claude outputs/boards/duct/config.json docs.prices._at returns to December 9. The Duct tool mutate routine and gate/procedures/pricer.txt preserve the date on unchanged rates.
-- 5b?f. qbolive/qbolive.py snapshot passes the existing read-only API session to finance-data/cash43.py. Only private cash-2026.json gets the daily bridge and AP evidence.
-- 6?9. Backup and run evidence stays in private proof43. Only the already named operational scripts may change, plus corresponding private receipts. No signed qualification or authority files are replaced without source verification.
+- 5b-f. qbolive/qbolive.py snapshot passes the existing read-only API session to finance-data/cash43.py. Only private cash-2026.json gets the daily bridge and AP evidence.
+- 6-9. Backup and run evidence stays in private proof43. Only the already named operational scripts may change, plus corresponding private receipts. No signed qualification or authority files are replaced without source verification.
+## Ownership verified before edits
+- 2. app18.js inboxFull and app24.js command_email carry uniqueBody into the existing Email card. app2.js and app5.js request it on their inbox paths. Email history and image handling remain in cc-ui/email.js. No reply or read-state writes.
+- 3 and 5. PC files finance-data/commissions43.py and cash43.py will use existing source readers. app4.js finance_cash owns the old workbook flag and payroll wording. No changes to shared financial data files.
+- 6. app24.js command_incidents owns the incident details. Recheck its existing source first.
+- 7. runner/src/cloud_claim_transport28.py owns the two refusal reasons. runner/src/cloud_claim_heartbeat28.py and runner/src/cloud_claim_watch_hook28.py are the existing checks for broker work. gate/pricer-state.json stores pending work. Claude outputs/boards/cc/tools/duct/index.html.txt owns the displayed rate date, which is currently the general edit time.
+- 8. runner/src/run.py, qualification.py, runtime_budget28.py and runner/jobs.json own renewal, evidence validation, release hashes and job budgets. Only the two named jobs are in scope.
+- 10. app27.js and app18.js construct the To Do reference tiles. Only the schedule paragraph may leave its tile.
+
+7a-e. shifts/dayplan26.py maintains dated owner requests under Tom's local AppData/Local/OmniJobBoard/owner43. Require the Windows token and file owner to be Tom. Existing broker transport reads only matching local requests and the authoritative journal. runner/src/cloud_claim_worker28.py poll interval for claim replies only. Existing cc/incidents-feed.json supplies watchdog and confirmed resolutions, without changes to cc/inbox.json.
+
+4. The literal palette search also finds cc-ui/core.css cc-ui/design39.css cc/content/view.css cc/jobboard/view.css cc/lib/dash.js cc/paymix/view.css cc/qbo/view.css cc/scorecard/view.css round10.css round24.css round6.css styles.css. Change only the ten specified shades, and dark text on their fills. cc-ui/design39.js tiles applies meaning at its existing number decoration step.
+
+10a. cc-ui/ops.js todoFrames owns the final comparison row and discards the source wrapper. Place the schedule immediately after Stats here. Preserve app27.js.

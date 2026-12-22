@@ -40,7 +40,7 @@ button.card.glance6{display:block;width:100%;text-align:start;cursor:pointer;bor
 button.card.glance6 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .sec6{font:800 11px/1 Inter,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--cc-accent)}
 .when6{font:700 12px/1 Inter,system-ui;padding:4px 8px;border-radius:999px;background:#23392b;color:#dfeee4;white-space:nowrap}
-.when6.bad{background:#FF3131;color:#fff}.when6.flag{background:#FFB020;color:#111}.when6.hot{background:#39FF14;color:#0b1a10}
+.when6.bad{background:#FF3131;color:#fff}.when6.flag{background:var(--yellow43);color:#111}.when6.hot{background:#39FF14;color:#0b1a10}
 .why6{color:#d6e6db!important}
 .kpipick6{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .kpipick6 .btn{font-size:12px;padding:6px 10px}

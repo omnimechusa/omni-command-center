@@ -134,7 +134,7 @@ async function verifyDrive(){
   const seat={email:'team',owner:()=>true,stable:()=>{}};
   const ctx={CCProfiles:seat,CCOwner22:{tom:'owner',boardIdentity:()=>'owner'},URL,
     g:async(path,opt)=>{reads++;assert(path.startsWith('/me/drive/root:/Omni%20Board%20Private/payroll-2026.json?'));assert.equal(opt.cache,'no-store');if(!path.endsWith('?$select=id,content.downloadUrl'))return {};return {'@microsoft.graph.downloadUrl':'https://sample-my.sharepoint.com/mock'};},
-    fetch:async(url,opt)=>{assert.equal(opt.credentials,'omit');assert.equal(opt.cache,'no-store');return {ok:true,json:async()=>({meta:{pulled:'example',expected:2},payslips:[{type:'OTHER'},{type:'COMMISSION',id:'mock',employee:'example',gross:1,pay_date:'2026-01-01'}]})}}};
+    fetch:async(url,opt)=>{assert.equal(opt.credentials,'omit');assert.equal(opt.cache,'no-store');return {ok:true,json:async()=>({meta:{pulled:'example',expected:2},payslips:[{type:'BONUS'},{type:'COMMISSION',id:'mock',employee:'example',gross:1,pay_date:'2026-01-01'}]})}}};
   vm.runInNewContext(source.slice(source.indexOf('async function privateCommissions'),source.indexOf('V.bonus_commissions =')),ctx);
   assert.equal(await ctx.privateCommissions(2026),null);assert.equal(reads,0);
   seat.email='owner';assert.equal((await ctx.privateCommissions(2026)).slips.length,1);
@@ -143,3 +143,18 @@ async function verifyDrive(){
 verifyDrive().then(()=>console.log('Round 41 ownership, overlap, roster and private-drive checks passed.'));
 
 for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', 'Alvina updated:', 'return count>1','Last good report retained'])assert(source.includes(text),text);
+
+{
+ const mail=read('cc-ui/email.js');
+ for(const term of ['threadParts','uniqueBody','IntersectionObserver','revokeObjectURL','Show all'])assert(mail.includes(term),term);
+ assert(read('app35.js').includes('uniqueBody'));
+ const style=read('cc-ui/design39.css');
+ assert(style.includes('420px'));assert.equal(style.match(/#F2FF1A/ig).length,1);
+ const design=read('cc-ui/design39.js');
+ const tone=vm.runInNewContext('('+design.slice(design.indexOf('function tone43('),design.indexOf('function tiles(main)')).trim()+')');
+ for(const [input,label,color] of [['-'+String(1),'paid','bad'],['1','paid','good'],['1','overdue','bad'],['1','due soon','watch'],['1','in progress','progress'],['1','count','neutral']])assert.equal(tone(input,label),color);
+ assert(source.includes("s.period==='2026-08-15 to 2026-09-14'")&&source.includes("paid<r.total?'Half paid'"));
+ for(const t of ['Next payroll','Bank balance / WaFd','Not explained yet','Left after scheduled payments','bridge43','commission','jobPaidSnapshots'])assert(source.includes(t),t);
+ assert(read('cc-ui/ops.js').includes("ui.Stats(tiles.join('')) + schedule"));
+ assert(read('app24.js').includes('resolvedQueue'));
+}

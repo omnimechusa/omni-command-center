@@ -68,6 +68,129 @@
     return card;
   }
 
+
+  // Partition one sanitized body. Never rebuild a reply from these display fragments.
+  function threadParts(html,unique){
+    const doc=markup(html),root=doc.body;
+    const walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let text='',nodes=[];
+    for(let n=walker.nextNode();n;n=walker.nextNode()){
+      nodes.push([text.length,n]);text+=n.data;
+    }
+    const cuts=[];
+    const add=pos=>{
+      if(pos<=0||pos>=text.length||cuts.some(c=>c.pos===pos))return;
+      const [start,node]=nodes.find(([i,n])=>i+n.length>pos);
+      let at=node,offset=pos-start;
+      if(!offset){
+        while(at.parentNode!==root&&!at.previousSibling)at=at.parentNode;
+        const header=node.parentElement.closest('[id$="divRplyFwdMsg" i]');
+        if(header&&/^From\s*:/i.test(header.textContent.trimStart())&&header.textContent.trimStart().startsWith(text.slice(pos,pos+46)))at=header;
+        offset=Array.prototype.indexOf.call(at.parentNode.childNodes,at);at=at.parentNode;
+      }
+      cuts.push({at,offset,pos});
+    };
+    const pattern=/From\s*:(?=[^]{0,420}?Sent\s*:[^]{0,290}?To\s*:)/gi;
+    for(const match of text.matchAll(pattern))add(match.index);
+    const own=unique?.content?markup(sanitize(unique.content)).body.textContent.trim():'';
+    if(own){
+      let i=0,ok=true;
+      for(const c of own.replace(/\s/g,'').split('')){
+        while(/\s/.test(text[i]||''))i++;
+        if(text[i++]!==c){ok=false;break;}
+      }
+      if(ok&&text.slice(i).trim()&&(!cuts.length||text.slice(i,cuts[0].pos).trim().length>80))add(i);
+    }
+    if(!cuts.length){
+      for(const h of root.querySelectorAll('[id$="divRplyFwdMsg" i]')){
+        const r=doc.createRange();r.selectNodeContents(root);r.setEndBefore(h);add(r.toString().length);
+      }
+    }
+    if(!cuts.length)return [html];
+    const positions=[{at:root,offset:0},...cuts.sort((a,b)=>a.pos-b.pos),{at:root,offset:root.childNodes.length}];
+    const parts=positions.slice(1).map((end,i)=>{
+      const range=doc.createRange(),begin=positions[i],box=doc.createElement('div');
+      range.setStart(begin.at,begin.offset);range.setEnd(end.at,end.offset);
+      box.append(range.cloneContents());return box;
+    });
+    return parts.map(x=>x.textContent).join('')===text?parts.map(x=>x.innerHTML):[html];
+  }
+  function threadBody(mail,html){
+    const [latest,...history]=threadParts(html,mail.uniqueBody);
+    const wrap=markup('<div class="mailbody cc-newest">'+latest+'</div><button type="button" hidden class="btn" data-expand-incoming>Show all</button>'+
+      (history.length?'<details class="cc-history"><summary>Earlier messages ('+history.length+')</summary>'+history.map((part,i)=>{
+        const first=markup(part).body.textContent.replace(/\s+/g,' ').trim().split(/Sent\s*:/i)[0].slice(0,80);
+        return '<details><summary>'+escape(first||'Message '+(i+1))+'</summary><div class="mailbody">'+part+'</div></details>';
+      }).join('')+'</details>':''));
+    for(const img of wrap.querySelectorAll('img')){
+      const url=img.getAttribute('src')||'';
+      img.removeAttribute('srcset');img.removeAttribute('src');
+      img.dataset.mailSrc=url;img.alt='image';img.referrerPolicy='no-referrer';
+    }
+    return wrap.body.innerHTML;
+  }
+  const watching=new Map();
+  function imageLabel(img){const tag=document.createElement('small');tag.className='cc-image-label';tag.setAttribute('aria-label','image');img.replaceWith(tag);}
+  const inSight=new IntersectionObserver(async entries=>{
+    for(const entry of entries){
+      const host=entry.target,record=watching.get(host);
+      if(!record||!entry.isIntersecting)continue;
+      inSight.unobserve(host);
+      const images=[...host.querySelectorAll('img[data-mail-src]')];
+      const active=()=>host.isConnected&&record.epoch===CCProfiles.epoch&&watching.has(host);
+      const cid=value=>String(value||'').replace(/^cid:|[<>]/gi,'').toLowerCase();
+      const inline=new Map();
+      for(const img of images){
+        img.onerror=()=>imageLabel(img);
+        const value=img.dataset.mailSrc;
+        if(/^cid:/i.test(value)){
+          const key=cid(value);if(!inline.has(key))inline.set(key,[]);inline.get(key).push(img);
+        }else if(/^https?:|^data:image\/(png|gif|webp|jpeg);/i.test(value))img.src=value;
+        else imageLabel(img);
+      }
+      if(!inline.size||!active())continue;
+      try{
+        let url='/me/messages/'+encodeURIComponent(record.id)+'/attachments?$top=10';
+        const seen=new Set();
+        while(active()&&url&&inline.size&&!seen.has(url)){
+          seen.add(url);const page=await g(url,{cache:'no-store'});
+          if(!active())break;
+          for(const file of page.value||[]){
+            const key=cid(file.contentId);
+            if(!inline.has(key)||!/^image\/(jpeg|jpg|png|gif|bmp|webp)$/i.test(file.contentType)||!file.contentBytes)continue;
+            const bytes=Uint8Array.from(atob(file.contentBytes),c=>c.charCodeAt(0));
+            const object=URL.createObjectURL(new Blob([bytes],{type:file.contentType}));
+            record.urls.push(object);for(const img of inline.get(key))img.src=object;
+            inline.delete(key);
+          }
+          url=page['@odata.nextLink'];
+        }
+      }catch{/* An unavailable attachment gets a readable label. */}
+      if(active())for(const list of inline.values())list.forEach(imageLabel);
+    }
+  });
+  const measure=box=>{
+    const button=box.nextElementSibling;
+    if(button?.hasAttribute('data-expand-incoming'))button.hidden=box.hasAttribute('data-expanded')||box.scrollHeight<=420;
+  };
+  const sizes=new ResizeObserver(entries=>entries.forEach(e=>measure(e.target)));
+  function watchMail(){
+    for(const [host,r] of watching)if(!host.isConnected||r.epoch!==CCProfiles.epoch){
+      inSight.unobserve(host);sizes.unobserve(r.box);r.urls.forEach(url=>URL.revokeObjectURL(url));watching.delete(host);
+    }
+    for(const host of document.querySelectorAll('.cc-email-incoming[data-message-id]')){
+      if(watching.has(host))continue;
+      const box=host.querySelector('.cc-newest');if(!box)continue;
+      watching.set(host,{epoch:CCProfiles.epoch,id:host.dataset.messageId,urls:[],box});
+      sizes.observe(box);inSight.observe(host);
+    }
+  }
+  new MutationObserver(watchMail).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('load',e=>{const box=e.target.closest?.('.cc-newest');if(box)measure(box);},true);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-expand-incoming]');if(!b)return;
+    b.previousElementSibling.dataset.expanded='';b.hidden=true;
+  });
   function inboxCard(card) {
     const key = card.dataset.card, mail = RQ.cards[key];
     const body = card.querySelector('[data-rqt]');
@@ -92,8 +215,8 @@
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const context = (incoming ? '<section class="cc-email-incoming"><h4>Incoming message</h4><div class="mailbody">' +
-      incoming.innerHTML + '</div>' + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
+    const context = (incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>Incoming message</h4>' +
+      threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
       title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),
       context, fields: field('To', to) + field('Subject', subject) + field('Reply', body),

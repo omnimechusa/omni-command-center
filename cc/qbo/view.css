@@ -1,7 +1,7 @@
 :host{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}:host{scroll-padding-top:env(safe-area-inset-top,0px)}.qbo-board{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
 /* Command Center embedded look ( .qbo-board set when inside the CC iframe) */
- .qbo-board{--bg:#070b08;--panel:#101911;--panel2:#152117;--line:#20362a;--kelly:#0b6b2f;--neon:#39ff14;--txt:#f2f5f2;--mut:#9fb3a5;--warn:#ffcc33;--red:#ff5c5c;--ink:var(--txt);--paper:transparent;--surface:var(--panel);--muted:var(--mut);--band:var(--panel2);--good:var(--neon);--bad:var(--red);--display:Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;color-scheme:dark}
+ .qbo-board{--bg:#070b08;--panel:#101911;--panel2:#152117;--line:#20362a;--kelly:#0b6b2f;--neon:#39ff14;--txt:#f2f5f2;--mut:#9fb3a5;--warn:var(--yellow43);--red:#ff5c5c;--ink:var(--txt);--paper:transparent;--surface:var(--panel);--muted:var(--mut);--band:var(--panel2);--good:var(--neon);--bad:var(--red);--display:Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;color-scheme:dark}
  .qbo-board{background:transparent;color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:14px}
  .qbo-board .wrap{max-width:none;padding:4px 14px 32px}
  .qbo-board .eyebrow, .qbo-board h1, .qbo-board .rule{display:none}
@@ -28,10 +28,10 @@
 }
 @media (prefers-color-scheme: dark){:host:not([data-theme="light"]){
   --kelly:#3F9A5E; --neon:#5CF04E; --ink:#E9ECE3; --paper:#0F110D; --surface:#171A14;
-  --muted:#98A092; --line:#2B3025; --band:#1C2019; --good:#5CF04E; --warn:#E0B04A; --bad:#FF8A7A; color-scheme:dark;}}
+  --muted:#98A092; --line:#2B3025; --band:#1C2019; --good:#5CF04E; --warn:var(--yellow43); --bad:#FF8A7A; color-scheme:dark;}}
 :host[data-theme="dark"]{
   --kelly:#3F9A5E; --neon:#5CF04E; --ink:#E9ECE3; --paper:#0F110D; --surface:#171A14;
-  --muted:#98A092; --line:#2B3025; --band:#1C2019; --good:#5CF04E; --warn:#E0B04A; --bad:#FF8A7A; color-scheme:dark;}
+  --muted:#98A092; --line:#2B3025; --band:#1C2019; --good:#5CF04E; --warn:var(--yellow43); --bad:#FF8A7A; color-scheme:dark;}
 .qbo-board{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:36px 64px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--kelly)}

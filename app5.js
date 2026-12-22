@@ -56,7 +56,7 @@ V.command_todo = async () => {
 X.todoList1204 = d => { store.set('todoList',d.id);render(); };
 
 L.inboxFull = () => data('inboxFull', async () => {
-  const fields='subject,from,receivedDateTime,isRead,bodyPreview,webLink,internetMessageId,conversationId';
+  const fields='subject,from,receivedDateTime,isRead,uniqueBody,bodyPreview,webLink,internetMessageId,conversationId';
   const [mail, drafted] = await Promise.all([
     pageItems1204('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=' + fields),
     dbLoad('cc','replyq',3).then(docsOf).catch(()=>[])

@@ -326,9 +326,14 @@
   function todoFrames(root) {
     const comparison = root.querySelector('[data-list18="wrap-kpi18"]');
     if (comparison) {
-      const tiles = [...comparison.querySelectorAll('.kpi')].map(node => stat(text(node.querySelector('.v')), text(node.querySelector('.l'))));
+      let schedule='';
+      const tiles = [...comparison.querySelectorAll('.kpi')].map(node => {
+        const label=text(node.querySelector('.l')),parts=label.match(/^((?:On the board|Schedule))\s+[\u00b7]\s+(.+)$/i);
+        if(parts)schedule='<p class="schedule43">'+esc(parts[2])+'</p>';
+        return stat(text(node.querySelector('.v')),parts?parts[1]:label);
+      });
       if (tiles.length) root.insertAdjacentHTML('afterbegin', '<div data-week-comparison38 aria-label="This week vs last">' +
-        ui.Stats(tiles.join('')) + '</div>');
+        ui.Stats(tiles.join('')) + schedule + '</div>');
       comparison.remove();
     }
     const cards = [...root.querySelectorAll('.card[data-ops-todo-area24]')];

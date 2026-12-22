@@ -4,7 +4,7 @@
   --cc-base:#0E1A13; --cc-card:#16241C; --cc-card-alt:#1A2B21; --cc-raised:#21362A;
   --cc-line:#2C4435; --cc-kelly:#0B5D1E; --cc-deep:#124F1A; --cc-neon:#39FF14;
   --cc-text:#F2F8F3; --cc-muted:#B6C9BB; --cc-faint:#8AA394;
-  --cc-good:#39FF14; --cc-bad:#FF3131; --cc-warn:#FFB020;
+  --cc-good:#39FF14; --cc-bad:#FF3131; --cc-warn:var(--yellow43);
   --cc-accent:var(--cc-neon); --cc-heading:var(--cc-text);
   --cc-header-size:56px; --cc-top:env(safe-area-inset-top, 0px);
   --cc-bottom:env(safe-area-inset-bottom, 0px);
@@ -17,7 +17,7 @@
   --btnline:var(--cc-line); --btn-line:var(--cc-line); --primary:var(--cc-kelly);
   --primary-hover:var(--cc-deep); --refresh-hover:var(--cc-deep);
 }
-[data-cc-section="construction"]{--cc-accent:#FFB020;--cc-heading:var(--cc-accent)}
+[data-cc-section="construction"]{--cc-accent:var(--yellow43);--cc-heading:var(--cc-accent)}
 [data-cc-section="sales"]{--cc-accent:#35D6E8;--cc-heading:var(--cc-accent)}
 [data-cc-section="finance"]{--cc-accent:#F5C451;--cc-heading:var(--cc-accent)}
 [data-cc-section="marketing"]{--cc-accent:#B07CFF;--cc-heading:var(--cc-accent)}

@@ -1,6 +1,6 @@
 @layer components38 {
 body.cc-design {
- --ink:#f3f8f1;--muted:#bbd1c5;--surface:#182f25;--line:#446456;--base:#0b1913;--accent:#abf36c;--amber:#ffc568;--red:#ff858d;--blue:#8fcaff;--teal:#70ebd4;
+ --ink:#f3f8f1;--muted:#bbd1c5;--surface:#182f25;--line:#446456;--base:#0b1913;--accent:#abf36c;--amber:var(--yellow43);--red:#ff858d;--blue:#8fcaff;--teal:#70ebd4;
 }
 body[data-cc-section=service],body[data-cc-section=finance]{--accent:var(--blue)}
 body[data-cc-section=construction],body[data-cc-section=marketing]{--accent:var(--teal)}

@@ -239,7 +239,7 @@ const L = {
   calendar: () => data('cal', () => { const s = new Date(); s.setHours(0, 0, 0, 0); const e = new Date(s); e.setDate(e.getDate() + 2);
     return g(`/me/calendarView?startDateTime=${s.toISOString()}&endDateTime=${e.toISOString()}&$top=40&$orderby=start/dateTime&$select=subject,start,end,location,isAllDay,webLink`,
       {headers: {Prefer: 'outlook.timezone="UTC"'}}); }),
-  inbox: () => data('inbox', () => g(`/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,isRead,bodyPreview,webLink,flag,importance`)),
+  inbox: () => data('inbox', () => g(`/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,isRead,uniqueBody,bodyPreview,webLink,flag,importance`)),
   lists: () => data('lists', () => g('/me/todo/lists?$top=50'), 30),
   tasks: id => data('tasks.' + id, () => g(`/me/todo/lists/${id}/tasks?$filter=status ne 'completed'&$top=200`), 2),
   queue: () => data('queue', () => spJSON(board('cc/inbox.json'))),

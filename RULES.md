@@ -735,7 +735,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-11-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L11 | COLORS (green is the base, color is used everywhere for meaning and per-tab identity; no brown, no magenta/pink, no muddy amber, no "75 shades of green"):
 - R39-12-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L12 | Page bg #0B1410; surface #13201A; surface-2 #1A2C23; border #2A4436; text #F2F5F3; muted text #A9B8AF.
 - R39-13-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L13 | Brand: dark Kelly #1F7A3F (primary buttons), neon #39FF6A (selected states, small highlights only).
-- R39-14-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Tab accents (icons, section headers, left-menu group headers, top-tile values, chart series): Command #39FF6A, Ideas #A3E635, Construction #FF8A3D, Service #4DA3FF, Sales #2EC4B6, Finance #FFC83D, Marketing #9B8CFF, Permits #34D399, HR #22D3EE, Bonus #F4D35E, Tools #818CF8.
+- R39-14-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Tab accents (icons, section headers, left-menu group headers, top-tile values, chart series): Command #39FF6A, Ideas #A3E635, Construction #FF8A3D, Service #4DA3FF, Sales #2EC4B6, Finance #FFC83D, Marketing #9B8CFF, Permits #34D399, HR #22D3EE, Bonus #F4D35E, Tools #818CF8. [tile values and Finance and Bonus accents superseded by 2026-12-21 R43 4]
 - R39-14-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L14 | Restore the main-menu icons (the colored icons Tom had before Round 37) in these colors.
 - R39-15-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L15 | Status: good #22C55E, attention #F59E0B (clean amber, never brownish), problem #EF4444, info #3B82F6. [attention only superseded by 2026-12-21 R43 4 and 5g]
 - R39-16-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L16 | Job/project numbers: #4DD0E1, bold, EVERYWHERE a job or project number appears (cards, tables, lists, menus, emails previews).
@@ -743,7 +743,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-18-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L18 | bg linear-gradient(180deg,#1A2C23,#13201A); border 1px #2A4436; radius 14px; shadow 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); padding 16px.
 - R39-19-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L19 | Header: job # (job color) + title 15px/700 white + status bubble right-aligned.
 - R39-19-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L19 | Then a 1-2 line description in muted text.
-- R39-20-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L20 | KPI chips row: chip bg #0F1A15, 1px border in the chip's color at 40%, radius 10px; value 20-22px/700 in status or tab-accent color; label 11px uppercase muted.
+- R39-20-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L20 | KPI chips row: chip bg #0F1A15, 1px border in the chip's color at 40%, radius 10px; value 20-22px/700 in status or tab-accent color; label 11px uppercase muted. [value color superseded by 2026-12-21 R43 4]
 - R39-21-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L21 | Bubbles (flags/tags): pill radius 999px, background = color at 18%, border = color at 55%, text = color, 12px/600, small shadow.
 - R39-22-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L22 | Lists inside cards: bullets with a small accent-colored dot, short lines, bold lead word.
 - R39-22-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L22 | NEVER white caret (▸ / >) lists, never paragraph blobs.
@@ -755,7 +755,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-25-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L25 | Attention/problem cards sort to the TOP of their list.
 - R39-26-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L26 | GRID: repeat(auto-fill,minmax(340px,1fr)); gap 16px; rows balanced (6 tiles = 6 or 3+3, never 5+1).
 - R39-27-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | STAT TILES: one row at the very top of every page (counts, "emails today/yesterday", totals).
-- R39-27-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Value 28px/800 in tab accent or status color, label muted.
+- R39-27-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Value 28px/800 in tab accent or status color, label muted. [value color superseded by 2026-12-21 R43 4]
 - R39-27-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L27 | Never at the bottom of a page.
 - R39-28-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L28 | LAYOUT (identical on every tab, nothing jumps between tabs):
 - R39-29-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L29 | Header 64px.
@@ -929,7 +929,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R42-A1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A1 | Verify the December 7 publish and failed December 14 harvest in both runner copies.
 - R42-A2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A2 | Preserve API reports after browser failure. Merge covered PC field reports by project and date without duplicate days. Mark only missing sources with last refresh dates.
 - R42-A3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A3 | Check runner login every morning and expose a single owner Needs You action with the exact login command. Never sign in.
-- R42-A4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A4 | Date KPI Reports, Quarterly review and Bonus. Mark data over eight days amber. Monitor actual publish files in feeds23.
+- R42-A4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A4 | Date KPI Reports, Quarterly review and Bonus. Mark data over eight days amber. Monitor actual publish files in feeds23. [amber only superseded by 2026-12-21 R43 4]
 - R42-A5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A5 | After sign-in catch up December 21 once only if there is no good publish.
 - R42-B1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B1 | Move Team Score and How we are scored to a single owner Manager KPIs tab. No duplicate or filter.
 - R42-B2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B2 | Keep five managers together only on the owner board.
@@ -963,3 +963,32 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-1d | 2026-12-21 | LOCKED | Tom Round 43 1d | Owner live verification requires a signed-in board with all managers and payroll.
 - R43-5a | 2026-12-21 | LOCKED | Tom Round 43 5a | Recheck Alvina's AP workbook on every half-hour accounting pull.
 - R43-5g | 2026-12-21 | LOCKED | Tom Round 43 5g | Re-read on shifts and Finance Cash refresh. Show both Pacific timestamps, retain last good on error, and mark reports older than one business day neon yellow.
+- R43-2a | 2026-12-21 | LOCKED | Tom Round 43 2a | Email uses uniqueBody and lossless reply header boundaries with one ordered history disclosure.
+- R43-2b | 2026-12-21 | LOCKED | Tom Round 43 2b | Cap only the newest message at 420px with Show all and no inner scrolling.
+- R43-2c | 2026-12-21 | LOCKED | Tom Round 43 2c | Fetch matching inline images only on visibility and revoke after navigation. Label missing images.
+- R43-2d | 2026-12-21 | LOCKED | Tom Round 43 2d | Use GET only for viewing. Preserve the original reply chain and read flags.
+- R43-2e | 2026-12-21 | LOCKED | Tom Round 43 2e | Compare all three specified messages at desktop and phone widths.
+- R43-3 | 2026-12-21 | LOCKED | Tom Round 43 3 | Import report lines into the private owner file only. Use documented period rates and manager dates, retain exceptions, estimates and the folded dated balances.
+- R43-3b | 2026-12-21 | LOCKED | Tom Round 43 3b | Gross paid totals count only COMMISSION statements. The final split period advances only on matching coverage. Do not merge Tim with Tom.
+- R43-4a | 2026-12-21 | LOCKED | Tom Round 43 4a | Use a single neon yellow token and dark ink on yellow fills. Retain Construction orange.
+- R43-4b | 2026-12-21 | LOCKED | Tom Round 43 4b | Negative money is red. Apply meaning to existing number tiles without moving them.
+- R43-4c | 2026-12-21 | LOCKED | Tom Round 43 4c | All shared number tiles follow the same palette.
+- R43-5b | 2026-12-21 | LOCKED | Tom Round 43 5b | Reconcile dated lines to G5 in cents and identify discrepancies by cell.
+- R43-5c | 2026-12-21 | LOCKED | Tom Round 43 5c | Direct deposit PR and PR 941 are payroll charges.
+- R43-5d | 2026-12-21 | LOCKED | Tom Round 43 5d | Display dated WaFd, scheduled remainder and next payroll first.
+- R43-5e | 2026-12-21 | LOCKED | Tom Round 43 5e | Explain the checking account from verified clearance, deposit and transaction evidence. Keep any residual explicit and test both account scopes.
+- R43-5f | 2026-12-21 | LOCKED | Tom Round 43 5f | Keep private daily observations. Never fold residuals back into the estimate.
+- R43-6 | 2026-12-21 | LOCKED | Tom Round 43 6 | Recheck incidents against their actual source and show check time. Suppress only proven recoveries.
+- R43-7a | 2026-12-21 | LOCKED | Tom Round 43 7a | Dated local owner requests can run once with existing admission locks.
+- R43-7b | 2026-12-21 | LOCKED | Tom Round 43 7b | Carry missed jobs to the next day.
+- R43-7c | 2026-12-21 | LOCKED | Tom Round 43 7c | Journal refusal, timeout and lapse reasons.
+- R43-7d | 2026-12-21 | LOCKED | Tom Round 43 7d | Return claim replies within a minute including failures.
+- R43-7e | 2026-12-21 | LOCKED | Tom Round 43 7e | Check due jobs at ninety minutes per shift against terminal journal receipts.
+- R43-7f | 2026-12-21 | LOCKED | Tom Round 43 7f | Retain complete versioned pricer inputs until acknowledged. Quotes never advance a rate date.
+- R43-8 | 2026-12-21 | LOCKED | Tom Round 43 8 | Recheck actual draft dependencies for each release. Require substantive evidence and bounded progress with authoritative renewal for ideas and drafts.
+- R43-9 | 2026-12-21 | LOCKED | Tom Round 43 9 | Mirror non-skipped registry documents read-only with a safe manifest and missing list.
+- R43-10a | 2026-12-21 | LOCKED | Tom Round 43 10a | Put the schedule paragraph below the existing number tiles.
+- R43-10b | 2026-12-21 | LOCKED | Tom Round 43 10b | Trace Construction margin without changing its calculation.
+- R43-11 | 2026-12-21 | LOCKED | Tom Round 43 11 | Audit deployed routes at both widths against the baseline. Keep owner evidence private.
+- R43-12 | 2026-12-21 | LOCKED | Tom Round 43 12 | Restrict corrections to five authorized Pipe lines and validate the insulation length.
+- R43-13 | 2026-12-21 | LOCKED | Tom Round 43 13 | Restore the authorized Duct rate date. Advance only on actual rate changes.
