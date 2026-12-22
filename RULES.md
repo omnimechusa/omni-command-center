@@ -956,3 +956,8 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R42-E5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E5 | Compare billing emails to sourced GC cutoffs. Allow Tom to supply a missing cutoff privately and exclude unknowns.
 - R42-E6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E6 | Compare billed to cost per manager and keep jobs above 90 percent visible but unscored.
 - R42-F | 2026-12-21 14:21 | LOCKED | Tom Round 42 F | Hand check three records per marker, hide unsupported scores, report blockers, diff v155 and run locked tests. No sends, sign-ins, deletions or new patch layers.
+- R43-Scope | 2026-12-21 | LOCKED | Tom Round 43 Scope | Change only numbered items and predeclare files and visible changes. Apply section 6 of AGENTS.md and keep financial values private.
+- R43-1a | 2026-12-21 | LOCKED | Tom Round 43 1a | Request content.downloadUrl in both private Graph selects and consume the returned annotation.
+- R43-1b | 2026-12-21 | LOCKED | Tom Round 43 1b | Expose failed reads with reason and Retry.
+- R43-1c | 2026-12-21 | LOCKED | Tom Round 43 1c | Require the exact select in both locked mocks.
+- R43-1d | 2026-12-21 | LOCKED | Tom Round 43 1d | Owner live verification requires a signed-in board with all managers and payroll.
