@@ -161,7 +161,7 @@
   function payCards(people,rows,bonus){
     const today=todayYMD(),quarter=d=>d.slice(0,4)+'Q'+Math.ceil(Number(d.slice(5,7))/3);
     return Grid(people.map(name=>{
-      const paid=rows.flatMap(r=>r.credits.filter(v=>v.name===name&&v.date<=today&&v.date.slice(0,4)===today.slice(0,4)));
+      const paid=rows.flatMap(r=>[...r.credits,...(r.vendors||[])].filter(v=>v.name===name&&v.date<=today&&v.date.slice(0,4)===today.slice(0,4)));
       const due=rows.filter(r=>r.owed[name]).reverse();
       const balance=paySum(due.map(r=>r.owed[name])),estimate=due.some(r=>r.estimate);
       const building=paySum(rows.filter(r=>r.building).map(r=>r.sums[name]||0));
@@ -173,8 +173,8 @@
       };
       return ItemCard({title:name,body:'<div>Balance owed'+(estimate?' (est.)':'')+'</div><strong class="due44">'+fmtPay(balance)+'</strong>'+
         (due.length>1?'<details><summary>'+dates+'</summary>'+due.map(r=>'<div>'+timing(r)+' · '+fmtPay(r.owed[name])+(r.estimate?' est.':'')+'</div>').join('')+'</details>':'<div>'+dates+'</div>')+
-        (rows.flatMap(r=>r.vendors||[]).filter(s=>s.name===name).map(s=>'<small>Vendor payment '+payDate(s.date)+' · '+fmtPay(s.gross)+'</small>').join(''))+
-        (rows.some(r=>r.missing?.includes(name))?'<small>No payment found</small>':'')+
+        (rows.some(r=>r.vendors?.some(s=>s.name===name))?'<small>Paid by vendor payment</small>':'')+
+        (rows.some(r=>r.missing?.includes(name))?'<small>No payment found'+(paid.length?' for remaining periods':'')+'</small>':'')+
         paidLine('Paid year to date',paid)+paidLine('Paid quarter to date',paid.filter(v=>quarter(v.date)===quarter(today)))+
         (bonus?'':'<small>Building '+fmtPay(building)+' est.</small>')});
     }).join(''));
@@ -264,7 +264,7 @@
       const rows=data.rows,owed={};
       for(const r of rows){
         r.credits=r.slips.filter(v=>v.date<=today);
-        r.paid=sum(r.credits.map(s=>s.gross));
+        r.paid=sum([...r.credits,...r.vendors.filter(s=>s.date<=today)].map(s=>s.gross));
         r.future={};r.owed={};r.missing=[];r.estimate=!r.reported;
         for(const n of people){
           const checks=r.slips.filter(s=>s.name===n),future=checks.filter(s=>s.date>today).sort((a,b)=>a.date.localeCompare(b.date));

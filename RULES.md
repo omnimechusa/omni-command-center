@@ -1022,7 +1022,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R44-ADD2-J | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 J | Report each add-on result separately and keep private figures out of the report.
 
 ## Round 45 and add-ons
-- R45-A | 2026-12-21 | LOCKED | Tom Round 45 A1-A9 | Owner commission cards use calendar pay dates, closed balances, separate building work, verified vendor evidence and final payroll. Keep each half and one newest-first year table with job detail.
+- R45-A | 2026-12-21 | LOCKED | Tom Round 45 A1-A9 | Owner commission cards use calendar pay dates, closed balances, separate building work, verified vendor payments for nonemployees and final payroll for employees. Keep each half and one newest-first year table with job detail.
 - R45-B | 2026-12-21 | LOCKED | Tom Round 45 B1-B9 | Bonuses follows Commissions on the private owner board. Verify gross slips and shares in cents. Exclude paid jobs and show reasons, eligibility assumptions and pool math. Hide unreconciled numbers.
 - R45-BX | 2026-12-21 | LOCKED | Tom Round 45 add-on 1 lines 1-8 | Full-year December bonus slips get a Christmas row and card splits. Show take-home, gross, taxes and cost. Exclude from pool and owed. Flag ambiguous December slips. Supersedes the original B5 fold.
 - R45-C | 2026-12-21 | LOCKED | Tom Round 45 C1-C11 | Seven Pacific dispatch weeks only. Preserve Friday roll and holiday marks. Keep navigation on data refresh and reset it on a new visit. Separate active non-billable calendar entries by hour type. Keep legacy feeds and last good data with a warning.
