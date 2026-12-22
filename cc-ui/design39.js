@@ -4,14 +4,6 @@
  const all=(parent,selector)=>[...parent.querySelectorAll(selector)];
  const oldActionable=ui.actionable;
  ui.actionable=m=>oldActionable(m)&&!/(?:^|\b)(?:fyi\b|pto\b|paid time off|out of office|proposal (?:has been |was )?sent|(?:change|reset)(?: your)? password|password (?:change|reset)|newsletter|auto(?:matic)? reply|undeliverable|calendar notification)/i.test(m.subject||m.t||'');
- const priorWork=workItems;
- workItems=async function(...args){
-  const rows=await priorWork.apply(this,args);
-  return rows.filter(r=>{
-   const at=Math.max(...[r.up,r.last?.at,r._at].map(v=>Date.parse(v)||0));
-   return !r.is_archived&&!r.archived_at&&!r.archived&&!r._deleted&&!/^(?:closed|archived|done|complete)$/i.test(r.s)&&at>=Date.now()-CHAT_MAX_DAYS*86400000;
-  });
- };
  const priorTodo=V.command_todo;
  V.command_todo=async function(...args){
   const tasks=new DOMParser().parseFromString(await priorTodo.apply(this,args),'text/html').body;

@@ -76,3 +76,10 @@ C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh
 - J1–7 specific replacement of G1. PC voice_learner/learn.py decide, metrics, guarded profile publication and status. Existing register-task.ps1 only after the acceptance gate.
 - K1–3 cc-ui/ops.js dispatch availability only, using observed PC task timings.
 - L1–3 PC incidents/pull_incidents.py receipt reconciliation before existing incident output. No schedule or business data changes.
+
+## Round 47 | 2026-12-22
+- A1–A8 and add-on 1–2,4–5 > tools/chat_export24.py fetch_seat, reconcile, run and tools/pc24.py chat timing with deployed equivalents > both open inventories persist with refresh status, only the chat cadence changes.
+- B1–B5, C1–C6 and add-on 3–5 > lib/chat-jobs47.js grouping, lib/queue.js merge, lib/command24.js uniqueChats, lib/chat-controls28.js filter/sort, app2.js chats/workItems, cc-ui/design39.js workItems filter, app24.js chatCard and Work/Personal view, index.html and sw.js module loading > one line per job on these two lists with copies, counts, status, last activity and remaining work. Preserve other surfaces and badge rules.
+- D,E and add-on 6 > tools/locked/round47.cjs and tools/locked/test_chat47.py, tools/test-round26.cjs duplicate expectation, package.json locked script, tools/locked/baseline.json, RULES.md > regression coverage only.
+- Release > version stamps via tools/round31/build_piece31.py in index.html, sw.js, manifest.webmanifest, cc/lib/ccv.js, app17.js, lib/update25.js, tools/test-round25.cjs, package.json and version.json. No other visual changes.
+- C4 and add-on 3 > lib/storage23.js preference > keep the two chat sort settings across board reloads. Startup otherwise clears those settings.

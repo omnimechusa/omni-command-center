@@ -221,15 +221,21 @@ def team_wrap_projection(root=None):
     return meta
 
 
+def chat_due(at, last):
+    from zoneinfo import ZoneInfo
+    pacific = ZoneInfo('America/Los_Angeles')
+    current = at.astimezone(pacific)
+    return 5 <= current.hour <= 22 and (
+        not last or datetime.fromisoformat(last).astimezone(pacific) < current.replace(minute=0, second=0, microsecond=0))
+
+
 def run(force=False):
     HOME.mkdir(parents=True, exist_ok=True)
     state_path = HOME / 'state.json'
     state = read(state_path, {})
     at = datetime.now(timezone.utc)
     request = read(CO / 'boards/cc/chat-refresh.json', {})
-    due_chat = force or request.get('requestedAt', '') > state.get('chatRequest', '') or (
-        at.astimezone().hour in (5, 12, 18) and at.astimezone().minute >= 52 and
-        (at - datetime.fromisoformat(state.get('chatAt', '2000-01-01T00:00:00+00:00'))).total_seconds() > 1800)
+    due_chat = force or request.get('requestedAt', '') > state.get('chatRequest', '') or chat_due(at, state.get('chatAt'))
     if due_chat:
         spec = importlib.util.spec_from_file_location('chat_export24', HOME / 'chat_export24.py')
         module = importlib.util.module_from_spec(spec)

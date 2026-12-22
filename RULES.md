@@ -290,8 +290,8 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R27-C16 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C16 | Drafts button, last two weeks, full message/signature/attachments
 - R27-C17 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C17 | Real reply backlog, never imply full draft coverage
 - R27-C18 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C18 | Work/Personal full bubbles, grouped by project
-- R27-C19 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C19 | Reply newest chat in its own project; one card per thing across seats
-- R27-C20 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C20 | Answered chats move down; archive and Done groups
+- R27-C19 | 2026-12-16 | superseded by 2026-12-22 R47-B | REQUIREMENTS-27.md C19 | Reply newest chat in its own project; one card per thing across seats
+- R27-C20 | 2026-12-16 | superseded by 2026-12-22 R47-C | REQUIREMENTS-27.md C20 | Answered chats move down; archive and Done groups
 - R27-C21 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C21 | Right panel New chat/project, Queue and Ask Claude
 - R27-C22 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C22 | Both Claude seats export current full messages
 - R27-C23 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C23 | To Do only Tom Current To Do, urgent first, Waiting right
@@ -1044,3 +1044,10 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R46-J | 2026-12-21 | LOCKED | Round 46 add-on 3 J1–7 | Filter no-footer mail against drafts, queue and three-recipient 12-word runs. Phone-footer examples only. Protect authored sections, validate dry-run range, publish status and register daily only after verification.
 - R46-K | 2026-12-21 | LOCKED | Round 46 add-on 3 K1–3 | Dispatch warning follows failed or missing weeks and actual Pacific pull windows. Show last update overnight.
 - R46-L | 2026-12-21 | LOCKED | Round 46 add-on 3 L1–3 | Resolve dayplan incidents with exact fallback receipts or later completion. Keep partial reasons visible.
+
+## Round 47 | Command open chats
+- R47-A | 2026-12-22 | LOCKED | Round 47 A1-A8 and add-on 1-2,4-5 | Use the existing PC loop hourly 05 through 22 Pacific plus manual Refresh chats. GET each seat in pages of 50 until empty. Deduplicate by ID, reject archive markers and apply no age limit. Reuse unchanged exchanges. Preserve last good detail and failed seats. Verify missing IDs individually, retaining unseen rows unless archived or 404, and log removals locally. Count chats, tasks, open and unseen per seat. Label unrefreshed private task seeds. No new task or model run.
+- R47-B | 2026-12-22 | LOCKED | Round 47 B1-B5 and add-on 3-5 | Group both lists before partitioning, normalize seat tags, date, status and punctuation, keep placeholders, archive collections and same-seat identical titles distinct. Prefer current over superseded, then active seat, then newest. Use its tab. Preserve surviving copies and show every other seat, date and link.
+- R47-C | 2026-12-22 | LOCKED | Round 47 C1-C6 and add-on 3 | Show both-seat totals, tab count, title, project, seat, link, newest copy activity and remaining work from the read-only file with stale date or missing text. Preserve project groups and saved sort. Default newest first. Search and filter all copies. Use Cowork links for tasks. Board Done and Archive requested are labels. Preserve action badge eligibility.
+- R47-D | 2026-12-22 | LOCKED | Round 47 D and add-on 6 | Lock paging, retention, refresh cadence, task IDs, status, grouping, sort, filtered copies, new arrivals, archive fallback and complete disjoint tabs with synthetic checks.
+- R47-E | 2026-12-22 | LOCKED | Round 47 E and add-on 6 | Verify server, file, required IDs and lines per seat, including two real pulls an hour apart. Keep titles and differences private. Store test output only in the local round directory. No chat mutations.

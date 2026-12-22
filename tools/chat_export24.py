@@ -2,7 +2,7 @@
 
 Run on Tom's PC. Never prints HTTP bodies, cookies or credential values.
 """
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 import argparse
 import json
@@ -89,7 +89,112 @@ def branch(payload):
     return sorted(messages, key=lambda m: m.get('created_at', ''))
 
 
-def fetch_seat(seat):
+def archived(chat):
+    return chat.get('is_archived') or chat.get('archived_at')
+
+
+def inventory(get):
+    opened, closed = {}, set()
+    offset = 0
+    while True:
+        page = get('/chat_conversations?is_archived=false&limit=50&offset=' + str(offset))
+        if isinstance(page, dict):
+            page = page.get('data', page.get('conversations'))
+        if not isinstance(page, list):
+            raise RuntimeError('chat_list_shape_changed')
+        if not page:
+            return opened, closed
+        for chat in page:
+            key = chat.get('uuid') or chat['id']
+            if archived(chat):
+                closed.add(key)
+                opened.pop(key, None)
+            elif key not in closed and (key not in opened or
+                                        (chat.get('updated_at') or '') > (opened[key].get('updated_at') or '')):
+                opened[key] = chat
+        offset += 50
+
+
+def load_exchange(detail):
+    if not isinstance(detail.get('chat_messages', detail.get('messages')), list):
+        raise RuntimeError('conversation_shape_changed')
+    selected = branch(detail)
+    last = exchange(selected)
+    if selected and not (last['human'] or last['assistant']):
+        raise RuntimeError('conversation_messages_unreadable')
+    if any(m.get('truncated') or any(b.get('truncated') for b in m.get('content', [])
+                                    if b.get('type') == 'text') for m in selected[-2:]):
+        raise RuntimeError('conversation_messages_truncated')
+    return last
+
+
+def collect(seat, get, previous, stats, seeds, removed):
+    email = SEATS[seat]
+    saved = {r[0]: r for r in previous if r[4] == email}
+    opened, closed = inventory(get)
+    projects = get('/projects')
+    if isinstance(projects, dict):
+        projects = projects.get('data', projects.get('projects', []))
+    names = {p['uuid']: p['name'] for p in projects if p.get('uuid') and p.get('name')}
+    stats.update(serverOpen=len(opened), detailReads=0, detailFailures=0, missingChecks=0)
+    result = []
+    for key, chat in opened.items():
+        old = saved.get(key)
+        updated = chat.get('updated_at') or (old[3] if old else '')
+        last = dict(old[7]) if old and len(old) > 7 and isinstance(old[7], dict) else {}
+        last.pop('notSeen', None)
+        last.pop('taskStatus', None)
+        detail = {}
+        if not key.startswith('cse_') and (not old or updated != old[3]):
+            stats['detailReads'] += 1
+            try:
+                detail = get('/chat_conversations/' + key + '?tree=True&rendering_mode=messages')
+                if archived(detail):
+                    closed.add(key)
+                    stats['serverOpen'] -= 1
+                    continue
+                last = load_exchange(detail)
+            except Exception:
+                detail = {}
+                last['detailFailed'] = True
+                stats['detailFailures'] += 1
+        last['createdAt'] = chat.get('created_at') or detail.get('created_at') or last.get('createdAt', '')
+        project = chat.get('project') or detail.get('project') or {}
+        name = project.get('name') if isinstance(project, dict) else names.get(project)
+        name = name or names.get(chat.get('project_uuid')) or ''
+        if old and 'project' not in chat and 'project_uuid' not in chat and not name:
+            name = old[2]
+        result.append([key, chat.get('name') or '', name, updated, email,
+                       'personal' if name == 'Personal Command' else '', [email], last])
+
+    for key, old in saved.items():
+        if key in closed:
+            removed.append((old, 'archived'))
+        elif key not in opened and not key.startswith('cse_'):
+            stats['missingChecks'] += 1
+            try:
+                detail = get('/chat_conversations/' + key)
+                if archived(detail):
+                    removed.append((old, 'archived'))
+                    continue
+            except FileNotFoundError:
+                removed.append((old, '404'))
+                continue
+            except Exception:
+                pass
+            result.append(old[:7] + [dict(old[7] if len(old) > 7 else {}, notSeen=True)])
+    # Private fallback for Cowork when Recents is unavailable. Never infer
+    # a task deletion from its absence on the conversation endpoint.
+    tasks = {key: row[1] for key, row in saved.items() if key.startswith('cse_')}
+    tasks.update(seeds)
+    for key, title in tasks.items():
+        if key.startswith('cse_') and key not in opened and key not in closed:
+            row = saved.get(key, [key, title, '', '', email, '', [email], {}])
+            result.append(row[:7] + [dict(row[7], taskStatus='Task - not refreshed')])
+    return result, [{'name': name, 'id': key, 'seat': email} for key, name in names.items()]
+
+
+def fetch_seat(seat, previous, stats, removed):
     import requests
     credential = secret(seat)
     org = credential['organization']
@@ -102,45 +207,16 @@ def fetch_seat(seat):
                 raise RuntimeError('session_expired_http_' + str(response.status_code))
             if response.status_code == 403:
                 raise RuntimeError('claude_access_denied_403')
+            if response.status_code == 404:
+                raise FileNotFoundError('claude_http_404')
             if response.status_code != 200:
                 raise RuntimeError('claude_http_' + str(response.status_code))
             try:
                 return response.json()
             except ValueError:
                 raise RuntimeError('relogin_required') from None
-        chats = get('/chat_conversations')
-        projects = get('/projects')
-        if isinstance(chats, dict):
-            chats = chats.get('data', chats.get('conversations'))
-        if not isinstance(chats, list):
-            raise RuntimeError('chat_list_shape_changed')
-        if isinstance(projects, dict):
-            projects = projects.get('data', projects.get('projects', []))
-        project_names = {p.get('uuid'): p.get('name', '') for p in projects if isinstance(p, dict)}
-        result = []
-        cutoff = datetime.now(timezone.utc) - timedelta(days=14)
-        for chat in chats:
-            if chat.get('is_archived') or chat.get('archived_at'):
-                continue
-            updated = chat.get('updated_at', '')
-            if not updated or datetime.fromisoformat(updated.replace('Z', '+00:00')) < cutoff:
-                continue
-            detail = get('/chat_conversations/' + chat['uuid'] + '?tree=True&rendering_mode=messages')
-            project = chat.get('project') or detail.get('project') or {}
-            name = project.get('name', '') if isinstance(project, dict) else project_names.get(project, '')
-            name = name or project_names.get(chat.get('project_uuid'), '')
-            selected = branch(detail)
-            last = exchange(selected)
-            if selected and not (last['human'] or last['assistant']):
-                raise RuntimeError('conversation_messages_unreadable')
-            if any(m.get('truncated') or any(b.get('truncated') for b in m.get('content', [])
-                                           if b.get('type') == 'text') for m in selected[-2:]):
-                raise RuntimeError('conversation_messages_truncated')
-            result.append([chat['uuid'], chat.get('name', ''), name, updated,
-                           SEATS[seat], 'personal' if name == 'Personal Command' else '',
-                           [SEATS[seat]], last])
-        return result, [{'name': p.get('name'), 'id': p.get('uuid'), 'seat': SEATS[seat]}
-                        for p in projects if p.get('name') and p.get('uuid')]
+        seeds = saved_json(Path(__file__).with_name('chat-tasks47.json'), {}).get(seat, {})
+        return collect(seat, get, previous, stats, seeds, removed)
 
 
 def reconcile(previous, previous_projects, previous_meta, current, projects, states):
@@ -151,6 +227,10 @@ def reconcile(previous, previous_projects, previous_meta, current, projects, sta
     stamps = {seat: state['at'] if state['ok'] else previous_meta.get('seatUpdatedAt', {}).get(seat) or previous_meta.get('updated') for seat, state in states.items()}
     for seat, state in states.items():
         state['sourceAsOf'] = stamps[seat]
+        rows = [r for r in combined.values() if r[4] == seat]
+        tasks = sum(r[0].startswith('cse_') for r in rows)
+        state.update(chats=len(rows) - tasks, tasks=tasks, open=len(rows),
+                     keptButNotSeen=sum(bool(r[7].get('notSeen')) for r in rows if len(r) > 7))
     source_stamps = [at for at in stamps.values() if at]
     metadata = {'updated': min(source_stamps) if source_stamps else None, 'seatUpdatedAt': stamps,
                 'seatStatus': states, 'complete': not failed, 'lastSuccessfulRefresh': max((s['at'] for s in states.values() if s['ok']), default=None),
@@ -167,23 +247,32 @@ def saved_json(path, default):
 
 
 def run():
+    path = CO / 'boards/cc/chats.json'
+    previous = json.loads(path.read_text('utf-8-sig')) if path.exists() else []
     results, projects, states = [], [], {}
     for seat, email in SEATS.items():
         try:
-            chats, ps = fetch_seat(seat)
+            stats, removed = {}, []
+            chats, ps = fetch_seat(seat, previous, stats, removed)
+            if removed:
+                log = Path('C:/OmniAgent/local/proof/47/removed.jsonl')
+                log.parent.mkdir(parents=True, exist_ok=True)
+                with log.open('a', encoding='utf8') as out:
+                    for row, reason in removed:
+                        print(json.dumps(dict(at=now(), seat=seat, id=row[0], title=row[1], reason=reason)), file=out)
             results.extend(chats)
             projects.extend(ps)
-            states[email] = {'ok': True, 'at': now(), 'chats': len(chats)}
+            states[email] = {'ok': True, 'at': now(), **stats}
         except Exception as error:
             reason = str(error) if isinstance(error, RuntimeError) else type(error).__name__
             states[email] = {'ok': False, 'at': now(), 'reason': reason,
                 'action': 'Sign in to claude.ai as ' + email + '; refresh its Omni/Claude credential using save-claude-session24.ps1.'}
-    rows, projects, meta = reconcile(saved_json(CO / 'boards/cc/chats.json', []),
+    rows, projects, meta = reconcile(previous,
         saved_json(CO / 'boards/cc/projects.json', {}).get('projects', []),
         saved_json(CO / 'boards/cc/chats-meta.json', {}), results, projects, states)
     status = {'updatedAt': now(), 'seats': states, 'writer': 'PC chat_export24.py'}
-    atomic(CO / 'boards/cc/chat-status24.json', status)
     if not any(state['ok'] for state in states.values()):
+        atomic(CO / 'boards/cc/chat-status24.json', status)
         print('Both seats failed; all last-good chat/project data preserved.')
         return 2
     for name in ['chats.json', 'chats-meta.json']:
@@ -194,6 +283,7 @@ def run():
     atomic(CO / 'boards/cc/chats.json', rows)
     atomic(CO / 'boards/cc/projects.json', {'updatedAt': now(), 'projects': projects})
     atomic(CO / 'boards/cc/chats-meta.json', {**meta, 'chats': len(rows)})
+    atomic(CO / 'boards/cc/chat-status24.json', status)
     complete = all(state['ok'] for state in states.values())
     print('Chat GET export: ' + str(len(rows)) + ' conversations; ' + ('both seats current' if complete else 'failed seat retained with its original source date'))
     return 0 if complete else 2
