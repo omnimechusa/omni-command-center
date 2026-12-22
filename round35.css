@@ -251,8 +251,6 @@ body[data-cc-section="command"]:not([data-review-frozen35]) #view:has(.needs-boa
   gap:13px;
 }
 .needs-board34 .dashboard-box24[data-empty35] {opacity:.78;}
-#sub:has([data-s="work"].on) ~ #view :is(.card,.list18),#sub:has([data-s="personal"].on) ~ #view :is(.card,.list18) {max-width:43rem;}
-body:has(#sub [data-s="admin"].on) #view .card {max-width:42rem;}
 body:has(#sub .jump-list35) #view .management-people35 {display:none;}
 
 body:not([data-review-frozen35]) #view :is(.field-report-current,.previous-report) > .seg:has([data-x="fieldPhoto1204"]) {

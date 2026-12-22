@@ -992,3 +992,20 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-11 | 2026-12-21 | LOCKED | Tom Round 43 11 | Audit deployed routes at both widths against the baseline. Keep owner evidence private.
 - R43-12 | 2026-12-21 | LOCKED | Tom Round 43 12 | Restrict corrections to five authorized Pipe lines and validate the insulation length.
 - R43-13 | 2026-12-21 | LOCKED | Tom Round 43 13 | Restore the authorized Duct rate date. Advance only on actual rate changes.
+- R44-1 | 2026-12-21 | LOCKED | Tom Round 44 1 | Private pre-tax commissions use applied periods, dated roles, held missing shares, the Joyce acceptance gate and payroll evidence. No assumed maintenance split.
+- R44-2 | 2026-12-21 | LOCKED | Tom Round 44 2 | Show equal per-person cards, periods and single-job breakdowns with rates and source math. Keep historical balances folded.
+- R44-3 | 2026-12-21 | LOCKED | Tom Round 44 3 | Use shared problem, good and information bubbles for card facts. Keep all words within the card.
+- R44-4 | 2026-12-21 | LOCKED | Tom Round 44 4 | Fill shared content width. Preserve column counts and equal sizes in each group, with one column on phones.
+- R44-5 | 2026-12-21 | LOCKED | Tom Round 44 5 | Never show a canned, templated or guessed reply line. A reply box is either a real draft written for that email or empty.
+- R44-5c | 2026-12-21 | LOCKED | Tom Round 44 5c | Only exact current waiting messages may get drafts. Draft and ideas runners require Claude approval before production.
+- R44-6 | 2026-12-21 | LOCKED | Tom Round 44 6 | Source signature logos only from matching inline CIDs. Preview the verified image and fail closed on attachment failure.
+- R44-7 | 2026-12-21 | LOCKED | Tom Round 44 7 | Verify outstanding R43 evidence only in an existing authenticated session.
+- R44-1A | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1A | Rev 4 replaces prior acceptance. Explain deviations above two percent by job.
+- R44-1B | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1B | Rebuild the first window only from rev30. Block later windows if any check fails.
+- R44-1C | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1C | The service manager changes from Tom to Tim at the beginning of the January 15 period.
+- R44-1D | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1D | Use zero-based live jobs, the most recent eligible maintenance account manager and workbook project fallback. Hold missing project attribution.
+- R44-1E | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1E | Only commission-bearing jobs in estimated periods can require a live correction.
+- R44-1F | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1F | Follow job department even on replacements. Treat no department as service. Exclude warranty work.
+- R44-1G | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1G | Separate old unmatched invoices, verifying prior payment against Joyce records.
+- R44-1H | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1H | Service starts with the August 15 applied period.
+- R44-2I | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 2I | Review every add-on requirement separately without publishing private amounts.

@@ -208,14 +208,16 @@
       }
     }
     // Existing suggestions and manual edits are the original reply source.
-    if (RQ.edit[mail.imid] == null) body.textContent = withGreeting(body.value || ui.suggest39?.(mail), mail.fromName);
+    if (RQ.edit[mail.imid] == null) body.textContent = mail.draft||mail.options?.length?body.value:'';
+    if(!body.textContent.trim()&&actions&&!actions.querySelector('[data-x="rqdraft"]'))actions.insertAdjacentHTML('beforeend','<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'">Have Claude draft it</button>');
+
     head?.remove();
     original?.remove();
     body.remove();
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const context = (incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>Incoming message</h4>' +
+    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>Incoming message</h4>' +
       threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
       title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),
@@ -456,9 +458,14 @@
       kind === 'mailbox' ? () => CCTeamData24.signature() : () => tomSignature.load();
     Promise.resolve().then(load).then(html => {
       if (epoch === CCProfiles.epoch && button.isConnected) sheet('<h2>' + escape(signatureName(kind)) +
-        '</h2><div class="mailbody cc-email-signature-preview">' + (html ? sanitize(html) : 'Signature unavailable.') + '</div>');
+        '</h2><div class="mailbody cc-email-signature-preview">' + (html ? (kind==='billing'?sanitize(html):CCSignature.preview(html)) : 'Signature unavailable.') + '</div>');
     }).catch(error => {
-      if (epoch === CCProfiles.epoch && button.isConnected) toast(error.message || 'Signature unavailable.');
+      if (epoch === CCProfiles.epoch && button.isConnected) {
+        const parent=button.closest('.cc-email-card')||button.parentElement;
+        let errorBox=parent.querySelector('[data-signature-error]');
+        if(!errorBox){errorBox=document.createElement('p');errorBox.dataset.signatureError='';errorBox.setAttribute('role','alert');parent.append(errorBox)}
+        errorBox.textContent=error.message || 'Signature unavailable.';
+      }
     }).finally(() => { button.disabled = false; });
   });
 
@@ -557,6 +564,8 @@
         const draft = await gw('/me/messages/' + encodeURIComponent(mail.gid) + '/createReply', {method:'POST', body:{}}, scopes(), 'Creating Outlook draft');
         if (!draft?.id) throw Error('Outlook did not confirm the draft.');
         try {
+          CCProfiles.stable(epoch);
+          await CCSignature.attach(signature,file=>gw('/me/messages/'+encodeURIComponent(draft.id)+'/attachments',{method:'POST',body:file},scopes(),'Attaching signature logo'));
           CCProfiles.stable(epoch);
           await gw('/me/messages/' + encodeURIComponent(draft.id), {method:'PATCH', body:{
             toRecipients, subject:subjectText,
