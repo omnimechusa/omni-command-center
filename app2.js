@@ -295,11 +295,11 @@ L.chats = () => data('chats', async () => {
     spJSON(board('cc/lastreplies.json')).catch(() => null),
     L.queue().catch(() => ({docs:{}}))
   ]);
-  if (!Array.isArray(chats) && !meta && !Object.values(queue.docs || {}).some(d => d.newChat)) throw new Error('Chat sources unavailable');
+  if (!Array.isArray(chats) && (meta || !Object.values(queue.docs || {}).some(d => d.newChat))) throw new Error('Chat sources unavailable');
   const names = nameData?.names || {};
   const rows = CCChats.merge(chats, queue);
   rows.forEach(c => { names[c[0]] = {n:c[1], p:c[2]}; });
-  return {chats:rows,last:last || {},meta,names};
+  return {chats:rows,inventory:CCChats.merge(chats, []),last:last || {},meta,names};
 }, 2);
 const chatRefresh = CCChats.refresh({
   get:store.get.bind(store), set:store.set.bind(store),
@@ -339,14 +339,14 @@ setInterval(async () => {
   } catch (_) { /* Retain the visible list and any unsent instructions. */ }
   finally { workQueuePoll059 = false; }
 },15000);
-/* CHAT HYGIENE (ORG-044, Tom 12/2 "the work tab isn't cleaning things that get finished ... Personal has duplicate cards, only one account or chat should be active per thing"):
-   one card per chat name (the newest copy wins, so a chat carried from engineering@ to tcm@ shows once), and nothing idle 14+ days. */
+/* Action feeds keep their existing recency and status rules. */
 const CHAT_MAX_DAYS = 14;
-const chatKey = n => String(n || '').toLowerCase().replace(/\[eng clone\]|\(continued[^)]*\)/g, '').replace(/^\s*(done|holding)\s*[-:]\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
-function chatHygiene(rows) { const cut = Date.now() - CHAT_MAX_DAYS * 864e5, seen = new Set(), out = [];
-  [...rows].sort((a, b) => String(b[3] || '').localeCompare(String(a[3] || ''))).forEach(r => { const k = chatKey(r[1]) || r[0]; const t = Date.parse(String(r[3] || '').length === 16 ? r[3] + 'Z' : r[3]);
-    if (seen.has(k) || (!isNaN(t) && t < cut)) return; seen.add(k); out.push(r); });
-  return out; }
+function actionChats(rows) {
+  return rows.filter(r=>{
+   const at=Math.max(...[r.up,r.last?.at,r._at].map(v=>Date.parse(v)||0));
+   return !r.is_archived&&!r.archived_at&&!r.archived&&!r._deleted&&!/^(?:closed|archived|done|complete)$/i.test(r.s)&&at>=Date.now()-CHAT_MAX_DAYS*86400000;
+  });
+}
 const chatTimestamp1204 = value => Date.parse(String(value || '').length === 16 ? value + 'Z' : value);
 const chatWithin1204 = (value, hours) => { const age = Date.now() - chatTimestamp1204(value); return age >= 0 && age < hours * 36e5; };
 const staleChatBanner = ch => {
@@ -366,23 +366,29 @@ const WSTAT = {open: ['Open chat', ''], archived: ['Archived', 'g'], you: ['Need
 async function workItems(personal = false) {
   const [w, ch, q] = await Promise.all([dbLoad('cc', 'work', 5), L.chats(), L.queue().catch(() => ({docs: {}})), loadSunk()]);
   const over = w.docs || {}, inbox = docsOf(q), items = [], used = new Set();
-  ch.chats.forEach(([u, n, p, up, seat, tag, seats]) => { if (isPersonalChat(n, p, tag) !== personal) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
+  const openList = personal === null;
+  const source = openList ? ch.inventory || ch.chats : ch.chats;
+  source.forEach(([u, n, p, up, seat, tag, seats, exchange]) => {
+    const onPersonal = isPersonalChat(n, p, tag);
+    if (!openList && onPersonal !== personal) { used.add(u); return; } const o = over[u] || Object.entries(over).map(([id, v]) => Object.assign({id}, v)).find(v => v.chat === u);
     items.push(Object.assign({id: u, n, p: p || 'No project', s: 'open', next: '', chat: u, up, seat: (seats || [seat]).filter(Boolean).join(' + ')}, o || {},
+      openList ? {id:u,chat:u,n:n||'(untitled)',p:p||'No project',up,seat,personal:onPersonal,exchange,created:exchange?.createdAt||''} : {},
       {active: chatWithin1204(up,24) && !!o && /^(you|claude|wait)$/.test(o.s||'') && chatWithin1204(o._at,14*24)})); used.add((o && o.id) || u); used.add(u); });
   const liveOver = v => /^(you|claude|wait)$/.test(v.s || '') && v._at && Date.now() - Date.parse(v._at) < CHAT_MAX_DAYS * 864e5;   /* a closed chat's old next-step note isn't work */
-  Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted || !liveOver(v)) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
+  if (!openList) Object.entries(over).forEach(([id, v]) => { if (used.has(id) || v._deleted || !liveOver(v)) return; const isChat = /^[0-9a-f-]{36}$/.test(id);
     const nm = ch.names[id] || ch.names[v.chat] || {};
     if(personal !== isPersonalChat(v.n||v.title||nm.n,v.p||v.proj||nm.p)) return;
     items.push(Object.assign({id, up: v._at || '', chat: isChat ? id : v.chat}, v, {n: v.n || v.title || nm.n || String(v.next || '').split(/[.;:]/)[0].slice(0, 70) || id, p: v.p || v.proj || nm.p || '', s: v.s || 'open'})); });
   const RESP = {reply: 'Sent', approve: 'Approved', reject: 'Rejected', newchat: 'Sent to a new chat', email: 'Sent', fix: 'Sent'};
-  return items.map(x => { x.p = PALIAS[x.p] || x.p || x.proj || 'No project';
+  const rows = items.map(x => { x.p = PALIAS[x.p] || x.p || x.proj || 'No project';
     const nc = inbox.filter(i => i.ref === x.id && i.newChat).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
-    x.live = (nc && nc.newChat) || x.chat2 || x.chat; const Lr = x.chat && ch.last[x.chat]; x.last = Lr;
+    x.live = openList ? x.chat : (nc && nc.newChat) || x.chat2 || x.chat; const Lr = x.chat && ch.last[x.chat]; x.last = Lr;
     const act = [x.up, Lr && Lr.at].filter(v => v && v < '9999').sort().pop() || '';
     const r = inbox.filter(i => (i.ref === x.id || (x.chat && i.chat === x.chat)) && RESP[i.kind]).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
     if (r && r.status !== 'needs you' && r.status !== 'error' && String(r.createdAt || '').slice(0, 16) > act.slice(0, 16)) { x.moving = 1; x.respKind = RESP[r.kind] + (r.status === 'done' ? ' · delivered' : ' · queued'); x.respAt = r.createdAt; }
     x.replies = inbox.filter(i => i.ref === x.id).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 3);
     const sk = SUNK[sunkKey(x.id)]; x.sunk = !!(sk && sk.slice(0, 16) >= act.slice(0, 16)); return x; });
+  return openList ? rows : actionChats(rows);
 }
 const closedNext = v => /nothing( else)? (is )?open|^done|closed out|no action|archive unless|\bdone\b[^.]*\.\s*archive/i.test(v.next || '');
 function workCard(w) { const st = w.moving ? ['Moving to next step', 'g'] : WSTAT[w.s] || [w.s, ''];
