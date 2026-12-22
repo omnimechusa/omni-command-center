@@ -47,6 +47,8 @@
   configure();if(owner()){
    for(const tab of main18)for(const [key] of subsOf(tab)||[]){BADGE[tab+'_'+key]=actionCounts[tab+'_'+key]??0;if(!BADGE[tab+'_'+key])delete BADGE['__urgent_'+tab+'_'+key];}
    for(const [key,count] of Object.entries(actionCounts))BADGE[key]=count;
+   const visits=window.CCBadges27?.counts.get('service_todo');
+   if(visits!=null)BADGE.service_todo=visits;
   }};
  for(const key of ['feeds','seats','dash','systems'])V['admin_'+key]=async()=>owner()?original['command_'+key]():'';
  V.admin_boards=async()=>owner()?button('Manage board seats','boards24'):'';X.boards24=()=>{if(owner())boardsAdmin18();};
@@ -266,7 +268,12 @@
   return '<small class="source-age24" data-source24="'+esc(path)+'" title="'+esc(health.writer+'; '+reason+'; last-good source '+(health.asOf||'unknown'))+'">'+esc(path)+' · '+esc(date)+' · '+esc(health.writer||'Source writer')+' · '+esc(reason)+'</small>';
  }
  // Dashboard rows retain an exact item target; source counts are not action counts.
- const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${r.photos?.length&&window.CCPageViews31?CCPageViews31.photoStrip(r):''}${sourceAge24(r.sec,r.sub)}</button>`;
+ window.CCCommandCounts=(tasks,total,email)=>{
+  for(const [k,n] of Object.entries({command_todo:tasks,command_today:total,command_email:email})){
+    BADGE[k]=actionCounts[k]=n;window.CCBadges27?.counts.set(k,n);
+  }
+ };
+ const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-created="${esc(r.created||r.createdAt||r.received||r._at||r.date||'')}" data-event="${esc(r.eventText||'')}" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${r.photos?.length&&window.CCPageViews31?CCPageViews31.photoStrip(r):''}${sourceAge24(r.sec,r.sub)}</button>`;
  const box=(id,title,rows,tab,s,extra='')=>`<details class="dashboard-box24 band24-${id}" data-fold24="today.${id}"${store.get('fold24.today.'+id,true)?' open':''}><summary>${title}</summary><div class="dashboard-scroll24">${rows.map(dashboardRow).join('')||(!extra?'<p class="hint">Nothing needs you here.</p>':'')}${extra}</div><footer>${id==='calendar'?'<a class="btn" href="https://outlook.office.com/calendar/view/day" target="_blank" rel="noopener">Open Calendar</a>':routeButton('Open '+(TABS[tab]?.find(([key])=>key===s)?.[1]||names18[tab]||tab),tab,s)}</footer></details>`;
  const systemMap24=new Map(),eventMap24=new Map();
  async function queueReview43(queue){
@@ -330,9 +337,10 @@
   const failures=[];const load=(name,fn,fallback)=>Promise.resolve().then(fn).catch(e=>{failures.push({name,error:e});return fallback;});
   const [glance,needs,calendar,chats,ideas,jobsite,lead,alerts,bids,queue,todos,inbox,chatStatus,incidents,findings,wrap,follow,personal]=await Promise.all([
    load('Today actions',()=>glance6(),[]),load('Needs you',()=>needs24(),[]),load('Calendar',()=>L.calendar(),{value:[]}),load('Work chats',()=>workItems(false),[]),load('Ideas',()=>dbLoad('parking','items'),{docs:{}}),load('Job pages',()=>boardRead18('jobsite/needs.json'),{}),load('Lead times',()=>L.lead(),null),load('Lead alerts',()=>L.leadAlerts(),{}),load('Sales',()=>L.bids(),{}),load('Systems',()=>L.queue(),{docs:{}}),load('To Do',async()=>{const l=await mainList();return l?(await L.tasks(l.id)).value||[]:[];},[]),load('Email',()=>L.inboxFull(),{value:[]}),load('Chat sessions',()=>boardRead18('cc/chat-status24.json'),{}),load('Incidents',()=>L.incidents(),[]),load('Systems findings',()=>review1204(),{docs:{}}),load('Wrap-up',()=>wrapModel(),null),load('Sales follow-ups',()=>L.followups(),{docs:{}}),load('Personal chats',()=>workItems(true),[])]);
-  const taskRows=todos.filter(t=>core.open(t)&&!otherAction18(t.title)&&core.due(t,todayYMD())).map(t=>({sec:'command',sub:'todo',ref:t.id,t:t.title,key:'todo:'+t.id,lvl:String(t.dueDateTime.dateTime).slice(0,10)<todayYMD()?'late':'today'}));
+  const sources=await taskSources(),taskItems=todos.filter(core.open).map(t=>taskInfo(t,sources));
+  const taskRows=todos.filter(t=>core.open(t)&&!sources.ideas.has(t.id)).map(t=>({sec:'command',sub:'todo',ref:t.id,t:t.title,key:'todo:'+t.id,lvl:String(t.dueDateTime?.dateTime||'').slice(0,10)<todayYMD()?'late':'today'}));
   const replyState=await dbLoad('cc','replyq',2).catch(()=>({docs:{}})),replyByIm=new Map(docsOf(replyState).map(r=>[r.imid,r]));
-  const byThread=new Map();for(const m of core.latestInbox(inbox.value||[]).filter(m=>CCUI.actionable(m)&&core.mailNeedsAction(m,replyByIm.get(m.internetMessageId)||{}))){const key=m.id;if(!byThread.has(key))byThread.set(key,{sec:'command',sub:'email',ref:m.id,t:m.subject||'(no subject)',why:'Review or reply to '+(m.from?.emailAddress?.name||'sender'),key:'email:'+key,lvl:'needs-you'});}
+  const byThread=new Map();for(const m of core.latestInbox(inbox.value||[]).filter(m=>CCUI.actionable(m)&&core.mailNeedsAction(m,replyByIm.get(m.internetMessageId)||{}))){const key=m.id;if(!byThread.has(key))byThread.set(key,{sec:'command',sub:'email',ref:m.id,created:m.receivedDateTime,eventText:[m.subject,m.bodyPreview].join(' '),t:m.subject||'(no subject)',why:'Review or reply to '+(m.from?.emailAddress?.name||'sender'),key:'email:'+key,lvl:'needs-you'});}
   const emailRows=[...byThread.values()];
   const wrapRows=wrap?wMine(wrap).filter(a=>!isSunk(wKey(a))).map(a=>({...a,deadline:core.wrapDue(a.due,todayYMD())})).filter(a=>a.deadline&&a.deadline<=todayYMD()||/TODAY|URGENT|OVERDUE/.test(a.due)).map(a=>({sec:'construction',sub:'todo',ref:a.id||a.text,t:a.text,key:'wrap:'+wKey(a),why:a.due,lvl:a.deadline&&a.deadline<todayYMD()?'late':a.deadline===todayYMD()?'today':'needs-you'})):[];
   const items=core.unique([...glance.filter(r=>r.sec==='finance'||r.sec==='construction'&&r.sub==='checkins').map(r=>({...r,ref:r.id||r.ref||r.t})),...needs,...taskRows,...emailRows,...wrapRows]);
@@ -355,12 +363,12 @@
   if(lead)for(const area of ['construction','service'])actionCounts[area+'_leadtime']=new Set(leadTimes.alertsFor(leadTimes.rowsFrom(lead,area),alerts).filter(r=>['red','amber'].includes(r.severity)).map(r=>r.itemId)).size;
   const saleState=await salesActions24(bids,follow),saleRows=saleState.rows;BADGE.sales_act=saleRows.length;
   BADGE.command_today=actionCounts.command_today=core.unique([...actions,...department,...chatRows,...personalRows,...emailRows,...systems,...wrapRows,...saleRows]).length+(Number(jobsite.count)||0);
-  const bidRows=docsOf(bids).filter(b=>openBid1204(b)&&due1204(b.due)>=todayYMD()&&due1204(b.due)<=days1204(todayYMD(),7)).map(b=>({sec:'sales',sub:'due',ref:b.id,t:bName(b),why:[b.estimator,b.due].filter(Boolean).join(' - ')}));
+  const bidRows=docsOf(bids).filter(b=>openBid1204(b)&&due1204(b.due)&&due1204(b.due)<=days1204(todayYMD(),7)).map(b=>({sec:'sales',sub:'due',ref:b.id,t:bName(b),created:b.createdAt||b._at,why:[b.estimator,b.due,due1204(b.due)<todayYMD()?'Bid past due · no proposal sent':''].filter(Boolean).filter(Boolean).join(' - ')}));
   const fieldRows=items.filter(r=>r.lvl==='hold'&&r.sec==='construction'&&r.due&&r.due>=todayYMD()&&r.due<=days1204(todayYMD(),1));
   actionCounts.command_incidents=systems.length;
   const ideaRows=docsOf(ideas).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,4).map(r=>({sec:'ideas',sub:'parking',ref:r.id,t:r.title||r.text,why:r.source}));
   const selected=(sec,s)=>items.filter(r=>r.sec===sec&&(!s||r.sub===s));
-  return '<div class="dashboard24">'+box('plate','On my plate',core.unique([...actions.filter(r=>r.lvl==='today'||r.lvl==='late'&&r.sec==='command'&&r.sub==='todo'),...wrapRows,...personalRows,...needs.filter(r=>['construction','marketing'].includes(r.sec)&&r.lvl==='needs-you')]),'command','todo')
+  return '<div class="dashboard24" data-tasks="'+esc(JSON.stringify(taskItems))+'">'+box('plate','On my plate',core.unique([...actions.filter(r=>r.lvl==='today'||r.lvl==='late'&&r.sec==='command'&&r.sub==='todo'),...wrapRows,...personalRows,...needs.filter(r=>['construction','marketing'].includes(r.sec)&&r.lvl==='needs-you')]),'command','todo')
    +box('calendar','Calendar today',events,'command','today')+box('email','Email needing reply',emailRows,'command','email')+box('chats','Work chats waiting on Tom',chatRows,'command','work')+box('todo','To Do due / late',taskRows,'command','todo')
    +box('bids','Bids due '+bidRows.filter(r=>/\bTom\b|tcm@/i.test(r.why)).length+'/'+bidRows.filter(r=>!/\bTom\b|tcm@/i.test(r.why)).length,bidRows,'sales','due')+box('hold','Field holding things up',fieldRows,'construction','field')+box('permits','Permits and inspections',selected('permits'),'permits','insp')+box('lead','Lead time alerts',leadRows,'construction','leadtime')
    +box('construction','Construction needs you',selected('construction'),'construction','act')+box('service','Service needs you',selected('service'),'service','act')+box('sales','Sales needs you',saleRows,'sales','act')+box('marketing','Marketing needs you',selected('marketing'),'marketing','act')+box('finance','Finance needs you',selected('finance'),'finance','act')
@@ -400,7 +408,12 @@
     if(!controls)doc.querySelectorAll('.addrow').forEach(n=>n.remove());return doc.body.innerHTML;
   }finally{if(saved)mem['tasks.'+list.id]=saved;else delete mem['tasks.'+list.id];}};
   const urgent=my.filter(t=>core.due(t,todayYMD())).sort((a,b)=>String(a.dueDateTime.dateTime).localeCompare(String(b.dueDateTime.dateTime))),upcoming=my.filter(t=>!core.due(t,todayYMD()));
-  BADGE.command_todo=actionCounts.command_todo=urgent.length;const waiting=await waiting18(false),waitingTasks=waiting?(await L.tasks(waiting.id)).value||[]:[];
+  const kinds=await taskSources();
+  const restored=(await dbLoad('cc','command-cleared',0).catch(()=>null))?.docs||{};
+  BADGE.command_todo=actionCounts.command_todo=my.filter(t=>{
+    const event=commandEvent(t.title,commandDay());
+    return !kinds.ideas.has(t.id)&&(restored[t.id]?.undo||!restored[t.id]&&(!event||event>=commandDay()));
+  }).length;const waiting=await waiting18(false),waitingTasks=waiting?(await L.tasks(waiting.id)).value||[]:[];
   return drawer18('waiting','Waiting on others',waitingTasks.filter(core.open).length,waiting?await todoView(waiting,lists,null):'<p>Nothing waiting.</p>',
     '<div class="kpis todo-summary37">'+kpi(urgent.filter(t=>t.dueDateTime?.dateTime?.slice(0,10)<todayYMD()).length,'Overdue','hot')+
     kpi(urgent.filter(t=>t.dueDateTime?.dateTime?.slice(0,10)===todayYMD()).length,'Due today')+

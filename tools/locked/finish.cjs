@@ -80,7 +80,7 @@ const checks={
     "K12": "Number(qty).toFixed(2)"
   },
   "app35.js": {
-    "S3": "rows.filter(overdue)",
+    "S3": "CCMaint.cycles(m.trips)",
     "H2": "Willhoite"
   },
   "cc-ui/ops.js": {
@@ -142,7 +142,7 @@ async function verifyDrive(){
 }
 verifyDrive().then(()=>console.log('Round 41 ownership, overlap, roster and private-drive checks passed.'));
 
-for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', 'Alvina updated:', 'return count>1','Last good report retained'])assert(source.includes(text),text);
+for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', 'Alvina updated:', 'return count>2','Last good report retained'])assert(source.includes(text),text);
 
 {
  const mail=read('cc-ui/email.js');
@@ -155,7 +155,7 @@ for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', '
  for(const [input,label,color] of [['-'+String(1),'paid','bad'],['1','paid','good'],['1','overdue','bad'],['1','due soon','watch'],['1','in progress','progress'],['1','count','neutral']])assert.equal(tone(input,label),color);
  // R45 A2-A6 supersede the old single-period half-paid comparison.
  for(const token of ['r.slips.filter(v=>v.date<=today)','checks.filter(s=>s.date>today)',"r.paid?'Part paid':'Not paid'","r.delta=r.slips.length?",'sum(future.map(s=>s.gross))'])assert(source.includes(token),token);
- for(const t of ['Next payroll','Bank balance / WaFd','Not explained yet','Left after scheduled payments','bridge43','commission','jobPaidSnapshots'])assert(source.includes(t),t);
+ for(const t of ['weeklyCards','Bank balance / WaFd','Not explained yet','Left after scheduled payments','bridge43','commission','jobPaidSnapshots'])assert(source.includes(t),t);
  assert(read('cc-ui/ops.js').includes("ui.Stats(tiles.join('')) + schedule"));
  assert(read('app24.js').includes('resolvedQueue'));
 }

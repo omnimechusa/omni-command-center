@@ -1,6 +1,6 @@
 // Actual temporary Edge PWA installation. No Microsoft identity or user profile.
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),http=require('node:http'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{chromium}=require('playwright');
-const app=path.resolve(__dirname,'..'),out=path.join(os.homedir(),'Omni Mechanical Inc/OmniMech - Documents/Open Construction Projects/Claude outputs/cc-fixes-1204/shots-26');
+const app=path.resolve(__dirname,'..'),out=path.join('C:/OmniAgent/local/proof/46/shots-26');
 (async()=>{
  let version=59;const requests=[],oldWorker=execFileSync('git',['show','3e26e4f:sw.js'],{cwd:app,encoding:'utf8'});
  assert(oldWorker.includes('omni-cc-v59'),'Rebase onto v59 main before testing the legacy upgrade');

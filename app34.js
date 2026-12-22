@@ -57,6 +57,52 @@
 
 /* Command aggregates the existing role-scoped action sources. */
 (() => {
+  const readCleared=async()=>structuredClone((await dbLoad('cc','command-cleared',0)).docs);
+  X.commandClear=async d=>{
+    const saved=await readCleared();
+    saved[d.key]={title:d.title,date:commandDay(),reason:'Cleared here',undo:d.undo==='yes'};
+    await dbUpdate('cc','command-cleared',d.key,saved[d.key]);await render();
+  };
+  X.commandTask=async d=>{
+    if(!CCProfiles.owner())return;
+    const list=await mainList(),id=d.id;
+    if(d.action==='date'){
+      const date=document.getElementById('date-'+id).value;
+      if(!date)return toast('Pick a date');
+      return taskDate(list.id,id,date);
+    }
+    if(d.action==='done'){
+      await g('/me/todo/lists/'+list.id+'/tasks/'+id,{method:'PATCH',body:{status:'completed'}});
+      delete mem['tasks.'+list.id];
+      const saved=await readCleared();saved[id]={title:d.title,date:commandDay(),reason:'Done',task:true,list:list.id};
+      await dbUpdate('cc','command-cleared',id,saved[id]);
+    }else if(d.action==='undo'){
+      const saved=await readCleared();
+      await g('/me/todo/lists/'+saved[id].list+'/tasks/'+id,{method:'PATCH',body:{status:'notStarted'}});
+      delete mem['tasks.'+saved[id].list];saved[id].undo=true;await dbUpdate('cc','command-cleared',id,saved[id]);
+    }else if(d.action==='move'){
+      await dbUpdate('parking','items','task-'+id,{title:d.title,text:d.title,lane:'idea',kind:'business',createdAt:new Date().toISOString(),by:CCProfiles.email});
+      await X.commandClear({key:id,title:d.title});return;
+    }else{
+      const path=ROOT+'/assistant/todo-kinds.json';
+      const file=await spJSON(path,'no-store').catch(e=>{if(!missing(e))throw e;return {tasks:[]};});
+      let row=file.tasks.find(t=>t.taskId===id);
+      if(!row){row={taskId:id,title:d.title};file.tasks.push(row);}
+      Object.assign(row,{kind:d.action,setBy:CCTeams21.ownerProfile(CCProfiles.email).name.split(' ')[0]});
+      await gw(spItem(path)+'/content',{method:'PUT',body:JSON.stringify(file)},WRITE_SCOPES,'Saving');
+      delete mem['command.source.todo-kinds'];
+    }
+    await render();
+  };
+  function taskCard(row){
+    const id=esc(row.id),title=esc(row.title);
+    const action=(key,label)=>'<button class="btn" data-x="commandTask" data-id="'+id+'" data-title="'+title+'" data-action="'+key+'">'+label+'</button>';
+    const change='<label>Pick a date <input type="date" id="date-'+id+'" value="'+esc(row.due)+'"></label>'+action('date','Set date');
+    const e=row.evidence;
+    return '<article class="card" data-command-task="'+id+'"><b>'+title+'</b><p>To Do · since '+esc(commandMD(row.original||row.created||commandDay()))+'</p>'+
+      (e?'<p>You emailed '+esc(e.contact)+' '+esc(commandMD(e.localDate))+'</p>':'')+
+      '<div class="acts">'+action('done','Done')+(row.idea?action('do','Make it a to-do')+action('move','Move to Ideas'):change+action('idea','This is an idea'))+'</div></article>';
+  }
   const renderToday=V.command_today;
   V.command_today=async function () {
     const identity=CCProfiles.epoch;
@@ -71,12 +117,47 @@
       .flatMap(m=>parseCheckins(m).map(r=>String(r.title||'')).filter(Boolean));
     const panels=new Map(main18.filter(tab=>CCProfiles.allowedTab(tab)).map(tab=>[tab,[]]));
     const seen=new Set();
+    const owner=CCProfiles.owner(),today=commandDay();
+    const saved=owner?(await dbLoad('cc','command-cleared',0).catch(()=>null))?.docs||{}:{};
+    CCProfiles.stable(identity);
+    const auto={},ideas=[],plate=[];
+    const clear=(key,title,text)=>{
+      if(saved[key]?.undo)return false;
+      const event=commandEvent(text,today);
+      if(event&&event<today)auto[key]={title,date:days1204(event,1),reason:'Event passed '+commandMD(event)};
+      return !!(auto[key]||saved[key]);
+    };
+    if(owner){
+      const tasks=JSON.parse(previous.dataset.tasks||'[]');
+      const rank=x=>!x.original?3:x.original===today?0:x.original<today?1:2;
+      tasks.sort((a,b)=>rank(a)-rank(b)||(rank(a)===1?b.original.localeCompare(a.original):a.original.localeCompare(b.original)));
+      for(const task of tasks){
+        if(clear(task.id,task.title,task.title))continue;
+        (task.idea?ideas:plate).push(taskCard(task));
+      }
+      if(plate.length)plate[0]='<h3>On my plate</h3>'+plate[0];
+      panels.get('command')?.push(...plate);
+    }
+    const firstSeen=store.get('commandSeen46',{}),current={};
+    const decorate=(key,title,source,when,html)=>{
+      let hash=0;
+      for(const ch of CCProfiles.cacheKey+'|'+key)hash=(Math.imul(31,hash)+ch.charCodeAt(0))>>>0;
+      current[hash]=firstSeen[hash]||today;
+      const date=/^\d{4}-\d\d-\d\d/.test(when||'')?when.slice(0,10):'';
+      return '<article class="card">'+html+'<small>'+esc(source)+(date?' · since '+esc(commandMD(date)):' · first seen '+esc(commandMD(current[hash])))+'</small> '+
+        '<button class="btn" data-x="commandClear" data-key="'+esc(key)+'" data-title="'+esc(title)+'">Clear</button></article>';
+    };
     const countRows=(tab, rows)=>{
       for(const row of rows) {
-        const key=tab+'|'+row.textContent.trim();
+        const key=tab+'|'+(row.dataset.ref?row.dataset.s+'|'+row.dataset.ref:row.textContent.trim());
         if (!seen.has(key)) {
           seen.add(key);
-          panels.get(tab)?.push(row.outerHTML);
+          if(owner&&tab==='command'&&row.dataset.s==='todo')continue;
+          const title=row.querySelector('b')?.textContent||row.textContent;
+          const id=tab+'|'+row.dataset.s+'|'+(row.dataset.ref||title);
+          if(owner&&clear(id,title,row.dataset.event||title))continue;
+          const source=row.dataset.s==='email'?'Email':tab==='sales'?'Bid Board':row.closest('.band24-calendar')?'Calendar':['construction','service'].includes(tab)?'BuildOps':names18[tab]||tab;
+          panels.get(tab)?.push(owner?decorate(id,title,source,row.dataset.created,row.outerHTML):row.outerHTML);
         }
       }
     };
@@ -85,8 +166,8 @@
       countRows(row.dataset.tab,[row]);
     }
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
-    if(runner?.state==='signed-out')panels.get('construction')?.unshift(
-      '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>');
+    if(runner?.state==='signed-out'&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',runner.asOf,
+      '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>'));
     const inventory=[];
     for(const [tab,rows] of panels) {
       const name=names18[tab]||tab;
@@ -94,16 +175,27 @@
       for(const [key,label] of subsOf(tab)) {
         if (['act','today','checkins'].includes(key) || existing.has(key)) continue;
         const count=Number(BADGE[tab+'_'+key]);
-        if(count>0)rows.push('<button class="btn" data-x="go" data-tab="'+esc(tab)+'" data-s="'+esc(key)+'">'+esc(label)+' ('+count+')</button>');
+        if(owner&&tab==='command'&&['todo','email'].includes(key))continue;
+        if(count>0){
+          const id=tab+'|group|'+key;
+          if(owner&&clear(id,label,label))continue;
+          const html='<button class="btn" data-x="go" data-tab="'+esc(tab)+'" data-s="'+esc(key)+'">'+esc(label)+' ('+count+')</button>';rows.push(owner?decorate(id,label,name,null,html):html);
+        }
       }
       inventory.push({tab,name,rows});
     }
+    if(owner)store.set('commandSeen46',current);
+    const cleared=Object.entries({...auto,...saved}).filter(([,x])=>!x.undo&&x.date>=days1204(today,-6)&&x.date<=today);
+    const fold=(label,rows)=>'<details><summary>'+label+' ('+rows.length+')</summary>'+rows.join('')+'</details>';
+    const tail=owner?fold('Ideas',ideas)+fold('Cleared',cleared.map(([key,x])=>'<p>'+esc(x.title)+' · '+esc(x.reason)+
+      ' <button class="btn" data-x="'+(x.task?'commandTask':'commandClear')+'" data-action="undo" data-undo="yes" data-key="'+esc(key)+'" data-id="'+esc(key)+'">Undo</button></p>')):'';
+    if(owner)CCCommandCounts(plate.length,inventory.reduce((n,x)=>n+x.rows.length,0),inventory.flatMap(x=>x.rows).filter(html=>html.includes('data-s="email"')).length);
     const summary='<div class="needs-summary34" aria-label="Needs You by board">'+inventory.map(({tab,name,rows})=>
       '<a class="btn" href="#needs34-'+esc(tab)+'">'+esc(name)+' <b>'+rows.length+'</b></a>').join('')+'</div>';
     const boxes='<div class="dashboard24 needs-board34">'+inventory.map(({tab,name,rows})=>
       '<section class="dashboard-box24" id="needs34-'+esc(tab)+'"><h2>'+esc(name)+'</h2><div class="dashboard-scroll24">'+(rows.join('')||'<p>No items awaiting you.</p>')+'</div></section>').join('')+'</div>';
     const errors=previous.querySelector('.band24-source-errors')?.outerHTML||'';
-    previous.insertAdjacentHTML('beforebegin',summary+boxes+errors);
+    previous.insertAdjacentHTML('beforebegin',summary+boxes+errors+tail);
     previous.remove();
     return doc.body.innerHTML;
   };

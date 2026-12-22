@@ -25,6 +25,6 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
   for(const d of downloads){assert.equal(await d.failure(),null);const bytes=await fs.readFile(await d.path());assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');}
   assert([...overlay.keys()].every(file=>file.startsWith('boards/lucas/')));assert.deepEqual(errors,[]);
   const proof={at:new Date().toISOString(),kind:'Actual shared QR tool/job names; synthetic identity and isolated writes. No codes/redirects published.',pickerRows:first.rows,nameAndNumberTypeahead:true,constructionBeforeService:true,downloadCount:downloads.length,decodedByTool:true,noApprovalPrompt:true,realBusinessWrites:0,errors};
-  const target=path.join(live,'cc-fixes-1204/shots-26/qr-interactions26.json');await fs.writeFile(target,JSON.stringify(proof,null,2));console.log('PASS QR: name/number typeahead, Construction before Service, both decoded PNG sizes downloaded without approval; only isolated own-folder writes.');
+  const target='C:/OmniAgent/local/proof/46/shots-26/qr-interactions26.json';await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,JSON.stringify(proof,null,2));console.log('PASS QR: name/number typeahead, Construction before Service, both decoded PNG sizes downloaded without approval; only isolated own-folder writes.');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

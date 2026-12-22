@@ -892,7 +892,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R41-K13 | 2026-12-20 19:50 | SUPERSEDED | BOARD-REVIEW-1220.md K13 | Mark review dates older than seven days amber (R42-A4 sets eight days)
 - R41-S1 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S1 | Merge equivalent technician names and remove repeated descriptions
 - R41-S2 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S2 | Exclude empty segments, count the union of overlapping time and mark conflicts red
-- R41-S3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S3 | Flag each overdue service task consistently
+- R41-S3 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S3 | Flag each overdue service task consistently (superseded by 2026-12-21 R46 I2 Pacific priorities)
 - R41-S4 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S4 | Calendar PO age, agreement hyphens and closeout review for old orders
 - R41-S5 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S5 | Clarify warranty chip period and identify cost without hours
 - R41-S6 | 2026-12-20 19:50 | LOCKED | BOARD-REVIEW-1220.md S6 | Explain revenue denominator, high margins and stale payment inputs
@@ -962,7 +962,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-1c | 2026-12-21 | LOCKED | Tom Round 43 1c | Require the exact select in both locked mocks.
 - R43-1d | 2026-12-21 | LOCKED | Tom Round 43 1d | Owner live verification requires a signed-in board with all managers and payroll.
 - R43-5a | 2026-12-21 | LOCKED | Tom Round 43 5a | Recheck Alvina's AP workbook on every half-hour accounting pull.
-- R43-5g | 2026-12-21 | LOCKED | Tom Round 43 5g | Re-read on shifts and Finance Cash refresh. Show both Pacific timestamps, retain last good on error, and mark reports older than one business day neon yellow.
+- R43-5g | 2026-12-21 | LOCKED | Tom Round 43 5g | Re-read on shifts and Finance Cash refresh. Show both Pacific timestamps, retain last good on error, and mark reports older than one business day neon yellow. (superseded by 2026-12-21 R46 A warning threshold and location only)
 - R43-2a | 2026-12-21 | LOCKED | Tom Round 43 2a | Email uses uniqueBody and lossless reply header boundaries with one ordered history disclosure.
 - R43-2b | 2026-12-21 | LOCKED | Tom Round 43 2b | Cap only the newest message at 420px with Show all and no inner scrolling.
 - R43-2c | 2026-12-21 | LOCKED | Tom Round 43 2c | Fetch matching inline images only on visibility and revoke after navigation. Label missing images.
@@ -975,7 +975,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-4c | 2026-12-21 | LOCKED | Tom Round 43 4c | All shared number tiles follow the same palette.
 - R43-5b | 2026-12-21 | LOCKED | Tom Round 43 5b | Reconcile dated lines to G5 in cents and identify discrepancies by cell.
 - R43-5c | 2026-12-21 | LOCKED | Tom Round 43 5c | Direct deposit PR and PR 941 are payroll charges.
-- R43-5d | 2026-12-21 | LOCKED | Tom Round 43 5d | Display dated WaFd, scheduled remainder and next payroll first.
+- R43-5d | 2026-12-21 | LOCKED | Tom Round 43 5d | Display dated WaFd, scheduled remainder and next payroll first. (superseded by 2026-12-21 R46 A)
 - R43-5e | 2026-12-21 | LOCKED | Tom Round 43 5e | Explain the checking account from verified clearance, deposit and transaction evidence. Keep any residual explicit and test both account scopes.
 - R43-5f | 2026-12-21 | LOCKED | Tom Round 43 5f | Keep private daily observations. Never fold residuals back into the estimate.
 - R43-6 | 2026-12-21 | LOCKED | Tom Round 43 6 | Recheck incidents against their actual source and show check time. Suppress only proven recoveries.
@@ -1028,5 +1028,19 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R45-C | 2026-12-21 | LOCKED | Tom Round 45 C1-C11 | Seven Pacific dispatch weeks only. Preserve Friday roll and holiday marks. Keep navigation on data refresh and reset it on a new visit. Separate active non-billable calendar entries by hour type. Keep legacy feeds and last good data with a warning.
 - R45-D | 2026-12-21 | LOCKED | Tom Round 45 D1-D8 | Every task line previews typed Pacific dates with weekend rollover, number traps and manual precedence. Preserve wording.
 - R45-E | 2026-12-21 | LOCKED | Tom Round 45 E1-E4 | All authored mail paragraphs use inline black Aptos 11pt. Preserve links, signature, button and quoted mail.
-- R45-F | 2026-12-21 | LOCKED | Tom Round 45 F1-F6 | Exclude sent turns from waiting. Deduplicate before five turns, require specific replies and safe answers to missing facts. Include sender, recipient and date for ideas. Keep both runners off pending approval.
-- R45-G | 2026-12-21 | LOCKED | Tom Round 45 add-on 2 G1-G11 | Shared desktop panels resize by pointer or keyboard with saved widths, double-click reset and a minimum page width. Keep narrow drawers and main menu buttons unchanged.
+- R45-F | 2026-12-21 | LOCKED | Tom Round 45 F1-F6 | Exclude sent turns from waiting. Deduplicate before five turns, require specific replies and safe answers to missing facts. Include sender, recipient and date for ideas. Keep both runners off pending approval. (superseded by 2026-12-21 R46 F missing facts and ideas activation only)
+- R45-G | 2026-12-21 | LOCKED | Tom Round 45 add-on 2 G1-G11 | Shared desktop panels resize by pointer or keyboard with saved widths, double-click reset and a minimum page width. Keep narrow drawers and main menu buttons unchanged. (superseded by 2026-12-21 R46 D panels only)
+
+- R46-A | 2026-12-21 | LOCKED | Round 46 A1–7 | Cash timestamps last, single read or two-business-day warning first. Three independently dated schema 2 costs, status, method and breakdown. Reconcile only dated matching AP rows, retain estimates and label through date.
+- R46-B | 2026-12-21 | LOCKED | Round 46 B1–5 | Private active card accounts, statement and payment evidence, declined and repeated charge rules, coverage and dated fallback. No negative credit assumption.
+- R46-C | 2026-12-21 | LOCKED | Round 46 C1–13 with add-on 1 | Count verified QuickBooks invoices except tests by invoice date. Include unmatched BuildOps drafts and posted invoices in monthly billing. Separate sent, dated ahead and draft details, older drafts and last-good dates. Receivables exclude drafts.
+- R46-D | 2026-12-21 | LOCKED | Round 46 D1–3 | One column in every side panel at every width, wrap names and actions, preserve page counts.
+- R46-E | 2026-12-21 | LOCKED | Round 46 E1–8 | Keep actionable tasks and original dates. Use supplied classifications only, direct changes on tap, sent evidence for human review, event dates, clear reasons and undo, filtered command counts.
+- R46-F | 2026-12-21 | LOCKED | Round 46 F1–3 | Only ideas activation approved. Hold replies until an answer is picked, no unsolicited support replies. Private review samples only.
+- R46-G | 2026-12-21 | LOCKED | Round 46 G1–3 | Morning shift owns voice learning (superseded by 2026-12-21 R46 J for the parallel PC schedule). Admin shows first-line date and warns after seven days.
+- R46-H | 2026-12-21 | LOCKED | Round 46 add-on 1 H1–7 | Test output, captures, backups and logs under C:/OmniAgent/local/proof by round only. No synced destinations. Only authorized review items, live inputs and report sync. Verify hashes before archival and preserve dependencies.
+- R46-I | 2026-12-21 | LOCKED | Round 46 add-on 2 I1–6 | Maintenance cycles use agreement ids and later completed maintenance only. Persistent first schedule and move history, Pacific urgency, shared trip-specific skip and undo, action buttons, older fold and red plus amber badges.
+
+- R46-J | 2026-12-21 | LOCKED | Round 46 add-on 3 J1–7 | Filter no-footer mail against drafts, queue and three-recipient 12-word runs. Phone-footer examples only. Protect authored sections, validate dry-run range, publish status and register daily only after verification.
+- R46-K | 2026-12-21 | LOCKED | Round 46 add-on 3 K1–3 | Dispatch warning follows failed or missing weeks and actual Pacific pull windows. Show last update overnight.
+- R46-L | 2026-12-21 | LOCKED | Round 46 add-on 3 L1–3 | Resolve dayplan incidents with exact fallback receipts or later completion. Keep partial reasons visible.

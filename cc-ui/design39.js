@@ -268,9 +268,13 @@
   }
  }
  function columns44(){
-  if(innerWidth<1100)return;
   const width=Math.min(1440,document.documentElement.clientWidth-142-Math.max(sides[0][2],shown.left||0)-Math.max(sides[1][2],shown.right||0)-36)-32;
-  for(const grid of all(view,'.grid38,.grid39,.manager-grid,.results-scroll31')){
+  for(const grid of all(document,'.grid38,.grid39,.manager-grid,.results-scroll31')){
+   if(grid.closest('#jump-rail35,.drawer-panel18,.chat-side26')){
+    grid.style.setProperty('--columns44','1');
+    continue;
+   }
+   if(!view.contains(grid)||innerWidth<1100)continue;
    const floor=grid.classList.contains('manager-grid')?310:340;
    const count=Math.max(1,Math.floor((width+16)/(floor+16)));
    grid.style.setProperty('--columns44',String(count));

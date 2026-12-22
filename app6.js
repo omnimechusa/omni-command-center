@@ -72,6 +72,28 @@ function row6(it) {
     '<div class="row"><span class="sec6">' + esc(SEC6[it.sec] || it.sec) + '</span>' + (tag ? '<span class="when6 ' + cls + '">' + esc(tag) + '</span>' : '') + '</div>' +
     '<div class="t">' + esc(it.t) + '</div>' + (it.why ? '<div class="s why6">' + esc(it.why) + '</div>' : '') + '</button>';
 }
+const commandDay=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'});
+const commandMD=day=>String(day).slice(5,10).split('-').map(Number).join('/');
+async function taskSources(){
+ const read=name=>data('command.source.'+name,()=>spJSON(ROOT+'/assistant/'+name+'.json','no-store'),1).catch(()=>null);
+ const [kinds,history,queue]=await Promise.all(['todo-kinds','todo-history','todo-donecheck-queue'].map(read));
+ return {ideas:new Set((kinds?.tasks||[]).filter(r=>r.kind==='idea').map(r=>r.taskId)),history:history?.tasks||{},queue:new Map((queue?.tasks||[]).map(r=>[r.taskId,r]))};
+}
+function taskInfo(t,sources){
+ const h=sources.history[t.id],q=sources.queue.get(t.id);
+ const due=t.dueDateTime?.dateTime?.slice(0,10)||'';
+ const original=(h?.originalDue||h?.history?.find(x=>x.from)?.from||q?.originalDue||due).slice(0,10);
+ const evidence=q?.pcEvidence?.find(x=>x.kind==='sent-contact'&&x.when>t.createdDateTime);
+ return {id:t.id,title:t.title,due,original,created:t.createdDateTime,idea:sources.ideas.has(t.id),evidence};
+}
+function commandEvent(text,today){
+ if(/\b(?:must|still|need to|send|deliver|get|follow up|submit|prepare)\b/i.test(text)&&/\b(?:plan|report|proposal|bid|quote|paperwork|invoice|agreement|contract|submittal)\b/i.test(text))return '';
+ const m=/\b(?:site\s+)?(?:walk(?:through)?|visit|meeting|rsvp)\b(?:\s+(?:on|for|by|is|at|due|scheduled|mon\w*|tue\w*|wed\w*|thu\w*|fri\w*|sat\w*|sun\w*)|[\s:,-]){0,12}(\d{1,2})\/(\d{1,2})(?:\/(\d\d(?:\d\d)?))?(?![\d/])/i.exec(text);
+ if(!m)return '';
+ const date=(m[3]?m[3].padStart(4,'20'):today.slice(0,4))+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');
+ if(!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!m[3]&&Math.abs(Date.parse(date)-Date.parse(today))>180*864e5)return '';
+ return date;
+}
 async function glance6() {
   const t = todayYMD(), tm = tmrw6(), soon = d => d && d <= tm;
   const S = p => p.then(v => v, () => null);
@@ -81,13 +103,14 @@ async function glance6() {
     S(mPosts()), S(mRev()), S(arSource()), S(cJobs())]);
   const it = [];
   /* To Do */
-  if (todo) (todoGroup1204(todo)?.tasks || []).filter(x => x.status !== 'completed').forEach(x => { const d = due1204(x.dueDateTime?.dateTime); if (soon(d))
+  const kinds=todo&&CCProfiles.owner()?await taskSources():null;
+  if (todo) (todoGroup1204(todo)?.tasks || []).filter(x => x.status !== 'completed'&&!kinds?.ideas.has(x.id)).forEach(x => { const d = due1204(x.dueDateTime?.dateTime); if (soon(d))
     it.push({sec: 'command', sub: 'todo', t: x.title, due: d, lvl: d < t ? 'late' : d === t ? 'today' : 'tom'}); });
   /* Calendar */
   ((cal && cal.value) || []).filter(e => evOn(e, t) || evOn(e, tm)).forEach(e => it.push({sec: 'command', sub: 'today', t: e.subject, tag: (evOn(e, t) ? 'Today' : 'Tomorrow') + ' · ' + (e.isAllDay ? 'all day' : time(utc(e.start?.dateTime))),
     why: e.location?.displayName || '', lvl: evOn(e, t) ? 'today' : 'tom', cal: 1}));
   /* Bids due today/tomorrow or late and not sent */
-  (bids || []).filter(openBid1204).forEach(b => { const d = due1204(b.due); if (!d || !soon(d) || daysUntil(d) < -7) return;
+  (bids || []).filter(openBid1204).forEach(b => { const d = due1204(b.due); if (!d || !soon(d)) return;
     it.push({sec: 'sales', sub: 'act', t: bName(b), due: d, why: [b.estimator, b.gc, b.city].filter(Boolean).join(' · ') + (b.walk_date ? ' · walk ' + b.walk_date : ''), lvl: d < t ? 'late' : d === t ? 'today' : 'tom'}); });
   /* Follow-ups due */
   if (follow) { const due = fuLists(follow, 'Tom').due; if (due.length) it.push({sec: 'sales', sub: 'followups', t: due.length + ' bid follow-up' + (due.length > 1 ? 's' : '') + ' to send',

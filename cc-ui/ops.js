@@ -130,6 +130,25 @@
       (holidayMarkouts(feed).filter(m=>datePart(m.date||m.scheduled_local)===today).map(m=>'<p><b>Today</b> · '+esc(m.title||m.job_name||'Holiday')+'</p>').join(''))+
       draw(prior?Number(prior.dataset.offset):rolled?1:0);
   }
+  function dispatchNotice(feed,now=new Date()){
+    // Daily PC triggers 05:00–19:00 plus the five-minute tick through 19:05.
+    // A fresh pull suppresses subsequent ticks for one hour.
+    const zone='America/Los_Angeles',updated=new Date(feed.source_updated_at);
+    const clock=d=>{
+      const parts=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d);
+      const {year,month,day,hour,minute}=Object.fromEntries(parts.map(p=>[p.type,+p.value]));
+      return Date.UTC(year,month-1,day)/60000+hour*60+minute;
+    };
+    const weeks=Object.values(feed.weeks||{});
+    const failed='<p role="alert">Dispatch update unavailable. Showing the last saved schedule.</p>';
+    if(feed.calendarFailed===true||weeks.length!==7||weeks.some(w=>!Array.isArray(w))||!Number.isFinite(+updated))return failed;
+    const current=clock(now),last=clock(updated),midnight=last-last%1440;
+    const nextTick=5*Math.ceil((last-midnight+60+(updated.getSeconds()?1:0))/5);
+    const due=midnight+(nextTick>19*60+5?1440+5*60:Math.max(5*60,nextTick));
+    if(current>=due)return failed;
+    const minute=current%1440;
+    return minute<5*60||minute>=19*60+5?'<p>Last updated '+updated.toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'})+'</p>':'';
+  }
   function weekOnly(feed,family,today,start,end,offset) {
     const weekVisits=feed.weeks?.[start]??(!feed.weeks&&[0,1].includes(offset)?[...(feed.visits||[]),...(feed.nextVisits||[])].filter(v=>inRange(datePart(v.scheduled_local),start,end)):null);
     if(!weekVisits)return '<p>'+start+' – '+end+' · Dispatch unavailable. Last good dates retained.</p>';
@@ -156,7 +175,7 @@
         header.append(doc.createElement('br'), label);
       }
     });
-    const warning=feed.calendarFailed||!feed.weeks||Date.now()-Date.parse(feed.source_updated_at)>3*3600000?'<p role="alert">Dispatch update unavailable. Showing the last saved schedule.</p>':'';
+    const warning=dispatchNotice(feed);
     for(const row of doc.querySelectorAll('tbody tr'))[...row.cells].slice(1).forEach((cell,i)=>{cell.dataset.day39=headers[i]?.textContent||'';});
     const closures=markouts.filter(m=>inRange(dateKey(m),start,end)).map(m=>new Date(dateKey(m)+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}));
     return warning+(closures.length?'<p class="tag39 hot">Holiday markouts: '+esc([...new Set(closures)].join(' and '))+'</p>':'')+      doc.body.innerHTML;

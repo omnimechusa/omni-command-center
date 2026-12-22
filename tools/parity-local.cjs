@@ -6,8 +6,11 @@ const app=process.env.CC_APP_ROOT||path.resolve(__dirname,'..');
 const synced=path.join(os.homedir(),'Omni Mechanical Inc/OmniMech - Documents');
 const root='Open Construction Projects/Claude outputs';
 const reference=path.join(os.tmpdir(),'omni-parity-1206/artifact-8ef19b64');
-const report=path.join(synced,root,process.env.CC_PARITY_OUTPUT||'cc-fixes-1204/shots-11');
-const privateDir=path.join(process.env.CC_PARITY_WORK||os.tmpdir(),'omni-parity-final-'+Date.now());
+const localProof='C:/OmniAgent/local/proof/46';
+const folder=path.basename(process.env.CC_PARITY_OUTPUT||'shots-11');
+if(!/^[\w-]+$/.test(folder))throw Error('Invalid local evidence directory');
+const report=path.join(localProof,folder);
+const privateDir=path.join(localProof,'omni-parity-final-'+Date.now());
 const archivedJobboard=path.join(os.tmpdir(),'omni-r13-private/jobboard');
 const privateJobboard=!process.env.CC_LIVE_SYNC&&require('node:fs').existsSync(archivedJobboard)?archivedJobboard:path.join(synced,'Accounting/Tom/JobBoard/publish');
 const registry=new Map([['01GGP5ZUAQ5AQNNAJSKFAZBXMW3DRP67AG',root]]);
@@ -266,5 +269,5 @@ async function main(){await fs.mkdir(report,{recursive:true});await fs.mkdir(pri
   await fs.writeFile(path.join(report,`${surface}-${width}-results.json`),JSON.stringify(results,null,2));pages.push({surface,width,routes:results.length,errors:results.filter(r=>r.error).length});await page.close();
  }}finally{await browser.close();server.close();await fs.writeFile(path.join(report,'events.json'),JSON.stringify(events,null,2));await fs.writeFile(path.join(report,'summary.json'),JSON.stringify({pages,privateDir},null,2));}
  console.log(JSON.stringify({pages,tempCopies:privateDir}));}
-module.exports={server,io,bootstrap,report,privateDir,privateJobboard,events,jobboardReads,app,setMailAttachmentFixture(fixture){mailAttachmentFixture=fixture;}};
+module.exports={sourceRoot:path.join(synced,root),server,io,bootstrap,report,privateDir,privateJobboard,events,jobboardReads,app,setMailAttachmentFixture(fixture){mailAttachmentFixture=fixture;}};
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;server.close();});

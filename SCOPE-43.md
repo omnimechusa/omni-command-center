@@ -59,3 +59,20 @@ B add-on 1. Normal Christmas row and card splits. F5. app24.js inbox grouping, l
 G. cc-ui/design39.js and design39.css desktop frame, columns44 and separator controls, lib/storage23.js preference retention. F5 actual PC and tools/pc26/email_classifier26.py classify. A7 PC finance-data/cash43.py vendor query inside existing read.
 
 C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh retains navigation.
+
+## Round 46 | 2026-12-21 | v162 9b02861
+- A1–7 B1–5 C1–6 cc-ui/finance.js currentAP, finance_cash, finance_ar, app4.js finance_cf, app18.js cash summary, app.js navigation retention. Dated pay breakdowns and reconciled AP, billing and private credit cards. PC finance-data/cash43.py ledger and finance46.py read-only invoice and liability extraction.
+- D1–3 cc-ui/design39.js columns44 and cc-ui/design39.css panel grids and wrapping only.
+- E1–8 app6.js glance6, app18.js today18, app24.js command_today, app34.js needs34, cc-ui/design39.js Command counts, PC assistant/tools/nightly_todo.py rollover evidence. Original dates, kinds, evidence, actions and cleared rows.
+- F1–3 runner/jobs.json existing idea schedule, runner/src/reply_pipeline.py review, cc-ui/email.js question cards and app2.js reply request. Private samples only.
+- G1–3 scheduled task audit, app18.js command_admin profile date, shifts/shift_rules26.py applicability only if missing.
+- Finish SCOPE-43.md, RULES.md, tools/locked/{baseline.json,finish.cjs,round46.cjs,contracts.cjs} checks, private proof46 and REPORT-46.md. Release only index.html sw.js manifest.webmanifest cc/lib/ccv.js app17.js lib/update25.js package.json version.json tools/test-round25.cjs via build_piece31.
+- H1–7 PC finance-data/cash43.py, commissions43.py and payouts.py evidence and backup paths only, tools/locked/round46.cjs sync guard, local proof under C:/OmniAgent/local/proof/46. Preserve in-use folders. Only review46 approved samples, selected captures, report and live feeds sync.
+- C7–13 PC finance-data/finance46.py billing and cc-ui/finance.js invoice grouping include verified BuildOps drafts, exclude test numbers. No change to unpaid basis.
+- I1–6 app35.js service_todo, app18.js maint18 and service actions, lib/maint.js classification, lib/profiles18.js scoped shared skip access, app31-service.js Materials focus, app31-badges.js service counts, PC maint/pull.py schedule history. Current visits, actions, reasons and folds only. Tests in tools/locked/round46.cjs.
+- H1 H7 tools/parity-local.cjs capture root, tools/{proof33,test-design32-browser,test-email-authority32-browser,test-proof32-browser}.cjs separate read roots, tools/test-update25-browser.cjs through test-update27-browser.cjs and tools/test-qr-interactions26.cjs direct output targets. Test locations only.
+- I4 team24.js CCEnsurePersonal24 must allow the one shared maintenance skip ledger through the existing board write path. Other shared permissions remain unchanged.
+- E7 lib/storage23.js keep only opaque first-seen keys and dates for undated Command rows. No task or message content in settings.
+- J1–7 specific replacement of G1. PC voice_learner/learn.py decide, metrics, guarded profile publication and status. Existing register-task.ps1 only after the acceptance gate.
+- K1–3 cc-ui/ops.js dispatch availability only, using observed PC task timings.
+- L1–3 PC incidents/pull_incidents.py receipt reconciliation before existing incident output. No schedule or business data changes.

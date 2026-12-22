@@ -470,7 +470,7 @@
       node.firstElementChild.remove();
       return fold(label, node.innerHTML);
     }).join('');
-    return (tiles ? Stats(tiles) : '') + root.innerHTML + invoices;
+    return await summaries() + (tiles ? Stats(tiles) : '') + root.innerHTML + invoices;
   };
 
   const previousCash = V.finance_cash;
@@ -478,8 +478,8 @@
   const oldAP=ymd=>{
     const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'});
     let count=0;
-    for(let t=Date.parse(ymd)+864e5;t<=Date.parse(today)&&count<2;t+=864e5)if(![0,6].includes(new Date(t).getUTCDay()))count++;
-    return count>1;
+    for(let t=Date.parse(ymd)+864e5;t<=Date.parse(today)&&count<3;t+=864e5)if(![0,6].includes(new Date(t).getUTCDay()))count++;
+    return count>2;
   };
   async function ownerData(file){
     if(!privateOwner())return null;
@@ -492,6 +492,143 @@
     const res=await fetch(url.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
     if(!res.ok)throw Error('OneDrive returned HTTP '+res.status);
     const result=await res.json();CCProfiles.stable(epoch);return result;
+  }
+  const payKeys=['payroll','commissions','bonuses'];
+  const cents=n=>Number.isSafeInteger(n)?usd(n/100):'Unavailable';
+  const todayPT=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'});
+  const shift=(date,n)=>new Date(Date.parse(date)+n*864e5).toISOString().slice(0,10);
+  const shortDate=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric',timeZone:'UTC'}).replace(',','');
+  const validWeek=w=>w&&payKeys.every(k=>Number.isSafeInteger(w[k]?.total)&&w[k].status&&(w[k].status!=='projected'||w[k].method));
+  function reconcile(raw,pay){
+    if(!raw)return null;
+    const cash=structuredClone(raw),notes=[];
+    cash.notes=notes;
+    const entries=cash.days.flatMap(d=>d.entries);
+    const dates=new Set(entries.filter(x=>/direct deposit\s*\(pr\)|pr\s*941|backup pr/i.test(x.vendor)).map(x=>x.date));
+    for(const date of dates){
+      const week=pay?.weeks.find(w=>w.payDate===date);
+      const rows=entries.filter(x=>x.date===date);
+      const plugs=rows.filter(x=>/backup pr/i.test(x.vendor));
+      if(week?.payroll?.status==='projected'||plugs.length&&!week){
+        for(const x of rows.filter(x=>/backup pr|direct deposit\s*\(pr\)|pr\s*941|garnishment/i.test(x.vendor)))x.vendor+=' · Estimate';
+        notes.push(date+' · Estimate · AP report retained');continue;
+      }
+      const matches=(pay?.replacesApRows||[]).map(name=>rows.filter(e=>e.vendor.trim().toLowerCase().split(' - ')[0]===name.trim().toLowerCase()));
+      if(!validWeek(week)||!matches.length||matches.some(a=>a.length!==1)||new Set(matches.flat()).size!==matches.length){
+        notes.push(date+' · Payroll could not be matched. AP report retained.');continue;
+      }
+      const prior=matches.flat(),actual=payKeys.reduce((n,k)=>n+week[k].total,0);
+      const delta=prior.reduce((n,x)=>n+Math.round(x.amount*100),0)-actual;
+      for(const d of cash.days){
+        if(d.date>=date)d.balance=(Math.round(d.balance*100)+delta)/100;
+        if(d.entries.includes(prior[0]))d.entries.push({date,vendor:'Payroll + commissions + bonuses',amount:actual/100,cells:prior.map(x=>x.cells).join(', ')});
+        d.entries=d.entries.filter(e=>!prior.includes(e)).sort((a,b)=>a.date.localeCompare(b.date));
+      }
+      for(const key of ['cashAfterCharges','remaining'])cash[key]=(Math.round(cash[key]*100)+delta)/100;
+      if(date===cash.payrollDate)cash.payroll=actual/100;
+      if(date<=cash.payrollDate&&Number.isFinite(cash.payrollBalance))cash.payrollBalance=(Math.round(cash.payrollBalance*100)+delta)/100;
+    }
+    return cash;
+  }
+  function weeklyCards(pay){
+    if(!pay)return '<p role="alert">Payroll file unavailable or outdated. AP report retained.</p>';
+    const fields={net:'Net wages',employeeTaxes:'Employee taxes',employerTaxes:'Employer taxes',employeeRetirement:'Employee retirement',employerRetirement:'Employer retirement',garnishments:'Garnishments',total:'Total'};
+    return '<div class="stats38 pay-dates">'+payKeys.map(k=>{
+      const label=k[0].toUpperCase()+k.slice(1);
+      const selected=view.querySelector('[data-pay46="'+k+'"] [data-offset]:not([hidden])')?.dataset.offset||'0';
+      return '<section class="tile38" data-pay46="'+k+'">'+[-3,-2,-1,0,1].map(i=>{
+        const date=shift(pay.currentPayDate,i*7),w=pay.weeks.find(r=>r.payDate===date),r=w?.[k];
+        const button=(step,word,glyph)=>'<button class="btn" aria-label="'+word+' '+label+' week" data-step="'+step+'" '+(i+step>1||i+step< -3?'disabled':'')+'>'+glyph+'</button>';
+        const nav=button(-1,'Previous','←')+'<span>'+esc(shortDate(date))+'</span>'+button(1,'Next','→');
+        let detail='<b>'+label+'</b><p>Week unavailable</p>';
+        if(validWeek(w)){
+          const status=r.status==='projected'?'Projected · '+r.method:!r.total?'None this week':date<todayPT()?'Paid':'Scheduled';
+          const excluded=Object.entries(r.notIncluded||{}).map(([key,value])=>key.replace(/[A-Z]/g,x=>' '+x.toLowerCase())+' '+cents(value)).join(' · ');
+          detail='<details><summary>'+label+'<strong>'+(r.total?cents(r.total):money(0,0))+'</strong>'+esc(status)+'</summary>'+
+            '<p>Pay period '+esc(w.periodBegin)+' – '+esc(w.periodEnd)+'</p><p>Payslips '+esc(String(r.payslips??'—'))+'</p>'+
+            Object.entries(fields).map(([key,title])=>'<p>'+title+' '+(r[key]==null?'—':cents(r[key]))+'</p>').join('')+
+            (excluded?'<small class="muted">Not included · '+esc(excluded)+'</small>':'')+'</details>';
+        }
+        return '<div data-offset="'+i+'" '+(String(i)===selected?'':'hidden')+'><div class="pay-nav">'+nav+'</div>'+detail+'</div>';
+      }).join('')+'</section>';
+    }).join('')+'</div>';
+  }
+  function movePay(e){
+    const card=e.target.closest?.('[data-pay46]');if(!card)return;
+    const step=e.type==='click'?Number(e.target.closest('[data-step]')?.dataset.step):({ArrowLeft:-1,ArrowRight:1})[e.key];
+    if(!step)return;
+    e.preventDefault();
+    const current=card.querySelector('[data-offset]:not([hidden])'),next=card.querySelector('[data-offset="'+(+current.dataset.offset+step)+'"]');
+    if(!next)return;
+    current.hidden=true;next.hidden=false;
+    (next.querySelector('[data-step="'+step+'"]:enabled')||next.querySelector('button:enabled')).focus({preventScroll:true});
+  }
+  document.addEventListener('click',movePay);
+  document.addEventListener('keydown',movePay);
+  const lastGood=new Map();
+  async function summaryFile(name){
+    const epoch=CCProfiles.epoch;
+    try{
+      const data=await ownerData(name);
+      if(data){lastGood.set(name,{epoch,data});return data;}
+    }catch(e){
+      CCProfiles.stable(epoch);
+      const last=lastGood.get(name);
+      if(last?.epoch===epoch)return {...last.data,failed:true};
+    }
+  }
+  function billingSummary(b,today){
+    const month=today.slice(0,7),year=today.slice(0,4),index=Number(month.slice(-2));
+    const prior=shift(month+'-01',-1).slice(0,7);
+    const newest=rows=>rows.slice().sort((a,b)=>b.date.localeCompare(a.date));
+    const sum=(rows,k='amount')=>rows.reduce((n,r)=>n+r[k],0);
+    const invoices=b.invoices.filter(r=>!/test/i.test(r.number)),thisMonth=newest(invoices.filter(r=>r.date.startsWith(month)));
+    const sent=thisMonth.filter(r=>r.date<=today),ahead=thisMonth.filter(r=>r.date>today);
+    const drafts=newest(b.drafts.filter(r=>r.date.startsWith(month))),older=b.drafts.filter(r=>r.status==='draft'&&r.date.slice(0,7)<month);
+    const billed=sum(thisMonth)+sum(drafts),due=sum(thisMonth,'balance'),paid=sum(thisMonth)-due;
+    const previous=sum(invoices.filter(r=>r.date.startsWith(prior)&&r.date.slice(8)<=today.slice(8)));
+    const months=Array.from({length:12},(_,i)=>{
+      const key=year+'-'+String(i+1).padStart(2,'0');
+      return {key,amount:sum(invoices.filter(r=>r.date.startsWith(key)))+(month===key?sum(drafts):0)};
+    });
+    const average=index>1?Math.round(sum(months.slice(0,index-1))/(index-1)):null;
+    return {sent,ahead,drafts,older,billed,due,paid,previous,average,months,ytd:sum(months.slice(0,index)),sum};
+  }
+  function creditSummary(d){
+    if(!d?.cards?.length)return {title:'Unavailable',body:'Card source unavailable'};
+    let total=0,estimate=false;
+    const list=d.cards.map(r=>{
+      const has=Number.isSafeInteger(r.estimate);
+      total+=has?r.estimate:Math.max(0,r.book);estimate||=has||r.book<0;
+      return '<h3>'+esc(r.name)+'</h3><p>QuickBooks '+cents(r.book)+(r.book<0?' · QuickBooks is missing charges':'')+'</p>'+
+        (has?'<p>Statement '+cents(r.statement)+' · '+esc(r.closed)+' · Due '+esc(r.due)+' · '+(r.paid?'Paid '+esc(r.paid):'Payment unconfirmed')+'</p>'+
+        '<p>Estimate '+cents(r.estimate)+' = statement − payments and credits '+cents(r.payments)+' + charges '+cents(r.charges)+'</p>'+
+        '<p>QuickBooks plus alerts for one card only. Declines excluded.'+(r.repeats?' '+r.repeats+' possible repeat(s) counted once.':'')+'</p>':
+        '<p>No statement found. Due date, payment and estimate unavailable. QuickBooks only.</p>');
+    }).join('');
+    return {title:(estimate?'Est. ':'')+cents(total),body:list+DataTable(['AP row','Date','Amount','Status'],d.ap.map(r=>[esc(r.name),esc(r.date),cents(r.amount),esc(r.status)]))};
+  }
+  async function summaries(){
+    if(!privateOwner())return '';
+    const epoch=CCProfiles.epoch;
+    const [b,d,ar]=await Promise.all([summaryFile('billing-46.json'),summaryFile('card-balances.json'),arTotal1204().catch(()=>null)]);
+    CCProfiles.stable(epoch);
+    const tile=(title,n,lines,body)=>'<details class="tile38"><summary>'+title+'<strong>'+n+'</strong>'+lines+'</summary>'+body+'</details>';
+    const stale=x=>x?.failed?'<small>Last good · '+esc(x.asOf)+'</small>':'';
+    const credit=creditSummary(d),card=tile('Credit cards',credit.title,stale(d),credit.body);
+    if(!b?.drafts)return Stats(card+StatTile('Unavailable','Billed this month')+StatTile('Unavailable','Amount due'));
+    const {sent,ahead,drafts,older,billed,due,paid,previous,average,months,ytd,sum}=billingSummary(b,todayPT());
+    const line=(name,rows)=>'<small>'+name+' '+cents(sum(rows))+' ('+rows.length+')</small>';
+    const tone=average==null?'':billed<Math.min(previous,average)?'attention39':billed>Math.max(previous,average)?'good39':'';
+    const compare='<small'+(tone?' data-billing-tone="'+tone+'"':'')+'>'+cents(previous)+' last month by this date. Average month '+cents(average)+'</small>';
+    const groups=[['Sent',sent],['Dated ahead',ahead],['Drafts in BuildOps',drafts]];
+    const body='<p>Sent by invoice date. Amount due covers QuickBooks only.</p>'+groups.map(([label,rows],i)=>'<h3>'+label+'</h3>'+
+      DataTable(i===2?['Number','Job','Customer','Date','Amount','Drafted by']:['Number','Customer','Date','Amount','Balance'],
+      rows.map(r=>[esc(r.number),...(i===2?[esc(r.job)]:[]),esc(r.customer),esc(r.date),cents(r.amount),i===2?esc(r.author):cents(r.balance)]))).join('')+
+      line('Older drafts',older)+DataTable(['Month','Billed'],months.map(m=>[monthLabel(m.key),cents(m.amount)]).concat([['Year to date',cents(ytd)]]));
+    return Stats(tile('Billed this month',cents(billed),stale(b)+groups.map(g=>line(...g)).join('')+
+      (b.draftFailed?'<small>Last good drafts · '+esc(b.draftAsOf)+'</small>':'')+compare,body)+
+      tile('Amount due',cents(due),stale(b)+'<small>Paid '+cents(paid)+'</small><small>All open A/R '+usd(ar?.total)+'</small>',body)+card);
   }
   let lastAP;
   async function currentAP(){
@@ -544,18 +681,19 @@
   V.finance_cash = async () => {
     if(!privateOwner())return previousCash();
     const epoch=CCProfiles.epoch;
-    const [result,snapshot]=await Promise.all([currentAP(),ownerData('cash-2026.json').catch(e=>({bridgeIssue:e.message}))]);
-    const cash=result.cash||(await arSource().catch(()=>null))?.cash;
+    const [result,snapshot,source,summary]=await Promise.all([currentAP(),ownerData('cash-2026.json').catch(e=>({bridgeIssue:e.message})),ownerData('payroll-next.json').catch(()=>null),summaries()]);
+    const pay=source?.schema===2&&source.unit==='cents'&&Array.isArray(source.weeks)&&Number.isFinite(Date.parse(source.currentPayDate))?source:null;
+    const cash=reconcile(result.cash||(await arSource().catch(()=>null))?.cash,pay);
     CCProfiles.stable(epoch);
     CCUI.cashSource={epoch,cash};
     const root=parse(await previousCash());
     CCProfiles.stable(epoch);
     const tiles=financeFrames(root);
     const date=day(cash?.reportDate);
-    const stamp='<p class="'+(oldAP(date)?'ap-aged':'ap-fresh')+'">Alvina updated: '+esc(pacific43(cash?.savedAt))+' PT &middot; Board read it: '+esc(pacific43(cash?.readAt))+' PT &middot; '+esc(date)+'</p>';
-    const issue=result.reason?'<p role="alert">'+esc((cash?'Last good report retained. ':'')+result.reason)+'</p>':'';
-    const top=cash?Stats(StatTile(usd(cash.wafd),'Bank balance / WaFd '+date)+StatTile(usd(cash.cashAfterCharges),'Left after scheduled payments')+StatTile(cash.payrollDate?usd(cash.payroll):'Pending','Next payroll '+(cash.payrollDate||''))):'';
-    return top+stamp+issue+(cash?bridge43(snapshot,cash):'')+(tiles?Stats(tiles):'')+root.innerHTML;
+    const stamp='<small class="muted">Alvina updated: '+esc(pacific43(cash?.savedAt))+' PT &middot; Board read it: '+esc(pacific43(cash?.readAt))+' PT</small>';
+    const issue=result.reason?'<p role="alert">'+esc((cash?'Last good report retained. ':'')+result.reason)+'</p>':oldAP(date)?'<p role="alert">AP report is older than 2 business days.</p>':'';
+    const top=cash?Stats(StatTile(usd(cash.wafd),'Bank balance / WaFd '+date)+StatTile(usd(cash.cashAfterCharges),'Left after scheduled payments, through '+shortDate(cash.through))):'';
+    return issue+top+weeklyCards(pay)+summary+(cash?cash.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+bridge43(snapshot,cash):'')+(tiles?Stats(tiles):'')+root.innerHTML+stamp;
   };
 
   for (const route of ['finance_plan', 'finance_log']) {

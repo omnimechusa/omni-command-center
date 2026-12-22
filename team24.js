@@ -3,7 +3,7 @@
 (() => {
  const team=()=>!!CCProfiles.profile&&!CCProfiles.owner(),ready=new Map();
  window.CCEnsurePersonal24=async path=>{
-  if(!team())return;
+  if(!team()||path===C.paths.boards+'/maint/skips.json'&&CCProfiles.allowedTab('service','todo'))return;
   const root=C.paths.boards+'/'+(CCProfiles.profile.dataRoot||'people/'+CCProfiles.email);
   if(!path.startsWith(root+'/'))throw Error('Only your personal board can be created.');
   const epoch=CCProfiles.epoch,parts=path.slice(root.length+1).split('/');parts.pop();
