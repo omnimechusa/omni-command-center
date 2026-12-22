@@ -1,7 +1,7 @@
 /* Command Center · Construction Job Board (Construction, Service, Review, Permits + every job's KPI report) · styles. This board's own file: edit here. */
 
 /* ===== Command Center embedded theme (only when :host(.cc)) ===== */
-:host(.cc){--cc-bg:#101a13;--cc-panel:#1a2a1f;--cc-panel2:#233a2a;--cc-line:#34563f;--cc-kelly:#0e8a3d;--cc-neon:#39ff14;--cc-txt:#fff;--cc-meta:#fff;--cc-mut:#8fa396;--cc-warn:#ffcc33;--cc-red:#e5342b;color-scheme:dark}
+:host(.cc){--cc-bg:#101a13;--cc-panel:#1a2a1f;--cc-panel2:#233a2a;--cc-line:#34563f;--cc-kelly:#0e8a3d;--cc-neon:#39ff14;--cc-txt:#fff;--cc-meta:#fff;--cc-mut:#8fa396;--cc-warn:var(--yellow43);--cc-red:#e5342b;color-scheme:dark}
 :host(.cc) :is(textarea,input,select){background:#fff;color:#101511;border:1px solid #cfe3d4;color-scheme:light}
 :host(.cc) ::placeholder{color:#6b7a70;opacity:1}
 :host(.cc) :is(textarea,input,select):focus{outline:none;border-color:#39ff14;box-shadow:0 0 0 3px rgba(57,255,20,.30)}
@@ -34,7 +34,7 @@
 .cc-load:before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;border-radius:50%;border:2px solid #20362a;border-top-color:#39ff14;vertical-align:-2px;animation:ccspin .8s linear infinite}
 @keyframes ccspin{to{transform:rotate(360deg)}}
 
-:host(.cc){--ink:#f2f5f2;--ink-soft:#9fb3a5;--paper:#070b08;--paper-raised:#101911;--line:#20362a;--kelly:#0b6b2f;--kelly-deep:#0b1410;--kelly-tint:#152117;--kelly-text:#39ff14;--neon:#39ff14;--neon-ink:#04110a;--good:#39ff14;--good-tint:rgba(57,255,20,.09);--warn:#ffcc33;--warn-tint:rgba(255,204,51,.1);--critical:#ff5c5c;--critical-tint:rgba(255,92,92,.1);--pending:#9fb3a5;--pending-tint:#152117}
+:host(.cc){--ink:#f2f5f2;--ink-soft:#9fb3a5;--paper:#070b08;--paper-raised:#101911;--line:#20362a;--kelly:#0b6b2f;--kelly-deep:#0b1410;--kelly-tint:#152117;--kelly-text:#39ff14;--neon:#39ff14;--neon-ink:#04110a;--good:#39ff14;--good-tint:rgba(57,255,20,.09);--warn:var(--yellow43);--warn-tint:rgba(255,204,51,.1);--critical:#ff5c5c;--critical-tint:rgba(255,92,92,.1);--pending:#9fb3a5;--pending-tint:#152117}
 :host(.cc) .dir .dir-brand,:host(.cc) .dir .dept-tabs{display:none!important}
 :host(.cc) #dir[hidden]{display:none!important}
 :host(.cc) .section-note .aged41{color:var(--cc-warn)!important}
@@ -72,7 +72,7 @@
       --ink:#eef3ec; --ink-soft:#b6c2ba; --paper:#0a100c; --paper-raised:#121b14;
       --line:#24322a; --kelly:#1a5c33; --kelly-deep:#0d3018; --kelly-tint:#132419; --kelly-text:#7bea45;
       --neon:#7bea45; --neon-ink:#0b1a06;
-      --good:#3fbf7a; --good-tint:#122a1c; --warn:#e0a83a; --warn-tint:#2b230f;
+      --good:#3fbf7a; --good-tint:#122a1c; --warn:var(--yellow43); --warn-tint:#2b230f;
       --critical:#e2594a; --critical-tint:#2c1512; --pending:#8b96a3; --pending-tint:#1a1f24;
       color-scheme: dark;
     }
@@ -81,7 +81,7 @@
     --ink:#eef3ec; --ink-soft:#b6c2ba; --paper:#0a100c; --paper-raised:#121b14;
     --line:#24322a; --kelly:#1a5c33; --kelly-deep:#0d3018; --kelly-tint:#132419; --kelly-text:#7bea45;
     --neon:#7bea45; --neon-ink:#0b1a06;
-    --good:#3fbf7a; --good-tint:#122a1c; --warn:#e0a83a; --warn-tint:#2b230f;
+    --good:#3fbf7a; --good-tint:#122a1c; --warn:var(--yellow43); --warn-tint:#2b230f;
     --critical:#e2594a; --critical-tint:#2c1512; --pending:#8b96a3; --pending-tint:#1a1f24;
     color-scheme: dark;
   }

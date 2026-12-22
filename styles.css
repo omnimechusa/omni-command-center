@@ -1,6 +1,6 @@
 :root{
   --bg:#000; --panel:#06140b; --card:#0a1f12; --line:#14402a; --kelly:#0b5d1e; --kelly2:#04260f;
-  --neon:#39ff14; --text:#f2f7f3; --dim:#9db8a6; --warn:#ffcc33; --bad:#ff5a4e; --ok:#39ff14;
+  --neon:#39ff14; --text:#f2f7f3; --dim:#9db8a6; --warn:var(--yellow43); --bad:#ff5a4e; --ok:#39ff14;
   --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

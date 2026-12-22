@@ -19,7 +19,7 @@ function make(root,src,getCC){
    load(id);return S[id]||{status:"loading",data:[]}},
   onData(f){onData.push(f);try{f()}catch(e){}},calc(id,o){calcs[id]=o},loader(){},draw(n,f){if(f){draws[n]=f;runDraw(n)}else if(draws[n])runDraw(n)},
   params:()=>params,setParams(p){params={...params,...p};redraw()},resetParams(){params={};redraw()},setLink(){},refresh(id){delete S[id];delete memo[id];load(id);redraw()},
-  colors:["#39ff14","#0b6b2f","#4caf50","#ffcc33","#9fb3a5"],start(){started=true;redraw()}};
+  colors:["#39ff14","#0b6b2f","#4caf50",getComputedStyle(document.documentElement).getPropertyValue('--yellow43').trim(),"#9fb3a5"],start(){started=true;redraw()}};
  return dash}
 window.CCDash={make,csv};
 })();

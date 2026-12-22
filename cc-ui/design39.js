@@ -87,6 +87,16 @@
   const formatted=lines.map(l=>esc(l).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^([^<:]{1,30}:)/,'<strong>$1</strong>'));
   n.innerHTML=formatted.length>1?'<ul>'+formatted.map(l=>'<li>'+l+'</li>').join('')+'</ul>':formatted[0];
  }
+ function tone43(value,label){
+  const t=String(value).trim(),l=String(label).toLowerCase();
+  if(!/\d/.test(t))return 'neutral';
+  if(/^(?:[-\u2212]\s*\$?|\$\s*[-\u2212]|\(\s*\$)/.test(t))return 'bad';
+  if(/overdue|past due|over budget|late\b|problem|failed|shortfall|negative|blocked|at risk|overrun/.test(l))return /[1-9]/.test(t)?'bad':'good';
+  if(/attention|review|due soon|due today|due this|needs |owed now|next pay|warning|unresolved|missing/.test(l))return 'watch';
+  if(/receivable|a\/r|owed to us|open invoice|in process|in progress|outstanding|pending|unpaid|to deposit|in flight|pipeline|waiting/.test(l))return 'progress';
+  if(/\b(paid|received|collected|income|profit|revenue|money in|good|on target|on time|covered|completed|sold|won|bank balance)\b/.test(l))return 'good';
+  return 'neutral';
+ }
  function tiles(main){
   for(const group of all(view,'.stats38,.kpis')){
    if(!group.children.length)continue;
@@ -97,6 +107,7 @@
     if(!number)continue;
     if(number.nextElementSibling?.textContent.trim()==='List'){child.hidden=true;continue}
     number.classList.add('value39');
+    number.dataset.tone43=tone43(number.textContent,[...child.children].filter(n=>n!==number).map(n=>n.textContent).join(' '));
     if(cur.tab==='bonus')number.style.setProperty('font-size','clamp(17px,4.5vw,28px)','important');
     for(const label of child.children)if(label!==number)label.classList.add('label39');
    }

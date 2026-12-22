@@ -1,5 +1,5 @@
 /* R24 stays within the restored v49 desktop/phone shell. */
-body.cc-design{--text:#fff;--muted:#b8cfbf;--card:#075a36;--good:#76ff35;--bad:#ff4265;--warn:#ffce37;background:#003b23;color:#fff}
+body.cc-design{--text:#fff;--muted:#b8cfbf;--card:#075a36;--good:#76ff35;--bad:#ff4265;--warn:var(--yellow43);background:#003b23;color:#fff}
 body.cc-design input:not([type=checkbox]):not([type=radio]),body.cc-design textarea,body.cc-design select{background:#fff;color:#063e27;border:2px solid #8ee7b1;color-scheme:light}
 body.cc-design .n{background:#ef2449;color:#fff;font-weight:900;border-radius:999px}
 body.cc-design #tabs button:not(.on){background:#103f2d;color:#edfff2}

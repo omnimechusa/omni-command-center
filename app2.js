@@ -122,7 +122,7 @@ function fpPredict(folders, subject, from) {
   if (!top.length) return null; const b = top[0], close = top[1] && top[1].s > b.s * 0.85;
   return {folder: {id: b.f.id, name: b.f.path || b.f.name}, why: 'matched ' + b.hits.join(', ') + (close ? ', close call: check it' : ''), close, alts: top.map(x => ({id: x.f.id, name: x.f.name, path: x.f.path}))};
 }
-L.inboxFull = () => data('inboxFull', () => g(`/me/mailFolders/inbox/messages?$top=60&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,isRead,bodyPreview,webLink,internetMessageId,conversationId`), 2);
+L.inboxFull = () => data('inboxFull', () => g(`/me/mailFolders/inbox/messages?$top=60&$orderby=receivedDateTime desc&$select=subject,from,receivedDateTime,isRead,uniqueBody,bodyPreview,webLink,internetMessageId,conversationId`), 2);
 const RQ = {opt: {}, ans: {}, edit: {}, cards: {}, groups: {}, folders: null, fe: {}};
 const FOLDERS_NOW = () => { if (RQ.folders) return RQ.folders; const c = store.get('allf', null); return c && c.day === todayYMD() && c.list && c.list.length ? (RQ.folders = c.list) : null; };
 function rqTpl(c) { const o = (c.options || [])[RQ.opt[c.imid] || 0]; return o ? o.text : (c.draft || ''); }

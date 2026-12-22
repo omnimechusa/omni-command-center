@@ -351,7 +351,7 @@
   };
 
   const inbox=L.inboxFull;
-  const firstQuery='/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,body,bodyPreview,conversationId,parentFolderId,webLink,hasAttachments';
+  const firstQuery='/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,uniqueBody,body,bodyPreview,conversationId,parentFolderId,webLink,hasAttachments';
   let mailbox=null;
   const inEmail=()=>cur.tab==='command'&&sub()==='email';
   function merge(a,b){return [...new Map([...a,...b].filter(m=>m.id).map(m=>[m.id,m])).values()];}

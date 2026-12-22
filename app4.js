@@ -295,7 +295,8 @@ V.finance_cf=async()=>{
   const status=cashPayroll1204(cash), stale=cashAge1204(cash.reportDate);
   return '<h2>Cashflow</h2>'+report1204(cash.reportDate,'AP Approval Report')+
     (stale?'<p class="card flag">AP report is older than 2 business days.</p>':'')+
-    ((cash.checkDifference||cash.remainingDifference)?'<p class="card flag">Workbook totals did not reconcile to the dated charges.</p>':'')+
+    (cash.checkDifference?'<p class="card flag">P7 + P6 less '+esc(cash.days.flatMap(d=>d.entries.map(e=>e.cells)).join(', '))+' differs from G5 by '+esc(exactMoney1204(cash.checkDifference))+'</p>':'')+
+    (cash.remainingDifference?'<p class="card flag">G5 less H5 differs from I5 by '+esc(exactMoney1204(cash.remainingDifference))+'</p>':'')+
     '<div class="kpis">'+kpi(exactMoney1204(cash.remaining),'Left after '+dayS(cash.through),status.warn?'warn':'')+'</div>'+
     '<div class="t'+(status.warn?' warn':'')+'"'+(status.warn?' style="color:var(--warn)"':'')+'>'+esc(status.label)+'</div>'+
     ''+
