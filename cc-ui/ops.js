@@ -107,18 +107,43 @@
     });
   }
 
+  const calendars=new Map();
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-week-step]');
+    if(!button)return;
+    const box=button.closest('[data-week-family]'),family=box.dataset.weekFamily;
+    const offset=button.dataset.weekStep==='home'?0:Number(box.dataset.offset)+Number(button.dataset.weekStep);
+    if(offset< -2||offset>4)return;
+    box.outerHTML=calendars.get(family)(offset);
+    const next=document.querySelector('[data-week-family="'+family+'"]');
+    (next.querySelector('[data-week-step="'+button.dataset.weekStep+'"]:enabled')||next.querySelector('[data-week-step="home"]')).focus({preventScroll:true});
+  });
   function calendar(feed, family, today, start, end, rolled) {
-    const weekVisits = [...(feed.visits || []), ...(feed.nextVisits || [])].filter(visit =>
-      inRange(datePart(visit.scheduled_local), start, end));
+    const draw=offset=>{
+      const day=shift(weekStart(today),offset*7);
+      const controls='<div class="weekNav"><button type="button" class="btn" data-week-step="-1" aria-label="Previous week" '+(offset===-2?'disabled':'')+'>←</button><button type="button" class="btn" data-week-step="home">This week</button><button type="button" class="btn" data-week-step="1" aria-label="Next week" '+(offset===4?'disabled':'')+'>→</button></div>';
+      return '<section data-week-family="'+family+'" data-offset="'+offset+'">'+controls+weekOnly(feed,family,today,day,shift(day,6),offset)+'</section>';
+    };
+    calendars.set(family,draw);
+    const prior=document.querySelector('[data-week-family="'+family+'"]');
+    return CCDayCalendar31({...feed,visits:[...(feed.visits||[]),...(feed.nextVisits||[])]},family)+
+      (holidayMarkouts(feed).filter(m=>datePart(m.date||m.scheduled_local)===today).map(m=>'<p><b>Today</b> · '+esc(m.title||m.job_name||'Holiday')+'</p>').join(''))+
+      draw(prior?Number(prior.dataset.offset):rolled?1:0);
+  }
+  function weekOnly(feed,family,today,start,end,offset) {
+    const weekVisits=feed.weeks?.[start]??(!feed.weeks&&[0,1].includes(offset)?[...(feed.visits||[]),...(feed.nextVisits||[])].filter(v=>inRange(datePart(v.scheduled_local),start,end)):null);
+    if(!weekVisits)return '<p>'+start+' – '+end+' · Dispatch unavailable. Last good dates retained.</p>';
+    const extras=(feed.nonBillable?.[family]||[]).filter(v=>inRange(datePart(v.start),start,end));
     const markouts = holidayMarkouts(feed);
     const dateKey = markout => datePart(markout.date || markout.scheduled_local);
     const holidayOn = day => markouts.filter(markout => day >= dateKey(markout) &&
       day <= (datePart(markout.end_date) || dateKey(markout)));
     const doc = new DOMParser().parseFromString(weekMatrix21({
-      ...feed, week_start: start, week_end: end, visits: weekVisits
+      ...feed, week_start: start, week_end: end, visits: weekVisits, extras
     }, family), 'text/html');
     const heading = doc.querySelector('h2');
-    if (heading && rolled) heading.textContent = 'Next week’s dispatch';
+    if(heading&&offset!==0)heading.textContent="Dispatch";
+    if (heading && offset===1) heading.textContent = 'Next week’s dispatch';
     const sourceLine = doc.querySelector('p.s');
     if (sourceLine) sourceLine.textContent = start + ' – ' + end;
     const headers = [...doc.querySelectorAll('thead th')].slice(1);
@@ -131,17 +156,29 @@
         header.append(doc.createElement('br'), label);
       }
     });
-    const todayFeed = {...feed, visits: [...(feed.visits || []), ...(feed.nextVisits || [])]};
+    const warning=feed.calendarFailed||!feed.weeks||Date.now()-Date.parse(feed.source_updated_at)>3*3600000?'<p role="alert">Dispatch update unavailable. Showing the last saved schedule.</p>':'';
+    for(const row of doc.querySelectorAll('tbody tr'))[...row.cells].slice(1).forEach((cell,i)=>{cell.dataset.day39=headers[i]?.textContent||'';});
     const closures=markouts.filter(m=>inRange(dateKey(m),start,end)).map(m=>new Date(dateKey(m)+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}));
-    return (closures.length?'<p class="tag39 hot">Holiday markouts: '+esc([...new Set(closures)].join(' and '))+'</p>':'')+CCDayCalendar31(todayFeed, family) +
-      (holidayOn(today).length ? '<p><b>Today</b> · ' + holidayOn(today).map(row => esc(row.title || row.job_name || 'Holiday')).join(' · ') + '</p>' : '') +
-      doc.body.innerHTML;
+    return warning+(closures.length?'<p class="tag39 hot">Holiday markouts: '+esc([...new Set(closures)].join(' and '))+'</p>':'')+      doc.body.innerHTML;
   }
 
+  let savedDispatch;
+  async function dispatchFeed(){
+    const epoch=CCProfiles.epoch;
+    try{
+      const feed=await opsRead21('dispatch/week.json');
+      CCProfiles.stable(epoch);
+      if(!feed?.weeks||Object.keys(feed.weeks).length!==7)throw Error('Incomplete dispatch schedule');
+      savedDispatch={epoch,feed};return feed;
+    }catch(error){
+      if(savedDispatch?.epoch===epoch&&CCProfiles.epoch===epoch)return {...savedDispatch.feed,calendarFailed:true};
+      throw Error('Dispatch unavailable. The schedule could not be verified.');
+    }
+  }
   async function dispatch(family) {
     const area = family.toLowerCase();
     const [feed, lead, meeting] = await Promise.all([
-      opsRead21('dispatch/week.json'),
+      dispatchFeed(),
       L.lead().catch(() => null),
       area === 'construction' ? wrapModel().catch(() => null) : null
     ]);

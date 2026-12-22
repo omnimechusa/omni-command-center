@@ -665,7 +665,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const baseSubs=subsOf;
   subsOf=function(area){
     const rows=baseSubs(area);
-    if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],...rows.filter(([key])=>key!=='commissions'&&(key!=='managers'||(CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom))).map(([key,label])=>[key,key==='review'?'Bonus':label])];
+    if(area==='bonus'&&CCProfiles.owner())return [['commissions','Commissions'],['bonuses','Bonuses'],...rows.filter(([key])=>key!=='commissions'&&(key!=='managers'||(CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom))).map(([key,label])=>[key,key==='review'?'Bonus':label])];
     return rows;
   };
   names18.bonus='Bonus';

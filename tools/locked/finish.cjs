@@ -153,7 +153,8 @@ for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', '
  const design=read('cc-ui/design39.js');
  const tone=vm.runInNewContext('('+design.slice(design.indexOf('function tone43('),design.indexOf('function tiles(main)')).trim()+')');
  for(const [input,label,color] of [['-'+String(1),'paid','bad'],['1','paid','good'],['1','overdue','bad'],['1','due soon','watch'],['1','in progress','progress'],['1','count','neutral']])assert.equal(tone(input,label),color);
- assert(source.includes("s.period==='2026-08-15 to 2026-09-14'")&&source.includes("paid<r.total?'Half paid'"));
+ // R45 A2-A6 supersede the old single-period half-paid comparison.
+ for(const token of ['r.slips.filter(v=>v.date<=today)','checks.filter(s=>s.date>today)',"r.paid?'Part paid':'Not paid'","r.delta=r.slips.length?",'sum(future.map(s=>s.gross))'])assert(source.includes(token),token);
  for(const t of ['Next payroll','Bank balance / WaFd','Not explained yet','Left after scheduled payments','bridge43','commission','jobPaidSnapshots'])assert(source.includes(t),t);
  assert(read('cc-ui/ops.js').includes("ui.Stats(tiles.join('')) + schedule"));
  assert(read('app24.js').includes('resolvedQueue'));
@@ -173,7 +174,7 @@ for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', '
  assert(sig.preview(html).includes('data:image/png;base64,'));
  assert(!read('cc-ui/design39.js').includes('suggest39')&&!read('cc-ui/email.js').includes('suggest39'));
  assert(read('app24.js').includes('index+1<list.length'));
- for(const text of ['source.checks?.every(Boolean)','Fix in BuildOps','Earlier Joyce reports','data-commission44','payouts','r.building'])assert(read('cc-ui/finance.js').includes(text),text);
+ for(const text of ['source.checks?.every(Boolean)','Fix in BuildOps','openPeriods(table)','data-commission44','payouts','r.building'])assert(read('cc-ui/finance.js').includes(text),text);
 }
 
 {

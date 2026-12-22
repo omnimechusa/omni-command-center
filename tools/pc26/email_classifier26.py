@@ -74,7 +74,7 @@ def classify(message,learned=None):
  # A platform message can carry a real person's question. Do not discard it as a bot.
  platform_question=domain_in(domain,BIDS) and re.search(r'new message|question|clarification|RFI|action required',subject,re.I)
  if not platform_question:
-  if sender==OWNER and OWNER in recipients(message,'toRecipients'):
+  if sender==OWNER:
    return {'needsReply':False,'reason':'Omni self/system mail; no reply to self','route':'ideas' if re.search(r'\bidea\b',subject,re.I) else 'system','folder':folder}
   if headers.get('list-unsubscribe'):return {'needsReply':False,'reason':'List-Unsubscribe header: bulk subscription','route':route,'folder':folder}
   if re.match(r'^(?:no[-_.]?reply|do[-_.]?not[-_.]?reply|notifications?)(?:[+._-].*)?$',local):return {'needsReply':False,'reason':'Explicit no-reply/notification sender','route':route,'folder':folder}

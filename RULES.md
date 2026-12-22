@@ -969,7 +969,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-2d | 2026-12-21 | LOCKED | Tom Round 43 2d | Use GET only for viewing. Preserve the original reply chain and read flags.
 - R43-2e | 2026-12-21 | LOCKED | Tom Round 43 2e | Compare all three specified messages at desktop and phone widths.
 - R43-3 | 2026-12-21 | LOCKED | Tom Round 43 3 | Import report lines into the private owner file only. Use documented period rates and manager dates, retain exceptions, estimates and the folded dated balances.
-- R43-3b | 2026-12-21 | LOCKED | Tom Round 43 3b | Gross paid totals count only COMMISSION statements. The final split period advances only on matching coverage. Do not merge Tim with Tom.
+- R43-3b | 2026-12-21 | LOCKED | Tom Round 43 3b | Gross paid totals count only COMMISSION statements. The final split period advances only on matching coverage. [split timing superseded by 2026-12-21 R45 A2-A6] Do not merge Tim with Tom.
 - R43-4a | 2026-12-21 | LOCKED | Tom Round 43 4a | Use a single neon yellow token and dark ink on yellow fills. Retain Construction orange.
 - R43-4b | 2026-12-21 | LOCKED | Tom Round 43 4b | Negative money is red. Apply meaning to existing number tiles without moving them.
 - R43-4c | 2026-12-21 | LOCKED | Tom Round 43 4c | All shared number tiles follow the same palette.
@@ -993,7 +993,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-12 | 2026-12-21 | LOCKED | Tom Round 43 12 | Restrict corrections to five authorized Pipe lines and validate the insulation length.
 - R43-13 | 2026-12-21 | LOCKED | Tom Round 43 13 | Restore the authorized Duct rate date. Advance only on actual rate changes.
 - R44-1 | 2026-12-21 | LOCKED | Tom Round 44 1 | Private pre-tax commissions use applied periods, dated roles, held missing shares, the Joyce acceptance gate and payroll evidence. No assumed maintenance split.
-- R44-2 | 2026-12-21 | LOCKED | Tom Round 44 2 | Show equal per-person cards, periods and single-job breakdowns with rates and source math. Keep historical balances folded.
+- R44-2 | 2026-12-21 | LOCKED | Tom Round 44 2 | Show equal per-person cards, periods and single-job breakdowns with rates and source math. Keep historical balances folded. [fold superseded by 2026-12-21 R45 A8]
 - R44-3 | 2026-12-21 | LOCKED | Tom Round 44 3 | Use shared problem, good and information bubbles for card facts. Keep all words within the card.
 - R44-4 | 2026-12-21 | LOCKED | Tom Round 44 4 | Fill shared content width. Preserve column counts and equal sizes in each group, with one column on phones.
 - R44-5 | 2026-12-21 | LOCKED | Tom Round 44 5 | Never show a canned, templated or guessed reply line. A reply box is either a real draft written for that email or empty.
@@ -1020,3 +1020,13 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R44-ADD2-H | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 H | List withheld field documents with names, dates and reasons. Remove prices from safe text and exclude credential and personnel material.
 - R44-ADD2-I | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 I | Require business-source idea samples before enabling the job.
 - R44-ADD2-J | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 J | Report each add-on result separately and keep private figures out of the report.
+
+## Round 45 and add-ons
+- R45-A | 2026-12-21 | LOCKED | Tom Round 45 A1-A9 | Owner commission cards use calendar pay dates, closed balances, separate building work, verified vendor evidence and final payroll. Keep each half and one newest-first year table with job detail.
+- R45-B | 2026-12-21 | LOCKED | Tom Round 45 B1-B9 | Bonuses follows Commissions on the private owner board. Verify gross slips and shares in cents. Exclude paid jobs and show reasons, eligibility assumptions and pool math. Hide unreconciled numbers.
+- R45-BX | 2026-12-21 | LOCKED | Tom Round 45 add-on 1 lines 1-8 | Full-year December bonus slips get a Christmas row and card splits. Show take-home, gross, taxes and cost. Exclude from pool and owed. Flag ambiguous December slips. Supersedes the original B5 fold.
+- R45-C | 2026-12-21 | LOCKED | Tom Round 45 C1-C11 | Seven Pacific dispatch weeks only. Preserve Friday roll and holiday marks. Separate active non-billable calendar entries by hour type. Keep legacy feeds and last good data with a warning.
+- R45-D | 2026-12-21 | LOCKED | Tom Round 45 D1-D8 | Every task line previews typed Pacific dates with weekend rollover, number traps and manual precedence. Preserve wording.
+- R45-E | 2026-12-21 | LOCKED | Tom Round 45 E1-E4 | All authored mail paragraphs use inline black Aptos 11pt. Preserve links, signature, button and quoted mail.
+- R45-F | 2026-12-21 | LOCKED | Tom Round 45 F1-F6 | Exclude sent turns from waiting. Deduplicate before five turns, require specific replies and safe answers to missing facts. Include sender, recipient and date for ideas. Keep both runners off pending approval.
+- R45-G | 2026-12-21 | LOCKED | Tom Round 45 add-on 2 G1-G11 | Shared desktop panels resize by pointer or keyboard with saved widths, double-click reset and a minimum page width. Keep narrow drawers and main menu buttons unchanged.
