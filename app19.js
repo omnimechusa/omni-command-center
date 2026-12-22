@@ -11,6 +11,11 @@ X.rqreply=async(d,button)=>{
  pendingReplies19.add(card.imid);if(button)button.disabled=true;
  try{
   const requestId='reply-'+Date.now()+'-'+crypto.randomUUID(),signature=await tomSignature.load();
+  if(CCSignature.filesFor?.(signature).length){
+   const saved=await newSignedReply(card.gid,d.kind,text,['Mail.ReadWrite']);
+   await rqSave(card,{draftId:saved.id,draft:text,status:'open',draftedAt:new Date().toISOString()});
+   toast('Reply draft saved in Outlook.');return;
+  }
   const request={action:'reply-draft',requestId,mailbox:'tcm@omnimechusa.com',messageId:card.gid,ids:[card.gid],kind:d.kind==='replyAll'?'replyAll':'reply',bodyHtml:htmlBody(CCSignature.cleanBody(text))+signature,createdAt:new Date().toISOString()};
   await rpcOp('write',{path:'assistant/mail-actions/'+requestId+'.json',content:JSON.stringify(request)});
   card.draftRequestId=requestId;

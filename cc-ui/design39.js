@@ -12,16 +12,6 @@
    return !r.is_archived&&!r.archived_at&&!r.archived&&!r._deleted&&!/^(?:closed|archived|done|complete)$/i.test(r.s)&&at>=Date.now()-CHAT_MAX_DAYS*86400000;
   });
  };
- ui.suggest39=m=>{
-  if(!ui.actionable(m)||m.needsReply===false||m.status==='sent'||/no.?reply|notifications?@/i.test(m.from||''))return '';
-  const content=[m.subject,m.preview].join(' ');
-  if(!m.needsReply&&!/\?|\b(?:please|can you|could you|would you|let me know|need your|confirm|review|follow up)\b/i.test(content))return '';
-  if(/schedule|available|meeting|calendar/i.test(content))return 'What time works best on your end? I\u2019ll check my calendar and get back to you.';
-  if(/quote|estimate|proposal|pricing/i.test(content))return 'Thanks for sending this over. When do you need an answer on the pricing?';
-  if(/invoice|payment|balance/i.test(content))return 'Thanks for the heads-up. I\u2019ll check with accounting and get back to you.';
-  if(/attached|review|drawing|submittal/i.test(content))return 'Thanks for sending this over. I\u2019ll take a look and get back to you with any questions.';
-  return 'Thanks for checking in. I\u2019ll look into this and get back to you.';
- };
  const priorTodo=V.command_todo;
  V.command_todo=async function(...args){
   const tasks=new DOMParser().parseFromString(await priorTodo.apply(this,args),'text/html').body;
@@ -298,6 +288,7 @@ for(const group of all(main,'.stats38')){
 }
 }
 for(const table of all(main,'table:not(.aging-mini)')){
+ if(table.closest('.commissions44'))continue;
  const heads=all(table,'thead th').map(t=>t.textContent.trim());
  if(!heads.length||!table.tBodies.length)continue;
  table.classList.add('finance39');

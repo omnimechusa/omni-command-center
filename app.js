@@ -941,6 +941,13 @@ async function scopedToken(scopes, what) {
 
 async function gw(path, opt, scopes, what) { /* Graph call with a write scope */
   const writeEpoch24=CCProfiles.epoch;
+  if(/^\/me\/(?:messages|sendMail)$/.test(path)&&(opt?.method||'POST')==='POST'){
+    const msg=opt.body?.message||opt.body, html=msg?.body?.content;
+    if(html&&typeof CCSignature!=='undefined'&&CCSignature.filesFor){
+      const files=CCSignature.filesFor(html);
+      if(files.length)msg.attachments=[...(msg.attachments||[]).filter(a=>!files.some(x=>x.contentId===a.contentId)),...files];
+    }
+  }
   path=CCOwner22.graphPath(CCOwner22.filePath(path));
   if(CCOwner22.backup()&&/^\/me\/todo\//.test(path))return ownerTodo22(path,opt||{});
   CCProfiles.assertRead(path,{method:opt?.method||'POST',body:opt?.body});

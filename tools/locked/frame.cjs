@@ -19,7 +19,7 @@ const expected={
 (async()=>{
  const browser=await chromium.launch();
  try{
-  for(const width of [1440,1000,390]){
+  for(const width of [1440,1024,1000,768,390]){
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
    await page.route('**/*',r=>{
     const u=new URL(r.request().url());
@@ -94,6 +94,30 @@ const expected={
         }
       }
     }
+    // R44. Measure shared cards with the same DOM owners used on the routes.
+    view.innerHTML=CCUI.Grid(['Short','An extended card title that wraps on a small device'].map(title=>CCUI.ItemCard({title,status:'Needs review now '.repeat(8),body:'<details><summary>Open</summary>Evidence</details>'})).join(''));
+    await new Promise(resolve=>setTimeout(resolve,180));
+    const geometry=async()=>{
+ const visible=n=>n.offsetWidth&&n.offsetHeight;
+ const width=n=>n.getBoundingClientRect().width;
+ const bad=[],groups=[...view.querySelectorAll('.grid38,.grid39,.manager-grid,.incident-grid37,.dashboard-grid24,.results-scroll31')].filter(visible);
+ for(const group of groups){
+ const children=[...group.children].filter(n=>visible(n)&&n.matches('article,.card,.frame39,.item38'));
+ if(!children.length)continue;
+ const w=children.map(width),t=children[0].querySelector('details:not([open])');
+ if(t){t.open=true;void t.offsetWidth;}
+ if(children.some((n,i)=>Math.abs(w[i]-width(n))>1||Math.abs(w[i]-w[0])>1))bad.push(group.className);
+ if(t)t.open=false;
+ }
+ const bubbles=[...view.querySelectorAll('.fact44')].filter(visible);
+ for(const n of bubbles){
+ const card=n.closest('.card,.item38,.manager-person,.frame39,article,section')||view,r=n.getBoundingClientRect(),b=card.getBoundingClientRect();
+ if(r.left<b.left-1||r.right>b.right+1||r.bottom>b.bottom+1||r.top<b.top-1||n.scrollWidth>n.clientWidth+1||r.height>parseFloat(getComputedStyle(n).lineHeight)*2+10)bad.push('bubble '+card.className)
+ }
+ return {bad:[...new Set(bad)],groups:groups.length,bubbles:bubbles.length}
+};
+    const measured=await geometry();
+    check(measured.bubbles>=2&&measured.groups>0&&!measured.bad.length,'R44 '+JSON.stringify(measured));
     view.innerHTML=drawer18('sample','Leads',0,'Panel','Main');
     const host=q('[data-drawer18]'),toggle=q('.drawer-edge18'),panel=q('.drawer-panel18');
     check(panel.hidden===(innerWidth<1100),'drawer default');

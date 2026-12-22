@@ -66,9 +66,13 @@
   function marker(m){
     const bar='<progress max="100" value="'+Number(m.score)+'"></progress>';
     return '<details class="manager-marker" data-grade="'+grade(m.score)+'"><summary>'+esc(m.title)+' <strong>'+m.n+' of '+m.d+' · '+pct(m.score)+'</strong>'+bar+'</summary>'+
-      (m.average!=null?'<p>'+m.average.toFixed(1)+' business days ahead · '+m.measured+' of '+m.d+' timed</p>':'')+
-      (m.before?.length?'<p>Day before · '+esc(m.before.join(', '))+'</p>':'')+
-      m.rows.map(r=>'<p>'+esc(r.label)+' · '+esc(r.ok===false?'Missed · ':r.ok?'Met · ':'')+esc(r.detail)+'</p>').join('')+'</details>';
+      CCUI.bubbles([
+        ...m.rows.map(r=>({tone:r.ok===false?'bad':r.ok?'good':'info',text:r.label+' · '+(r.ok===false?'Missed · ':r.ok?'Met · ':'')+r.detail})),
+        ...(m.before||[]).map(x=>({text:'Day before · '+x,tone:'bad'})),
+        {text:m.average!=null?m.average.toFixed(1)+' business days ahead · '+m.measured+' of '+m.d+' timed':''}
+      ])+'</details>';
+
+
   }
   function personCard(p,data){
     const hist=data.history.filter(x=>Number.isFinite(x.scores[p.key]));
@@ -78,9 +82,9 @@
     const score=checked.length?mean(checked.map(m=>m.score)):null;
     return '<article class="card manager-person"><h3>'+esc(p.name)+'</h3><small>'+esc(p.role)+'</small>'+
       (score==null?'':'<div class="manager-score" data-grade="'+grade(score)+'">'+pct(score)+'</div>')+
-      '<p>Week · '+checked.length+' of '+(checked.length+p.pending.length)+' checked</p>'+
-      checked.map(marker).join('')+(p.pending.length?'<small>Still to come this week: '+esc(p.pending.join(', '))+'</small>':'')+
-      '<p>Running average · '+(hist.length?pct(mean(hist.map(x=>x.scores[p.key])))+' · ':'')+hist.length+' of '+data.history.length+' closed weeks</p>'+trend+'</article>';
+      CCUI.bubbles([{text:'Week · '+checked.length+' of '+(checked.length+p.pending.length)+' checked'}])+
+      checked.map(marker).join('')+(p.pending.length?CCUI.bubbles([{text:'Still to come this week:'},...p.pending.map(text=>({text}))]):'')+
+      CCUI.bubbles([{text:'Running average · '+(hist.length?pct(mean(hist.map(x=>x.scores[p.key])))+' · ':'')+hist.length+' of '+data.history.length+' closed weeks'}])+trend+'</article>';
   }
   function timingTile(title,values,detail){
     if(!values?.length)return '';
@@ -89,13 +93,13 @@
       return periods.map((label,i)=>{
         const nums=list.filter(x=>x.period===i).map(x=>x.days).sort((a,b)=>a-b);
         const n=nums.length;
-        if(!n)return '<p>'+label+' · No verified sends</p>';
-        return '<p>'+label+' · '+mean(nums).toFixed(1)+' days average · '+mean([nums[Math.floor((n-1)/2)],nums[Math.floor(n/2)]]).toFixed(1)+' median · '+n+' of '+list.length+'</p>';
+        if(!n)return CCUI.bubbles([{text:label+' · No verified sends'}]);
+        return CCUI.bubbles([{text:label+' · '+mean(nums).toFixed(1)+' days average · '+mean([nums[Math.floor((n-1)/2)],nums[Math.floor(n/2)]]).toFixed(1)+' median · '+n+' of '+list.length+''}]);
       }).join('');
     }
     return '<article class="card"><h3>'+esc(title)+'</h3>'+summarize(values)+(detail?[...new Set(values.map(v=>v.owner))].map(owner=>{
       const rows=values.filter(x=>x.owner===owner);
-      return fold(owner,summarize(rows)+rows.map(x=>'<p>'+esc(x.label+' · '+x.source+' · '+x.start+' to '+x.sent+' · '+x.days.toFixed(1)+' days')+'</p>').join(''));
+      return fold(owner,summarize(rows)+CCUI.bubbles(rows.map(x=>({text:x.label+' · '+x.source+' · '+x.start+' to '+x.sent+' · '+x.days.toFixed(1)+' days'}))));
     }).join(''):'')+'</article>';
   }
   CCUI.salesTiming=async key=>{
@@ -121,8 +125,8 @@
       '<div class="manager-grid">'+data.people.map(p=>personCard(p,data)).join('')+'</div>'+
       fold("How we're scored",'<p>Each checked marker has equal weight. Only complete, closed weeks affect the running average.</p>'+data.rules.map(x=>'<p>'+esc(x)+'</p>').join(''))+
       timingTile('Time to propose',data.timing.construction,true)+timingTile('Time to quote',data.timing.service,true)+
-      (data.bids?.length?fold('Bids out on time',data.bids.map(x=>'<p>'+esc(x.label+' · '+x.detail)+'</p>').join('')):'')+
-      (data.excluded?.length?fold('Over 90% billed - excluded',data.excluded.map(x=>'<p>'+esc(x.label+' / '+x.detail)+'</p>').join('')):'')+
+      (data.bids?.length?fold('Bids out on time',CCUI.bubbles(data.bids.map(x=>({text:x.label+' · '+x.detail,tone:x.ok===false?'bad':x.ok?'good':'info'})))):'')+
+      (data.excluded?.length?fold('Over 90% billed - excluded',CCUI.bubbles(data.excluded.map(x=>({text:x.label+' / '+x.detail})))):'')+
       (data.cutoffs?.length?fold('Progress billing',data.cutoffs.map(x=>'<p>'+esc(x.job+' · '+x.name+' · ')+(x.date?esc(x.date+' · '+x.source):'<label>Cutoff needed <input type="date" id="cutoff-'+esc(x.job)+'"></label> <button class="btn" data-x="managerCutoff" data-job="'+esc(x.job)+'">Save</button><output></output>')+'</p>').join('')):'')+'</section>';
   };
   async function privateCommissions(year){
@@ -149,49 +153,69 @@
   }
   V.bonus_commissions = async () => {
     if (!CCProfiles.owner()) throw Error('Commissions is restricted to the owner board.');
-    const year=todayYMD().slice(0,4),q=year+'-'+String(1+3*Math.floor((Number(todayYMD().slice(5,7))-1)/3)).padStart(2,'0');
+    if(!privateOwner())return '';
     const epoch=CCProfiles.epoch;
-    const [pay,file,prior]=await Promise.allSettled([privateCommissions(year),ownerData('commissions-2026.json'),boardRead18('bonus/commissions34.json')]);
-    CCProfiles.stable(epoch);
-    const issue=[pay,file,prior].filter(x=>x.status==='rejected').map(x=>driveIssue(x.reason)).join('');
-    if(!pay.value)return issue;
-    const identity=s=>({'Thomas Mitchell':'Tom Mitchell','Timothy Mitchell':'Tim Mitchell'})[s]||s;
-    const slips=pay.value.slips.filter(s=>s.paidDate.startsWith(year)&&s.paidDate<=todayYMD()).map(s=>({period:s.period,person:identity(s.payee),date:s.paidDate,cents:Math.round(s.paid*100)}));
-    const sum=a=>a.reduce((v,r)=>v+r.cents,0),fmt=c=>c==null?'Pending':usd(c/100);
-    const d=file.value,periods=(d?.periods||[]).map((r,i)=>{
-      const checks=slips.filter(s=>r.dates.includes(s.date)||(i===6&&s.period==='2026-08-15 to 2026-09-14'));
-      const paid=sum(checks);
-      const status=!paid?'Not paid':i===6&&paid<r.total?'Half paid':'Paid';
-      return {...r,checks,status,paid};
-    });
-    const estimates=d?.estimates||[],open=periods.at(-1);
-    const next=open?Math.max(0,open.total-open.paid):null;
-    const archive=prior.value,old=archive?.jobPaidSnapshots||[];
-    const header=Stats(StatTile(fmt(sum(slips)),'Paid this year')+StatTile(fmt(sum(slips.filter(s=>s.date.slice(0,7)>=q))),'Paid this quarter').replace('<strong','<strong title="Gross commissions paid this quarter"')+StatTile(fmt(next),'Owed now')+StatTile(next?fmt(next):'Pending','Next payment'));
-    const people=[...new Set([...slips,...periods.flatMap(r=>r.rows),...estimates].map(r=>r.person).filter(Boolean))];
-    const jobs=rows=>rows.length?DataTable(['Job','Department','Role','Earned'],rows.map(r=>[esc(r.job),esc(r.dept),esc(r.role)+(r.assumed?' (assumed)':''),fmt(r.cents)])):'';
-    const cards=people.map(person=>{
-      const by=r=>r.person===person,checks=slips.filter(by),rows=periods.flatMap(r=>r.rows).filter(by),est=estimates.filter(by);
-      const month=Array.from({length:12},(_,i)=>sum(checks.filter(c=>+c.date.slice(5,7)===i+1)));
-      const peak=Math.max(1,...month),share=sum([...rows,...est].filter(r=>r.dept==='Construction'))/Math.max(1,sum([...rows,...est]));
-      const detail=periods.map(r=>{
-        const paid=r.checks.filter(by),lines=r.rows.filter(by);
-        if(!paid.length&&!lines.length)return '';
-        return fold(r.period+' / '+r.status+' / '+fmt(sum(paid)),paid.map(x=>'<p>'+esc(x.date)+' &middot; '+fmt(x.cents)+'</p>').join('')+jobs(lines)+(r.reason?'<p>'+esc(r.reason)+'</p>':''));
-      }).join('');
-      const balance=open?.status==='Paid'?0:open?.rows.length?Math.max(0,sum(open.rows.filter(by))-sum(open.checks.filter(by))):null;
-      const bar=rows.length||est.length?'<p>Construction / Service &middot; mapped jobs only</p><div class="split43"><i style="width:'+Math.max(0,Math.min(100,share*100))+'%"></i></div>':'<p>Department split pending job detail</p>';
-      return ItemCard({title:person,body:Stats(StatTile(fmt(sum(checks)),'Paid this year')+StatTile(fmt(balance),'Owed now'))+bar+'<div class="months43" aria-label="January through December">'+month.map((n,i)=>'<i title="'+(i+1)+' / '+fmt(n)+'" style="height:'+Math.max(2,n/peak*100)+'%"></i>').join('')+'</div>'+detail+(est.length?fold('Estimate / '+fmt(sum(est)),jobs(est)):'')});
-    });
-    const rates=DataTable(['Department','Seller','Finder','Manager'],[['Competitive construction','2.25%','0.5%','0.5%'],['Standard construction','2.75%','0.5%','0.5%'],['Service through Sep 14','4%','1%','0%'],['Service from Sep 15','3.5%','1%','0.5%'],['Maintenance (assumed)','3.5%','1%','0.5%']]);
-    const summary=periods.map(r=>fold(r.period+' / '+r.status+' / '+fmt(r.paid)+' paid','<p>'+esc(r.source)+' &middot; Report '+fmt(r.total)+'</p>'+esc(r.reason)+jobs(r.rows))).join('');
-    const asOf=day(archive?.asOf);
-    const ledger=Array.isArray(old)?old:[];
-    return header+issue+'<p>'+slips.length+' commission payslips through '+esc(pay.value.asOf)+'. Owed and next payment reflect the open reported period only. Payment date pending.</p>'+Grid(cards.join(''))+summary+
-      (d?'<h2>Estimate, no Joyce report yet</h2>'+jobs(estimates)+fold('Unresolved inputs ('+d.exceptions.length+')',d.exceptions.map(s=>'<p>'+esc(s)+'</p>').join(''))+
-      fold("Doesn't match",'<p>Reported differences awaiting detail. No adjustments applied.</p><ul><li>Jan-Feb / Tom</li><li>Through Apr 23 / Tom and Lucas</li><li>Aug 15-Sep 14 / Tom and Tim</li></ul>')+fold('Commission rates',rates):'')+
-      (archive?fold('Job balances as of '+esc(asOf),publishDate(archive.asOf)+DataTable(['Job','Department','Paid','Owed'],ledger.map(x=>[textCell(x.job),textCell(x.department),usd(x.paid),usd(x.owed)]))):'');
+    try{
+      const [source,pay,old]=await Promise.all([ownerData('commissions-2026.json'),privateCommissions(2026),boardRead18('bonus/commissions34.json').catch(()=>null)]);
+      CCProfiles.stable(epoch);
+      if(!source?.accepted||!source.checks?.every(Boolean))return '<p role="alert">Commission rebuild awaiting reconciliation. Later months are hidden.</p>';
+      const people=source.people,fmt=v=>Number.isFinite(v)?usd(v/100):'-',sum=xs=>xs.reduce((a,b)=>a+b,0);
+      const short=d=>d.slice(5).replace('-','/'),label=r=>short(r.start)+'-'+short(r.end)+(r.building?' · building':'');
+      const alias=n=>({'Thomas Mitchell':'Tom Mitchell','Timothy Mitchell':'Tim Mitchell'})[n]||n;
+      const owed={},pending={};
+      const rows=source.periods.map((r,i)=>{
+        const checks=pay.slips.filter(s=>i?s.period===r.start+' to '+r.end:s.period==='2026-08-15 to 2026-09-14');
+        const paid=sum(checks.map(s=>Math.round(s.paid*100)));
+        const state=paid?(paid<r.total?'Half paid':'Paid'):'Not paid';
+        for(const name of people){
+          const earn=r.sums[name]||0,credit=sum(checks.filter(s=>alias(s.payee)===name).map(s=>Math.round(s.paid*100)));
+          const dest=r.reported?owed:pending;
+          dest[name]=(dest[name]||0)+Math.max(0,earn-credit);
+        }
+        return {...r,paid,state,dates:[...new Set(checks.map(s=>short(s.paidDate)))].join(', ')};
+      });
+      const bubble=t=>CCUI.bubbles([{text:t,tone:'bad'}]);
+      const jobTable=jobs=>{
+        const headers=['Job','Name','Type','Amount sold','Received before tax','Base after cap',...['Seller','Finder','Manager'].flatMap(t=>[t,t+' rate',t+' earned']),'Total'];
+        const body=jobs.map(j=>{
+          const facts=(j.payments||[]).map(p=>'<li>'+esc('Invoice '+p.invoice+(p.issued?' issued '+String(p.issued).slice(0,10):'')+' / paid '+p.date)+' · '+fmt(p.gross)+' less '+fmt(p.tax)+' = '+fmt(p.tax==null?null:p.gross-p.tax)+'</li>').join('');
+          const math='<details><summary>Math</summary><ul>'+facts+'</ul>'+j.roles.map(r=>'<div>'+esc(r.person||'Held')+' · '+fmt(j.base)+' · '+esc(r.rate)+'% = '+fmt(r.earned)+'</div>').join('')+'</details>';
+          return [esc(j.job)+math+(j.flags||[]).map(bubble).join(''),esc(j.name),esc(j.kind),fmt(j.sold),fmt(j.received),fmt(j.base),...j.roles.flatMap(r=>[esc(r.person||(r.earned?'Held':'-')),esc(r.rate)+'%',fmt(r.earned)]),fmt(j.total)];
+        });
+        body.push(['Total','','','',fmt(sum(jobs.map(j=>j.received))),fmt(sum(jobs.map(j=>j.base))),...[0,1,2].flatMap(i=>['','',fmt(sum(jobs.map(j=>j.roles[i].earned)))]),fmt(sum(jobs.map(j=>j.total)))]);
+        return '<div class="job44">'+DataTable(headers,body)+'</div>';
+      };
+      const cards=people.map(n=>ItemCard({title:n,body:'<strong class="due44">'+fmt(owed[n]+pending[n])+'</strong><small>Owed '+fmt(owed[n])+' · Pending '+fmt(pending[n])+'</small>'})).join('');
+      const table=DataTable(['Period','Status',...people,'Total','Paid','Owed','Pay dates'],rows.map((r,i)=>{
+        const problems=r.jobs.filter(j=>!r.reported&&j.total>0&&j.flags.length);
+        const details='<details><summary>'+esc(label(r))+'</summary>'+jobTable(r.jobs)+'<p>Planned split</p>'+Object.entries(r.payouts).map(([name,list])=>'<div>'+esc(name)+' · '+list.map(fmt).join(' / ')+'</div>').join('')+'</details>';
+        const fix=problems.length?'<details><summary>'+bubble('Fix in BuildOps · '+problems.length)+'</summary>'+problems.map(j=>'<p>'+esc(j.job+' '+j.name+' · '+j.flags.join(', '))+' · '+fmt(j.held)+' held</p>').join('')+'</details>':'';
+        return [details,(r.reported?'Joyce · '+r.state:'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.reported?Math.max(0,r.total-r.paid):0),esc(r.dates||'-')];
+      }));
+      const root=parse(table);
+      for(const row of [...root.querySelectorAll(':scope > .scroll38 > table > tbody > tr')]){
+        const extra=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=row.children.length;extra.append(cell);row.after(extra);extra.hidden=true;
+        for(const control of row.querySelectorAll(':scope > td > details')){
+          const section=document.createElement('div');section.hidden=true;
+          while(control.lastElementChild!==control.firstElementChild)section.prepend(control.lastElementChild);
+          cell.append(section);
+          const id='commission44-'+root.querySelectorAll('[data-commission44]').length;
+          control.setAttribute('data-commission44',id);section.id=id;
+        }
+      }
+      return '<section class="commissions44"><p>Owed now '+fmt(sum(Object.values(owed)))+' · Pending '+fmt(sum(Object.values(pending)))+'</p>'+Grid(cards)+root.innerHTML+
+        '<details><summary>Earlier Joyce reports</summary>'+source.history.map(r=>'<details><summary>'+esc(r.start+' · '+r.source)+'</summary>'+jobTable(r.jobs)+'</details>').join('')+'</details>'+
+        (old?.jobPaidSnapshots?.length?'<details><summary>Job balances as of '+esc(day(old.asOf))+'</summary>'+DataTable(['Job','Paid','Owed'],old.jobPaidSnapshots.map(j=>[esc(j.job),usd(j.paid),usd(j.owed)]))+'</details>':'')+
+        (source.excluded?.length?'<details><summary>Old invoices, not counted</summary>'+source.excluded.map(x=>'<p>'+esc(x.invoice+' / '+x.qbo+' / '+x.reason)+'</p>').join('')+'</details>':'')+
+        '<small title="Gross commissions paid this quarter">'+pay.slips.length+' commission payslips through '+esc(pay.asOf)+'</small></section>';
+    }catch(error){return driveIssue(error)}
   };
+  document.addEventListener('toggle',event=>{
+    const el=event.target;if(!el.dataset?.commission44)return;
+    const section=document.getElementById(el.dataset.commission44);if(!section)return;
+    section.hidden=!el.open;
+    const tr=section.closest('tr');tr.hidden=![...tr.cells[0].children].some(n=>!n.hidden);
+  },true);
 
   function chart(title, values) {
     const available = values.filter(([, amount]) => Number.isFinite(amount));

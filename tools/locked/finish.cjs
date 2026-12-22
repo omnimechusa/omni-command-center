@@ -158,3 +158,30 @@ for(const text of ['lastModifiedDateTime,eTag','currentAP()','Board read it:', '
  assert(read('cc-ui/ops.js').includes("ui.Stats(tiles.join('')) + schedule"));
  assert(read('app24.js').includes('resolvedQueue'));
 }
+
+// R44. Verify an inline image is bound to the matching source attachment.
+{
+ const sig=require('../../lib/signature.js');
+ const html='<div id="Signature">Tom Mitchell<img src="cid:logo"></div>';
+ const file={contentId:'logo',isInline:true,contentType:'image/png',name:'logo.png',contentBytes:'iVBORw0KGgoAAAANSUhEUg=='};
+ assert.equal(sig.usable(html,[]),'');
+ assert.equal(sig.usable(html,[{...file,contentId:'wrong'}]),'');
+ assert.equal(sig.usable(html.replace('cid:logo','https://invalid.test/pixel'),[file]),'');
+ assert.equal(sig.usable(html.replace('<img','<img width="1"'),[file]),'');
+ assert.equal(sig.usable(html,[file]),html);
+ assert.equal(sig.filesFor(html).length,1);
+ assert(sig.preview(html).includes('data:image/png;base64,'));
+ assert(!read('cc-ui/design39.js').includes('suggest39')&&!read('cc-ui/email.js').includes('suggest39'));
+ assert(read('app24.js').includes('index+1<list.length'));
+ for(const text of ['source.checks?.every(Boolean)','Fix in BuildOps','Earlier Joyce reports','data-commission44','payouts','r.building'])assert(read('cc-ui/finance.js').includes(text),text);
+}
+
+{
+ const finance=read('cc-ui/finance.js');
+ assert(finance.includes('Old invoices, not counted')&&finance.includes('!r.reported&&j.total>0'));
+ const pc='C:/OmniAgent/finance-data/commissions43.py';
+ if(fs.existsSync(pc)){
+  const py=read(pc);
+  for(const term of ['2027-01-15','sources(False,True)','amountPreTaxQuoted','abs(targetSum)*.02','2026-08-15','frozenOver','maintenanceTemplateId','missingReport','Old invoice, commission already paid','warranty','sum(sums.values())+held==total'])assert(py.includes(term),term);
+ }
+}

@@ -413,6 +413,7 @@ X.mlead = async d => { await qAdd('email', 'mk_' + d.k, 'Lead reply: ' + d.s, `D
 const REVFIND = "Review request finder (Tom clicked Find on his Command Center). READ-ONLY on BuildOps (buildops-live-data skill; credentials per the skill, never printed) and Outlook. NEVER send email: only write proposed drafts to SharePoint Claude outputs/boards/marketing/reviews.json ({docs:{id:{...}}}); Tom reviews and sends each one from the board. Read the file first and never change docs with status sent or cancelled. Candidates finished in the last 21 days: completed jobs, completed projects (owner/end customer with an email; skip GC-only), and maintenance-agreement visits. AGREEMENTS: only on the customer's first 3 completed maintenance visits ever and only if they have no Google review (check Outlook for Google Business Profile review notices naming them); 4th visit on, never. Skip warranty callbacks, internal jobs, no-email customers. Doc id <kind>-<number>-<visitN|1>: {kind job|project|agreement, number, name, customer, property (building type + city), contactName, email, completed, visitN, subject, body, status:'proposed', createdAt}. Subject: 'Thank you, <first name>' (or 'Thank you from Omni Mechanical' with no name). BODY = the message only, NO sign-off and NO signature (the board adds Tom's Outlook signature when it sends). Write it like a person, warm and upbeat; exclamation points are good (Tom 11/22), no em dashes, no prices. ADDRESSEE: the person who actually dealt with us on this job (the BuildOps job/visit contact; confirm in Tom's Outlook sent/received mail about that job or site, and use his mail to find the right name and address); never a generic billing inbox if a person is known; set contactSource to where you confirmed it. 5 short paragraphs separated by a blank line: 1) 'Hi <first name>,' (or 'Hello,'); 2) one or two sentences of specific thanks for exactly what we did at their place (name the site) and a hope that it is working well; 3) 'We're a small local team, and reviews from customers like you are how other <restaurants|homeowners|businesses|schools and child care centers|property managers> in <city> find us. If you have a minute, we’d appreciate a quick Google review about your experience.'; 4) the literal token {{REVIEW_LINK}} alone; 5) 'If there’s anything you’d like us to follow up on, just reply to this email. We’re happy to help.' Reply with how many you added.";
 const isTomMailbox = () => !DEMO && (CCProfiles.owner()?CCOwner22.mailbox():account?.username?.toLowerCase()) === CCSignature.mailbox;
 const tomSignature = CCSignature.loader({
+  requireLogo:true,
   read: () => spJSON(board('cc/sig.json')),
   fallback: () => spText(board('cc/SIG-BLOCK.html')),
   graph: path => g(path, {headers: {Prefer: 'outlook.body-content-type="html"'}}),
@@ -423,12 +424,13 @@ const tomSignature = CCSignature.loader({
 function revSigHtml() { return tomSignature.current(); }
 
 async function newSignedReply(id, kind, text, scopes = MAIL_SCOPES) {
-  const signature = window.CCTeamData24&&!CCProfiles.owner()?await CCTeamData24.signature():isTomMailbox() ? await tomSignature.load() : await spJSON(board('cc/sig.json')).then(s=>s.html||s.signature||'').catch(()=>'');
+  const signature = window.CCTeamData24&&!CCProfiles.owner()?await CCTeamData24.signature():await tomSignature.load();
   const draft = await gw('/me/messages/' + encodeURIComponent(id) + '/' +
     (kind === 'replyAll' ? 'createReplyAll' : 'createReply'), {body: {}}, scopes, 'Creating Outlook draft');
   if (!draft?.id) throw new Error('Draft was not created');
   if (!text && !signature) return draft;
   const html = text ? htmlBody(signature ? CCSignature.cleanBody(text) : text) : '';
+  await CCSignature.attach(signature,file=>gw('/me/messages/'+encodeURIComponent(draft.id)+'/attachments',{method:'POST',body:file},scopes,'Attaching signature logo'));
   const content = CCSignature.reply(draft.body?.content || '', html, signature);
   await gw('/me/messages/' + encodeURIComponent(draft.id), {
     method: 'PATCH', body: {body: {contentType: 'html', content}}
@@ -442,7 +444,7 @@ function revCard(r, link) { const k = 'rev_' + r.id; const body = MK.typed['mrb_
   return `<div class="card flag"><div class="row"><div><div class="t">${esc(r.kind === 'agreement' ? 'Agreement visit ' + (r.visitN || '') : r.kind === 'project' ? 'Project' : 'Job')} ${esc(r.number || '')} · ${esc(r.name || '')}</div><div class="s">${esc(r.customer || '')} · ${esc(r.property || '')} · finished ${esc(r.completed || '')}</div></div><span class="pill y">Review request</span></div>
   <div class="form"><label>To<input data-mk="mrt_${esc(r.id)}" value="${esc(MK.typed['mrt_' + r.id] != null ? MK.typed['mrt_' + r.id] : r.email || '')}" placeholder="To (email)"></label><label>Subject<input data-mk="mrs_${esc(r.id)}" value="${esc(MK.typed['mrs_' + r.id] != null ? MK.typed['mrs_' + r.id] : r.subject || '')}"></label></div>
   <textarea data-mk="mrb_${esc(r.id)}" rows="8">${esc(body)}</textarea>
-  <details class="fold"><summary>Preview email and signature</summary><div class="mailbody">${revHtml(body, link)}</div></details>${needLink ? '<div class="p" style="color:var(--bad)">Add the Google review link at the top of this tab first.</div>' : ''}
+  <details class="fold"><summary>Preview email and signature</summary><div class="mailbody">${CCSignature.preview(revHtml(body, link))}</div></details>${needLink ? '<div class="p" style="color:var(--bad)">Add the Google review link at the top of this tab first.</div>' : ''}
   <div class="acts"><button class="btn pri" data-x="mrevsend" data-id="${esc(r.id)}">Send review email</button><button class="btn no" data-x="mrevcancel" data-id="${esc(r.id)}">Cancel for this ${esc(r.kind || 'job')}</button>${sinkBtn(k)}</div></div>`; }
 X.mrevsend = async (d, b) => { if (!isTomMailbox()) return toast('Sign in as Tom to send this review email'); const {reviews, link} = await mRev(); const r = reviews.find(x => x.id === d.id); if (!r) return; const val = k => MK.typed[k + '_' + r.id] != null ? MK.typed[k + '_' + r.id] : null;
   const to = String(val('mrt') != null ? val('mrt') : r.email || '').trim(), subj = String(val('mrs') != null ? val('mrs') : r.subject || '').trim(), raw = val('mrb') != null ? val('mrb') : r.body || '';

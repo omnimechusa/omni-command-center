@@ -135,11 +135,11 @@
    if (epoch!==CCProfiles.epoch) return;
    signature24=signature;
    if (cur.tab==='command' && sub()==='email') {
-    for (const node of view.querySelectorAll('.signature24')) node.innerHTML=sanitize(signature);
+    for (const node of view.querySelectorAll('.signature24')) node.innerHTML=CCSignature.preview(signature);
    }
   }).catch(()=>{});
-  const groups=new Map();for(const m of inbox.value||[]){const r=byIm.get(m.internetMessageId)||{},fa=m.from?.emailAddress||{},c={...r,rqid:r.id||'',imid:m.internetMessageId,gid:m.id,subject:m.subject,conversationId:m.conversationId,from:fa.address||'',fromName:fa.name||fa.address||'',received:m.receivedDateTime,isRead:m.isRead,webLink:m.webLink,preview:m.bodyPreview,uniqueBody:m.uniqueBody,body:m.body};c.status=/^(open|new|error|sent)$/.test(c.status)?c.status:(c.needsReply===false||c.draft||c.options?.length?'open':'new');const k=m.conversationId||normSubj(m.subject)||m.id;(groups.get(k)||groups.set(k,[]).get(k)).push(c);}
-  RQ.cards={};RQ.groups={};let i=0;const items=[...groups.values()].flatMap(list=>{list.sort((a,b)=>String(a.received).localeCompare(String(b.received)));return list.map((mail,index)=>{const gp={key:'e'+i++,k:normSubj(mail.subject)||mail.imid,top:mail,rest:list.slice(0,index)};RQ.cards[gp.key]=mail;RQ.groups[gp.key]=gp;return gp;});});
+  const groups=new Map();for(const m of inbox.value||[]){const hit=m.internetMessageId&&byIm.get(m.internetMessageId),r=hit||{},fa=m.from?.emailAddress||{},c={...r,rqid:r.id||'',imid:m.internetMessageId,gid:m.id,subject:m.subject,conversationId:m.conversationId,from:fa.address||'',fromName:fa.name||fa.address||'',received:m.receivedDateTime,isRead:m.isRead,webLink:m.webLink,preview:m.bodyPreview,uniqueBody:m.uniqueBody,body:m.body};c.status=/^(open|new|error|sent)$/.test(c.status)?c.status:(c.needsReply===false||c.draft||c.options?.length?'open':'new');const k=m.conversationId||normSubj(m.subject)||m.id;(groups.get(k)||groups.set(k,[]).get(k)).push(c);}
+  RQ.cards={};RQ.groups={};let i=0;const items=[...groups.values()].flatMap(list=>{list.sort((a,b)=>String(a.received).localeCompare(String(b.received)));return list.map((mail,index)=>{if(mail.conversationId&&index+1<list.length){mail.draft='';mail.options=[];mail.needsFact='';}const gp={key:'e'+i++,k:normSubj(mail.subject)||mail.imid,top:mail,rest:list.slice(0,index)};RQ.cards[gp.key]=mail;RQ.groups[gp.key]=gp;return gp;});});
   const sort=(a,b)=>ymd(b.top.received).localeCompare(ymd(a.top.received))||String(b.top.received).localeCompare(String(a.top.received));items.sort(sort);
   const sunk=g=>{const at=SUNK[sunkKey('m_'+g.k)];return at&&at.slice(0,19)>=String(g.top.received).slice(0,19);};
   const cleared=g=>!core.mailNeedsAction(g.top,g.top);

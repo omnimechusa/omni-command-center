@@ -87,7 +87,7 @@
   if(cur.tab!=='sales')return;const epoch=CCProfiles.epoch;
   if(signatureKey!==CCProfiles.cacheKey)await loadSignature();
   if(epoch!==CCProfiles.epoch)return;
-  for(const box of view.querySelectorAll('[data-followup-signature31]'))box.innerHTML=signature||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
+  for(const box of view.querySelectorAll('[data-followup-signature31]'))box.innerHTML=(signature?CCSignature.preview(signature):'')||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
   if(!canEdit()){
    for(const b of view.querySelectorAll('button'))if(!['go','salesPage31','salesWho31','drawer18','fucopy','salesDetail24'].includes(b.dataset.x)&&!b.closest('.seg,.toolbar')){b.disabled=true;b.title='View only: Tom, Jack and Lucas manage Sales.';}
    for(const f of view.querySelectorAll('.followup-compose31 input,.followup-compose31 textarea'))f.readOnly=true;

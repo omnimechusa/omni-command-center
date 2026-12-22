@@ -72,7 +72,7 @@ for part in ['browser_sources','merge_field_reports','incompleteHarvest','publis
     document.querySelector('#view').replaceChildren(node);
     const tags=[...node.querySelectorAll('.manager-score')].map(x=>x.dataset.grade);
     const tile=await CCUI.salesTiming('service');
-    const good=node.querySelectorAll('.manager-person').length===5&&node.querySelectorAll('progress').length===4&&node.innerText.includes('55%')&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
+    const good=node.querySelectorAll('.fact44').length>0&&node.querySelectorAll('.manager-person').length===5&&node.querySelectorAll('progress').length===4&&node.innerText.includes('55%')&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
     window.fetch=oldFetch;
     const p=CCTeams21.profile(Object.keys(CCTeams21.people)[0]);CCProfiles.set(p,p.email);
     const before=calls;
