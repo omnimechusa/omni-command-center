@@ -31,8 +31,9 @@
  const fuOld=fuCard;fuCard=function(row,est){
   const doc=new DOMParser().parseFromString(fuOld(row,est),'text/html'),card=doc.body.firstElementChild;if(!card)return doc.body.innerHTML;
   card.dataset.followup31=row.id;card.querySelector('.p.quote')?.remove();
-  const contact=row.contact?.email||row.draft?.to||'',subject=row.draft?.subject||'Re: '+(row.job||row.quote_no||'Proposal');
+  const contact=row.contact?.email||row.draft?.to||'',subject=P.body(row)&&![row.folderName,row.job].some(n=>n&&row.draft?.subject?.includes(n))?row.draft?.subject||'':'';
   card.insertAdjacentHTML('beforeend','<section class="followup-compose31"><label>To<input id="followup-to31-'+esc(row.id)+'" data-followup-to31="'+esc(row.id)+'" value="'+esc(typeof contact==='string'?contact:'')+'" type="email"></label><label>Subject<input id="followup-subject31-'+esc(row.id)+'" data-followup-subject31="'+esc(row.id)+'" value="'+esc(subject)+'"></label><label>Follow-up email<textarea id="followup-body31-'+esc(row.id)+'" class="followup-edit31" data-followup-body31="'+esc(row.id)+'">'+esc(P.body(row))+'</textarea></label><div class="followup-signature31" data-followup-signature31>Signature loads from your own mailbox.</div><div class="acts"><button class="btn pri" data-x="salesSend31" data-id="'+esc(row.id)+'">Send follow-up</button><button class="btn" data-x="salesDraft31" data-id="'+esc(row.id)+'">Save draft</button></div><p class="followup-result31" role="status">'+(pending.has(row.id)?'Request saved; waiting for the shared writer.':'')+'</p></section>');
+  if(!P.body(row)&&canEdit())card.querySelector('.followup-compose31 .acts')?.insertAdjacentHTML('afterbegin','<button class="btn" data-x="threadDraft44" data-id="'+esc(row.id)+'">Have Claude draft it</button>');
   return doc.body.innerHTML;
  };
  V.sales_construction=async()=>{

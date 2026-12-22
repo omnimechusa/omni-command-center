@@ -267,7 +267,18 @@
    };tighten();
   }
  }
+ function columns44(){
+  if(innerWidth<1100)return;
+  const width=Math.min(1440,innerWidth-372-336)-32;
+  for(const grid of all(view,'.grid38,.grid39,.manager-grid,.results-scroll31')){
+   const floor=grid.classList.contains('manager-grid')?310:340;
+   const count=Math.max(1,Math.floor((width+16)/(floor+16)));
+   grid.style.setProperty('--columns44',String(count));
+  }
+ }
+ window.addEventListener('resize',columns44);
  function decorate(){
+  requestAnimationFrame(columns44);
   if(cur.tab==='command')command();
   if(['construction','service','bonus'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();

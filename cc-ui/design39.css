@@ -114,6 +114,9 @@ body.cc-design[data-frame39]{
  & #view .cc-email-card input{color:var(--ink39)!important;background:var(--page39)!important;border:1px solid var(--outline39)!important}
 }
 @media(min-width:1100px){
+ body.cc-design[data-frame39]:not(:has(#view .drawer-open18>.drawer-panel18:not([hidden]))){--right39:0px}
+ body.cc-design[data-frame39] #view#view{max-width:none!important}
+ body.cc-design[data-frame39] #view#view :is(.grid38,.grid39,.results-scroll31,.manager-grid){grid-template-columns:repeat(var(--columns44,2),minmax(0,1fr))!important}
  body.cc-design[data-frame39]{padding-left:var(--left39)!important;padding-right:var(--right39)!important}
  body.cc-design[data-frame39] #tabs{width:142px!important;max-width:142px!important;--cc-sidebar-width:142px}
  body.cc-design[data-frame39] #top,body.cc-design[data-frame39] #sub{margin-left:0!important;width:calc(100% + var(--right39))!important;max-width:none!important}
@@ -303,6 +306,7 @@ body.cc-design[data-frame39="hr"] #view table.hr39 td{max-width:100%!important;m
 }
 
 @layer board39 {
+body.cc-design[data-frame39="tools"] #view #toolin:has(>#native-tool){overflow-x:auto;max-width:100%;min-width:0}
 body.cc-design[data-frame39="tools"] #view #native-tool{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
 }
 @layer board39 {
@@ -380,6 +384,7 @@ body.cc-design[data-frame39]:not([data-review-frozen35]) #view{
  & .fact44[data-tone=good]{color:#39FF6A;border-color:currentColor;background:color-mix(in srgb,currentColor 9%,var(--surface39))}
  & .commissions44{min-width:0;max-width:100%}
  & .commissions44>.grid38{grid-auto-rows:1fr;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))!important}
+ & .commissions44 .due44[data-negative44]{color:#FF4D5E}
  & .commissions44 .due44{font:800 26px/1.3 system-ui;display:block;color:#4DA3FF}
  & .commissions44 .scroll38{max-width:100%;overflow-x:auto;min-width:0}
  & .commissions44 table{width:100%;font-variant-numeric:tabular-nums}
@@ -388,6 +393,16 @@ body.cc-design[data-frame39]:not([data-review-frozen35]) #view{
  & .commissions44 summary{cursor:pointer}
  & .commissions44 [hidden]{display:none!important}
  & .commissions44>small{display:block;margin-top:10px;font-size:12px}
+}
+@media(min-width:761px){
+ body.cc-design[data-frame39="bonus"] #view#view .commissions44{
+  & .scroll38{display:block!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important}
+  & .scroll38>table.table38{table-layout:auto!important;width:max-content!important;min-width:100%!important;max-width:none!important}
+  & .table38 :is(th,td):not([colspan]){white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+  & .table38 td[colspan]{max-width:0!important;white-space:normal!important}
+  & .table38 td:not([colspan])>details>summary{white-space:nowrap!important}
+  & .job44 td details[open]{white-space:normal!important;max-width:23rem}
+ }
 }
 @media(max-width:760px){
  body.cc-design[data-frame39] #view#view :is(.grid38,.grid39,.manager-grid,.incident-grid37,.dashboard-grid24,.results-scroll31,.commissions44>.grid38){grid-template-columns:minmax(0,1fr)!important}

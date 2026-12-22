@@ -1009,3 +1009,14 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R44-1G | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1G | Separate old unmatched invoices, verifying prior payment against Joyce records.
 - R44-1H | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 1H | Service starts with the August 15 applied period.
 - R44-2I | 2026-12-21 | LOCKED | Tom Round 44 add-on 1 2I | Review every add-on requirement separately without publishing private amounts.
+- R44-2cd | 2026-12-21 | LOCKED | Tom Round 44 2c-d | Keep desktop period and job cells intact inside their own scroll area. Stack on phones.
+- R44-ADD2-A | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 A | Full current messages and recent thread turns only. Verify speaker, dates, places, recipients and commitment evidence in the same call. Leave unapproved drafts offline.
+- R44-ADD2-B | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 B | Follow-up boxes require bid-thread provenance. No boilerplate or folder names. Provide a draft request when empty.
+- R44-ADD2-C | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 C | Apply Tom's six historical finder corrections. Person balances and unpaid column must agree. Live service uses the account manager.
+- R44-ADD2-D | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 D | Use first names for unique commission headers and keep each value intact.
+- R44-ADD2-E | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 E | Give closed or absent panels no desktop width. Preserve the former grid column counts when expanding the content.
+- R44-ADD2-F | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 F | Keep the existing broker awake across queue polls. Admit concurrent requests with one owner and signed receipts. No early timeout denial.
+- R44-ADD2-G | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 G | Refresh AP dates from the saved workbook on every accounting run. Keep financial results private.
+- R44-ADD2-H | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 H | List withheld field documents with names, dates and reasons. Remove prices from safe text and exclude credential and personnel material.
+- R44-ADD2-I | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 I | Require business-source idea samples before enabling the job.
+- R44-ADD2-J | 2026-12-21 | LOCKED | Tom Round 44 add-on 2 J | Report each add-on result separately and keep private figures out of the report.

@@ -118,11 +118,22 @@ const expected={
 };
     const measured=await geometry();
     check(measured.bubbles>=2&&measured.groups>0&&!measured.bad.length,'R44 '+JSON.stringify(measured));
+    if(innerWidth>=1100)check(parseInt(getComputedStyle(document.body).paddingRight)===0,'R44-E empty right rail');
+    const areaBefore=document.body.dataset.frame39;
+    document.body.dataset.frame39='bonus';
+    const labels=['Period','Name','Received before tax','Seller','Finder','Manager','Total','Paid','Owed','Pay dates'];
+    view.innerHTML='<section class="commissions44">'+CCUI.DataTable(labels,[labels.map(x=>x+' Example')])+'</section>';
+    const grid=q('.commissions44 .scroll38');
+    check(grid.clientWidth>0&&grid.scrollWidth>=grid.clientWidth&&grid.getBoundingClientRect().right<=innerWidth+1,'R44-2 contained table');
+    if(innerWidth>=761)check(all('.commissions44 td').every(n=>getComputedStyle(n).whiteSpace==='nowrap'&&n.scrollWidth<=n.clientWidth+1),'R44-2 desktop cell split');
+    else check(grid.scrollWidth<=grid.clientWidth+1,'R44-2 mobile table overflow');
+    document.body.dataset.frame39=areaBefore;
     view.innerHTML=drawer18('sample','Leads',0,'Panel','Main');
     const host=q('[data-drawer18]'),toggle=q('.drawer-edge18'),panel=q('.drawer-panel18');
     check(panel.hidden===(innerWidth<1100),'drawer default');
     for(const open of [true,false]){
       setDrawer33(host,open);
+      if(innerWidth>=1100)check(parseInt(getComputedStyle(document.body).paddingRight)===(open?336:0),'R44-E panel space');
       check(panel.hidden!==open&&toggle.getAttribute('aria-expanded')===String(open)&&toggle.getAttribute('aria-controls')===panel.id,'drawer state');
     }
     return {routes,fail:[...new Set(fail)]};
