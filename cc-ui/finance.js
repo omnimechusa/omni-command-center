@@ -129,6 +129,103 @@
       (data.excluded?.length?fold('Over 90% billed - excluded',CCUI.bubbles(data.excluded.map(x=>({text:x.label+' / '+x.detail})))):'')+
       (data.cutoffs?.length?fold('Progress billing',data.cutoffs.map(x=>'<p>'+esc(x.job+' · '+x.name+' · ')+(x.date?esc(x.date+' · '+x.source):'<label>Cutoff needed <input type="date" id="cutoff-'+esc(x.job)+'"></label> <button class="btn" data-x="managerCutoff" data-job="'+esc(x.job)+'">Save</button><output></output>')+'</p>').join('')):'')+'</section>';
   };
+  const paySum=values=>values.reduce((a,b)=>a+b,0);
+  const fmtPay=v=>Number.isSafeInteger(v)?usd(v/100):'—';
+  const payDate=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:'UTC'});
+  const notReady='<p role="alert">Payroll totals need reconciliation. Amounts are hidden.</p>';
+  async function payoutRows(type,pay){
+    const source=await ownerData(type+'-rows-2026.json');
+    if(source?.unknown?.length)throw Error('Tom, please check the December bonus period before using these totals.');
+    if(!source?.accepted||!source.rows?.length||!pay||!source.updated||source.updated>todayYMD())return null;
+    const slips=pay.raw.filter(s=>s.type===type.toUpperCase());
+    if(type==='bonus'&&slips.some(s=>s.pay_date.slice(5,7)==='12'&&(s.period_begin!==s.pay_date.slice(0,4)+'-01-01'||s.period_end!==s.pay_date.slice(0,4)+'-12-31')))
+      throw Error('Tom, please check the December bonus period before using these totals.');
+    if(slips.length!==Object.keys(source.ids).length||slips.some(s=>JSON.stringify(source.ids[s.id])!==JSON.stringify([s.employee,s.pay_date,Math.round(s.gross*100),s.period_begin,s.period_end])))return null;
+    if(source.rows.some(r=>!Number.isSafeInteger(r.total)||paySum(Object.values(r.sums))!==r.total))return null;
+    const yearPaid=paySum(slips.map(s=>Math.round(s.gross*100)));
+    if(type==='bonus'){
+      const actual=source.rows.filter(r=>!r.estimate);
+      if(paySum(actual.map(r=>r.total))!==yearPaid)return null;
+      for(const row of actual){
+        const byName={};
+        for(const slip of slips.filter(s=>s.pay_date===row.date))byName[slip.employee]=(byName[slip.employee]||0)+Math.round(slip.gross*100);
+        if(Object.keys(byName).length!==Object.keys(row.sums).length||Object.entries(byName).some(([name,value])=>row.sums[name]!==value))return null;
+        if(row.christmas&&Object.entries(row.sums).some(([name,value])=>{const d=row.details[name];return !d||d[1]!==value||d[3]!==d[1]+d[2]}))return null;
+      }
+    }else{
+      const paid=source.rows.flatMap(r=>r.slips).filter(s=>!s.source);
+      if(paid.length!==slips.length||paySum(paid.map(s=>s.gross))!==yearPaid)return null;
+    }
+    return source;
+  }
+  function payCards(people,rows,bonus){
+    const today=todayYMD(),quarter=d=>d.slice(0,4)+'Q'+Math.ceil(Number(d.slice(5,7))/3);
+    return Grid(people.map(name=>{
+      const paid=rows.flatMap(r=>[...r.credits,...(r.vendors||[])].filter(v=>v.name===name&&v.date<=today&&v.date.slice(0,4)===today.slice(0,4)));
+      const due=rows.filter(r=>r.owed[name]).reverse();
+      const balance=paySum(due.map(r=>r.owed[name])),estimate=due.some(r=>r.estimate);
+      const building=paySum(rows.filter(r=>r.building).map(r=>r.sums[name]||0));
+      const timing=r=>bonus?'Due by '+payDate(r.date):r.future[name]?'Pays '+payDate(r.future[name]):'Owed since '+payDate(r.end);
+      const dates=due.length?timing(due[0]):'—';
+      const paidLine=(label,items)=>{
+        const total=paySum(items.map(s=>s.gross)),christmas=paySum(items.filter(s=>s.christmas).map(s=>s.gross));
+        return '<div>'+label+' <b>'+fmtPay(total)+'</b></div>'+(paid.some(s=>s.christmas)?'<small>Quarterly '+fmtPay(total-christmas)+' · Christmas '+fmtPay(christmas)+'</small>':'');
+      };
+      return ItemCard({title:name,body:'<div>Balance owed'+(estimate?' (est.)':'')+'</div><strong class="due44">'+fmtPay(balance)+'</strong>'+
+        (due.length>1?'<details><summary>'+dates+'</summary>'+due.map(r=>'<div>'+timing(r)+' · '+fmtPay(r.owed[name])+(r.estimate?' est.':'')+'</div>').join('')+'</details>':'<div>'+dates+'</div>')+
+        (rows.some(r=>r.vendors?.some(s=>s.name===name))?'<small>Paid by vendor payment</small>':'')+
+        (rows.some(r=>r.missing?.includes(name))?'<small>No payment found'+(paid.length?' for remaining periods':'')+'</small>':'')+
+        paidLine('Paid year to date',paid)+paidLine('Paid quarter to date',paid.filter(v=>quarter(v.date)===quarter(today)))+
+        (bonus?'':'<small>Building '+fmtPay(building)+' est.</small>')});
+    }).join(''));
+  }
+  function openPeriods(table){
+    const root=parse(table);
+    for(const row of [...root.querySelectorAll(':scope > .scroll38 > table > tbody > tr')]){
+      const extra=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=row.children.length;extra.append(cell);row.after(extra);extra.hidden=true;
+      for(const control of row.querySelectorAll(':scope > td > details')){
+        const section=document.createElement('div');section.hidden=true;
+        while(control.lastElementChild!==control.firstElementChild)section.prepend(control.lastElementChild);
+        cell.append(section);
+        const id='commission44-'+root.querySelectorAll('[data-commission44]').length;
+        control.setAttribute('data-commission44',id);section.id=id;
+      }
+    }
+    return root.innerHTML;
+  }
+  V.bonus_bonuses=async()=>{
+    if(!privateOwner())return '';
+    const epoch=CCProfiles.epoch;
+    try{
+      const pay=await privateCommissions(2026),source=await payoutRows('bonus',pay);
+      CCProfiles.stable(epoch);
+      if(!source)return notReady;
+      const today=todayYMD(),rows=source.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].sort();
+      for(const r of rows){
+        const settled=!r.estimate&&r.date<=today;
+        r.credits=settled?Object.entries(r.sums).map(([name,gross])=>({name,gross,date:r.date,christmas:r.christmas})):[];
+        r.owed=settled||r.christmas?{}:r.sums;
+        if(r.christmas&&paySum(Object.values(r.details).map(x=>x[1]))!==r.total)return notReady;
+        if(r.estimate&&paySum(r.pools)!==r.total)return notReady;
+      }
+      const table=DataTable(['Bonus period','Status','Pay date','Pool total','Field','Sales','Management','Paid'],rows.map(r=>{
+        const tag=r.christmas?'Christmas':'Quarterly';
+        let inside;
+        if(r.christmas){
+          const detail=Object.entries(r.details).map(([n,values])=>[esc(n),...values.map(fmtPay)]);
+          detail.push(['Total',...[0,1,2,3].map(i=>fmtPay(paySum(Object.values(r.details).map(v=>v[i]))))]);
+          inside=DataTable(['Person','Take-home','Gross','Employer taxes','Company cost'],detail)+'<p>Party costs are not included.</p>';
+        }else{
+          inside='<p>'+esc(r.note||'')+'</p>'+(r.rounding?'<small>Rounding to the published pool: '+fmtPay(r.rounding)+'</small>':'')+DataTable(['Person','Share'],Object.entries(r.sums).map(([n,v])=>[esc(n),fmtPay(v)]))+
+            '<p>Gross profit after commission − any shortfall below budget = bonus base. Field 5% + sales 3% + non-sales management 2%.</p>'+
+            DataTable(['Job','Name','Completed','Gross profit','Budgeted gross profit','Bonus base','10% in pool'],r.jobs.map(j=>[esc(j.key)+(j.carried?' · Carried in':''),esc(j.name),esc(j.date||'—'),...[j.gp,j.budget,j.base,j.pool].map(fmtPay)]))+
+            (r.left?'<details><summary>Jobs left out</summary>'+DataTable(['Job','Name','Reason'],r.left.map(j=>[esc(j.key),esc(j.name),esc(j.reason)]))+'</details><details><summary>April 1 – May 4 completions</summary>'+DataTable(['Job','Completed','On May 15 report'],r.gap.map(j=>[esc(j.key),esc(j.date),j.listed?'Yes':'No']))+'</details>':'');
+        }
+        return ['<details><summary><b>'+esc(r.label)+'</b> <span class="pill">'+tag+'</span></summary><div>'+inside+'</div></details>',r.estimate?'Estimate':r.date>today?'Scheduled':'Paid',(r.estimate?'Due by ':'')+payDate(r.date),...(r.christmas?Array(4).fill('—'):[paySum(r.pools),...r.pools].map(fmtPay)),r.credits.length?fmtPay(r.total):'—'];
+      }));
+      return '<section class="commissions44">'+payCards(people,rows,true)+openPeriods(table)+'</section>';
+    }catch(error){return driveIssue(error)}
+  };
   async function privateCommissions(year){
     if(!CCProfiles.owner()||CCProfiles.email!==CCOwner22.tom||CCOwner22.boardIdentity()!==CCOwner22.tom)return null;
     const epoch=CCProfiles.epoch;
@@ -149,7 +246,7 @@
       ids.add(x.id);
       return {payee:x.employee,paid:x.gross,paidDate:x.pay_date,period:x.period_begin+' to '+x.period_end};
     });
-    return {slips,asOf:data.meta.pulled};
+    return {slips,raw:data.payslips,asOf:data.meta.pulled};
   }
   V.bonus_commissions = async () => {
     if (!CCProfiles.owner()) throw Error('Commissions is restricted to the owner board.');
@@ -159,22 +256,31 @@
       const [source,pay,old]=await Promise.all([ownerData('commissions-2026.json'),privateCommissions(2026),boardRead18('bonus/commissions34.json').catch(()=>null)]);
       CCProfiles.stable(epoch);
       if(!source?.accepted||!source.checks?.every(Boolean))return '<p role="alert">Commission rebuild awaiting reconciliation. Later months are hidden.</p>';
-      const people=source.people,fmt=v=>Number.isFinite(v)?usd(v/100):'-',sum=xs=>xs.reduce((a,b)=>a+b,0);
-      const short=d=>d.slice(5).replace('-','/'),label=r=>short(r.start)+'-'+short(r.end)+(r.building?' · building':'');
-      const alias=n=>({'Thomas Mitchell':'Tom Mitchell','Timothy Mitchell':'Tim Mitchell'})[n]||n;
-      const owed={},pending={};
-      const rows=source.periods.map((r,i)=>{
-        const checks=pay.slips.filter(s=>i?s.period===r.start+' to '+r.end:s.period==='2026-08-15 to 2026-09-14');
-        const paid=sum(checks.map(s=>Math.round(s.paid*100)));
-        const state=paid?(paid<r.total?'Half paid':'Paid'):'Not paid';
-        for(const name of people){
-          const earn=r.sums[name]||0,credit=sum(checks.filter(s=>alias(s.payee)===name).map(s=>Math.round(s.paid*100)));
-          const dest=r.reported?owed:pending;
-          dest[name]=(dest[name]||0)+(earn-credit);
+      const data=await payoutRows('commission',pay);
+      CCProfiles.stable(epoch);
+      if(!data||source.asOf!==data.asOf)return notReady;
+      const people=data.people,fmt=fmtPay,sum=paySum,today=todayYMD();
+      const short=d=>d.slice(5).replace('-','/'),label=r=>short(r.start)+'-'+short(r.end)+(r.building?' · Building':'');
+      const rows=data.rows,owed={};
+      for(const r of rows){
+        r.credits=r.slips.filter(v=>v.date<=today);
+        r.paid=sum([...r.credits,...r.vendors.filter(s=>s.date<=today)].map(s=>s.gross));
+        r.future={};r.owed={};r.missing=[];r.estimate=!r.reported;
+        for(const n of people){
+          const checks=r.slips.filter(s=>s.name===n),future=checks.filter(s=>s.date>today).sort((a,b)=>a.date.localeCompare(b.date));
+          if(future.length)r.future[n]=future[0].date;
+          const missing=data.external.includes(n)&&!r.vendors.some(s=>s.name===n);
+          if(!r.building&&missing&&(r.sums[n]||!rows.some(p=>p.vendors.some(v=>v.name===n))))r.missing.push(n);
+          const unpaid=!r.building&&(missing||(!r.slips.length&&!data.external.includes(n)));
+          r.owed[n]=unpaid?Math.max(0,r.sums[n]||0):sum(future.map(s=>s.gross));
+          owed[n]=(owed[n]||0)+r.owed[n];
         }
-        return {...r,paid,state,dates:[...new Set(checks.map(s=>short(s.paidDate)))].join(', ')};
-      });
-      if(sum(Object.values(owed))!==sum(rows.filter(r=>r.reported).map(r=>r.total-r.paid-r.held)))throw Error('Person balances differ from reported unpaid totals.');
+        r.balance=sum(Object.values(r.owed));
+        r.state=r.building?'Building':r.balance?(r.paid?'Part paid':'Not paid'):'Paid';
+        r.dates=[...new Set([...r.slips,...r.vendors].map(s=>(s.date>today?'Pays ':'')+short(s.date)))].join(', ');
+        r.delta=r.slips.length?sum(r.slips.map(s=>s.gross))-r.total:0;
+      }
+      if(sum(Object.values(owed))!==sum(rows.filter(r=>!r.building).map(r=>r.balance)))return notReady;
       const headerName=n=>people.filter(x=>x.split(' ')[0]===n.split(' ')[0]).length===1?n.split(' ')[0]:n;
       const bubble=t=>CCUI.bubbles([{text:t,tone:'bad'}]);
       const jobTable=jobs=>{
@@ -187,26 +293,17 @@
         body.push(['Total','','','',fmt(sum(jobs.map(j=>j.received))),fmt(sum(jobs.map(j=>j.base))),...[0,1,2].flatMap(i=>['','',fmt(sum(jobs.map(j=>j.roles[i].earned)))]),fmt(sum(jobs.map(j=>j.total)))]);
         return '<div class="job44">'+DataTable(headers,body)+'</div>';
       };
-      const cards=people.map(n=>ItemCard({title:n,body:'<strong class="due44"'+(owed[n]+pending[n]<0?' data-negative44="true"':'')+'>'+fmt(owed[n]+pending[n])+'</strong><small>Owed '+fmt(owed[n])+' · Pending '+fmt(pending[n])+'</small>'})).join('');
+      const cards=payCards(people,rows,false);
       const table=DataTable(['Period','Status',...people.map(headerName),'Total','Paid','Owed','Pay dates'],rows.map((r,i)=>{
         const problems=r.jobs.filter(j=>!r.reported&&j.total>0&&j.flags.length);
-        const details='<details><summary>'+esc(label(r))+'</summary>'+jobTable(r.jobs)+'<p>Planned split</p>'+Object.entries(r.payouts).map(([name,list])=>'<div>'+esc(name)+' · '+list.map(fmt).join(' / ')+'</div>').join('')+'</details>';
+        const note=r.vendors.map(s=>'<small>'+esc(s.name)+' · Vendor payment '+payDate(s.date)+' · '+fmt(s.gross)+'</small>').join('')+(r.delta?'<small>Payroll less Joyce’s report (vendor payments separate): '+fmt(r.delta)+'</small>':'')+
+          (r.missing.filter(n=>r.sums[n]).map(n=>'<small>'+esc(n)+' · No payment found</small>').join(''));
+        const details='<details><summary><b>'+esc(label(r))+'</b></summary><div>'+note+jobTable(r.jobs)+
+          (r.estimate?'<p>Planned split</p>'+Object.entries(r.payouts).map(([name,list])=>'<div>'+esc(name)+' · '+list.map(fmt).join(' / ')+'</div>').join(''):'')+'</div></details>';
         const fix=problems.length?'<details><summary>'+bubble('Fix in BuildOps · '+problems.length)+'</summary>'+problems.map(j=>'<p>'+esc(j.job+' '+j.name+' · '+j.flags.join(', '))+' · '+fmt(j.held)+' held</p>').join('')+'</details>':'';
-        return [details,(r.reported?'Joyce · '+r.state:'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.reported?r.total-r.paid:0),esc(r.dates||'-')];
+        return [details,(r.reported?'Joyce · '+r.state:r.building?'Building':'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.balance)+(r.estimate&&r.balance?" est.":""),esc(r.dates||'-')];
       }));
-      const root=parse(table);
-      for(const row of [...root.querySelectorAll(':scope > .scroll38 > table > tbody > tr')]){
-        const extra=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=row.children.length;extra.append(cell);row.after(extra);extra.hidden=true;
-        for(const control of row.querySelectorAll(':scope > td > details')){
-          const section=document.createElement('div');section.hidden=true;
-          while(control.lastElementChild!==control.firstElementChild)section.prepend(control.lastElementChild);
-          cell.append(section);
-          const id='commission44-'+root.querySelectorAll('[data-commission44]').length;
-          control.setAttribute('data-commission44',id);section.id=id;
-        }
-      }
-      return '<section class="commissions44"><p>Owed now '+fmt(sum(Object.values(owed)))+' · Pending '+fmt(sum(Object.values(pending)))+'</p>'+Grid(cards)+root.innerHTML+
-        '<details><summary>Earlier Joyce reports</summary>'+source.history.map(r=>'<details><summary>'+esc(r.start+' · '+r.source)+'</summary>'+jobTable(r.jobs)+'</details>').join('')+'</details>'+
+      return '<section class="commissions44"><p>Balance owed '+fmt(sum(Object.values(owed)))+' (incl. est.) · Building '+fmt(sum(rows.filter(r=>r.building).map(r=>r.total)))+' est.</p>'+cards+openPeriods(table)+
         (old?.jobPaidSnapshots?.length?'<details><summary>Job balances as of '+esc(day(old.asOf))+'</summary>'+DataTable(['Job','Paid','Owed'],old.jobPaidSnapshots.map(j=>[esc(j.job),usd(j.paid),usd(j.owed)]))+'</details>':'')+
         (source.excluded?.length?'<details><summary>Old invoices, not counted</summary>'+source.excluded.map(x=>'<p>'+esc(x.invoice+' / '+x.qbo+' / '+x.reason)+'</p>').join('')+'</details>':'')+
         '<small title="Gross commissions paid this quarter">'+pay.slips.length+' commission payslips through '+esc(pay.asOf)+'</small></section>';

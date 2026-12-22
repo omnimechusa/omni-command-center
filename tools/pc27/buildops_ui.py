@@ -60,6 +60,38 @@ def holiday_marks39(dispatch):
   if start:counts[start[:10]]=counts.get(start[:10],0)+1
  return [{'title':'Holiday','date':day,'event_type':'Holiday','assignments':count} for day,count in sorted(counts.items())]
 
+def calendar_extras(bo,dispatch,employees,departments,events,sunday):
+ from collections import Counter,defaultdict
+ start=(sunday-timedelta(days=14)).date().isoformat()
+ stop=(sunday+timedelta(days=35)).date().isoformat()
+ if not all(isinstance(dispatch.get(k),list) for k in ('manDays','visits','nonVisitEvents')):raise ValueError('dispatch incomplete')
+ status,value=bo.get('/v1/payroll-hour-types',tries=1)
+ if status!=200 or len(value['items'])!=value['totalCount']:raise ValueError('hour types incomplete')
+ types={r['id']:r['hourTypeAbbreviation'] for r in value['items']}
+ names={r['id']:name(r)for r in employees}
+ counts=defaultdict(Counter)
+ lanes={'Construction':[],'Service':[]}
+ for v in events:
+  if start<=v['scheduled_local'][:10]<stop:
+   for person in v['people']:
+    for lane in lanes:
+     if v['department'].endswith(lane):counts[person['id']][lane]+=1
+ for r in dispatch['nonVisitEvents']:
+  if r.get('_deleted') or r.get('deletedDateTime') or r.get('isActive') is False or r.get('cancelled') or str(r.get('status')).lower() in ('cancelled','canceled','deleted'):continue
+  title=str(r.get('name') or '').strip()
+  if title.lower()=='holiday':continue
+  when=iso(r['plannedStartTimeUTC'])
+  if not start<=when[:10]<stop:continue
+  person=r.get('employeeId') or r.get('assignedEntityId')
+  label=names[person]
+  if label.upper().strip()=='UNASSIGNED PROJECTS':continue
+  tag=types[r['payrollHourTypeId']] if r.get('payrollHourTypeId') else None
+  entry=dict(name=label,start=when,end=iso(r['plannedEndTimeUTC']),type=tag if tag in ('PTO','UPTO') else title or 'Non-billable')
+  choices=counts[person].most_common()
+  dep=choices[0][0] if choices and (len(choices)==1 or choices[0][1]>choices[1][1]) else dept(departments.get(r.get('departmentId')))
+  for lane in [k for k in lanes if dep.endswith(k)] or lanes:lanes[lane].append(entry)
+ return dict(fromDay=start,until=stop,nonBillable=lanes)
+
 def normalize_dispatch(payload,employees,departments,projects,jobs):
  names={r['id']:name(r) for r in employees};result=[]
  for kind in ('manDays','visits'):
@@ -121,7 +153,8 @@ def collect(bo,now=None,requester=None,days=77,raw_target=None):
   page+=1
  start=(now-timedelta(days=days)).replace(hour=0,minute=0,second=0,microsecond=0);start-=timedelta(days=(start.weekday()+1)%7)
  end=(now+timedelta(days=7)).replace(hour=0,minute=0,second=0,microsecond=0);end-=timedelta(days=(end.weekday()+1)%7)
- body={'techIds':[r['id'] for r in employees],'startDateTime':int(start.timestamp()),'endDateTime':int(end.timestamp())-1,'startDateTimeInCompanyTimezone':int(start.timestamp()),'endDateTimeInCompanyTimezone':int(end.timestamp())-1}
+ dispatch_end=end+timedelta(days=28)
+ body={'techIds':[r['id'] for r in employees],'startDateTime':int(start.timestamp()),'endDateTime':int(dispatch_end.timestamp())-1,'startDateTimeInCompanyTimezone':int(start.timestamp()),'endDateTimeInCompanyTimezone':int(dispatch_end.timestamp())-1}
  dispatch=call('edge.live.buildops.com','/dispatch/v1/dispatch-events/search',body)
  raw=read(AGENT/'scorecard/work/raw.json');departments={r['id']:r.get('tagName') or r.get('name') for r in raw['departments']};projects={r['id']:r for r in raw['projects']};jobs={r['id']:r for r in raw['jobs']}
  events=normalize_dispatch(dispatch,employees,departments,projects,jobs);entries=[];payroll=[]
@@ -136,7 +169,7 @@ def collect(bo,now=None,requester=None,days=77,raw_target=None):
    cursor=stop
  if raw_target:atomic(raw_target,{'entries':entries,'payroll':payroll,'events':events,'employees':employees,'source_updated_at':now.isoformat()})
  index=read(OUTPUT/'boards/service/jobs-index.json')
- return {'version':1,'source_updated_at':now.isoformat(),'events':events,'markouts':holiday_marks39(dispatch),'people':timecards(entries,payroll,events,employees,index),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
+ return {'version':1,'source_updated_at':now.isoformat(),'events':events,'calendar':calendar_extras(bo,dispatch,employees,departments,events,end-timedelta(days=7)),'markouts':holiday_marks39(dispatch),'people':timecards(entries,payroll,events,employees,index),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
 
 def run(dry=False,target=None):
  if dry:
@@ -150,4 +183,7 @@ def run(dry=False,target=None):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dry-run',action='store_true');p.add_argument('--output',type=Path);a=p.parse_args()
  try:sys.exit(run(a.dry_run,a.output))
- except Exception as error:sys.exit(fail(AGENT/'buildops-ui',error,a.dry_run))
+ except Exception as error:
+  if not a.dry_run and not a.output and CACHE.exists():
+   previous=read(CACHE);previous['calendarFailed']=True;atomic(CACHE,previous)
+  sys.exit(fail(AGENT/'buildops-ui',error,a.dry_run))

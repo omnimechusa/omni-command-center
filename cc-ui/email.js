@@ -217,7 +217,7 @@
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>Incoming message</h4>' +
+    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
       threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
       title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),

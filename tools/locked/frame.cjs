@@ -7,7 +7,7 @@ const expected={
   "command": "today todo email incidents work personal admin",
   "construction": "week todo materials field visits checkins timecards closeout warranty kpis metrics review",
   "service": "dispatch todo materials reports maintenance checkins timecards callbacks metrics review",
-  "bonus": "commissions construction service managers",
+  "bonus": "commissions bonuses construction service managers",
   "sales": "construction service",
   "finance": "score cash ar collections pl plan paymix log",
   "marketing": "site content systems ideas reviews leads",
@@ -52,6 +52,26 @@ const expected={
     }
     check(getComputedStyle(sample.querySelector('span')).color==='rgb(0, 0, 139)','signature ink');
     sample.remove();
+    // Exercise the exact add rows from all four renderers without submitting.
+    const inputs=document.createElement('div');
+    for(const file of ['app.js','app2.js','app5.js','team24.js']){
+      const src=await (await fetch('/'+file)).text();
+      const start=src.indexOf('<input id="newTask"');
+      const row=document.createElement('div');row.className='addrow';
+      row.innerHTML=src.slice(start,src.indexOf('<button',start));
+      inputs.append(row);
+    }
+    document.body.prepend(inputs);
+    for(const r of inputs.children){
+      const title=r.querySelector('#newTask'),box=r.querySelector('#newDue');
+      title.value='Call on 12/26/26';title.dispatchEvent(new Event('input',{bubbles:true}));
+      check(box.value==='2026-12-28'&&r.querySelector('output').textContent.includes('Monday'),'R45 date before Add');
+      box.value='2027-01-09';box.dispatchEvent(new Event('change',{bubbles:true}));
+      title.value='Keep wording TOMORROW';title.dispatchEvent(new Event('input',{bubbles:true}));
+      check(box.value==='2027-01-11'&&title.value==='Keep wording TOMORROW','R45 manual choice');
+    }
+    inputs.remove();
+    for(const side of ['left','right'])check(CCStorage23.preference('panelWidth.'+side),'R45 retain widths');
     let routes=0;
     for(const person of [null,...Object.keys(CCTeams21.people)]){
       if(person){const p=CCTeams21.profile(person);CCProfiles.set(p,p.email);window.CCTeamConfigure24?.();}
@@ -75,6 +95,7 @@ const expected={
       for(const area of areas){
         check(CCProfiles.allowedTab(area),'permission '+area);
         const keys=subsOf(area).map(r=>r[0]).filter(k=>area==='command'||k!=='act');
+        if(person&&area==='bonus')check(!keys.includes('bonuses')&&!keys.includes('commissions'),'R45 private tabs');
         if(!person&&expected[area])check(keys.join(' ')===expected[area],area+' order '+keys.join(' '));
         for(const key of keys){
           cur.tab=area;cur.sub[area]=key;paintNav();routes++;
@@ -136,6 +157,16 @@ const expected={
       if(innerWidth>=1100)check(parseInt(getComputedStyle(document.body).paddingRight)===(open?336:0),'R44-E panel space');
       check(panel.hidden!==open&&toggle.getAttribute('aria-expanded')===String(open)&&toggle.getAttribute('aria-controls')===panel.id,'drawer state');
     }
+    if(innerWidth>=1100){
+      setDrawer33(host,true);
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const edge=q('.panelResize.right');
+      check(edge?.getAttribute('role')==='separator'&&edge.offsetWidth>=8,'R45 right edge');
+      edge.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}));
+      check(panel.offsetWidth===310,'R45 keyboard resize');
+      edge.dispatchEvent(new MouseEvent('dblclick'));
+      check(panel.offsetWidth===300,'R45 default width');
+    }else check(!q('.panelResize'),'R45 narrow');
     return {routes,fail:[...new Set(fail)]};
    },expected);
    console.log(width,checks.routes,'route checks',checks.fail.length,'failures');

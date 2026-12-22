@@ -138,11 +138,14 @@
     for (const node of view.querySelectorAll('.signature24')) node.innerHTML=CCSignature.preview(signature);
    }
   }).catch(()=>{});
-  const groups=new Map();for(const m of inbox.value||[]){const hit=m.internetMessageId&&byIm.get(m.internetMessageId),r=hit||{},fa=m.from?.emailAddress||{},c={...r,rqid:r.id||'',imid:m.internetMessageId,gid:m.id,subject:m.subject,conversationId:m.conversationId,from:fa.address||'',fromName:fa.name||fa.address||'',received:m.receivedDateTime,isRead:m.isRead,webLink:m.webLink,preview:m.bodyPreview,uniqueBody:m.uniqueBody,body:m.body};c.status=/^(open|new|error|sent)$/.test(c.status)?c.status:(c.needsReply===false||c.draft||c.options?.length?'open':'new');const k=m.conversationId||normSubj(m.subject)||m.id;(groups.get(k)||groups.set(k,[]).get(k)).push(c);}
+  const groups=new Map();for(const m of inbox.value||[]){const hit=m.internetMessageId&&byIm.get(m.internetMessageId),r=hit||{},fa=m.from?.emailAddress||{},c={...r,rqid:r.id||'',imid:m.internetMessageId,gid:m.id,subject:m.subject,conversationId:m.conversationId,from:fa.address||'',fromName:fa.name||fa.address||'',received:m.receivedDateTime,isRead:m.isRead,webLink:m.webLink,preview:m.bodyPreview,uniqueBody:m.uniqueBody,body:m.body};c.status=/^(open|new|error|sent)$/.test(c.status)?c.status:(c.needsReply===false||c.draft||c.options?.length?'open':'new');c.ownSent=!!c.from&&c.from.toLowerCase()===CCProfiles.email?.toLowerCase();
+  if(c.ownSent){c.needsReply=false;c.draft='';c.options=[];c.status='open';}
+  const k=m.conversationId||normSubj(m.subject)||m.id;(groups.get(k)||groups.set(k,[]).get(k)).push(c);}
   RQ.cards={};RQ.groups={};let i=0;const items=[...groups.values()].flatMap(list=>{list.sort((a,b)=>String(a.received).localeCompare(String(b.received)));return list.map((mail,index)=>{if(mail.conversationId&&index+1<list.length){mail.draft='';mail.options=[];mail.needsFact='';}const gp={key:'e'+i++,k:normSubj(mail.subject)||mail.imid,top:mail,rest:list.slice(0,index)};RQ.cards[gp.key]=mail;RQ.groups[gp.key]=gp;return gp;});});
   const sort=(a,b)=>ymd(b.top.received).localeCompare(ymd(a.top.received))||String(b.top.received).localeCompare(String(a.top.received));items.sort(sort);
   const sunk=g=>{const at=SUNK[sunkKey('m_'+g.k)];return at&&at.slice(0,19)>=String(g.top.received).slice(0,19);};
-  const cleared=g=>!core.mailNeedsAction(g.top,g.top);
+  const answered=new Set(items.filter(g=>g.top.ownSent&&g.top.conversationId&&groups.get(g.top.conversationId)?.at(-1)===g.top).map(g=>g.top.conversationId));
+  const cleared=g=>g.top.ownSent||answered.has(g.top.conversationId)||!core.mailNeedsAction(g.top,g.top);
   BADGE.command_email=actionCounts.command_email=new Set(items.filter(g=>!sunk(g)&&!cleared(g)&&CCUI.actionable(g.top)).map(g=>g.top.conversationId||g.top.gid)).size;
   const one=g=>{let html=rqCard(g.top,g.key,g.rest);const doc=new DOMParser().parseFromString(html,'text/html'),body=doc.querySelector('.fold .quote');if(body)body.innerHTML=sanitize(g.top.body?.content||g.top.preview||'');return doc.body.innerHTML;};
   const metaFile=owner()?await data('mailMeta34',()=>boardRead18('cc/replymeta.json'),5).catch(()=>null):null,meta=metaFile?.docs?.status||metaFile?.status||metaFile;

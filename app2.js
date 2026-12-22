@@ -200,7 +200,8 @@ document.addEventListener('input', ev => { const t = ev.target; if (!t || !t.dat
   if (t.dataset.rqa) { const c = RQ.cards[t.dataset.rqa]; const q = c && (c.questions || [])[+t.dataset.k]; if (!q) return; (RQ.ans[c.imid] = RQ.ans[c.imid] || {})[q.id] = {v: t.value}; RQ.edit[c.imid] = rqFill(c); const ta = document.querySelector(`[data-rqt="${t.dataset.rqa}"]`); if (ta) ta.value = RQ.edit[c.imid]; return; }
   if (t.dataset.rqf) { folderPick(t.dataset.rqf, t.value); return; }
 });
-const htmlBody = t => t.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+const mailBodyStyle='font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:11pt; color:rgb(0,0,0)';
+const htmlBody = t => t.split(/\n{2,}/).map(p => '<p style="'+mailBodyStyle+'">' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
 X.rqopt = async d => { const c = RQ.cards[d.c]; if (!c) return; RQ.opt[c.imid] = +d.k; RQ.edit[c.imid] = rqFill(c); render(); };
 X.rqidk = async d => { const c = RQ.cards[d.c]; const q = c && (c.questions || [])[+d.k]; if (!q) return; const A = RQ.ans[c.imid] = RQ.ans[c.imid] || {}; const was = A[q.id] && A[q.id].idk; A[q.id] = was ? {v: ''} : {idk: true}; RQ.edit[c.imid] = rqFill(c); render();
   if (!was) await todoAdd((q.todo || (q.ask + ' - ' + c.subject)) + ' (' + (c.fromName || c.from) + ')'); };
@@ -451,7 +452,7 @@ V.command_todo = async () => {
     <div class="acts"><input type="date" value="${esc(due)}" data-td="${esc(x.id)}" style="max-width:150px"><button class="btn" data-x="tdate" data-list="${list.id}" data-id="${esc(x.id)}">Set date</button><button class="btn" data-x="tpush" data-list="${list.id}" data-id="${esc(x.id)}" data-n="1">+1 day</button><button class="btn" data-x="tpush" data-list="${list.id}" data-id="${esc(x.id)}" data-n="7">+1 week</button></div></div></div>`; }).join('') || '<div class="empty">All clear.</div>');
 };
 async function taskDate(list, id, d) { d = noWeekend(d); await g(`/me/todo/lists/${list}/tasks/${id}`, {method: 'PATCH', body: {dueDateTime: {dateTime: d + 'T17:00:00', timeZone: 'Pacific Standard Time'}}}); delete mem['tasks.' + list]; toast('Due ' + dayS(d)); render(); }
-X.tadd = async d => { const i = document.getElementById('newTask'); const t = i.value.trim(); if (!t) return toast('Type a title'); i.value = ''; await todoAdd(t, (document.getElementById('newDue') || {}).value, d.list); render(); };
+X.tadd = async (d,b) => { const row=b?.closest('.addrow')||document; const i = row.querySelector('#newTask'); const t = i.value; if (!t.trim()) return toast('Type a title'); i.value = ''; await todoAdd(t, row.querySelector('#newDue')?.value, d.list); render(); };
 X.tdate = async d => { const v = (document.querySelector(`[data-td="${CSS.escape(d.id)}"]`) || {}).value; if (!v) return toast('Pick a date'); await taskDate(d.list, d.id, v); };
 X.tpush = async d => { const cur0 = (document.querySelector(`[data-td="${CSS.escape(d.id)}"]`) || {}).value; await taskDate(d.list, d.id, addDays(cur0, +d.n)); };
 

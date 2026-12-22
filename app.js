@@ -500,7 +500,7 @@ let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
 const routeDOM33=new Map();let routeGeneration33=0,paintedGeneration33=-1,paintedEpoch33=-1,paintedPerson33='';
 window.CCRouteCache33={invalidate(){routeGeneration33++;routeDOM33.clear();},get size(){return routeDOM33.size;}};
 function rememberDOM33(){
- if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
+ if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe,[data-week-family]')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
  const fragment=document.createDocumentFragment();fragment.append(...view.childNodes);routeDOM33.set(lastKey,{fragment,html:lastPaintedHtml,epoch:paintedEpoch33,person:paintedPerson33,generation:paintedGeneration33});
  while(routeDOM33.size>6||[...routeDOM33.values()].reduce((n,r)=>n+r.html.length,0)>8000000){routeDOM33.delete(routeDOM33.keys().next().value);}
 }
@@ -518,6 +518,62 @@ function scheduleRouteRefresh12(key, reads) {
     void render();
   },delay);
 }
+function parseTaskDueDate(text,today=todayYMD()){
+  const base=new Date(today+'T12:00Z'),y=base.getUTCFullYear(),w=base.getUTCDay(),dates=[];
+  const iso=d=>d.toISOString().slice(0,10),plus=n=>iso(new Date(+base+n*86400000));
+  function day(year,month,n){
+    const d=new Date(Date.UTC(year,month-1,n));
+    return d.getUTCMonth()===month-1&&d.getUTCDate()===n?iso(d):null;
+  }
+  const s=text.toLowerCase();
+  const pattern=/\b(?:(today|tonight|tomorrow|next week|end of (?:the )?(?:week|month))|in (\d{1,3}) (days?|weeks?)|(next )?(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?)|the (\d{1,2})(?:st|nd|rd|th)|(\d{1,2})([/-])(\d{1,2})(?:\8(\d{4}|\d{2}))?|(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? (\d{1,2})(?:st|nd|rd|th)?)\b/g;
+  for(const m of s.matchAll(pattern)){
+    const before=s.slice(0,m.index),after=s.slice(m.index+m[0].length);
+    let v;
+    if(m[1])v=m[1].endsWith('month')?iso(new Date(Date.UTC(y,base.getUTCMonth()+1,0))):
+      plus(m[1]==='tomorrow'?1:m[1]==='next week'?8-w:m[1].endsWith('week')?(12-w)%7:0);
+    else if(m[2])v=plus(Number(m[2])*(m[3].startsWith('week')?7:1));
+    else if(m[5]){
+      const n=['sun','mon','tue','wed','thu','fri','sat'].indexOf(m[5].slice(0,3));
+      v=plus(m[4]?7-w+n:(n-w+7)%7||7);
+    }else{
+      if(/(?:[$#/-]|\b(?:job|po|p\.o\.|order|invoice|address|unit|phone|number|no\.)\s*#?)\s*$/.test(before)||
+         /^(?:[/-]\d|\.\d|\s*(?:["′″']|inch(?:es)?\b|in\.|tons?\b|amps?\b|a\b|v\b|ft\b|mm\b|st\b|ave\b|road\b|rd\b|street\b|blvd\b|pipe\b))/.test(after))continue;
+      if(m[6]){
+        for(let k=0;k<13;k++){
+          const d=new Date(Date.UTC(y,base.getUTCMonth()+k,1));
+          v=day(d.getUTCFullYear(),d.getUTCMonth()+1,+m[6]);
+          if(v&&v>today)break;
+          v=null;
+        }
+      }else{
+        const month=m[7]?+m[7]:'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(m[11].slice(0,3))+1;
+        const n=+(m[9]||m[12]);
+        if(m[8]==='/'&&!m[10]&&month<=n&&[2,4,8,16].includes(n)&&!/\b(on|by|due|for)\s+$/.test(before))continue;
+        if(m[11]==='may'&&/^\s+(?:be|need|work|people|units|days|more)\b/.test(after))continue;
+        v=day(m[10]?(m[10].length===2?2000:0)+Number(m[10]):y,month,n);
+        if(!m[10]&&v&&v<today)v=day(y+1,month,n);
+      }
+    }
+    if(v)dates.push(noWeekend(v));
+  }
+  return new Set(dates).size===1?dates[0]:null;
+}
+function previewTaskDate(e){
+  const input=e.target;
+  if(!['newTask','newDue'].includes(input.id))return;
+  const row=input.closest('.addrow'),box=row?.querySelector('#newDue');
+  if(!box)return;
+  if(input===box)box.dataset.picked='1';
+  else if(!box.dataset.picked)box.value=parseTaskDueDate(input.value)||box.defaultValue;
+  if(box.value)box.value=noWeekend(box.value);
+  let out=row.querySelector('output');
+  if(!out){out=document.createElement('output');out.setAttribute('for','newDue');out.style.cssText='flex-basis:100%;font-size:13px';row.style.flexWrap='wrap';row.append(out);}
+  out.textContent=box.value?new Date(box.value+'T12:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'short',day:'numeric',year:'numeric'}):'';
+}
+document.addEventListener('input',previewTaskDate);
+document.addEventListener('change',previewTaskDate);
+
 async function render() {
   if(!DEMO&&!account)return signInScreen();
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
@@ -601,7 +657,7 @@ async function todoView(list, lists, pickKey, isAdmin) {
   let h = `<div class="kpis">${kpi(od.length, 'Overdue', od.length ? 'bad' : '')}${kpi(td.length, 'Due today', td.length ? 'hot' : '')}${kpi(tasks.length, 'Open')}${kpi(esc(list.displayName), 'List')}</div>`;
   if (pickKey) h += `<div class="seg">${lists.map(l => `<button class="${l.id === list.id ? 'on' : ''}" onclick="OMNI.pickList('${pickKey}','${l.id}')">${esc(l.displayName)}</button>`).join('')}</div>`;
   if (isAdmin) h += `<div class="acts"><button class="btn" onclick="OMNI.adminReset()">Change admin list</button></div>`;
-  h += `<div class="addrow"><input id="newTask" placeholder="Add a task (due today)"><button class="btn pri" onclick="OMNI.addTask('${list.id}')">Add</button></div>`;
+  h += `<div class="addrow"><input id="newTask" placeholder="Add a task (due today)"><input id="newDue" type="date" value="${noWeekend(todayYMD())}"><button class="btn pri" onclick="OMNI.addTask('${list.id}',this)">Add</button></div>`;
   h += tasks.map(x => { const due = x.dueDateTime ? x.dueDateTime.dateTime.slice(0, 10) : ''; const cls = due && due < t ? 'bad' : due === t ? 'flag' : '';
     return `<div class="card ${cls} todo"><button class="check" aria-label="Done" onclick="OMNI.done(this,'${list.id}','${x.id}')"></button><div class="grow"><div class="t">${esc(x.title)}</div><div class="s">${due ? 'Due ' + esc(day(due + 'T12:00:00Z')) : 'No date'}${x.importance === 'high' ? ' · ★' : ''}</div>${x.body && x.body.content && x.body.content.trim() ? `<div class="p muted">${esc(x.body.content.trim().slice(0, 240))}</div>` : ''}</div></div>`; }).join('') || '<div class="empty">All clear.</div>';
   return h;
@@ -1310,8 +1366,8 @@ window.OMNI = {
   adminSet(type, v) { if (type === 'link' && !/^https?:\/\//.test(v)) return toast('Paste the full https:// link'); store.set('admin', type === 'todo' ? {type, id: v} : {type, url: v, name: 'Admin To Do'}); render(); },
   adminReset() { store.set('admin', null); render(); },
   async done(btn, list, id) { btn.classList.add('done'); try { await g(`/me/todo/lists/${list}/tasks/${id}`, {method: 'PATCH', body: {status: 'completed'}}); delete mem['tasks.' + list]; btn.closest('.card').style.opacity = .35; toast('Done ✓'); } catch (e) { btn.classList.remove('done'); toast(e.message); } },
-  async addTask(list) { const i = document.getElementById('newTask'); const t = i.value.trim(); if (!t) return; i.value = '';
-    try { await g(`/me/todo/lists/${list}/tasks`, {method: 'POST', body: {title: t, dueDateTime: {dateTime: todayYMD() + 'T17:00:00', timeZone: 'Pacific Standard Time'}}}); delete mem['tasks.' + list]; render(); toast('Added'); } catch (e) { toast(e.message); } },
+  async addTask(list,button) { const row=button?.closest('.addrow')||document; const i = row.querySelector('#newTask'); const t = i.value; if (!t.trim()) return; i.value = '';
+    try { await g(`/me/todo/lists/${list}/tasks`, {method: 'POST', body: {title: t, dueDateTime: {dateTime: (row.querySelector('#newDue')?.value||noWeekend(todayYMD())) + 'T17:00:00', timeZone: 'Pacific Standard Time'}}}); delete mem['tasks.' + list]; render(); toast('Added'); } catch (e) { toast(e.message); } },
   async mail(id) { sheet('<div class="loading">Opening…</div>');
     try { const m = await g(`/me/messages/${id}?$select=subject,from,receivedDateTime,body,webLink,toRecipients,isDraft,isRead,internetMessageId`);
       const draft = m.isDraft;

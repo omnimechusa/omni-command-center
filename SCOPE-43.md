@@ -45,3 +45,17 @@ Only listed behavior changes. PC paths below start at C:/OmniAgent. Evidence inc
 4. The literal palette search also finds cc-ui/core.css cc-ui/design39.css cc/content/view.css cc/jobboard/view.css cc/lib/dash.js cc/paymix/view.css cc/qbo/view.css cc/scorecard/view.css round10.css round24.css round6.css styles.css. Change only the ten specified shades, and dark text on their fills. cc-ui/design39.js tiles applies meaning at its existing number decoration step.
 
 10a. cc-ui/ops.js todoFrames owns the final comparison row and discards the source wrapper. Place the schedule immediately after Stats here. Preserve app27.js.
+
+## Round 45 on v161 · 2026-12-21
+- A/B. cc-ui/finance.js private reads, commission and bonus tables and cards, app34.js owner tabs, cc-ui/design39.css pay tables. PC finance-data/commissions43.py refresh and private payout calculation, private OneDrive inputs and outputs only.
+- C. tools/pc27/buildops_ui.py and PC maint/buildops_ui.py collect, maint/board_views.py build, cc-ui/ops.js calendar and app21c.js matrix, cc-ui/design39.css calendar controls. Seven weeks and non-billable entries in the calendar only.
+- D. app.js task date parser and addTask, app2.js tadd, app5.js and team24.js add rows, cc-ui/design39.css date preview. Show interpreted date before Add.
+- E. app2.js htmlBody, app4.js revHtml, app31-closeout.js link, app19.js request. Only new body text styling.
+- F. cc-ui/email.js message label and waiting logic, PC runner/src/reply_pipeline.py and ideas_pipeline.py sample preparation. Private samples, no production activation.
+- Proof and release. RULES.md, tools/locked/{baseline.json,frame.cjs,finish.cjs,round45.cjs}, index.html, sw.js, manifest.webmanifest, cc/lib/ccv.js, app17.js, lib/update25.js, package.json, version.json, tools/test-round25.cjs for build number. Private proof45 and report.
+
+B add-on 1. Normal Christmas row and card splits. F5. app24.js inbox grouping, lib/command24.js and lib/mailstats26.js waiting counts. D. Shared input delegation covers every newTask row.
+
+G. cc-ui/design39.js and design39.css desktop frame, columns44 and separator controls, lib/storage23.js preference retention. F5 actual PC and tools/pc26/email_classifier26.py classify. A7 PC finance-data/cash43.py vendor query inside existing read.
+
+C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh retains navigation.
