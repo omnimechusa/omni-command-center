@@ -540,13 +540,14 @@
   const originalMenu=subsOf;
   const sequence={
     command:['today','todo','email','incidents','work','personal','admin'],
-    construction:['week','todo','materials','field','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
-    service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','metrics','review']
+    construction:['week','todo','materials','field','forms','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
+    service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']
   };
   subsOf=function(area){
     const old=originalMenu(area).filter(([key])=>area!=='service'||key!=='closing').filter(([key])=>area==='command'||key!=='act'&&!(area==='permits'&&key==='portals'));
     const order=sequence[area];
-    if(area==='service')for(const [key,label] of [['todo','To Do'],['checkins','Daily Check-ins']]){
+    if(['service','construction'].includes(area)&&CCProfiles.allowedTab(area,'forms')&&!old.some(([key])=>key==='forms'))old.push(['forms','Forms']);
+    if(area==='service')for(const [key,label] of [['todo','To Do']]){
       if(CCProfiles.allowedTab('service',key)&&!old.some(([id])=>id===key))old.push([key,label]);
     }
     if(!order)return old;
@@ -594,41 +595,20 @@
     const cards=(rows,mode)=>rows.map(t=>{
       const id=esc(t.id),title=(t.property||t.customer||'Maintenance visit')+' #'+t.job;
       const link=label=>source1204('https://live.buildops.com/job/view/'+encodeURIComponent(t.job),label);
-      const skip='<details><summary>Skip</summary>This hides it here. Skip it in BuildOps too. '+link('Open in BuildOps')+
-        '<input id="skip-'+id+'" aria-label="Reason" maxlength="200" placeholder="Reason"><button class="btn" data-x="skipTrip" data-id="'+id+'">Skip</button></details>';
+      const skip='<details><summary class="btn">Skip</summary>This hides it here. Skip it in BuildOps too. '+link('Open in BuildOps')+
+        '<input id="skip-'+id+'" aria-label="Reason" maxlength="200" placeholder="Reason"><button class="btn" data-x="skipTrip" data-id="'+id+'">Confirm skip</button></details>';
       const actions=mode==='skipped'?esc(t.skip.reason)+' <button class="btn" data-x="skipTrip" data-undo="yes" data-id="'+id+'">Undo</button>':
         mode==='older'?link('Open in BuildOps')+skip:link('Schedule')+
         (t.needsOrder&&!t.ordered?'<button class="btn" data-x="tripParts" data-id="'+id+'">Parts</button>':'')+
         '<button class="btn" data-x="todo" data-t="'+esc(title)+'" data-due="'+esc(t.due||'')+'">Add to To Do</button>'+skip;
-      return '<article class="card cc-card" data-cycle="'+t.color+'"><h3>'+esc(title)+'</h3><p>'+esc(t.agreement||'Maintenance agreement visit')+
-        '</p><b class="cycle-reason">'+esc(t.reason)+'</b>'+
-        fact18('Due',t.due||'No due date')+fact18('Status',t.status||t.lane)+'<div class="acts">'+actions+'</div></article>';
+      const facts=[{text:t.owner,tone:'plain'},{text:t.reason,tone:t.color==='red'?'bad':t.color==='amber'?'amber':'good'},CCUI.dueFact(t.due),{text:t.status||t.lane,tone:'plain'},{text:t.agreement||'Maintenance agreement visit',tone:'plain'}];
+      return '<article class="card item38" data-cycle="'+t.color+'"><h3>'+esc(title)+'</h3>'+CCUI.bubbles(facts,true)+'<div class="acts">'+actions+'</div></article>';
     }).join('');
     const fold=(name,rows,mode)=>'<details data-service-cycle-fold><summary>'+name+' ('+rows.length+')</summary>'+cards(rows,mode)+'</details>';
     return '<div class="kpis">'+kpi(active.length,'Open actions')+kpi(BADGE.service_todo,'Needs attention','bad')+
       kpi(active.filter(t=>t.needsOrder&&!t.ordered).length,'Parts to order','hot')+'</div><h2>Service To Do</h2>'+
       '<div class="card-grid31 service-task-grid37">'+(cards(active)||'<p>No open maintenance visit or parts actions.</p>')+'</div>'+
       fold('Skipped visits',skipped,'skipped')+fold('Older visits still open in BuildOps',older,'older');
-  };
-
-  V.service_checkins=async()=>{
-    const index=await L.serviceIndex17(),jobs=new Map((index.jobs||[]).map(job=>[String(job.jobId),job]));
-    const cutoff=new Date(todayYMD()+'T12:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-6);
-    const first=cutoff.toISOString().slice(0,10);
-    const reports=(index.reports||[]).filter(row=>String(row.date||'').slice(0,10)>=first)
-      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    const cards=reports.map(row=>{const job=jobs.get(String(row.jobId))||{};
-      const notes=[['Visit',row.visitDescription||row.text],['Technician work',row.techDescription],['Tech notes',row.techNotes],['Recommendations',row.recommendations],['Internal notes',row.internalNotes]]
-        .filter(([,value])=>typeof value==='string'&&value.trim());
-      return '<article class="card cc-card"><h3><span class="job-number35">#'+esc(row.jobNumber||job.jobNumber||'')+'</span> '+
-        esc(job.property||job.customer||'Service visit')+'</h3>'+fact18('Day',String(row.date||'').slice(0,10))+
-        fact18('Technician',row.author||'')+(notes.length?'<ul class="record-bullets35">'+notes.map(([label,value])=>
-          '<li><b>'+esc(label)+':</b> '+esc(value)+'</li>').join('')+'</ul>':'')+
-        '<div class="acts">'+source1204(row.url,'Open visit report')+'</div></article>';
-    }).join('');
-    return '<div class="kpis">'+kpi(reports.length,'Visit records in 7 days')+'</div><h2>Daily service visits</h2>'+
-      '<div class="card-grid31 service-daily-grid37">'+(cards||'<p>No service visit reports in the last 7 days.</p>')+'</div>'+
-      '<p class="source31">Service technicians use BuildOps visit reports for their daily record; the Construction daily check-in email is a separate process.</p>';
   };
 
   const serviceTimecards=V.service_timecards;
@@ -710,7 +690,7 @@
     }
     if(cur.tab==='construction'&&sub()==='checkins')view.classList.add('checkins-view35');
     else view.classList.remove('checkins-view35');
-    if(['construction','service'].includes(cur.tab)&&sub()==='checkins'){
+    if(cur.tab==='construction'&&sub()==='checkins'){
       const list=view.querySelector(':scope > details.r24-list');
       const cards=[...list?.querySelectorAll(':scope > article.card')||[]];
       if(cards.length>1){

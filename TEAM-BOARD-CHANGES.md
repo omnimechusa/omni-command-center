@@ -61,3 +61,5 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R35 A1–A3: Show verified Meta publication and scheduling, dated QuickBooks bank-feed observations, and service-agreement customer follow-up cards across the shared board.
 - 2026-12-18 R35 A1 follow-up: Put missed approved Facebook posts into upcoming daily schedule slots and retain their verified Meta dates on the shared board.
 - 2026-12-18 R35 resume2: Stop Instagram publishing pending API schedule support; keep verified Facebook schedule receipts in shared Marketing.
+
+- 2026-12-22 R50 shares compact operational cards, holiday rows and Forms with Lucas and Josh. Both profiles exclude Finance, Bonuses and private pay data.

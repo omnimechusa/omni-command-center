@@ -396,7 +396,7 @@ const DYN = {}, VD = {}, BADGE = {};   /* DYN[tab]() = live sub-tab list; VD[tab
 let cur = store.get('route', {tab: 'command', sub: {}});
 if (!TABS[cur.tab]) cur.tab = 'command';
 function subsOf(tab) { try { return (DYN[tab] && DYN[tab]()) || TABS[tab]; } catch (_) { return TABS[tab]; } }
-function sub() { const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
+function sub() { if(cur.tab==='service'&&cur.sub.service==='checkins')cur.sub.service='reports'; const L = subsOf(cur.tab), s = cur.sub[cur.tab]; return L.some(x => x[0] === s) ? s : L[0][0]; }
 function go(tab, s) { cur.tab = tab; if (s) cur.sub[tab] = s; store.set('route', cur); window.scrollTo(0, 0); render(); }
 $('#refresh').onclick = () => { Object.values(mem).forEach(m => {m.forceRefresh27=true;});return render().finally(()=>{if(typeof bgBadges==='function')void bgBadges();}); };
 // Shared frame. Feature modules supply counts and routes, never DOM patches.

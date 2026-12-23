@@ -10,10 +10,6 @@
       "todo",
       "calendar"
     ],
-    "finance": [
-      "score",
-      "paymix"
-    ],
     "tools": [
       "*"
     ],
@@ -71,7 +67,7 @@
       "leads"
     ]
   },
-  "finance": "scorecard-payment-mix",
+  "finance": false,
   "mailbox": "self",
   "todoList": "Tasks",
   "claudeSeat": "lucas.barker@omnimechusa.com",

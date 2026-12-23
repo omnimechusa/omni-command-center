@@ -509,7 +509,7 @@ Object.assign(DASHES, {
 Object.assign(BADGE, store.get('badge', {}));
 
 
-async function bgBadges() { try { await loadSunk();
+async function bgBadges() { void Promise.allSettled([formsView(true,true),formsView(false,true)]).then(()=>paintNav()); try { await loadSunk();
     const ib = await L.inboxFull(); const gm = new Map(); (ib.value || []).forEach(m => { const k = normSubj(m.subject) || m.id; if (!gm.has(k)) gm.set(k, m); });
     BADGE.command_email = [...gm.entries()].filter(([k, m]) => { const at = SUNK[sunkKey('m_' + k)]; return !(at && at.slice(0, 19) >= String(m.receivedDateTime || '').slice(0, 19)); }).length; } catch (_) {}
   try { const q = await L.queue(); BADGE.command_queue = docsOf(q).filter(i => /needs you/i.test(i.status || '')).length; } catch (_) {}

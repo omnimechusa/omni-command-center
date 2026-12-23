@@ -5,8 +5,8 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const expected={
   "command": "today todo email incidents work personal admin",
-  "construction": "week todo materials field visits checkins timecards closeout warranty kpis metrics review",
-  "service": "dispatch todo materials reports maintenance checkins timecards callbacks metrics review",
+  "construction": "week todo materials field forms visits checkins timecards closeout warranty kpis metrics review",
+  "service": "dispatch todo materials reports maintenance forms timecards callbacks metrics review",
   "bonus": "commissions bonuses construction service managers",
   "sales": "construction service",
   "finance": "score cash ar collections pl plan paymix log",

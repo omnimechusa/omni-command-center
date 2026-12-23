@@ -128,9 +128,27 @@
    return (row.po?'<div data-lead-po-type34>'+(type?'<small class="po-type34">PO type: '+esc(type)+'</small>':'')+'</div>':'')+
     (description?'<span class="po-description31">'+esc(description)+'</span>':'');
   }
-  const row=(r,showVendor)=>'<tr data-job39="'+esc(r.job||'')+'" data-lead-row27="'+esc(r.id)+'"'+(!r.po?' data-waiting-order35':'')+' class="'+(core.leadQuiet(r,todayYMD())?'lead-quiet27':'')+'"><td class="lead-po-cell35"><label><input type="checkbox" data-lead-select27="'+esc(r.id)+'"'+(leadSelection.has(r.id)?' checked':'')+'> '+esc(r.po||'—')+'</label>'+(r.po?r.poUrl||r.poRefs?.find?.(p=>p.url)?.url?source1204(r.poUrl||r.poRefs.find(p=>p.url).url,'Open PO'):'<a class="btn" href="https://live.buildops.com/purchaseOrder/list" target="_blank" rel="noopener">Find PO '+esc(r.po||'')+' in BuildOps</a>':'')+'</td><td>'+purchaseJob34(r)+'</td>'+(showVendor?'<td>'+esc(r.vendor)+'</td>':'')+'<td>'+purchaseDescription34(r)+'</td><td>'+esc(r.po?'Ordered':'Not ordered')+'</td><td class="short27">'+esc(String(r.orderedAt||'').slice(0,10)||'—')+'</td><td class="short27">'+esc(r.po?(age(r)??'—'):'—')+'</td><td class="short27">'+esc(r.eta||'Ask for ETA')+'</td><td>'+esc(String(r.etaAskedAt||'').slice(0,10))+' '+esc(r.etaAskedBy||'')+'</td><td>'+esc(r.status)+(age(r)>90?'<span class="pill">Review for closeout</span>':'')+'</td><td>'+r.notes.map(n=>'<p>'+esc(typeof n==='string'?n:n.text)+' <small>'+esc(n.who||'')+' '+esc(String(n.at||'').slice(0,10))+'</small></p>').join('')+actionButtons(r)+(leadResults.has(r.id)?'<p role="status">'+esc(leadResults.get(r.id))+'</p>':'')+'</td></tr>';
+  const row=r=>{
+   const po=r.poUrl||r.poRefs?.find?.(p=>p.url)?.url;
+   const link=r.po?source1204(po||'https://live.buildops.com/purchaseOrder/list',po?'Open PO':'Find PO '+r.po+' in BuildOps'):'';
+   const days=r.po?age(r):null;
+   const facts=[
+    {text:r.vendor,tone:'plain'},{text:r.po?'PO '+r.po:''},
+    {text:r.po?'Ordered':'Not ordered',tone:r.po?'good':'amber'},
+    {text:CCUI.shortDate(r.orderedAt)},{text:days==null?'':days+' days',tone:days>90?'bad':'plain'},
+    r.eta?{...CCUI.dueFact(r.eta),text:'ETA '+(CCUI.shortDate(r.eta)||r.eta)}:null,
+    {text:r.etaAskedAt?'Last asked '+CCUI.shortDate(r.etaAskedAt)+' '+(r.etaAskedBy||''):'',tone:'plain'},
+    {text:r.status,tone:/late|failed/i.test(r.status)?'bad':/review|waiting/i.test(r.status)?'amber':'plain'},
+    {text:days>90?'Review for closeout':'',tone:'amber'},
+    ...(r.notes||[]).map(n=>({text:typeof n==='string'?n:[n.text,n.who,CCUI.shortDate(n.at)].filter(Boolean).join(' '),tone:'plain'}))
+   ].filter(f=>f&&f.text&&!/^[-—]$/.test(f.text));
+   return '<article class="card material-item '+(core.leadQuiet(r,todayYMD())?'lead-quiet27':'')+'" data-job39="'+esc(r.job||'')+'" data-lead-row27="'+esc(r.id)+'"'+(!r.po?' data-waiting-order35':'')+'><label><input type="checkbox" data-lead-select27="'+esc(r.id)+'"'+(leadSelection.has(r.id)?' checked':'')+'> '+purchaseJob34(r)+' '+purchaseDescription34(r)+'</label>'+CCUI.bubbles(facts,true)+'<div class="acts">'+link+actionButtons(r)+'</div>'+(leadResults.has(r.id)?'<p role="status">'+esc(leadResults.get(r.id))+'</p>':'')+'</article>';
+  };
   const groups=new Map();for(const r of rows){const key=r[state.group]||'Unassigned';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
-  const table=items=>{const showVendor=items.some(r=>String(r.vendor||'').trim());return '<table class="stack-table27"><thead><tr>'+columns.filter(([key])=>key!=='vendor'||showVendor).map(([key,label])=>'<th><button class="btn" data-x="leadSort27" data-key="'+key+'">'+label+'</button></th>').join('')+'</tr></thead><tbody>'+items.map(r=>row(r,showVendor)).join('')+'</tbody></table>';};
+  const table=items=>{
+   const showVendor=items.some(r=>String(r.vendor||'').trim());
+   return '<div class="materials39"><div class="acts">'+columns.filter(([key])=>key!=='vendor'||showVendor).map(([key,label])=>'<button class="btn" data-x="leadSort27" data-key="'+key+'">'+label+'</button>').join('')+'</div>'+items.map(row).join('')+'</div>';
+  };
   const sections=[...groups];
   const deferred={
    area, closed:()=>table(closed), reference:()=>previousLeads[area]()
@@ -163,7 +181,7 @@
  V.ideas_others=async()=>{
   if(!CCProfiles.owner())throw Error('This page is owner-only');
   const feed=await dbLoad('parking','from-others27',2),rows=docsOf(feed).filter(r=>!core.testPO(r)).sort((a,b)=>String(b.sourceDate||b.createdAt).localeCompare(String(a.sourceDate||a.createdAt)));setCount('ideas','others',rows.filter(r=>(r.status||'New')==='New').length);
-  const card=r=>'<article class="card" data-other27="'+esc(r.id)+'"><h3>'+esc(r.title)+'</h3><p>'+esc(r.text||'')+'</p>'+fact18('From',r.who||'Sender not supplied')+fact18('Source date',r.sourceDate||'Not supplied; publication date is not the request date')+fact18('Status',r.status||'New')+ideaSource27(r)+'<div class="acts">'+['New','Doing','Done','No'].map(s=>'<button class="btn" data-x="otherStatus27" data-id="'+esc(r.id)+'" data-status="'+s+'">'+s+'</button>').join('')+'</div></article>';
+  const card=r=>'<article class="card" data-other27="'+esc(r.id)+'"><h3>'+esc(r.title)+'</h3><p>'+esc(r.text||'')+'</p>'+CCUI.bubbles([{text:r.who||'Sender not supplied',tone:'plain'},{text:CCUI.shortDate(r.sourceDate)||'Source date unavailable'},{text:r.kind||'business',tone:'plain'},{text:r.status||'New'}],true)+ideaSource27(r)+'<div class="acts">'+['New','Doing','Done','No'].map(s=>'<button class="btn" data-x="otherStatus27" data-id="'+esc(r.id)+'" data-status="'+s+'">'+s+'</button>').join('')+'</div></article>';
   const active=rows.filter(r=>!['Done','No'].includes(r.status)),done=rows.filter(r=>['Done','No'].includes(r.status));
   return '<h2>From others</h2>'+active.map(card).join('')+(done.length?'<details class="reference27"><summary>Done / No ('+done.length+')</summary>'+done.map(card).join('')+'</details>':'')+(rows.length?'':'<p>No requests have been published from the source review yet. The existing Evening shift (19:00 PT) reviews the PC-staged sources; this is not a claim that nobody has asked for anything.</p>');
  };
@@ -246,8 +264,6 @@
  }}
  function expandCell27(event){if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;const cell=event.composedPath().find(n=>n.matches?.('td.long-cell27'));if(!cell)return;event.preventDefault();const expanded=cell.classList.toggle('expanded27');cell.setAttribute('aria-expanded',String(expanded));}
  document.addEventListener('click',expandCell27);document.addEventListener('keydown',expandCell27);
- const visitPhotos=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries){if(!isIntersecting)continue;visitPhotos.unobserve(target);const report=JSON.parse(target.dataset.visitPhotos27);fieldDropPhotos1204(report,report.photoMode||'service').then(photos=>{if(!target.isConnected)return;target.innerHTML=fieldMedia1204(null,report,()=>'<span hidden></span>',photos);target.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));window.CCBoard35?.polish();}).catch(e=>{target.innerHTML=statusLine('BuildOps visit photo manifest',report.date,e.message);window.CCBoard35?.polish();});}});
- for(const key of ['service_reports','service_maintenance','construction_visits']){const old=W[key];W[key]=()=>{old?.();view.querySelectorAll('[data-visit-photos27]').forEach(n=>visitPhotos.observe(n));};}
  const originalField27=V.construction_field;V.construction_field=async()=>{await loadDecisions27('field','field-decisions27');return await originalField27()+await photoNote27();};
  for(const key of ['construction_visits','service_reports','service_maintenance']){const previous=V[key];V[key]=async()=>await previous()+await photoNote27();}
  function fieldControls27(){

@@ -197,36 +197,95 @@ async function reportForms(area) {
   const groups = CCProfiles.filter(raw.groups).filter(g => g.forms.length || g.kpis.length);
   return new Map(groups.map(g=>[String(g.number),g]));
 }
-function formList(group,project) {
-  if (!group) return '';
-  const items = [...group.forms,...group.kpis].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  const id = encodeURIComponent(project ? group.id : group.number);
-  const source = 'https://live.buildops.com/'+(project ? 'project/view/'+id+'/fieldreport?tab=forms' : 'maintenance/view/'+id+'?tab=forms-attachments');
-  const details = items.map(item=>{
-    const fact = [item.type!==item.name && item.type, item.date, item.tech && (project?'Updating tech: ':'Tech: ')+item.tech,
-      item.updatedBy && item.updatedBy!==item.tech && 'Updated by '+item.updatedBy].filter(Boolean).map(esc).join(' ? ');
-    const valid = /^https:\/\/omnimechusa\.sharepoint\.com\/sites\/OmniMech\/Shared%20Documents\/Open%20Construction%20Projects\/Claude%20outputs\/boards\/reports\/files\/bo-[a-f0-9]{64}\.pdf$/.test(item.pdf||'');
-    const pdf = valid ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(item.pdf)+'">PDF</a>' :
-      item.status==='Draft' ? '' : '<span class="s">PDF unavailable</span>';
-    return '<div class="previous-report" data-form-id="'+esc(item.id)+'"><div class="row"><b>'+esc(item.name)+'</b>'+
-      (item.status ? '<span class="pill">'+esc(item.status)+'</span>' : '')+pdf+'</div><div class="s">'+fact+'</div></div>';
+function formList(group,project,flags={},handled={}) {
+  if(!group)return '';
+  const items=[...group.forms,...group.kpis].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const id=encodeURIComponent(project||group.kind==='service'?group.id:group.number);
+  const source='https://live.buildops.com/'+(project?'project/view/'+id+'/fieldreport?tab=forms':group.kind==='service'?'job/view/'+id:'maintenance/view/'+id+'?tab=forms-attachments');
+  const rows=items.map(item=>{
+    const valid=/^https:\/\/omnimechusa\.sharepoint\.com\/sites\/OmniMech\/Shared%20Documents\/Open%20Construction%20Projects\/Claude%20outputs\/boards\/reports\/files\/bo-[a-f0-9]{64}\.pdf$/.test(item.pdf||'');
+    const pdf=valid?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(item.pdf)+'">PDF</a>':item.status==='Draft'?'':'<span>PDF unavailable</span>';
+    const marks=formFlags(item,group,project,flags);
+    const done=handled[item.id]?.handled;
+    const control=marks.some(m=>m.tone==='bad'||m.tone==='amber')?'<button class="btn" data-x="handleForm" data-id="'+esc(item.id)+'" data-undo="'+(done?'yes':'no')+'">'+(done?'Undo':'Handled')+'</button>':'';
+    const facts=[{text:item.status,tone:item.status==='Submitted'?'good':'plain'},{text:CCUI.shortDate(item.date)},{text:item.tech||item.updatedBy,tone:'plain'},...marks];
+    if(done)facts.push({text:'Handled by '+handled[item.id].by+' '+CCUI.shortDate(handled[item.id].at),tone:'good'});
+    return '<div data-form-id="'+esc(item.id)+'"><b>'+esc(item.name)+'</b><div class="acts">'+CCUI.bubbles(facts,true)+pdf+'<a class="btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open in BuildOps</a>'+control+'</div></div>';
   }).join('');
-  const title = [group.forms.length && 'Forms ('+group.forms.length+')',group.kpis.length && 'KPI reports ('+group.kpis.length+')'].filter(Boolean).join(' ? ');
-  return '<details class="fold" data-forms-for="'+esc(group.number)+'"><summary>'+title+'</summary>'+details+
-    '<a class="btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open in BuildOps</a></details>';
+  return '<div data-forms-for="'+esc(group.number)+'">'+rows+'</div>';
 }
-function otherFormGroups(groups,project) {
-  if (!groups) return '<p role="status">Forms could not load. Refresh to try again.</p>';
-  if (!groups.size) return '';
-  const cards = Array.from(groups.values(),g=>{
-    const day=[...g.forms,...g.kpis].map(item=>item.date||'').sort().pop();
-    return {day,html:'<article class="card '+(project?'field-report-current':'visit-report35')+'" data-report-day35="'+esc(day)+'" data-report-jump35="'+esc(g.number+' '+g.label)+'"><b>#'+esc(g.number)+' '+esc(g.label.replace(new RegExp('^'+g.number+'\\s*[-:–]?\\s*'),''))+'</b>'+formList(g,project)+'</article>'};
-  });
-  return '<h2>'+(project?'Project forms':'Maintenance forms and KPI reports')+'</h2><div class="'+(project?'field':'visit')+'-grid37">'+cards.sort((a,b)=>b.day.localeCompare(a.day)).map(c=>c.html).join('')+'</div>';
+function formFlags(item,group,project,flags){
+  function opportunity(department,quote){
+    const maintenance=/maint/i.test(department);
+    if(maintenance&&(project||group.activeAgreement!==false||!(group.repair||group.oneOff)))return [];
+    const name=maintenance?'Maintenance':/construction|replacement/i.test(department)?'Replacement (Construction)':'Service';
+    return [{text:'Opportunity: '+name+' — '+quote,tone:'opportunity'}];
+  }
+  const override=flags[item.id];
+  if(override){
+    if(/opportunity|green/i.test(override.level))return opportunity(override.department,override.quote);
+    if(!/^(red|amber)$/i.test(override.level))return [];
+    return [{text:override.reason+' — '+override.quote,tone:override.level.toLowerCase()==='red'?'bad':'amber'}];
+  }
+  const results=[];
+  for(const {question='',answer='',note=''} of item.answers||[]){
+    const failed=/^(fail(?:ed)?|no|needs repair|not completed)$/i.test(String(answer).trim());
+    const negative=/\b(?:no (?:gas |water )?leaks?|no (?:issues|problems|repairs|damage)|not (?:needed|required|unsafe)|no signs? of|without|ruled out)\b/i;
+    const problem=/\b(?:failed?|fail|needs? repair|repair (?:needed|required)|not completed|marked bad)\b/i;
+    const danger=/\b(?:gas leak|CO|carbon monoxide|no (?:heat|cooling)(?: now)?|burning smell|active water damage|unsafe equipment)\b/;
+    if(failed&&!/^(?:any |is there |are there )?(?:gas |water )?leaks?\??$/i.test(question.trim())){
+      results.push({text:question+' — '+answer,tone:danger.test(question.replace(/\bCO\b/g,'carbon monoxide').toLowerCase())?'bad':'amber'});
+    }
+    for(const part of String(note).split(/[.!?\n]/).map(x=>x.trim()).filter(Boolean)){
+      if(negative.test(part))continue;
+      if(danger.test(part.replace(/\bCO\b/g,'carbon monoxide').toLowerCase()))results.push({text:part,tone:'bad'});
+      else if(problem.test(part))results.push({text:part,tone:'amber'});
+      const lead=part.match(/\b(?:recommend|quote|opportunity for|interested in)\s+(?:a |an )?(service|replacement|maintenance)\b/i);
+      if(lead)results.push(...opportunity(lead[1],part));
+    }
+  }
+  return results;
 }
+function formsButton(group,project){
+  if(!group)return '';
+  return '<button class="btn" data-x="openForms" data-area="'+(project?'construction':'service')+'" data-number="'+esc(group.number)+'">Forms ('+(group.forms.length+group.kpis.length)+')</button>';
+}
+async function formsView(project,countOnly=false){
+  const area=project?'construction':'service',epoch=CCProfiles.epoch;
+  if(!CCProfiles.allowedTab(area,'forms'))return '';
+  const [groups,flags,handled,status]=await Promise.all([reportForms(project?'field':'service'),boardRead18('forms/form-flags.json').catch(()=>null),dbLoad('forms','handled',0).catch(()=>null),boardRead18('forms/pull-status.json').catch(()=>null)]);
+  CCProfiles.stable(epoch);
+  const states=handled?.docs||{},overrides=flags?.docs||{};
+  const jobs=Array.from(groups.values(),g=>{
+    const items=[...g.forms,...g.kpis],day=items.map(i=>i.date||'').sort().pop()||'';
+    const marks=items.flatMap(i=>states[i.id]?.handled?[]:formFlags(i,g,project,overrides));
+    return {g,day,marks,closed:g.closed||/closed|complete/i.test(status?.states?.[g.id]||g.status||'')};
+  }).sort((a,b)=>b.day.localeCompare(a.day));
+  CCBadges27.setCount(area,'forms',jobs.flatMap(j=>j.marks).filter(m=>['bad','amber'].includes(m.tone)).length);
+  if(countOnly)return '';
+  const card=({g,marks})=>'<article class="card item38" data-form-job="'+esc(g.number)+'"><h3>#'+esc(g.number)+' '+esc(g.label.replace(new RegExp('^'+g.number+'\\s*[-:–]?\\s*'),''))+'</h3>'+CCUI.bubbles(marks)+formList(g,project,overrides,states)+'</article>';
+  const column=(name,rows)=>'<section><h2>'+name+'</h2>'+rows.filter(j=>!j.closed).map(card).join('')+'<details><summary>Closed jobs</summary>'+rows.filter(j=>j.closed).map(card).join('')+'</details></section>';
+  const warning=status?.ok===false?CCUI.bubbles([{text:'Showing last good forms. '+status.reason,tone:'amber'}]):'';
+  return warning+(project?column('Forms',jobs):'<div class="forms-columns">'+column('Service jobs',jobs.filter(j=>j.g.kind==='service'))+column('Maintenance',jobs.filter(j=>j.g.kind!=='service'))+'</div>');
+}
+V.construction_forms=()=>formsView(true);
+V.service_forms=()=>formsView(false);
+let formJump='';
+X.openForms=d=>{formJump=d.number;go(d.area,'forms')};
+W.construction_forms=W.service_forms=()=>{
+  if(!formJump)return;
+  const node=view.querySelector('[data-form-job="'+CSS.escape(formJump)+'"]');
+  formJump='';
+  if(node){const fold=node.closest('details');if(fold)fold.open=true;node.scrollIntoView({block:'center'});}
+};
+X.handleForm=async d=>{
+  if(!CCProfiles.allowedTab(cur.tab,'forms'))return;
+  await dbUpdate('forms','handled',d.id,{handled:d.undo!=='yes',by:CCProfiles.email,at:new Date().toISOString()});
+  await render();
+};
 V.construction_field = async () => {
   const [d,forms]=await Promise.all([L.field().catch(e=>{if(missing(e))return {reports:[]};throw e;}),reportForms('field').catch(()=>null)]);
-  if(!d.reports?.length) return otherFormGroups(forms,true)||'<div class="empty">No field reports yet.</div>';
+  if(!d.reports?.length) return '<div class="empty">No field reports yet.</div>';
   const noIssues=r=>/^no issues[.!]?$/i.test(String(r.text||'').trim());
   const byDay=(a,b)=>String(b.date||'').slice(0,10).localeCompare(String(a.date||'').slice(0,10))||
    Number(noIssues(a))-Number(noIssues(b))||String(b.id||'').localeCompare(String(a.id||''));
@@ -240,11 +299,11 @@ V.construction_field = async () => {
   X.fieldMoreReports15=async(d0,b)=>{const remaining=moreByJob.get(d0.key)||[], batch=remaining.splice(0,30), list=b.closest('details')?.querySelector('[data-previous-list]');if(list&&batch.length)list.insertAdjacentHTML('beforeend',batch.map(mini).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';};
   const cards=[...groups.entries()].map(([key,reports])=>{const current=reports[0],older=reports.slice(1),first=older.slice(0,5),pageKey=encodeURIComponent(key);if(older.length>5)moreByJob.set(pageKey,older.slice(5));
     const formGroup=forms?.get(key);forms?.delete(key);
-    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${esc(dayS(current.date))} · ${meta(current)}</div></div>${(photoRows.get(current)||[]).length?`<span class="pill">${photoRows.get(current).length} photos</span>`:''}</div>${body(current)}${formList(formGroup,true)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div>${older.length>5?`<div class="acts"><button class="btn" data-x="fieldMoreReports15" data-key="${esc(pageKey)}">+30 more (${older.length-5} remaining)</button></div>`:''}</details>`:''}</article>`};
+    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${esc(dayS(current.date))} · ${meta(current)}</div></div>${(photoRows.get(current)||[]).length?`<span class="pill">${photoRows.get(current).length} photos</span>`:''}</div>${body(current)}${formsButton(formGroup,true)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div>${older.length>5?`<div class="acts"><button class="btn" data-x="fieldMoreReports15" data-key="${esc(pageKey)}">+30 more (${older.length-5} remaining)</button></div>`:''}</details>`:''}</article>`};
   });
   const latest=all[0]?.date,yesterday=days1204(todayYMD(),-1),recent=days1204(todayYMD(),-10);
   const primary=cards.filter(c=>c.date>=yesterday),previous=cards.filter(c=>c.date<yesterday&&c.date>=recent),archived=cards.filter(c=>c.date<recent);
   const reports=primary.map(c=>c.html).join('')||'<p class="empty">No field reports for yesterday or today in the last PC publication. Previous job reports remain below; Omni Field Reports supplies the daily source.</p>';
   const history=(previous.length?'<details class="fold"><summary>Previous jobs from the last 10 days ('+previous.length+')</summary>'+previous.map(c=>c.html).join('')+'</details>':'')+(archived.length?'<details class="fold"><summary>Archive: older jobs ('+archived.length+')</summary>'+archived.map(c=>c.html).join('')+'</details>':'');
-  return `<div class="kpis">${kpi(groups.size,'Jobs / projects')}${kpi(all.length,'Field reports')}${kpi(esc(dayS(String(d.updatedAt||'').slice(0,10))||'–'),'Pulled (PC, mornings)')}</div><h2>Field reports<small>Newest report open for each job · ${esc(latest?dayS(latest):'No reports')}</small></h2>` + reports+history+otherFormGroups(forms,true);
+  return `<div class="kpis">${kpi(groups.size,'Jobs / projects')}${kpi(all.length,'Field reports')}${kpi(esc(dayS(String(d.updatedAt||'').slice(0,10))||'–'),'Pulled (PC, mornings)')}</div><h2>Field reports<small>Newest report open for each job · ${esc(latest?dayS(latest):'No reports')}</small></h2>` + reports+history;
 };

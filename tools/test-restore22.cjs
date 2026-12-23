@@ -23,7 +23,7 @@ for(const person of Object.keys(t.people)){
  const profile=t.profile(person);p.set(profile,profile.email);assert(!o.backup());assert.equal(o.graphPath('/me/messages'),'/me/messages');assert.equal(o.filePath('boards/people/'+profile.email+'/chats.json'),'boards/people/'+profile.email+'/chats.json');assert.equal(p.scoped('cc/chats.json'),person+'/chats.json');
  assert.throws(()=>p.assertRead('/users/tcm@omnimechusa.com/messages'));
  for(const sensitive of ['finance/pl_class.json','finance/qbo/live.json','cc/chats.json'])assert.throws(()=>p.assertRead('Open Construction Projects/Claude outputs/boards/'+sensitive));
- assert(p.allowedTab('finance','score'));assert(p.allowedTab('finance','paymix'));assert(!p.allowedTab('finance','pl'));
+ for(const key of ['score','paymix'])assert.equal(p.allowedTab('finance',key),!['lucas','josh'].includes(person));assert(!p.allowedTab('finance','pl'));
 }
 // A real profile overrides the engineering fallback, without a code change.
 p.set({...p.roles.construction,role:'construction',email:'engineering@omnimechusa.com',boardOf:'engineering@omnimechusa.com',mailbox:'self',todoList:'Engineer Current To Do'},'engineering@omnimechusa.com');

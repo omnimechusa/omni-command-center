@@ -1,10 +1,23 @@
 (() => {
  const e=v=>esc(String(v??'')),join=v=>Array.isArray(v)?v.join(''):v||'';
  const wrap=(cls,html)=>'<div class="'+cls+'">'+join(html)+'</div>';
- function bubbles(facts){
-  return '<span class="facts44">'+facts.filter(f=>f.text).sort((a,b)=>({bad:0,good:1}[a.tone]??2)-({bad:0,good:1}[b.tone]??2)).map(f=>'<span class="fact44" data-tone="'+e(f.tone||'info')+'">'+e(f.text)+'</span>').join('')+'</span>';
+ function dueFact(value,today=todayYMD()){
+  const day=String(value||'').slice(0,10),at=Date.parse(day+'T12:00Z');
+  if(!Number.isFinite(at))return {text:'No due date',tone:'plain'};
+  const days=(at-Date.parse(today+'T12:00Z'))/86400000;
+  return {text:'Due '+shortDate(day),tone:days<0?'bad':days===0?'amber':days<=7?'soon':'good'};
+ }
+ function shortDate(day){
+  const at=new Date(String(day).slice(0,10)+'T12:00Z');
+  return Number.isFinite(+at)?at.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'numeric',day:'numeric'}).replace(',',''):'';
+ }
+ function bubbles(facts,ordered=false){
+  const visible=facts.filter(f=>f?.text);
+  if(!visible.length)return '';
+  return '<span class="facts44">'+visible.sort((a,b)=>ordered?0:({bad:0,good:1}[a.tone]??2)-({bad:0,good:1}[b.tone]??2)).map(f=>'<span class="fact44" data-tone="'+e(f.tone||'info')+'">'+e(String(f.text).replace(/\b\d{4}-\d{2}-\d{2}\b(?!T)/g,d=>shortDate(d)||d))+'</span>').join('')+'</span>';
  }
  function fitFacts(el){
+  if(el.closest('.manager-person,.commissions44,[data-form-job],.todo-actions37,[data-cycle],.material-item,.needs-board34'))return;
   if(!el.isConnected||!el.clientWidth||el.closest('details:not([open])'))return;
   const limit=44;
   for(const n of [...el.querySelectorAll(':scope>.fact44')]){
@@ -44,5 +57,5 @@
  const FixIt=(reason,actions)=>wrap('fix38',e(reason)+join(actions));
  const fyi=/\b(?:pto (?:notice|approved|notification)|(?:vacation|time off) (?:approved|notice)|proposal (?:was |has been )?sent|password (?:was |has been )?(?:changed|updated)|newsletter|weekly digest|out of office)\b/i;
  function actionable(m){return !fyi.test(m.subject||m.t||'')&&!/\bunsubscribe\b/i.test(m.bodyPreview||'')}
- window.CCUI={bubbles,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
+ window.CCUI={bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
 })();

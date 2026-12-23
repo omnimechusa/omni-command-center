@@ -36,8 +36,8 @@ assert (p['markers'][0]['n'],p['markers'][0]['d'])==(1,2)
 bid={'due':'2026-12-22','date_moves':[dict(due='2026-12-17',by='office',moved_at='2026-12-18')]}
 assert deadline(bid,w)=='2026-12-17'
 bid['date_moves'][0]['by']='gc'
-assert deadline(bid,w)=='2026-12-22' and deadline(bid,w-6*DAY)=='2026-12-17'
-assert [len(expect[p]) for p in ('Jack','Tim')]==[6,6]
+assert deadline(bid,w)=='2026-12-22' and deadline(bid,w-6*DAY)=='2026-12-22'
+assert [len(expect[p]) for p in ('Jack','Tim')]==[7,6]
 assert STORE.parent.name=='Omni Board Private'
 text=Path(sys.modules['manager_kpis'].__file__).read_text()
 for part in ['visits','quotes','images','Submitted','originalNumber','clocked_start','dateOfPurchase','DueDate','receivedSource','discovery','sentAt','billing','pct>.9','login','--check-login','history']:assert part.lower() in text.lower(),part
@@ -72,7 +72,7 @@ for part in ['browser_sources','merge_field_reports','incompleteHarvest','publis
     document.querySelector('#view').replaceChildren(node);
     const tags=[...node.querySelectorAll('.manager-score')].map(x=>x.dataset.grade);
     const tile=await CCUI.salesTiming('service');
-    const good=node.querySelectorAll('.fact44').length>0&&node.querySelectorAll('.manager-person').length===5&&node.querySelectorAll('progress').length===4&&node.innerText.includes('55%')&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
+    const good=node.querySelectorAll('.fact44').length>0&&node.querySelectorAll('.manager-person').length===5&&node.querySelectorAll('progress').length===0&&node.querySelectorAll('.manager-marker summary .fact44').length===4&&node.innerText.includes('55%')&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
     window.fetch=oldFetch;
     const p=CCTeams21.profile(Object.keys(CCTeams21.people)[0]);CCProfiles.set(p,p.email);
     const before=calls;

@@ -294,18 +294,53 @@
     BADGE[k]=actionCounts[k]=n;window.CCBadges27?.counts.set(k,n);
   }
  };
- const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-created="${esc(r.created||r.createdAt||r.received||r._at||r.date||'')}" data-event="${esc(r.eventText||'')}" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${r.photos?.length&&window.CCPageViews31?CCPageViews31.photoStrip(r):''}${sourceAge24(r.sec,r.sub)}</button>`;
+ const dashboardRow=r=>`<button class="dashboard-row24${r.faded?' following18':''}" data-x="openItem24" data-due="${esc(r.due||r.dueDate||'')}" data-created="${esc(r.created||r.createdAt||r.received||r._at||r.date||'')}" data-event="${esc(r.eventText||'')}" data-tab="${esc(r.sec)}" data-s="${esc(r.sub)}" data-ref="${esc(r.ref||r.id||'')}"><b>${esc(r.t)}</b>${r.why?'<small>'+esc(r.why)+'</small>':''}${r.photos?.length&&window.CCPageViews31?CCPageViews31.photoStrip(r):''}${sourceAge24(r.sec,r.sub)}</button>`;
  const box=(id,title,rows,tab,s,extra='')=>`<details class="dashboard-box24 band24-${id}" data-fold24="today.${id}"${store.get('fold24.today.'+id,true)?' open':''}><summary>${title}</summary><div class="dashboard-scroll24">${rows.map(dashboardRow).join('')||(!extra?'<p class="hint">Nothing needs you here.</p>':'')}${extra}</div><footer>${id==='calendar'?'<a class="btn" href="https://outlook.office.com/calendar/view/day" target="_blank" rel="noopener">Open Calendar</a>':routeButton('Open '+(TABS[tab]?.find(([key])=>key===s)?.[1]||names18[tab]||tab),tab,s)}</footer></details>`;
  const systemMap24=new Map(),eventMap24=new Map();
  async function queueReview43(queue){
   const checks=(await dbLoad('cc','incidents-feed',2).catch(()=>null))?.checks43,done=new Set(checks?.resolvedQueue||[]);
   return docsOf(queue).filter(r=>['needs you','error'].includes(r.status)&&!done.has(r.id)).map(r=>({...r,checkedAt:checks?.checked}));
  }
+ const approving=new Set();
+ const failureTime=r=>r.failedAt||(r.source==='dayplan'?r.firstSeen:r.lastSeen);
+ const incidentTime=value=>{
+  const d=new Date(value);
+  return Number.isFinite(+d)?d.toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).replaceAll(',',''):'unavailable';
+ };
+ const repairFacts=r=>{
+  const state=r.repair||{},record=r.incident;
+  if(!record&&!r.approved)return '';
+  return CCUI.bubbles([{text:record?'Failed '+incidentTime(failureTime(record)):''},{text:'Last checked '+incidentTime(state.checkedAt||record?.checkedAt||r.checkedAt)},{text:state.status==='Fixed'?'Already recovered':'Current',tone:state.status==='Fixed'?'good':'plain'},{text:state.status|| (r.approved?'Approved':''),tone:state.status==='Fixed'?'good':state.status==="Couldn't fix"?'bad':'amber'},{text:state.reason,tone:'plain'}],true);
+ };
+ async function approveRepair(r,b){
+  if(!owner()||r.open||approving.has(r.ref))return;
+  approving.add(r.ref);b.disabled=true;
+  try{
+   const failure=r.incident?failureTime(r.incident):r.ref;
+   await dbWrite('cc','repair-approvals',(docs,at)=>{
+    const current=docs[r.ref];
+    if(current?.failure===failure&&current.request!==r.repair?.request)return;
+    docs[r.ref]={failure,request:crypto.randomUUID(),at,by:CCProfiles.email};
+   });
+   r.approved=r.open=true;r.repair=null;
+   b.closest('article').querySelector('[data-repair-status]').innerHTML=repairFacts(r);
+  }catch(e){b.disabled=false;throw e}finally{approving.delete(r.ref)}
+ }
  V.command_incidents=async()=>{
+  const [approvals,results]=await Promise.all(['repair-approvals','repair-results'].map(col=>dbLoad('cc',col,0).catch(e=>{if(missing(e))return {docs:{}};throw e})));
+
   const [incidents,findings,queue,chatStatus]=await Promise.all([L.incidents(),review1204(),L.queue(),boardRead18('cc/chat-status24.json').catch(()=>({}))]);
   const rows=[...incidents.filter(r=>r.status==='needs-tom').map(r=>({ref:r.id,t:r.subject||r.system,why:r.cause||r.proposedFix||'Review the proposed repair',incident:r})),...docsOf(findings).filter(r=>['needs-tom','proposed','pending'].includes(r.status)).map(r=>({ref:r.id,t:r.title||r.subject,why:r.summary||r.text||'',finding:r})),...(await queueReview43(queue)).map(r=>({checkedAt:r.checkedAt,ref:r.id,t:r.title,why:r.text||'',project:r.project||r.proj}))];
   for(const [seat,status] of Object.entries(chatStatus.seats||{}))if(!status.ok)rows.push({ref:seat,t:'Sign in to Claude: '+seat,why:status.action||'Renew the stored Claude sign-in',session:seat});
-  const visible=rows.filter(r=>{const d=uiDecisions24.docs?.[sunkKey(r.ref)];return !d||d.action!=='dismiss'&&!(d.action==='snooze'&&Date.parse(d.until)>Date.now());});
+  for(const r of rows){
+   const failure=r.incident?failureTime(r.incident):r.ref;
+   const approval=approvals?.docs?.[r.ref],state=results?.docs?.[r.ref];
+   r.approved=approval?.failure===failure&&!!approval;
+   if(state&&state.failure===failure&&(!r.approved||state.request===approval.request))r.repair=state;
+   r.open=r.approved&&r.repair?.status!=="Couldn't fix";
+  }
+  const recovered=rows.filter(r=>r.repair?.status==='Fixed');
+  const visible=rows.filter(r=>r.repair?.status!=='Fixed').filter(r=>{const d=uiDecisions24.docs?.[sunkKey(r.ref)];return !d||d.action!=='dismiss'&&!(d.action==='snooze'&&Date.parse(d.until)>Date.now());});
   const incidentKeys=new Set();
   for(let i=0;i<visible.length;i++){
     const r=visible[i];
@@ -314,10 +349,11 @@
     if(incidentKeys.has(key))visible.splice(i--,1);else incidentKeys.add(key);
   }
   BADGE.command_incidents=actionCounts.command_incidents=visible.length;
-  return '<h2>Incidents</h2>'+(visible.map(r=>systemCard24(r).replace('Fix it','Approve fix').replace('Dismiss','Not now').replace('Open source','Open chat')).join('')||'<p class="empty">Nothing needs you.</p>');
+  return '<h2>Incidents</h2>'+(visible.map(r=>systemCard24(r).replace('Fix it','Approve fix').replace('Dismiss','Not now').replace('Open source','Open chat')).join('')||'<p class="empty">Nothing needs you.</p>')+(recovered.length?'<details><summary>Already recovered</summary>'+recovered.map(r=>'<h3>'+esc(r.t)+'</h3>'+repairFacts(r)).join('')+'</details>':'');
  };
- function systemCard24(r){systemMap24.set(r.ref,r);return `<article class="card" data-item24="${esc(r.ref)}"><div class="t">${esc(r.t)}</div>${r.incident?.checkedAt||r.checkedAt?'<small>Last checked '+esc(new Date(r.incident?.checkedAt||r.checkedAt).toLocaleString())+'</small>':''}<p><b>What broke:</b> ${esc(r.session?'The saved Claude sign-in cannot refresh.':r.incident?.summary||r.finding?.summary||r.t)}</p><p><b>What it affects:</b> ${esc(r.session?'Work and Personal chat messages for '+r.session:r.incident?.impact||r.finding?.impact||'The source named above is waiting for a repair decision.')}</p><p><b>Already tried:</b> ${esc(r.incident?.tried||r.incident?.attemptedFix||r.finding?.tried||'No repair attempt is recorded in this finding.')}</p><details><summary>Details</summary><p>${esc(r.why)}</p></details><p>Approve the repair to queue its source and context to the right Claude project, or choose Not now.</p><div class="acts">${['fix','dismiss','snooze','source'].map(a=>button({fix:r.session?'Re-login steps':'Fix it',dismiss:'Dismiss',snooze:'Snooze',source:'Open source'}[a],'system24',`data-ref="${esc(r.ref)}" data-action="${a}"`,a==='fix')).join('')}</div></article>`;}
- X.system24=async(d,b)=>{const r=systemMap24.get(d.ref);if(!r)return;if(d.action==='source')return window.open(r.incident?.link||r.finding?.url||'https://claude.ai/','_blank','noopener');if(d.action==='fix'){if(r.session)return sheet('<h2>Refresh '+esc(r.session)+'</h2><ol><li>Sign in to claude.ai as '+esc(r.session)+'.</li><li>In that tab, use Developer tools > Application > Cookies > https://claude.ai to copy sessionKey and the organization UUID from an /api/organizations/ request.</li><li>Run <code>&amp; C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat '+esc(r.session)+'</code>. Paste the session only into its hidden prompt.</li><li>Use Refresh chats. No credential is saved in the repo or printed.</li></ol>');await qAdd('fix',r.ref,r.t,r.why+'\nSource context:\n'+JSON.stringify(r.incident||r.finding||r)+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:r.project||'Org Instructions'});}else await dbUpdate('cc','ui-decisions24',sunkKey(r.ref),{action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null});b.closest('.card')?.remove();};
+ function systemCard24(r){systemMap24.set(r.ref,r);return `<article class="card" data-item24="${esc(r.ref)}"><div class="t">${esc(r.t)}</div><div data-repair-status>${repairFacts(r)}</div><p><b>What broke:</b> ${esc(r.session?'The saved Claude sign-in cannot refresh.':r.incident?.summary||r.finding?.summary||r.t)}</p><p><b>What it affects:</b> ${esc(r.session?'Work and Personal chat messages for '+r.session:r.incident?.impact||r.finding?.impact||'The source named above is waiting for a repair decision.')}</p><p><b>Already tried:</b> ${esc(r.incident?.tried||r.incident?.attemptedFix||r.finding?.tried||'No repair attempt is recorded in this finding.')}</p><details><summary>Details</summary><p>${esc(r.why)}</p></details><p>Approve the repair to queue its source and context to the right Claude project, or choose Not now.</p><div class="acts">${['fix','dismiss','snooze','source'].map(a=>button({fix:r.session?'Re-login steps':'Fix it',dismiss:'Dismiss',snooze:'Snooze',source:'Open source'}[a],'system24',`data-ref="${esc(r.ref)}" data-action="${a}" ${a==='fix'&&r.open?'disabled':''}`,a==='fix')).join('')}</div></article>`;}
+ X.system24=async(d,b)=>{const r=systemMap24.get(d.ref);if(!r)return;if(d.action==='source')return window.open(r.incident?.link||r.finding?.url||'https://claude.ai/','_blank','noopener');if(d.action==='fix'){if(r.session)return sheet('<h2>Refresh '+esc(r.session)+'</h2><ol><li>Sign in to claude.ai as '+esc(r.session)+'.</li><li>In that tab, use Developer tools > Application > Cookies > https://claude.ai to copy sessionKey and the organization UUID from an /api/organizations/ request.</li><li>Run <code>&amp; C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat '+esc(r.session)+'</code>. Paste the session only into its hidden prompt.</li><li>Use Refresh chats. No credential is saved in the repo or printed.</li></ol>');if(cur.tab==='command'&&sub()==='incidents')return approveRepair(r,b);
+ await qAdd('fix',r.ref,r.t,r.why+'\nSource context:\n'+JSON.stringify(r.incident||r.finding||r)+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:r.project||'Org Instructions'});}else await dbUpdate('cc','ui-decisions24',sunkKey(r.ref),{action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null});b.closest('.card')?.remove();};
  X.openItem24=d=>{if(eventMap24.has(d.ref))return window.open(eventMap24.get(d.ref),'_blank','noopener');if(d.ref==='jobsite-attention')window.__jobsiteAttention23=true;window.__item24=d.ref;go(d.tab,d.s);};
  async function needs24(){
   const rows=[];
@@ -423,7 +459,10 @@
       const title=doc.createElement('strong');title.textContent=task.title;details.append(title);
       if(task.body?.content){const body=doc.createElement('p');body.textContent=task.body.content;details.append(body);}
       if(due){const dueLine=doc.createElement('p');dueLine.textContent='Due '+dayS(due);details.append(dueLine);}
-      const grow=card.querySelector('.grow')||card;grow.append(actions,details);
+      const grow=card.querySelector('.grow')||card;
+      grow.querySelectorAll(':scope>.s,:scope>.p').forEach(n=>n.remove());
+      actions.insertAdjacentHTML('afterbegin',CCUI.bubbles([CCUI.dueFact(due),{text:task.importance==='high'?'High priority':'',tone:'amber'}],true));
+      date.after(details);grow.append(actions);
     });
     doc.querySelectorAll('.kpis').forEach(n=>n.remove());
     if(!controls)doc.querySelectorAll('.addrow').forEach(n=>n.remove());return doc.body.innerHTML;

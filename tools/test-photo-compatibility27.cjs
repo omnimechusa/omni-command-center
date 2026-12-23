@@ -10,7 +10,7 @@ async function read(photos,report=target,mode='service'){
 async function propagated(report,kind='service'){
   const app=fs.readFileSync('app17.js','utf8'),from=app.indexOf('async function visitReports17('),to=app.indexOf('V.service_reports=',from);
   const job={jobId:'job',jobNumber:'9260395',jobType:kind};
-  const ctx={L:{serviceIndex17:async()=>({reports:[report]})},reportJob17:()=>job,X:{},window:{},dayS:v=>v,
+  const ctx={reportForms:async()=>new Map(),boardRead18:async()=>({}),CCUI:{bubbles:()=>'',shortDate:v=>v},L:{serviceIndex17:async()=>({reports:[report]})},reportJob17:()=>job,X:{},window:{},dayS:v=>v,
     esc:v=>String(v??'').replaceAll('&','&amp;').replaceAll('"','&quot;'),source1204:()=>''};
   vm.createContext(ctx);vm.runInContext(app.slice(from,to),ctx);
   const html=await ctx.visitReports17(kind),match=html.match(/data-visit-photos27="([^"]*)"/);

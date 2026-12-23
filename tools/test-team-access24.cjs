@@ -6,12 +6,13 @@ const main=['command','construction','service','permits','finance','tools','hr',
 const all=['command','ideas','wrap','construction','service','permits','sales','finance','marketing','tools','hr','bonus','admin'];
 let checks=0;
 for(const person of ['lucas','josh','jack','tim']){
- const p=teams.profile(person),expected=[...main,...(person==='lucas'?['marketing']:[])].sort();
+ const restricted=['lucas','josh'].includes(person);
+ const p=teams.profile(person),expected=[...main.filter(k=>!restricted||k!=='finance'),...(person==='lucas'?['marketing']:[])].sort();
  // A stale/malicious old profile cannot grant another person's identity or owner access.
  guard.set({...p,role:'owner',finance:true,dataRoot:'cc',tabs:{bonus:['construction'],finance:['pl']}},p.email);
  assert.deepEqual(all.filter(tab=>guard.allowedTab(tab)).sort(),expected);checks++;
  assert.deepEqual(Object.keys(guard.profile.tabs).sort(),expected);checks++;
- assert.deepEqual(Array.from(guard.profile.tabs.finance),['score','paymix']);checks++;
+ if(restricted)assert.equal(guard.profile.tabs.finance,undefined);else assert.deepEqual(Array.from(guard.profile.tabs.finance),['score','paymix']);checks++;
  assert.deepEqual(Array.from(guard.profile.tabs.hr),['uniforms']);checks++;assert.equal(guard.allowedTab('tools','dash'),true);checks++;
  for(const area of ['construction','service']){assert.equal(guard.allowedTab(area,'review'),true);checks++;}
  for(const tool of ['hpwh','pipe','plumb','duct','elec','credits','heatwise','codes','rebates','catalog','quotes','qr','proposal','loadcalc']){assert.equal(guard.allowedTab('tools',tool),true);checks++;}
@@ -21,7 +22,7 @@ for(const person of ['lucas','josh','jack','tim']){
   b+'cc/tools/pipe/view.js',b+'cc/code/addons/tools.txt',base+'shared21/rules.js','shared21/rules.js',
   'Marketing/Social Media/BuildOps Photos/123/photo.jpg',b+'finance/scorecard/summary.csv',b+'finance/paymix.json',b+'finance/paymix-pc.json',
   b+person+'/settings.json',b+'operations/wrapup-team.html'];
- for(const path of allow){assert.doesNotThrow(()=>guard.assertRead(path),person+': '+path);checks++;}
+ for(const path of allow){if(restricted&&path.includes('/finance/'))assert.throws(()=>guard.assertRead(path),/permit/);else assert.doesNotThrow(()=>guard.assertRead(path),person+': '+path);checks++;}
  for(const path of [b+'bonus/items.json',b+'jobboard/exception-requests.json',b+'jobboard/exclusions.json',b+'jobboard/scores.json',b+'jobboard/team-score.json',b+person+'/bonus/private.json',
   'Accounting/Tom/JobBoard/publish/current/file-copy.pdf','/users/tcm@omnimechusa.com/messages',
   "https://graph.microsoft.com/v1.0/users/tcm@omnimechusa.com/mailFolders('inbox')/messages?$skip=100",b+'cc/inbox.json',b+'cc/replyq.json',b+'cc/chats.json',base+'assistant/todo-snapshot.json',
