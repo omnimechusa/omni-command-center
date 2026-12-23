@@ -4,6 +4,11 @@ Run on Tom's PC. Never prints HTTP bodies, cookies or credential values.
 """
 from datetime import datetime, timezone
 from pathlib import Path
+from contextlib import ExitStack
+try:
+    from pc27.full_history27 import History, archive_log
+except ModuleNotFoundError:
+    from full_history27 import History, archive_log
 import argparse
 import json
 import os
@@ -93,7 +98,7 @@ def archived(chat):
     return chat.get('is_archived') or chat.get('archived_at')
 
 
-def inventory(get):
+def inventory(get, catalog=None):
     opened, closed = {}, set()
     offset = 0
     while True:
@@ -106,6 +111,8 @@ def inventory(get):
             return opened, closed
         for chat in page:
             key = chat.get('uuid') or chat['id']
+            if catalog is not None:
+                catalog[key] = chat
             if archived(chat):
                 closed.add(key)
                 opened.pop(key, None)
@@ -128,14 +135,20 @@ def load_exchange(detail):
     return last
 
 
-def collect(seat, get, previous, stats, seeds, removed):
+def collect(seat, get, previous, stats, seeds, removed, history=None):
     email = SEATS[seat]
     saved = {r[0]: r for r in previous if r[4] == email}
-    opened, closed = inventory(get)
+    catalog = {}
+    opened, closed = inventory(get, catalog)
     projects = get('/projects')
     if isinstance(projects, dict):
         projects = projects.get('data', projects.get('projects', []))
     names = {p['uuid']: p['name'] for p in projects if p.get('uuid') and p.get('name')}
+    if history:
+        history.register(email, catalog, get)
+        for key, chat in catalog.items():
+            if key in history.catalog:
+                history.catalog[key]['project'] = history.catalog[key]['project'] or names.get(chat.get('project_uuid'), '')
     stats.update(serverOpen=len(opened), detailReads=0, detailFailures=0, missingChecks=0)
     result = []
     for key, chat in opened.items():
@@ -154,6 +167,8 @@ def collect(seat, get, previous, stats, seeds, removed):
                     stats['serverOpen'] -= 1
                     continue
                 last = load_exchange(detail)
+                if history:
+                    history.details[key] = detail
             except Exception:
                 detail = {}
                 last['detailFailed'] = True
@@ -187,6 +202,9 @@ def collect(seat, get, previous, stats, seeds, removed):
     # a task deletion from its absence on the conversation endpoint.
     tasks = {key: row[1] for key, row in saved.items() if key.startswith('cse_')}
     tasks.update(seeds)
+    aliases = {r.get('workspace_session_id') for r in opened.values()}
+    for key in aliases:
+        tasks.pop(key, None)
     for key, title in tasks.items():
         if key.startswith('cse_') and key not in opened and key not in closed:
             row = saved.get(key, [key, title, '', '', email, '', [email], {}])
@@ -194,29 +212,29 @@ def collect(seat, get, previous, stats, seeds, removed):
     return result, [{'name': name, 'id': key, 'seat': email} for key, name in names.items()]
 
 
-def fetch_seat(seat, previous, stats, removed):
+def fetch_seat(seat, previous, stats, removed, history, stack):
     import requests
     credential = secret(seat)
     org = credential['organization']
-    with requests.Session() as session:
-        session.cookies.set('sessionKey', credential['sessionKey'], domain='claude.ai')
-        def get(suffix):
-            response = session.get('https://claude.ai/api/organizations/' + org + suffix,
-                                   timeout=45, allow_redirects=False)
-            if response.status_code in (301, 302, 303, 307, 308, 401):
-                raise RuntimeError('session_expired_http_' + str(response.status_code))
-            if response.status_code == 403:
-                raise RuntimeError('claude_access_denied_403')
-            if response.status_code == 404:
-                raise FileNotFoundError('claude_http_404')
-            if response.status_code != 200:
-                raise RuntimeError('claude_http_' + str(response.status_code))
-            try:
-                return response.json()
-            except ValueError:
-                raise RuntimeError('relogin_required') from None
-        seeds = saved_json(Path(__file__).with_name('chat-tasks47.json'), {}).get(seat, {})
-        return collect(seat, get, previous, stats, seeds, removed)
+    session = stack.enter_context(requests.Session())
+    session.cookies.set('sessionKey', credential['sessionKey'], domain='claude.ai')
+    def get(suffix):
+        response = session.get('https://claude.ai/api/organizations/' + org + suffix,
+                               timeout=45, allow_redirects=False)
+        if response.status_code in (301, 302, 303, 307, 308, 401):
+            raise RuntimeError('session_expired_http_' + str(response.status_code))
+        if response.status_code == 403:
+            raise RuntimeError('claude_access_denied_403')
+        if response.status_code == 404:
+            raise FileNotFoundError('claude_http_404')
+        if response.status_code != 200:
+            raise RuntimeError('claude_http_' + str(response.status_code))
+        try:
+            return response.json()
+        except ValueError:
+            raise RuntimeError('relogin_required') from None
+    seeds = saved_json(Path(__file__).with_name('chat-tasks47.json'), {}).get(seat, {})
+    return collect(seat, get, previous, stats, seeds, removed, history)
 
 
 def reconcile(previous, previous_projects, previous_meta, current, projects, states):
@@ -247,19 +265,28 @@ def saved_json(path, default):
 
 
 def run():
+    with ExitStack() as stack:
+        return export(stack)
+
+
+def export(stack):
+    history = History(Path.home()/'OneDrive - Omni Mechanical Inc/Omni Board Private/chat-history', atomic, branch)
+    local = Path('C:/OmniAgent/local/proof')
+    log = local/'48/removed.jsonl'
+    left = saved_json(CO/'boards/cc/chat-left.json', {}).get('items', {})
     path = CO / 'boards/cc/chats.json'
     previous = json.loads(path.read_text('utf-8-sig')) if path.exists() else []
     results, projects, states = [], [], {}
     for seat, email in SEATS.items():
         try:
             stats, removed = {}, []
-            chats, ps = fetch_seat(seat, previous, stats, removed)
+            chats, ps = fetch_seat(seat, previous, stats, removed, history, stack)
             if removed:
-                log = Path('C:/OmniAgent/local/proof/47/removed.jsonl')
                 log.parent.mkdir(parents=True, exist_ok=True)
                 with log.open('a', encoding='utf8') as out:
                     for row, reason in removed:
-                        print(json.dumps(dict(at=now(), seat=seat, id=row[0], title=row[1], reason=reason)), file=out)
+                        print(json.dumps(dict(at=now(), seat=seat, id=row[0], title=row[1], reason=reason, project=row[2], account=row[4],
+                                              activity=row[3], left=left.get(row[0], {}).get('left', ''))), file=out)
             results.extend(chats)
             projects.extend(ps)
             states[email] = {'ok': True, 'at': now(), **stats}
@@ -280,6 +307,14 @@ def run():
         backup = HOME / (name + '.bak-r24')
         if p.exists() and not backup.exists():
             backup.write_bytes(p.read_bytes())
+    try:
+        archive_log(CO/'boards/cc', [local/'47/removed.jsonl', log], history, rows, atomic)
+    except (OSError, ValueError):
+        print('Archive write pending. The next pull will replay the journal.')
+    try:
+        print('Private history counts:', history.fill(rows))
+    except (OSError, ValueError):
+        print('Private history unavailable. Existing copies retained.')
     atomic(CO / 'boards/cc/chats.json', rows)
     atomic(CO / 'boards/cc/projects.json', {'updatedAt': now(), 'projects': projects})
     atomic(CO / 'boards/cc/chats-meta.json', {**meta, 'chats': len(rows)})

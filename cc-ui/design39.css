@@ -132,6 +132,12 @@ body.cc-design[data-frame39]{
  & #view .drawer-open18>.drawer-edge18{right:var(--panel-right)!important}
  & #view .chat-layout26{display:block!important}
  & #view .chat-bubbles24 .bubble24{white-space:normal!important;font-size:14px!important;line-height:1.5}
+ & #view .chat-card24 [data-history48]{display:block!important;height:360px!important;min-height:0!important;box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;overflow-anchor:none;overflow-wrap:anywhere;touch-action:pan-y}
+ & #view [data-history48] .conversation48{display:flex;flex-direction:column;gap:12px;min-width:0}
+ & #view [data-history48] .text48{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word}
+ & #view [data-history48] h4{border-top:1px solid var(--info39);padding-top:10px}
+ & #view [data-archive48] [data-entry48]{padding-block:10px;overflow-wrap:anywhere}
+ @media(max-width:760px){& #view .chat-card24 [data-history48]{height:300px!important}}
  & #view .chat-bubbles24 .human24{border-color:var(--info39)!important}
  & #view .cc-email-card{display:block!important;margin-bottom:16px!important}
  & #view .cc-email-card input{color:var(--ink39)!important;background:var(--page39)!important;border:1px solid var(--outline39)!important}
