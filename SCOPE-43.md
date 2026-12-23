@@ -83,3 +83,10 @@ C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh
 - D,E and add-on 6 > tools/locked/round47.cjs and tools/locked/test_chat47.py, tools/test-round26.cjs duplicate expectation, package.json locked script, tools/locked/baseline.json, RULES.md > regression coverage only.
 - Release > version stamps via tools/round31/build_piece31.py in index.html, sw.js, manifest.webmanifest, cc/lib/ccv.js, app17.js, lib/update25.js, tools/test-round25.cjs, package.json and version.json. No other visual changes.
 - C4 and add-on 3 > lib/storage23.js preference > keep the two chat sort settings across board reloads. Startup otherwise clears those settings.
+
+## Round 48 v2 | 2026-12-22
+- A and B > app24.js chatCard and Work/Personal view, lib/chat-jobs47.js display title, lib/chat-history.js conversation reader and state, cc-ui/design39.js chat presentation, cc-ui/design39.css chat box, index.html and sw.js module loading > numbered full open cards and lazy scrollable history, keep current actions and controls.
+- B through E > tools/chat_export24.py inventory, collect and run, tools/pc27/full_history27.py private history and archive journal, deployed counterparts > read-only bounded history and earlier links, archive metadata and verified task aliases. No cadence change.
+- D > app24.js Work/Personal bottom and lib/chat-history.js > closed searchable archive section and status.
+- F and G > tools/locked/round48.cjs and tools/locked/test_chat48.py, tools/locked/baseline.json, RULES.md, package.json > regression checks only.
+- Release > version references via tools/round31/build_piece31.py in index.html, sw.js, manifest.webmanifest, cc/lib/ccv.js, app17.js, lib/update25.js, tools/test-round25.cjs, package.json and version.json. No other surface changes.

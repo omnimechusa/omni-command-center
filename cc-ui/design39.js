@@ -139,7 +139,8 @@
    for(const row of all(view,'.dashboard-row24[data-s="email"]'))if(!ui.actionable({subject:row.querySelector('b')?.textContent||row.textContent}))row.remove();
    for(const img of all(view,'.dashboard24 img'))img.hidden=true;
   }
-  for(const n of all(view,'.bubble24:not(:has(input,textarea,button,a))'))chatText(n);
+  if(['work','personal'].includes(sub()))CCChatHistory.mount(view);
+  for(const n of all(view,'.bubble24:not(:has(input,textarea,button,a))'))if(!n.closest('[data-history48]'))chatText(n);
   if(sub()==='admin')view.querySelector('.management-people35')?.setAttribute('hidden','');
   if(sub()==='todo'&&!CCProfiles.owner()){
    for(const section of all(view,'details'))if(/^(?:completed|done)\b/i.test(section.querySelector('summary')?.textContent.trim()||'')){
