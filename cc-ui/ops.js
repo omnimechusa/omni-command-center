@@ -422,7 +422,10 @@
         const numbered = data.title.match(/^(#\S+)\s+·\s+(.+)$/);
         if (numbered) [, data.job, data.title] = numbered;
         data.status = text(status);
-        cards.push(ui.ItemCard(data));
+        const over=['hours','cost'].filter(k=>card.dataset[k+'Over']==='true');
+        const facts=over.map(k=>({text:(k==='hours'?'Hours':'Cost')+' over budget',tone:'bad'}));
+        data.body=ui.bubbles(facts)+(data.body||'');
+        cards.push(ui.ItemCard(data).replace('<article ','<article data-job-status="'+esc(card.dataset.jobStatus)+'" '+(over.length?'data-over-budget="true" ':' ')));
       }
       if (cards.length) {
         grid.insertAdjacentHTML('beforebegin', ui.Grid(cards.join('')));

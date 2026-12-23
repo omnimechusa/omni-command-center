@@ -7,9 +7,17 @@
   const days=(at-Date.parse(today+'T12:00Z'))/86400000;
   return {text:'Due '+shortDate(day),tone:days<0?'bad':days===0?'amber':days<=7?'soon':'good'};
  }
- function shortDate(day){
+ const dates=new Map();
+ function shortDate(day,year=false){
   const at=new Date(String(day).slice(0,10)+'T12:00Z');
-  return Number.isFinite(+at)?at.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'numeric',day:'numeric'}).replace(',',''):'';
+  if(!Number.isFinite(+at))return '';
+  const includeYear=year||at.getUTCFullYear()!==Number(todayYMD().slice(0,4));
+  const key=String(day).slice(0,10)+includeYear;
+  if(!dates.has(key))dates.set(key,at.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'numeric',day:'numeric',...(includeYear?{year:'2-digit'}:{})}).replace(',',''));
+  return dates.get(key);
+ }
+ function displayDates(text){
+  return String(text).replace(/(?:\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+)?\b(20\d\d-\d\d-\d\d)(?=T|\b)/g,(full,date)=>shortDate(date)||full);
  }
  function bubbles(facts,ordered=false){
   const visible=facts.filter(f=>f?.text);
@@ -57,5 +65,5 @@
  const FixIt=(reason,actions)=>wrap('fix38',e(reason)+join(actions));
  const fyi=/\b(?:pto (?:notice|approved|notification)|(?:vacation|time off) (?:approved|notice)|proposal (?:was |has been )?sent|password (?:was |has been )?(?:changed|updated)|newsletter|weekly digest|out of office)\b/i;
  function actionable(m){return !fyi.test(m.subject||m.t||'')&&!/\bunsubscribe\b/i.test(m.bodyPreview||'')}
- window.CCUI={bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
+ window.CCUI={displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
 })();

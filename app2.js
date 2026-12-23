@@ -272,7 +272,8 @@ async function mailDayCount(ds) {
 L.mailStats = () => data('mailStats', async () => {
   let days = {};
   try { const j = await dbLoad('cc', 'mailstats', 60); days = Object.assign({}, (((j.docs || {}).days || {}).days) || {}); } catch (_) {}
-  let today = null; try { today = await mailDayCount(pacDayS(new Date())); } catch (_) {}
+  let today = null;
+  try { today = CCProfiles.owner()?(await data('mailMeta34',()=>boardRead18('cc/replymeta.json'),5))?.docs?.pc26?.received:await mailDayCount(pacDayS(new Date())); } catch (_) {}
   const want = pacBack(30);
   let fills = 10; /* cap the per-load fill so a first open isn't 30 calls deep */
   for (const ds of want) { if (typeof days[ds] === 'number') continue; if (fills-- <= 0) break;
@@ -280,7 +281,7 @@ L.mailStats = () => data('mailStats', async () => {
   const avg = n => { const w = pacBack(n).filter(mailWkday); if (!w.length || !w.every(k => typeof days[k] === 'number')) return null;
     const tot = w.reduce((s, k) => s + days[k], 0); return {v: Math.round(tot / w.length * 10) / 10, tot, n: w.length}; };
   return {today, yest: days[want[0]], a7: avg(7), a30: avg(30)};
-}, 30);
+}, 5);
 const mailAvgKpis = ms => {
   if (!ms) return '';
   const n = v => v == null ? '–' : v, a = x => x ? x.v : '–', sub = x => x ? x.tot.toLocaleString() + ' \u00f7 ' + x.n + ' weekdays' : 'still counting';

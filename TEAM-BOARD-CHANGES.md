@@ -63,3 +63,4 @@ No individual board receives a tool-only patch. The release payload targets the 
 - 2026-12-18 R35 resume2: Stop Instagram publishing pending API schedule support; keep verified Facebook schedule receipts in shared Marketing.
 
 - 2026-12-22 R50 shares compact operational cards, holiday rows and Forms with Lucas and Josh. Both profiles exclude Finance, Bonuses and private pay data.
+2026-12-23 R51 · Shared date, card and report updates. Lucas and Josh retain restricted routes without Finance or payroll.

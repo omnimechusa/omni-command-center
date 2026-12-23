@@ -10,10 +10,20 @@ async function mountNative17(id){
     const styles=(await Promise.all(sheets.map(async n=>{try{return await (await fetch(n.href)).text();}catch{return '';}}))).join('\n');
     if(!host.isConnected)return;
     await CCNativeTool.mount(id==='codes'?'hpwh':id,host,{
-      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=166');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
+      read:async p=>{try{return await spText(ROOT+'/'+p,'no-store');}catch(error){if(!/^boards\/cc\/tools\/(?:rebates|loadcalc)\//.test(p)||!/404|itemNotFound/.test(error.message||''))throw error;const response=await fetch('shared21/'+p+'?v=167');if(!response.ok)throw error;return response.text();}},write:(path,content)=>rpcOp('write',{path,content}),
       user:account?.username||account?.name||'Unknown',userRoot:CCProfiles.owner()?null:(CCProfiles.profile?.dataRoot||'people/'+CCProfiles.email),styles,drive:C.driveId,openTool:key=>go('tools',key==='electrical'?'elec':key),
       tabs:(items,select)=>{const tabs=document.getElementById('tooltabs');if(!tabs||!host.isConnected)return;tabs.innerHTML=items.map(t=>`<button class="btn" data-native-tab="${esc(t.key||t.id)}">${esc(t.label||t.name)}</button>`).join('');tabs.querySelectorAll('[data-native-tab]').forEach(b=>b.onclick=()=>select(b.dataset.nativeTab));},error:e=>toast(e.message)
-    });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();host.dataset.nativeReady27='1';if(status)status.textContent='';
+    });if(!host.isConnected)return;if(id==='codes')document.querySelector('#tooltabs [data-native-tab="codes"]')?.click();if(originalLayout){
+      const root=host.shadowRoot||host;
+      const light=color=>{const channels=color.match(/^rgb\((.+)\)$/)?.[1].split(',').map(Number);return channels&&Math.min(...channels)>150};
+      for(const box of root.querySelectorAll('*')){
+        if(!light(getComputedStyle(box).backgroundColor))continue;
+        for(const line of [box,...box.querySelectorAll('*')]){
+          if(light(getComputedStyle(line).color)&&!line.closest('button'))line.style.setProperty('color','black','important');
+        }
+      }
+    }
+    host.dataset.nativeReady27='1';if(status)status.textContent='';
   }catch(e){if(status)status.textContent=e.message;}
 }
 toolInline=async key=>mountNative17(key);
@@ -39,14 +49,15 @@ function reportJob17(report,index){
 }
 async function visitReports17(kind){
   const [index,forms,media]=await Promise.all([L.serviceIndex17(),reportForms(kind==='construction'?'field':'service').catch(()=>null),boardRead18('service/report-photos.json').catch(()=>null)]);
-  function strip(paths,checked=false,job=false){
+  function strip(paths,checked=false,job=false,day=""){
     const files=(paths||[]).filter(path=>/^(?:Archive\/20\d\d-\d\d|20\d\d-\d\d-\d\d)\/[^/\\:]+\.(?:jpe?g|webp|png)$/i.test(path));
-    if(!files.length)return job?'':CCUI.bubbles([{text:checked?'No photos in BuildOps':'Not pulled yet',tone:'plain'}]);
+    if(!files.length)return job?'':CCUI.bubbles([{text:checked?'No photos in BuildOps':Date.parse(todayYMD())-Date.parse(String(day).slice(0,10))>172800000?'No visit coverage in the photo archive':'Not pulled yet',tone:'plain'}]);
     return '<div data-report-key27>'+CCUI.bubbles([{text:(job?'Job photos':'Photos')+' ('+files.length+')'}])+files.map((file,i)=>{
       const path=esc('Marketing/Social Media/BuildOps Photos/'+file);
       return '<button class="btn" data-x="fieldPhoto1204" data-path="'+path+'" '+(i>=4?'hidden':'')+' aria-label="Enlarge photo '+(i+1)+'">'+(i<4?'<img width="72" height="72" loading="lazy" data-field-thumb="'+path+'" alt="Photo '+(i+1)+'">':'')+'</button>';
-    }).join('')+'</div>';
+    }).join('')+(files.length>4?'<button class="btn" data-x="morePhotos">'+CCUI.bubbles([{text:'+'+(files.length-4)+' more'}])+'</button>':'')+'</div>';
   }
+  X.morePhotos=(d,b)=>b.parentElement.querySelector('[data-x="fieldPhoto1204"][hidden]')?.click();
   const groups=new Map();let unmatched=0;
   const noIssues=r=>/^no issues[.!]?$/i.test(String(r.text||'').trim());
   const reports=(index.reports||[]).slice().sort((a,b)=>String(b.date||'').slice(0,10).localeCompare(String(a.date||'').slice(0,10))||
@@ -66,18 +77,35 @@ async function visitReports17(kind){
   const cards=new Map();
   for(const report of reports){const job=reportJob17(report,index);if(!job){unmatched++;continue;}if(job.jobType!==kind)continue;
     const visit=report.visitId||report.visit_id||report.id;
-    const photos='<div data-visit-photos27="'+esc(JSON.stringify({id:report.id,visit_id:report.visit_id,visitId:report.visitId,date:report.date,job_no:job.jobNumber}))+'">'+strip(media?.visits?.[visit],media?.checked?.includes(visit))+'</div>';
+    const photos='<div data-visit-photos27="'+esc(JSON.stringify({id:report.id,visit_id:report.visit_id,visitId:report.visitId,date:report.date,job_no:job.jobNumber}))+'">'+strip(media?.visits?.[visit],media?.checked?.includes(visit),false,report.date)+'</div>';
     const content=`${CCUI.bubbles([{text:CCUI.shortDate(report.date)},{text:report.author||'Technician unavailable',tone:'plain'}])}${(kind==='service'||kind==='maintenance'||kind==='construction')?visitFacts(report):noIssues(report)?'<strong class="no-issues34">No issues</strong>':report.text?`<div class="p">${esc(report.text)}</div>`:''}${(report.url?source1204(report.url,'Open visit report'):'')+(globalThis.CCUI?.forms39?.(report,job.jobNumber)||'')+(job.jobId?source1204('https://live.buildops.com/job/view/'+encodeURIComponent(job.jobId),'Open job in BuildOps'):'')}${photos}`;
     cards.set(report,content);if(!groups.has(job.jobId))groups.set(job.jobId,{job,reports:[]});groups.get(job.jobId).reports.push(report);
   }
   window.CC_REPORT_AUDIT17=window.CC_REPORT_AUDIT17||{};window.CC_REPORT_AUDIT17[kind]={unmatched,total:[...groups.values()].reduce((n,g)=>n+g.reports.length,0)};
   const olderBatches=new Map();X.moreVisits17=async(d,b)=>{const remaining=olderBatches.get(d.key)||[],batch=remaining.splice(0,30);b.closest('details').querySelector('[data-previous-list]').insertAdjacentHTML('beforeend',batch.map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join(''));if(!remaining.length)b.remove();else b.textContent='+30 more ('+remaining.length+' remaining)';view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));};
-  const html=[...groups.values()].map(({job,reports})=>{const [current,...older]=reports;const formGroup=forms?.get(job.jobNumber);forms?.delete(job.jobNumber);olderBatches.set(job.jobId,older.slice(7));return `<article class="card visit-report35" data-report-jump35="${esc(job.property||job.jobNumber)}" data-report-day35="${esc(String(current.date).slice(0,10))}"><div class="row"><b>#${esc(job.jobNumber)} ${esc(job.property||job.customer||'')}</b><span class="pill">${esc(job.department)}</span></div><div class="s">${esc(job.customer||'')}</div>${strip(media?.jobs?.[job.jobNumber],false,true)}${cards.get(current)}${formGroup?formsButton(formGroup,kind==='construction'):''}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${older.slice(0,7).map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join('')}</div>${older.length>7?`<button class="btn" data-x="moreVisits17" data-key="${esc(job.jobId)}">+30 more (${older.length-7} remaining)</button>`:''}</details>`:''}</article>`;}).join('');
+  const html=[...groups.values()].map(({job,reports},position)=>{const [current,...older]=reports;const formGroup=forms?.get(job.jobNumber);forms?.delete(job.jobNumber);olderBatches.set(job.jobId,older.slice(7));const body= `<article class="card visit-report35" data-report-jump35="${esc(job.property||job.jobNumber)}" data-report-day35="${esc(String(current.date).slice(0,10))}"><div class="row"><b>#${esc(job.jobNumber)} ${esc(job.property||job.customer||'')}</b><span class="pill">${esc(job.department)}</span></div><div class="s">${esc(job.customer||'')}</div>${strip(media?.jobs?.[job.jobNumber],false,true)}${cards.get(current)}${formGroup?formsButton(formGroup,kind==='construction'):''}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${older.slice(0,7).map(r=>`<article class="previous-report" data-report-jump35="${esc(jobKey(r))}" data-report-day35="${esc(String(r.date).slice(0,10))}">${cards.get(r)}</article>`).join('')}</div>${older.length>7?`<button class="btn" data-x="moreVisits17" data-key="${esc(job.jobId)}">+30 more (${older.length-7} remaining)</button>`:''}</details>`:''}</article>`;
+    if(position<16||kind==='construction')return body;
+    const split=body.indexOf('>')+1;
+    return body.slice(0,split)+'<template data-visit-body>'+body.slice(split,-10)+'</template></article>';
+  }).join('');
   return `<h2>${kind==='maintenance'?'Maintenance Reports':kind==='service'?'Visit Reports':'Job/Visit Reports'}</h2>`+
     (html?'<div class="visit-grid37">'+html+'</div>':'<div class="empty">No visit reports available.</div>');
 }
 V.service_reports=()=>visitReports17('service');V.service_maintenance=()=>visitReports17('maintenance');V.construction_visits=()=>visitReports17('construction');
-for(const route of ['service_reports','service_maintenance','construction_visits'])W[route]=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
+function showReportBody(card){
+ const template=card.querySelector(':scope>template[data-visit-body]');
+ if(!template)return;
+ template.replaceWith(template.content);
+ card.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
+ card.classList.add('item38','frame39');
+}
+const reportViewport=typeof IntersectionObserver==='undefined'?{observe:showReportBody}:new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){reportViewport.unobserve(entry.target);showReportBody(entry.target)}
+},{rootMargin:'800px'});
+for(const route of ['service_reports','service_maintenance','construction_visits'])W[route]=()=>{
+ view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
+ view.querySelectorAll('template[data-visit-body]').forEach(t=>reportViewport.observe(t.parentElement));
+};
 V.construction_checkins=async()=>{
   const messages=await L.checkins(),seen=new Set(),groups=new Map();
   for(const message of messages.slice().sort((a,b)=>String(b.receivedDateTime||'').localeCompare(String(a.receivedDateTime||'')))){

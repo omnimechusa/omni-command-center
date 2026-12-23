@@ -31,7 +31,10 @@
  const fuOld=fuCard;fuCard=function(row,est){
   const doc=new DOMParser().parseFromString(fuOld(row,est),'text/html'),card=doc.body.firstElementChild;if(!card)return doc.body.innerHTML;
   card.dataset.followup31=row.id;card.querySelector('.p.quote')?.remove();
-  const contact=row.contact?.email||row.draft?.to||'',subject=P.body(row)&&![row.folderName,row.job].some(n=>n&&row.draft?.subject?.includes(n))?row.draft?.subject||'':'';
+  const evidence=[['Bid contact',row.contact?.email],['Bid thread',row.thread?.contact?.email],['BuildOps',row.buildOpsContact?.email],['Job folder',row.folderContact?.email],['Saved draft',row.draft?.to]].find(([,v])=>typeof v==='string'&&/^[^@\s]+@[^@\s]+$/.test(v));
+  const contact=evidence?.[1]||'';
+  if(contact)card.dataset.contactSource=evidence[0];
+  const subject=P.body(row)&&![row.folderName,row.job].some(n=>n&&row.draft?.subject?.includes(n))?row.draft?.subject||'':'';
   card.insertAdjacentHTML('beforeend','<section class="followup-compose31"><label>To<input id="followup-to31-'+esc(row.id)+'" data-followup-to31="'+esc(row.id)+'" value="'+esc(typeof contact==='string'?contact:'')+'" type="email"></label><label>Subject<input id="followup-subject31-'+esc(row.id)+'" data-followup-subject31="'+esc(row.id)+'" value="'+esc(subject)+'"></label><label>Follow-up email<textarea id="followup-body31-'+esc(row.id)+'" class="followup-edit31" data-followup-body31="'+esc(row.id)+'">'+esc(P.body(row))+'</textarea></label><div class="followup-signature31" data-followup-signature31>Signature loads from your own mailbox.</div><div class="acts"><button class="btn pri" data-x="salesSend31" data-id="'+esc(row.id)+'">Send follow-up</button><button class="btn" data-x="salesDraft31" data-id="'+esc(row.id)+'">Save draft</button></div><p class="followup-result31" role="status">'+(pending.has(row.id)?'Request saved; waiting for the shared writer.':'')+'</p></section>');
   if(!P.body(row)&&canEdit())card.querySelector('.followup-compose31 .acts')?.insertAdjacentHTML('afterbegin','<button class="btn" data-x="threadDraft44" data-id="'+esc(row.id)+'">Have Claude draft it</button>');
   return doc.body.innerHTML;
@@ -74,7 +77,7 @@
   active.sort((a,b)=>String(b.sent_date||b._at||'').localeCompare(String(a.sent_date||a._at||''))||
     String(b.next_date||'').localeCompare(String(a.next_date||'')));
   const months=new Map();for(const row of active){const month=String(row.sent_date||row._at||'').slice(0,7)||'No sent date';if(!months.has(month))months.set(month,[]);months.get(month).push(row);}
-  const list=[...months].map(([month,rows])=>'<div class="sales-month37"><h3>'+esc(month)+'</h3>'+rows.map(row=>fuCard(row,selected)).join('')+'</div>').join('');
+  const list=[...months].map(([month,rows])=>'<div class="sales-month37"><h3>'+esc(/^\d{4}-\d{2}$/.test(month)?new Date(month+'-01T12:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}):month)+'</h3>'+rows.map(row=>fuCard(row,selected)).join('')+'</div>').join('');
   return '<div class="kpis">'+kpi(active.length,'Open follow-ups')+kpi(groups.due.length,'Due now')+
     kpi(groups.up.length,'Waiting on the customer')+'</div><div class="seg">'+
     ['Tom','Lucas','Jack','All'].map(name=>'<button class="btn '+(name===selected?'on':'')+'" data-x="salesWho31" data-person="'+name+'">'+name+'</button>').join('')+

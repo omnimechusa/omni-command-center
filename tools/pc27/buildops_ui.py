@@ -138,6 +138,18 @@ def normalize_dispatch(payload,employees,departments,projects,jobs):
    result.append({'id':row['id'],'event_type':'ProjectVisit' if kind=='manDays' else 'JobVisit','job_id':job.get('id'),'project_id':row.get('projectId'),'job_number':number,'job_name':title,'department':dept(dep),'scheduled_local':iso(start),'scheduled_end_local':iso(end),'scheduled_hours':(epoch(end)-epoch(start))/3600 if end is not None else None,'people':[{'id':i,'name':names.get(i,i)} for i in sorted(ids)],'description':'\n\n'.join(dict.fromkeys(x for x in [row.get('description'),job.get('issueDescription')] if x)),'status':row.get('status'),'visit_number':row.get('visitNumber'),'customer':job.get('customerName'),'property':(job.get('property') or {}).get('companyName'),'on_route':row.get('onRoute'),'delayed':row.get('delayed'),'delay_reason':row.get('delayedReason'),'on_hold':row.get('onHold'),'hold_reason':row.get('onHoldReason'),'start':row.get('startTime'),'end':row.get('endTime'),'tech_report':row.get('techReport'),'minimum_duration_raw':row.get('minimumDuration'),'actual_duration_raw':row.get('actualDuration'),'report_links':[]})
  return result
 
+def event_types(people,dispatch):
+ labels={}
+ for event in dispatch.get('nonVisitEvents',[]):
+  name=str(event.get('name') or '').strip().lower()
+  kind=next((v for token,v in [('upto','UPTO'),('unpaid','UPTO'),('pto','PTO'),('holiday','Holiday'),('parts','Parts run'),('supply pickup','Parts run'),('time off','Time off'),('vacation','Vacation'),('sick','Sick time'),('orientation','Orientation'),('training','Training'),('meeting','Meeting')] if token in name),'Non-job time')
+  if event.get('id'):labels[event['id']]=kind
+ for person in people:
+  for card in person.get('cards',[]):
+   for row in card.get('rows',[]):
+    if row.get('action')=='NonBillableEvent':row['event_type']=labels.get(row.get('event_id'),'Non-job time')
+ return people
+
 def timecards(entries,payroll,events,employees,index):
  names={r['id']:name(r) for r in employees};by_event={v['id']:v for v in events};allocated={};people={}
  for row in payroll:allocated.setdefault(row['timeEntryId'],[]).append(row)
@@ -190,7 +202,7 @@ def collect(bo,now=None,requester=None,days=77,raw_target=None):
    cursor=stop
  if raw_target:atomic(raw_target,{'entries':entries,'payroll':payroll,'events':events,'employees':employees,'source_updated_at':now.isoformat()})
  index=read(OUTPUT/'boards/service/jobs-index.json')
- return {'version':1,'source_updated_at':now.isoformat(),'events':events,'calendar':calendar_extras(bo,dispatch,employees,departments,events,end-timedelta(days=7)),'markouts':holiday_marks39(dispatch),'people':timecards(entries,payroll,events,employees,index),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
+ return {'version':1,'source_updated_at':now.isoformat(),'events':events,'calendar':calendar_extras(bo,dispatch,employees,departments,events,end-timedelta(days=7)),'markouts':holiday_marks39(dispatch),'people':event_types(timecards(entries,payroll,events,employees,index),dispatch),'source':'BuildOps Dispatch search and Labor time-entry/payroll records; existing hourly PC pull; no rates or GPS exported'}
 
 def run(dry=False,target=None):
  if dry:
