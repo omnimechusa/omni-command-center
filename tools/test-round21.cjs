@@ -4,7 +4,7 @@ for(const file of ['lib/layout21.js','lib/profiles18.js','lib/teams21.js'])vm.ru
 const b='Open Construction Projects/Claude outputs/boards/';
 for(const name of ['lucas','josh','jack','tim']){
  const profile=ctx.CCTeams21.profile(name);ctx.CCProfiles.set(profile,profile.email);
- for(const file of ['finance/scorecard/summary.csv','finance/paymix.json','finance/paymix-pc.json'])assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+file));
+ for(const file of ['finance/scorecard/summary.csv','finance/paymix.json','finance/paymix-pc.json'])if(['lucas','josh'].includes(name))assert.throws(()=>ctx.CCProfiles.assertRead(b+file));else assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+file));
  for(const file of ['finance/qbo/live.json','finance/pl_class.json','finance/ar.json','cc/chats.json','metrics/departments.json'])assert.throws(()=>ctx.CCProfiles.assertRead(b+file));
  for(const file of ['proposal/bids.json','cc/inbox.json','finance/paymix.json'])assert.throws(()=>ctx.CCProfiles.assertRead(b+file,{method:'PUT'}));
  assert.doesNotThrow(()=>ctx.CCProfiles.assertRead(b+name+'/mail.json',{method:'PUT'}));

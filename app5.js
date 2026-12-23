@@ -467,7 +467,7 @@ const fieldObserver1204=new IntersectionObserver(entries=>{
 W.construction_field=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
 X.fieldPhoto1204=async d=>{
   const buttons=[...view.querySelectorAll('[data-x="fieldPhoto1204"]')],selected=buttons.find(b=>b.dataset.path===d.path&&b.dataset.url===d.url)||buttons.find(b=>b.dataset.path===d.path);
-  const group=selected?.closest('[data-report-key27],.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
+  const group=selected?.closest('[data-report-key27]')||selected?.closest('.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
   if(!rows.length)rows.push(d);
   const items=rows.map(r=>({alt:'Field report photo',...(r.path?{load:async()=>URL.createObjectURL(new Blob([await spBuf(r.path)]))}:{src:r.url})}));
   CCPhotoLightbox.openGroup(items,Math.max(0,rows.findIndex(r=>r.path===d.path&&r.url===d.url)));

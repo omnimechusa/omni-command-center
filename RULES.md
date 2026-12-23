@@ -298,7 +298,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R27-C24 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C24 | Live owner To Do writes persist
 - R27-C25 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C25 | Mgmt To Do assignee sort buttons
 - R27-C26 | 2026-12-16 | LOCKED | REQUIREMENTS-27.md C26 | Incidents merge problems needing Tom with clear actions
-- R27-C27 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C27 | Incidents approve fix reaches Claude conversation
+- R27-C27 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C27 | Incidents approve fix reaches Claude conversation (superseded by 2026-12-22 R50 for repair destination)
 - R27-C28 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C28 | Ideas Business/Personal, parked left, ideas right, newest/project picker
 - R27-C29 | 2026-12-16 | OPEN | REQUIREMENTS-27.md C29 | Ideas ingest parking doc, To Do, notes, email, texts
 - R27-C30 | 2026-12-16 | superseded by 2026-12-19 / R39 | REQUIREMENTS-27.md C30 | Construction exact twelve pages
@@ -749,7 +749,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-22-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L22 | NEVER white caret (▸ / >) lists, never paragraph blobs.
 - R39-23-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L23 | Footer: buttons ALWAYS in the same place and order on every card: [primary action] [Ask Claude] [Snooze] [Dismiss] [Open] right-aligned on one row.
 - R39-23-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L23 | Primary = #1F7A3F filled; others = outline #3A5A48. 13px/600, radius 8px, height 32px.
-- R39-24-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L24 | Equal heights in a grid: body clamps at 220px with a "See more" link.
+- R39-24-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L24 | Equal heights in a grid: body clamps at 220px with a "See more" link. (superseded by 2026-12-22 R50 for equal heights)
 - R39-24-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L24 | Photos: PhotoStrip fills card width, 2 rows, click to enlarge.
 - R39-25-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L25 | Attention card: 2px border #F59E0B + bg rgba(245,158,11,.10); problem card: #EF4444 same way.
 - R39-25-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L25 | Attention/problem cards sort to the TOP of their list.
@@ -776,7 +776,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-40-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L40 | 1.
 - R39-40-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L40 | Command: Needs You (remove the top row of Command/Sales/Permits... buttons - the left menu does that; email stat tiles at top; only items that need Tom: drop PTO, proposal-sent, password-change, FYI mail); To Do (dones as cards, not a list; right panel per Part A); Email (inbox current within 15 min - fix the lag, drafts generated for mail that needs a reply and shown with the EmailCard); Incidents; Work/Personal (only truly OPEN chats - check is_archived and last activity; projects collapsible; message text formatted like Claude: bullets/bold, no raw carets); Mgmt To Do.
 - R39-41-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | 2.
-- R39-41-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Construction: tab order Dispatch, To Do, Materials, Field Reports, Job/Visit Reports, Daily Check-ins, Time Cards, Closeout, Warranty, KPIs, Metrics, Review.
+- R39-41-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Construction: tab order Dispatch, To Do, Materials, Field Reports, Job/Visit Reports, Daily Check-ins, Time Cards, Closeout, Warranty, KPIs, Metrics, Review. (superseded by 2026-12-22 R50 for Forms insertion)
 - R39-41-3 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Dispatch shows BuildOps holiday markouts; Needed this week (merged) current only; Coming up = new next week.
 - R39-41-4 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Materials as one DataTable (no per-job file-explorer blocks).
 - R39-41-5 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L41 | Field Reports = project field reports + forms attached; Job/Visit Reports = service-job visits only (no project visits) - both same card.
@@ -786,7 +786,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R39-41-9 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Metrics: centered, symmetric.
 - R39-41-10 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L41 | Review: cards untouched; remove the refresh line; top table tighter with more useful columns; Request exception clearly visible.
 - R39-42-1 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L42 | 3.
-- R39-42-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L42 | Service: mirror Construction exactly (order Dispatch, To Do, Materials, Visit Reports, Maintenance Reports, Daily Check-ins, Time Cards, Warranty, Metrics, Review).
+- R39-42-2 | 2026-12-19 18:23 | LOCKED | CODEX-ROUND39-BOARD.md L42 | Service: mirror Construction exactly (order Dispatch, To Do, Materials, Visit Reports, Maintenance Reports, Daily Check-ins, Time Cards, Warranty, Metrics, Review). (superseded by 2026-12-22 R50 for Forms and Service check-ins)
 - R39-42-3 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L42 | To Do: attention items on top. "Open job form" opens the actual BuildOps maintenance/visit FORMS (attachments), not the visit report; show forms on field and maintenance reports.
 - R39-43-1 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L43 | 4.
 - R39-43-2 | 2026-12-19 18:23 | OPEN | CODEX-ROUND39-BOARD.md L43 | Bonus: Commissions rebuilt per 5:28 PM notes with real data from SharePoint (HR/Accounting commission files) and QuickBooks payroll/bills, read-only; tiles on top.
@@ -860,7 +860,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - F40-4 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Wait for the separate Forms grid below Documents. Preserve drafts, submitted forms and Maintenance KPI reports separately.
 - F40-5 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Use the signed-in BuildOps browser and captured read requests including frame and worker traffic. No login, changes, name-cell clicks or submissions.
 - F40-6 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Keep PDFs and all source data private. Store links only in private feeds.
-- F40-7 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Show forms under the matching Construction field report project and maintenance forms and KPI documents under Service visit reports.
+- F40-7 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Show forms under the matching Construction field report project and maintenance forms and KPI documents under Service visit reports. (superseded by 2026-12-22 R50 for Forms location)
 - F40-8 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Display name, type, status, date, technician and available PDF link. Keep genuine missing values distinct.
 - F40-9 | 2026-12-19 21:35 | LOCKED | Tom BuildOps Forms correction in chat (replaces 21:20) | Compare the BuildOps inventory for every project and maintenance visit against published forms by ID and count. Report totals and failures.
 
@@ -933,7 +933,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R42-A5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 A5 | After sign-in catch up December 21 once only if there is no good publish.
 - R42-B1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B1 | Move Team Score and How we are scored to a single owner Manager KPIs tab. No duplicate or filter.
 - R42-B2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B2 | Keep five managers together only on the owner board.
-- R42-B3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B3 | Grade score, marker bars, closed trend and record-level drilldowns on one card per manager.
+- R42-B3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B3 | Grade score, marker bars, closed trend and record-level drilldowns on one card per manager. (superseded by 2026-12-22 R50 for marker bars)
 - R42-B4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B4 | Hide unchecked scores, list pending work once and exclude partial weeks from averages.
 - R42-B5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B5 | Read original markers from wrapup. Compute other measures daily on PC. Only personal OneDrive can store results. Never publish them to the site or mail.
 - R42-B6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 B6 | Wednesday 10:30 Pacific boundaries, unweighted marker means, explicit counts and prospective history.
@@ -951,7 +951,7 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R42-D6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 D6 | Measure Tim tasks against due dates.
 - R42-E1 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E1 | Construction proposal duration by estimator uses invite receipt else folder creation with provenance and verified send time.
 - R42-E2 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E2 | Service quote duration by owner uses request or discovery visit to actual send.
-- R42-E3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E3 | Measure bids against original or GC-extended deadlines effective at send. Exclude no-bids and list late sends.
+- R42-E3 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E3 | Measure bids against original or GC-extended deadlines effective at send. Exclude no-bids and list late sends. (superseded by 2026-12-22 R50 for deadline at send)
 - R42-E4 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E4 | Month comparisons with mean and median, plus anonymous timing tiles on both Sales pages without distributing private results.
 - R42-E5 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E5 | Compare billing emails to sourced GC cutoffs. Allow Tom to supply a missing cutoff privately and exclude unknowns.
 - R42-E6 | 2026-12-21 14:21 | LOCKED | Tom Round 42 E6 | Compare billed to cost per manager and keep jobs above 90 percent visible but unscored.
@@ -994,8 +994,8 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R43-13 | 2026-12-21 | LOCKED | Tom Round 43 13 | Restore the authorized Duct rate date. Advance only on actual rate changes.
 - R44-1 | 2026-12-21 | LOCKED | Tom Round 44 1 | Private pre-tax commissions use applied periods, dated roles, held missing shares, the Joyce acceptance gate and payroll evidence. No assumed maintenance split.
 - R44-2 | 2026-12-21 | LOCKED | Tom Round 44 2 | Show equal per-person cards, periods and single-job breakdowns with rates and source math. Keep historical balances folded. [fold superseded by 2026-12-21 R45 A8]
-- R44-3 | 2026-12-21 | LOCKED | Tom Round 44 3 | Use shared problem, good and information bubbles for card facts. Keep all words within the card.
-- R44-4 | 2026-12-21 | LOCKED | Tom Round 44 4 | Fill shared content width. Preserve column counts and equal sizes in each group, with one column on phones.
+- R44-3 | 2026-12-21 | LOCKED | Tom Round 44 3 | Use shared problem, good and information bubbles for card facts. Keep all words within the card. (superseded by 2026-12-22 R50 for expanded tones)
+- R44-4 | 2026-12-21 | LOCKED | Tom Round 44 4 | Fill shared content width. Preserve column counts and equal sizes in each group, with one column on phones. (superseded by 2026-12-22 R50 for card heights and named column counts)
 - R44-5 | 2026-12-21 | LOCKED | Tom Round 44 5 | Never show a canned, templated or guessed reply line. A reply box is either a real draft written for that email or empty.
 - R44-5c | 2026-12-21 | LOCKED | Tom Round 44 5c | Only exact current waiting messages may get drafts. Draft and ideas runners require Claude approval before production.
 - R44-6 | 2026-12-21 | LOCKED | Tom Round 44 6 | Source signature logos only from matching inline CIDs. Preview the verified image and fail closed on attachment failure.
@@ -1060,3 +1060,18 @@ Only public-safe summaries belong here. Private source wording, records and exam
 - R48-E | 2026-12-22 | LOCKED | Round 48 v2 E1 | Replace a fixed task only on a verified conversation identity. Keep unresolved task fallbacks.
 - R48-F | 2026-12-22 | LOCKED | Round 48 v2 F | Exercise long conversations, refresh, rollovers, loops, team isolation, archive retry and active-seat transitions in locked checks.
 - R48-G | 2026-12-22 | LOCKED | Round 48 v2 G and finish | Verify private acceptance chains, counts and both widths. Never publish private messages or evidence in the public repo. Local test output only.
+
+## Round 50 | Cards, reports and operational repairs
+- R50-A | 2026-12-22 | LOCKED | Tom Round 50 A | Use CCUI.bubbles for short facts on the named operational cards, Pacific due states and weekday dates. Preserve long text, mail, chat, tables and lists. Reserve solid neon green for opportunities.
+- R50-B | 2026-12-22 | LOCKED | Tom Round 50 B | Size cards to their own contents, compact padding, spacing and controls. Retain readable text and whole words.
+- R50-C | 2026-12-22 | LOCKED | Tom Round 50 C | Needs You uses full-width rows with inline facts and Clear. Command tasks keep accessible date inputs. Open task sits beside its date.
+- R50-D | 2026-12-22 | LOCKED | Tom Round 50 D | Use compact department task and material cards, keep cycle decisions, sorting and controls. Retire Service Daily Check-ins and send saved links to Visit Reports.
+- R50-E | 2026-12-22 | LOCKED | Tom Round 50 E | Keep holiday headers and per-person cards in both calendars. Per Tom follow-up omit unscheduled Office/Overhead people. Assign recurring staff to one department.
+- R50-F | 2026-12-22 | LOCKED | Tom Round 50 F | Index daily and archived manifests by visit then unique job and day. Show ambiguous matches once per job. Require visit coverage for negative photo claims.
+- R50-G | 2026-12-22 | LOCKED | Tom Round 50 G | Place Forms after Field Reports and Maintenance Reports. Group by job, separate closed jobs, show flags with evidence and retain handling history. Keep last good data across failed pulls.
+- R50-H | 2026-12-22 | LOCKED | Tom Round 50 H | Select each named workbook exactly once. Validate each private payout before publication and report failure separately with the last good date.
+- R50-I | 2026-12-22 | LOCKED | Tom Round 50 I | Separate projections from delinquent closed bonuses. Compact private cards and use scored marker disclosures without progress bars.
+- R50-J | 2026-12-22 | LOCKED | Tom Round 50 J | Check all estimators using proposal evidence and latest GC deadline. Respect the two December deadline moves and distinguish weeks with nothing due.
+- R50-K | 2026-12-22 | LOCKED | Tom Round 50 K | Keep one repair approval per incident and show progress. Require newer successful receipts, preserve lease and duplicate protections and require substantive ideas qualification.
+- R50-L | 2026-12-22 | LOCKED | Tom Round 50 L | Merge changed parking records against the newest board fields. Limit parking-lot display to distinct ideas and parked items with compact facts.
+- R50-M | 2026-12-22 | LOCKED | Tom Round 50 M | Verify the two widths against v165 and deny Finance, Bonuses and private payroll to Lucas and Josh. Retain private evidence locally and publish only validated changes.

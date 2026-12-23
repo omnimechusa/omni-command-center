@@ -64,8 +64,9 @@
     return privateOwner()&&Array.isArray(data?.people)?data:null;
   }
   function marker(m){
-    const bar='<progress max="100" value="'+Number(m.score)+'"></progress>';
-    return '<details class="manager-marker" data-grade="'+grade(m.score)+'"><summary>'+esc(m.title)+' <strong>'+m.n+' of '+m.d+' · '+pct(m.score)+'</strong>'+bar+'</summary>'+
+    const tone={neon:'good',green:'good',amber:'amber',red:'bad'}[grade(m.score)];
+    return '<details class="manager-marker" data-grade="'+grade(m.score)+'"><summary>'+
+      CCUI.bubbles([{text:m.title+' '+m.n+' of '+m.d+', '+pct(m.score),tone}])+'</summary>'+
       CCUI.bubbles([
         ...m.rows.map(r=>({tone:r.ok===false?'bad':r.ok?'good':'info',text:r.label+' · '+(r.ok===false?'Missed · ':r.ok?'Met · ':'')+r.detail})),
         ...(m.before||[]).map(x=>({text:'Day before · '+x,tone:'bad'})),
@@ -80,10 +81,10 @@
     const trend=points.length?'<svg role="img" aria-label="Closed weeks" viewBox="0 0 200 48"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle fill="currentColor" cx="'+x+'" cy="'+y+'" r="3"><title>'+esc(hist[i].end)+' · '+pct(hist[i].scores[p.key])+'</title></circle>').join('')+'</svg>':'';
     const checked=p.markers.filter(m=>m.d>0);
     const score=checked.length?mean(checked.map(m=>m.score)):null;
-    return '<article class="card manager-person"><h3>'+esc(p.name)+'</h3><small>'+esc(p.role)+'</small>'+
-      (score==null?'':'<div class="manager-score" data-grade="'+grade(score)+'">'+pct(score)+'</div>')+
+    return '<article class="card manager-person"><h3>'+esc(p.name)+' <small>'+esc(p.role)+'</small> '+
+      (score==null?'':'<span class="manager-score" data-grade="'+grade(score)+'">'+pct(score)+'</span>')+'</h3>'+
       CCUI.bubbles([{text:'Week · '+checked.length+' of '+(checked.length+p.pending.length)+' checked'}])+
-      checked.map(marker).join('')+(p.pending.length?CCUI.bubbles([{text:'Still to come this week:'},...p.pending.map(text=>({text}))]):'')+
+      checked.map(marker).join('')+CCUI.bubbles([...p.markers.filter(m=>!m.d).map(m=>m.title),...p.pending].map(text=>({text:text+' · '+(p.noneDue?.includes(text)||p.markers.some(m=>m.title===text&&!m.d)?'None due this week':'Still to come'),tone:'plain'})))+
       CCUI.bubbles([{text:'Running average · '+(hist.length?pct(mean(hist.map(x=>x.scores[p.key])))+' · ':'')+hist.length+' of '+data.history.length+' closed weeks'}])+trend+'</article>';
   }
   function timingTile(title,values,detail){
@@ -156,6 +157,8 @@
       const paid=source.rows.flatMap(r=>r.slips).filter(s=>!s.source);
       if(paid.length!==slips.length||paySum(paid.map(s=>s.gross))!==yearPaid)return null;
     }
+    const status=await ownerData(type+'-rebuild.json').catch(()=>null);
+    source.warning=status?.reason?CCUI.bubbles([{tone:'amber',text:'Last good '+source.updated.slice(5).replace('-','/')+', rebuild failed: '+status.reason}]):'';
     return source;
   }
   function payCards(people,rows,bonus){
@@ -165,18 +168,25 @@
       const due=rows.filter(r=>r.owed[name]).reverse();
       const balance=paySum(due.map(r=>r.owed[name])),estimate=due.some(r=>r.estimate);
       const building=paySum(rows.filter(r=>r.building).map(r=>r.sums[name]||0));
-      const timing=r=>bonus?'Due by '+payDate(r.date):r.future[name]?'Pays '+payDate(r.future[name]):'Owed since '+payDate(r.end);
-      const dates=due.length?timing(due[0]):'—';
-      const paidLine=(label,items)=>{
-        const total=paySum(items.map(s=>s.gross)),christmas=paySum(items.filter(s=>s.christmas).map(s=>s.gross));
-        return '<div>'+label+' <b>'+fmtPay(total)+'</b></div>'+(paid.some(s=>s.christmas)?'<small>Quarterly '+fmtPay(total-christmas)+' · Christmas '+fmtPay(christmas)+'</small>':'');
-      };
-      return ItemCard({title:name,body:'<div>Balance owed'+(estimate?' (est.)':'')+'</div><strong class="due44">'+fmtPay(balance)+'</strong>'+
-        (due.length>1?'<details><summary>'+dates+'</summary>'+due.map(r=>'<div>'+timing(r)+' · '+fmtPay(r.owed[name])+(r.estimate?' est.':'')+'</div>').join('')+'</details>':'<div>'+dates+'</div>')+
-        (rows.some(r=>r.vendors?.some(s=>s.name===name))?'<small>Paid by vendor payment</small>':'')+
-        (rows.some(r=>r.missing?.includes(name))?'<small>No payment found'+(paid.length?' for remaining periods':'')+'</small>':'')+
-        paidLine('Paid year to date',paid)+paidLine('Paid quarter to date',paid.filter(v=>quarter(v.date)===quarter(today)))+
-        (bonus?'':'<small>Building '+fmtPay(building)+' est.</small>')});
+      const facts=[],qtd=paid.filter(v=>quarter(v.date)===quarter(today));
+      const total=items=>paySum(items.map(s=>s.gross));
+      if(bonus){
+        for(const r of rows.filter(r=>r.estimate&&Object.hasOwn(r.sums,name))){
+          const period=new Date(r.date+'T12:00Z');
+          period.setUTCMonth(period.getUTCMonth()-2);
+          facts.push({text:'Projected Q'+Math.ceil((period.getUTCMonth()+1)/3)+' '+fmtPay(r.sums[name])+', pays by '+payDate(r.date).replace('/20'+r.date.slice(2,4),'/'+r.date.slice(2,4)),tone:'info'});
+        }
+        if(balance)facts.push({text:'Owed '+fmtPay(balance),tone:'bad'});
+      }else{
+        facts.push({text:'Balance owed'+(estimate?' (est.)':'')+' '+fmtPay(balance),tone:balance?'bad':'plain'});
+        for(const r of due)facts.push({text:(r.future[name]?'Pays '+payDate(r.future[name]):'Owed since '+payDate(r.end))+' '+fmtPay(r.owed[name])+(r.estimate?' est.':'')});
+        if(rows.some(r=>r.vendors?.some(s=>s.name===name)))facts.push({text:'Paid by vendor payment'});
+        if(rows.some(r=>r.missing?.includes(name)))facts.push({text:'No payment found'+(paid.length?' for remaining periods':''),tone:'amber'});
+        facts.push({text:'Building '+fmtPay(building)+' est.'});
+      }
+      facts.push({text:'Paid year to date '+fmtPay(total(paid)),tone:'good'},{text:'Paid quarter to date '+fmtPay(total(qtd)),tone:'good'});
+      if(bonus)for(const christmas of [false,true])facts.push({text:(christmas?'Christmas ':'Quarterly ')+fmtPay(total(paid.filter(v=>!!v.christmas===christmas))),tone:'plain'});
+      return ItemCard({title:name,body:CCUI.bubbles(facts,true)});
     }).join(''));
   }
   function openPeriods(table){
@@ -202,9 +212,9 @@
       if(!source)return notReady;
       const today=todayYMD(),rows=source.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].sort();
       for(const r of rows){
-        const settled=!r.estimate&&r.date<=today;
+        const settled=!r.estimate&&!r.unpaid&&r.date<=today;
         r.credits=settled?Object.entries(r.sums).map(([name,gross])=>({name,gross,date:r.date,christmas:r.christmas})):[];
-        r.owed=settled||r.christmas?{}:r.sums;
+        r.owed=!r.estimate&&!r.christmas&&r.unpaid===true&&r.date<today?r.sums:{};
         if(r.christmas&&paySum(Object.values(r.details).map(x=>x[1]))!==r.total)return notReady;
         if(r.estimate&&paySum(r.pools)!==r.total)return notReady;
       }
@@ -223,7 +233,7 @@
         }
         return ['<details><summary><b>'+esc(r.label)+'</b> <span class="pill">'+tag+'</span></summary><div>'+inside+'</div></details>',r.estimate?'Estimate':r.date>today?'Scheduled':'Paid',(r.estimate?'Due by ':'')+payDate(r.date),...(r.christmas?Array(4).fill('—'):[paySum(r.pools),...r.pools].map(fmtPay)),r.credits.length?fmtPay(r.total):'—'];
       }));
-      return '<section class="commissions44">'+payCards(people,rows,true)+openPeriods(table)+'</section>';
+      return '<section class="commissions44">'+source.warning+payCards(people,rows,true)+openPeriods(table)+'</section>';
     }catch(error){return driveIssue(error)}
   };
   async function privateCommissions(year){
@@ -303,7 +313,7 @@
         const fix=problems.length?'<details><summary>'+bubble('Fix in BuildOps · '+problems.length)+'</summary>'+problems.map(j=>'<p>'+esc(j.job+' '+j.name+' · '+j.flags.join(', '))+' · '+fmt(j.held)+' held</p>').join('')+'</details>':'';
         return [details,(r.reported?'Joyce · '+r.state:r.building?'Building':'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.balance)+(r.estimate&&r.balance?" est.":""),esc(r.dates||'-')];
       }));
-      return '<section class="commissions44"><p>Balance owed '+fmt(sum(Object.values(owed)))+' (incl. est.) · Building '+fmt(sum(rows.filter(r=>r.building).map(r=>r.total)))+' est.</p>'+cards+openPeriods(table)+
+      return '<section class="commissions44">'+data.warning+'<p>Balance owed '+fmt(sum(Object.values(owed)))+' (incl. est.) · Building '+fmt(sum(rows.filter(r=>r.building).map(r=>r.total)))+' est.</p>'+cards+openPeriods(table)+
         (old?.jobPaidSnapshots?.length?'<details><summary>Job balances as of '+esc(day(old.asOf))+'</summary>'+DataTable(['Job','Paid','Owed'],old.jobPaidSnapshots.map(j=>[esc(j.job),usd(j.paid),usd(j.owed)]))+'</details>':'')+
         (source.excluded?.length?'<details><summary>Old invoices, not counted</summary>'+source.excluded.map(x=>'<p>'+esc(x.invoice+' / '+x.qbo+' / '+x.reason)+'</p>').join('')+'</details>':'')+
         '<small title="Gross commissions paid this quarter">'+pay.slips.length+' commission payslips through '+esc(pay.asOf)+'</small></section>';

@@ -69,7 +69,16 @@ def calendar_extras(bo,dispatch,employees,departments,events,sunday):
  if status!=200 or len(value['items'])!=value['totalCount']:raise ValueError('hour types incomplete')
  types={r['id']:r['hourTypeAbbreviation'] for r in value['items']}
  names={r['id']:name(r)for r in employees}
- counts=defaultdict(Counter)
+ counts=defaultdict(Counter);marked=set()
+ regular=defaultdict(Counter);weeks=defaultdict(set)
+ for visit in events:
+  day=visit['scheduled_local'][:10]
+  if day>=sunday.date().isoformat():continue
+  for worker in visit['people']:
+   for lane in ('Construction','Service'):
+    if visit['department'].endswith(lane) or lane=='Service' and visit['department']=='Maintenance':
+     regular[worker['id']][lane]+=1
+     weeks[worker['id']].add(datetime.fromisoformat(day).isocalendar()[:2])
  lanes={'Construction':[],'Service':[]}
  for v in events:
   if start<=v['scheduled_local'][:10]<stop:
@@ -79,7 +88,7 @@ def calendar_extras(bo,dispatch,employees,departments,events,sunday):
  for r in dispatch['nonVisitEvents']:
   if r.get('_deleted') or r.get('deletedDateTime') or r.get('isActive') is False or r.get('cancelled') or str(r.get('status')).lower() in ('cancelled','canceled','deleted'):continue
   title=str(r.get('name') or '').strip()
-  if title.lower()=='holiday':continue
+  holiday=title.casefold()=='holiday'
   when=iso(r['plannedStartTimeUTC'])
   if not start<=when[:10]<stop:continue
   person=r.get('employeeId') or r.get('assignedEntityId')
@@ -89,6 +98,18 @@ def calendar_extras(bo,dispatch,employees,departments,events,sunday):
   entry=dict(name=label,start=when,end=iso(r['plannedEndTimeUTC']),type=tag if tag in ('PTO','UPTO') else title or 'Non-billable')
   choices=counts[person].most_common()
   dep=choices[0][0] if choices and (len(choices)==1 or choices[0][1]>choices[1][1]) else dept(departments.get(r.get('departmentId')))
+  if holiday:
+   key=(person,when[:10])
+   if key in marked:continue
+   home=dept(departments.get(r.get('departmentId')))
+   lane=next((k for k in lanes if home.endswith(k)),None)
+   if not lane:
+    # Office/Overhead includes field staff. Require recurring dispatch history.
+    if len(weeks[person])<4:continue
+    lane=regular[person].most_common(1)[0][0]
+   marked.add(key)
+   lanes[lane].append(dict(entry,type='Holiday'))
+   continue
   for lane in [k for k in lanes if dep.endswith(k)] or lanes:lanes[lane].append(entry)
  return dict(fromDay=start,until=stop,nonBillable=lanes)
 
@@ -148,7 +169,7 @@ def collect(bo,now=None,requester=None,days=77,raw_target=None):
   if status in (401,403) or (status==0 and any(k in str(value).lower() for k in ('http error 401','http error 403','invalid_client','invalid_grant'))):raise AuthExpired('auth_expired')
   if status!=200:raise RuntimeError('employees_http_'+str(status))
   rows=value.get('items',[]) if isinstance(value,dict) else value
-  employees.extend({k:r.get(k) for k in ('id','name','firstName','lastName','isActive')} for r in rows)
+  employees.extend({k:r.get(k) for k in ('id','name','firstName','lastName','isActive','userTitle')} for r in rows)
   if not rows or not isinstance(value,dict) or len(employees)>=value.get('totalCount',len(employees)):break
   page+=1
  start=(now-timedelta(days=days)).replace(hour=0,minute=0,second=0,microsecond=0);start-=timedelta(days=(start.weekday()+1)%7)

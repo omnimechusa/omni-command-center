@@ -6,8 +6,8 @@
   if(!V.service_closing||!CCProfiles.allowedTab('service','closing'))return html;
   return html+'<details><summary>Projects closing</summary>'+await V.service_closing()+'</details>';
  };
- const order={construction:['week','todo','materials','field','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],service:['dispatch','todo','materials','reports','maintenance','checkins','timecards','callbacks','metrics','review']};
- const labels={week:'Dispatch',dispatch:'Dispatch',todo:'To Do',materials:'Materials',field:'Field Reports',visits:'Job/Visit Reports',reports:'Visit Reports',maintenance:'Maintenance Reports',checkins:'Daily Check-ins',timecards:'Time Cards',closeout:'Closeout',warranty:'Warranty',callbacks:'Warranty',kpis:'KPIs',metrics:'Metrics',review:'Review'};
+ const order={construction:['week','todo','materials','field','forms','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']};
+ const labels={week:'Dispatch',dispatch:'Dispatch',todo:'To Do',materials:'Materials',field:'Field Reports',forms:'Forms',visits:'Job/Visit Reports',reports:'Visit Reports',maintenance:'Maintenance Reports',checkins:'Daily Check-ins',timecards:'Time Cards',closeout:'Closeout',warranty:'Warranty',callbacks:'Warranty',kpis:'KPIs',metrics:'Metrics',review:'Review'};
  const menu=subsOf;
  subsOf=function(area){
   const rows=menu(area);
@@ -33,6 +33,25 @@
   };
   decorate();
  }
+ function cardFacts(el){
+  if(el.closest('table,li,ul,ol,.cc-email-card,.chat-card24,.chat-layout26,.needs-board34,.day-calendar31')||el.matches('.dashboard-box24,.todo'))return;
+  if(cur.tab==='command'&&!['incidents','today','todo'].includes(sub()))return;
+  if(['construction','service'].includes(cur.tab)&&!['todo','field','visits','reports','maintenance','checkins','timecards','closeout','warranty','callbacks','materials'].includes(sub()))return;
+  if(!['ideas','sales','marketing','finance','permits','hr','construction','service','command','bonus'].includes(cur.tab))return;
+  const nodes=[...el.querySelectorAll(':scope>.s,:scope>.pill,:scope>small')].filter(n=>
+    !n.matches('[hidden],[data-x],.source31,.source-age24')&&!n.querySelector(':not(b,strong)')&&n.textContent.trim()&&n.textContent.length<=88&&
+    !/^(?:description|tech notes|notes|recommendations|internal notes|what happened)\b/i.test(n.textContent.trim()));
+  if(!nodes.length)return;
+  const facts=nodes.flatMap(node=>node.textContent.trim().split(/\s+·\s+/).map(text=>{
+   if(/^due\b/i.test(text)&&/\d{4}-\d\d-\d\d/.test(text))return ui.dueFact(text.match(/\d{4}-\d\d-\d\d/)[0]);
+   const tone=/^(?:since|first seen)\b/i.test(text)?'plain':/\b(late|failed|over|overdue|past due)\b/i.test(text)?'bad':
+    /\b(waiting|due soon|due today|pending)\b/i.test(text)?'amber':/\b(done|on time|good|complete|completed)\b/i.test(text)?'good':
+    /\b\d{1,2}\/\d{1,2}\b|\d{4}-\d\d-\d\d/.test(text)?'info':'plain';
+   return {text,tone};
+  }));
+  nodes[0].insertAdjacentHTML('beforebegin',ui.bubbles(facts,true));
+  nodes.forEach(node=>node.remove());
+ }
  function frames(){
   if(CCBoard35.frozen()){
    reviewHeader();
@@ -56,6 +75,10 @@
    }
    for(const g of view.querySelectorAll('[data-report-jump35] .seg:has(img)'))g.classList.add('photos38');
   }
+  view.toggleAttribute('data-compact', ['ideas','sales','marketing','finance','permits','hr'].includes(cur.tab)||
+    cur.tab==='command'&&['today','incidents','todo'].includes(sub())||
+    cur.tab==='bonus'&&['bonuses','commissions','managers'].includes(sub())||
+    ['construction','service'].includes(cur.tab)&&['todo','materials','field','forms','visits','reports','maintenance','checkins','timecards','closeout','warranty'].includes(sub()));
   ui.opsFrames?.(view);ui.emailFrames?.(view);
   const main=view.querySelector('.drawer-main18')||view;
   for(const el of view.querySelectorAll('.board-notes35,.source31'))el.hidden=true;
@@ -71,6 +94,7 @@
    el.classList.add('item38');
    if(el.matches('.kpi,.tile38'))continue;
    if(el.querySelector('.closeout-chips37'))el.classList.add('closeout38');
+   if(view.hasAttribute('data-compact'))cardFacts(el);
    const p=el.parentElement;
    if(!p.classList.contains('stats38')&&p!==main&&p!==view&&p.childElementCount>1&&[...p.children].every(x=>x.matches('article.card,.cc-card,.dashboard-box24,.previous-report,.job-kpi-inline35')))p.classList.add('grid38');
    for(const text of el.querySelectorAll(':scope > p:not(:has(*)),:scope > .desc:not(:has(*))')){

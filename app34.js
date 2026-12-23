@@ -97,11 +97,10 @@
   function taskCard(row){
     const id=esc(row.id),title=esc(row.title);
     const action=(key,label)=>'<button class="btn" data-x="commandTask" data-id="'+id+'" data-title="'+title+'" data-action="'+key+'">'+label+'</button>';
-    const change='<label>Pick a date <input type="date" id="date-'+id+'" value="'+esc(row.due)+'"></label>'+action('date','Set date');
+    const change='<label><input aria-label="Pick a date" type="date" id="date-'+id+'" value="'+esc(row.due)+'"></label>'+action('date','Set date');
     const e=row.evidence;
-    return '<article class="card" data-command-task="'+id+'"><b>'+title+'</b><p>To Do · since '+esc(commandMD(row.original||row.created||commandDay()))+'</p>'+
-      (e?'<p>You emailed '+esc(e.contact)+' '+esc(commandMD(e.localDate))+'</p>':'')+
-      '<div class="acts">'+action('done','Done')+(row.idea?action('do','Make it a to-do')+action('move','Move to Ideas'):change+action('idea','This is an idea'))+'</div></article>';
+    return '<article class="card" data-command-task="'+id+'"><b>'+title+'</b><div class="acts">'+
+      CCUI.bubbles([{text:'since '+commandMD(row.original||row.created||commandDay()),tone:'plain'},CCUI.dueFact(row.due),{text:e?'You emailed '+e.contact+' '+CCUI.shortDate(e.localDate):''}],true)+action('done','Done')+(row.idea?action('do','Make it a to-do')+action('move','Move to Ideas'):change+action('idea','This is an idea'))+'</div></article>';
   }
   const renderToday=V.command_today;
   V.command_today=async function () {
@@ -144,8 +143,17 @@
       for(const ch of CCProfiles.cacheKey+'|'+key)hash=(Math.imul(31,hash)+ch.charCodeAt(0))>>>0;
       current[hash]=firstSeen[hash]||today;
       const date=/^\d{4}-\d\d-\d\d/.test(when||'')?when.slice(0,10):'';
-      return '<article class="card">'+html+'<small>'+esc(source)+(date?' · since '+esc(commandMD(date)):' · first seen '+esc(commandMD(current[hash])))+'</small> '+
-        '<button class="btn" data-x="commandClear" data-key="'+esc(key)+'" data-title="'+esc(title)+'">Clear</button></article>';
+      const link=new DOMParser().parseFromString(html,'text/html').body.firstElementChild;
+      const reason=link.querySelector('small')?.textContent||'';
+      const dateMatch=reason.match(/\b(\d{4}-\d{2}-\d{2})\b|\b(\d{1,2})\/(\d{1,2})\b/);
+      const due=link.dataset.due||dateMatch?.[1]||(dateMatch?today.slice(0,4)+'-'+dateMatch[2].padStart(2,'0')+'-'+dateMatch[3].padStart(2,'0'):/due today/i.test(reason)?today:'');
+      const reasonText=reason.replace(dateMatch?.[0]||'','').replace(/\b(?:mon|tue|wed|thu|fri|sat|sun|overdue|due today|due)\b/ig,'').trim();
+      link.querySelectorAll('small').forEach(n=>n.remove());
+      link.classList.remove('card','btn');
+      link.classList.add('needs-title');
+      const facts=[{text:reasonText,tone:/late|failed|overdue/i.test(reason)?'bad':'amber'},CCUI.dueFact(due),{text:source},{text:date?'since '+commandMD(date):'first seen '+commandMD(current[hash]),tone:'plain'}];
+      return '<article class="card">'+link.outerHTML+'<div class="acts">'+CCUI.bubbles(facts,true)+
+        '<button class="btn" data-x="commandClear" data-key="'+esc(key)+'" data-title="'+esc(title)+'">Clear</button></div></article>';
     };
     const countRows=(tab, rows)=>{
       for(const row of rows) {
@@ -865,9 +873,18 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     ]);
     const saved=new Map([...docsOf(source),...docsOf(suggestions)].map(row=>[row.id,row]));
     const lane=row=>row.lane==='idea'?'idea':'parking';
+    const lot=new Set();
+    const items=docsOf(main).filter(row=>{
+      if(row.source!=='claude/PARKING-LOT.md')return true;
+      const title=String(row.title||'').replace(/[*#]+/g,'').trim();
+      if(!/^(IDEA|PARKED)\b/i.test(title))return false;
+      const key=/\bomni hub\b/i.test(title)?'omni hub':title.toLowerCase().replace(/\W/g,'');
+      if(lot.has(key)||row.movedTo||row._deleted||/^(done|completed|closed)$/i.test(row.status||''))return false;
+      lot.add(key);return true;
+    });
     const groups={
-      idea:docsOf(main).filter(row=>lane(row)==='idea'),
-      parking:docsOf(main).filter(row=>lane(row)==='parking'),
+      idea:items.filter(row=>lane(row)==='idea'),
+      parking:items.filter(row=>lane(row)==='parking'),
       suggestion:[...saved.values()]
     };
     ideaRows.clear();
@@ -876,8 +893,10 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const sorted=rows.filter(r=>!r.movedTo&&!r._deleted).sort((a,b)=>Number(Boolean(a.skippedAt))-Number(Boolean(b.skippedAt))||String(b.createdAt||b.sourceDate||'').localeCompare(String(a.createdAt||a.sourceDate||'')));
       const card=r=>{
         ideaRows.set(group+'|'+r.id,r);
-        return '<article class="card"><h3>'+esc(r.title||r.name||r.text||'Idea')+'</h3>'+
-         (r.text&&r.text!==r.title?'<p>'+esc(r.text)+'</p>':'')+(r.why?'<p>'+esc(r.why)+'</p>':'')+
+        const clean=s=>r.source==='claude/PARKING-LOT.md'?String(s).replace(/\*\*|##/g,'').trim():s;
+        return '<article class="card"><h3>'+esc(clean(r.title||r.name||r.text||'Idea'))+'</h3>'+
+         CCUI.bubbles([{text:r.source,tone:'plain'},{text:CCUI.shortDate(r.sourceDate||r.createdAt)},{text:r.kind||'business',tone:'plain'},{text:r.status||ideaGroups[group],tone:'plain'}],true)+
+         (r.text&&r.text!==r.title?'<p>'+esc(clean(r.text))+'</p>':'')+(r.why?'<p>'+esc(r.why)+'</p>':'')+
          source1204(r.sourceLink,'Open source')+'<div class="acts">'+(group==='suggestion'?
           '<button class="btn" data-x="ideaAction34" data-group="suggestion" data-action="keep" data-id="'+esc(r.id)+'">Keep</button>':'')+
          ['done','skip','delete'].map(action=>'<button class="btn" data-x="ideaAction34" data-action="'+action+

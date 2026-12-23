@@ -10,10 +10,6 @@
       "todo",
       "calendar"
     ],
-    "finance": [
-      "score",
-      "paymix"
-    ],
     "tools": [
       "*"
     ],
@@ -62,7 +58,7 @@
       "service"
     ]
   },
-  "finance": "scorecard-payment-mix",
+  "finance": false,
   "mailbox": "self",
   "todoList": "",
   "claudeSeat": "josh.beggs@omnimechusa.com",

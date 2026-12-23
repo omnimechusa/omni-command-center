@@ -177,8 +177,7 @@
     });
     const warning=dispatchNotice(feed);
     for(const row of doc.querySelectorAll('tbody tr'))[...row.cells].slice(1).forEach((cell,i)=>{cell.dataset.day39=headers[i]?.textContent||'';});
-    const closures=markouts.filter(m=>inRange(dateKey(m),start,end)).map(m=>new Date(dateKey(m)+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}));
-    return warning+(closures.length?'<p class="tag39 hot">Holiday markouts: '+esc([...new Set(closures)].join(' and '))+'</p>':'')+      doc.body.innerHTML;
+    return warning+doc.body.innerHTML;
   }
 
   let savedDispatch;
@@ -323,30 +322,6 @@
       const label = button.dataset.bulk ? 'Bulk not needed' : 'Not needed';
       if (button.textContent !== label) button.textContent = label;
     }
-    for (const row of root.querySelectorAll('tr[data-lead-row27]:not([data-material-frame38])')) {
-      row.dataset.materialFrame38 = '';
-      row.closest('table')?.classList.add('table38');
-      const cell = row.cells[row.cells.length - 1];
-      const notes = [...cell.querySelectorAll(':scope > p:not([role])')];
-      if (!notes.length) continue;
-      const extra = row.ownerDocument.createElement('tr');
-      extra.dataset.materialDetails38 = '';
-      extra.hidden = true;
-      const contents = extra.insertCell();
-      contents.colSpan = row.cells.length;
-      contents.append(...notes);
-      const button = row.ownerDocument.createElement('button');
-      button.type = 'button';
-      button.className = 'btn';
-      button.textContent = 'Notes (' + notes.length + ')';
-      button.setAttribute('aria-expanded', 'false');
-      button.addEventListener('click', () => {
-        extra.hidden = !extra.hidden;
-        button.setAttribute('aria-expanded', String(!extra.hidden));
-      });
-      cell.prepend(button);
-      row.after(extra);
-    }
   }
 
   const previousLeadEdit = X.leadEdit27;
@@ -398,7 +373,13 @@
       const lane = card.querySelector(':scope > .s');
       if (!title) continue;
       const data = cardData(card, title, lane);
-      data.description = text(lane).split(' · item #')[0];
+      const owner=text(lane).split(' · item #')[0];
+      const chips=[...card.querySelectorAll('.pill')];
+      data.description='';
+      data.body=ui.bubbles([{text:owner,tone:'plain'},...chips.map(node=>{
+        const label=text(node);
+        return {text:label,tone:/late|overdue|failed/i.test(label)?'bad':/today|waiting/i.test(label)?'amber':'plain'};
+      })],true)+[...card.querySelectorAll(':scope>small')].map(node=>node.outerHTML).join('');
       card.insertAdjacentHTML('beforebegin', ui.ItemCard(data));
       const replacement = card.previousElementSibling;
       replacement.dataset.opsTodoArea24 = card.dataset.opsTodoArea24;
@@ -450,23 +431,6 @@
     }
   }
 
-  function serviceDailyFrames(root) {
-    const grid = root.querySelector('.service-daily-grid37');
-    if (!grid) return;
-    const days = new Map();
-    for (const card of grid.querySelectorAll(':scope > .card')) {
-      const date = [...card.querySelectorAll(':scope > .s')].find(node => text(node.querySelector('b')) === 'Day');
-      const day = text(date).replace(/^Day\s+/, '');
-      if (!datePattern.test(day)) continue;
-      if (!days.has(day)) days.set(day, []);
-      days.get(day).push(ui.ItemCard(cardData(card, card.querySelector(':scope > h3'), null, [date])));
-    }
-    if (days.size) {
-      grid.insertAdjacentHTML('beforebegin', daily(days, rows => rows.join('')));
-      grid.remove();
-    }
-  }
-
   const observed = new WeakSet();
   ui.opsFrames = root => {
     if (!['construction', 'service'].includes(cur.tab)) return;
@@ -484,7 +448,7 @@
       case 'callbacks': warrantyFrames(root); break;
       case 'todo': if (cur.tab === 'construction') todoFrames(root); break;
       case 'kpis': if (cur.tab === 'construction') kpiFrames(root); break;
-      case 'checkins': if (cur.tab === 'service') serviceDailyFrames(root); break;
+
     }
   };
 })();

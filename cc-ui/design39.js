@@ -12,7 +12,7 @@
     if(!match)continue;
     const today=todayYMD(),year=match[3]?match[3].padStart(4,'20'):today.slice(0,4);
     const day=[year,match[1].padStart(2,'0'),match[2].padStart(2,'0')].join('-');
-    if(day<today&&Number.isFinite(Date.parse(day)))title.insertAdjacentHTML('afterend','<span class="pill aged41">Event date passed '+day+'</span>');
+    if(day<today&&Number.isFinite(Date.parse(day)))(title.parentElement.querySelector('.todo-actions37 input')||title).insertAdjacentHTML('beforebegin',ui.bubbles([{text:'Event date passed '+ui.shortDate(day),tone:'bad'}]));
   }
   const html=tasks.innerHTML;
   if(!CCProfiles.owner())return html;
@@ -121,7 +121,7 @@
    if(card.matches('.todo,.chat-card24,.dashboard-box24'))continue;
    card.classList.add('frame39');
    const buttons=card.querySelector(':scope>.acts,:scope>.actions38');
-   if(buttons)footer(buttons);
+   if(buttons&&!card.matches('[data-cycle],[data-command-task],.needs-board34 article'))footer(buttons);
    const parts=longCards.get(card);
    if(parts){
     const body=document.createElement('div');body.className='clamp39';parts[0].before(body);body.append(...parts);
@@ -162,8 +162,6 @@
     group.classList.add('grid38');
     for(const n of all(group,':scope>.card')){
      n.dataset.tone=n.classList.contains('bad')?'red':'amber';
-     const buttons=all(n,'a.btn,button'),footer=document.createElement('div');
-     footer.className='acts';footer.append(...buttons);n.append(footer);
     }
    }
   }
@@ -224,17 +222,12 @@
     const labels=all(table,'thead th').map(n=>n.textContent);
     for(const row of all(table,'tbody tr'))[...row.cells].slice(1).forEach((c,i)=>{c.dataset.day39=labels[i+1];if(!c.textContent.trim())c.classList.add('empty39')});
    }
-   const dates=all(view,'thead th').filter(n=>/holiday/i.test(n.textContent)).map(n=>n.textContent.replace(/holiday/ig,'').trim());
-   if(dates.length&&!view.querySelector('.tag39.hot')){const chip=document.createElement('p');chip.className='tag39 hot';chip.textContent='Holiday markouts: '+dates.join(' and ');view.prepend(chip)}
+
   }
   if(sub()==='checkins')for(const n of all(view,'.item38'))if(/issue|concern/i.test(n.querySelector('.pill')?.textContent||'')&&!/no issue/i.test(n.textContent))n.dataset.tone='amber';
   if(sub()==='materials'&&cur.tab==='service'){
    const incoming=view.querySelector('[data-service-section31="incoming"]'),order=view.querySelector('[data-service-section31="order"]');
    if(order&&incoming)order.before(incoming);
-  }
-  if(sub()==='materials')for(const t of all(view,'table:has([data-lead-row27])')){
-   t.classList.add('materials39');const headings=all(t,'thead th').map(h=>h.textContent);
-   for(const row of all(t,'tr[data-lead-row27]'))[...row.cells].forEach((c,i)=>c.dataset.label=headings[i]);
   }
   if(sub()==='review'||cur.tab==='bonus'){
    const host=view.querySelector('[data-ccview]');
@@ -269,7 +262,7 @@
    }
    if(!view.contains(grid)||innerWidth<1100)continue;
    const floor=grid.classList.contains('manager-grid')?310:340;
-   const count=Math.max(1,Math.floor((width+16)/(floor+16)));
+   const count=grid.matches('.commissions44>.grid38')?4:grid.matches('.manager-grid')?3:Math.max(1,Math.floor((width+16)/(floor+16)));
    grid.style.setProperty('--columns44',String(count));
   }
  }

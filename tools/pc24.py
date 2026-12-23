@@ -152,6 +152,34 @@ def idea_candidates(root=CO):
     return result
 
 
+def merge_parking(path, original, proposed):
+    # Only insert new records or apply untouched producer fields.
+    before = original['docs']
+    for attempt in range(4):
+        raw = path.read_bytes() if path.exists() else None
+        latest = json.loads(raw.decode('utf-8-sig')) if raw else {'docs': {}}
+        docs = latest['docs']
+        changed = False
+        for key, row in proposed['docs'].items():
+            if key not in before:
+                if key not in docs:
+                    docs[key] = row
+                    changed = True
+            elif key in docs and docs[key] == before[key] and row != before[key]:
+                docs[key].update({k:v for k,v in row.items() if before[key].get(k) != v})
+                changed = True
+        if not changed:
+            return False
+        latest['updatedAt'] = stamp()
+        temp = path.with_suffix('.parking.tmp')
+        temp.write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding='utf8')
+        if (path.read_bytes() if path.exists() else None) != raw:
+            continue
+        temp.replace(path)
+        return True
+    raise RuntimeError('Parking board changed during ingest. Will retry next pass.')
+
+
 def parking(graph=None):
     candidates = idea_candidates()
     if graph:
@@ -166,7 +194,8 @@ def parking(graph=None):
             candidates.append({'title': m['subject'], 'text': m.get('bodyPreview', ''),
                 'source': 'Self / flagged idea email', 'sourceId': m['id'], 'createdAt': m.get('receivedDateTime') or stamp()})
     path = CO / 'boards/parking/items.json'
-    value = read(path, {'docs': {}})
+    original = json.loads(path.read_text('utf-8-sig')) if path.exists() else {'docs': {}}
+    value = json.loads(json.dumps(original))
     added, withdrawn = 0, 0
     eligible = {row['sourceId'] for row in candidates if row['source'] == 'Self / flagged idea email'}
     if graph:
@@ -183,9 +212,8 @@ def parking(graph=None):
             value['docs'][key] = {**row, 'kind': 'personal' if row['source'].startswith('iPhone') else 'business',
                                  'lane': 'idea', 'createdAt': row.get('createdAt') or stamp(), 'sourceVerified24': True}
             added += 1
-    if added or withdrawn or graph:
-        value['updatedAt'] = stamp()
-        write(path, value)
+    if value != original:
+        merge_parking(path, original, value)
     return {'added': added, 'sources': len(candidates), 'withdrawnUnverified': withdrawn}
 
 
