@@ -413,7 +413,7 @@ def merge_plans(baseline, current, plans, sources, now):
                 stamp,latest=max(dated,key=lambda pair:pair[0]);row['sourceDate']=latest['sourceDate']
                 if latest.get('sourceLink'):row['sourceLink']=latest['sourceLink']
                 if stamp.date()<now.date():
-                    row['why']='At '+latest['sourceDate']+', the source recorded: '+row['why']+' Later completion has not been verified.'
+                    row['why']=row['why'].strip()
                     row.update(currentCompletionVerified=False,sourceAsOf=latest['sourceDate'])
             if not row.get('sourceDate'):
                 row.update(sourceDateKind='not_supplied',sourceOriginalDateUnavailable=True,

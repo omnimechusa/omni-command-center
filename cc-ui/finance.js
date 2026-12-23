@@ -638,7 +638,7 @@
       line('Older drafts',older)+DataTable(['Month','Billed'],months.map(m=>[monthLabel(m.key),cents(m.amount)]).concat([['Year to date',cents(ytd)]]));
     return Stats(tile('Billed this month',cents(billed),stale(b)+groups.map(g=>line(...g)).join('')+
       (b.draftFailed?'<small>Last good drafts · '+esc(b.draftAsOf)+'</small>':'')+compare,body)+
-      tile('Amount due',cents(due),stale(b)+'<small>Paid '+cents(paid)+'</small><small>All open A/R '+usd(ar?.total)+'</small>',body)+card);
+      tile('Amount due',cents(due),'<small>Unpaid share of the QuickBooks invoices in this billing period. Older open invoices are in aging.</small>'+stale(b)+'<small>Paid '+cents(paid)+'</small><small>All open A/R '+usd(ar?.total)+'</small>',body)+card);
   }
   let lastAP;
   async function currentAP(){

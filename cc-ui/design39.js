@@ -39,10 +39,10 @@
  },true);
  function dateLabel(v){
   const d=new Date(v);if(!Number.isFinite(d.getTime()))return '';
-  return d.toLocaleDateString('en-US',{weekday:'short'})+' '+(d.getMonth()+1)+'/'+d.getDate();
+  return ui.shortDate(v);
  }
  function readable(v){
-  return v.replace(/\b\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?/g,dateLabel)
+  return ui.displayDates(v.replace(/\b\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?/g,dateLabel))
    .replace(/\b[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\b/ig,'')
    .replace(/\b(?:ok[:\s]+(?:false|true)|source:|writer:|board notes|agents?\.json)\b/ig,'')
    .replace(/(?:^|\s)(?:[a-z]:\\|\/(?:mnt|Users)\/)\S+|\S+\.json\b/ig,' ')
@@ -52,7 +52,10 @@
   const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
   for(let t;t=tree.nextNode();)if(t.data.trim()&&!t.parentElement.closest('script,style,textarea,select,option,.job39,.mailbody,.quote,.cc-email-signature-preview,[contenteditable]'))nodes.push(t);
   for(const t of nodes){
-   const original=t.data,raw=t.parentElement.closest('.mailbody')?original:readable(original);
+   const original=t.data;
+   let raw=t.parentElement.closest('.mailbody')?original:readable(original);
+   if(cur.tab==='marketing')raw=raw.replace(/^.*META_(?:PAGE_ID|IG_USER_ID|PAGE_TOKEN).*$/gim,"Instagram and Facebook posting isn't connected on the PC.").replace(/Sources:\s*and\s*\(read-only WordPress receipts\)/i,'WordPress receipts (read only)');
+   if(cur.tab==='permits')raw=raw.replace(/\bEXPIRED\*+/gi,'Expired').replace(/^error$/i,"Couldn't check").replace(/^needs[_ ]login$/i,'Needs login');
    const re=/(?:#\s*|\b(?:job|project)\s*#?\s*)\d{4,8}(?:-\d+)?\b|\b(?:[A-Z]{1,2}-?)?(?:2[0-9]|9[0-9])\d{3,4}(?:-\d+)?(?=\s+[A-Z])/gi;
    if(!re.test(raw)){if(original!==raw)t.data=raw;continue;}
    const parts=[];let i=0;re.lastIndex=0;
@@ -194,7 +197,7 @@
     filter.add(new Option(label,label));
     for(const card of all(group,'.grid38>.card')){
      const title=card.querySelector('h3')?.textContent||'';
-     const problem=card.matches('.warn,.bad,[data-tone=amber],[data-tone=red]')||/problem|behind|over budget|at risk|negative|losing/i.test(card.textContent);
+     const problem=card.hasAttribute('data-over-budget')||card.matches('.warn,.bad,[data-tone=amber],[data-tone=red]')||/problem|behind|over budget|at risk|negative|losing/i.test(card.textContent);
      if(problem)card.dataset.tone='amber';
      jobs.push({card,label,no:Number(title.match(/\d{4,}/)?.[0]||Infinity),problem});
     }
@@ -204,9 +207,9 @@
    if(!jobs.length){controls.remove();grid.remove();return}
    jobs.sort((a,b)=>Number(b.problem)-Number(a.problem)||a.no-b.no);
    const closed=document.createElement('details'),summary=document.createElement('summary'),archive=document.createElement('div');
-   archive.className='grid39';closed.open=true;closed.append(summary,archive);
+   archive.className='grid39';closed.open=false;closed.append(summary,archive);
    for(const job of jobs){
-    job.closed=/^(complete|completed|closed|void|cancelled|work complete)$/i.test(job.card.querySelector('h3 .bubble38')?.textContent.trim()||'');
+    job.closed=/^(complete|completed|closed|void|cancelled|work complete)$/i.test(job.card.dataset.jobStatus||job.card.querySelector('h3 .bubble38,.pill,.fact44')?.textContent.trim()||'');
     (job.closed?archive:grid).append(job.card);
    }
    grid.after(closed,...summaries);groups.forEach(n=>n.remove());
@@ -408,6 +411,16 @@ if(!main.querySelector(':scope>.stats38')){
  if(sections.length){main.insertAdjacentHTML('afterbegin',ui.Stats(sections.map((n,i)=>ui.StatTile(all(n,'.card:not(.card .card)').filter(x=>!x.closest('details:not(.r24-list)')).length,['Ideas','Parked','Suggested'][i])).join('')));tiles(main)}
  else {const top=main.querySelector('.stats38');if(top)main.prepend(top)}
 }}cards();words(view);
+  if(cur.tab==='marketing')for(const img of all(view,'article img,.card img')){
+    if(/logo33|brand\/logo|omni[-_ ]?logo/i.test(img.getAttribute('src')||''))img.remove();
+  }
+  if(cur.tab==='finance'&&sub()==='ar'){
+   const notes={'Open invoices in aging detail':'All unpaid invoices before applying credits, across billing periods.','Unapplied payments and credits':'Payments and credits not yet matched to invoices reduce what customers owe.','Net A/R (books)':'The book balance includes credits and other ledger adjustments.','Retainage':'Payment held until contract conditions are met. Shown separately.'};
+   for(const tile of all(view,'.stats38>*')){
+    const label=tile.querySelector('.l,small')?.textContent.trim();
+    if(notes[label]&&!tile.querySelector('[data-ar-note]'))tile.insertAdjacentHTML('beforeend','<small data-ar-note>'+notes[label]+'</small>');
+   }
+  }
   const tablePage=['finance','hr','permits'].includes(cur.tab)||cur.tab==='bonus'||['construction','service'].includes(cur.tab)&&['callbacks','timecards','warranty'].includes(sub());
   if(tablePage)for(const table of all(view,'table:not(.materials39)')){
     if(table.closest('[data-ccview]')||table.classList.contains('aging-mini'))continue;
@@ -434,7 +447,7 @@ if(!main.querySelector(':scope>.stats38')){
  render=async function(...args){
   const key=cur.tab+'/'+sub();
   const result=await renderBefore.apply(this,args);
-  if(key===cur.tab+'/'+sub()){if(areas.has(cur.tab))decorate();else CCLayout35.buildNav();}
+  if(key===cur.tab+'/'+sub()){if(areas.has(cur.tab)&&!view.dataset.restored)decorate();else CCLayout35.buildNav();}
   return result;
  };
  let busy=false;

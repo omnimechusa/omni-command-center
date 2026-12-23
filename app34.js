@@ -99,14 +99,17 @@
     const action=(key,label)=>'<button class="btn" data-x="commandTask" data-id="'+id+'" data-title="'+title+'" data-action="'+key+'">'+label+'</button>';
     const change='<label><input aria-label="Pick a date" type="date" id="date-'+id+'" value="'+esc(row.due)+'"></label>'+action('date','Set date');
     const e=row.evidence;
-    return '<article class="card" data-command-task="'+id+'"><b>'+title+'</b><div class="acts">'+
-      CCUI.bubbles([{text:'since '+commandMD(row.original||row.created||commandDay()),tone:'plain'},CCUI.dueFact(row.due),{text:e?'You emailed '+e.contact+' '+CCUI.shortDate(e.localDate):''}],true)+action('done','Done')+(row.idea?action('do','Make it a to-do')+action('move','Move to Ideas'):change+action('idea','This is an idea'))+'</div></article>';
+    return '<article class="card" data-command-task="'+id+'"><b>'+title+'</b>'+(e?CCUI.bubbles([{text:'You emailed '+e.contact+' '+CCUI.shortDate(e.localDate)}]):'')+'<div class="acts">'+
+      CCUI.bubbles([{text:'since '+commandMD(row.original||row.created||commandDay()),tone:'plain'},CCUI.dueFact(row.due)],true)+action('done','Done')+(row.idea?action('do','Make it a to-do')+action('move','Move to Ideas'):change+action('idea','This is an idea'))+'</div></article>';
   }
   const renderToday=V.command_today;
   V.command_today=async function () {
     const identity=CCProfiles.epoch;
-    const [html,messages,runner]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[],
-      CCProfiles.owner()?boardRead18('infrastructure/jobboard-login.json').catch(()=>null):null]);
+    const [html,messages,runner,formsState,repairs,lateInvoices]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[],
+      CCProfiles.owner()?boardRead18('infrastructure/jobboard-login.json').catch(()=>null):null,
+      CCProfiles.owner()?boardRead18('forms/pull-status.json').catch(()=>null):null,
+      CCProfiles.owner()?dbLoad('cc','repair-results',0).catch(()=>null):null,
+      CCProfiles.owner()?window.overdueInvoices34?.().catch(()=>[]):[]]);
     CCProfiles.stable(identity);
     const doc=new DOMParser().parseFromString(html,'text/html');
     const previous=doc.querySelector('.dashboard24');
@@ -131,7 +134,7 @@
       const rank=x=>!x.original?3:x.original===today?0:x.original<today?1:2;
       tasks.sort((a,b)=>rank(a)-rank(b)||(rank(a)===1?b.original.localeCompare(a.original):a.original.localeCompare(b.original)));
       for(const task of tasks){
-        if(clear(task.id,task.title,task.title))continue;
+        if(clear(task.id,task.title,task.title)||!task.idea&&(!task.due||task.due>today))continue;
         (task.idea?ideas:plate).push(taskCard(task));
       }
       if(plate.length)plate[0]='<h3>On my plate</h3>'+plate[0];
@@ -145,8 +148,8 @@
       const date=/^\d{4}-\d\d-\d\d/.test(when||'')?when.slice(0,10):'';
       const link=new DOMParser().parseFromString(html,'text/html').body.firstElementChild;
       const reason=link.querySelector('small')?.textContent||'';
-      const dateMatch=reason.match(/\b(\d{4}-\d{2}-\d{2})\b|\b(\d{1,2})\/(\d{1,2})\b/);
-      const due=link.dataset.due||dateMatch?.[1]||(dateMatch?today.slice(0,4)+'-'+dateMatch[2].padStart(2,'0')+'-'+dateMatch[3].padStart(2,'0'):/due today/i.test(reason)?today:'');
+      const dateMatch=reason.match(/\b(\d{4}-\d{2}-\d{2})\b|\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/);
+      const due=link.dataset.due||dateMatch?.[1]||(dateMatch?(dateMatch[4]?.padStart(4,'20')||today.slice(0,4))+'-'+dateMatch[2].padStart(2,'0')+'-'+dateMatch[3].padStart(2,'0'):/due today/i.test(reason)?today:'');
       const reasonText=reason.replace(dateMatch?.[0]||'','').replace(/\b(?:mon|tue|wed|thu|fri|sat|sun|overdue|due today|due)\b/ig,'').trim();
       link.querySelectorAll('small').forEach(n=>n.remove());
       link.classList.remove('card','btn');
@@ -157,6 +160,17 @@
     };
     const countRows=(tab, rows)=>{
       for(const row of rows) {
+        if(owner){
+          const s=row.dataset.s,reason=row.querySelector('small')?.textContent||'',text=row.textContent;
+          const due=row.dataset.due||reason.match(/\b20\d\d-\d\d-\d\d\b/)?.[0];
+          const state=repairs?.docs?.[row.dataset.ref];
+          const approval=/\b(?:needs? (?:your |tom.s )?(?:approval|ok)|approve|approval required|waiting for tom)\b/i.test(text)&&!/\b(?:approved|already approved|no approval)\b/i.test(text);
+          const include=tab==='command'&&s==='incidents'&&!['Running','Fixed'].includes(state?.status)||
+            tab==='sales'&&(s==='due'&&due&&due<=days1204(today,3)&&due>=today||s==='followups'&&due&&due<=today)||
+            tab==='permits'&&/failed|needs? (?:login|payment)|pay (?:fee|permit)|login required/i.test(text)||
+            s==='act'&&approval;
+          if(!include)continue;
+        }
         const key=tab+'|'+(row.dataset.ref?row.dataset.s+'|'+row.dataset.ref:row.textContent.trim());
         if (!seen.has(key)) {
           seen.add(key);
@@ -173,8 +187,14 @@
       if(row.dataset.s==='checkins'&&!checkins.some(title=>row.textContent.trim().startsWith(title)))continue;
       countRows(row.dataset.tab,[row]);
     }
+    if(owner)for(const invoice of lateInvoices||[]){
+      const id='finance|collections|'+invoice.id;
+      if(clear(id,invoice.title,''))continue;
+      const link='<button data-x="openItem24" data-tab="finance" data-s="collections" data-ref="'+esc(invoice.id)+'" data-due="'+esc(invoice.due)+'"><b>'+esc(invoice.title)+'</b><small>Over 60 days late</small></button>';
+      panels.get('finance')?.push(decorate(id,invoice.title,'Collections',null,link));
+    }
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
-    if(runner?.state==='signed-out'&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',runner.asOf,
+    if((formsState?.reason==='BuildOps is signed out'||!formsState&&runner?.state==='signed-out')&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',formsState?.at||runner?.asOf,
       '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>'));
     const inventory=[];
     for(const [tab,rows] of panels) {
@@ -183,7 +203,7 @@
       for(const [key,label] of subsOf(tab)) {
         if (['act','today','checkins'].includes(key) || existing.has(key)) continue;
         const count=Number(BADGE[tab+'_'+key]);
-        if(owner&&tab==='command'&&['todo','email'].includes(key))continue;
+        if(owner)continue;
         if(count>0){
           const id=tab+'|group|'+key;
           if(owner&&clear(id,label,label))continue;
@@ -496,10 +516,19 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const open=[...unique.values()].filter(row=>cents(row.open)>0).filter(row=>!exactPaid(row,at,receipts?.receipts));
     return {open,at,current,state:state?.docs||{},reconciled:rows.length-open.length,bankAsOf:receipts?.updatedAt};
   };
+  window.overdueInvoices34=async()=>{
+    if(!isTom()||!CCProfiles.allowedTab('finance','collections'))return [];
+    const ledger=await loadInvoiceData(),cutoff=days1204(todayYMD(),-60);
+    if(!ledger.current)return [];
+    return ledger.open.filter(r=>{
+      const state=ledger.state[invoiceId(r)];
+      return r.due&&r.due<cutoff&&state?.status!=='dismissed'&&!(Date.parse(state?.until)>Date.now());
+    }).sort(byDue).map(r=>({id:invoiceId(r),title:'Invoice '+(r.num||r.id)+' · '+(r.c||r.customer||''),due:r.due}));
+  };
   const bankReceiptStatus=ledger=>ledger.bankAsOf?'<p>Verified bank deposit reconciliation '+financialDate(ledger.bankAsOf)+'</p>':'<p>Awaiting a bank transaction export and verified invoice references. Review the bank before chasing payment.</p>';
   const byDue=(a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.num||'').localeCompare(String(b.num||''));
   const rowText=row=>'Could you confirm the payment status for invoice '+String(row.num||row.id||'')+
-   ' for '+cashLabel(+row.open)+(row.due?' (due '+row.due+')':'')+'? If payment is already on the way, please share the date and reference. Thanks!';
+   ' for '+cashLabel(+row.open)+(row.due?' (due '+CCUI.shortDate(row.due)+')':'')+'? If payment is already on the way, please share the date and reference. Thanks!';
   const draftSubject=row=>'Payment follow-up · invoice '+String(row.num||row.id||'');
   let invoiceMap=new Map();
   V.finance_collections=async()=>{
@@ -522,7 +551,8 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const heading=bucket===lastBucket?'':'<h3 class="collection-age">'+esc(bucket==='Current'?bucket:bucket+' days past due')+'</h3>';
       lastBucket=bucket;
       const title=String(row.c||row.customer||'Customer').replace(/:\s*((?:SA)?\d+(?:-\d+)?)$/i,' / #$1').replace(/:/g,' / ');
-      return heading+'<article class="card"><h3>'+esc(title)+'</h3>'+fact18('Invoice',row.num||row.id)+
+      const contact=row.billingRecipient||row.billingContact||row.contact||{};
+      return heading+'<article class="card" data-contact-source="Invoice billing contact" data-recipient="'+esc(contact.email||'')+'" data-given="'+esc(contact.firstName||contact.first||'')+'"><h3>'+esc(title)+'</h3>'+fact18('Invoice',row.num||row.id)+
        fact18('Open',cashLabel(+row.open))+fact18('Due',row.due)+'<label>Subject<input data-collections-subject34 value="'+esc(draftSubject(row))+
        '"></label><label>Draft<textarea data-collections-body34 rows="4">'+esc(rowText(row))+'</textarea></label><div class="acts">'+controls(id,ledger.current)+'</div></article>';
      }).join('')||'<p>No open collection cards in the current data.</p>')+'</div>';
@@ -875,6 +905,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const lane=row=>row.lane==='idea'?'idea':'parking';
     const lot=new Set();
     const items=docsOf(main).filter(row=>{
+      if(/^(DONE|DECISION)\b/i.test(String(row.title||row.name||'').replace(/^[#*\s]+/,'')))return false;
       if(row.source!=='claude/PARKING-LOT.md')return true;
       const title=String(row.title||'').replace(/[*#]+/g,'').trim();
       if(!/^(IDEA|PARKED)\b/i.test(title))return false;
@@ -893,10 +924,16 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const sorted=rows.filter(r=>!r.movedTo&&!r._deleted).sort((a,b)=>Number(Boolean(a.skippedAt))-Number(Boolean(b.skippedAt))||String(b.createdAt||b.sourceDate||'').localeCompare(String(a.createdAt||a.sourceDate||'')));
       const card=r=>{
         ideaRows.set(group+'|'+r.id,r);
-        const clean=s=>r.source==='claude/PARKING-LOT.md'?String(s).replace(/\*\*|##/g,'').trim():s;
+        const clean=s=>{
+          const text=String(s||'').replace(/^At .{1,50}?, the source recorded:\s*/i,'').replace(/Later completion has not been verified\.?/ig,'').trim();
+          if(r.source==='claude/PARKING-LOT.md')return text.replace(/\*\*|##/g,'').trim();
+          if(!/apple|notes/i.test(r.source||''))return text;
+          const terms=String(r.title||'').toLowerCase().match(/[a-z]{4,}/g)||[];
+          return text.split(/\n+|\s+[•·]\s+/).filter((line,i)=>!i||terms.some(t=>line.toLowerCase().includes(t))).join(' ');
+        };
         return '<article class="card"><h3>'+esc(clean(r.title||r.name||r.text||'Idea'))+'</h3>'+
-         CCUI.bubbles([{text:r.source,tone:'plain'},{text:CCUI.shortDate(r.sourceDate||r.createdAt)},{text:r.kind||'business',tone:'plain'},{text:r.status||ideaGroups[group],tone:'plain'}],true)+
-         (r.text&&r.text!==r.title?'<p>'+esc(clean(r.text))+'</p>':'')+(r.why?'<p>'+esc(r.why)+'</p>':'')+
+         CCUI.bubbles([{text:r.source,tone:'plain'},{text:CCUI.shortDate(r.sourceDate||r.createdAt,true)},{text:r.kind||'business',tone:'plain'},{text:r.status||ideaGroups[group],tone:'plain'}],true)+
+         (r.text&&r.text!==r.title?'<p>'+esc(clean(r.text))+'</p>':'')+(r.why?'<p>'+esc(clean(r.why))+'</p>':'')+
          source1204(r.sourceLink,'Open source')+'<div class="acts">'+(group==='suggestion'?
           '<button class="btn" data-x="ideaAction34" data-group="suggestion" data-action="keep" data-id="'+esc(r.id)+'">Keep</button>':'')+
          ['done','skip','delete'].map(action=>'<button class="btn" data-x="ideaAction34" data-action="'+action+

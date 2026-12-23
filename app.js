@@ -497,11 +497,11 @@ function paintNav() {
 let seq = 0, lastKey = '', lastPaintedHtml = '', routeRefreshTimer12 = 0;
 // Memory-only DOM reuse: renderers still read/validate their sources and restore
 // controller maps before an unchanged route can reuse its already wired nodes.
-const routeDOM33=new Map();let routeGeneration33=0,paintedGeneration33=-1,paintedEpoch33=-1,paintedPerson33='';
+let paintedAt=0;const routeDOM33=new Map();let routeGeneration33=0,paintedGeneration33=-1,paintedEpoch33=-1,paintedPerson33='';
 window.CCRouteCache33={invalidate(){routeGeneration33++;routeDOM33.clear();},get size(){return routeDOM33.size;}};
 function rememberDOM33(){
  if(!lastKey||!lastPaintedHtml||view.querySelector('.loading,[data-ccview],.ccview,#native-tool,iframe,[data-week-family],[data-pay46]')||paintedEpoch33!==CCProfiles.epoch||paintedPerson33!==CCProfiles.cacheKey||paintedGeneration33!==routeGeneration33)return;
- const fragment=document.createDocumentFragment();fragment.append(...view.childNodes);routeDOM33.set(lastKey,{fragment,html:lastPaintedHtml,epoch:paintedEpoch33,person:paintedPerson33,generation:paintedGeneration33});
+ const fragment=document.createDocumentFragment();fragment.append(...view.childNodes);routeDOM33.set(lastKey,{fragment,at:paintedAt,compact:view.hasAttribute('data-compact'),html:lastPaintedHtml,epoch:paintedEpoch33,person:paintedPerson33,generation:paintedGeneration33});
  while(routeDOM33.size>6||[...routeDOM33.values()].reduce((n,r)=>n+r.html.length,0)>8000000){routeDOM33.delete(routeDOM33.keys().next().value);}
 }
 
@@ -578,7 +578,7 @@ async function render() {
   if(!DEMO&&!account)return signInScreen();
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
   document.body.classList.remove('account-blocked23');
-  const my = ++seq; refreshSeat();
+  const my = ++seq; view.removeAttribute('data-restored');refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
   const cached = routeDOM33.get(key);
@@ -589,6 +589,12 @@ async function render() {
     view.replaceChildren(cached.fragment);
     routeDOM33.delete(key);
     lastPaintedHtml = cached.html;
+    view.toggleAttribute('data-compact',cached.compact);
+    if(/^(command_email|service_(reports|maintenance|materials|review)|construction_(materials|review))$/.test(key)&&Date.now()-cached.at<30000){
+      view.dataset.restored=key;lastKey=key;paintedAt=cached.at;view.inert=false;view.removeAttribute('aria-busy');
+      scheduleRouteRefresh12(key,routeReads1204.get(key)||new Set());
+      return;
+    }
     view.inert = true;
     view.setAttribute('aria-busy', 'true');
   } else if (!same) { rememberDOM33(); lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
@@ -607,7 +613,7 @@ async function render() {
       lastPaintedHtml = html;
       wire?.();
     }
-    paintedEpoch33=CCProfiles.epoch;paintedPerson33=CCProfiles.cacheKey;paintedGeneration33=routeGeneration33;
+    paintedAt=Date.now();paintedEpoch33=CCProfiles.epoch;paintedPerson33=CCProfiles.cacheKey;paintedGeneration33=routeGeneration33;
     if(!reuse){window.CCPresentation.present();CCRound9.present(view,cur.tab,sub());}
     showRouteSource(cur.tab);
     showRouteFreshness(key, reads);
@@ -864,8 +870,8 @@ V.marketing_content = async () => {
 V.marketing_site = async () => {
   const d = await L.site(); const days = Object.values(d.docs || {}).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const s = days[0]; if (!s) return '<div class="empty">No site checks yet.</div>'; const k = s.kpis || {};
-  let h = `<div class="muted">omnimechusa.com · check of ${esc(s.date)}</div><div class="kpis">${kpi(k.speedHomeMob ?? '–', 'Phone speed (home)', k.speedHomeMob < 90 ? 'warn' : '')}${kpi(k.gscClicks28 ?? '–', 'Google clicks, 28d')}${kpi(k.ga4Sessions28 ?? '–', 'Site visits, 28d')}${kpi((k.leadsReal ?? '–') + '', 'Real leads (window)', k.leadsReal ? 'hot' : '')}</div>`;
-  h += `<div class="kpis" style="margin-top:8px">${kpi(k.gscImpr28?.toLocaleString('en-US') ?? '–', 'Google impressions')}${kpi(k.aiReferrals28 ?? '–', 'AI referrals')}${kpi(k.socialViews28 ?? '–', 'Social views')}${kpi(k.indexed ?? '–', 'Pages indexed')}</div>`;
+  let h = `<div class="muted">omnimechusa.com · check of ${esc(s.date)}</div><div class="kpis">${kpi(k.speedHomeMob ?? '–', 'Phone speed (home)', k.speedHomeMob < 90 ? 'warn' : '')}${kpi(k.gscClicks28 ?? '–', 'Google clicks, 28d')}${kpi(k.ga4Sessions28 ?? '–', 'Site visits, 28d')}${k.leadsReal==null?'':kpi((k.leadsReal ?? '–') + '', 'Real leads (window)', k.leadsReal ? 'hot' : '')}</div>`;
+  h += `<div class="kpis" style="margin-top:8px">${kpi(k.gscImpr28?.toLocaleString('en-US') ?? '–', 'Google impressions')}${kpi(k.aiReferrals28 ?? '–', 'AI referrals')}${k.socialViews28==null?'':kpi(k.socialViews28, 'Social views')}${k.indexed==null?'':kpi(k.indexed, 'Pages indexed')}</div>`;
   if ((s.leads || []).length) h += '<h2>Leads</h2>' + s.leads.map(l => `<div class="card good"><div class="t">${esc(l.name || l.channel || 'Lead')}</div><div class="s">${esc(l.channel || '')} · ${esc(l.source || '')}</div>${l.summary || l.text ? `<div class="p">${esc(l.summary || l.text)}</div>` : ''}</div>`).join('');
   if ((s.issues || []).length) h += '<h2>Issues</h2>' + s.issues.map(i => `<div class="card flag"><div class="t">${esc(i.text)}</div><div class="s">Fix: ${esc(i.fix || '')} (${esc(i.who || '')})</div></div>`).join('');
   if ((s.fixed || []).length) h += '<h2>Fixed</h2>' + s.fixed.map(f => `<div class="card good"><div class="p">${esc(f)}</div></div>`).join('');

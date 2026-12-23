@@ -138,7 +138,7 @@
     {text:CCUI.shortDate(r.orderedAt)},{text:days==null?'':days+' days',tone:days>90?'bad':'plain'},
     r.eta?{...CCUI.dueFact(r.eta),text:'ETA '+(CCUI.shortDate(r.eta)||r.eta)}:null,
     {text:r.etaAskedAt?'Last asked '+CCUI.shortDate(r.etaAskedAt)+' '+(r.etaAskedBy||''):'',tone:'plain'},
-    {text:r.status,tone:/late|failed/i.test(r.status)?'bad':/review|waiting/i.test(r.status)?'amber':'plain'},
+    {text:!r.po&&/^not ordered$/i.test(r.status)?'':r.status,tone:/late|failed/i.test(r.status)?'bad':/review|waiting/i.test(r.status)?'amber':'plain'},
     {text:days>90?'Review for closeout':'',tone:'amber'},
     ...(r.notes||[]).map(n=>({text:typeof n==='string'?n:[n.text,n.who,CCUI.shortDate(n.at)].filter(Boolean).join(' '),tone:'plain'}))
    ].filter(f=>f&&f.text&&!/^[-—]$/.test(f.text));
@@ -151,10 +151,12 @@
   };
   const sections=[...groups];
   const deferred={
-   area, closed:()=>table(closed), reference:()=>previousLeads[area]()
+   area, old:()=>table(oldRows), closed:()=>table(closed), reference:()=>previousLeads[area]()
   };
   leadDeferred33.set(area,deferred);
-  const groupHtml=rows.length?'<button class="btn" data-x="leadDraft27" data-vendor="'+esc(state.vendor||'')+'">Draft ETA request per vendor</button>'+table(rows):'';
+  const oldPO=r=>!!r.po&&!r.receivedAt&&!/^(received|complete|closed)$/i.test(r.status)&&Date.parse(todayYMD())-Date.parse(String(r.orderedAt||'').slice(0,10))>90*86400000;
+  const oldRows=rows.filter(oldPO);
+  const groupHtml=rows.length?'<button class="btn" data-x="leadDraft27" data-vendor="'+esc(state.vendor||'')+'">Draft ETA request per vendor</button>'+table(rows.filter(r=>!oldPO(r)))+(oldRows.length?'<details data-lead-deferred33="old" data-area33="'+area+'"><summary>Old POs to close out ('+oldRows.length+')</summary><div data-deferred-body33></div></details>':''):'';
   const deferred33=(kind,title)=>'<details class="reference27" data-lead-deferred33="'+kind+'" data-area33="'+area+'"><summary>'+title+'</summary><div data-deferred-body33></div></details>';
   const bulk='<div class="acts"><b class="lead-selected27">'+leadSelection.size+' selected</b>'+['received','complete','cancelled','eta','note'].map(a=>'<button class="btn" data-x="leadEdit27" data-action="'+a+'" data-bulk="1">Bulk '+a+'</button>').join('')+[1,7,14,30].map(n=>'<button class="btn" data-x="leadApply27" data-action="push" data-value="'+n+'" data-bulk="1">Bulk +'+n+'</button>').join('')+'</div>';
   setCount(area,'leadtime',all.filter(r=>!core.leadClosed(r)).filter(r=>!core.leadQuiet(r,todayYMD())&&leadTimes.alertsFor([r]).some(a=>['red','amber'].includes(a.severity))).length);

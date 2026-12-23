@@ -244,6 +244,20 @@
     replace(card, data);
   }
 
+  function contextFacts(card){
+    const nodes=[...card.querySelectorAll(':scope > .s')].filter(n=>!n.querySelector('a,input,button,textarea')&&n.textContent.length<135);
+    const facts=nodes.flatMap(n=>n.textContent.trim().split(/\s+·\s+/).map(text=>({text,tone:/late|overdue/i.test(text)?'bad':'plain'})));
+    if(facts.length){
+      nodes[0].insertAdjacentHTML('beforebegin',CCUI.bubbles(facts,true));
+      nodes.forEach(n=>n.remove());
+    }
+  }
+  function contactFields(card,fields,address,message){
+    const source=address&&card.dataset.contactSource?CCUI.bubbles([{text:'Contact from '+card.dataset.contactSource,tone:'plain'}]):'';
+    if(address&&String(message||'').trim())return source+fields;
+    const note=address?'No email found':'No contact on file';
+    return source+CCUI.bubbles([{text:note,tone:'amber'}])+'<details class="contact-lookup"><summary class="btn">Find contact</summary><p>Check the original thread, BuildOps contact or job folder before using an address.</p>'+fields+'</details>';
+  }
   function followupCard(card) {
     const compose = card.querySelector('.followup-compose31');
     if (!compose) return;
@@ -258,7 +272,8 @@
     const result = compose.querySelector('[role="status"]')?.outerHTML || '';
     compose.remove();
     titleNode?.remove();
-    replace(card, {title, context: card.innerHTML + result, fields, actions,
+    contextFacts(card);
+    replace(card, {title, context: card.innerHTML + result, fields:contactFields(card,fields,compose.querySelector('input[type=email]')?.value,compose.querySelector('textarea')?.value), actions,
       signature: CCProfiles.owner() ? 'tom' : 'mailbox', delivery: 'Send and Save draft both include this signature.'});
   }
 
@@ -272,15 +287,15 @@
     if (!form || !body) return;
     const fields = form.innerHTML + field('Message', body);
     const context = card.querySelector('.fold + .p')?.outerHTML || '';
-    replace(card, {title, description, fields, actions, context, delivery: 'Send and Save draft include this signature.'});
+    replace(card, {title, fields, actions, context: CCUI.bubbles([{text:description,tone:'plain'}])+context, delivery: 'Send and Save draft include this signature.'});
   }
 
   function collectionCard(card) {
     const body = card.querySelector('[data-collections-body34]');
     const subject = card.querySelector('[data-collections-subject34]');
     const title = card.querySelector('h3')?.textContent.trim() || 'Invoice follow-up';
-    const to = input('data-cc-collections-to');
-    body.textContent = greeting() + '\n\n' + body.value.replace(/^Could you confirm/i, 'Can you please confirm').replace(/\s+Thanks!$/i, '');
+    const to = input('data-cc-collections-to',card.dataset.recipient);
+    body.textContent = greeting(card.dataset.given) + '\n\n' + body.value.replace(/^Could you confirm/i, 'Can you please confirm').replace(/\s+Thanks!$/i, '');
     const actions = card.querySelector('.acts');
     const button = actions?.querySelector('[data-x="collectionsDraft34"]');
     if (button) button.dataset.x = 'billingDraft38';
@@ -291,7 +306,8 @@
     subject.closest('label')?.remove();
     body.closest('label')?.remove();
     actions?.remove();
-    replace(card, {title, context: card.innerHTML, fields, actions: actions?.outerHTML || '', signature: 'billing',
+    contextFacts(card);
+    replace(card, {title, context: card.innerHTML, fields:contactFields(card,fields,to.value,body.value), actions: actions?.outerHTML || '', signature: 'billing',
       delivery: 'Save draft includes the billing signature and opens it for review in Outlook.'});
   }
 

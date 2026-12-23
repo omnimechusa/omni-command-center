@@ -35,8 +35,8 @@
  }
  function cardFacts(el){
   if(el.closest('table,li,ul,ol,.cc-email-card,.chat-card24,.chat-layout26,.needs-board34,.day-calendar31')||el.matches('.dashboard-box24,.todo'))return;
-  if(cur.tab==='command'&&!['incidents','today','todo'].includes(sub()))return;
-  if(['construction','service'].includes(cur.tab)&&!['todo','field','visits','reports','maintenance','checkins','timecards','closeout','warranty','callbacks','materials'].includes(sub()))return;
+  if(cur.tab==='command'&&!['incidents','today','todo','admin'].includes(sub()))return;
+  if(['construction','service'].includes(cur.tab)&&!['todo','kpis','field','visits','reports','maintenance','checkins','timecards','closeout','warranty','callbacks','materials'].includes(sub()))return;
   if(!['ideas','sales','marketing','finance','permits','hr','construction','service','command','bonus'].includes(cur.tab))return;
   const nodes=[...el.querySelectorAll(':scope>.s,:scope>.pill,:scope>small')].filter(n=>
     !n.matches('[hidden],[data-x],.source31,.source-age24')&&!n.querySelector(':not(b,strong)')&&n.textContent.trim()&&n.textContent.length<=88&&
@@ -76,9 +76,9 @@
    for(const g of view.querySelectorAll('[data-report-jump35] .seg:has(img)'))g.classList.add('photos38');
   }
   view.toggleAttribute('data-compact', ['ideas','sales','marketing','finance','permits','hr'].includes(cur.tab)||
-    cur.tab==='command'&&['today','incidents','todo'].includes(sub())||
+    cur.tab==='command'&&['today','incidents','todo','admin'].includes(sub())||
     cur.tab==='bonus'&&['bonuses','commissions','managers'].includes(sub())||
-    ['construction','service'].includes(cur.tab)&&['todo','materials','field','forms','visits','reports','maintenance','checkins','timecards','closeout','warranty'].includes(sub()));
+    ['construction','service'].includes(cur.tab)&&['todo','materials','kpis','field','forms','visits','reports','maintenance','checkins','timecards','closeout','warranty'].includes(sub()));
   ui.opsFrames?.(view);ui.emailFrames?.(view);
   const main=view.querySelector('.drawer-main18')||view;
   for(const el of view.querySelectorAll('.board-notes35,.source31'))el.hidden=true;

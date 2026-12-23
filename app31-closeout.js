@@ -25,7 +25,7 @@
   const date=row=>due34(row)||Date.parse(row.sourceModified)||0;
   return (date(a)-date(b))*(bucket<2?-1:1)||String(a.number).localeCompare(String(b.number));
  }
- const itemName=i=>[i.section||i.title,i.equipmentTag||i.equipmentName||i.tag||i.equipment||(i.id?'Item '+i.id:'')].filter((x,j,a)=>typeof x==='string'&&a.indexOf(x)===j).join(' / ');
+ const itemName=i=>[i.section||i.title,i.equipmentTag||i.equipmentName||i.tag||i.equipment||''].filter((x,j,a)=>typeof x==='string'&&a.indexOf(x)===j).join(' / ');
  const control34=(label,row,item)=>'<button class="btn closeout-x34" data-x="closeoutNotNeeded34" aria-label="'+esc(label)+
    '" title="'+esc(label)+'" data-job="'+esc(row.id)+'"'+(item?' data-item="'+esc(item.id)+'"':'')+'>'+(item?'<span>'+esc(itemName(item))+' · '+esc(item.status||'Needed')+'</span> ':'')+'<b aria-hidden="true">&#215;</b></button>';
  X.closeoutNotNeeded34=async(d,b)=>{

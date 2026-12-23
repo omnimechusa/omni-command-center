@@ -290,7 +290,7 @@
  }
  // Dashboard rows retain an exact item target; source counts are not action counts.
  window.CCCommandCounts=(tasks,total,email)=>{
-  for(const [k,n] of Object.entries({command_todo:tasks,command_today:total,command_email:email})){
+  for(const [k,n] of Object.entries({command_today:total})){
     BADGE[k]=actionCounts[k]=n;window.CCBadges27?.counts.set(k,n);
   }
  };
@@ -316,25 +316,28 @@
   if(!owner()||r.open||approving.has(r.ref))return;
   approving.add(r.ref);b.disabled=true;
   try{
-   const failure=r.incident?failureTime(r.incident):r.ref;
+   const failure=r.incident?failureTime(r.incident):r.failure||new Date().toISOString();
    await dbWrite('cc','repair-approvals',(docs,at)=>{
     const current=docs[r.ref];
     if(current?.failure===failure&&current.request!==r.repair?.request)return;
-    docs[r.ref]={failure,request:crypto.randomUUID(),at,by:CCProfiles.email};
+    docs[r.ref]={failure,review:!r.incident,request:crypto.randomUUID(),at,by:CCProfiles.email};
    });
    r.approved=r.open=true;r.repair=null;
    b.closest('article').querySelector('[data-repair-status]').innerHTML=repairFacts(r);
   }catch(e){b.disabled=false;throw e}finally{approving.delete(r.ref)}
  }
+ let incidentTimer;
  V.command_incidents=async()=>{
+  clearTimeout(incidentTimer);
+  incidentTimer=setTimeout(()=>{if(owner()&&cur.tab==='command'&&sub()==='incidents')render()},20000);
   const [approvals,results]=await Promise.all(['repair-approvals','repair-results'].map(col=>dbLoad('cc',col,0).catch(e=>{if(missing(e))return {docs:{}};throw e})));
 
   const [incidents,findings,queue,chatStatus]=await Promise.all([L.incidents(),review1204(),L.queue(),boardRead18('cc/chat-status24.json').catch(()=>({}))]);
   const rows=[...incidents.filter(r=>r.status==='needs-tom').map(r=>({ref:r.id,t:r.subject||r.system,why:r.cause||r.proposedFix||'Review the proposed repair',incident:r})),...docsOf(findings).filter(r=>['needs-tom','proposed','pending'].includes(r.status)).map(r=>({ref:r.id,t:r.title||r.subject,why:r.summary||r.text||'',finding:r})),...(await queueReview43(queue)).map(r=>({checkedAt:r.checkedAt,ref:r.id,t:r.title,why:r.text||'',project:r.project||r.proj}))];
   for(const [seat,status] of Object.entries(chatStatus.seats||{}))if(!status.ok)rows.push({ref:seat,t:'Sign in to Claude: '+seat,why:status.action||'Renew the stored Claude sign-in',session:seat});
   for(const r of rows){
-   const failure=r.incident?failureTime(r.incident):r.ref;
    const approval=approvals?.docs?.[r.ref],state=results?.docs?.[r.ref];
+   const failure=r.failure=r.incident?failureTime(r.incident):approval?.failure||r.checkedAt;
    r.approved=approval?.failure===failure&&!!approval;
    if(state&&state.failure===failure&&(!r.approved||state.request===approval.request))r.repair=state;
    r.open=r.approved&&r.repair?.status!=="Couldn't fix";
@@ -349,9 +352,28 @@
     if(incidentKeys.has(key))visible.splice(i--,1);else incidentKeys.add(key);
   }
   BADGE.command_incidents=actionCounts.command_incidents=visible.length;
-  return '<h2>Incidents</h2>'+(visible.map(r=>systemCard24(r).replace('Fix it','Approve fix').replace('Dismiss','Not now').replace('Open source','Open chat')).join('')||'<p class="empty">Nothing needs you.</p>')+(recovered.length?'<details><summary>Already recovered</summary>'+recovered.map(r=>'<h3>'+esc(r.t)+'</h3>'+repairFacts(r)).join('')+'</details>':'');
+  return '<h2>Incidents</h2>'+(visible.map(r=>systemCard24(r).replace('Fix it','Approve fix').replace('Dismiss','Not now').replace('Open source','Open chat')).join('')||'<p class="empty">Nothing needs you.</p>')+(recovered.length?'<details><summary>Already recovered</summary>'+recovered.map(r=>'<h3>'+esc(r.incident?incidentName(r.incident):'Review')+'</h3>'+repairFacts(r)).join('')+'</details>':'');
  };
- function systemCard24(r){systemMap24.set(r.ref,r);return `<article class="card" data-item24="${esc(r.ref)}"><div class="t">${esc(r.t)}</div><div data-repair-status>${repairFacts(r)}</div><p><b>What broke:</b> ${esc(r.session?'The saved Claude sign-in cannot refresh.':r.incident?.summary||r.finding?.summary||r.t)}</p><p><b>What it affects:</b> ${esc(r.session?'Work and Personal chat messages for '+r.session:r.incident?.impact||r.finding?.impact||'The source named above is waiting for a repair decision.')}</p><p><b>Already tried:</b> ${esc(r.incident?.tried||r.incident?.attemptedFix||r.finding?.tried||'No repair attempt is recorded in this finding.')}</p><details><summary>Details</summary><p>${esc(r.why)}</p></details><p>Approve the repair to queue its source and context to the right Claude project, or choose Not now.</p><div class="acts">${['fix','dismiss','snooze','source'].map(a=>button({fix:r.session?'Re-login steps':'Fix it',dismiss:'Dismiss',snooze:'Snooze',source:'Open source'}[a],'system24',`data-ref="${esc(r.ref)}" data-action="${a}" ${a==='fix'&&r.open?'disabled':''}`,a==='fix')).join('')}</div></article>`;}
+ const jobNames={
+  'field-knowledge-sync':'Field knowledge update','todo-done-check-judgment':'Completed task review','reply-drafts-morning':'Reply review','reply-drafts-midday':'Reply review','reply-drafts-evening':'Reply review',
+  'permit-check':'Permit status check','sop-sync':'Procedure update','pe-drift':'Project changes check','payroll-refresh':'Payroll check','wrapup-mon-wed':'Wrap-up check','bid-refresh':'Bid refresh','bidboard-builder':'Bid board update','field-knowledge-delta':'Field changes check','bid-refresh-evening':'Bid refresh','lucas-filing':'Filing review','content-nightly':'Marketing update','folder-manual-watch':'Folder check','systems-review':'Systems review','ideas-judgment-r27':'Ideas review','site-check-chrome':'Website check','pricer':'Pricing update','Power Automate':'Microsoft workflow check','leadtime/status.json':'Materials refresh','finance/scorecard/status.json':'Financial report refresh'
+ };
+ function incidentName(r){
+  const shift=r.id?.match(/^watch43-(morning|midday|evening)-/)?.[1];
+  const label=jobNames[r.system]||'System check';
+  return shift?shift[0].toUpperCase()+shift.slice(1)+' '+label[0].toLowerCase()+label.slice(1):label;
+ }
+ function systemCard24(r){
+  systemMap24.set(r.ref,r);
+  const record=r.incident,pc=['leadtime/status.json','finance/scorecard/status.json'].includes(record?.system);
+  const name=record?incidentName(record):r.session?'Chat session expired':r.finding?'Review requested':'Task needs review';
+  const missed=record?.source==='dayplan'&&/no .*receipt|never reported/i.test([record.summary,record.cause].join(' '));
+  const time=record?new Date(failureTime(record)).toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'}):'';
+  const flow=/mail actions/i.test([r.t,r.why,record?.summary].join(' '))&&/403/.test([r.t,r.why,record?.summary].join(' '));
+  const what=flow?'Power Automate denied read access to the Assistant – Mail actions flow definition.':missed?'It was due at '+time+' and never reported back.':r.session?'Chat access expired.':name+' did not finish successfully.';
+  const impact=flow?'The board cannot verify how the live flow formats messages and quoted replies.':r.session?'New chat messages may be missing.':record?.source==='dayplan'?'The last confirmed update is still in use.':'This item still needs a decision.';
+  const action=r.session?'Open the recovery steps.':pc?'Approve fix checks for a newer result and runs the PC task once if needed.':'Approve fix asks the next shift to check the result and repair the failure.';
+  return `<article class="card" data-item24="${esc(r.ref)}"><div class="t">${esc(name)}</div><p>${esc(what)}</p><p>${esc(impact)}</p><p>${esc(action)}</p><div data-repair-status>${repairFacts(r)}</div><details><summary>Details</summary><p>${esc([r.t,r.why,record?.summary,record?.tried].filter(Boolean).join(' · '))}</p></details><div class="acts">${['fix','dismiss','snooze','source'].map(a=>button({fix:r.session?'Re-login steps':'Fix it',dismiss:'Dismiss',snooze:'Snooze',source:'Open source'}[a],'system24',`data-ref="${esc(r.ref)}" data-action="${a}" ${a==='fix'&&r.open?'disabled':''}`,a==='fix')).join('')}</div></article>`;}
  X.system24=async(d,b)=>{const r=systemMap24.get(d.ref);if(!r)return;if(d.action==='source')return window.open(r.incident?.link||r.finding?.url||'https://claude.ai/','_blank','noopener');if(d.action==='fix'){if(r.session)return sheet('<h2>Refresh '+esc(r.session)+'</h2><ol><li>Sign in to claude.ai as '+esc(r.session)+'.</li><li>In that tab, use Developer tools > Application > Cookies > https://claude.ai to copy sessionKey and the organization UUID from an /api/organizations/ request.</li><li>Run <code>&amp; C:\OmniAgent\command-center24\save-claude-session24.ps1 -Seat '+esc(r.session)+'</code>. Paste the session only into its hidden prompt.</li><li>Use Refresh chats. No credential is saved in the repo or printed.</li></ol>');if(cur.tab==='command'&&sub()==='incidents')return approveRepair(r,b);
  await qAdd('fix',r.ref,r.t,r.why+'\nSource context:\n'+JSON.stringify(r.incident||r.finding||r)+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:r.project||'Org Instructions'});}else await dbUpdate('cc','ui-decisions24',sunkKey(r.ref),{action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null});b.closest('.card')?.remove();};
  X.openItem24=d=>{if(eventMap24.has(d.ref))return window.open(eventMap24.get(d.ref),'_blank','noopener');if(d.ref==='jobsite-attention')window.__jobsiteAttention23=true;window.__item24=d.ref;go(d.tab,d.s);};
@@ -405,7 +427,7 @@
   const department=needs;
   for(const area of ['construction','service','permits','finance','marketing'])actionCounts[area+'_'+(area==='permits'?'permits':'act')]=needs.filter(r=>r.sec===area).length;
   const pending=await queueReview43(queue),systems=pending.map(r=>({sec:'command',sub:'work',ref:r.ref||r.id,t:r.title||'Claude needs your decision',why:r.text||''}));
-  for(const r of incidents.filter(r=>r.status==='needs-tom'))systems.push({sec:'command',sub:'today',ref:r.id,t:r.subject||r.system,why:r.cause||r.proposedFix||'Review the incident',incident:r});
+  for(const r of incidents.filter(r=>r.status==='needs-tom'))systems.push({sec:'command',sub:'today',ref:r.id,t:incidentName(r),why:'Approval needed',incident:r});
   for(const r of docsOf(findings).filter(r=>['needs-tom','proposed','pending'].includes(r.status)))systems.push({sec:'command',sub:'today',ref:r.id,t:r.title||r.subject||'System finding',why:r.summary||r.text||'',finding:r});
   for(const [seat,status] of Object.entries(chatStatus.seats||{}))if(!status.ok)systems.push({sec:'command',sub:'today',ref:seat,t:'Sign in to Claude: '+seat,why:status.action||'Refresh the stored Claude session for this seat',session:seat});
   const decisions=uiDecisions24;
@@ -416,11 +438,11 @@
   actionCounts.command_today=BADGE.command_today;actionCounts.command_email=emailRows.length;actionCounts.command_work=chatRows.length;actionCounts.command_personal=personalRows.length;actionCounts.command_todo=taskRows.length;
   eventMap24.clear();for(const e of calendar.value||[])if(e.webLink)eventMap24.set(e.id,e.webLink);
   const events=(calendar.value||[]).filter(e=>evOn(e,todayYMD())).sort((a,b)=>Number(following18(a))-Number(following18(b))||String(a.start.dateTime).localeCompare(String(b.start.dateTime))).map(e=>({sec:'command',sub:'today',ref:e.id,t:e.subject,why:e.isAllDay?'All day':time(utc(e.start.dateTime)),faded:following18(e)}));
-  const leadRows=[];if(lead)for(const dept of ['construction','service']){const groups=new Map(),rows=leadTimes.rowsFrom(lead,dept),byId=new Map(rows.map(r=>[r.id,r]));for(const a of leadTimes.alertsFor(rows,alerts)){if(!['red','amber'].includes(a.severity))continue;const r=byId.get(a.itemId);if(!r)continue;const job=r.job||'Unassigned',g=groups.get(job)||{sec:dept,sub:'leadtime',ref:r.id,t:job,red:false,n:0};g.red||=a.severity==='red';g.n++;groups.set(job,g);}leadRows.push(...[...groups.values()].sort((a,b)=>Number(b.red)-Number(a.red)).map(g=>({...g,why:(g.red?'Late':'Needs attention')+' · '+g.n+' alerts'})));}
+  const leadRows=[];if(lead)for(const dept of ['construction','service']){const groups=new Map(),rows=leadTimes.rowsFrom(lead,dept),byId=new Map(rows.map(r=>[r.id,r]));for(const a of leadTimes.alertsFor(rows,alerts)){if(!['red','amber'].includes(a.severity))continue;const r=byId.get(a.itemId);if(!r)continue;const job=r.job||'Unassigned',g=groups.get(job)||{sec:dept,sub:'leadtime',ref:r.id,t:job,red:false,n:0};g.red||=a.severity==='red';g.alert=a.message||a.text||a.reason||[r.item,r.status,r.orderedAt?'ordered '+r.orderedAt:''].filter(Boolean).join(' ');g.n++;groups.set(job,g);}leadRows.push(...[...groups.values()].sort((a,b)=>Number(b.red)-Number(a.red)).map(g=>({...g,why:g.alert})));}
   if(lead)for(const area of ['construction','service'])actionCounts[area+'_leadtime']=new Set(leadTimes.alertsFor(leadTimes.rowsFrom(lead,area),alerts).filter(r=>['red','amber'].includes(r.severity)).map(r=>r.itemId)).size;
   const saleState=await salesActions24(bids,follow),saleRows=saleState.rows;BADGE.sales_act=saleRows.length;
   BADGE.command_today=actionCounts.command_today=core.unique([...actions,...department,...chatRows,...personalRows,...emailRows,...systems,...wrapRows,...saleRows]).length+(Number(jobsite.count)||0);
-  const bidRows=docsOf(bids).filter(b=>openBid1204(b)&&due1204(b.due)&&due1204(b.due)<=days1204(todayYMD(),7)).map(b=>({sec:'sales',sub:'due',ref:b.id,t:bName(b),created:b.createdAt||b._at,why:[b.estimator,b.due,due1204(b.due)<todayYMD()?'Bid past due · no proposal sent':''].filter(Boolean).filter(Boolean).join(' - ')}));
+  const bidRows=docsOf(bids).filter(b=>openBid1204(b)&&due1204(b.due)&&due1204(b.due)<=days1204(todayYMD(),7)).map(b=>({sec:'sales',sub:'due',ref:b.id,t:bName(b),due:due1204(b.due),created:b.createdAt||b._at,why:[b.estimator,b.due,due1204(b.due)<todayYMD()?'Bid past due · no proposal sent':''].filter(Boolean).filter(Boolean).join(' - ')}));
   const fieldRows=items.filter(r=>r.lvl==='hold'&&r.sec==='construction'&&r.due&&r.due>=todayYMD()&&r.due<=days1204(todayYMD(),1));
   actionCounts.command_incidents=systems.length;
   const ideaRows=docsOf(ideas).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,4).map(r=>({sec:'ideas',sub:'parking',ref:r.id,t:r.title||r.text,why:r.source}));
