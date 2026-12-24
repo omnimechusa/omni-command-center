@@ -176,7 +176,7 @@
     const values=name=>[sum(rows,r=>paySum((r.slips||[]).filter(v=>v.name===name&&v.date>today).map(v=>v.gross))),earned(name,startM),sum(rows,r=>r.owed[name]||0),earned(name,startQ),earned(name,startY),
       prior?paySum((prior.slips||[]).filter(v=>v.payee===name&&v.paidDate?.slice(0,4)===String(Number(year)-1)).map(v=>Math.round(v.paid*100))):null];
     const company=Grid(['Balance owed','Month to date'].map((label,i)=>'<article class="card commission-company56"><h3>'+label+'</h3><strong class="finance-number56">'+commissionMoney56(sum(people,n=>values(n)[i===0?2:1]))+'</strong></article>').join(''));
-    return company+'<div class="commission-grid56">'+people.map(name=>'<article class="card commission-person56"><h3>'+esc(name)+'</h3><div class="commission-facts56">'+commissionLines56.map((label,i)=>'<div><b>'+label+'</b><span>'+ (values(name)[i]===null?'Prior-year payment file missing':commissionMoney56(values(name)[i]))+'</span></div>').join('')+'</div><div class="commission-owed56"><b>Owed since</b>'+
+    return company+'<div class="commission-grid56">'+people.map(name=>'<article class="card commission-person56"><h3>'+esc(name)+'</h3><div class="commission-facts56">'+commissionLines56.map((label,i)=>'<div><b>'+label+'</b><span>'+ (values(name)[i]===null?'Not on file':commissionMoney56(values(name)[i]))+'</span></div>').join('')+'</div><div class="commission-owed56"><b>Owed since</b>'+
       (rows.filter(r=>r.owed[name]).sort((a,b)=>a.end.localeCompare(b.end)).map(r=>'<p>'+esc(r.end.slice(5).replace('-','/'))+' '+commissionMoney56(r.owed[name])+(r.estimate?' est.':'')+'</p>').join('')||'<p>'+commissionMoney56(0)+'</p>')+'</div></article>').join('')+'</div>';
   }
   function bonusEligibility56(rows,file){
@@ -262,7 +262,7 @@
       if(!source)return notReady;
       const eligibility=await ownerData('bonus-eligibility.json').catch(()=>null),adjusted=bonusEligibility56(source.rows,eligibility);
       CCProfiles.stable(epoch);
-      const today=todayYMD(),rows=adjusted.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].filter(n=>!adjusted.omitted?.has(n)).sort();
+      const today=todayYMD(),gone57=new Set((eligibility?.people||[]).filter(p=>p.lastDay&&p.lastDay<today).map(p=>p.name)),rows=adjusted.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].filter(n=>!adjusted.omitted?.has(n)&&!gone57.has(n)).sort();
       const history=await bonusHistory56();CCProfiles.stable(epoch);
       for(const r of rows){
         const settled=!r.estimate&&!r.unpaid&&r.date<=today;
@@ -426,7 +426,7 @@
     const now=plSummary56(period),last=plSummary56(periods[period.previousPeriod||({mtd:'lm',qtd:'lq',ytd:'ly'})[key]]);
     const fact=(title,value)=>'<p><b>'+esc(title)+'</b> '+(Number.isFinite(value)?usd(value):'Missing '+esc(title.toLowerCase())+' for '+esc(since))+'</p>';
     const percent=(n,why)=>Number.isFinite(n)?pct(n):'Missing '+why+' for '+esc(since);
-    const cards=Grid('<article class="card pl-ratio56"><h3>Gross margin</h3><strong class="finance-number56">'+percent(now.margin,'revenue or cost of jobs')+'</strong>'+fact('Revenue',now.revenue)+fact('Cost of jobs',now.cost)+'<p>Last period: '+percent(last.margin,'comparison export')+'</p></article>'+
+    const cards=Grid('<article class="card pl-ratio56"><h3>Gross margin</h3><strong class="finance-number56'+(now.margin<0?' below-zero57':'')+'">'+percent(now.margin,'revenue or cost of jobs')+'</strong>'+fact('Revenue',now.revenue)+fact('Cost of jobs',now.cost)+'<p>Last period: '+percent(last.margin,'comparison export')+'</p></article>'+
       '<article class="card pl-ratio56"><h3>Overhead</h3><strong class="finance-number56">'+percent(now.overheadPct,'revenue or overhead')+'</strong>'+fact('Dollars',now.overhead)+(now.lines.length?DataTable(['Largest lines','Amount'],now.lines.map(([n,v])=>[esc(n),usd(v)])):'<p>Missing overhead account lines for '+esc(since)+'</p>')+'<p>Last period: '+percent(last.overheadPct,'comparison export')+'</p></article>');
     const columns=[...new Set(rows.flatMap(r=>Object.keys(r.amounts||{})))].filter(k=>!/deleted/i.test(k)||rows.some(r=>r.amounts?.[k])).sort((a,b)=>Number(/^(total|unspecified|not specified)$/i.test(a))-Number(/^(total|unspecified|not specified)$/i.test(b)));
     const tables=[...new Set(rows.map(r=>r.section))].map(section=>'<h3>'+esc(section)+'</h3>'+DataTable(['Account',...columns],plRows56(rows.filter(r=>r.section===section),columns,section))).join('');
@@ -843,7 +843,7 @@
     }).join('');
     let extra='';
     if(key==='reviews'){const library=await hrLinks56();extra=hrLink56(library.upwardFeedback?.url||library.upwardFeedback,'Open upward feedback form')||'<p>Upward feedback form link is missing.</p>';}
-    return '<section class="hr-page56"><h2>'+esc(page[1])+'</h2>'+hrAdd56(key)+(rows.length?'':'<p>'+esc(source.missing?'Private file is missing.':'No records on file.')+'</p>')+(key==='timeoff'?hrCalendar56(rows):'')+'<div class="hr-grid56">'+cards+'</div>'+extra+'</section>';
+    return '<section class="hr-page56"><h2>'+esc(page[1])+'</h2>'+hrAdd56(key)+(rows.length?'':'<p>'+esc(source.missing?'No records on file yet. Tap Add to start.':'No records on file.')+'</p>')+(key==='timeoff'?hrCalendar56(rows):'')+'<div class="hr-grid56">'+cards+'</div>'+extra+'</section>';
   }
   function hrAdd56(key){return privateOwner()?'<button class="btn" data-x="hrEdit56" data-page="'+key+'">Add</button>':'<p>Tom can add missing information.</p>';}
   hrPages56.forEach(([key])=>V['hr_'+key]=()=>hrRender56(key));
