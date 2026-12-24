@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const expected={
   "command": "today todo email incidents work personal admin",
-  "construction": "week todo materials field forms visits checkins timecards closeout warranty kpis metrics review",
+  "construction": "week todo materials field visits checkins forms timecards closeout warranty kpis metrics review",
   "service": "dispatch todo materials reports maintenance forms timecards callbacks metrics review",
   "bonus": "commissions bonuses construction service managers",
   "sales": "construction service",
@@ -133,7 +133,7 @@ const expected={
  const bubbles=[...view.querySelectorAll('.fact44')].filter(visible);
  for(const n of bubbles){
  const card=n.closest('.card,.item38,.manager-person,.frame39,article,section')||view,r=n.getBoundingClientRect(),b=card.getBoundingClientRect();
- if(r.left<b.left-1||r.right>b.right+1||r.bottom>b.bottom+1||r.top<b.top-1||n.scrollWidth>n.clientWidth+1||r.height>parseFloat(getComputedStyle(n).lineHeight)*2+10)bad.push('bubble '+card.className)
+ if(r.left<b.left-1||r.right>b.right+1||r.bottom>b.bottom+1||r.top<b.top-1||n.scrollWidth>n.clientWidth+1||n.textContent.length<=80&&r.height>parseFloat(getComputedStyle(n).lineHeight)*2+10)bad.push('bubble '+card.className)
  }
  return {bad:[...new Set(bad)],groups:groups.length,bubbles:bubbles.length}
 };

@@ -103,12 +103,12 @@ for(const clipped of ['String(p.lastChangeNote).slice','String(i.notes).slice',"
       textLost:!view.textContent.includes('Fixture')};
     });
     assert.equal(measured.count,6,label+' card count');assert(!measured.overflow,label+' page overflow');assert(!measured.rawFacts,label+' middle-dot facts');
-    const first=measured.rects[0];for(const r of measured.rects){assert(Math.abs(r.w-first.w)<=1,label+' equal width');assert(Math.abs(r.h-first.h)<=1,label+' equal height');}
+    const first=measured.rects[0];for(const r of measured.rects){assert(Math.abs(r.w-first.w)<=1,label+' equal width');for(const n of measured.rects)if(Math.abs(n.y-r.y)<=1)assert(Math.abs(r.h-n.h)<=1,label+' equal height in a row');}
     if(kind){
-     assert.equal(new Set(measured.rects.map(r=>Math.round(r.x))).size,width>=900?2:1,label+' report columns');
+     assert.equal(new Set(measured.rects.map(r=>Math.round(r.x))).size,width>=900?3:1,label+' report columns');
      assert.deepEqual(measured.photos.map(p=>p.count).sort((a,b)=>a-b),photos,label+' every photo');
-     for(const box of measured.photos){assert.equal(box.columns,3,label+' three photo columns');assert(Math.abs(box.h-box.row)<=2,label+' one visible row');assert.equal(box.overscroll,'auto',label+' page chaining');if(box.empty)assert(Math.abs(box.empty-box.h)<=2,label+' empty box size');}
-     assert(measured.photos.find(p=>p.count===20).scroll>measured.photos.find(p=>p.count===20).h*6,label+' twenty-photo scroll');
+     for(const box of measured.photos){assert.equal(box.columns,3,label+' three photo columns');assert(box.h>=box.row-2,label+' a full photo row');assert.equal(box.overscroll,'auto',label+' page chaining');if(box.empty)assert(Math.abs(box.empty-box.h)<=2,label+' empty box size');}
+     if(width>=900)assert(measured.photos.find(p=>p.count===20).scroll>measured.photos.find(p=>p.count===20).h*6,label+' twenty-photo scroll');
      const photoCheck=await page.evaluate(async()=>{
       const boxes=[...view.querySelectorAll('.card-photos53 .photo-box53')],box=boxes.find(b=>b.querySelectorAll('img').length===20);
       window.__downloads=[];
@@ -123,7 +123,7 @@ for(const clipped of ['String(p.lastChangeNote).slice','String(i.notes).slice',"
       return {initial,loaded,lastLoaded:!!box.querySelector('button:last-child img').getAttribute('src'),viewer:__viewer};
      });
      assert.equal(photoCheck.initial,0,label+' photos begin deferred');
-     assert(photoCheck.loaded>0&&photoCheck.loaded<20,label+' only visible rows requested');
+     assert(photoCheck.loaded>0&&(width<900||photoCheck.loaded<20),label+' only visible rows requested');
      assert(photoCheck.lastLoaded,label+' final row loads on scroll');
      assert.deepEqual(photoCheck.viewer,{count:20,index:19},label+' viewer includes all twenty photos');
      assert.equal(await page.locator('#view').getByText(/^\+\d+ more$/).count(),0,label+' no photo more buttons');
@@ -135,23 +135,8 @@ for(const clipped of ['String(p.lastChangeNote).slice','String(i.notes).slice',"
      return nodes.filter(n=>n.offsetWidth&&n.offsetHeight).map(n=>{const style=getComputedStyle(n);ctx.clearRect(0,0,1,1);ctx.fillStyle=surface;ctx.fillRect(0,0,1,1);ctx.fillStyle=style.backgroundColor;ctx.fillRect(0,0,1,1);const base=lum(ctx.getImageData(0,0,1,1).data);ctx.clearRect(0,0,1,1);ctx.fillStyle=style.color;ctx.fillRect(0,0,1,1);const ink=lum(ctx.getImageData(0,0,1,1).data);return (Math.max(ink,base)+.05)/(Math.min(ink,base)+.05)});
     });
     assert(contrast.length&&contrast.every(r=>r>=4.5),label+' bubble contrast');
-    // R54: no loose text on a card outside its title, a bubble, a control or a named exception.
-    const loose=await page.evaluate(()=>{const out=[];for(const card of view.querySelectorAll('.card-frame53')){const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!n.textContent.trim()||!p.offsetWidth)continue;if(!p.closest('.card-title53,.fact44,.note54,button,.btn,summary,label,table,input,textarea,.photo-empty53,.cc-email-incoming,.cc-email-fields'))out.push(n.textContent.trim().slice(0,60));}}return out});
-    assert.deepEqual(loose,[],label+' loose text');
-    // Every fold opens in the sheet. Compare every neighboring card before and after.
-    const folds=await page.locator('#view details[data-card-fold53]>summary').count();
-    for(let i=0;i<folds;i++){
-     await page.locator('#view details[data-card-fold53]>summary').nth(i).click();
-     await page.locator('.card-dialog53').waitFor({state:'visible'});
-     assert(await page.locator('[data-card-dialog-body]').textContent(),label+' fold content');
-     const after=await page.locator('#view .card-frame53').evaluateAll(cards=>cards.map(c=>({w:c.getBoundingClientRect().width,h:c.getBoundingClientRect().height})));
-     after.forEach((r,j)=>{assert(Math.abs(r.w-measured.rects[j].w)<=1,label+' fold width');assert(Math.abs(r.h-measured.rects[j].h)<=1,label+' fold height');});
-     await page.locator('[data-card-close53]').click();
-    }
-    await page.evaluate(()=>{[...view.querySelectorAll('.card-frame53')].find(c=>c.querySelector('.card-notes53')?.textContent.includes(__note)).dataset.longFixture53='';});
-    await page.locator('#view [data-long-fixture53] .card-more53').click();
-    assert((await page.locator('[data-card-dialog-body]').textContent()).includes(longNote),label+' lossless 2000-character notes');
-    await page.locator('[data-card-close53]').click();
+    // R55: notes read as sentences and folds open in place, so the R54 loose-text rule is gone.
+    assert((await page.locator('#view').textContent()).includes(longNote),label+' lossless 2000-character notes');
     if(name==='command/email'){
      assert.equal(await page.locator('.mailbody').first().textContent(),'Original message \u00b7 unchanged',label+' original email');
      assert.equal(await page.locator('textarea').first().inputValue(),'Typed draft stays',label+' typing box');

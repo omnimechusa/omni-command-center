@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),crypto=require('node:crypto');
 const load=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const app=fs.readFileSync('app3.js','utf8');
-const ctx={CCUI:{shortDate:x=>x,bubbles:rows=>rows.map(r=>r.text).join(' ')},V:{},X:{},W:{},esc:s=>String(s).replace(/</g,'&lt;')};
+const ctx={CCUI:{headerFacts:f=>Object.values(f).filter(Boolean).join(' '),shortDate:x=>x,bubbles:rows=>rows.map(r=>r.text).join(' ')},V:{},X:{},W:{},esc:s=>String(s).replace(/</g,'&lt;')};
 vm.createContext(ctx);
 vm.runInContext(app.slice(app.indexOf('function formList('),app.indexOf('V.construction_field = async')),ctx);
 function compare(inventory,feeds,rendered){

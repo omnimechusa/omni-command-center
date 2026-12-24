@@ -6,7 +6,7 @@
   if(!V.service_closing||!CCProfiles.allowedTab('service','closing'))return html;
   return html+'<details><summary>Projects closing</summary>'+await V.service_closing()+'</details>';
  };
- const order={construction:['week','todo','materials','field','forms','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']};
+ const order={construction:['week','todo','materials','field','visits','checkins','forms','timecards','closeout','warranty','kpis','metrics','review'],service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']};
  const labels={week:'Dispatch',dispatch:'Dispatch',todo:'To Do',materials:'Materials',field:'Field Reports',forms:'Forms',visits:'Job/Visit Reports',reports:'Visit Reports',maintenance:'Maintenance Reports',checkins:'Daily Check-ins',timecards:'Time Cards',closeout:'Closeout',warranty:'Warranty',callbacks:'Warranty',kpis:'KPIs',metrics:'Metrics',review:'Review'};
  const menu=subsOf;
  subsOf=function(area){
@@ -112,7 +112,7 @@
    t.data=t.data.replace(/(?:[A-Z]:\\|\/(?:Users|mnt)\/)[^\n,;]+/gi,'').replace(/\S*\.json\b/gi,'').replace(/\b(?:ok[: ]+(?:false|true)|not recorded|undefined|null|JSON\b|source:|writer\b|agents\b)/gi,'').replace(/[ \t]{2,}/g,' ');
   }
   for(const node of view.querySelectorAll('.item38 :is(p,li,h3):not(:has(*))')){
-   if(node.closest('.mailbody,.cc-email-incoming'))continue;
+   if(node.closest('.mailbody,.cc-email-incoming,.bubble24,.text48'))continue;
    if(!/[*]{2}|^\s*\{["']/.test(node.textContent))continue;
    const raw=node.textContent.trim();
    if(raw.startsWith('{')){

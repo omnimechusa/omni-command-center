@@ -172,7 +172,7 @@
   });
   const measure=box=>{
     const button=box.nextElementSibling;
-    if(button?.hasAttribute('data-expand-incoming'))button.hidden=box.hasAttribute('data-expanded')||box.scrollHeight<=420;
+    if(button?.hasAttribute('data-expand-incoming'))button.hidden=true;
   };
   const sizes=new ResizeObserver(entries=>entries.forEach(e=>measure(e.target)));
   function watchMail(){
@@ -222,12 +222,12 @@
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const metadata=ui.bubbles([{text:mail.fromName||mail.from},{text:dts(mail.received)},{text:status},{text:mail.job||mail.jobNumber},{text:mail.folder?.name},{text:mail.needsReply===true?'Needs reply':''},{text:mail.whyMatters||mail.why},{text:mail.folderWhy?'Suggested folder: '+(mail.folder?.name||'')+': '+mail.folderWhy:''},{text:mail.hasAttachments?'Attachments':''}],true);
+    const metadata=ui.headerFacts({date:mail.received,person:mail.fromName||mail.from,customer:mail.customer,department:mail.department})+ui.bubbles([{text:status},{text:mail.folder?.name},{text:mail.needsReply===true?'Needs reply':''},{text:mail.whyMatters||mail.why},{text:mail.folderWhy?'Suggested folder: '+(mail.folder?.name||'')+': '+mail.folderWhy:''},{text:mail.hasAttachments?'Attachments':''}],true);
     const context = metadata+(mail.needsFact?ui.bubbles([{text:mail.needsFact,tone:'amber'}])+'<div class="acts">'+
-      (mail.answerChoices?.length>=2?mail.answerChoices.slice(0,3):['Yes','No','I need to check']).map(answer=>'<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'" data-answer="'+escape(answer)+'">'+ui.bubbles([{text:answer}],true)+'</button>').join('')+'</div>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
+      (mail.answerChoices?.length>=2?mail.answerChoices.slice(0,3):['Yes','No','I need to check']).map(answer=>'<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'" data-answer="'+escape(answer)+'">'+escape(answer)+'</button>').join('')+'</div>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
       threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
-      title, description: '',
+      title:[mail.jobNumber?'#'+mail.jobNumber:'',mail.job||mail.jobName,title].filter(Boolean).join(' '), description: '',
       context, fields: field('To', to) + field('Subject', subject) + field('Reply', body),
       actions: actions?.outerHTML || '', signature: CCProfiles.owner() ? 'tom' : 'mailbox',
       delivery: 'Replies are saved to Outlook with this signature.'

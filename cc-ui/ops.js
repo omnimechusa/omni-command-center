@@ -283,7 +283,7 @@
           (datePattern.test(row.date || '') ? row.date : ymd(timestamp)) : datePart(message.receivedDateTime);
         if (!inRange(day, first, today)) continue;
         if (!days.has(day)) days.set(day, []);
-        days.get(day).push(row);
+        days.get(day).push({...row,day55:day});
       }
     }
     const doc = new DOMParser().parseFromString(legacy, 'text/html');
@@ -295,7 +295,7 @@
       rows.sort((a, b) => Number(Boolean(b.flags.length)) - Number(Boolean(a.flags.length))).map(row =>
         ui.ItemCard({
           title: row.title,
-          description: row.by,
+          date:row.day55,person:row.by,customer:row.customer,department:row.department,
           tone: row.flags.length ? 'amber' : undefined,
           body: row.flags.length ? list(row.flags.map(flag => '<b>' + esc(flag.label) + '</b> ' + esc(flag.detail))) :
             '<span class="pill g">No issues</span>'
