@@ -260,7 +260,7 @@
   const plans=[];
   const grids='.grid38,.grid39,.stats38,.kpis,.field-grid37,.visit-grid37,.card-grid31';
   for(const grid of [...(root.matches?.(grids)?[root]:[]),...root.querySelectorAll(grids)]){
-   if(grid.closest('.drawer-panel18,#jump-rail35,.chat-side26'))continue;
+   if(grid.closest('.drawer-panel18,#jump-rail35,.chat-side26')||grid.matches('.cash-headlines56,.content-rows56'))continue;
    const kids=[...grid.children].filter(n=>!n.hidden&&!n.matches('.list-more55')),count=Number(grid.dataset.total55)||kids.length;
    if(!kids.length||kids.some(n=>!n.matches('.card,.card-frame53,.kpi,.tile38,article')))continue;
    const width=grid.clientWidth,max=Math.max(1,Math.floor((width+12)/352));let cols=Math.min(count,max);

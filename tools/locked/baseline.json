@@ -650,7 +650,20 @@
     "R51-I": "2ade8e0171bd4234d458943edd5bec6d66f7d889a9002bb7c3408bd807d6a161",
     "R51-J": "689e6bbc0e00867567e499293de1b32fe20e48cf722d77a1fbf53c07ed401b54",
     "R51-K": "abd529fb2613d567fceb6e31f20c5aa52fab8dbbaea3343bbea17e6c2fa4775a",
-    "R51-L": "50ff89d97ba8e4f1f175988d2a834384f213c1e2c36518b5e4ec15d667e48a7c"
+    "R51-L": "50ff89d97ba8e4f1f175988d2a834384f213c1e2c36518b5e4ec15d667e48a7c",
+    "R57-A0": "612cd78954bc01c6f22f71231a62f5284117c1e3354e2bc744ba1d52484a2332",
+    "R57-A1": "2c2a8a221539fe451fec711a611dfe9800951ae033f9516caaeae3e7c1555843",
+    "R57-A2": "4a16fa4c16ddbfea254523a9e52452b6bed2d18e270ce68af43ada7e9440e406",
+    "R57-A3": "d7b7e1d47dcabf810574b8e36859bd685b5566618cd9c1ae481b0e693428302c",
+    "R57-B1": "befc56999d573c43dd29b25e0b8958ca9e3b45a513e9642178e0159880e86ec6",
+    "R57-B2": "497e34f15e546ea88b922efe21911d876483af6fc62eb1527b700dabc815aaf1",
+    "R57-C1": "27c89df05e6b49b9a3c08b7e560ca916a69c14cddfd2f4fbbb34ca9e5437eb99",
+    "R57-D1": "dec663f8e1a4ef4aabc169e994b87e6f8e820377bf9dc46d0647fc74585dad63",
+    "R57-D2": "1c534bcd5044a3561edb669be40229f0c0ac33f5f8860e8566ae31497c6b0134",
+    "R57-E1": "338c455c210c26c98d9e5f9200604d4d6c0ada96e684fd69bec25ea3e5184f99",
+    "R57-E2": "380762ab582b8a67114b6be48743ee40a6d0f7312c9bee8e0644d031e8bcd167",
+    "R57-E3": "11888e9dab2503d86eca4a871d5289734be109b601b73799b5abacf71a183f40",
+    "R57-B3": "3139d44801a1b83b32183add9e5b7d1d03b17eac7ccea1a7b32c2321adda0329"
   },
   "sources": {
     "app.js": {
@@ -832,7 +845,7 @@
       ]
     },
     "app35.js": {
-      "sha": "b37b5cac0d2ddcf47af1c2de4521525b05a0e3fc3fa24aaf32b0fadd7194efc3",
+      "sha": "391e81af02d0e9cb5af724fbdc1f19d9d0630db4a303faccef3677d1423a57cd",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -950,7 +963,9 @@
         "R43-2d",
         "R43-2e",
         "R46-I",
-        "R46-A"
+        "R46-A",
+        "R57-A1",
+        "R57-D1"
       ]
     },
     "cc-ui/board.js": {
@@ -1185,7 +1200,7 @@
       ]
     },
     "cc-ui/design39.css": {
-      "sha": "2d4fba3b66af36a72df87f39b300fbf85d3e4fa965c1a18346fba6faac61a97e",
+      "sha": "3e5068798a332d09ae289648b79204ab934f32c72f08aeb6b5d22ca35a6aee85",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -1363,7 +1378,10 @@
         "R45-G",
         "R46-A",
         "R46-D",
-        "R48-A"
+        "R48-A",
+        "R57-A2",
+        "R57-D1",
+        "R57-D2"
       ]
     },
     "sidebar24.js": {
@@ -1439,7 +1457,7 @@
       ]
     },
     "cc-ui/design39.js": {
-      "sha": "7d34eb02f2f0a6b6c309fb9cae114d0cc330b555d1d913aac2c8ca079a7f8dff",
+      "sha": "17f0cc3db65494e70b1960242a77b38ac5d44dcbe19787dbdd37d1fe87f18ffb",
       "ids": [
         "R27-A3",
         "R27-A5",
@@ -1637,7 +1655,10 @@
         "R45-G",
         "R46-D",
         "R47-C",
-        "R48-A"
+        "R48-A",
+        "R57-A2",
+        "R57-D1",
+        "R57-D2"
       ]
     },
     "app27.js": {
@@ -1808,7 +1829,7 @@
       ]
     },
     "app34.js": {
-      "sha": "596064e8db29f286b049d2ad03d034d281264359af7f069d971bcdda50479dce",
+      "sha": "f11dda039517435f4fb721ab83193f78c29f0cb3c544f2b3d9fb45744a5e2f64",
       "ids": [
         "R27-B1",
         "R27-C40",
@@ -1848,7 +1869,10 @@
         "R42-B1",
         "R42-E4",
         "R45-B",
-        "R46-E"
+        "R46-E",
+        "R57-B1",
+        "R57-B3",
+        "R57-D1"
       ]
     },
     "cc-ui/email.css": {
@@ -2228,7 +2252,7 @@
       ]
     },
     "cc-ui/finance.js": {
-      "sha": "9ef7ef5239318eb0a6c5921d24713682c9a11c20e00b1264919dd42461fb396e",
+      "sha": "f09bada295145e3d7dfa2a7a306214ddf4c0fefb8db0f2904ee7cc6b3310a49f",
       "ids": [
         "R27-B3",
         "R27-D2",
@@ -2315,7 +2339,9 @@
         "R45-BX",
         "R46-A",
         "R46-B",
-        "R46-C"
+        "R46-C",
+        "R57-C1",
+        "R57-D2"
       ]
     },
     "cc-ui/ops.js": {
@@ -2431,7 +2457,7 @@
       ]
     },
     "AGENTS.md": {
-      "sha": "25f3511afa0fe5f9516b2426187e786fb02fb5950b5d377b8ba5e53bc3f3df53",
+      "sha": "adab627fe642cc52c6550a5cda0d98eb20a916a2ca4071a2c67275e33c699fcb",
       "ids": [
         "R27-B8",
         "R27-C26",
@@ -2564,7 +2590,7 @@
       ]
     },
     "cc-ui/core.js": {
-      "sha": "9b6adf13dc053ac9d892a6e530aed7b5f96f47bb1073ef567414e38f26f8b480",
+      "sha": "fdb909166eae365283d5ec8173372019faf6d082eba175e8cc1ad27b3abfb587",
       "ids": [
         "R27-B8",
         "R27-C16",
@@ -3083,7 +3109,7 @@
       ]
     },
     "app24.js": {
-      "sha": "2794b699c40b53fba63d0ebc43c69f3930c01766eb131028c1ecadd0e9656b50",
+      "sha": "fdd819de83f9aa01e29dcb563b3c884f81e946cf97ff60ad4ecd8729e1a1c97d",
       "ids": [
         "R41-C2",
         "R42-B1",
@@ -3107,7 +3133,12 @@
         "R47-C",
         "R48-A",
         "R48-B",
-        "R48-D"
+        "R48-D",
+        "R57-A1",
+        "R57-A2",
+        "R57-A3",
+        "R57-B1",
+        "R57-B3"
       ]
     },
     "app2.js": {
@@ -3127,7 +3158,7 @@
       ]
     },
     "tools/locked/frame.cjs": {
-      "sha": "d6e751aaf44f851ae936b213ea7df60a1834dc25d28ece52c8a255f47c8f6f57",
+      "sha": "b881faaa8fa6957c50fe1724ccf57112c212add0f6a91267dc39e29d06e8f104",
       "ids": [
         "R41-0",
         "R42-B1",
@@ -3162,7 +3193,7 @@
       ]
     },
     "app17.js": {
-      "sha": "ca61d784b32d8fda7c8b0dac3c5140efe17f2a488b1136d25c9a8878bb245d38",
+      "sha": "f500e73a0afac86ebc3f4956a27cb1175afb8c3c148ab2c69d7088d40f972612",
       "ids": [
         "R41-K12",
         "R42-F",
@@ -3191,7 +3222,8 @@
         "R44-1G",
         "R44-1H",
         "R44-2I",
-        "R44-2cd"
+        "R44-2cd",
+        "R57-E2"
       ]
     },
     "app3.js": {
@@ -3204,7 +3236,7 @@
       ]
     },
     "app4.js": {
-      "sha": "25262c865a3525777a174a35c4c03b26bd1c5198740ae63eedac5ff9f9baed4c",
+      "sha": "1d75b25013d1d01dc9288ec8566a5b2251148109dbb8c6c45858fe6e2f26cf06",
       "ids": [
         "R41-F2",
         "R41-M1",
@@ -3256,7 +3288,7 @@
       ]
     },
     "lib/update25.js": {
-      "sha": "d39430e98516c71dcd732c7723d3870442d32cc1ecb38c5f2a1b1791212eed1b",
+      "sha": "e3e46dff182a25af4018050c16428b656aff981dd91311e2e530fad946a82471",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3284,11 +3316,12 @@
         "R44-1G",
         "R44-1H",
         "R44-2I",
-        "R44-2cd"
+        "R44-2cd",
+        "R57-E2"
       ]
     },
     "sw.js": {
-      "sha": "3ebbb0f7554af059f054574eecc81bb00ac4ecf25ea434f5bdc7855f152a5507",
+      "sha": "4cc975790cfa4b794e24d8c7bbc60bb966a616faa19becddaa58f9c8320d5ee9",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3316,11 +3349,12 @@
         "R44-1G",
         "R44-1H",
         "R44-2I",
-        "R44-2cd"
+        "R44-2cd",
+        "R57-E2"
       ]
     },
     "index.html": {
-      "sha": "91c9099d47f06143efe128128cd35892833bc674aa3d53d67cd342e2167e8b0e",
+      "sha": "2b54de187e76abb4e50e31760b00867fca07a3130667530778fa269c7d80af45",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3348,11 +3382,12 @@
         "R44-1G",
         "R44-1H",
         "R44-2I",
-        "R44-2cd"
+        "R44-2cd",
+        "R57-E2"
       ]
     },
     "tools/locked/manager.cjs": {
-      "sha": "43161bf6fbc8d6fe9df8fb770d1df2ff3f42a5edd58174bd53c605af2d2ac538",
+      "sha": "82534b82695ab1882cc13f3a539c03a7a8782424a00b816b0a048eba075734ce",
       "ids": [
         "R42-A1",
         "R42-A2",
@@ -3411,7 +3446,7 @@
       ]
     },
     "cc/lib/ccv.js": {
-      "sha": "839c0ba15e89c4ceaf9891d3649255aafbf8dc83b7e9fef781547af488a246f8",
+      "sha": "c3f14b6cdf313d68c020681786e454c417c2b7de8900802a5127a0da4758a455",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3439,7 +3474,8 @@
         "R44-1G",
         "R44-1H",
         "R44-2I",
-        "R44-2cd"
+        "R44-2cd",
+        "R57-E2"
       ]
     },
     "lib/command24.js": {
@@ -3570,6 +3606,29 @@
         "R48-F"
       ],
       "sha": "eb1c726e139040091cc8c66bec2f83f23841b981871c4ffcefc92d721bd7cfbd"
+    },
+    "app31-pages.js": {
+      "sha": "7d86bc10883e2d0df86bcf2b0e297cd003d6e5375af031e5953590da9c5e5742",
+      "ids": [
+        "R57-B3",
+        "R57-D1"
+      ]
+    },
+    "app31-badges.js": {
+      "sha": "b3a5b1eff476ad20520bed2ad8ebee553b2273d0c53dcdb7a449117ed12cb2ba",
+      "ids": [
+        "R57-B1"
+      ]
+    },
+    "lib/layout21.js": {
+      "sha": "5b5e57bea210d83a3a69b0aafc695273346cd5937a2ce650b3acb206cb5567df",
+      "ids": [
+        "R57-A1",
+        "R57-A2",
+        "R57-A3",
+        "R57-B1",
+        "R57-D1"
+      ]
     }
   },
   "layers": [

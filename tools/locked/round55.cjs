@@ -14,8 +14,8 @@ const media=between(source5,'function fieldMedia1204(','const fieldImages1204=')
 const fieldStart=source3.indexOf('V.construction_field = async'),field=source3.slice(fieldStart,source3.indexOf('\n};',fieldStart)+3);
 const forms=between(source3,'function formList(','X.openForms=');
 const serviceSales=between(source34,'/* Keep the original Sales controls','/* Finance data comes');
-const commandStart=source34.indexOf('  const renderToday=V.command_today;'),command=source34.slice(commandStart,source34.indexOf('\n})();',commandStart));
-const version=JSON.parse(read('version.json')).version;assert.equal(version,177);
+const command=between(source34,'/* Command aggregates','/* Dispatch and warranty'),registry=between(read('app24.js'),' window.CCNeeds57=','\n let configured');
+const version=JSON.parse(read('version.json')).version;assert.equal(version,178);
 for(const [file,text]of [['lib/update25.js','const BUILD='+version],['cc/lib/ccv.js','VER="'+version+'"'],['sw.js',"const SHELL = 'omni-cc-v"+version+"'"],['app17.js','?v='+version],['tools/test-round25.cjs','assert.equal(current,'+version+')']])assert(read(file).includes(text),file+' release');
 assert(read('package.json').includes('node tools/locked/round55.cjs'));
 assert(read('index.html').includes('name="omni-shell-version" content="'+version+'"'));
@@ -56,15 +56,15 @@ const markdown='# Fixture heading\n\n**Bold answer**\n\n1. First\n2. Second\n\n-
      days1204:(s,n)=>{const d=new Date(s+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);},
      CCMaint:{docs:x=>Array.isArray(x)?x:Object.values(x?.docs||{})},quoteDate18:r=>r.sentDate||'',fact18:(label,value)=>value?'<div class="s"><b>'+escape(label)+'</b> '+escape(value)+'</div>':'',CCService31:{noLeads:s=>s},
      leadDrawer18:(_,html)=>html,tomSignature:{load:async()=>'<p>Fixture signature</p>'},CCSignature:{preview:s=>s},CCCommandCounts:()=>{},commandDay:()=> '2026-12-23',commandMD:v=>v,commandEvent:()=>'',main18:['command','sales'],names18:{command:'Command',sales:'Sales'},
-     render:async()=>{},toast:()=>{},spJSON:async p=>{__reads.push(p);return structuredClone(__files[p]);},L:{followups:async()=>({docs:{}}),bids:async()=>({docs:{}}),checkins:async()=>[]}});
+     render:async()=>{},toast:()=>{},spJSON:async p=>{__reads.push(p);return structuredClone(__files[p]);},opsRead21:async()=>null,board:p=>p,L:{followups:async()=>({docs:{}}),bids:async()=>({docs:{}}),checkins:async()=>[],mgmt:async()=>[]}});
     const rows=Array.from({length:600},(_,i)=>({id:'fixture-'+i,date:i===599?'':'2026-12-'+String(23-i%20).padStart(2,'0'),author:'Fixture person',customer:'Fixture customer',department:'Construction',jobId:'job-'+i,job_no:'fixture-'+i,jobNumber:'fixture-'+i,job:'Fixture job '+i,text:i===0?'Fixture note. '.repeat(100):'Fixture note.'}));
     window.__index={jobs:rows.map(r=>({jobId:r.jobId,jobNumber:r.jobNumber,property:r.job,customer:r.customer,department:r.department,jobType:'construction',reportIds:[r.id]})),reports:rows};
     L.followups=async()=>({docs:Object.fromEntries(rows.map(row=>[row.id,{id:row.id,job:row.job,estimator:'Tom',status:'waiting',sent_date:row.date}]))});L.field=async()=>({reports:rows,updatedAt:'2026-12-23'});L.serviceIndex17=async()=>structuredClone(__index);
     window.__formGroups=new Map(rows.map((r,i)=>[r.jobNumber,{id:r.jobId,number:r.jobNumber,label:r.job,kind:i%2?'service':'maintenance',forms:[{id:'form-'+i,date:r.date,name:'Fixture form',status:'Submitted',tech:r.author,answers:[]}],kpis:[]}]));
     window.__files={'ROOT/boards/proposal/outreach.json':{schemaVersion:1,day:'2026-12-23',byPerson:{Tom:{calls:[{id:'call-open',person:'Fixture person',company:'Fixture company',phone:'2065550100',pastDue:true,covers:[{job:'Fixture bid',followupId:'fixture'}],status:'open'},{id:'call-done',person:'Finished fixture',company:'Fixture company',covers:[],status:'done'}],emails:[]}}},'ROOT/assistant/money-list.json':{schemaVersion:1,day:'2026-12-23',calls:[{id:'call-open',open:[{kind:'invoice',ref:'Private fixture',name:'Synthetic invoice',due:'2026-10-01'}]}],emails:[]}};
    });
-   for(const js of ['cc-ui/core.js','lib/chat-history.js','lib/sales31.js','app31-sales.js'])await page.addScriptTag({content:read(js)});
-   await page.addScriptTag({content:media+'\n'+reports+'\n'+field+'\n'+forms+'\n'+serviceSales+'\n'+command});
+   for(const js of ['cc-ui/core.js','lib/chat-history.js','lib/sales31.js','lib/layout21.js','app31-sales.js'])await page.addScriptTag({content:read(js)});
+   await page.addScriptTag({content:media+'\n'+reports+'\n'+field+'\n'+forms+'\n'+serviceSales+'\n'+registry+'\n'+command});
    await page.evaluate(()=>{CCUI.salesTiming=async()=>'';});
    const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
    await page.evaluate(()=>{window.__long=[];new PerformanceObserver(list=>__long.push(...list.getEntries().map(e=>({start:e.startTime,ms:e.duration})))).observe({type:'longtask',buffered:true});});

@@ -248,6 +248,14 @@
    };tighten();
   }
  }
+ function namedLayouts57(){
+  for(const grid of view.querySelectorAll('.workers-grid57,.marketing-ideas57 .card-grid31,.cash-grid57')){
+   const columns=grid.matches('.workers-grid57')?(innerWidth<=760?1:4):grid.matches('.cash-grid57')?null:(innerWidth<=760?1:3);
+   if(columns){const value='repeat('+columns+', minmax(0, 1fr))';if(grid.style.getPropertyValue('grid-template-columns').replace(/\s|px/g,'')!==value.replace(/\s/g,''))grid.style.setProperty('grid-template-columns',value,'important');}
+   for(const card of grid.children)if(card.style.getPropertyValue('grid-column')!=='auto')card.style.setProperty('grid-column','auto','important');
+  }
+ }
+ new MutationObserver(records=>{if(records.some(r=>r.target.matches?.('.workers-grid57,.marketing-ideas57 .card-grid31,.workers-grid57>*,.marketing-ideas57 .card-grid31>*')))namedLayouts57();}).observe(view,{subtree:true,attributes:true,attributeFilter:['style']});
  function columns44(){
   const width=Math.min(1440,document.documentElement.clientWidth-142-Math.max(sides[0][2],shown.left||0)-Math.max(sides[1][2],shown.right||0)-36)-32;
   for(const grid of all(document,'.grid38,.grid39,.manager-grid,.results-scroll31')){
@@ -295,7 +303,7 @@
    handle.setAttribute('aria-valuenow',shown[side]);
    handle.setAttribute('aria-valuemax',Math.min(max,room-(side==='left'?(right?240:0):(left?160:l))));
   }
-  columns44();ui.balanceCards(view);ui.sizeCards(view);
+  columns44();ui.balanceCards(view);namedLayouts57();ui.sizeCards(view);
  }
  function scheduleSize(){if(!frame)frame=requestAnimationFrame(sizePanels);}
  for(const [side,min,def,max] of sides){
@@ -341,7 +349,7 @@
     document.body.style.removeProperty('--tool-columns56');document.body.style.removeProperty('--tool-sub-height56');
   }
 
-  requestAnimationFrame(()=>{columns44();ui.balanceCards(view);ui.sizeCards(view)});
+  requestAnimationFrame(()=>{columns44();ui.balanceCards(view);namedLayouts57();ui.sizeCards(view)});
   if(cur.tab==='command')command();
   if(['construction','service','bonus'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();
@@ -438,6 +446,7 @@ if(!main.querySelector(':scope>.stats38')){
 
 
   if(cur.tab!=='tools')ui.frameCards(view,['field','visits','reports','maintenance'].includes(sub())?'report':cur.tab==='command'&&sub()==='today'?'needs':'standard');
+  namedLayouts57();
   CCLayout35.buildNav();
   const rail=document.getElementById('jump-rail35');if(rail)words(rail);
   for(const img of all(document,'#tabs img.main-icon21')){

@@ -25,12 +25,16 @@ def request(settings, path, fields=None):
             return json.load(response)
     except HTTPError as error:
         try:
-            code = json.load(error).get('error', {}).get('code')
-        except (ValueError, OSError):
-            code = None
+            detail = json.load(error).get('error', {})
+            code = detail.get('code')
+            # Meta's own words, so a refused post says why. Never the request or the token.
+            words = str(detail.get('error_user_msg') or detail.get('message') or '')
+            words = re.sub(r'(?i)(access_token=|bearer )\S+|EAA\w{20,}', '[hidden]', words)[:200].strip()
+        except (ValueError, OSError, AttributeError):
+            code, words = None, ''
         if code == 190 or error.code == 401:
             raise MetaFailure('Meta token expired or invalid.') from None
-        raise MetaFailure(f'Meta returned HTTP {error.code}.') from None
+        raise MetaFailure(f'Meta returned HTTP {error.code}' + (f': {words}' if words else '.')) from None
     except (URLError, ValueError, OSError):
         raise MetaFailure('Meta response could not be verified.') from None
 

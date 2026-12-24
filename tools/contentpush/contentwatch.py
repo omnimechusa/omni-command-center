@@ -113,7 +113,7 @@ def check():
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         settings = module.load_settings(module_path.parent / '.env')
-        facts['metaMissing'] = [key for key in ('META_PAGE_ID','META_IG_USER_ID','META_PAGE_TOKEN') if not settings.get(key)]
+        facts['metaMissing'] = [key for key in ('META_TOKEN',) if not settings.get(key)]  # page and IG ids are found from the token
     except (OSError, ValueError, ImportError, AttributeError):
         facts['metaConfigurationUnchecked'] = True
     try:
@@ -163,6 +163,21 @@ def check():
         facts["runwayDays"] = 0
         facts["coveredThrough"] = None
         problems.append("Nothing is lined up at all. The feed goes quiet after today.")
+
+    # 5. Approved posts whose date came and went.
+    missed = [key for key, item in docs.items() if item.get("status") == "approved" and not item.get("scheduledIn")
+              and as_date(item.get("date")) and as_date(item.get("date")) < today]
+    facts["approvedPastDue"] = missed
+    if missed:
+        problems.append("%d approved posts missed their date and never went out: %s." % (len(missed), ", ".join(missed[:5])))
+
+    # 6. Is anybody still writing new ones?
+    made = [as_date(item.get("created") or item.get("createdAt")) for item in docs.values()]
+    made = [d for d in made if d]
+    if made:
+        facts["lastNewPost"] = str(max(made))
+        if (today - max(made)).days > 7:
+            problems.append("No new post has been written in %d days. The weekly content run did not make any." % (today - max(made)).days)
 
     facts["pendingApproval"] = pending
     return problems, facts

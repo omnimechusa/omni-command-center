@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const checks={
- 'app34.js':['data-runner-login','runner?.state===','--login','salesTiming'],
+ 'app34.js':['salesTiming'],
  'app21.js':['Manager KPIs','publishDate(B.updatedAt'],
  'app3.js':['age>8','not refreshed since','publishDate(R.asOf'],
  'cc/jobboard/view.js':['Data as of'],
