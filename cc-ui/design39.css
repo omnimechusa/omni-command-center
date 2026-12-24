@@ -642,6 +642,8 @@ body.cc-design .note54{--c54:var(--accent39);display:block!important;box-sizing:
 body.cc-design .card-notes53 .note-label53,body.cc-design .card-notes53 .note-label53 .facts44{margin:0 0 4px!important;padding:0!important}
 body.cc-design .card-notes53 p:has(>.note-label53),body.cc-design .card-notes53 ul{margin:0!important}
 body.cc-design[data-frame39] #view#view .dashboard-scroll24>article{column-gap:5px!important;row-gap:5px!important}
+body.cc-design[data-frame39] #view#view .card-frame53 .pill:has(>.facts44){display:contents!important}
+body.cc-design[data-frame39] #view#view .card-footer53 [hidden]{display:none!important}
 body.cc-design li.note54::before,body.cc-design li.note54::marker{content:none!important}
 body.cc-design :is(ul,ol):has(>.note54){list-style:none!important;padding:0!important;margin:0!important}
 body.cc-design[data-frame39] #view#view :is(.stats38,.grid38)>:is(.kpi,.tile38){align-self:stretch!important}

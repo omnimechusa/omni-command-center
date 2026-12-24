@@ -90,6 +90,7 @@ for(const clipped of ['String(p.lastChangeNote).slice','String(i.notes).slice',"
        actions:'<button type="button">Open</button>'})).join('')+'</section>';
       if(type)view.querySelectorAll('.card').forEach(c=>c.classList.add(type));
      }
+     {const fold=document.createElement('details');fold.open=true;fold.append(document.createElement('summary'),...view.childNodes);view.append(fold);}
      CCUI.frameCards(view,kind?'report':area==='command'&&section==='today'?'needs':'standard');
     },{area,section,kind});
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
