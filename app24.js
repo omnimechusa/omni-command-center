@@ -81,10 +81,12 @@
  const statusOpen57=()=>cur.tab==='command'&&sub()==='status'&&!document.hidden;
  function workerCard57(w,usage,daily){
    const state=CCLayout21.workerState(w),windows=CCLayout21.usageWindows(usage?.windows),id=w.id||w.key;
-   const today=new Date().toLocaleDateString('en-CA'),stats=daily?.days?.[today]?.workers?.[id]||daily?.workers?.[id]||{};
-   const limits=windows.length?windows.map(win=>'<div class="worker-window57"><b>'+esc(win.label)+'</b> '+(win.percent==null?'Percent not reported':esc(win.percent+'% used')+'<div class="usage-track57" role="progressbar" aria-label="'+esc(win.label)+' used" aria-valuenow="'+esc(win.percent)+'" aria-valuemin="0" aria-valuemax="100"><span data-usage-tone="'+CCLayout21.usageTone(win.percent)+'" style="width:'+Math.max(0,Math.min(100,win.percent))+'%"></span></div>')+'<small>Resets '+esc(localWork57(win.resetsAt))+(win.stale?' · as of '+esc(localWork57(win.seenAt)):'')+'</small></div>').join(''):'<p>No limit reported</p><small>Today: '+esc(stats.jobs??stats.jobsToday??'Not reported')+' jobs · '+esc(stats.minutes??stats.minutesToday??'Not reported')+' minutes</small>';
+   const today=new Date().toLocaleDateString('en-CA'),stats=daily?.[today]?.[id]||daily?.days?.[today]?.workers?.[id]||daily?.workers?.[id]||{};
+   const limits=windows.length?windows.map(win=>'<div class="worker-window57"><b>'+esc(win.label)+'</b> '+(win.percent==null?'Percent not reported':esc(win.percent+'% used')+'<div class="usage-track57" role="progressbar" aria-label="'+esc(win.label)+' used" aria-valuenow="'+esc(win.percent)+'" aria-valuemin="0" aria-valuemax="100"><span data-usage-tone="'+CCLayout21.usageTone(win.percent)+'" style="width:'+Math.max(0,Math.min(100,win.percent))+'%"></span></div>')+'<small>Resets '+esc(localWork57(win.resetsAt))+(win.stale?' · as of '+esc(localWork57(win.seenAt)):'')+'</small></div>').join(''):'<p>Usage limits not reported yet</p>';
+   const jobs=stats.jobs??stats.jobsToday,mins=stats.minutes??stats.minutesToday,did=jobs==null?'':'<small>Today: '+esc(jobs)+(jobs===1?' job':' jobs')+(mins==null?'':' · '+esc(Math.round(mins))+' min')+'</small>';
+   const names={codex:'Codex',gpt:'GPT','claude-eng':'Claude (engineering@)','claude-tcm':'Claude (tcm@)',gemini:'Gemini',copilot:'Copilot',build:'Codex builds',board:'Codex board work'};
    const reason=state.reason.replace(/\bqualified\b/ig,'').trim();
-   return '<article class="card worker-card57"><h3>'+esc(w.name||id)+'</h3>'+CCUI.bubbles([{text:state.label,tone:state.tone}])+'<p>'+esc(reason)+'</p><small>Opens back up: '+esc(localWork57(state.opensAt))+'</small>'+limits+(usage?.note?'<p>'+esc(String(usage.note).replace(/\bqualified\b/ig,''))+'</p>':'')+'</article>';
+   return '<article class="card worker-card57"><h3>'+esc(w.name||names[id]||id)+'</h3>'+CCUI.bubbles([{text:state.label,tone:state.tone}])+'<p>'+esc(reason)+'</p>'+(state.opensAt?'<small>Opens back up: '+esc(localWork57(state.opensAt))+'</small>':'')+limits+did+(usage?.note?'<p>'+esc(String(usage.note).replace(/\bqualified\b/ig,''))+'</p>':'')+'</article>';
  }
  V.command_status=async()=>{
    if(!workOwner56())return '';
@@ -644,7 +646,7 @@
   for(const b of view.querySelectorAll('button'))if(b.dataset.x==='parkChat18'){b.dataset.x='idea24';b.dataset.id=b.dataset.id||b.dataset.key||'';}
   for(const n of view.querySelectorAll('[data-cc-freshness],.source-fragment18'))n.remove();
   for(const card of view.querySelectorAll('.card')){
-   if(card.closest('.actionable-error24')||card.querySelector('button,a,input,textarea,select')||card.querySelector('.card'))continue;
+   if(card.closest('.actionable-error24,.status-page57')||card.querySelector('button,a,input,textarea,select')||card.querySelector('.card'))continue;
    const title=card.querySelector('.t,h3,summary')?.textContent||card.textContent.trim().split('\n')[0],key=sunkKey(cur.tab+'/'+sub()+'/'+title);
    const decision=uiDecisions24.docs?.[key];if(decision&&(decision.action==='dismiss'||decision.action==='snooze'&&Date.parse(decision.until)>Date.now())){card.remove();continue;}
    cardContexts.set(key,{title,text:card.textContent,tab:cur.tab,sub:sub()});
