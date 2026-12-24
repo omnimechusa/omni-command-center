@@ -52,12 +52,16 @@
   const main=part('bids','Active bids / draft quotes / maintenance bidding',drafts)+part('approvals','Quotes awaiting approval',await safe(old.service_quotes))+part('sold','Sold work','<div class="two31"><section><h3>Jobs</h3>'+await safe(old.service_jobs)+'</section><section><h3>Agreements</h3>'+await safe(old.service_agreements)+'</section></div>');return leadDrawer18('service',main);
  };
  V.sales_act=async()=>{
-  if(CCProfiles.owner())return old.sales_act();
   if(!canEdit())return '<h2>Needs you</h2><p>Nothing needs you in Sales. Your seat can view Construction and Service sales.</p><button class="btn" data-x="go" data-tab="sales" data-s="construction">Construction sales</button><button class="btn" data-x="go" data-tab="sales" data-s="service">Service sales</button>';
   const name=CCProfiles.profile.name,rows=P.rows(await L.followups()).filter(r=>String(r.estimator||'').toLowerCase()===String(name).toLowerCase()&&fDue(r));
-  return '<h2>Needs you</h2>'+(rows.map(r=>fuCard(r,name)).join('')||'<p>No Sales follow-ups need '+esc(name)+' today.</p>');
+  const html=CCProfiles.owner()?await old.sales_act():'<h2>Needs you</h2>'+(rows.map(r=>fuCard(r,name)).join('')||'<p>No Sales follow-ups need '+esc(name)+' today.</p>');
+  let state;try{state=await loadDaily();}catch{return html;}
+  const doc=new DOMParser().parseFromString(html,'text/html'),ids=covered(state.model);
+  for(const card of doc.querySelectorAll('[data-followup31]'))if(ids.has(card.dataset.followup31))card.remove();
+  if(state.model.counts.calls||state.model.counts.emails)doc.body.insertAdjacentHTML('afterbegin',summary(state.model));
+  return doc.body.innerHTML;
  };
- const priorFollow=old.sales_followups;V.sales_followups=async()=>{
+ const priorFollow=old.sales_followups;async function openBids(){
   const source=await L.followups(),selected=store.get('fuWho',CCProfiles.owner()?'Tom':CCProfiles.profile.name),groups=fuLists(P.rows(source),selected),original=new DOMParser().parseFromString(await priorFollow(),'text/html'),closed=[...original.querySelectorAll('details')].find(d=>/Closed out/.test(d.querySelector('summary')?.textContent||''));
   BADGE.sales_followups=fuLists(P.rows(source),CCProfiles.owner()?'Tom':CCProfiles.profile.name).due.length;
   const crm=docsOf(await dbLoad('proposal','crm',5).catch(()=>({docs:{}}))).filter(x=>x.status==='done'&&x.bid_id&&x.fields);
@@ -82,7 +86,86 @@
     kpi(groups.up.length,'Waiting on the customer')+'</div><div class="seg">'+
     ['Tom','Lucas','Jack','All'].map(name=>'<button class="btn '+(name===selected?'on':'')+'" data-x="salesWho31" data-person="'+name+'">'+name+'</button>').join('')+
     '</div><h2>Follow-ups</h2><div class="sales-followups37">'+(list||'<p>No open follow-ups.</p>')+'</div>'+(closed?.outerHTML||'');
+ }
+ const outreachPath=()=>C.paths.boards+'/proposal/outreach.json',moneyPath=()=>ROOT+'/assistant/money-list.json';
+ const dailyPerson=()=>CCProfiles.owner()?'Tom':({'lucas.barker@omnimechusa.com':'Lucas','jack@omnimechusa.com':'Jack'}[CCProfiles.email]||String(CCProfiles.profile?.name||'').split(' ')[0]);
+ const day52=()=>P.pacificDay();
+ let dailyState=null;const dailyEdits=new Map(),dailyBusy=new Set();
+ async function loadDaily(){
+  dailyState=null;
+  const epoch=CCProfiles.epoch,name=dailyPerson(),file=P.cleanOutreach(await spJSON(outreachPath(),'no-store'));
+  CCProfiles.stable(epoch);let privateFile=null,privateError='';
+  // Deliberately no shared data()/boardRead18 cache and no team request for the private file.
+  if(name==='Tom'&&CCProfiles.owner())try{const value=await spJSON(moneyPath(),'no-store');if(value?.schemaVersion!==1||value.day!==file.day||!Array.isArray(value.calls)||!Array.isArray(value.emails))throw Error('Private list changed');privateFile=value;}catch{privateError='Invoice details and Tom\'s latest approvals could not be read. Refresh before saving or sending.';}
+  CCProfiles.stable(epoch);const model=P.daily(file,name,day52(),privateFile);model.privateError=privateError;
+  const privateBase=privateFile?{calls:structuredClone(privateFile.calls||[]).map(r=>({id:r.id,status:r.status,outcome:r.outcome})),emails:structuredClone(privateFile.emails||[]).map(r=>({id:r.id,status:r.status,draftUrl:r.draftUrl,sentAt:r.sentAt}))}:null;
+  dailyState={epoch,account:CCProfiles.email,file,model,privateError,privateBase};return dailyState;
+ }
+ async function dailySave(list,row,patch,expectedState=dailyState){
+  guard();const epoch=CCProfiles.epoch,seat=CCProfiles.email,state=expectedState;
+  if(!state||state.epoch!==epoch||state.account!==seat)throw Error('The signed-in person changed. Refresh this list.');
+  const name=dailyPerson(),ids=row.ids||[row.id],source=state.file.byPerson[name]?.[list]||[];
+  const operations=ids.map(id=>{const previous=source.find(r=>r.id===id);if(!previous)throw Error('This row changed. Refresh the list.');const before={};for(const key of Object.keys(patch)){const exists=previous._present.includes(key);before[key]={exists,...(exists?{value:previous[key]}:{})};}return {id:list+':'+state.file.day+':'+id,patch,before};});
+  if(!CCProfiles.owner()){
+   const request={id:crypto.randomUUID(),by:seat,actor:CCProfiles.profile.dataRoot,requestedAt:new Date().toISOString(),status:'pending',collection:'outreach',operations};
+   await CCTeamDrive27.queue('sales-requests',request);CCProfiles.stable(epoch);toast('Saved request; waiting for the shared Sales writer.');return {pending:true,id:request.id};
+  }
+  const merge=(doc,privateRow=false)=>{
+   CCProfiles.stable(epoch);if(doc.day!==state.file.day)throw Error('The daily list changed. Refresh before saving.');
+   const rows=privateRow?doc[list]:doc.byPerson?.[name]?.[list];
+   for(const id of ids){const target=rows?.find(r=>r.id===id);if(!target){if(privateRow&&list==='emails')continue;throw Error('The matching row could not be read. Nothing was overwritten.');}
+    const previous=source.find(r=>r.id===id),base=privateRow?state.privateBase?.[list]?.find(r=>r.id===id):previous;
+    const changed=privateRow?Object.keys(patch).some(k=>JSON.stringify(target[k])!==JSON.stringify(base?.[k])):Object.entries(operations.find(o=>o.id===list+':'+state.file.day+':'+id).before).some(([k,e])=>Object.hasOwn(target,k)!==e.exists||e.exists&&JSON.stringify(target[k])!==JSON.stringify(e.value));
+    if(changed)throw Error('A newer result is already saved. Refresh this list.');
+    Object.assign(target,!privateRow&&list==='calls'?{status:patch.status}:patch);
+   }return doc;
+  };
+  // Tom's call outcome belongs only in the private file; public outreach holds status.
+  if(list==='calls'||list==='emails')await CCOwnerRequests27.update(moneyPath(),doc=>merge(doc,true));
+  await CCOwnerRequests27.update(outreachPath(),doc=>merge(doc));
+  CCProfiles.stable(epoch);return {pending:false};
+ }
+ function dailyEdit(row){const key=CCProfiles.cacheKey+'|'+dailyState?.model.day+'|'+row.id;if(!dailyEdits.has(key))dailyEdits.set(key,{to:row.to,subject:row.subject,body:row.body,topics:[...row.topics]});return dailyEdits.get(key);}
+ const dailyButton=(x,id,label,extra='')=>'<button class="btn" data-x="'+x+'" data-id="'+esc(id)+'" '+extra+'>'+label+'</button>';
+ function callCard(row){
+  const number=P.phone(row.phone),done=['done','no answer','moved'].includes(row.status),outcome=row.outcome;
+  const covers=row.covers.map(c=>{const follow=dailyFollowups.get(c.followupId),bid=dailyBids.get(c.bidId);return {...c,job:c.job||follow?.job||bid?.name||bid?.title||'',note:c.note||follow?.note||'',status:c.status||follow?.status||bid?.status||''};});
+  const lines=[...row.invoices.map(i=>'<li>'+esc([i.ref,i.name,i.due,i.note].filter(Boolean).join(' · '))+(i.amount!=null&&Number.isFinite(Number(i.amount))?' · '+esc(money(Number(i.amount),2)):'')+'</li>'),...covers.filter(c=>c.kind!=='job').map(c=>'<li>'+esc([c.job,c.note,c.status].filter(Boolean).join(' · '))+'</li>'),...covers.filter(c=>c.kind==='job').map(c=>'<li>'+esc([c.job,c.note,c.status].filter(Boolean).join(' · '))+'</li>')];
+  return '<article class="card daily-call52" data-daily-call52="'+esc(row.id)+'"><h3>'+esc([row.person,row.company].filter(Boolean).join(' · '))+'</h3><p>'+(number?'<a href="tel:'+number+'">'+esc(row.phone)+'</a>':esc(row.phone))+'</p>'+CCUI.bubbles([{text:row.pastDue?'Late money':'',tone:'bad'},...covers.filter(c=>/verbal|contract pending/i.test(c.status+' '+c.note)).map(()=>({text:'Verbal or contract pending',tone:'amber'}))])+'<ul>'+lines.join('')+'</ul><p>Ask what\'s coming.</p>'+(done?'<p>'+esc(row.status)+'</p>':'')+(outcome?'<p>'+esc(typeof outcome==='string'?outcome:[outcome.text,outcome.date].filter(Boolean).join(' · '))+'</p>':'')+
+   (canEdit()&&!done?'<div class="acts">'+dailyButton('dailyTalk52',row.id,'Talked to them')+dailyButton('dailyCall52',row.id,'No answer','data-status="no answer"')+dailyButton('dailyCall52',row.id,'Move to tomorrow','data-status="moved"')+'</div>':'')+'</article>';
+ }
+ function emailCard(row,model){
+  const edit=dailyEdit(row),editable=canEdit(),terminal=P.terminal(row.status),disabled=P.sendBlock(row,model,edit.to,emailedToday(row,model,edit.to));
+  return '<article class="card daily-email52" data-daily-email52="'+esc(row.id)+'"><h3>'+esc([row.person,row.company].filter(Boolean).join(' · '))+'</h3><div class="daily-topics52">'+edit.topics.map((t,i)=>'<span class="pill">'+esc(t.label)+(editable&&!terminal?dailyButton('dailyTopic52',row.id,'×','data-index="'+i+'" aria-label="Remove '+esc(t.label)+'"'):'')+'</span>').join('')+'</div>'+
+   ['to','subject','body'].map(field=>'<label>'+({to:'To',subject:'Subject',body:'Body'}[field])+(field==='body'?'<textarea':'<input type="'+(field==='to'?'email':'text')+'"')+' data-daily-field52="'+field+'" data-id="'+esc(row.id)+'" '+(!editable||terminal?'readonly':'')+(field==='body'?'>'+esc(edit[field])+'</textarea>':' value="'+esc(edit[field])+'">')+'</label>').join('')+
+   '<div data-followup-signature31 class="followup-signature31">Signature loads from your own mailbox.</div><p>Jobs covered: '+esc(row.covers.map(id=>dailyFollowups.get(id)?.job||'').filter(Boolean).join(', ')||'No job names supplied')+'</p>'+
+   '<p role="status" data-daily-message52>'+esc(terminal?row.status==='draft in Outlook'?'Draft is in Outlook':row.status:disabled)+'</p>'+(row.status==='draft in Outlook'?'<a class="btn" href="'+esc(/^https:\/\/outlook\.(?:office|office365)\.com\//i.test(row.draftUrl)?row.draftUrl:'https://outlook.office.com/mail/')+'" target="_blank" rel="noopener">Open Outlook draft</a>':'')+
+   (editable&&!terminal?'<div class="acts">'+(disabled?'':dailyButton('dailySend52',row.id,'Send'))+dailyButton('dailyDraft52',row.id,'Save draft')+dailyButton('dailySkip52',row.id,'Skip')+'</div>':'')+'</article>';
+ }
+ let dailyFollowups=new Map(),dailyBids=new Map();
+ function dailyHtml(state){const m=state.model;return '<section class="daily-outreach52"><h2>'+esc(CCUI.shortDate(m.day))+'</h2>'+(m.stale?'<p>This list is from '+esc(CCUI.shortDate(m.day))+'</p>':'')+(m.away?'<p>Tom has these until you\'re back 1/3.</p>':m.off?'<p>No calls or emails today.</p>':'<h2>Call today</h2><div class="daily-calls52">'+(m.calls.map(callCard).join('')||'<p>No calls today.</p>')+'</div><h2>Email today</h2><div class="daily-emails52">'+(m.emails.map(r=>emailCard(r,m)).join('')||'<p>No emails today.</p>')+'</div>')+(state.privateError?'<p>'+esc(state.privateError)+'</p>':'')+'</section>';}
+ V.sales_followups=async()=>{
+  const legacy=await openBids();let top='',available=false;
+  try{const state=await loadDaily();dailyFollowups=new Map(P.rows(await L.followups()).map(r=>[r.id,r]));dailyBids=new Map(P.rows(await L.bids?.().catch(()=>null)).map(r=>[r.id,r]));top=dailyHtml(state);available=true;BADGE.sales_followups=state.model.counts.calls+state.model.counts.emails;}catch{dailyState=null;top='<p>The daily follow-up list could not be read.</p>';}
+  return top+'<details class="daily-all52"'+(available?'':' open')+'><summary>All open bids</summary>'+legacy+'</details>';
  };
+ function emailedToday(row,model,to=row.to){return model.emails.some(e=>e.status==='sent'&&P.personKey(e)===P.personKey(row))||[...dailyFollowups.values()].some(f=>(f.board_sends||[]).some(s=>s.at&&P.pacificDay(s.at)===day52()&&(s.by===CCProfiles.email||CCProfiles.owner()&&['tcm@omnimechusa.com','engineering@omnimechusa.com'].includes(s.by)))&&((f.contact?.email||'').toLowerCase()===String(to||'').toLowerCase()||row.covers.includes(f.id)));}
+ async function refreshTouches(){const epoch=CCProfiles.epoch,source=await dbLoad('proposal','followups',0);CCProfiles.stable(epoch);dailyFollowups=new Map(P.rows(source).map(r=>[r.id,r]));}
+ async function dailyAction(id,fn){guard();const key=CCProfiles.cacheKey+'|'+id;if(dailyBusy.has(key))return;dailyBusy.add(key);try{return await fn();}finally{dailyBusy.delete(key);}}
+ X.dailyTalk52=d=>{guard();sheet('<h2>What did they say?</h2><label>What did they say?<textarea id="daily-outcome52"></textarea></label><label>Optional date<input type="date" id="daily-date52"></label>'+dailyButton('dailyCall52',d.id,'Save','data-status="done"'));};
+ X.dailyCall52=d=>dailyAction(d.id,async()=>{const oldState=dailyState,row=oldState?.model.calls.find(r=>r.id===d.id);if(!row||!['done','no answer','moved'].includes(d.status))throw Error('Refresh this call list.');const outcome=d.status==='done'?{text:document.getElementById('daily-outcome52')?.value||'',date:document.getElementById('daily-date52')?.value||''}:d.status==='moved'?{text:'Move to tomorrow',date:P.nextWork(day52())}:null;await dailySave('calls',row,{status:d.status,...(outcome?{outcome}:{})},oldState);if(d.status==='done')document.getElementById('sheet').hidden=true;await render();});
+ X.dailySkip52=d=>dailyAction(d.id,async()=>{const fresh=await loadDaily(),row=fresh.model.emails.find(r=>r.id===d.id);if(!row||P.terminal(row.status))return render();await dailySave('emails',row,{status:'skip'},fresh);return render();});
+ X.dailyTopic52=d=>{guard();const row=dailyState?.model.emails.find(r=>r.id===d.id);if(!row||P.terminal(row.status))return;const edit=dailyEdit(row),card=view.querySelector('[data-daily-email52="'+CSS.escape(d.id)+'"]'),field=card.querySelector('[data-daily-field52="body"]'),index=Number(d.index);if(!Number.isInteger(index)||!edit.topics[index])return;const removed=P.removeTopic(field.value,edit.topics[index]);edit.body=removed.body;edit.topics.splice(index,1);field.value=edit.body;card.querySelectorAll('.daily-topics52 > .pill')[index]?.remove();for(const [i,b]of [...card.querySelectorAll('[data-x="dailyTopic52"]')].entries())b.dataset.index=i;if(removed.manual){field.hidden=false;field.focus();card.querySelector('[data-daily-message52]').textContent='Take this out by hand';}};
+ document.addEventListener('input',event=>{const input=event.target;if(!input.dataset?.dailyField52)return;const row=dailyState?.model.emails.find(r=>r.id===input.dataset.id);if(!row)return;dailyEdit(row)[input.dataset.dailyField52]=input.value;
+  if(input.dataset.dailyField52==='to'&&canEdit()&&!P.terminal(row.status)){const card=input.closest('[data-daily-email52]'),reason=P.sendBlock(row,dailyState.model,input.value,emailedToday(row,dailyState.model,input.value)),send=card.querySelector('[data-x="dailySend52"]');card.querySelector('[data-daily-message52]').textContent=reason;if(reason)send?.remove();else if(!send)card.querySelector('.acts').insertAdjacentHTML('afterbegin',dailyButton('dailySend52',row.id,'Send'));}
+ });
+ X.dailySend52=(d,b)=>window.CCSalesSend31.daily(d.id,false,b);
+ X.dailyDraft52=(d,b)=>window.CCSalesSend31.daily(d.id,true,b);
+ const covered=model=>new Set([...model.calls.flatMap(r=>r.covers.map(c=>c.followupId)),...model.emails.flatMap(r=>r.covers)].filter(Boolean));
+ const summary=model=>'<article class="card" data-daily-summary52><button class="btn" data-x="dailyOpen52">'+model.counts.calls+' calls and '+model.counts.emails+' emails today</button></article>';
+ X.dailyOpen52=()=>{store.set('salesPage31','followups');return go('sales','construction');};
+ window.CCDailySales52={load:loadDaily,save:dailySave,state:()=>dailyState,edit:dailyEdit,person:dailyPerson,today:day52,emailedToday,html:dailyHtml,run:dailyAction,covered,summary,refreshTouches};
+ const profileChanged52=window.CCProfileChanged;window.CCProfileChanged=()=>{dailyState=null;dailyEdits.clear();dailyFollowups.clear();dailyBids.clear();profileChanged52?.();};
  X.salesWho31=async d=>{store.set('fuWho',d.person);return render();};
  let signatureKey='',signature='';const signatureLoads=new Map();
  async function loadSignature(){const key=CCProfiles.cacheKey,epoch=CCProfiles.epoch;if(!signatureLoads.has(key))signatureLoads.set(key,(CCProfiles.owner()?tomSignature.load():CCTeamData24.signature()).catch(()=>''));const value=await signatureLoads.get(key);CCProfiles.stable(epoch);signatureKey=key;signature=value;return value;}

@@ -105,11 +105,12 @@
   const renderToday=V.command_today;
   V.command_today=async function () {
     const identity=CCProfiles.epoch;
-    const [html,messages,runner,formsState,repairs,lateInvoices]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[],
+    const [html,messages,runner,formsState,repairs,lateInvoices,dailySales]=await Promise.all([renderToday(),CCProfiles.owner()?L.checkins().catch(()=>[]):[],
       CCProfiles.owner()?boardRead18('infrastructure/jobboard-login.json').catch(()=>null):null,
       CCProfiles.owner()?boardRead18('forms/pull-status.json').catch(()=>null):null,
       CCProfiles.owner()?dbLoad('cc','repair-results',0).catch(()=>null):null,
-      CCProfiles.owner()?window.overdueInvoices34?.().catch(()=>[]):[]]);
+      CCProfiles.owner()?window.overdueInvoices34?.().catch(()=>[]):[],
+      CCProfiles.allowedTab('sales')?window.CCDailySales52?.load().catch(()=>null):null]);
     CCProfiles.stable(identity);
     const doc=new DOMParser().parseFromString(html,'text/html');
     const previous=doc.querySelector('.dashboard24');
@@ -160,6 +161,7 @@
     };
     const countRows=(tab, rows)=>{
       for(const row of rows) {
+        if(tab==='sales'&&row.dataset.s==='followups'&&dailySales&&window.CCDailySales52.covered(dailySales.model).has(row.dataset.ref))continue;
         if(owner){
           const s=row.dataset.s,reason=row.querySelector('small')?.textContent||'',text=row.textContent;
           const due=row.dataset.due||reason.match(/\b20\d\d-\d\d-\d\d\b/)?.[0];
@@ -196,6 +198,7 @@
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
     if((formsState?.reason==='BuildOps is signed out'||!formsState&&runner?.state==='signed-out')&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',formsState?.at||runner?.asOf,
       '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>'));
+    if(dailySales&&(dailySales.model.counts.calls||dailySales.model.counts.emails))panels.get('sales')?.unshift(window.CCDailySales52.summary(dailySales.model));
     const inventory=[];
     for(const [tab,rows] of panels) {
       const name=names18[tab]||tab;

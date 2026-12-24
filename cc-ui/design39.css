@@ -228,9 +228,25 @@ body.cc-design[data-frame39]{
  body.cc-design[data-frame39] #view .stats38{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  body.cc-design[data-frame39] #view :is(.grid39,.grid38){grid-template-columns:minmax(0,1fr)!important}
  body.cc-design[data-frame39] #view .drawer-edge18{top:136px!important}
+ body.cc-design[data-frame39="sales"] #view .drawer-shell18:has(.daily-all52)>.drawer-edge18{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}
  body.cc-design[data-frame39] #top .cc-brand-title{font-size:14px!important}
  body.cc-design[data-frame39] #view .todo-actions37{display:flex!important;flex-wrap:wrap!important}
 }
+}
+
+@layer board39{
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 :is(.daily-calls52,.daily-emails52){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 :is(.card,.item38){min-width:0!important;max-width:100%!important;height:auto!important;overflow-wrap:anywhere}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 :is(input,textarea){box-sizing:border-box;min-width:0!important;width:100%!important;max-width:100%!important}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 textarea{min-height:160px!important}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 label{display:block;margin-block:8px}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 :is(.acts,.daily-topics52){display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ body.cc-design[data-frame39="sales"] #view .daily-outreach52 :is(button,.btn){min-height:44px!important;height:auto!important;white-space:normal!important;max-width:100%!important}
+ body.cc-design[data-frame39="sales"] #view .daily-topics52>.pill{display:inline-flex;align-items:center;max-width:100%;white-space:normal!important}
+ body.cc-design[data-frame39="sales"] #view .daily-topics52 button{min-width:44px!important}
+ @media(max-width:899px){
+  body.cc-design[data-frame39="sales"] #view:has(.daily-all52) button{min-height:44px!important;height:auto!important}
+ }
 }
 
 @layer board39{
