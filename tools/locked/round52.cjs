@@ -39,8 +39,9 @@ async function browserChecks(){
  try{
   for(const width of [1440,390])for(const theme of ['light','dark']){
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.route('**/*',r=>r.abort());
-   await page.setContent('<!doctype html><html data-theme="'+theme+'"><body class="cc-design" data-frame39="sales"><main id="view"></main><div id="sheet" hidden></div></body></html>');
+   // A real origin gives the page sessionStorage, as on the live board. Everything else stays blocked.
+   await page.route('**/*',r=>r.request().url()==='https://board.example/'?r.fulfill({contentType:'text/html',body:'<!doctype html><html data-theme="'+theme+'"><body class="cc-design" data-frame39="sales"><main id="view"></main><div id="sheet" hidden></div></body></html>'}):r.abort());
+   await page.goto('https://board.example/');
    for(const css of ['styles.css','cc-ui/core.css','cc-ui/design39.css'])await page.addStyleTag({content:read(css)});
    await page.evaluate(({file,privateFile})=>{
     const NativeDate=Date;window.__clock='2026-12-23T20:00:00Z';window.Date=class extends NativeDate{constructor(...args){super(...(args.length?args:[window.__clock]));}static now(){return +new NativeDate(window.__clock);}};
