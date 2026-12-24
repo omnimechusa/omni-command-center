@@ -208,9 +208,9 @@ function formList(group,project,flags={},handled={}) {
     const marks=formFlags(item,group,project,flags);
     const done=handled[item.id]?.handled;
     const control=marks.some(m=>m.tone==='bad'||m.tone==='amber')?'<button class="btn" data-x="handleForm" data-id="'+esc(item.id)+'" data-undo="'+(done?'yes':'no')+'">'+(done?'Undo':'Handled')+'</button>':'';
-    const facts=[{text:item.status,tone:item.status==='Submitted'?'good':'plain'},{text:CCUI.shortDate(item.date)},{text:item.tech||item.updatedBy,tone:'plain'},...marks];
+    const facts=[{text:item.status,tone:item.status==='Submitted'?'good':'plain'},...marks];
     if(done)facts.push({text:'Handled by '+handled[item.id].by+' '+CCUI.shortDate(handled[item.id].at),tone:'good'});
-    return '<div data-form-id="'+esc(item.id)+'"><b>'+esc(item.name)+'</b><div class="acts">'+CCUI.bubbles(facts,true)+pdf+'<a class="btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open in BuildOps</a>'+control+'</div></div>';
+    return '<div data-form-id="'+esc(item.id)+'"><b>'+esc(item.name)+'</b>'+CCUI.headerFacts({date:item.date,person:item.tech||item.updatedBy,customer:group.customer,department:group.department})+'<div class="acts">'+CCUI.bubbles(facts,true)+pdf+'<a class="btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open in BuildOps</a>'+control+'</div></div>';
   }).join('');
   return '<div data-forms-for="'+esc(group.number)+'">'+rows+'</div>';
 }
@@ -266,7 +266,7 @@ async function formsView(project,countOnly=false){
   const card=({g,marks})=>'<article class="card item38" data-form-job="'+esc(g.number)+'"><h3>#'+esc(g.number)+' '+esc(g.label.replace(new RegExp('^'+g.number+'\\s*[-:–]?\\s*'),''))+'</h3>'+CCUI.bubbles(marks)+formList(g,project,overrides,states)+'</article>';
   const column=(name,rows)=>'<section><h2>'+name+'</h2>'+rows.filter(j=>!j.closed).map(card).join('')+'<details><summary>Closed jobs</summary>'+rows.filter(j=>j.closed).map(card).join('')+'</details></section>';
   const warning=status?.ok===false?CCUI.bubbles([{text:'Showing last good forms. '+status.reason,tone:'amber'}]):'';
-  return warning+(project?column('Forms',jobs):'<div class="forms-columns">'+column('Service jobs',jobs.filter(j=>j.g.kind==='service'))+column('Maintenance',jobs.filter(j=>j.g.kind!=='service'))+'</div>');
+  return warning+(project?column('Forms',jobs):'<section class="service-forms55"><h2>Service job and maintenance forms</h2>'+jobs.flatMap(({g})=>[...g.forms,...g.kpis].map(item=>({g,item}))).sort((a,b)=>String(b.item.date||'').localeCompare(String(a.item.date||''))).map(({g,item})=>'<article class="card item38" data-form-job="'+esc(g.number)+'"><h3>#'+esc(g.number)+' '+esc(g.label)+'</h3>'+CCUI.headerFacts({date:item.date,person:item.tech||item.updatedBy,customer:g.customer,department:g.department})+CCUI.bubbles([{text:g.kind==='service'?'Job form':'Maintenance form',tone:'plain'}])+formList({...g,forms:g.forms.includes(item)?[item]:[],kpis:g.kpis.includes(item)?[item]:[]},false,overrides,states)+'</article>').join('')+'</section>');
 }
 V.construction_forms=()=>formsView(true);
 V.service_forms=()=>formsView(false);
@@ -300,12 +300,12 @@ V.construction_field = async () => {
   const all=(d.reports||[]).slice().sort(byDay), media=await dbLoad('cc','fieldreports-media',5).catch(()=>({docs:{}}));
   const jobKey=r=>String(r.job_no||r.job||'?'), groups=new Map(); for(const r of all){const key=jobKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const photoRows=new Map(await Promise.all(all.map(async r=>[r,await fieldDropPhotos1204(r,'field')])));
-  const meta=r=>CCUI.bubbles([{text:r.author},{text:r.crew?'Crew '+r.crew:''},{text:r.hours?r.hours+' hrs':''},{text:r.weather}],true);
+  const meta=r=>CCUI.headerFacts({date:r.date,person:r.author,customer:r.customer||r.customerName,department:r.department})+CCUI.bubbles([{text:r.crew?'Crew '+r.crew:''},{text:r.hours?r.hours+' hrs':''},{text:r.weather}],true);
   const body=r=>{const day=media.docs?.[jobKey(r)+'|'+r.date];return (noIssues(r)?'<strong class="no-issues34">No issues</strong>':r.text?`<div class="p">${esc(r.text)}</div>`:'')+(globalThis.CCUI?.forms39?.(r,jobKey(r))||'')+fieldMedia1204(day,r,()=>'',photoRows.get(r)||[]);};
-  const mini=r=>`<article class="previous-report" data-report-jump35="${esc(r.job||r.job_no)}" data-report-day35="${esc(String(r.date).slice(0,10))}" data-report-key27="${esc(String(r.id||jobKey(r)+'|'+r.date))}" data-report-title27="${esc((r.job_no||r.job||'Field report')+' '+r.date)}"><div class="s"><b>${esc(dayS(r.date))}</b> ${meta(r)}</div>${body(r)}</article>`;
+  const mini=r=>`<article class="previous-report" data-report-jump35="${esc(r.job||r.job_no)}" data-report-day35="${esc(String(r.date).slice(0,10))}" data-report-key27="${esc(String(r.id||jobKey(r)+'|'+r.date))}" data-report-title27="${esc((r.job_no||r.job||'Field report')+' '+r.date)}"><h3>${r.job_no?'#'+esc(r.job_no)+' ':''}${esc(r.job||'Field report')}</h3>${meta(r)}${body(r)}</article>`;
   const cards=[...groups.entries()].map(([key,reports])=>{const current=reports[0],older=reports.slice(1),first=older;
     const formGroup=forms?.get(key);forms?.delete(key);
-    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${CCUI.bubbles([{text:dayS(current.date)}])}${meta(current)}</div></div></div>${body(current)}${formsButton(formGroup,true)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div></details>`:''}</article>`};
+    return {date:current.date,html:`<article class="card field-report-current" data-report-jump35="${esc(current.job||current.job_no)}" data-report-day35="${esc(String(current.date).slice(0,10))}" data-report-key27="${esc(String(current.id||jobKey(current)+'|'+current.date))}" data-report-title27="${esc((current.job_no||current.job||'Field report')+' '+current.date)}"><div class="row"><div><div class="t">${current.job_no?'#'+esc(current.job_no)+' ':''}${esc(current.job||'')}</div><div class="s">${meta(current)}</div></div></div>${body(current)}${formsButton(formGroup,true)}${older.length?`<details class="fold"><summary>Previous reports (${older.length})</summary><div data-previous-list>${first.map(mini).join('')}</div></details>`:''}</article>`};
   });
   const latest=all[0]?.date,yesterday=days1204(todayYMD(),-1),recent=days1204(todayYMD(),-10);
   const primary=cards.filter(c=>c.date>=yesterday),previous=cards.filter(c=>c.date<yesterday&&c.date>=recent),archived=cards.filter(c=>c.date<recent);

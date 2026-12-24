@@ -10,8 +10,8 @@ for(const file of ['cc-ui/originals.js','lib/native-tools.js']){
 assert(!fs.readFileSync(path.join(root,'cc-ui/design39.js'),'utf8').includes('I?ll'),'Reply punctuation');
 const palette=new Set(['#f3f8f1','#bbd1c5','#182f25','#446456','#0b1913','#abf36c','#ffc568','#ff858d','#8fcaff','#70ebd4','#233f32','#112219','#ffffff18','#0004','#514024','#542932','#261e24','#0006','#0008']);
 assert.equal((fs.readFileSync(path.join(root,'cc-ui/design39.css'),'utf8').match(/#F2FF1A/gi)||[]).length,1);
-const tokens39=new Set('F2FF1A FF4D5E 0B1410 13201A 1A2C23 2A4436 F2F5F3 A9B8AF 1F7A3F 39FF6A A3E635 FF8A3D 4DA3FF 2EC4B6 9B8CFF 34D399 22D3EE 818CF8 22C55E EF4444 3B82F6 4DD0E1 0F1A15 3A5A48'.split(' '));
-const expected={construction:'week todo materials field forms visits checkins timecards closeout warranty kpis metrics review',service:'dispatch todo materials reports maintenance forms timecards callbacks metrics review'};
+const tokens39=new Set('F2FF1A FF4D5E 0B1410 13201A 1A2C23 2A4436 F2F5F3 A9B8AF 1F7A3F 39FF6A A3E635 FF8A3D 4DA3FF 2EC4B6 9B8CFF 34D399 22D3EE 818CF8 22C55E F59E0B EF4444 3B82F6 4DD0E1 0F1A15 3A5A48'.split(' '));
+const expected={construction:'week todo materials field visits checkins forms timecards closeout warranty kpis metrics review',service:'dispatch todo materials reports maintenance forms timecards callbacks metrics review'};
 for(const name of fs.readdirSync('cc-ui').filter(x=>/\.(css|js)$/.test(x))){
  const src=fs.readFileSync('cc-ui/'+name,'utf8');
  assert(!/style\s*=\s*["'][^"']*(?:color|background)/i.test(src),name);

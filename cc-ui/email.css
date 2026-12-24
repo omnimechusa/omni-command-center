@@ -12,6 +12,10 @@
   border-block-end: 1px solid var(--line);
   margin-block: 0.65rem 1rem;
   padding-block: 0.7rem;
+  max-height: 620px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
 }
 
 .cc-email-incoming h4 {
@@ -95,3 +99,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The message owns the single scroll area; reply fields and actions follow it. */
+body.cc-design[data-frame39] #view#view .cc-email-incoming .cc-newest,
+body.cc-design[data-frame39] #view#view .cc-email-incoming .mailbody {max-height:none!important;overflow:visible!important}
+body.cc-design[data-frame39] #view#view .cc-email-incoming [data-expand-incoming] {display:none!important}

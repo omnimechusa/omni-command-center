@@ -540,7 +540,7 @@
   const originalMenu=subsOf;
   const sequence={
     command:['today','todo','email','incidents','work','personal','admin'],
-    construction:['week','todo','materials','field','forms','visits','checkins','timecards','closeout','warranty','kpis','metrics','review'],
+    construction:['week','todo','materials','field','visits','checkins','forms','timecards','closeout','warranty','kpis','metrics','review'],
     service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']
   };
   subsOf=function(area){

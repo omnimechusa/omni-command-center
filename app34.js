@@ -120,7 +120,7 @@
       .flatMap(m=>parseCheckins(m).map(r=>String(r.title||'')).filter(Boolean));
     const panels=new Map(main18.filter(tab=>CCProfiles.allowedTab(tab)).map(tab=>[tab,[]]));
     const seen=new Set();
-    const owner=CCProfiles.owner(),today=commandDay();
+    const owner=CCProfiles.owner(),today=commandDay(),tomCalls55=window.CCDailySales52?.callBoard()||false;
     const saved=owner?(await dbLoad('cc','command-cleared',0).catch(()=>null))?.docs||{}:{};
     CCProfiles.stable(identity);
     const auto={},ideas=[],plate=[];
@@ -159,9 +159,11 @@
       return '<article class="card">'+link.outerHTML+'<div class="acts">'+CCUI.bubbles(facts,true)+
         '<button class="btn" data-x="commandClear" data-key="'+esc(key)+'" data-title="'+esc(title)+'">Clear</button></div></article>';
     };
+    const bidNames55=new Set();
     const countRows=(tab, rows)=>{
       for(const row of rows) {
-        if(tab==='sales'&&row.dataset.s==='followups'&&dailySales&&window.CCDailySales52.covered(dailySales.model).has(row.dataset.ref))continue;
+        if(tab==='sales'&&row.dataset.due){const name=(row.querySelector('b')?.textContent||row.textContent).normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');const key=name+'|'+row.dataset.due;if(bidNames55.has(key))continue;bidNames55.add(key);}
+        if(tomCalls55&&tab==='sales'&&row.dataset.s==='followups'&&dailySales&&window.CCDailySales52.covered(dailySales.model).has(row.dataset.ref))continue;
         if(owner){
           const s=row.dataset.s,reason=row.querySelector('small')?.textContent||'',text=row.textContent;
           const due=row.dataset.due||reason.match(/\b20\d\d-\d\d-\d\d\b/)?.[0];
@@ -198,7 +200,8 @@
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
     if((formsState?.reason==='BuildOps is signed out'||!formsState&&runner?.state==='signed-out')&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',formsState?.at||runner?.asOf,
       '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>'));
-    if(dailySales&&(dailySales.model.counts.calls||dailySales.model.counts.emails))panels.get('sales')?.unshift(window.CCDailySales52.summary(dailySales.model));
+    const callsPanel=tomCalls55?await window.CCDailySales52?.panel(dailySales)||'':'';
+    CCProfiles.stable(identity);
     const inventory=[];
     for(const [tab,rows] of panels) {
       const name=names18[tab]||tab;
@@ -220,10 +223,10 @@
     const fold=(label,rows)=>'<details><summary>'+label+' ('+rows.length+')</summary>'+rows.join('')+'</details>';
     const tail=owner?fold('Ideas',ideas)+fold('Cleared',cleared.map(([key,x])=>'<p>'+esc(x.title)+' · '+esc(x.reason)+
       ' <button class="btn" data-x="'+(x.task?'commandTask':'commandClear')+'" data-action="undo" data-undo="yes" data-key="'+esc(key)+'" data-id="'+esc(key)+'">Undo</button></p>')):'';
-    if(owner)CCCommandCounts(plate.length,inventory.reduce((n,x)=>n+x.rows.length,0),inventory.flatMap(x=>x.rows).filter(html=>html.includes('data-s="email"')).length);
+    if(owner)CCCommandCounts(plate.length,inventory.reduce((n,x)=>n+x.rows.length,0)+(callsPanel?(dailySales?.model.counts.calls||0)+(dailySales?.model.counts.emails||0):0),inventory.flatMap(x=>x.rows).filter(html=>html.includes('data-s="email"')).length);
     const summary='<div class="needs-summary34" aria-label="Needs You by board">'+inventory.map(({tab,name,rows})=>
       '<a class="btn" href="#needs34-'+esc(tab)+'">'+esc(name)+' <b>'+rows.length+'</b></a>').join('')+'</div>';
-    const boxes='<div class="dashboard24 needs-board34">'+inventory.map(({tab,name,rows})=>
+    const boxes='<div class="dashboard24 needs-board34">'+callsPanel+inventory.map(({tab,name,rows})=>
       '<section class="dashboard-box24" id="needs34-'+esc(tab)+'"><h2>'+esc(name)+'</h2><div class="dashboard-scroll24">'+(rows.join('')||'<p>No items awaiting you.</p>')+'</div></section>').join('')+'</div>';
     const errors=previous.querySelector('.band24-source-errors')?.outerHTML||'';
     previous.insertAdjacentHTML('beforebegin',summary+boxes+errors+tail);
@@ -301,12 +304,12 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const strip=html=>CCService31.noLeads(html);
   const empty=message=>'<p>'+esc(message)+'</p>';
   function simple(rows,category){
-    return rows.map(row=>{
+    return [...rows].sort((a,b)=>String(b.sent_date||b.sentDate||b.date||'').localeCompare(String(a.sent_date||a.sentDate||a.date||''))).map(row=>{
       const name=row.job||row.jobName||row.customerPropertyName||row.name||row.quoteNumber||row.no||category;
       const number=row.jobNumber||row.job_no||row.quoteNumber||row.quote_no||row.no;
       const detail=row.description||row.issueDescription||row.summary;
       return '<article class="card"><h3>'+(number?'<span class="job-number34">'+esc('#'+number)+'</span> ':'')+
-        esc(name)+'</h3>'+fact18('Status',String(row.status||row.internalApprovalStatus||'').replace(/SentToCustomer/gi,'Sent to customer'))+
+        esc(name)+'</h3>'+CCUI.headerFacts({date:row.sent_date||row.sentDate||row.date,person:row.estimator||row.author,customer:row.customerName,department:row.department})+fact18('Status',String(row.status||row.internalApprovalStatus||'').replace(/SentToCustomer/gi,'Sent to customer'))+
         fact18('Sent',row.sent_date||row.sentDate)+fact18('Origin',row.source)+
         (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open record')+'</article>';
     }).join('')||empty('No matches.');
@@ -388,17 +391,16 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
     const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage&&(stage!=='bidding'||!submitted.has(keyFor(row)))));
     const totals39=CCUI.Stats([CCUI.StatTile(quoteFollow.length,'Quote follow-ups'),CCUI.StatTile((folderFollow.length+agreementFollow.length),'Agreement follow-ups'),CCUI.StatTile(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)).length,'Active quotes')].join(''));
-    const left=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+
-      '<h3>Sent agreements</h3>'+(customerCards(folderFollow)+fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')))+
-      section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+
-      section('Active bidding agreements',simple(bidding,'Service agreement')+byStage('bidding'))+
-      deferred('Quotes awaiting approval and quote reference','approvals');
-    const right=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+
-      section('Submitted agreements',simple(agreementFollow,'Service agreement')+byStage('submitted'))+
-      deferred('Sold jobs and existing job records','jobs')+
-      section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements')+
-      section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
-    return leadDrawer18('service',(await CCUI.salesTiming('service'))+totals39+layout(left,right));
+    const selected=store.get('salesServicePage55','followups');
+    let content;
+    if(selected==='active')content=section('Active bidding jobs',simple(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)),'Service quote'))+section('Active bidding agreements',simple(bidding,'Service agreement')+byStage('bidding'))+deferred('Quotes awaiting approval and quote reference','approvals');
+    else if(selected==='jobs')content=section('Sold jobs',strip(await original.service_jobs()));
+    else if(selected==='agreements')content=section('Sold agreements',simple([...agreements,...staged('sold')],'Service agreement')+byStage('sold'))+deferred('Agreement scheduling and visit history','agreements');
+    else if(selected==='submitted')content=section('Submitted jobs',simple(quotes.filter(sent),'Service quote'))+section('Submitted agreements',simple(agreementFollow,'Service agreement')+byStage('submitted'));
+    else if(selected==='lost')content=section('Lost',simple([...quotes,...agreementRows,...staged('lost')].filter(lost),'Service proposal')+byStage('lost'));
+    else content=section('Follow-ups','<h3>Quotes</h3>'+simple(quoteFollow,'Service quote')+'<h3>Sent agreements</h3>'+(customerCards(folderFollow)+fromPending(agreementFollow)||empty('No sent or viewed agreement is in the current sources.')));
+    return leadDrawer18('service',(await CCUI.salesTiming('service'))+totals39+content);
+
   };
 })();
 

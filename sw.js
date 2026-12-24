@@ -1,48 +1,48 @@
 // Owner chat controls hotfix 2026-12-17; v61 transport retained.
 // Versioned Pages shell. SharePoint data always uses the network.
-const SHELL = 'omni-cc-v172';
-const VERSION = 172;
+const SHELL = 'omni-cc-v173';
+const VERSION = 173;
 const FILES = [
-  "lib/field-calcs34.js?v=172",
-  "round34.css?v=172", "app34.js?v=172", "round35.css?v=172", "round37.css?v=172", "cc-ui/review.css?v=172","cc-ui/core.css?v=172","cc-ui/originals.js?v=172","cc-ui/design39.css?v=172","fonts/lexend-500.woff2","fonts/lexend-600.woff2","cc-ui/design39.js?v=172","cc-ui/core.js?v=172","cc-ui/finance.js?v=172","cc-ui/email.css?v=172","cc-ui/email.js?v=172","cc-ui/ops.js?v=172","cc-ui/board.js?v=172", "app35.js?v=172",
- 'lib/content33.js?v=172','app33-content.js?v=172',
- 'app33.js?v=172','lib/brand33.js?v=172','icons/brand/logo33.png','icons/brand/site-icon33.png',
- 'lib/timecards31.js?v=172','app31-timecards.js?v=172','lib/pages31.js?v=172','app31-pages.js?v=172','cc/lib/controls32.css','lib/job-money31c.js?v=172','app31-money.js?v=172','lib/badges31.js?v=172','app31-badges.js?v=172','lib/uniform31.js?v=172','app31-uniforms.js?v=172','tools/merchology-cart31.js',
- 'app31-billing.js?v=172',
- 'lib/closeout31.js?v=172','app31-construction.js?v=172',
- 'lib/presentation31.js?v=172',
- 'app31-closeout.js?v=172',
- 'lib/board31.js?v=172','app31-service.js?v=172',
- 'app31-purchases.js?v=172',
- 'lib/sales31.js?v=172','app31-sales.js?v=172','lib/sales-send31.js?v=172',
- 'lib/action-results31.js?v=172','app31-shell.js?v=172','app31-results.js?v=172','shell31.css?v=172','round31.css?v=172',
- 'lib/chat-controls28.js?v=172',
- 'lib/chat-jobs47.js?v=172',
- 'lib/chat-history.js?v=172',
- 'lib/owner-requests27.js?v=172','lib/team-drive27.js?v=172','app27.js?v=172','lib/restore27.js?v=172','round27.css?v=172',
-  'lib/team-finish26.js?v=172', 'lib/bank26.js?v=172',
- 'lib/compose26.js?v=172',
-  'lib/user-send26.js?v=172',
-  'lib/update25.js?v=172','app25.js?v=172',
-  'lib/ops-todo24.js?v=172','ops24.js?v=172','sidebar24.js?v=172',
-  'lib/command24.js?v=172','app24.js?v=172','team24.js?v=172','round24.css?v=172',
-  'lib/storage23.js?v=172','lib/auth23.js?v=172','app23.js?v=172','round23.css?v=172',
-  'shared21/boards/cc/tools/rebates/index.html.txt?v=172','shared21/boards/cc/tools/loadcalc/index.html.txt?v=172','shared21/boards/cc/tools/loadcalc/core.js.txt?v=172',
-  'lib/sales-restore22.js?v=172','lib/feeds22.js?v=172','lib/owner22.js?v=172','app22.js?v=172','round22.css?v=172',
-  'lib/operations21.js?v=172','app21c.js?v=172',
-  'lib/cadence21.js?v=172',
-  'lib/schedule21.js?v=172',
-  'lib/incentives21.js?v=172','lib/teams21.js?v=172',
-  'app21.js?v=172','round21.css?v=172','lib/layout21.js?v=172','lib/tool-shell21.js?v=172',
-  'app19.js?v=172',
-  'app18.js?v=172','round18.css?v=172','lib/profiles18.js?v=172','lib/maint.js?v=172',
-  'lib/native-tools.js?v=172', 'app17.js?v=172',
-  'lib/spend-core.js?v=172', 'spend.js?v=172',
-  'index.html', 'round11.css?v=172', 'styles.css?v=172', 'round6.css?v=172', 'round9.css?v=172', 'config.js?v=172',
-  'app.js?v=172', 'app2.js?v=172', 'app3.js?v=172', 'app4.js?v=172', 'app5.js?v=172', 'app7.js?v=172', 'app8.js?v=172', 'lib/lightbox.js?v=172',  'lib/tool-catalog.js?v=172', 'lib/signature.js?v=172', 'lib/presentation.js?v=172', 'lib/round9.js?v=172',
-  'lib/freshness.js?v=172', 'lib/leadtime.js?v=172', 'lib/badge-inventory.js?v=172', 'lib/msal-browser.min.js',
-  'lib/queue.js?v=172', 'manifest.webmanifest?v=172', 'round10.css?v=172', 'app6.js?v=172', 'cc/lib/dash.js?v=172', 'cc/lib/ccv.js?v=172', 'lib/ccv-host.js?v=172',
-  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=172')),
+  "lib/field-calcs34.js?v=173",
+  "round34.css?v=173", "app34.js?v=173", "round35.css?v=173", "round37.css?v=173", "cc-ui/review.css?v=173","cc-ui/core.css?v=173","cc-ui/originals.js?v=173","cc-ui/design39.css?v=173","fonts/lexend-500.woff2","fonts/lexend-600.woff2","cc-ui/design39.js?v=173","cc-ui/core.js?v=173","cc-ui/finance.js?v=173","cc-ui/email.css?v=173","cc-ui/email.js?v=173","cc-ui/ops.js?v=173","cc-ui/board.js?v=173", "app35.js?v=173",
+ 'lib/content33.js?v=173','app33-content.js?v=173',
+ 'app33.js?v=173','lib/brand33.js?v=173','icons/brand/logo33.png','icons/brand/site-icon33.png',
+ 'lib/timecards31.js?v=173','app31-timecards.js?v=173','lib/pages31.js?v=173','app31-pages.js?v=173','cc/lib/controls32.css','lib/job-money31c.js?v=173','app31-money.js?v=173','lib/badges31.js?v=173','app31-badges.js?v=173','lib/uniform31.js?v=173','app31-uniforms.js?v=173','tools/merchology-cart31.js',
+ 'app31-billing.js?v=173',
+ 'lib/closeout31.js?v=173','app31-construction.js?v=173',
+ 'lib/presentation31.js?v=173',
+ 'app31-closeout.js?v=173',
+ 'lib/board31.js?v=173','app31-service.js?v=173',
+ 'app31-purchases.js?v=173',
+ 'lib/sales31.js?v=173','app31-sales.js?v=173','lib/sales-send31.js?v=173',
+ 'lib/action-results31.js?v=173','app31-shell.js?v=173','app31-results.js?v=173','shell31.css?v=173','round31.css?v=173',
+ 'lib/chat-controls28.js?v=173',
+ 'lib/chat-jobs47.js?v=173',
+ 'lib/chat-history.js?v=173',
+ 'lib/owner-requests27.js?v=173','lib/team-drive27.js?v=173','app27.js?v=173','lib/restore27.js?v=173','round27.css?v=173',
+  'lib/team-finish26.js?v=173', 'lib/bank26.js?v=173',
+ 'lib/compose26.js?v=173',
+  'lib/user-send26.js?v=173',
+  'lib/update25.js?v=173','app25.js?v=173',
+  'lib/ops-todo24.js?v=173','ops24.js?v=173','sidebar24.js?v=173',
+  'lib/command24.js?v=173','app24.js?v=173','team24.js?v=173','round24.css?v=173',
+  'lib/storage23.js?v=173','lib/auth23.js?v=173','app23.js?v=173','round23.css?v=173',
+  'shared21/boards/cc/tools/rebates/index.html.txt?v=173','shared21/boards/cc/tools/loadcalc/index.html.txt?v=173','shared21/boards/cc/tools/loadcalc/core.js.txt?v=173',
+  'lib/sales-restore22.js?v=173','lib/feeds22.js?v=173','lib/owner22.js?v=173','app22.js?v=173','round22.css?v=173',
+  'lib/operations21.js?v=173','app21c.js?v=173',
+  'lib/cadence21.js?v=173',
+  'lib/schedule21.js?v=173',
+  'lib/incentives21.js?v=173','lib/teams21.js?v=173',
+  'app21.js?v=173','round21.css?v=173','lib/layout21.js?v=173','lib/tool-shell21.js?v=173',
+  'app19.js?v=173',
+  'app18.js?v=173','round18.css?v=173','lib/profiles18.js?v=173','lib/maint.js?v=173',
+  'lib/native-tools.js?v=173', 'app17.js?v=173',
+  'lib/spend-core.js?v=173', 'spend.js?v=173',
+  'index.html', 'round11.css?v=173', 'styles.css?v=173', 'round6.css?v=173', 'round9.css?v=173', 'config.js?v=173',
+  'app.js?v=173', 'app2.js?v=173', 'app3.js?v=173', 'app4.js?v=173', 'app5.js?v=173', 'app7.js?v=173', 'app8.js?v=173', 'lib/lightbox.js?v=173',  'lib/tool-catalog.js?v=173', 'lib/signature.js?v=173', 'lib/presentation.js?v=173', 'lib/round9.js?v=173',
+  'lib/freshness.js?v=173', 'lib/leadtime.js?v=173', 'lib/badge-inventory.js?v=173', 'lib/msal-browser.min.js',
+  'lib/queue.js?v=173', 'manifest.webmanifest?v=173', 'round10.css?v=173', 'app6.js?v=173', 'cc/lib/dash.js?v=173', 'cc/lib/ccv.js?v=173', 'lib/ccv-host.js?v=173',
+  ...['qbo', 'content'].flatMap(name => ['html', 'css', 'js'].map(ext => 'cc/' + name + '/view.' + ext + '?v=173')),
 
 ];
 const shellUrls = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
@@ -67,23 +67,9 @@ async function optionalPut(key,response){
   }
 }
 self.addEventListener('activate', event => {
-  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();await removeOld();await upgradeClients();})());
+  event.waitUntil((async()=>{await removeOld();try{const cache=await caches.open(SHELL);for(const request of await cache.keys())if(!shellUrls.has(request.url))await cache.delete(request);}catch{/* Optional shell cache. */}await self.clients.claim();await removeOld();})());
 });
-function clientBuild(client){return new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(0);},800);channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(Number(event.data?.version)||0);};try{client.postMessage({type:'OMNI_BUILD_QUERY'},[channel.port2]);}catch{clearTimeout(timer);resolve(0);}});}
-async function upgradeClients(only){
-  if(!self.clients.matchAll)return;
-  for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
-    if(only&&client.id!==only)continue;
-    const url=new URL(client.url),scope=new URL(self.registration.scope);
-    if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname)||!/(?:\/|\/index\.html)$/.test(url.pathname)||url.searchParams.has('code')||url.searchParams.has('state')||/\b(?:code|id_token|access_token)=/.test(url.hash))continue;
-    if(await clientBuild(client)>=VERSION)continue;
-    if(url.searchParams.get('ccUpdated')===String(VERSION))continue;
-    url.searchParams.set('v',String(VERSION));url.searchParams.set('ccUpdated',String(VERSION));
-    // Do not await navigation inside activate: its fetch waits for activation
-    // to finish. Waiting here deadlocks an installed app on its next load.
-    try{void client.navigate(url.href).catch(()=>{});}catch{/* Closed tab. */}
-  }
-}
+// Active readers keep their page. A new shell is chosen on the next navigation.
 let checkingVersion=null;
 function checkVersion(clientId){
   if(checkingVersion)return checkingVersion;
@@ -92,7 +78,7 @@ function checkVersion(clientId){
     const response=await fetch(url,{cache:'no-store'});if(!response.ok)return;const latest=await response.json();
     if(!Number.isInteger(latest.version))return;
     if(latest.version>VERSION){await self.registration.update();self.registration.waiting?.postMessage({type:'SKIP_WAITING'});}
-    else if(latest.version===VERSION&&clientId){await removeOld();await upgradeClients(clientId);}
+    else if(latest.version===VERSION&&clientId){await removeOld();}
   }catch{/* Keep the last good shell offline. */}})().finally(()=>checkingVersion=null);return checkingVersion;
 }
 self.addEventListener('message',event=>{
@@ -113,10 +99,14 @@ self.addEventListener('fetch', event => {
     const key = navigation ? entry : request;
     let saved;try{if((await caches.keys()).includes(SHELL))saved=await (await caches.open(SHELL)).match(key);}catch{/* Network remains available when disk is full. */}
     if (!navigation) return saved || fetch(request);
+    if(saved)try{const html=await saved.clone().text();if(Number(html.match(/name="omni-shell-version" content="(\d+)"/)?.[1]||0)<VERSION)saved=undefined;}catch{saved=undefined;}
     try {
       const freshURL=new URL(request.url);freshURL.searchParams.set('v',String(VERSION));freshURL.searchParams.set('ccShell',String(Date.now()));
       const result = await fetch(freshURL,{cache:'no-store',credentials:'same-origin'});
-      if (result.ok) return result;
+      if (result.ok){
+        const html=await result.clone().text(),version=Number(html.match(/name="omni-shell-version" content="(\d+)"/)?.[1]||0);
+        if(version>=VERSION)return result;
+      }
     } catch (_) { /* Use this version's shell during an offline launch. */ }
     return saved || Response.error();
   })());
