@@ -146,7 +146,9 @@
     if(callsBoard&&dailySales){const m=dailySales.model;for(const [kind,list] of [['call',m.calls||[]],['email',m.emails||[]]])for(const r of list)if(!(kind==='call'?CCSalesPolicy31.callDone(r):CCSalesPolicy31.terminal(r.status)))unique.push({tab:'command',sub:'today',ref:kind+'|'+r.id,key:'daily|'+kind+'|'+r.id,title:r.title||r.name||'Daily outreach',daily:true});}
     // A bubble is only work waiting on Tom. Everything else stays readable in the section, uncounted.
     const fyi57=/^(?:New report needs review|Visit has|Parts need ordering|Agreement has no visits|Open warranty callback|Customer has invoices|Vendor has bills|Time card needs review|Inspection (?:required|scheduled)|Purchase needs review)/i;
-    for(const r of unique)r.fyi=!!r.fyi||fyi57.test(r.why||'')||r.sub==='materials';
+    for(const r of unique)r.fyi=!!r.fyi||fyi57.test(r.why||'')||r.sub==='materials'
+      // The daily call list picks who Tom calls. The rest of the follow-ups, held bids and Joyce's collections wait here uncounted.
+      ||['followups','hold'].includes(r.sourceSub)||r.tab==='finance'&&r.sub==='collections';
     const mine=unique.filter(r=>!r.fyi);
     window.CCNeeds57.commit(mine);
     const itemCard=r=>{

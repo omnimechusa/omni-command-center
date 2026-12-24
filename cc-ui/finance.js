@@ -838,22 +838,24 @@
     const anniversary=value=>{if(!value)return '';const md=String(value).slice(-5),year=todayYMD().slice(0,4),date=year+'-'+md;return date<todayYMD()?String(Number(year)+1)+'-'+md:date;};
     const due=r=>[r.nextReviewDue,r.nextDue,r.expires,r.date,key==='people'?anniversary(r.birthday):'',key==='people'?anniversary(r.hireDate):''].filter(Boolean).sort()[0]||'9999';
     rows.sort((a,b)=>due(a).localeCompare(due(b)));
-    const mask=v=>v?'???? '+String(v).slice(-4):'Missing';
     if(key==='vans')return '<section class="hr-page56"><h2>Vans</h2>'+hrAdd56(key)+(rows.length?DataTable(['Van','Driver','Plate last 4','Registration expires','Insurance expires','Setup done','Notes'],rows.map(r=>{
       const steps=['tools','uniform','safety'],done=steps.filter(k=>r[k]===true||/^\d{4}-\d{2}-\d{2}$/.test(r[k]||'')).length;
       return [esc(r.van||'Missing'),esc(r.driver||'Missing'),esc(r.plate?String(r.plate).slice(-4):'Missing'),esc(r.registrationExpires||'Missing'),esc(r.insuranceExpires||'Missing'),esc(done+' of '+steps.length),esc(r.notes||'')+(privateOwner()?'<button class="btn" data-x="hrEdit56" data-page="vans" data-id="'+esc(r.id||String(r._sourceIndex56))+'">Edit</button>':'')];
     })):'<p>No records on file yet. Tap Add to start.</p>')+'</section>';
 
-    const cards=rows.map((r,i)=>{
+    // Blank fields are named once at the bottom, never printed as rows of "Missing".
+    const card56=r=>{
       const expiry=[r.expires,r.registrationExpires,r.insuranceExpires].filter(Boolean).sort()[0],days=expiry?Math.ceil((Date.parse(expiry)-Date.parse(todayYMD()))/864e5):null,tone=days==null?'':days<0?'bad':days<=60?'flag':'good';
       const checklist=['tools','uniform','van','logins','paperwork','handbook','safety'].filter(k=>page[2].includes(k)),done=checklist.filter(k=>r[k]===true||/^\d{4}-\d{2}-\d{2}$/.test(r[k]||'')).length;
-      const facts=page[2].filter(k=>!checklist.includes(k)).map(k=>'<p><b>'+esc(hrLabel56(k))+'</b> '+(k==='number'||k==='plate'?esc(mask(r[k])):k==='reviewLink'?hrLink56(r[k],'Open review'):esc(r[k]??'Missing'))+'</p>').join('');
-      return '<article class="card '+tone+'"><h3>'+esc(r.name||r.person||r.role||r.van||r.class||'Record')+'</h3>'+facts+
+      const heading=r.name||r.person||r.role||r.van||r.class||'Record',shown=page[2].filter(k=>!checklist.includes(k)&&r[k]!==heading),blank=shown.filter(k=>k!=='lastDay'&&(r[k]==null||r[k]===''));
+      const facts=shown.filter(k=>r[k]!=null&&r[k]!=='').map(k=>'<p><b>'+esc(hrLabel56(k))+'</b> '+(k==='number'||k==='plate'?'ends in '+esc(String(r[k]).slice(-4)):k==='reviewLink'?hrLink56(r[k],'Open review'):/^\d{4}-\d{2}-\d{2}$/.test(r[k])?esc(CCUI.shortDate(r[k],true)):esc(r[k]))+'</p>').join('')+(blank.length&&!r.lastDay?'<small>Not on file: '+esc(blank.map(k=>hrLabel56(k).toLowerCase()).join(', '))+'</small>':'');
+      return '<article class="card '+tone+'"><h3>'+esc(heading)+'</h3>'+facts+
         (checklist.length?'<strong>'+Math.round(done/checklist.length*100)+'% done</strong>'+DataTable(['Setup','Who does it','Date done'],checklist.map(k=>[esc(hrLabel56(k)),esc(r[k+'Owner']||r.whoDoesIt||'Missing'),esc(r[k]||'Not done')])):'')+
         (privateOwner()&&!r.fromDispatch56?'<button class="btn" data-x="hrEdit56" data-page="'+key+'" data-id="'+esc(r.id||String(r._sourceIndex56))+'">Edit</button>':'')+'</article>';
-    }).join('');
-    let extra='';
-    if(key==='reviews'){const library=await hrLinks56();extra=hrLink56(library.upwardFeedback?.url||library.upwardFeedback,'Open upward feedback form')||'<p>Upward feedback form link is missing.</p>';}
+    };
+    const former=key==='people'?rows.filter(r=>r.lastDay&&r.lastDay<todayYMD()):[],cards=rows.filter(r=>!former.includes(r)).map(card56).join('');
+    let extra=former.length?'<details class="hr-former57"><summary>Former employees ('+former.length+')</summary><div class="hr-grid56">'+former.map(card56).join('')+'</div></details>':'';
+    if(key==='reviews'){const library=await hrLinks56();extra+=hrLink56(library.upwardFeedback?.url||library.upwardFeedback,'Open upward feedback form')||'<p>Upward feedback form link is missing.</p>';}
     return '<section class="hr-page56"><h2>'+esc(page[1])+'</h2>'+hrAdd56(key)+(rows.length?'':'<p>'+esc(source.missing?'No records on file yet. Tap Add to start.':'No records on file.')+'</p>')+(key==='timeoff'?hrCalendar56(rows):'')+'<div class="hr-grid56">'+cards+'</div>'+extra+'</section>';
   }
   function hrAdd56(key){return privateOwner()?'<button class="btn" data-x="hrEdit56" data-page="'+key+'">Add</button>':'<p>Tom can add missing information.</p>';}
