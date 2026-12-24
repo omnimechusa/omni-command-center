@@ -161,7 +161,7 @@
  }
  // One photo box per card, holding every photo, even when some arrive after the card is drawn.
  function syncPhotos(card){
-  const boxes=[...card.querySelectorAll('.photo-box53')].filter(b=>!b.closest('details,.card-dialog53'));if(!boxes.length)return;
+  const boxes=[...card.querySelectorAll('.photo-box53')].filter(b=>!ownFold(b,card)&&!b.closest('.card-dialog53'));if(!boxes.length)return;
   const count=b=>b.querySelectorAll('img').length,main=boxes.reduce((a,b)=>count(b)>count(a)?b:a);
   let region=card.querySelector('.card-photos53');
   if(!region){region=document.createElement('div');region.className='card-photos53';card.insertBefore(region,card.querySelector('.card-footer53'));}
@@ -172,6 +172,8 @@
  }
  let sizing=0;function queueSize(root){cancelAnimationFrame(sizing);sizing=requestAnimationFrame(()=>{if(root.isConnected)sizeCards(root)});}
  if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('resize',()=>{const v=document.getElementById('view');if(v)queueSize(v)});
+ // A page can sit inside its own open fold. Only a fold inside the card counts.
+ const ownFold=(n,card)=>{const d=n.closest('details');return !!d&&d!==card&&card.contains(d)};
  function CardFrame(card,kind='standard'){
   if(card.classList.contains('card-frame53'))return card;
   if(card.tagName==='DETAILS')card.open=true;
@@ -189,13 +191,13 @@
   bubbleFacts(card);
   for(const n of [...card.querySelectorAll('.facts44,.card-fact-source53')]){
    if(!n.closest(cardSelector+',.card-dialog53'))continue;
-   if(n.closest(proseSelector+',table,.note-label53')||(n.closest('details')&&n.closest('details')!==card)||n.parentElement.closest('.card-fact-source53')||n.closest(cardSelector)!==card)continue;
+   if(n.closest(proseSelector+',table,.note-label53')||ownFold(n,card)||n.parentElement.closest('.card-fact-source53')||n.closest(cardSelector)!==card)continue;
    facts.append(n);
   }
   for(const n of [...facts.querySelectorAll('.pill,.job39,.job38')])if(!n.closest('.facts44'))n.innerHTML=bubbles([{text:n.textContent,tone:factTone(n.textContent)}],true);
   const photos=document.createElement('div');photos.className='card-photos53';
   for(const n of [...card.querySelectorAll(photoSelector)]){
-   if((n.closest('details')&&n.closest('details')!==card)||n.closest(cardSelector)!==card||n.parentElement.closest(photoSelector))continue;
+   if(ownFold(n,card)||n.closest(cardSelector)!==card||(n.parentElement.closest(photoSelector)&&card.contains(n.parentElement.closest(photoSelector))))continue;
    photos.append(n);
   }
   if(['report','photo'].includes(kind)&&!photos.childNodes.length)photos.innerHTML=PhotoBox('','Photos not pulled yet');
@@ -210,6 +212,9 @@
   more.onclick=()=>cardDialog(head.title,[...notes.childNodes],more);
   foot.prepend(more);
   card.append(head,facts,notes,...(photos.childNodes.length?[photos]:[]),foot);
+  // Two owners can each add the same action row. Keep the first.
+  const rows=[...foot.querySelectorAll('.acts,.footer39,.actions38')].map(n=>[n,[...n.querySelectorAll('[data-x]')].map(b=>b.dataset.x+'|'+(b.dataset.action||'')).sort().join()]);
+  rows.forEach(([n,key],i)=>{if(key.split(',').length>2&&rows.slice(0,i).some(([m,k])=>k===key&&!m.contains(n)))n.hidden=true});
   head.onclick=event=>{if(event.target.closest('a,button,input,textarea,select'))return;cardDialog('Full title',[document.createTextNode(head.title)],head)};
   head.onkeydown=event=>{if(event.target===head&&(event.key==='Enter'||event.key===' ')){event.preventDefault();head.click()}};
   for(const fold of card.querySelectorAll('details')){
@@ -239,7 +244,7 @@
    CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos?'photo':kind);
   }
   for(const n of root.querySelectorAll('[data-command-task]>b:first-child'))n.classList.add('needs-title');
-  for(const n of root.querySelectorAll('.dashboard-scroll24,.todo:has(.todo-actions37)'))noteBubbles(n);
+  for(const n of root.querySelectorAll('.dashboard-scroll24,.todo'))noteBubbles(n);
   for(const n of root.querySelectorAll(':is(.kpi,.tile38) :is(.l,small)'))if(n.textContent.trim()&&!n.closest('.note54')&&!n.querySelector('.v,.fact44,button')){n.classList.add('note54');n.dataset.tone=noteTone(n.textContent);}
   for(const card of root.querySelectorAll('.card-frame53'))syncPhotos(card);
   sizeCards(root);
