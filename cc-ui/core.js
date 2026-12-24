@@ -22,7 +22,7 @@
  function bubbles(facts,ordered=false){
   const visible=facts.filter(f=>f?.text).flatMap(f=>String(f.text).split(/\s*(?:\u00c2\u00b7|\u00b7)\s*/).filter(Boolean).map(text=>({...f,text})));
   if(!visible.length)return '';
-  return '<span class="facts44">'+visible.sort((a,b)=>ordered?0:({bad:0,good:1}[a.tone]??2)-({bad:0,good:1}[b.tone]??2)).map(f=>'<span class="fact44" data-tone="'+e(f.tone||'info')+'">'+e(String(f.text).replace(/\b\d{4}-\d{2}-\d{2}\b(?!T)/g,d=>shortDate(d)||d))+'</span>').join('')+'</span>';
+  return '<span class="facts44">'+visible.sort((a,b)=>ordered?0:({bad:0,good:1}[a.tone]??2)-({bad:0,good:1}[b.tone]??2)).map(f=>'<span class="fact44" data-tone="'+e((!f.tone||f.tone==='info')&&/^(?:failed|overdue)\b/i.test(f.text)?'bad':f.tone||'info')+'">'+e(String(f.text).replace(/\b\d{4}-\d{2}-\d{2}\b(?!T)/g,d=>shortDate(d)||d))+'</span>').join('')+'</span>';
  }
  function fitFacts(el){
   if(el.closest('.manager-person,.commissions44,[data-form-job],.todo-actions37,[data-cycle],.material-item,.needs-board34'))return;
@@ -125,13 +125,13 @@
  // R54: every line of text on a card except its title is an outlined, color-matched bubble.
  function noteTone(text){
   if(/^\s*(?:approve fix|fix it|recommended fix|no items|nothing (?:late|open|due|waiting)|all clear)\b/i.test(text))return 'good';
-  if(/\b(?:overdue|failed|failure|late|blocked|missed|never reported|expired|denied|rejected|unsafe|injury|lost)\b/i.test(text))return 'bad';
-  if(/\b(?:delay\w*|issue|pending|waiting|awaiting|still in use|not checked|not pulled|could not|needs?|due today|unknown|missing|no answer)\b/i.test(text))return 'amber';
+  if(/\b(?:overdue|failed|failure|late|(?<!-)blocked|missed|never reported|did not|expired|denied|rejected|unsafe|injury|lost)\b/i.test(text))return 'bad';
+  if(/\b(?:delay\w*|issue|pending|waiting|awaiting|still in use|not checked|not pulled|could not|needs?|not ordered|due today|unknown|missing|no answer)\b/i.test(text))return 'amber';
   if(/\b(?:approve fix|fixed|complete[d]?|done|passed|clean|on track|paid|good|resolved|verified|met)\b/i.test(text))return 'good';
   if(/\b(?:source|updated|checked|refreshed|first seen|last)\b/i.test(text))return 'info';
   return 'area';
  }
- const noteSkip=proseSelector+',table,canvas,svg,.facts44,.note-label53,.note54,button,a.btn,.btn,.acts,.actions38,label,output,.photo-box53,.photo-empty53,.card-title53,.needs-title,summary,script,style,template,[data-followup-signature31],.v,strong:only-child,h2,h3,h4';
+ const noteSkip=proseSelector+',table,canvas,svg,.facts44,.note-label53,.note54,button,a.btn,.btn,.acts,.actions38,label,output,.photo-box53,.photo-empty53,.card-title53,.needs-title,summary,script,style,template,[data-followup-signature31],.v,.t,.pill,.tag39,.fact,.badge,strong:only-child,h2,h3,h4';
  const noteBlock='p,div,li,ul,ol,section,article,details,table,dl,dt,dd,blockquote,pre,h2,h3,h4,h5,figure';
  function noteBubbles(root){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),blocks=new Set();
@@ -147,7 +147,7 @@
     while(span.nextSibling&&(span.nextSibling.nodeType===3||span.nextSibling.nodeType===1&&span.nextSibling.matches('b,strong,i,em,span:not(.facts44),a:not(.btn),small')&&!span.nextSibling.querySelector('button,.facts44'))){span.append(span.nextSibling);}
    }else blocks.add(block);
   }
-  for(const block of blocks){block.classList.add('note54');if(!block.dataset.tone)block.dataset.tone=noteTone(block.textContent);}
+  for(const block of blocks){if(block.closest('.note54')||block.querySelector('.note54,.fact44,.pill,.v'))continue;block.classList.add('note54');if(!block.dataset.tone)block.dataset.tone=noteTone(block.textContent);}
  }
  // Cards in one group share the height of the tallest one. Long notes scroll, so the tallest stays reasonable.
  function sizeCards(root){
@@ -159,16 +159,27 @@
   for(const [cards,height]of sized)for(const card of cards){card.style.setProperty('--card-height53',height+'px');}
   for(const more of root.querySelectorAll('.card-frame53 .card-more53')){const card=more.closest('.card-frame53'),notes=card.querySelector('.card-notes53'),facts=card.querySelector('.card-facts53');more.hidden=!(notes.scrollHeight>notes.clientHeight+2||facts.scrollHeight>facts.clientHeight+2);}
  }
+ // One photo box per card, holding every photo, even when some arrive after the card is drawn.
+ function syncPhotos(card){
+  const boxes=[...card.querySelectorAll('.photo-box53')].filter(b=>!b.closest('details,.card-dialog53'));if(!boxes.length)return;
+  const count=b=>b.querySelectorAll('img').length,main=boxes.reduce((a,b)=>count(b)>count(a)?b:a);
+  let region=card.querySelector('.card-photos53');
+  if(!region){region=document.createElement('div');region.className='card-photos53';card.insertBefore(region,card.querySelector('.card-footer53'));}
+  const notes=card.querySelector('.card-notes53');
+  for(const box of boxes)if(box!==main){const paths=new Set([...main.querySelectorAll('[data-path]')].map(n=>n.dataset.path));for(const n of [...box.children])if(n.matches('button,img')&&!(n.dataset.path&&paths.has(n.dataset.path)))main.append(n);box.hidden=true;notes?.append(box);}
+  if(!region.contains(main))region.prepend(main);
+  main.hidden=false;
+ }
  let sizing=0;function queueSize(root){cancelAnimationFrame(sizing);sizing=requestAnimationFrame(()=>{if(root.isConnected)sizeCards(root)});}
  if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('resize',()=>{const v=document.getElementById('view');if(v)queueSize(v)});
  function CardFrame(card,kind='standard'){
   if(card.classList.contains('card-frame53'))return card;
   if(card.tagName==='DETAILS')card.open=true;
   card.classList.add('card-frame53');card.dataset.cardKind53=kind;
-  const title=card.querySelector(':scope>h3,:scope>h4,:scope>.t,:scope>b,:scope>strong,:scope>.needs-title,:scope>.row .t,:scope>.row>h3,:scope>.row>b,:scope>.grow>.t,:scope>.chat-heading24,:scope>.title39,:scope>summary');
+  const title=card.querySelector(':scope>h2,:scope>h3,:scope>h4,:scope>.t,:scope>b,:scope>strong,:scope>.needs-title,:scope>.row .t,:scope>.row>h3,:scope>.row>b,:scope>.grow>.t,:scope>.chat-heading24,:scope>.title39,:scope>summary');
   const head=document.createElement('div');head.className='card-title53';head.tabIndex=0;head.setAttribute('role','button');
   head.title=title?.textContent.trim()||'Untitled';head.setAttribute('aria-label',head.title);
-  if(title)head.append(title);else head.textContent='Untitled';
+  if(title)head.append(title);else head.hidden=true;
   // Status/job chips belong in the fixed facts region rather than a clamped title.
   const facts=document.createElement('div');facts.className='card-facts53';facts.tabIndex=0;facts.setAttribute('aria-label','Card facts');
   for(const n of [...head.querySelectorAll('.facts44,.pill,.job39,.job38,small,.manager-score')]){
@@ -212,14 +223,14 @@
   if(!watchedFrames.has(root)&&typeof MutationObserver!=='undefined'){
    const state={kind,pending:false};watchedFrames.set(root,state);
    new MutationObserver(records=>{
-    if(state.pending||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest('.card-frame53')&&(n.matches(cardSelector)||n.querySelector(cardSelector)))))return;
+    if(state.pending||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.closest('.card-frame53')?!n.closest('.card-photos53')&&!n.closest('[hidden]')&&(n.matches('.photo-box53')||n.querySelector('.photo-box53')):n.matches(cardSelector)||n.querySelector(cardSelector)))))return;
     state.pending=true;requestAnimationFrame(()=>{state.pending=false;if(root.isConnected)frameCards(root,state.kind)});
    }).observe(root,{childList:true,subtree:true});
   }
   if(watchedFrames.has(root))watchedFrames.get(root).kind=kind;
   bubbleFacts(root);
   for(const card of root.querySelectorAll(cardSelector)){
-   if(card.closest('table,.day-calendar31,.stats38,[data-ccview],#native-tool,.cc-email-incoming,.dashboard-scroll24')||card.querySelector(':scope>template[data-visit-body]'))continue;
+   if(card.closest('table,.day-calendar31,.stats38,[data-ccview],#native-tool,.cc-email-incoming,.dashboard-scroll24,.todo,.material-item')||card.querySelector(':scope>template[data-visit-body]'))continue;
    if(card.parentElement.closest('.card-frame53')||card.querySelector('.card-frame53'))continue;
    if(card.matches('details')&&card.querySelector('.card,.cc-email-card'))continue;
    // Container sections and charts are not item cards.
@@ -227,7 +238,10 @@
    const sectionHasPhotos=[...card.parentElement.children].some(n=>n.matches(cardSelector)&&n.querySelector(photoSelector));
    CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos?'photo':kind);
   }
-  for(const n of root.querySelectorAll('.dashboard-scroll24,.kpi,.tile38'))noteBubbles(n);
+  for(const n of root.querySelectorAll('[data-command-task]>b:first-child'))n.classList.add('needs-title');
+  for(const n of root.querySelectorAll('.dashboard-scroll24,.todo:has(.todo-actions37)'))noteBubbles(n);
+  for(const n of root.querySelectorAll(':is(.kpi,.tile38) :is(.l,small)'))if(n.textContent.trim()&&!n.closest('.note54')&&!n.querySelector('.v,.fact44,button')){n.classList.add('note54');n.dataset.tone=noteTone(n.textContent);}
+  for(const card of root.querySelectorAll('.card-frame53'))syncPhotos(card);
   sizeCards(root);
  }
  if(typeof document!=='undefined'){
@@ -253,5 +267,5 @@
  const FixIt=(reason,actions)=>wrap('fix38',e(reason)+join(actions));
  const fyi=/\b(?:pto (?:notice|approved|notification)|(?:vacation|time off) (?:approved|notice)|proposal (?:was |has been )?sent|password (?:was |has been )?(?:changed|updated)|newsletter|weekly digest|out of office)\b/i;
  function actionable(m){return !fyi.test(m.subject||m.t||'')&&!/\bunsubscribe\b/i.test(m.bodyPreview||'')}
- window.CCUI={CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
+ window.CCUI={syncPhotos,CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
 })();
