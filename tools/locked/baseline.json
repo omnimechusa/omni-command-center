@@ -360,8 +360,8 @@
     "R39-22-2": "c474328ee7a391efbb480171cb6c49f4c64702d70c5995b59f8b99bede059978",
     "R39-23-1": "f64f650ee60531715ac72c513bd68990caa072d107fb005ea3cc828ff21ce25d",
     "R39-23-2": "2c69f81989255becb99b98d6f2486ba2076398604b8f6a6bc988d4dac8f7738e",
-    "R39-24-1": "e7e8c524069ce2410622fc695aafca8ecfe9411b09998933ef3135966bd21e34",
-    "R39-24-2": "0eacc639b1e04844d508575a4c92640ff4aaf3bd4ccbcfa500802a3a1441e74b",
+    "R39-24-1": "5228252ba889d83919c260fda840a4c0317c8a063cbcb4c6505d12650913ec72",
+    "R39-24-2": "21e2a728a0f7c0b1125208a28c8691853a8d548f9204234589b7329fb255e01b",
     "R39-25-1": "92e2a67a730e5b0a67333d7f682e17ccb6adefa4a13b6878189f6caf456d26f5",
     "R39-25-2": "e8e6e3e324b1b6cb2b2b3ea13c90dcbc7e9d309e64d57e34b7b385c6d4b01115",
     "R39-26-1": "07ade1f57501468d0829e42a928975f33f3bc195371f5420432f5f7de8cfcbe9",
@@ -568,7 +568,7 @@
     "R44-1": "7599ee77e7705fcd8f2f4ecdd0a014a75f14b80595a8cdf11f910f2a92cbe6c7",
     "R44-2": "a0a3fe0b816eb634c8e8715f4b8dd051d3b29861cbf402395242c311f9bf299c",
     "R44-3": "492fbdb1e04a78bdfacdde72f5cc58eeb90f34cdc67841f81923c9d71434280d",
-    "R44-4": "590dd3e3f9d990858838494d902c5bf246db47f8bb551ebb074afacfff0af0fc",
+    "R44-4": "91d5cfffdd95407600ebe5d04103469bdbd96c30a0ff80f014357754342b03f3",
     "R44-5": "75798d1792c0c29d4acd860f4acf46e26071a95ab1c625385651c2d54c4084ea",
     "R44-5c": "2931c780545d23a5c7f3b5dffaad36a614cf44c620c02d1edd7aac360db0d90b",
     "R44-6": "597b52b0ee94d70aad1d26443829079277eba47eae06a9b36201373814a410c9",
@@ -627,9 +627,9 @@
     "R48-F": "5dec76a55f18c2ce05b45d4580cbaafe38fc4eccb3b6f667e643e1b1822e7ad9",
     "R48-G": "c652ef13643ffb2b9291199f2869f8caa29ba9d3aee4409afed64e8486aafb9e",
     "R50-A": "e7891cd06fd1aa28b2e1e956cd9beb1a76dde1bae640f5dfd80ef212f441b94c",
-    "R50-B": "4413af7dc06872e904eb8c0d14d523c1e92cde12fbbb3e5644c4ad58888ac00f",
+    "R50-B": "4b8f61213d1066176ee506c9ea52d2f4e5ce8804db944e15a1f0433b5745cdd2",
     "R50-C": "88e4cd5af81cec033a36774cd0f39db4c2941097d7b493e5493c2bfab77e64e4",
-    "R50-D": "546caa8fd099440a7f28f673fb2756638786720a6f598bf3ffaca65c1538d918",
+    "R50-D": "f8786704b031563f73efd58fd01f0b902b4a807b9b47e79989f00bf553fabf46",
     "R50-E": "a795d7f2e0c7bd138255707cf43d59f3ec020cf36cef50396e316ce21ff9d8e0",
     "R50-F": "3cdcad9c29bfd18e4724d7588690fe8b566ba61d246a12613dd8fb8d90bd130f",
     "R50-G": "7f8a643b7362387a5cd90d96ed671aef3beba09d22abfd4913e1e3afb2b460f1",
@@ -954,7 +954,7 @@
       ]
     },
     "cc-ui/board.js": {
-      "sha": "99fadf2893db58842a99f9707152fa6ee633be8e775185e4a997c2f91ac8e088",
+      "sha": "6cec1fc4a02fa23fe58981252b6348db4e8e2af28b9b1e651c8ebfd8b277dd62",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -1185,7 +1185,7 @@
       ]
     },
     "cc-ui/design39.css": {
-      "sha": "4db0d1eda3e2288852eadb2850ccfadccdfd9c4635e498de02424d4c10bf651e",
+      "sha": "02e87ee74cb17c4a4cdbf118a5ee5315becbb8004a6173576e66f19718e7f145",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -1439,7 +1439,7 @@
       ]
     },
     "cc-ui/design39.js": {
-      "sha": "7eb3954962392c20be56754ceafcc00aa554f961af32f2f81f14b7b1805c3919",
+      "sha": "222b3076747ff56fe812bf5b0032e6cddcbf7e352b9b5b2c13688fc4700ef2f2",
       "ids": [
         "R27-A3",
         "R27-A5",
@@ -1882,7 +1882,7 @@
       ]
     },
     "cc-ui/email.js": {
-      "sha": "2726bcbbc281ee6d255c93b76cff55c790c0ce0f9e92e41572ddf73b2dad0026",
+      "sha": "b8032a70b90e749cd5e2e30d025de18db179418f2c1f8a740376c25b288de976",
       "ids": [
         "R27-B2",
         "R27-C08",
@@ -2564,7 +2564,7 @@
       ]
     },
     "cc-ui/core.js": {
-      "sha": "f86e80140a040b2f3855311ab7611529567f5f70872ab439a7bcd501b9c9f7db",
+      "sha": "1ac872050cb3d0f86abce6b8e84edbe7b00a49985bdaf1c0a6e0a3ee8f9d7157",
       "ids": [
         "R27-B8",
         "R27-C16",
@@ -2998,7 +2998,7 @@
       ]
     },
     "lib/native-tools.js": {
-      "sha": "513c900d985d3fbeeca73a9701328ccf824795503f64d1da7bbecb2a5e01492f",
+      "sha": "4d886f275827130a46bcbf30608044d0335e3460b3639944004663422d79af36",
       "ids": [
         "R27-C52",
         "R27-D3",
@@ -3071,7 +3071,7 @@
       ]
     },
     "app5.js": {
-      "sha": "baa86ca35b97b03f67e6bb753f5ebefb7f0d8d1472e6b39f7438d41f07c3b921",
+      "sha": "ad0eb48ba23f66225f490d6e6ec449506a36940bb2058c731f91c11be70a05a3",
       "ids": [
         "R41-F1",
         "R41-T1",
@@ -3162,7 +3162,7 @@
       ]
     },
     "app17.js": {
-      "sha": "4d9304f2efc40b82b1419ca024406a0b0e661cff8f19c2f8f04f7b9ad1a48892",
+      "sha": "c48b38154f59f93546d2146cf660d0f93c3ca3efcc39599ccf8c724cc4b15fa7",
       "ids": [
         "R41-K12",
         "R42-F",
@@ -3195,7 +3195,7 @@
       ]
     },
     "app3.js": {
-      "sha": "17b1bb35a1fbb515a674847235242b04cbba787f66e97fd1900a0a1425056a8e",
+      "sha": "9bd4bb1545bb448b67b3d745fb056c37feec56fbe33994d37b550949f63d53fd",
       "ids": [
         "R41-K2",
         "R41-K11",
@@ -3256,7 +3256,7 @@
       ]
     },
     "lib/update25.js": {
-      "sha": "715e4ecf66449a5a897ef612ee7bc7c7e20eda0c1dd41ff50660b5ac5add6c64",
+      "sha": "7686afda0802c9a1d37d1706f24c457e2f46dbbb0bbc7d4a23c8b2afadd96070",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3288,7 +3288,7 @@
       ]
     },
     "sw.js": {
-      "sha": "40d669ec6d2eac5fcdf4ca0f6caa0f072d1261dfb7254e5060984b2f98f961f1",
+      "sha": "74e70e0a3eb7f7e030dc383b8c4527c05bbaea9169b125a7bd3da738af97abe9",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3320,7 +3320,7 @@
       ]
     },
     "index.html": {
-      "sha": "0d7a1bffe837d0e077b05f750625e290addaf4cd336d2063b0b3bda7c208c7fa",
+      "sha": "fc93353820a59e909729d424b96fd1170f8495b55c8ae203d5e36ee8a5ea9b28",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3411,7 +3411,7 @@
       ]
     },
     "cc/lib/ccv.js": {
-      "sha": "09ac2f3488444a708044094f62a26e4c795186dd12ead025b1e1c79dd4dca999",
+      "sha": "dc5483ad55f982f53c6810bd9027d0d64e3717e28fe29b0db2d35eb4464f0480",
       "ids": [
         "R42-F",
         "R43-1a",

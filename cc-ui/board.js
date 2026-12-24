@@ -94,14 +94,10 @@
    el.classList.add('item38');
    if(el.matches('.kpi,.tile38'))continue;
    if(el.querySelector('.closeout-chips37'))el.classList.add('closeout38');
-   if(view.hasAttribute('data-compact'))cardFacts(el);
+   cardFacts(el);
    const p=el.parentElement;
    if(!p.classList.contains('stats38')&&p!==main&&p!==view&&p.childElementCount>1&&[...p.children].every(x=>x.matches('article.card,.cc-card,.dashboard-box24,.previous-report,.job-kpi-inline35')))p.classList.add('grid38');
-   for(const text of el.querySelectorAll(':scope > p:not(:has(*)),:scope > .desc:not(:has(*))')){
-    if(text.textContent.length<310)continue;
-    const lines=text.textContent.split(/(?:\n+|(?<=[.!?])\s+(?=[A-Z]))/).filter(Boolean);
-    const d=document.createElement('details');d.innerHTML='<summary>See more</summary>'+ui.BulletList(lines);text.replaceWith(d);
-   }
+
   }
   for(const g of view.querySelectorAll('.grid38'))g.classList.toggle('six38',g.children.length===6);
   for(const img of view.querySelectorAll('[data-report-jump35] img'))if(img.parentElement.children.length>1&&img.parentElement.querySelectorAll(':scope > img').length>1)img.parentElement.classList.add('photos38');

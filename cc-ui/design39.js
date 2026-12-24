@@ -117,20 +117,14 @@
  }
  function cards(){
   const entries=all(view,'.item38:not(.kpi,.cc-email-card),.frame39');
-  const large=entries.map(card=>all(card,':scope>p,:scope>.desc,:scope>ul')).filter(nodes=>nodes.length&&nodes.reduce((v,n)=>v+n.offsetHeight,0)>220);
-  const longCards=new Map(large.map(parts=>[parts[0].parentElement,parts]));
+
   for(const card of entries){
    card.dataset.priority39=card.matches('.blocked,[data-tone="red"],[data-cc-state="problem"]')?2:card.matches('.warn,.hot,.bad,.late,[data-tone="amber"]')?1:0;
    if(card.matches('.todo,.chat-card24,.dashboard-box24'))continue;
    card.classList.add('frame39');
    const buttons=card.querySelector(':scope>.acts,:scope>.actions38');
    if(buttons&&!card.matches('[data-cycle],[data-command-task],.needs-board34 article'))footer(buttons);
-   const parts=longCards.get(card);
-   if(parts){
-    const body=document.createElement('div');body.className='clamp39';parts[0].before(body);body.append(...parts);
-    const more=document.createElement('button');more.textContent='See more';more.className='more39';more.setAttribute('aria-expanded','false');
-    more.onclick=()=>{const open=body.classList.toggle('expanded39');more.textContent=open?'Show less':'See more';more.setAttribute('aria-expanded',String(open))};body.after(more);
-   }
+
   }
   for(const g of all(view,'.grid38:not(.stats38)')){
    const kids=[...g.children];if(kids.every(n=>n.dataset.priority39!==undefined)&&kids.some((n,i)=>i&&n.dataset.priority39>kids[i-1].dataset.priority39))g.append(...kids.sort((a,b)=>b.dataset.priority39-a.dataset.priority39));
@@ -437,6 +431,7 @@ if(!main.querySelector(':scope>.stats38')){
   for(const badge of all(view,'.item38.todo'))if(/\bblocked\b/i.test(badge.querySelector('.pill')?.textContent||''))badge.dataset.priority39=2;
 
 
+  if(cur.tab!=='tools')ui.frameCards(view,['field','visits','reports','maintenance'].includes(sub())?'report':cur.tab==='command'&&sub()==='today'?'needs':'standard');
   CCLayout35.buildNav();
   const rail=document.getElementById('jump-rail35');if(rail)words(rail);
   for(const img of all(document,'#tabs img.main-icon21')){

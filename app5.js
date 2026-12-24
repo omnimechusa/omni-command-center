@@ -445,14 +445,15 @@ async function fieldDropPhotos1204(report,mode='field'){
   if(manifest.sourceFailure)matched.sourceFailure='Marketing/Social Media/BuildOps Photos/'+day+'/manifest.json: '+manifest.sourceFailure+'; Omni field report media has not supplied a readable manifest.';return matched;
 }
 function fieldMedia1204(day, report, fallback, dropPhotos=null) {
-  const texts=(day?.texts||[]).map(m=>'<div class="crew-message"><div class="s">'+esc(m.sender)+' · '+esc(dts(m.time))+'</div><div class="p">'+esc(m.text)+'</div></div>');
+  const texts=(day?.texts||[]).map(m=>'<div class="crew-message">'+CCUI.bubbles([{text:m.sender},{text:dts(m.time)}],true)+'<div class="p">'+esc(m.text)+'</div></div>');
   const candidates=[...(day?.photos||[]).filter(p=>p.reportId===String(report.id)),...(dropPhotos||[])],seen=new Set(),unique=candidates.filter(p=>{const key=p.fullPath||p.fullUrl||p.name;if(seen.has(key))return false;seen.add(key);return true;});
-  const photos=unique.map((p,index)=>
-    '<button class="btn" '+(index>=4?'hidden ':'')+'data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+
-    '" aria-label="Enlarge '+esc(p.name)+'">'+(p.thumbnailPath?'<img data-field-thumb="'+esc(p.thumbnailPath)+'" alt="'+esc(p.name)+
-      '" style="display:block;height:80px;width:100%;object-fit:cover">':esc(p.name))+'</button>');
+  const photos=unique.map(p=>'<button class="btn" data-x="fieldPhoto1204" data-path="'+esc(p.fullPath||'')+'" data-url="'+esc(p.fullUrl||'')+'" aria-label="Enlarge '+esc(p.name)+'">'+'<img loading="lazy" width="120" height="120" data-field-thumb="'+esc(p.thumbnailPath||p.fullPath||'')+'" data-field-url="'+esc(p.fullUrl||'')+'" alt="'+esc(p.name)+'">'+'</button>');
+  const checked=report.photosChecked===true||report.photoCoverage==='checked';
+  const empty=checked?'No photos':'Photos not pulled yet';
   return (texts.length?'<h3>Crew texts</h3>'+texts.join(''):'')+
-    (photos.length?'<div class="seg" style="flex-wrap:nowrap;overflow:auto">'+photos.join('')+(photos.length>4?'<button class="btn" data-x="fieldMore"><span>'+CCUI.bubbles([{text:'+'+(photos.length-4)+' more'}])+'</span></button>':'')+'</div>'+(unique.some(p=>p.photoScope==='job-day')?'<small class="source-age27">Job/day photos from the BuildOps photo export. This source does not identify an individual visit; these are not claimed to belong to this visit alone.</small>':''):(dropPhotos?.sourceFailure?'<small class="source-age27">BuildOps photo export / '+esc(report.date||'date unavailable')+': the report photo manifest could not be read. Existing exported reports remain available.</small><details class="reference27"><summary>Photo source details</summary>'+esc(dropPhotos.sourceFailure)+'</details>':fallback(report)||'<small>No photos exported for this report. Source: Omni field report media / '+esc(report.date||'date unavailable')+'.</small>'));
+    '<div data-report-key27>'+CCUI.bubbles([{text:unique.length+' photos'}])+CCUI.PhotoBox(photos.join(''),empty)+'</div>'+
+    (unique.some(p=>p.photoScope==='job-day')?'<small class="source-age27">Job/day photos from the BuildOps photo export. This source does not identify an individual visit; these are not claimed to belong to this visit alone.</small>':'')+
+    (!photos.length?(dropPhotos?.sourceFailure?'<small class="source-age27">BuildOps photo export / '+esc(report.date||'date unavailable')+': the report photo manifest could not be read. Existing exported reports remain available.</small><details class="reference27"><summary>Photo source details</summary>'+esc(dropPhotos.sourceFailure)+'</details>':fallback(report)||'<small>Photo coverage has not been verified for this report. Source: Omni field report media / '+esc(report.date||'date unavailable')+'.</small>'):'');
 }
 const fieldImages1204=new Map();
 const fieldObserver1204=new IntersectionObserver(entries=>{
@@ -460,14 +461,15 @@ const fieldObserver1204=new IntersectionObserver(entries=>{
     if(!isIntersecting)continue;
     fieldObserver1204.unobserve(target);
     const path=target.dataset.fieldThumb;
+    if(!path&&target.dataset.fieldUrl){target.src=target.dataset.fieldUrl;continue;}
+    if(!path){target.alt='Photo source unavailable';continue;}
     if(!fieldImages1204.has(path))fieldImages1204.set(path,spBuf(path).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(()=>null));
     fieldImages1204.get(path).then(url=>{if(url)target.src=url;else{target.hidden=true;target.parentElement.insertAdjacentHTML('beforeend','<small>Photo source unavailable: '+esc(path)+'. Last exported report retained; check Microsoft file permission or the PC photo export.</small>');}});
   }
 });
 W.construction_field=()=>view.querySelectorAll('[data-field-thumb]').forEach(img=>fieldObserver1204.observe(img));
-X.fieldMore=(d,b)=>b.parentElement.querySelector('[data-x="fieldPhoto1204"][hidden]')?.click();
-X.fieldPhoto1204=async d=>{
-  const buttons=[...view.querySelectorAll('[data-x="fieldPhoto1204"]')],selected=buttons.find(b=>b.dataset.path===d.path&&b.dataset.url===d.url)||buttons.find(b=>b.dataset.path===d.path);
+X.fieldPhoto1204=async(d,button)=>{
+  const buttons=[...document.querySelectorAll('[data-x="fieldPhoto1204"]')],selected=button?.matches('[data-x="fieldPhoto1204"]')?button:buttons.find(b=>b.dataset.path===d.path&&b.dataset.url===d.url)||buttons.find(b=>b.dataset.path===d.path);
   const group=selected?.closest('[data-report-key27]')||selected?.closest('.card')||view,rows=[...group.querySelectorAll('[data-x="fieldPhoto1204"]')].map(b=>b.dataset);
   if(!rows.length)rows.push(d);
   const items=rows.map(r=>({alt:'Field report photo',...(r.path?{load:async()=>URL.createObjectURL(new Blob([await spBuf(r.path)]))}:{src:r.url})}));
