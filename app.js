@@ -460,7 +460,7 @@ function paintNav() {
   }
   const items = tab => (subsOf(tab) || []).filter(([key]) => tab === 'command' || key !== 'act');
   update(main, tabs.map(tab => [tab, names18[tab] || tab, tab === 'ideas' ? 0 :
-    items(tab).reduce((sum,[key]) => sum + count(tab,key),0)]), true);
+    ui.total?.(tab) ?? items(tab).reduce((sum,[key]) => sum + count(tab,key),0)]), true);
   update(row, items(area).map(([key,label]) => [key,label,count(area,key)]), false);
   const route = area + '/' + sub();
   const active = row.querySelector('.on');
