@@ -15,7 +15,7 @@ const fieldStart=source3.indexOf('V.construction_field = async'),field=source3.s
 const forms=between(source3,'function formList(','X.openForms=');
 const serviceSales=between(source34,'/* Keep the original Sales controls','/* Finance data comes');
 const commandStart=source34.indexOf('  const renderToday=V.command_today;'),command=source34.slice(commandStart,source34.indexOf('\n})();',commandStart));
-const version=JSON.parse(read('version.json')).version;assert.equal(version,173);
+const version=JSON.parse(read('version.json')).version;assert.equal(version,174);
 for(const [file,text]of [['lib/update25.js','const BUILD='+version],['cc/lib/ccv.js','VER="'+version+'"'],['sw.js',"const SHELL = 'omni-cc-v"+version+"'"],['app17.js','?v='+version],['tools/test-round25.cjs','assert.equal(current,'+version+')']])assert(read(file).includes(text),file+' release');
 assert(read('package.json').includes('node tools/locked/round55.cjs'));
 assert(read('index.html').includes('name="omni-shell-version" content="'+version+'"'));
@@ -106,7 +106,7 @@ const markdown='# Fixture heading\n\n**Bold answer**\n\n1. First\n2. Second\n\n-
     assert(longest<=300,label+' long task '+longest+'ms');
     if(area==='command'&&section==='today'){
      assert.equal(await page.locator('.needs-board34>:first-child [data-call-today55]').count(),1);assert.match(await page.locator('.needs-board34>:first-child [data-next-steps56]').innerText(),/Make all calls/);
-     {const [h,w]=await page.locator('[data-call-today55]').evaluate(n=>{const r=n.getBoundingClientRect();return [r.height,r.width/innerWidth];});assert(h<=470,label+' compact call card '+h);if(width===1440)assert(w<.4,label+' one card wide');}
+     {const [h,w]=await page.locator('[data-call-today55]').evaluate(n=>{const r=n.getBoundingClientRect();return [r.height,r.width/innerWidth];});assert(h<=470,label+' compact call card '+h);if(width===1440)assert(w<.4,label+' one card wide');assert(await page.evaluate(()=>{const c=document.querySelector('[data-call-today55]').getBoundingClientRect(),n=document.querySelector('[data-next-steps56]').getBoundingClientRect();return n.top>=c.bottom&&Math.abs(n.width-c.width)<2;}),label+' Next steps under the calls');}
      assert.equal(await page.locator('[data-email-today55]').getAttribute('open'),null);
      assert.equal(await page.locator('.daily-calls52 [href="tel:2065550100"]').count(),1);
      assert.match(await page.locator('[data-call-today55]').innerText(),/Follow-up/);assert.match(await page.locator('[data-call-today55]').innerText(),/Collections/);

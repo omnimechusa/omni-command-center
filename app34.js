@@ -162,7 +162,8 @@
     const bidNames55=new Set();
     const countRows=(tab, rows)=>{
       for(const row of rows) {
-        if(tab==='sales'&&row.dataset.due){const name=(row.querySelector('b')?.textContent||row.textContent).normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');const key=name+'|'+row.dataset.due;if(bidNames55.has(key))continue;bidNames55.add(key);}
+        const due55=row.dataset.due||(row.querySelector('small')?.textContent||'').match(/\b20\d\d-\d\d-\d\d\b/)?.[0];
+        if(tab==='sales'&&due55){const name=(row.querySelector('b')?.textContent||row.textContent).normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,'');const key=name+'|'+due55;if(bidNames55.has(key))continue;bidNames55.add(key);}
         if(tomCalls55&&tab==='sales'&&row.dataset.s==='followups'&&dailySales&&window.CCDailySales52.covered(dailySales.model).has(row.dataset.ref))continue;
         if(owner){
           const s=row.dataset.s,reason=row.querySelector('small')?.textContent||'',text=row.textContent;

@@ -630,7 +630,8 @@ body.cc-design[data-frame39=sales]:has(#sales-subnav55){--sub-height55:112px}
 body.cc-design[data-frame39=sales] #sub:has(>.sales-subnav55){flex-wrap:wrap!important;align-content:start!important;overflow:visible!important;padding:4px 12px!important;gap:6px!important;mask-image:none!important}
 body.cc-design .sales-subnav55{display:flex;flex:0 0 100%;max-width:100%;overflow-y:hidden;gap:6px;width:100%;overflow-x:auto;box-sizing:border-box;border-top:2px solid var(--accent39);padding:6px 0;grid-column:1/-1}
 body.cc-design .sales-subnav55 button{flex:none;white-space:nowrap}
-body.cc-design .calls-stack56{display:grid;gap:12px;min-width:0;align-content:start}
+body.cc-design[data-frame39] #view#view .calls-stack56{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+body.cc-design[data-frame39] #view#view .calls-stack56>section{width:100%!important;box-sizing:border-box}
 body.cc-design .calls-panel55{border-color:var(--accent39)}
 body.cc-design .calls-panel55 :is(.daily-calls52,.daily-emails52){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
 body.cc-design .calls-panel55 .dashboard-scroll24>*{flex:none;min-width:0}
