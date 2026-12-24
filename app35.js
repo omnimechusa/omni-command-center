@@ -573,7 +573,19 @@
     for(const section of detail.querySelectorAll('section.section31')){
       if(/^(?:Today|This week|Next week)$/.test(section.querySelector(':scope > h2')?.textContent.trim()||''))section.remove();
     }
-    return CCDayCalendar31(feed,family)+calendarDoc.body.innerHTML+detail.body.innerHTML;
+    return CCDayCalendar31(feed,family)+calendarDoc.body.innerHTML+await wrapFacts56(family)+detail.body.innerHTML;
+  }
+  async function wrapFacts56(family){
+    // No email is generated or changed. Only the saved wrap-up projection is read.
+    let saved;try{saved=await spJSON(ROOT+'/wrapup/wrapup.json','no-store');}catch{return '<section class="wrap-facts56"><h2>Wrap-up facts</h2><p>Saved wrap-up JSON is missing or unreadable. Its date, job due dates, Delayed facts and running totals are needed.</p></section>';}
+    const date=saved.date||saved.asOf||saved.updatedAt,jobs=(saved.jobs||[]).filter(j=>String(j.department||j.area||'').toLowerCase()===family.toLowerCase());
+    if(!date)return '<h2>Wrap-up facts</h2><p>The saved wrap-up needs its date before facts can be displayed.</p>';
+    const safeTotals=['jobs','completed','visits','hours','hoursDone','hoursRemaining'],totals=saved.totals?.[family]||saved.totals?.[family.toLowerCase()]||{};
+    return '<section class="wrap-facts56"><h2>Wrap-up facts</h2><p>Saved '+esc(String(date).slice(0,10))+'</p>'+
+      (Object.keys(totals).length?CCUI.DataTable(['Running total','Value'],safeTotals.filter(k=>Number.isFinite(totals[k])).map(k=>[esc(k.replace(/([A-Z])/g,' $1')),esc(totals[k])])):'<p>Running totals for this department are missing from the saved wrap-up.</p>')+
+      '<div class="wrap-grid56">'+jobs.map(j=>'<article class="card"><h3>'+esc([j.number,j.name].filter(Boolean).join(' ')||'Job')+'</h3>'+
+        (Array.isArray(j.dueDates)&&j.dueDates.length?CCUI.DataTable(['Due','Date'],j.dueDates.map(d=>[esc(d.label||d.what),esc(d.date)])):'<p>Job due dates are missing.</p>')+
+        '<section class="delayed-box56"><h4>Delayed</h4><p>'+esc(j.delayed===false?'No delays reported':typeof j.delayed==='string'?j.delayed:j.delayed?.reason||'Delay status missing')+'</p></section></article>').join('')+'</div>'+(jobs.length?'':'<p>Job facts for this department are missing from the saved wrap-up.</p>')+'</section>';
   }
   V.construction_week=()=>dispatchWithCalendar('Construction');
   V.service_dispatch=()=>dispatchWithCalendar('Service');

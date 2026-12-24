@@ -9,7 +9,7 @@
   service:[['act','Needs you'],['dispatch','Dispatch'],['jobs','Jobs'],['agreements','Agreements'],['materials','Materials'],['quotes','Quotes awaiting approval'],['callbacks','Callbacks and warranty'],['reports','Job/Visit Reports'],['maintenance','Maintenance Reports'],['leadtime','Lead Times'],['metrics','Metrics'],['timecards','Time Cards'],['review','Review'],['spend','Spend Watch']],
   sales:[['act','Needs you'],['due','Pending'],['mightbid','Might bid'],['followups','Follow-ups'],['submitted','Submitted'],['hold','On hold']],
   marketing:[['act','Needs you'],['content','Content queue'],['site','Site health'],['reviews','Review emails'],['ideas','Ideas'],['systems','Systems'],['leads','Leads']],
-  admin:[['feeds','Feeds'],['boards','Boards']]
+  admin:[['feeds','Feeds'],['boards','Boards'],['work','Work in line']]
  };
  let configured=null;const evidence=new Map(),errors=new Map(),actionCounts={},cardContexts=new Map();let errorId=0,uiDecisions24={docs:{}};
  window.CCBadgeAudit24=()=>owner()?{counts:{...actionCounts},registered:{...BADGE},criteria:{...window.CCBadgeRoutes21,command_today:'Due today / late / needs-you action union; no feeds',sales_act:'Tom due pending bids + due follow-ups + unresolved Tom decisions',command_email:'Un-sunk Inbox threads needing reply or filing'}}:{};
@@ -28,6 +28,7 @@
  }
  home18=function(tab,key){
   if(!owner())return oldHome(tab,key);
+  if(tab==='admin'&&key==='work')return [tab,key];
   if(tab==='wrap')return core.wrapHome(key);
   if(tab==='command'&&['feeds','dash','seats','systems'].includes(key))return ['command','today'];
   if(tab==='command'&&key==='incidents')return ['command','incidents'];
@@ -52,6 +53,61 @@
   }};
  for(const key of ['feeds','seats','dash','systems'])V['admin_'+key]=async()=>owner()?original['command_'+key]():'';
  V.admin_boards=async()=>owner()?button('Manage board seats','boards24'):'';X.boards24=()=>{if(owner())boardsAdmin18();};
+ const workOwner56=()=>owner()&&CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom;
+ let workTimer56=null,workRead56=null;
+ const workPath56=name=>ROOT+'/dispatch/'+name;
+ async function workFile56(name){return spJSON(workPath56(name),'no-store');}
+ async function workFolder56(folder){
+   const list=await pageItems1204(spItem(workPath56(folder))+'/children?$select=name,file,lastModifiedDateTime&$top=200');
+   const files=list.filter(r=>r.file&&/\.json$/i.test(r.name));
+   return Promise.all(files.map(async file=>({...await workFile56(folder+'/'+file.name),_file:file.name,_modified:file.lastModifiedDateTime})));
+ }
+ async function workPriority56(){
+   try{const meta=await g(spItem(workPath56('priority.json'))+'?$select=eTag',{cache:'no-store'}),value=await workFile56('priority.json');if(!meta.eTag)throw Error('Priority file version missing.');return {value,etag:meta.eTag};}
+   catch(e){if(e.status===404)return {value:{front:[],version:0},etag:null};throw e;}
+ }
+ function waitingOrder56(rows,priority){
+   const front=priority.front||[];return [...rows].sort((a,b)=>{
+     const ai=front.indexOf(a.id),bi=front.indexOf(b.id);if(ai>=0||bi>=0)return (ai<0?Infinity:ai)-(bi<0?Infinity:bi);
+     return String(a.createdAt||a.at||a._file).localeCompare(String(b.createdAt||b.at||b._file));
+   });
+ }
+ V.admin_work=async()=>{
+   if(!workOwner56())return '';
+   clearTimeout(workTimer56);const epoch=CCProfiles.epoch;
+   const [running,waiting,finished,workers,priority]=await Promise.all([workFolder56('running'),workFolder56('inbox'),workFolder56('done'),workFile56('workers.json'),workPriority56()]);
+   CCProfiles.stable(epoch);if(!workOwner56())return '';
+   const ordered=waitingOrder56(waiting,priority.value);workRead56={priority,epoch};
+   const age=r=>{const at=Date.parse(r.startedAt||r.createdAt||r.at||r._modified);return Number.isFinite(at)?Math.max(0,Math.floor((Date.now()-at)/60000))+' min':'Start time missing';};
+   const row=(r,waiting=false)=>'<article class="card"><h3>'+esc(r.brief?.what||r.title||r.id||'Job')+'</h3><p>'+esc(age(r))+'</p>'+ (waiting?'<button class="btn" data-x="workFront56" data-id="'+esc(r.id)+'">Move to front</button>':'<p>'+esc(r.result?.summary||r.summary||r.status||'Working')+'</p>')+'</article>';
+   const workerRows=Array.isArray(workers.workers)?workers.workers:Object.entries(workers.workers||workers).map(([id,w])=>typeof w==='object'?{id,...w}:{id,on:w});
+   const html='<h2>Work in line</h2><h3>Working now</h3>'+ (running.map(r=>row(r)).join('')||'<p>Nothing working now.</p>')+'<h3>Waiting in order</h3>'+(ordered.map(r=>row(r,true)).join('')||'<p>No waiting jobs.</p>')+'<h3>Last 10 finished</h3>'+finished.sort((a,b)=>String(b.finishedAt||b.at||b._modified).localeCompare(String(a.finishedAt||a.at||a._modified))).slice(0,10).map(r=>row(r)).join('')+'<h3>Workers</h3>'+workerRows.map(w=>'<p>'+esc(w.name||w.id)+' · '+(w.on===true||w.enabled===true||w.status==='on'?'On':w.on===false||w.enabled===false||w.status==='off'?'Off':'Status missing')+'</p>').join('');
+   const admin=document.querySelector('#admin-btn,#admin24,[data-tab="admin"],#boards-admin18');
+   if(admin){let count=admin.querySelector('[data-work-count56]');if(!count){count=document.createElement('small');count.dataset.workCount56='';admin.append(count);}count.textContent=String(waiting.length);count.title='Waiting jobs';}
+   if(cur.tab==='admin'&&sub()==='work'&&!document.hidden)workTimer56=setTimeout(()=>{if(workOwner56()&&cur.tab==='admin'&&sub()==='work'&&!document.hidden)render();},30000);
+   return html;
+ };
+ X.workFront56=async d=>{
+   if(!workOwner56()||!workRead56)throw Error('Open Work in line as Tom.');
+   const epoch=CCProfiles.epoch,current=await workPriority56(),waiting=await workFolder56('inbox');CCProfiles.stable(epoch);
+   if(current.etag!==workRead56.priority.etag)throw Error('The waiting order changed; refresh before moving this job.');
+   if(!d.id||!waiting.some(r=>r.id===d.id))throw Error('This job is no longer waiting.');
+   const ids=new Set(waiting.map(r=>r.id)),front=[d.id,...(current.value.front||[]).filter(id=>id!==d.id&&ids.has(id))];
+   const value={front,by:CCProfiles.email,at:new Date().toISOString(),version:(Number(current.value.version)||0)+1};
+   if(!workOwner56())throw Error('Tom only.');CCProfiles.stable(epoch);
+   // Graph content upload: fail if the name already exists on first creation;
+   // updates instead require the actual eTag read above. Never invent an eTag.
+   const headers={'Content-Type':'application/json'};
+   if(current.etag)headers['If-Match']=current.etag;
+   await gw(spItem(workPath56('priority.json'))+'/content'+(current.etag?'':'?@microsoft.graph.conflictBehavior=fail'),{method:'PUT',headers,body:JSON.stringify(value)},['Files.ReadWrite.All'],'Saving waiting order');
+   const check=await workFile56('priority.json');CCProfiles.stable(epoch);
+   if(JSON.stringify(check)!==JSON.stringify(value))throw Error('Priority save was not confirmed. Refresh.');
+   await render();
+ };
+ const workRender56=render;render=async function(...args){clearTimeout(workTimer56);return workRender56(...args);};
+ document.addEventListener('visibilitychange',()=>{clearTimeout(workTimer56);if(!document.hidden&&workOwner56()&&cur.tab==='admin'&&sub()==='work')render();});
+ const workChanged56=window.CCProfileChanged;window.CCProfileChanged=function(...args){clearTimeout(workTimer56);workRead56=null;return workChanged56?.apply(this,args);};
+ window.CCWork56={order:waitingOrder56};
  let latestGoodRefresh26=0;
  const previousSources=showRouteSource,previousFreshness=showRouteFreshness;
  showRouteSource=tab=>{if(!owner())previousSources(tab);};

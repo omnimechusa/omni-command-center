@@ -333,6 +333,14 @@
  scheduleSize();
 
  function decorate(){
+  if(cur.tab==='tools'){
+    const buttons=[...document.querySelectorAll('#sub button[data-s]')],columns=innerWidth<680?2:Math.max(1,Math.min(Math.ceil(buttons.length/3),Math.floor((innerWidth-(innerWidth<900?24:260))/118))),rows=Math.ceil(buttons.length/columns);
+    document.body.style.setProperty('--tool-columns56',columns);
+    document.body.style.setProperty('--tool-sub-height56',(rows*44+Math.max(0,rows-1)*6+12)+'px');
+  }else{
+    document.body.style.removeProperty('--tool-columns56');document.body.style.removeProperty('--tool-sub-height56');
+  }
+
   requestAnimationFrame(()=>{columns44();ui.balanceCards(view);ui.sizeCards(view)});
   if(cur.tab==='command')command();
   if(['construction','service','bonus'].includes(cur.tab))operations();
@@ -436,6 +444,7 @@ if(!main.querySelector(':scope>.stats38')){
    const mark=document.createElement('span');mark.className='glyph39';mark.style.setProperty('--icon39','url("'+img.src+'")');img.replaceWith(mark);
   }
  }
+ window.addEventListener('resize',()=>{if(cur.tab==='tools')decorate();});
  window.CCRouteCache33?.invalidate();
  const renderBefore=render;
  render=async function(...args){

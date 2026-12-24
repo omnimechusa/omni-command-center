@@ -30,13 +30,31 @@
  function statusCard(posts,watch){const s=P.summary(posts),last=s.published[0],next=s.scheduled.find(p=>p.date>=new Date().toLocaleDateString('en-CA'));
   return '<article class="card content-status33"><h2>Content status</h2>'+row('Last actually published',last?name(last)+' - '+esc(dts(last.delivery.at))+' <a href="'+esc(last.delivery.url)+'" target="_blank" rel="noopener">View post</a>':'No verified publication receipt with a time and post link is recorded. '+s.unverified.length+' legacy "posted" records are not proof of publication.')+row('Next scheduled',next?name(next)+' - '+esc(next.delivery.at):'No future platform-confirmed schedule is recorded.')+row('Approved, not yet posted',String(s.approved.length+s.failed.length))+row('Delivery failed / blocked',String(s.failed.length)+(s.failed.length?' - '+s.failed.map(p=>name(p)+': '+esc(p.delivery.why)).join('<br>'):''))+row('Publishing route','Facebook / Instagram: Meta Business Suite. Approval never means published.'+(watch.metaMissing?.length?' Connection missing: '+esc(watch.metaMissing.join(', '))+'. Existing approved posts stay approved.':''))+'<p class="s">Source: content/posts.json; watchdog '+esc(watch.at?dts(watch.at):'has not reported')+'. Platform delivery credentials or a Planner receipt are needed to confirm publication.</p>'+planner+' <button class="btn" data-x="contentRetry33">Refresh status</button></article>';
  }
- const content=V.marketing_content;V.marketing_content=async()=>{const [html,feed,watch]=await Promise.all([content(),read(),spJSON(path('watchdog-status')).catch(e=>({error:e.message}))]);
-  // The legacy queue omits delivery-blocked and WordPress-draft states entirely.
-  const other=docsOf(feed).filter(p=>!['pending','new','approved','changes','skipped','posted'].includes(p.status));
-  return statusCard(docsOf(feed),watch)+html+(other.length?'<h2>Delivery / WordPress drafts</h2>'+other.map(postCard).join(''):'');};
- const card=postCard;postCard=function(p){const d=P.delivery(p),doc=new DOMParser().parseFromString(card(p),'text/html'),note=document.createElement('p');note.className='s delivery-note33';note.textContent=d.label+(d.why?' - '+d.why:'');doc.body.firstElementChild?.append(note);return doc.body.innerHTML;};
+ const contentFailures56=posts=>posts.filter(p=>P.delivery(p).kind==='failed');
+ function failureCards56(posts){return contentFailures56(posts).map(p=>'<article class="card bad"><h3>'+name(p)+'</h3><p>'+esc(P.delivery(p).why||'Publishing failure reason missing')+'</p><button class="btn" data-x="go" data-tab="marketing" data-s="content">Open content queue</button></article>').join('');}
+ V.marketing_content=async()=>{
+   const [feed,watch]=await Promise.all([read(),spJSON(path('watchdog-status')).catch(e=>({error:e.message}))]),posts=docsOf(feed);
+   const unique=[...new Map(posts.map(p=>[p.id,p])).values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+   return '<h2>Content queue</h2>'+failureCards56(posts)+'<details class="publishing-status56"><summary>Publishing status</summary>'+statusCard(posts,watch)+'</details><div class="content-rows56">'+unique.map(postCard).join('')+'</div>';
+ };
+ const card=postCard;postCard=function(p){
+   const d=P.delivery(p),doc=new DOMParser().parseFromString(card(p),'text/html'),root=doc.body.firstElementChild;if(!root)return '';
+   root.classList.add('content-post56');root.dataset.post31=p.id||'';
+   const textFold=[...root.querySelectorAll('details')].find(n=>/^Post text/.test(n.querySelector('summary')?.textContent||''));
+   if(textFold){const words=document.createElement('div');words.className='post-words56';words.textContent=p.body||p.text||p.caption||'Missing post words for '+(p.channel||'this channel')+'.';textFold.replaceWith(words);}
+   else if(!root.querySelector('textarea')){const words=document.createElement('div');words.className='post-words56';words.textContent=p.body||p.text||p.caption||'Missing post words for '+(p.channel||'this channel')+'.';root.append(words);}
+   if(!CCPages31.photos(p).length){const note=document.createElement('p');note.textContent='Missing post photos for '+(p.channel||'this channel')+'.';root.append(note);}
+   const link=p.link||p.url||p.button?.url;
+   const preview=document.createElement('div');preview.className='post-link56';
+   try{const u=new URL(link);if(!['https:','http:'].includes(u.protocol))throw Error();const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent=u.href;preview.append(a);const button=a.cloneNode();button.className='btn';button.textContent=p.button?.label||p.buttonText||p.cta||'Learn more';preview.append(button);}
+   catch{preview.textContent='Missing post link and button destination for '+(p.channel||'this channel')+'.';}
+   root.append(preview);const note=document.createElement('p');note.className='delivery-note33';note.textContent=d.label+(d.why?' - '+d.why:'');root.append(note);
+   return doc.body.innerHTML;
+ };
+ const contentIncidents56=V.command_incidents;
+ V.command_incidents=async()=>{const html=await contentIncidents56();if(!CCProfiles.owner())return html;return failureCards56(docsOf(await read()))+html;};
  const site=V.marketing_site;V.marketing_site=async()=>{const [html,checks,posts,watch]=await Promise.all([site(),L.site(),read(),spJSON(path('watchdog-status')).catch(e=>({error:e.message}))]);const latest=docsOf(checks).sort((a,b)=>String(b.ranAt||b.date).localeCompare(String(a.ranAt||a.date)))[0],published=P.summary(docsOf(posts)).published.filter(p=>/blog|site|faq/i.test(p.channel||'')),city=watch.website?.lastCityPublished,last=watch.website?.lastContentUpdate,show=p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title||p.url)+'</a>';
   const issues=latest?.issues||[];return '<article class="card website-status33"><h2>Website status</h2>'+row('Last site check',latest?esc(dts(latest.ranAt||latest.date))+' - '+esc(latest.summary||latest.title):'No site-check output has been published.')+row('Last city page published',city?show(city)+' - '+esc(dts(city.publishedAt)):'No dated city-page publication receipt is recorded in the existing Content outputs.')+row('Last content / blog update',last?show(last)+' - '+esc(dts(last.updatedAt||last.publishedAt)):'Publication time/link not recorded in the existing outputs; scheduled dates and drafts are not used as publication proof.')+row('Open site-check issues',issues.length?issues.map(i=>esc(i.text||i.title||i)).join('<br>'):'None reported by the latest check.')+(watch.website?.error?'<p class="s">'+esc(watch.website.error)+'</p>':'')+'<small>Sources: content/siteChecks.json and content/watchdog-status.json (read-only WordPress receipts). Older checks and every existing Fix it action remain below.</small><p><button class="btn" data-x="contentRetry33">Refresh status</button></p></article>'+html;};
  X.contentRetry33=async()=>{for(const k of Object.keys(mem))if(/content|site/i.test(k))delete mem[k];CCRouteCache33.invalidate();await render();toast('Content / website status refreshed');};
- window.CCContent33={read,cas,statusCard};
+ window.CCContent33={read,cas,statusCard,failures:contentFailures56};
 })();

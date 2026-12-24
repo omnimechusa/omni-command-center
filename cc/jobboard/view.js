@@ -615,14 +615,56 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     if(st[rvId(job, '*', '')] || st[rvId(job, emp, '')]){ var g=0,p=0,x=0; comp.forEach(function(c){ g+=c[2]; p+=c[3]; x+=c[4]; }); return [g,p,x]; }
     var g=0,p=0,x=0; comp.forEach(function(c){ if(c[1] && st[rvId(job, '*', c[1])]){ g+=c[2]; p+=c[3]; x+=c[4]; } }); return [g,p,x];
   }
+  var RV_ELIGIBILITY56 = {file:null, epoch:null, checkedAt:0, pending:false};
+  function rvQuarterEnd56(){
+    var R = BOARD.review || {}, explicit = R.quarterEnd || R.end;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(explicit || '')) return explicit;
+    var label = String(R.quarter || ''), q = /Q([1-4])/i.exec(label), y = /\b(20\d{2})\b/.exec(label);
+    var asOf = /^(\d{4})-(\d{2})-\d{2}/.exec(R.asOf || '');
+    if(q && y) return new Date(Date.UTC(+y[1], +q[1]*3, 0)).toISOString().slice(0,10);
+    if(asOf) return new Date(Date.UTC(+asOf[1], Math.ceil(+asOf[2]/3)*3, 0)).toISOString().slice(0,10);
+    return null;
+  }
+  function rvLoadEligibility56(){
+    var epoch = window.CCProfiles && CCProfiles.epoch;
+    if(RV_ELIGIBILITY56.epoch !== epoch) RV_ELIGIBILITY56 = {file:null, epoch:epoch, checkedAt:0, pending:false};
+    var state = RV_ELIGIBILITY56;
+    if(state.pending || Date.now()-state.checkedAt < 120000) return;
+    state.pending = true;
+    Promise.resolve().then(function(){
+      if(!window.CCFinance56Bonus || !CCFinance56Bonus.readEligibility) throw Error('Private eligibility reader unavailable');
+      return CCFinance56Bonus.readEligibility();
+    }).then(function(file){
+      if(window.CCProfiles) CCProfiles.stable(epoch);
+      state.file = file && Array.isArray(file.people) ? file : null;
+    },function(){ state.file = null; }).catch(function(){ state.file = null; }).then(function(){
+      state.pending = false; state.checkedAt = Date.now();
+      if(RV_ELIGIBILITY56 === state && (!window.CCProfiles || CCProfiles.epoch === epoch) && MODE === 'review') renderReview();
+    });
+  }
+  function rvEligibilityWarning56(){
+    if(!RV_ELIGIBILITY56.file) return RV_ELIGIBILITY56.pending ? 'Checking private bonus eligibility; pool membership unchanged until checked.' : 'Bonus eligibility file missing or invalid; pool membership unchanged.';
+    return rvQuarterEnd56() ? '' : 'Review quarter end is missing; pool membership unchanged.';
+  }
+  function rvPersonEligibility56(person){
+    var file = RV_ELIGIBILITY56.file, end = rvQuarterEnd56();
+    var p = file && end && file.people.find(function(p){ return p.name === person.emp; });
+    if(!p) return Object.assign({},person);
+    var left = !!(p.lastDay && p.lastDay < end);
+    return Object.assign({},person,{former:!!person.former || left, lastDay:p.lastDay || person.lastDay,
+      ineligible:!!person.ineligible || left || p.eligible === false || !!(p.hireDate && p.hireDate > end)});
+  }
+  function rvEligibilityLabel56(person){
+    return person.former ? 'Left · '+(person.lastDay || 'last day missing')+' · no bonus or share' : person.ineligible ? 'Not eligible · no bonus or share' : '';
+  }
   function rvScores(extraTick){   // {emp|dept: pct} with the current ticks (+ one hypothetical tick)
     var R = BOARD.review || {}, saved = null;
     if(extraTick){ saved = RV.st; RV.st = Object.assign({}, saved); RV.st[extraTick.id] = extraTick; }
     var tot = {};
-    (R.people || []).forEach(function(p){ tot[p.emp + '|' + p.dept] = { got: p.got, pos: p.pos, extra: p.extra, bar: p.bar, emp: p.emp, dept: p.dept, former: !!p.former }; });
+    (R.people || []).forEach(function(p){ var person = rvPersonEligibility56(p); tot[p.emp + '|' + p.dept] = { got: p.got, pos: p.pos, extra: p.extra, bar: p.bar, emp: p.emp, dept: p.dept, former: !!person.former, lastDay:person.lastDay, ineligible:!!person.ineligible }; });
     (R.jobs || []).forEach(function(j){ j.lines.forEach(function(l){ var t = tot[l.emp + '|' + l.dept]; if(!t) return; var r = rvRemoved(j.key, l.emp, l.comp || []); t.got -= r[0]; t.pos -= r[1]; t.extra -= r[2]; }); });
     if(saved) RV.st = saved;
-    Object.keys(tot).forEach(function(k){ var t = tot[k]; t.pct = t.pos > 0.01 ? Math.min(t.got + t.extra, t.pos) / t.pos * 100 : null; t.inn = !t.former && t.pct !== null && t.pct >= t.bar; });
+    Object.keys(tot).forEach(function(k){ var t = tot[k]; t.pct = t.pos > 0.01 ? Math.min(t.got + t.extra, t.pos) / t.pos * 100 : null; t.inn = !t.former && !t.ineligible && t.pct !== null && t.pct >= t.bar; });
     return tot;
   }
   function rvPoolCount(tot){ var inn = {}; Object.keys(tot).forEach(function(k){ if(tot[k].inn) inn[tot[k].emp] = 1; }); return Object.keys(inn).length; }
@@ -642,7 +684,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
   // Tom 11/20 10:22 PM: everything on the person card is a bubble. Red = costs points, green = full/near-full, white = info, gray = not scored.
   function personCard(l, o){
     o = o || {}; function f(v){ return (v===null||v===undefined) ? 'n/a' : Math.round(v)+'%'; }
-    var h = '<div class="rv-person'+(o.off?' rv-off':'')+(l.below?' below':'')+(l.former?' former':'')+(o.picked?' picked':'')+'"><div class="rv-p-top">'+(o.check?'<label class="rv-check">'+o.check+'<span class="rv-p-name">'+esc(l.emp)+'</span></label>':'<span class="rv-p-name">'+esc(l.emp)+'</span>')+(l.role?'<span class="rv-chip">'+esc(l.role)+'</span>':'')+(l.former?'<span class="rv-chip">no longer here · no bonus</span>':'')+'<span class="rv-p-pct">'+f(l.pct)+'</span></div><div class="rv-bs">';
+    var h = '<div class="rv-person'+(o.off?' rv-off':'')+(l.below?' below':'')+(l.former?' former':'')+(o.picked?' picked':'')+'"><div class="rv-p-top">'+(o.check?'<label class="rv-check">'+o.check+'<span class="rv-p-name">'+esc(l.emp)+'</span></label>':'<span class="rv-p-name">'+esc(l.emp)+'</span>')+(l.role?'<span class="rv-chip">'+esc(l.role)+'</span>':'')+(o.review&&rvEligibilityLabel56(l)?'<span class="rv-chip">'+esc(rvEligibilityLabel56(l))+'</span>':l.former?'<span class="rv-chip">no longer here · no bonus</span>':'')+'<span class="rv-p-pct">'+f(l.pct)+'</span></div><div class="rv-bs">';
     h += rvB(l.pos ? '<b>'+Math.round(l.got)+' / '+Math.round(l.pos)+'</b> pts' : 'no points at stake');
     if(l.extra) h += rvB('+'+Math.round(l.extra)+' extra credit', 'ok');
     if(l.impact) h += rvB((l.impact>0?'+':'')+Math.round(l.impact)+' pts vs the bar', l.impact<0?'bad':'ok');
@@ -669,6 +711,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     }
 
     rvInit();
+    rvLoadEligibility56();
     if(FIXED_REVIEW)RV.list=FIXED_REVIEW;
     var R = BOARD.review || {}, jobs = R.jobs || [];
     function f(v){ return (v===null||v===undefined) ? 'n/a' : Math.round(v)+'%'; }
@@ -691,6 +734,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
                   lab: function(a,b){ return jp(b,'lab')-jp(a,'lab'); }, hrs: function(a,b){ return jp(b,'hrs')-jp(a,'hrs'); } };
     jobs = jobs.slice().sort(SORTS[RV.sort||'neg']);
     var h = '<div class="shell"><h1 style="margin:18px 0 4px;">Review: what is driving the scores</h1><div class="section-note">'+esc(R.quarter||'')+' · Data as of '+'<span class="'+(Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Los_Angeles'}))-Date.parse(R.asOf)>8*864e5?'aged41':'')+'">'+esc(R.asOf||'')+'</span>'+'. Every job with points at stake this quarter. Sort by what is hurting or helping, or by how far over budget. Check a box to exclude the whole job, one person on it, or one phase\'s hours, and see what it does to everyone first. Exclusions save to this page and apply on the next Monday run.</div>';
+    if(rvEligibilityWarning56()) h += '<p role="status">'+esc(rvEligibilityWarning56())+'</p>';
     if(!FIXED_REVIEW)h += '<div class="dept-tabs" style="margin:10px 0;"><button type="button" class="dept-tab rv-list'+(L==='Construction'?' active':'')+'" data-list="Construction"'+(L==='Construction'?'':' style="color:var(--ink);"')+'>Construction exclusions</button><button type="button" class="dept-tab rv-list'+(L==='Service'?' active':'')+'" data-list="Service"'+(L==='Service'?'':' style="color:var(--ink);"')+'>Service exclusions</button></div>';
     h += '<div style="margin:6px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><label for="rv-who" style="font-weight:700;">Show jobs for</label><select id="rv-who" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-size:.95rem;"><option value="">Everyone ('+jobs.length+' jobs)</option>'+Object.keys(names).sort().map(function(n){ return '<option value="'+esc(n)+'"'+(n===RV.who?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>'+(RV.who?'<span class="dir-meta">'+jobs.length+' job'+(jobs.length===1?'':'s')+' with '+esc(RV.who)+'</span>':'')
       +'<label for="rv-sort" style="font-weight:700;margin-left:8px;">Sort</label><select id="rv-sort" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);font-size:.95rem;">'
@@ -702,7 +746,7 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
     var ds = grant21 ? (RV.dbState==='ok' ? 'Exceptions save to the shared board after storage confirms the write.' : 'Exception storage is unavailable; nothing can be changed. '+RV.dbState) : 'Request an exception for Tom to approve or deny in Bonus.';
     h += '<div class="count-note">'+esc(REQUEST_ERROR21)+' '+esc(ds)+' Pool split now (both lists): <strong>'+rvPoolCount(now)+'</strong> people in (with no exclusions: '+rvPoolCount(raw)+').</div>';
     h += '<div class="section"><div class="section-head"><h2>'+L+' scores with your exclusions (finished jobs counted as if Closed)</h2></div><div class="panel"><div class="pts-wrap"><table class="pts-table"><thead><tr><th>Person</th><th>Bar</th><th>No exclusions</th><th>With exclusions</th><th>In the pool?</th></tr></thead><tbody>';
-    Object.keys(now).sort(function(a,b){ return (now[a].former?1:0)-(now[b].former?1:0) || (a<b?-1:a>b?1:0); }).forEach(function(k){ var t = now[k], r = raw[k]; if(t.dept !== L) return; h += '<tr'+(t.former?' style="opacity:.45;"':(RV.who===t.emp?' style="outline:2px solid var(--kelly-text);"':''))+'><td>'+esc(t.emp)+(t.former?' <span class="rv-chip">no longer here · no bonus</span>':'')+'</td><td>'+t.bar+'%</td><td>'+f(r.pct)+'</td><td class="pts-tot">'+f(t.pct)+'</td><td>'+(t.former?'No (no longer here)':(t.inn?'Yes':'No'))+(t.inn!==r.inn?(t.inn?' (in because of an exclusion)':' (out because of an exclusion)'):'')+'</td></tr>'; });
+    Object.keys(now).sort(function(a,b){ return (now[a].former?1:0)-(now[b].former?1:0) || (a<b?-1:a>b?1:0); }).forEach(function(k){ var t = now[k], r = raw[k]; if(t.dept !== L) return; h += '<tr'+(t.former?' style="opacity:.45;"':(RV.who===t.emp?' style="outline:2px solid var(--kelly-text);"':''))+'><td>'+esc(t.emp)+(rvEligibilityLabel56(t)?' <span class="rv-chip">'+esc(rvEligibilityLabel56(t))+'</span>':'')+'</td><td>'+t.bar+'%</td><td>'+f(r.pct)+'</td><td class="pts-tot">'+f(t.pct)+'</td><td>'+(t.former||t.ineligible?'No (not eligible)':(t.inn?'Yes':'No'))+(t.inn!==r.inn?(t.inn?' (in because of an exclusion)':' (out because of an exclusion)'):'')+'</td></tr>'; });
     h += '</tbody></table></div></div></div>';
     if(L === 'Construction') h += '<details class="section" style="margin:8px 0;"><summary style="cursor:pointer;font-weight:700;">How construction points work (tags, weights, cap)</summary><div class="panel">'+weightsHtml()+'</div></details>';
     if(!jobs.length) h += '<div class="section"><div class="panel"><p class="pts-how">No '+L.toLowerCase()+' jobs match.</p></div></div>';
@@ -741,12 +785,12 @@ CCV.define("jobboard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LO
           h += '<div class="rv-stat'+(need?' bad':'')+'"><div class="rv-stat-l">'+esc(c.title||c.cor||'Change order')+'</div><div class="rv-stat-v">'+esc(String(c.hours))+' hrs</div><div class="rv-bs">'+(c.date?rvB('Approved '+esc(c.date)):'')+rvB(esc(c.status||''), need?'bad':'')+(c.people&&c.people.length?rvB(esc(c.people.join(', '))):'')+'</div></div>'; });
         h += '</div>'; }
       h += '<div class="rv-sub">People on this job</div><div class="rv-people">';
-      j.lines.slice().sort(function(a,b){ return (a.former?1:0)-(b.former?1:0); }).forEach(function(l){
+      j.lines.map(rvPersonEligibility56).sort(function(a,b){ return (a.former?1:0)-(b.former?1:0); }).forEach(function(l){
         var id = rvId(j.key, l.emp, ''), on = !!RV.st[id] || jOn, eff = '';
         { var hyp = rvScores({ id: id, job: j.key, emp: l.emp, phase: '' }), a = now[l.emp + '|' + l.dept], b2 = hyp[l.emp + '|' + l.dept];
           eff = a && b2 ? ('Exclude: '+f(a.pct)+' → '+f(b2.pct) + (a.inn!==b2.inn ? (b2.inn?' · gets in the pool':' · drops out') : '')) : ''; }
         if(!l.pos) eff = 'Nothing at stake this quarter';
-        h += personCard(l, { check: cb(l.emp,'',on,jOn), off: on, picked: RV.who===l.emp, eff: on ? 'Excluded' : eff });
+        h += personCard(l, { check: cb(l.emp,'',on,jOn), off: on, picked: RV.who===l.emp, eff: on ? 'Excluded' : eff, review:true });
       });
       h += '</div></div>';
     });

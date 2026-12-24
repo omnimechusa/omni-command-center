@@ -118,7 +118,32 @@ V.sales_submitted=async()=>await safe18('sales_submitted')+fold18('crm18','CRM q
 W.sales_submitted=()=>{wire18.sales_submitted?.();wire18.sales_crm?.();wire18.sales_filing?.();};
 V.permits_permits=async()=>await safe18('construction_permits')+await wrap18(/PERMITS/);
 V.permits_insp=old18.construction_insp;
-V.permits_review=async()=>{const {permits}=await cPermits();return '<h2>Plan review / corrections / resubmittal</h2>'+permits.filter(p=>/review|correction|resubmi/i.test([p.portalStatus,p.stage,p.lastChangeNote].join(' '))).map(cPermitCard).join('');};
+const permitState56=p=>String(p.status||p.portalStatus||p.stage||'').replaceAll('_',' ').toLowerCase();
+const permitRank56=p=>{
+ const status=permitState56(p);
+ if(/fail/.test(status))return 0;
+ if(/correction/.test(status)&&!/review/.test(status))return 1;
+ if(/correction|review|scheduled|idle|required|due/.test(status))return 2;
+ if(/passed|issued|rough.in/.test(status))return 3;
+ return 4;
+};
+const permitCanceled56=(p,P)=>{
+ const job=P.jobs?.[p.jobId||p.buildopsJobId||p.jobNumber]||{};
+ return p.jobCanceled===true||/cancelled|canceled/i.test(String(p.buildopsJobStatus||p.jobStatus||p.buildops?.status||job.status||''));
+};
+async function permitModel56(){
+ const P=await L.permits(),permits=Object.entries(P.permits||{}).map(([id,p])=>({id,...p})).filter(p=>!permitCanceled56(p,P));
+ const ids=new Set(permits.map(p=>p.id)),numbers=new Set(permits.map(p=>p.permitNumber));
+ const insp=Object.entries(P.inspections||{}).map(([id,i])=>({id,...i})).filter(i=>!permitCanceled56(i,P)&&(!i.permitId||ids.has(i.permitId))&&(!i.permitNumber||numbers.has(i.permitNumber)||!i.permitId));
+ return {P,permits,insp};
+}
+function inspectionCard56(i){
+ const rank=permitRank56(i),tone=rank<2?'bad':rank===2?'flag':rank===3?'good':'';
+ return '<article class="card '+tone+'" data-inspection56="'+esc(i.id)+'"><h3>'+esc(i.project||i.type||i.milestone||'Inspection')+'</h3>'+CCUI.bubbles([{text:permitStatus(i.status),tone:rank<2?'bad':rank===2?'amber':rank===3?'good':'plain'},{text:i.date||i.requiredBy,tone:'info'},{text:i.permitNumber},{text:i.jurisdiction}])+'<p>'+esc(i.notes||i.reason||'')+'</p><button class="btn" data-x="todo" data-t="'+esc('Inspection '+(i.type||i.milestone||'')+' '+(i.permitNumber||''))+'">To Do</button></article>';
+}
+window.CCPermits56={model:permitModel56,rank:permitRank56,canceled:permitCanceled56,inspectionCard:inspectionCard56};
+V.permits_review=async()=>{const {permits,insp}=await permitModel56();return '<h2>Plan review / corrections / resubmittal</h2>'+insp.filter(i=>permitRank56(i)===0).sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(inspectionCard56).join('')+permits.filter(p=>/review|correction|resubmi/i.test(permitState56(p))).sort((a,b)=>permitRank56(a)-permitRank56(b)).map(p=>cPermitCard({...p,flags:p.flags||[],portalUrl:p.portalUrl||''}).replace('class="card flag"','class="card '+(permitRank56(p)<2?'bad':'flag')+'"')).join('');};
+
 V.permits_portals=async()=>{
  const p=await L.permits();
  const checkedPortal=(id,x)=>[x.lastChecked,...Object.values(p.permits||{}).filter(r=>r.portalId===id).map(r=>r.lastChecked),...Object.values(p.inspections||{}).filter(r=>r.portalId===id).map(r=>r.lastChecked)].filter(t=>Number.isFinite(Date.parse(t))).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
@@ -309,7 +334,7 @@ const openBid18=openBid1204;
 openBid1204=b=>!b._sent&&openBid18(b);
 const inspectionDate18=(i,p)=>({date:i.requiredBy||i.requiredByDate||i.neededBy||i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate||(/scheduled|completed/i.test(i.status||'')?i.date:'')||'',
  source:i.requiredBy||i.requiredByDate||i.neededBy?'required by':i.milestoneScheduledDate||p.milestones?.[i.milestone]?.scheduledDate?'scheduled milestone':/scheduled|completed/i.test(i.status||'')&&i.date?'booked inspection':'not scheduled'});
-V.permits_insp=async()=>{const {P,insp}=await cPermits(),past=i=>/^scheduled$/i.test(i.status)&&i.date&&String(i.date).slice(0,10)<todayYMD();return '<h2>Inspections</h2><div class="kpis">'+kpi(insp.filter(i=>/required/.test(i.status||'')).length,'To book')+kpi(insp.filter(i=>/scheduled/.test(i.status||'')&&!past(i)).length,'Scheduled')+kpi(insp.filter(past).length,'Result needed')+kpi(insp.length,'All inspections')+'</div>'+insp.map(i=>({...i,when18:inspectionDate18(i,P.permits?.[i.permitId]||{})})).sort((a,b)=>String(a.when18.date||'9999').localeCompare(String(b.when18.date||'9999'))).map(i=>`<article class="card ${/required/.test(i.status)?'flag':''}"><div class="t">${esc(i.type||i.milestone||'')}</div>${fact18('Jurisdiction',i.jurisdiction)}${fact18('Permit',i.permitNumber)}${fact18('Milestone',i.milestone)}${fact18('Status',past(i)?'Result needed':permitStatus(i.status))}${/scheduled|completed/i.test(i.status||'')?fact18('Date',i.date):''}${fact18(i.when18.source,i.when18.date||'No confirmed inspection date')}${i.when18.source==='permit expiry'&&i.status==='required'?'<b>Required · inspection deadline not supplied</b>':''}${fact18('Notes',i.notes)}<button class="btn" data-x="todo" data-t="${esc('Inspection '+(i.type||i.milestone)+' '+i.permitNumber)}">To Do</button></article>`).join('');};
+V.permits_insp=async()=>{const {P,insp}=await permitModel56(),past=i=>/^scheduled$/i.test(i.status)&&i.date&&String(i.date).slice(0,10)<todayYMD(),rank=i=>past(i)?1:permitRank56(i),tone=i=>rank(i)<2?'bad':rank(i)===2?'flag':rank(i)===3?'good':'';return '<h2>Inspections</h2><div class="kpis">'+kpi(insp.filter(i=>rank(i)===0).length,'Failed')+kpi(insp.filter(i=>/required/.test(i.status||'')).length,'To book')+kpi(insp.filter(i=>/scheduled/.test(i.status||'')&&!past(i)).length,'Scheduled')+kpi(insp.filter(past).length,'Result needed')+'</div>'+insp.map(i=>({...i,when18:inspectionDate18(i,P.permits?.[i.permitId]||{})})).sort((a,b)=>rank(a)-rank(b)||String(a.when18.date||'9999').localeCompare(String(b.when18.date||'9999'))).map(i=>`<article class="card ${tone(i)}" data-inspection56="${esc(i.id)}"><div class="t">${esc(i.project||i.type||i.milestone||'Inspection')}</div>${fact18('Type',i.project?i.type:'')}${fact18('Jurisdiction',i.jurisdiction)}${fact18('Permit',i.permitNumber)}${fact18('Milestone',i.milestone)}${fact18('Status',past(i)?'Result needed':permitStatus(i.status))}${/scheduled|completed|pass|fail/i.test(i.status||'')?fact18('Date',i.date):''}${fact18(i.when18.source,i.when18.date||'No confirmed inspection date')}${i.when18.source==='permit expiry'&&i.status==='required'?'<b>Required · inspection deadline not supplied</b>':''}${fact18('Notes',i.notes||i.reason)}<button class="btn" data-x="todo" data-t="${esc('Inspection '+(i.type||i.milestone)+' '+i.permitNumber)}">To Do</button></article>`).join('');};
 
 const parkedCard18=c=>`<article class="card"><div class="t">${esc(c.title||c.name||'Idea')}</div>${fact18('Added',c.createdAt||c.updatedAt)}${fact18('Source',c.source||(c.chat?'Claude chat':'Saved idea'))}<div class="p">${esc(c.text||c.body||'')}</div><button class="btn" data-x="parkChat18" data-id="${esc(c.id)}">Open chat in Claude</button>${c.chat?source1204(CHAT(c.chat),'Existing chat'):''}</article>`;
 let parkingRows18=[];

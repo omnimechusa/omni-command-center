@@ -201,6 +201,18 @@
     if(!CCProfiles.owner())countRows('command',previous.querySelectorAll('.dashboard-scroll24 > :is(article,button,a)'));
     if((formsState?.reason==='BuildOps is signed out'||!formsState&&runner?.state==='signed-out')&&!clear('runner','Job Board needs BuildOps sign-in',''))panels.get('construction')?.unshift(decorate('runner','Job Board needs BuildOps sign-in','BuildOps',formsState?.at||runner?.asOf,
       '<article class="card" data-runner-login><h3>Job Board needs BuildOps sign-in</h3><p>Run in PowerShell</p><code>py &quot;$env:LOCALAPPDATA\\OmniJobBoard\\runner.py&quot; --login</code></article>'));
+    if(owner&&window.CCPermits56){
+      try{const {insp}=await CCPermits56.model();for(const i of insp.filter(i=>CCPermits56.rank(i)===0)){
+        const id='inspection56-'+i.id;
+        panels.get('permits')?.unshift('<article class="card bad"><h3>Failed inspection</h3><p>'+esc([i.project,i.permitNumber,i.type,i.date,i.notes||i.reason].filter(Boolean).join(' · '))+'</p><button class="btn" data-x="go" data-tab="permits" data-s="insp">Open inspections</button></article>');
+      }}catch(e){panels.get('permits')?.push('<p>Inspection check unavailable: '+esc(e.message)+'</p>');}
+    }
+    if(owner&&window.CCHR56){
+      try{const file=await CCHR56.read('licenses');const licenses=file.value.records||[];
+        const due=licenses.filter(r=>r.expires&&r.expires<=days1204(today,60)).sort((a,b)=>a.expires.localeCompare(b.expires))[0];
+        if(due)panels.get('hr')?.unshift('<article class="card '+(due.expires<today?'bad':'flag')+'"><h3>License or certification due</h3><p>'+esc([due.person,due.license,due.expires].join(' · '))+'</p><button class="btn" data-x="go" data-tab="hr" data-s="licenses">Open licenses</button></article>');
+      }catch{}
+    }
     const callsPanel=tomCalls55?await window.CCDailySales52?.panel(dailySales)||'':'';
     CCProfiles.stable(identity);
     const inventory=[];
@@ -754,11 +766,32 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
 
 (() => {
   const ideas=V.marketing_ideas,systems=V.marketing_systems;
+  const marketingIdeas56=new Map();
+  const ideaActions56=(id,kind)=>'<div class="acts">'+[['do','Do it'],['later','Not now'],['drop','Drop']].map(([action,label])=>'<button class="btn" data-x="marketingIdea56" data-id="'+esc(id)+'" data-kind="'+kind+'" data-action="'+action+'">'+label+'</button>').join('')+'</div>';
   V.marketing_ideas=async()=>{
-    const [html,research]=await Promise.all([ideas(),boardRead18('marketing/research34.json').catch(()=>null)]);
-    const cards=(research?.ideas||[]).map(r=>'<article class="card"><h3>'+esc(r.title)+'</h3>'+
-      fact18('Audience',r.audience)+'<p>'+esc(r.angle)+'</p>'+source1204(r.source,'Research source')+'</article>').join('');
-    return (cards?'<section class="section31"><h2>Recently researched ideas</h2><small>'+esc(research.checkedAt.slice(0,10))+'</small><div class="card-grid31">'+cards+'</div></section>':'')+html;
+    const [html,research,decisions]=await Promise.all([ideas(),boardRead18('marketing/research34.json').catch(()=>null),dbLoad('content','research-decisions56',1).catch(()=>({docs:{}}))]);
+    marketingIdeas56.clear();
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const button of doc.querySelectorAll('[data-x="midea"]')){
+      if(button.dataset.a!=='approved')continue;
+      const card=button.closest('.card'),id=button.dataset.id;
+      if(card){card.querySelector('.acts')?.remove();card.insertAdjacentHTML('beforeend',ideaActions56(id,'content'));}
+    }
+    const cards=(research?.ideas||[]).map((r,i)=>{
+      const id=String(r.id||'research-'+i);marketingIdeas56.set(id,r);
+      const decision=decisions.docs?.[id];
+      if(decision?.source===r.source&&['later','drop','do'].includes(decision.action))return '';
+      return '<article class="card"><h3>'+esc(r.title)+'</h3>'+fact18('Audience',r.audience)+'<p>'+esc(r.angle)+'</p><small>'+source1204(r.source,'Research')+'</small>'+ideaActions56(id,'research')+'</article>';
+    }).join('');
+    return (cards?'<section class="section31"><h2>Recently researched ideas</h2><small>'+esc((research.checkedAt||'').slice(0,10))+'</small><div class="card-grid31">'+cards+'</div></section>':'')+doc.body.innerHTML;
+  };
+  X.marketingIdea56=async d=>{
+    if(!CCProfiles.owner()||!['do','later','drop'].includes(d.action))throw Error('Refresh Marketing ideas.');
+    const row=d.kind==='research'?marketingIdeas56.get(d.id):docsOf(await dbLoad('content','ideas',0)).find(r=>r.id===d.id);if(!row)throw Error('Idea changed. Refresh.');
+    if(d.action==='do')await queueAdd({kind:'newchat',ref:d.id,title:row.title||'Marketing idea',text:[row.title,row.angle||row.why,row.action,'Source: '+(row.source||'Source not on file'),'Draft internal work only. No posts, emails, customer-facing publication, QuickBooks or BuildOps writes.'].filter(Boolean).join('\n'),project:'AI Branding/Online Presence Optimization',projectId:PROJ['AI Branding/Online Presence Optimization']||'',seat:SEAT.primary,when:'now'});
+    if(d.kind==='research')await dbUpdate('content','research-decisions56',d.id,{action:d.action,source:row.source||'',by:CCProfiles.email,at:new Date().toISOString()});
+    else await dbUpdate('content','ideas',d.id,{status:d.action==='do'?'approved':d.action==='drop'?'skipped':'deferred',updatedAt:new Date().toISOString()});
+    window.CCRouteCache33?.invalidate();await render();
   };
   V.marketing_systems=async()=>{
     const [html,feed]=await Promise.all([systems(),dbLoad('content','findings',5).catch(()=>({docs:{}}))]);
@@ -776,6 +809,10 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       const fix=row.proposedFix||row.fix||row.recommendedHome,consequence=row.consequence||row.impact||row.why;
       if(fix||consequence){const extra=(fix?fact18('Fix',fix):'')+(consequence?fact18('Consequence',consequence):'');
         const actions=card.querySelector(':scope > .acts');if(actions)actions.insertAdjacentHTML('beforebegin',extra);else card.insertAdjacentHTML('beforeend',extra);}
+      if(!/^(?:done|skipped|resolved)$/i.test(row.status||'')){
+        if(fix&&!card.querySelector('[data-action="fix"],[data-x="marketingSystem56"]'))card.insertAdjacentHTML('beforeend','<button class="btn" data-x="marketingSystem56" data-id="'+esc(row.id)+'">Request fix</button>');
+        if(!fix)card.insertAdjacentHTML('beforeend','<p>A specific repair is missing. Review this problem in Incidents.</p><button class="btn" data-x="go" data-tab="command" data-s="incidents">Open Incidents</button>');
+      }
       if(/^(?:done|skipped|resolved)$/i.test(row.status||'')){
         card.querySelectorAll('[data-action="fix"],[data-action="dismiss"],[data-action="snooze"]').forEach(button=>button.remove());
         resolved.append(card);
@@ -785,6 +822,20 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     if(resolved.children.length>1){resolvedTitle.textContent='Resolved and skipped ('+(resolved.children.length-1)+')';parsed.body.append(resolved);}
     return parsed.body.innerHTML;
   };
+})();
+
+(() => {
+ X.marketingSystem56=async d=>{
+  const row=docsOf(await dbLoad('content','findings',0)).find(r=>r.id===d.id),fix=row?.proposedFix||row?.fix||row?.recommendedHome;
+  if(!row||!fix)throw Error('This repair needs review in Incidents.');
+  await CC.requestContentWork('approved-finding',(row.title||row.subject||'Marketing system')+': '+fix+'. Internal drafts only; no publication.');toast('Repair requested.');
+ };
+ const incidents=V.command_incidents;
+ V.command_incidents=async()=>{
+  const html=await incidents();if(!CCProfiles.owner())return html;
+  const findings=docsOf(await dbLoad('content','findings',5)).filter(r=>!/^(done|fixed|closed|resolved|skipped)$/i.test(r.status||'')&&!(r.proposedFix||r.fix||r.recommendedHome));
+  return findings.map(r=>'<article class="card bad"><h3>'+esc(r.title||r.subject||'Marketing system problem')+'</h3><p>'+esc(r.why||r.impact||r.reason||'Specific repair missing')+'</p><p>Tom needs to identify a repair before this can be queued.</p></article>').join('')+html;
+ };
 })();
 
 /* People and permits reuse the same board shell. */

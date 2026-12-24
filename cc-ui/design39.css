@@ -659,3 +659,39 @@ body.cc-design .text48 th{font-weight:600;background:var(--raised39)}
  body.cc-design #sheet .photo-box53{--photo-row53:100px}
 }
 }
+
+
+/* Round 56: named Finance, Bonus, Marketing, HR and Tools surfaces. */
+@layer board39 {
+body.cc-design[data-frame39=tools]{--sub-height55:var(--tool-sub-height56,150px)}
+body.cc-design[data-frame39=tools] #sub{display:grid!important;grid-template-columns:repeat(var(--tool-columns56,4),minmax(0,180px))!important;justify-content:center!important;align-content:center!important;gap:6px!important;padding:6px 12px!important;overflow:visible!important;mask-image:none!important}
+body.cc-design[data-frame39=tools] #sub button[data-s]{width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;white-space:normal!important}
+body.cc-design[data-frame39=tools] #view{padding-top:var(--tool-sub-height56,150px)!important}
+body.cc-design[data-frame39] #view#view .finance-number56{display:block!important;font-size:32px!important;line-height:1.2!important;font-weight:600!important;color:var(--neon39)!important;white-space:normal!important}
+body.cc-design[data-frame39] #view#view .manager-score.finance-number56{color:var(--grade,var(--muted39))!important}
+body.cc-design[data-frame39] #view#view .pl-title56{font-weight:600!important}
+body.cc-design .cash-headlines56{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:16px;margin-bottom:16px}
+body.cc-design .commission-grid56,.health-grid56,.hr-grid56,.wrap-grid56{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:center;gap:16px}
+body.cc-design[data-frame39] #view#view .commission-person56{height:100%!important;min-height:360px!important;box-sizing:border-box}
+body.cc-design .commission-facts56{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.cc-design .commission-facts56>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+body.cc-design[data-frame39] #view#view .commission-owed56{max-height:130px!important;overflow-y:auto!important;min-height:60px}
+body.cc-design[data-frame39] #view#view .commission-person56 .card-notes53{max-height:none!important;overflow:visible!important}
+body.cc-design[data-frame39] #view#view .commission-company56 .card-title53{font-weight:600!important}
+body.cc-design .content-rows56{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px}
+body.cc-design[data-frame39] #view#view .content-post56{height:auto!important;max-height:none!important;width:100%!important}
+body.cc-design[data-frame39] #view#view .content-post56 :is(.card-notes53,.post-words56,.photo-box53){height:auto!important;max-height:none!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+body.cc-design .post-words56{white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+body.cc-design .post-link56{display:flex;flex-wrap:wrap;align-items:center;gap:12px;overflow-wrap:anywhere}
+body.cc-design .hr-calendar56{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:16px}
+body.cc-design .hr-calendar56>div,.delayed-box56{border:1px solid var(--outline39);border-radius:8px;padding:8px;min-width:0;overflow-wrap:anywhere}
+body.cc-design #hr-form56{display:grid;gap:12px}
+body.cc-design #hr-form56 label{display:grid;gap:4px}
+body.cc-design .person-left56{color:var(--muted39)!important;opacity:.65}
+@media(max-width:899px){body.cc-design .hr-grid56,.wrap-grid56{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:679px){
+body.cc-design[data-frame39=tools] #sub{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.cc-design .commission-grid56,.health-grid56,.hr-grid56,.wrap-grid56,.cash-headlines56{grid-template-columns:minmax(0,1fr)}
+body.cc-design .hr-calendar56>div{padding:4px;font-size:11px}
+}
+}

@@ -19,17 +19,22 @@
   const previousHome = home18;
   subsOf = function (area) {
     const rows = previousRoutes(area);
+    if(area==='admin'&&privateOwner())return [...rows.filter(([k])=>k!=='qbo'),['qbo','QBO change log']];
     if (area !== 'finance') return rows;
     const withScore = CCProfiles.allowedTab(area, 'score') && !rows.some(([key]) => key === 'score')
       ? [...rows.slice(0, CCProfiles.owner() ? 1 : 0), ['score', 'Scorecard'], ...rows.slice(CCProfiles.owner() ? 1 : 0)]
       : rows;
-    return [...withScore.filter(([k])=>k==='score'),...withScore.filter(([k])=>k!=='score')].map(([key,label])=>[key,key==='pl'?'P&L':key==='plan'?'2027 Plan':label]);
+    return [...withScore.filter(([k])=>k==='score'),...withScore.filter(([k])=>k!=='score'&&k!=='log')].map(([key,label])=>[key,key==='pl'?'P&L':key==='plan'?'2027 Plan':label]);
   };
   home18 = function (area, key) {
+    if(area==='finance'&&key==='log'&&privateOwner())return ['admin','qbo'];
+    if(area==='admin'&&key==='qbo'&&privateOwner())return [area,key];
     if (area === 'finance' && key === 'score') return [area, key];
     return previousHome(area, key);
   };
   CCHomes18.resolve = home18;
+
+  V.admin_qbo=()=>privateOwner()?V.finance_log():'';
 
   // Payment Mix used to carry a second Scorecard. Preserve its native controls.
   const previousPaymix = V.finance_paymix;
@@ -61,7 +66,12 @@
     if(!response.ok)throw Error('OneDrive download failed (HTTP '+response.status+')');
     const data=await response.json();
     CCProfiles.stable(epoch);
-    return privateOwner()&&Array.isArray(data?.people)?data:null;
+    if(!privateOwner()||!Array.isArray(data?.people))return null;
+    if(data.people.some(p=>!p.name&&!p.displayName)){
+      const roster=await ownerData('hr/people.json').catch(()=>null);CCProfiles.stable(epoch);
+      data.people=data.people.map(p=>{const record=(roster?.records||roster?.people||[]).find(r=>r.id===p.key||r.key===p.key);return {...p,name:p.name||p.displayName||record?.name};});
+    }
+    return data;
   }
   function marker(m){
     const tone={neon:'good',green:'good',amber:'amber',red:'bad'}[grade(m.score)];
@@ -76,16 +86,11 @@
 
   }
   function personCard(p,data){
-    const hist=data.history.filter(x=>Number.isFinite(x.scores[p.key]));
-    const points=hist.map((x,i)=>[4+192*i/Math.max(1,hist.length-1),44-x.scores[p.key]*0.4]);
-    const trend=points.length?'<svg role="img" aria-label="Closed weeks" viewBox="0 0 200 48"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle fill="currentColor" cx="'+x+'" cy="'+y+'" r="3"><title>'+esc(hist[i].end)+' · '+pct(hist[i].scores[p.key])+'</title></circle>').join('')+'</svg>':'';
-    const checked=p.markers.filter(m=>m.d>0);
-    const score=checked.length?mean(checked.map(m=>m.score)):null;
-    return '<article class="card manager-person"><h3>'+esc(p.name)+' <small>'+esc(p.role)+'</small> '+
-      (score==null?'':'<span class="manager-score" data-grade="'+grade(score)+'">'+pct(score)+'</span>')+'</h3>'+
-      CCUI.bubbles([{text:'Week · '+checked.length+' of '+(checked.length+p.pending.length)+' checked'}])+
-      checked.map(marker).join('')+CCUI.bubbles([...p.markers.filter(m=>!m.d).map(m=>m.title),...p.pending].map(text=>({text:text+' · '+(p.noneDue?.includes(text)||p.markers.some(m=>m.title===text&&!m.d)?'None due this week':'Still to come'),tone:'plain'})))+
-      CCUI.bubbles([{text:'Running average · '+(hist.length?pct(mean(hist.map(x=>x.scores[p.key])))+' · ':'')+hist.length+' of '+data.history.length+' closed weeks'}])+trend+'</article>';
+    const markers=p.markers||[],checked=markers.filter(m=>m.d>0&&Number.isFinite(m.score)),score=checked.length?mean(checked.map(m=>m.score)):null;
+    const table=DataTable(['What is measured','This week','Target','On track or not'],markers.filter(m=>m.d>0).map(m=>[esc(m.title),esc(m.n+' of '+m.d),esc(m.target??'Target not on file'),Number.isFinite(m.target)&&Number.isFinite(m.score)?(m.score>=m.target?'On track':'Off track'):'Target or score missing']));
+    return '<article class="card manager-person"><h3>'+esc(p.name||p.displayName||p.key||'Manager name missing')+'</h3><p>'+esc(p.role||'Role missing')+'</p><strong class="finance-number56 manager-score"'+(score==null?'':' data-grade="'+grade(score)+'"')+'>'+(score==null?'Not scored yet':pct(score))+'</strong>'+table+((p.markers||[]).some(m=>m.rows?.length)?fold('Evidence',DataTable(['Measure','Record','Result'],p.markers.flatMap(m=>(m.rows||[]).map(r=>[esc(m.title),esc(r.label+' '+(r.detail||'')),r.ok===false?'Missed':r.ok?'Met':'Not checked'])))):'')+
+      ((p.pending||[]).length?'<p>Still to come: '+esc(p.pending.join(', '))+'</p>':'')+
+      (markers.some(m=>!m.d)||(p.noneDue||[]).length?'<small>None due this week</small>':'')+'</article>';
   }
   function timingTile(title,values,detail){
     if(!values?.length)return '';
@@ -124,7 +129,7 @@
     if(!data)return '<p>Waiting for private Manager KPIs.</p>';
     return '<section class="manager-kpis"><h2>Team score</h2><p>'+esc(day(data.start)+' to '+day(data.end))+' · Wednesday 10:30 AM Pacific · Data as of '+esc(day(data.updated))+'</p>'+
       '<div class="manager-grid">'+data.people.map(p=>personCard(p,data)).join('')+'</div>'+
-      fold("How we're scored",'<p>Each checked marker has equal weight. Only complete, closed weeks affect the running average.</p>'+data.rules.map(x=>'<p>'+esc(x)+'</p>').join(''))+
+      fold("How we're scored",'<p>Each checked marker has equal weight. Only complete, closed weeks affect the running average.</p>'+DataTable(['Measure','How it is counted','Target','Weight'],(data.rules||[]).map(x=>typeof x==='string'?[esc(x),'Not on file','Not on file','Equal checked markers']:[esc(x.measure||x.title),esc(x.how||x.counted||''),esc(x.target??'Not on file'),esc(x.weight??'Equal checked markers')])))+
       timingTile('Time to propose',data.timing.construction,true)+timingTile('Time to quote',data.timing.service,true)+
       (data.bids?.length?fold('Bids out on time',CCUI.bubbles(data.bids.map(x=>({text:x.label+' · '+x.detail,tone:x.ok===false?'bad':x.ok?'good':'info'})))):'')+
       (data.excluded?.length?fold('Over 90% billed - excluded',CCUI.bubbles(data.excluded.map(x=>({text:x.label+' / '+x.detail})))):'')+
@@ -161,6 +166,51 @@
     source.warning=status?.reason?CCUI.bubbles([{tone:'amber',text:'Last good '+source.updated.slice(5).replace('-','/')+', rebuild failed: '+status.reason}]):'';
     return source;
   }
+  const commissionLines56=['Pending payment','Month to date','Balance owed','Quarter to date','Year to date','Paid last year'];
+  function commissionCards56(people,rows,prior){
+    const commissionMoney56=value=>value===0?'$0':fmtPay(value);
+    const today=todayYMD(),year=today.slice(0,4),q=Math.floor((Number(today.slice(5,7))-1)/3)*3+1;
+    const startQ=year+'-'+String(q).padStart(2,'0')+'-01',startY=year+'-01-01',startM=today.slice(0,7)+'-01';
+    const sum=(items,fn)=>paySum(items.map(fn));
+    const earned=(name,start)=>sum(rows.filter(r=>r.start>=start&&r.end<=today||r.building&&r.start>=start&&r.start<=today),r=>r.sums[name]||0);
+    const values=name=>[sum(rows,r=>paySum((r.slips||[]).filter(v=>v.name===name&&v.date>today).map(v=>v.gross))),earned(name,startM),sum(rows,r=>r.owed[name]||0),earned(name,startQ),earned(name,startY),
+      prior?paySum((prior.slips||[]).filter(v=>v.payee===name&&v.paidDate?.slice(0,4)===String(Number(year)-1)).map(v=>Math.round(v.paid*100))):null];
+    const company=Grid(['Balance owed','Month to date'].map((label,i)=>'<article class="card commission-company56"><h3>'+label+'</h3><strong class="finance-number56">'+commissionMoney56(sum(people,n=>values(n)[i===0?2:1]))+'</strong></article>').join(''));
+    return company+'<div class="commission-grid56">'+people.map(name=>'<article class="card commission-person56"><h3>'+esc(name)+'</h3><div class="commission-facts56">'+commissionLines56.map((label,i)=>'<div><b>'+label+'</b><span>'+ (values(name)[i]===null?'Prior-year payment file missing':commissionMoney56(values(name)[i]))+'</span></div>').join('')+'</div><div class="commission-owed56"><b>Owed since</b>'+
+      (rows.filter(r=>r.owed[name]).sort((a,b)=>a.end.localeCompare(b.end)).map(r=>'<p>'+esc(r.end.slice(5).replace('-','/'))+' '+commissionMoney56(r.owed[name])+(r.estimate?' est.':'')+'</p>').join('')||'<p>'+commissionMoney56(0)+'</p>')+'</div></article>').join('')+'</div>';
+  }
+  function bonusEligibility56(rows,file){
+    if(!file||!Array.isArray(file.people))return {rows,warning:'Bonus eligibility file missing or invalid; allocations unchanged.'};
+    const people=file.people;
+    const endOfQuarter=r=>{if(r.quarterEnd)return r.quarterEnd;if(/^\d{4}-\d{2}-\d{2}$/.test(r.end||''))return r.end;const d=new Date(r.date+'T12:00Z');return new Date(Date.UTC(d.getUTCFullYear(),Math.floor((d.getUTCMonth()-1)/3)*3,0)).toISOString().slice(0,10);};
+    const active=(p,end)=>p.eligible!==false&&(!p.lastDay||p.lastDay>=end)&&(!p.hireDate||p.hireDate<=end);
+    const omitted=new Set();
+    const result=rows.map(original=>{
+      // Settled history is immutable. Reallocate only unpaid/projected quarterly pools.
+      if(original.christmas||!original.estimate&&!original.unpaid)return original;
+      const row=structuredClone(original),end=endOfQuarter(row),names=Object.keys(row.sums);
+      const excluded=names.filter(n=>{const p=people.find(p=>p.name===n);return p&&!active(p,end);});
+      if(!excluded.length)return row;
+      if(!Array.isArray(row.pools)||row.pools.length!==3||people.some(p=>names.includes(p.name)&&!Array.isArray(p.groups)))throw Error('Private bonus group membership is missing; pool redistribution needs field, sales and management membership.');
+      row.sums={};
+      ['field','sales','management'].forEach((group,i)=>{
+        const members=people.filter(p=>(p.groups||[]).includes(group)&&active(p,end)&&names.includes(p.name)).sort((a,b)=>a.name.localeCompare(b.name));
+        if(!members.length&&row.pools[i])throw Error('No eligible '+group+' allocation on file for '+end);
+        if(!Number.isSafeInteger(row.pools[i]))throw Error('Bonus pool must be reconciled in cents.');
+        members.forEach((p,j)=>row.sums[p.name]=(row.sums[p.name]||0)+Math.floor(row.pools[i]/members.length)+(j<row.pools[i]%members.length?1:0));
+      });
+      excluded.forEach(n=>omitted.add(n));return row;
+    });
+    return {rows:result,omitted,warning:''};
+  }
+  window.CCFinance56Bonus={apply:bonusEligibility56,commissionLines:commissionLines56,cards:commissionCards56,managerCard:personCard,readEligibility:()=>ownerData('bonus-eligibility.json')};
+  async function bonusHistory56(){
+    const file=await ownerData('bonus-history.json').catch(()=>null),payments=file?.payments;
+    if(!Array.isArray(payments))return '<h2>Bonus history</h2><p>Private bonus payment history is missing.</p>';
+    const ordered=[...payments].sort((a,b)=>String(b.datePaid).localeCompare(String(a.datePaid))),groups=new Map();
+    for(const p of ordered){if(!p.datePaid||!p.person||!Number.isSafeInteger(p.amountCents))return '<p>Bonus history needs date paid, person and reconciled cents.</p>';const key=p.payoutId||[p.datePaid,p.covers,p.type].join('|');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+    return '<h2>Bonus history</h2>'+[...groups.values()].map(group=>DataTable(['Date paid','What it covers','Person','Amount'],[...group.map(p=>[esc(p.datePaid),esc([p.type,p.covers].filter(Boolean).join(' · ')),esc(p.person),fmtPay(p.amountCents)]),['Payout total','','',fmtPay(paySum(group.map(p=>p.amountCents)))]] )).join('');
+  }
   function payCards(people,rows,bonus){
     const today=todayYMD(),quarter=d=>d.slice(0,4)+'Q'+Math.ceil(Number(d.slice(5,7))/3);
     return Grid(people.map(name=>{
@@ -182,7 +232,7 @@
         for(const r of due)facts.push({text:(r.future[name]?'Pays '+payDate(r.future[name]):'Owed since '+payDate(r.end))+' '+fmtPay(r.owed[name])+(r.estimate?' est.':'')});
         if(rows.some(r=>r.vendors?.some(s=>s.name===name)))facts.push({text:'Paid by vendor payment'});
         if(rows.some(r=>r.missing?.includes(name)))facts.push({text:'No payment found'+(paid.length?' for remaining periods':''),tone:'amber'});
-        facts.push({text:'Building '+fmtPay(building)+' est.'});
+        facts.push({text:'Month to date '+fmtPay(building)+' est.'});
       }
       facts.push({text:'Paid year to date '+fmtPay(total(paid)),tone:'good'},{text:'Paid quarter to date '+fmtPay(total(qtd)),tone:'good'});
       if(bonus)for(const christmas of [false,true])facts.push({text:(christmas?'Christmas ':'Quarterly ')+fmtPay(total(paid.filter(v=>!!v.christmas===christmas))),tone:'plain'});
@@ -210,7 +260,10 @@
       const pay=await privateCommissions(2026),source=await payoutRows('bonus',pay);
       CCProfiles.stable(epoch);
       if(!source)return notReady;
-      const today=todayYMD(),rows=source.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].sort();
+      const eligibility=await ownerData('bonus-eligibility.json').catch(()=>null),adjusted=bonusEligibility56(source.rows,eligibility);
+      CCProfiles.stable(epoch);
+      const today=todayYMD(),rows=adjusted.rows,people=[...new Set(rows.flatMap(r=>Object.keys(r.sums)))].filter(n=>!adjusted.omitted?.has(n)).sort();
+      const history=await bonusHistory56();CCProfiles.stable(epoch);
       for(const r of rows){
         const settled=!r.estimate&&!r.unpaid&&r.date<=today;
         r.credits=settled?Object.entries(r.sums).map(([name,gross])=>({name,gross,date:r.date,christmas:r.christmas})):[];
@@ -233,7 +286,7 @@
         }
         return ['<details><summary><b>'+esc(r.label)+'</b> <span class="pill">'+tag+'</span></summary><div>'+inside+'</div></details>',r.estimate?'Estimate':r.date>today?'Scheduled':'Paid',(r.estimate?'Due by ':'')+payDate(r.date),...(r.christmas?Array(4).fill('—'):[paySum(r.pools),...r.pools].map(fmtPay)),r.credits.length?fmtPay(r.total):'—'];
       }));
-      return '<section class="commissions44">'+source.warning+payCards(people,rows,true)+openPeriods(table)+'</section>';
+      return '<section class="commissions44">'+source.warning+(adjusted.warning?'<p role="status">'+esc(adjusted.warning)+'</p>':'')+payCards(people,rows,true)+openPeriods(table)+history+'</section>';
     }catch(error){return driveIssue(error)}
   };
   async function privateCommissions(year){
@@ -270,7 +323,7 @@
       CCProfiles.stable(epoch);
       if(!data||source.asOf!==data.asOf)return notReady;
       const people=data.people,fmt=fmtPay,sum=paySum,today=todayYMD();
-      const short=d=>d.slice(5).replace('-','/'),label=r=>short(r.start)+'-'+short(r.end)+(r.building?' · Building':'');
+      const short=d=>d.slice(5).replace('-','/'),label=r=>short(r.start)+'-'+short(r.end)+(r.building?' · Month to date':'');
       const rows=data.rows,owed={};
       for(const r of rows){
         r.credits=r.slips.filter(v=>v.date<=today);
@@ -286,7 +339,7 @@
           owed[n]=(owed[n]||0)+r.owed[n];
         }
         r.balance=sum(Object.values(r.owed));
-        r.state=r.building?'Building':r.balance?(r.paid?'Part paid':'Not paid'):'Paid';
+        r.state=r.building?'Month to date':r.balance?(r.paid?'Part paid':'Not paid'):'Paid';
         r.dates=[...new Set([...r.slips,...r.vendors].map(s=>(s.date>today?'Pays ':'')+short(s.date)))].join(', ');
         r.delta=r.slips.length?sum(r.slips.map(s=>s.gross))-r.total:0;
       }
@@ -303,7 +356,8 @@
         body.push(['Total','','','',fmt(sum(jobs.map(j=>j.received))),fmt(sum(jobs.map(j=>j.base))),...[0,1,2].flatMap(i=>['','',fmt(sum(jobs.map(j=>j.roles[i].earned)))]),fmt(sum(jobs.map(j=>j.total)))]);
         return '<div class="job44">'+DataTable(headers,body)+'</div>';
       };
-      const cards=payCards(people,rows,false);
+      const prior=await privateCommissions(Number(today.slice(0,4))-1).catch(()=>null);CCProfiles.stable(epoch);
+      const cards=commissionCards56(people,rows,prior);
       const table=DataTable(['Period','Status',...people.map(headerName),'Total','Paid','Owed','Pay dates'],rows.map((r,i)=>{
         const problems=r.jobs.filter(j=>!r.reported&&j.total>0&&j.flags.length);
         const note=r.vendors.map(s=>'<small>'+esc(s.name)+' · Vendor payment '+payDate(s.date)+' · '+fmt(s.gross)+'</small>').join('')+(r.delta?'<small>Payroll less Joyce’s report (vendor payments separate): '+fmt(r.delta)+'</small>':'')+
@@ -311,9 +365,9 @@
         const details='<details><summary><b>'+esc(label(r))+'</b></summary><div>'+note+jobTable(r.jobs)+
           (r.estimate?'<p>Planned split</p>'+Object.entries(r.payouts).map(([name,list])=>'<div>'+esc(name)+' · '+list.map(fmt).join(' / ')+'</div>').join(''):'')+'</div></details>';
         const fix=problems.length?'<details><summary>'+bubble('Fix in BuildOps · '+problems.length)+'</summary>'+problems.map(j=>'<p>'+esc(j.job+' '+j.name+' · '+j.flags.join(', '))+' · '+fmt(j.held)+' held</p>').join('')+'</details>':'';
-        return [details,(r.reported?'Joyce · '+r.state:r.building?'Building':'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.balance)+(r.estimate&&r.balance?" est.":""),esc(r.dates||'-')];
+        return [details,(r.reported?'Joyce · '+r.state:r.building?'Month to date':'Estimate')+fix,...people.map(n=>fmt(r.sums[n]||0)),fmt(r.total),fmt(r.paid),fmt(r.balance)+(r.estimate&&r.balance?" est.":""),esc(r.dates||'-')];
       }));
-      return '<section class="commissions44">'+data.warning+'<p>Balance owed '+fmt(sum(Object.values(owed)))+' (incl. est.) · Building '+fmt(sum(rows.filter(r=>r.building).map(r=>r.total)))+' est.</p>'+cards+openPeriods(table)+
+      return '<section class="commissions44">'+data.warning+cards+openPeriods(table)+
         (old?.jobPaidSnapshots?.length?'<details><summary>Job balances as of '+esc(day(old.asOf))+'</summary>'+DataTable(['Job','Paid','Owed'],old.jobPaidSnapshots.map(j=>[esc(j.job),usd(j.paid),usd(j.owed)]))+'</details>':'')+
         (source.excluded?.length?'<details><summary>Old invoices, not counted</summary>'+source.excluded.map(x=>'<p>'+esc(x.invoice+' / '+x.qbo+' / '+x.reason)+'</p>').join('')+'</details>':'')+
         '<small title="Gross commissions paid this quarter">'+pay.slips.length+' commission payslips through '+esc(pay.asOf)+'</small></section>';
@@ -336,66 +390,59 @@
     ])) });
   }
 
+  const plAmount56=v=>usd(v)+(v<0?' <strong>Negative balance</strong>':'');
+  // The section total comes from its own rows unless QuickBooks already sent one.
+  function plRows56(group,columns,section){
+    const body=group.map(row=>[esc([row.code,row.name].filter(Boolean).join(' ')),...columns.map(col=>usd(row.amounts?.[col])+(row.amounts?.[col]<0?' <strong>Negative balance</strong>':''))]);
+    if(!group.some(row=>/^total/i.test(row.name||'')))body.push(['<b>Total '+esc(section)+'</b>',...columns.map(col=>{const n=group.map(row=>row.amounts?.[col]).filter(Number.isFinite);return n.length?'<b>'+plAmount56(n.reduce((a,b)=>a+Math.round(b*100),0)/100)+'</b>':'';})]);
+    return body;
+  }
+  const plPeriods56=[['mtd','Month to date'],['lm','Last month'],['qtd','Quarter to date'],['lq','Last quarter'],['ytd','Year to date'],['ly','Last year']];
+  function plSummary56(period){
+    const rows=period?.rows||[],company=r=>Object.entries(r.amounts||{}).find(([k])=>/^total$/i.test(k))?.[1];
+    const section=name=>{
+      const group=rows.filter(r=>name.test(r.section||'')),explicit=group.filter(r=>/^total/i.test(r.name||''));
+      if(explicit.length===1)return company(explicit[0]);
+      if(explicit.length)return null;
+      return completeTotal(group.map(company));
+    };
+    const revenue=section(/^(income|revenue)$/i),cost=section(/^cost of (goods sold|jobs)$/i),overhead=section(/^(expenses|overhead)$/i);
+    return {revenue,cost,overhead,margin:Number.isFinite(revenue)&&revenue!==0&&Number.isFinite(cost)?100*(revenue-cost)/revenue:null,
+      overheadPct:Number.isFinite(revenue)&&revenue!==0&&Number.isFinite(overhead)?100*overhead/revenue:null,
+      lines:rows.filter(r=>/^(expenses|overhead)$/i.test(r.section||'')&&!/^total/i.test(r.name||'')&&Number.isFinite(company(r))).sort((a,b)=>company(b)-company(a)).slice(0,3).map(r=>[r.name,company(r)])};
+  }
+  function plRange56(key,today){
+    const y=Number(today.slice(0,4)),m=Number(today.slice(5,7)),q=Math.floor((m-1)/3)*3;
+    const iso=(yr,month,day)=>new Date(Date.UTC(yr,month,day)).toISOString().slice(0,10);
+    return ({mtd:[iso(y,m-1,1),today],lm:[iso(y,m-2,1),iso(y,m-1,0)],qtd:[iso(y,q,1),today],lq:[iso(y,q-3,1),iso(y,q,0)],ytd:[iso(y,0,1),today],ly:[iso(y-1,0,1),iso(y-1,11,31)]})[key].join(' to ');
+  }
   V.finance_pl = async () => {
-    if (!CCProfiles.owner()) throw Error('P&L is restricted to the owner board.');
-    const report = await L.pl();
-    const periods = report?.periods;
-    if (!periods) return ItemCard({ title: 'Department P&L unavailable' });
-    const rowsOf = key => periods[key]?.rows || [];
-    const cols = rows => {
-      const names = [...new Set(rows.flatMap(row => Object.keys(row.amounts || {})))].filter(k=>!/\(deleted\)/i.test(k)||rows.some(r=>Number(r.amounts?.[k])));
-      const depts = names.filter(name => !/^(?:total|unspecified|not specified)$/i.test(name));
-      return [...depts, names.find(name => /^(?:unspecified|not specified)$/i.test(name)) || 'Unspecified',
-        names.find(name => /^total$/i.test(name)) || 'Total'];
-    };
-    const company = row => Object.entries(row?.amounts || {}).find(([key]) => /^total$/i.test(key))?.[1];
-    const lineName = row => [row.code, row.name].filter(Boolean).join(' ');
-    const rowKey = row => JSON.stringify([row.section, row.code || row.name]);
-    const issue = row => Boolean(row && /^(?:income|revenue|cost of goods sold|expenses)$/i.test(row.section) &&
-      Object.values(row.amounts || {}).some(amount => Number.isFinite(amount) && amount < 0));
-    const mark = row => issue(row) ? ' <strong>Negative balance</strong>' : '';
-    const sections = (rows, render) => [...new Set(rows.map(row => row.section))].map(section =>
-      '<h3>' + textCell(section) + '</h3>' + render(rows.filter(row => row.section === section))).join('');
-    const mtd = rowsOf('mtd');
-    const lm = rowsOf('lm');
-    const ytd = rowsOf('ytd');
-    const periodView = (key, label, open) => {
-      const rows = rowsOf(key);
-      const columns = cols(rows);
-      const departments = columns.slice(0, -2);
-      const sum = (section, col) => {
-        const amounts = rows.filter(row => row.section === section).map(row => row.amounts?.[col]).filter(Number.isFinite);
-        return amounts.length ? total(amounts) : null;
-      };
-      const revenue = departments.map(name => [name, sum('Income', name)]);
-      const gross = revenue.map(([name, income]) => [name, income === null ? null :
-        income - (sum('Cost of Goods Sold', name) ?? 0)]);
-      const header = ['Account', ...columns.slice(0, -2), 'Unspecified', 'Total'];
-      const range = periods[key]?.dateRange;
-      return fold(label + (range ? ' · ' + range : ''), '<p>QuickBooks recognized revenue &middot; '+esc(range||'selected reporting period')+'</p>'+Grid(chart('Department revenue', revenue) +
-        chart('Department gross profit', gross)) + (rows.length
-        ? sections(rows, group => DataTable(header, group.map(row => [
-          textCell(lineName(row)), ...columns.map(col => usd(row.amounts?.[col])+(row.amounts?.[col]<0?' <strong>Negative balance</strong>':''))
-        ]))) : '<p>No activity published for this period.</p>'), open);
-    };
-
-    const indexes = [mtd, lm, ytd].map(rows => new Map(rows.map(row => [rowKey(row), row])));
-    const union = [...new Map([...ytd, ...lm, ...mtd].map(row => [rowKey(row), row])).values()];
-    const comparison = sections(union, group => DataTable(['Account', 'This month', 'Last month', 'YTD'], group.map(row => {
-      const values = indexes.map(index => index.get(rowKey(row)));
-      return [textCell(lineName(row)),
-        ...values.map(value => usd(company(value))+(company(value)<0?' <strong>Negative balance</strong>':''))];
-    })));
-
-    const income = rows=>completeTotal(rows.filter(row=>row.section==='Income').map(company));
-    const totals39=Stats([[mtd,'This month'],[lm,'Last month'],[ytd,'Year to date']].map(([rows,label])=>StatTile(usd(income(rows)),label+' revenue')).join(''));
-    return totals39+'<h2>Profit &amp; loss</h2>' + periodView('mtd', 'Month to date', false) +
-      periodView('ytd', 'Year to date', true) + periodView('lm', 'Last month', false) +
-      fold('Every account · This month, last month and YTD', comparison);
+    if(!privateOwner())return '';
+    const epoch=CCProfiles.epoch,report=await L.pl();CCProfiles.stable(epoch);
+    const periods=report?.periods||{},selected=store.get('plPeriod56','mtd'),key=plPeriods56.some(([k])=>k===selected)?selected:'mtd';
+    const label=plPeriods56.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||plRange56(key,todayYMD());
+    const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+plPeriods56.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+CCUI.bubbles([{text:label+' · '+since,tone:'info'}]);
+    if(!rows.length)return '<section class="pl-page56" data-period="'+key+'">'+picker+'<p role="status">'+esc(period?.missingReason||'QuickBooks P&L export missing or empty')+' since '+esc(since)+'. Export this exact period with department columns.</p></section>';
+    const now=plSummary56(period),last=plSummary56(periods[period.previousPeriod||({mtd:'lm',qtd:'lq',ytd:'ly'})[key]]);
+    const fact=(title,value)=>'<p><b>'+esc(title)+'</b> '+(Number.isFinite(value)?usd(value):'Missing '+esc(title.toLowerCase())+' for '+esc(since))+'</p>';
+    const percent=(n,why)=>Number.isFinite(n)?pct(n):'Missing '+why+' for '+esc(since);
+    const cards=Grid('<article class="card pl-ratio56"><h3>Gross margin</h3><strong class="finance-number56">'+percent(now.margin,'revenue or cost of jobs')+'</strong>'+fact('Revenue',now.revenue)+fact('Cost of jobs',now.cost)+'<p>Last period: '+percent(last.margin,'comparison export')+'</p></article>'+
+      '<article class="card pl-ratio56"><h3>Overhead</h3><strong class="finance-number56">'+percent(now.overheadPct,'revenue or overhead')+'</strong>'+fact('Dollars',now.overhead)+(now.lines.length?DataTable(['Largest lines','Amount'],now.lines.map(([n,v])=>[esc(n),usd(v)])):'<p>Missing overhead account lines for '+esc(since)+'</p>')+'<p>Last period: '+percent(last.overheadPct,'comparison export')+'</p></article>');
+    const columns=[...new Set(rows.flatMap(r=>Object.keys(r.amounts||{})))].filter(k=>!/deleted/i.test(k)||rows.some(r=>r.amounts?.[k])).sort((a,b)=>Number(/^(total|unspecified|not specified)$/i.test(a))-Number(/^(total|unspecified|not specified)$/i.test(b)));
+    const tables=[...new Set(rows.map(r=>r.section))].map(section=>'<h3>'+esc(section)+'</h3>'+DataTable(['Account',...columns],plRows56(rows.filter(r=>r.section===section),columns,section))).join('');
+    return '<section class="pl-page56" data-period="'+key+'">'+picker+cards+tables+'</section>';
   };
+  document.addEventListener('change',event=>{if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
+  window.CCFinance56={plSummary:plSummary56,periodRange:plRange56};
 
   // Keep legacy data retrieval and event delegates while replacing the outer finance frames.
   function financeFrames(root) {
+    for(const bubble of root.querySelectorAll('.fact44,.pill')){
+      const text=bubble.textContent.trim(),tone=/\b(late|failed|overdue|past due)\b/i.test(text)?'bad':/\b(due|waiting|scheduled|pending)\b/i.test(text)?'amber':/\b(paid|passed|done|on track)\b/i.test(text)?'good':/\d{4}-\d{2}-\d{2}|\b\d{1,2}\/\d{1,2}\b/.test(text)?'info':'plain';
+      bubble.dataset.tone=tone;
+      bubble.classList.remove('y','r','g');
+      if(bubble.matches('.pill')){bubble.classList.add('fact44');}
+    }
     for (const node of root.querySelectorAll('[style]')) node.removeAttribute('style');
     for (const node of root.querySelectorAll('.report1204,.report-asof1204,.source-age24')) {
       if (!node.querySelector('button,a,input,select')) node.remove();
@@ -554,7 +601,7 @@
         if(validWeek(w)){
           const status=r.status==='projected'?'Projected · '+r.method:!r.total?'None this week':date<todayPT()?'Paid':'Scheduled';
           const excluded=Object.entries(r.notIncluded||{}).map(([key,value])=>key.replace(/[A-Z]/g,x=>' '+x.toLowerCase())+' '+cents(value)).join(' · ');
-          detail='<details><summary>'+label+'<strong>'+(r.total?cents(r.total):money(0,0))+'</strong>'+esc(status)+'</summary>'+
+          detail='<details><summary><b>'+label+'</b><strong>'+(r.total?cents(r.total):money(0,0))+'</strong>'+CCUI.bubbles([{text:status,tone:status==='Scheduled'?'amber':'plain'}])+'</summary>'+
             '<p>Pay period '+esc(w.periodBegin)+' – '+esc(w.periodEnd)+'</p><p>Payslips '+esc(String(r.payslips??'—'))+'</p>'+
             Object.entries(fields).map(([key,title])=>'<p>'+title+' '+(r[key]==null?'—':cents(r[key]))+'</p>').join('')+
             (excluded?'<small class="muted">Not included · '+esc(excluded)+'</small>':'')+'</details>';
@@ -702,7 +749,7 @@
     const date=day(cash?.reportDate);
     const stamp='<small class="muted">Alvina updated: '+esc(pacific43(cash?.savedAt))+' PT &middot; Board read it: '+esc(pacific43(cash?.readAt))+' PT</small>';
     const issue=result.reason?'<p role="alert">'+esc((cash?'Last good report retained. ':'')+result.reason)+'</p>':oldAP(date)?'<p role="alert">AP report is older than 2 business days.</p>':'';
-    const top=cash?Stats(StatTile(usd(cash.wafd),'Bank balance / WaFd '+date)+StatTile(usd(cash.cashAfterCharges),'Left after scheduled payments, through '+shortDate(cash.through))):'';
+    const top=cash?'<div class="cash-headlines56"><article class="card"><h3>Bank balance / WaFd</h3><strong class="finance-number56">'+usd(cash.wafd)+'</strong>'+CCUI.bubbles([{text:date,tone:'info'}])+'</article><article class="card"><h3>Left after scheduled payments</h3><strong class="finance-number56">'+usd(cash.cashAfterCharges)+'</strong>'+CCUI.bubbles([{text:'Through '+shortDate(cash.through),tone:'info'}])+'</article></div>':'';
     return issue+top+weeklyCards(pay)+summary+(cash?cash.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+bridge43(snapshot,cash):'')+(tiles?Stats(tiles):'')+root.innerHTML+stamp;
   };
 
@@ -714,4 +761,130 @@
       return (tiles ? Stats(tiles) : '') + root.innerHTML;
     };
   }
+  // HR records stay in personal OneDrive and never enter board caches or shared writes.
+  const hrPages56=[
+    ['people','People',['name','role','department','hireDate','birthday','nextReviewDue','lastDay']],
+    ['licenses','Licenses and certs',['person','license','number','expires']],
+    ['onboarding','Onboarding',['person','whoDoesIt','tools','uniform','van','logins','paperwork','handbook','safety']],
+    ['reviews','Reviews and feedback',['person','lastReview','nextDue','reviewLink']],
+    ['training','Training calendar',['date','class','who','status']],
+    ['library','Handbook and how-to',[]],
+    ['timeoff','Time off',['date','person','type','endDate']],
+    ['positions','Open positions',['role','payRange','postedWhere','applicants','nextStep']],
+    ['vans','Vans',['van','driver','plate','registrationExpires','insuranceExpires','tools','uniform','safety','notes']],
+    ['scores','Manager scores',[]],
+    ['survey','Crew survey',[]]
+  ];
+  const hrShared56=new Set(['training','library','survey']);
+  const hrLabel56=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+  const hrPage56=k=>hrPages56.find(([id])=>id===k);
+  const hrAllowed56=k=>Boolean(CCProfiles.profile)&&(privateOwner()||hrShared56.has(k));
+  const hrRouteBefore56=subsOf,hrHomeBefore56=home18,hrAllowedBefore56=CCProfiles.allowedTab;
+  CCProfiles.allowedTab=function(tab,key){return tab==='hr'&&(!key||hrShared56.has(key))&&CCProfiles.profile?true:hrAllowedBefore56(tab,key);};
+  subsOf=function(area){
+    const rows=hrRouteBefore56(area);
+    if(area!=='hr')return rows;
+    return [...rows.filter(([k])=>!hrPage56(k)),...hrPages56.filter(([k])=>hrAllowed56(k)).map(([k,l])=>[k,l])];
+  };
+  home18=function(area,key){if(area==='hr'&&!key&&!privateOwner()&&CCProfiles.profile)return ['hr','training'];if(area==='hr'&&hrPage56(key)&&hrAllowed56(key))return [area,key];return hrHomeBefore56(area,key);};CCHomes18.resolve=home18;
+  const hrPath56=key=>'/me/drive/root:/Omni%20Board%20Private/'+(key==='library'||key==='survey'?'hr-library.json':'hr/'+key+'.json');
+  async function hrRead56(key){
+    if(!hrAllowed56(key))throw Error('This HR page is restricted to Tom.');
+    const epoch=CCProfiles.epoch,path=hrPath56(key);
+    try{
+      const before=await g(path+'?$select=id,eTag,content.downloadUrl',{cache:'no-store'});CCProfiles.stable(epoch);
+      if(!before.eTag)throw Error('The private file version is missing.');
+      const value=await (async()=>{
+        const link=before['@microsoft.graph.downloadUrl'];if(!link)throw Error('Private download link missing.');
+        const u=new URL(link);if(u.protocol!=='https:'||!u.hostname.endsWith('-my.sharepoint.com'))throw Error('Unexpected private drive.');
+        const r=await fetch(u.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('Private HR read failed ('+r.status+').');return r.json();
+      })();
+      const after=await g(path+'?$select=eTag',{cache:'no-store'});CCProfiles.stable(epoch);
+      if(after.eTag!==before.eTag)throw Error('HR changed while reading; refresh.');
+      return {value,version:before.eTag,epoch};
+    }catch(e){CCProfiles.stable(epoch);if(e.status===404)return {value:{records:[]},version:null,epoch,missing:true};throw e;}
+  }
+  let hrEdit56=null;
+  const hrRecords56=data=>Array.isArray(data?.records)?data.records:Array.isArray(data?.people)?data.people:[];
+  const hrLink56=(url,label)=>{try{const u=new URL(url);return u.protocol==='https:'?'<a class="btn" href="'+esc(u.href)+'" target="_blank" rel="noopener">'+esc(label)+'</a>':'';}catch{return '';}};
+  async function hrLinks56(){
+    try{return (await hrRead56('library')).value;}catch{return {};}
+  }
+  function hrCalendar56(rows){
+    const month=todayYMD().slice(0,7),first=new Date(month+'-01T12:00Z'),days=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+    return '<h3>'+esc(month)+'</h3><div class="hr-calendar56">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<b>'+d+'</b>').join('')+Array.from({length:first.getUTCDay()},()=>'<span aria-hidden="true"></span>').join('')+Array.from({length:days},(_,i)=>{const date=month+'-'+String(i+1).padStart(2,'0');return '<div><b>'+String(i+1)+'</b>'+rows.filter(r=>r.date<=date&&(r.endDate||r.date)>=date).map(r=>'<p>'+esc((r.person||r.who||'')+' '+(r.type||'Time off'))+'</p>').join('')+'</div>';}).join('')+'</div>';
+  }
+  async function hrRender56(key){
+    if(!hrAllowed56(key))return '';
+    if(key==='scores')return '<h2>Manager scores</h2>'+await V.bonus_managers();
+    if(key==='library'||key==='survey'){
+      let file;try{file=(await hrRead56(key)).value;}catch(e){return '<h2>'+esc(hrPage56(key)[1])+'</h2><p>'+esc(e.message)+'</p>'+hrAdd56(key);}
+      const survey=file.crewSurvey||file.survey;
+      if(key==='survey')return '<h2>Crew survey</h2><p>Answers are collected by Microsoft Forms.</p>'+(hrLink56(typeof survey==='string'?survey:survey?.url,'Open crew survey')||'<p>Crew survey form link is missing.</p>')+(privateOwner()?hrLink56(file.surveyResults||survey?.resultsUrl,'Open results')+hrAdd56('library'):'');
+      return '<h2>Handbook and how-to</h2><label>Search <input type="search" data-hr-search56></label><div class="hr-library56">'+(file.links||[]).map(r=>'<article class="card" data-hr-link56><h3>'+esc(r.title||r.name||'Document')+'</h3>'+hrLink56(r.url,'Open file')+'</article>').join('')+'</div>'+(!(file.links||[]).length?'<p>Handbook and how-to links are missing.</p>':'')+hrAdd56(key);
+    }
+    const page=hrPage56(key);let source;
+    try{source=await hrRead56(key);}catch(e){return '<h2>'+esc(page[1])+'</h2><p>'+esc(e.message)+'</p>'+hrAdd56(key);}
+    let rows=hrRecords56(source.value).map((r,index)=>({...r,_sourceIndex56:index}));
+    if(key==='timeoff'){
+      try{const dispatch=await opsRead21('dispatch/week.json');rows=[...rows,...(dispatch.visits||[]).filter(r=>/\b(?:PTO|UPTO)\b/i.test([r.hourType,r.type,r.name,r.title].join(' '))).map(r=>({date:r.date||r.start?.slice(0,10),endDate:r.end?.slice(0,10),person:r.person||r.technician||r.name,type:r.hourType||r.type,fromDispatch56:true}))];}catch{}
+    }
+    const anniversary=value=>{if(!value)return '';const md=String(value).slice(-5),year=todayYMD().slice(0,4),date=year+'-'+md;return date<todayYMD()?String(Number(year)+1)+'-'+md:date;};
+    const due=r=>[r.nextReviewDue,r.nextDue,r.expires,r.date,key==='people'?anniversary(r.birthday):'',key==='people'?anniversary(r.hireDate):''].filter(Boolean).sort()[0]||'9999';
+    rows.sort((a,b)=>due(a).localeCompare(due(b)));
+    const mask=v=>v?'???? '+String(v).slice(-4):'Missing';
+    const cards=rows.map((r,i)=>{
+      const expiry=[r.expires,r.registrationExpires,r.insuranceExpires].filter(Boolean).sort()[0],days=expiry?Math.ceil((Date.parse(expiry)-Date.parse(todayYMD()))/864e5):null,tone=days==null?'':days<0?'bad':days<=60?'flag':'good';
+      const checklist=['tools','uniform','van','logins','paperwork','handbook','safety'].filter(k=>page[2].includes(k)),done=checklist.filter(k=>r[k]===true||/^\d{4}-\d{2}-\d{2}$/.test(r[k]||'')).length;
+      const facts=page[2].filter(k=>!checklist.includes(k)).map(k=>'<p><b>'+esc(hrLabel56(k))+'</b> '+(k==='number'||k==='plate'?esc(mask(r[k])):k==='reviewLink'?hrLink56(r[k],'Open review'):esc(r[k]??'Missing'))+'</p>').join('');
+      return '<article class="card '+tone+'"><h3>'+esc(r.name||r.person||r.role||r.van||r.class||'Record')+'</h3>'+facts+
+        (checklist.length?'<strong>'+Math.round(done/checklist.length*100)+'% done</strong>'+DataTable(['Setup','Who does it','Date done'],checklist.map(k=>[esc(hrLabel56(k)),esc(r[k+'Owner']||r.whoDoesIt||'Missing'),esc(r[k]||'Not done')])):'')+
+        (privateOwner()&&!r.fromDispatch56?'<button class="btn" data-x="hrEdit56" data-page="'+key+'" data-id="'+esc(r.id||String(r._sourceIndex56))+'">Edit</button>':'')+'</article>';
+    }).join('');
+    let extra='';
+    if(key==='reviews'){const library=await hrLinks56();extra=hrLink56(library.upwardFeedback?.url||library.upwardFeedback,'Open upward feedback form')||'<p>Upward feedback form link is missing.</p>';}
+    return '<section class="hr-page56"><h2>'+esc(page[1])+'</h2>'+hrAdd56(key)+(rows.length?'':'<p>'+esc(source.missing?'Private file is missing.':'No records on file.')+'</p>')+(key==='timeoff'?hrCalendar56(rows):'')+'<div class="hr-grid56">'+cards+'</div>'+extra+'</section>';
+  }
+  function hrAdd56(key){return privateOwner()?'<button class="btn" data-x="hrEdit56" data-page="'+key+'">Add</button>':'<p>Tom can add missing information.</p>';}
+  hrPages56.forEach(([key])=>V['hr_'+key]=()=>hrRender56(key));
+  X.hrEdit56=async d=>{
+    if(!privateOwner()||!hrPage56(d.page))throw Error('Tom only.');
+    const key=d.page==='survey'?'library':d.page,source=await hrRead56(key);if(!privateOwner())return;
+    const records=hrRecords56(source.value),record=d.id==null?{}:records.find((r,i)=>String(r.id||i)===d.id);
+    if(d.id!=null&&!record)throw Error('Record changed. Refresh.');
+    hrEdit56={key,source,id:d.id,record};
+    const baseFields=key==='library'?['title','url','kind']:hrPage56(key)[2],steps=['tools','uniform','van','logins','paperwork','handbook','safety'];
+    const fields=baseFields.flatMap(k=>steps.includes(k)&&['onboarding','vans'].includes(key)?[k,k+'Owner']:[k]);
+    sheet('<h2>'+esc(d.id==null?'Add '+hrPage56(key)[1]:'Edit '+hrPage56(key)[1])+'</h2><form id="hr-form56">'+fields.map(k=>(k==='kind'?'<label>Link type<select name="kind"><option value="document">Handbook / how-to</option><option value="crew survey">Crew survey</option><option value="survey results">Survey results</option><option value="upward feedback">Upward feedback</option></select></label>':'<label>'+esc(hrLabel56(k))+'<input name="'+k+'" '+(/Date$|Due$|expires$|Expires$|^date$|lastDay|nextDue|lastReview/.test(k)||steps.includes(k)&&['onboarding','vans'].includes(key)?'type="date"':'type="text"')+' value="'+esc(record?.[k]??'')+'"></label>')).join('')+'<button type="button" class="btn" data-x="hrSave56">Save privately</button><output></output></form>');
+  };
+  X.hrSave56=async()=>{
+    if(!privateOwner()||!hrEdit56)throw Error('Tom only.');
+    const edit=hrEdit56,form=document.getElementById('hr-form56');if(!form?.reportValidity())return;
+    const patch=Object.fromEntries(new FormData(form));if(patch.birthday&&!/^(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$/.test(patch.birthday))throw Error('Birthday must be month and day, MM-DD.');
+    const current=await hrRead56(edit.key);CCProfiles.stable(edit.source.epoch);
+    if(current.version!==edit.source.version||JSON.stringify(current.value)!==JSON.stringify(edit.source.value))throw Error('HR changed elsewhere. Reopen this record.');
+    const value=structuredClone(current.value),at=new Date().toISOString();
+    if(edit.key==='library'){
+      const link={title:patch.title,url:patch.url};if(!hrLink56(link.url,'Open'))throw Error('Use an HTTPS link.');
+      if(patch.kind==='crew survey')value.crewSurvey=link;
+      else if(patch.kind==='survey results')value.surveyResults=link.url;
+      else if(patch.kind==='upward feedback')value.upwardFeedback=link;
+      else value.links=[...(value.links||[]),link];
+    }else{
+      const records=hrRecords56(value),id=edit.record?.id||crypto.randomUUID(),record={...edit.record,...patch,id,by:CCProfiles.email,at};
+      const index=edit.id==null?-1:records.findIndex((r,i)=>String(r.id||i)===edit.id);
+      if(index<0)records.push(record);else records[index]=record;value.records=records;
+    }
+    value.updatedAt=at;const path=hrPath56(edit.key);
+    CCProfiles.stable(edit.source.epoch);if(!privateOwner())throw Error('Account changed.');
+    await g(path+':/content'+(current.version?'':'?@microsoft.graph.conflictBehavior=fail'),{method:'PUT',headers:{'If-Match':current.version||'0','Content-Type':'application/json'},body:JSON.stringify(value)});
+    const verified=await hrRead56(edit.key);CCProfiles.stable(edit.source.epoch);
+    if(JSON.stringify(verified.value)!==JSON.stringify(value))throw Error('Private save could not be verified. Refresh.');
+    hrEdit56=null;document.getElementById('sheet').hidden=true;window.CCRouteCache33?.invalidate();await render();
+  };
+  document.addEventListener('input',event=>{if(!event.target.matches('[data-hr-search56]'))return;const query=event.target.value.toLocaleLowerCase();view.querySelectorAll('[data-hr-link56]').forEach(n=>n.hidden=!n.textContent.toLocaleLowerCase().includes(query));});
+  const hrChanged56=window.CCProfileChanged;
+  window.CCProfileChanged=function(...args){hrEdit56=null;return hrChanged56?.apply(this,args);};
+  window.CCHR56={pages:hrPages56.map(([k])=>k),read:hrRead56};
+
 })();
