@@ -16,7 +16,7 @@ check('app27.js','data-lead-select27','leadSort27','data-lead-row27','CCUI.bubbl
 assert(!read('app35.js').includes('V.service_checkins='));
 check('app31-service.js',"key==='checkins')return ['service','reports']",'data-kind="Holiday"');
 for(const file of ['cc-ui/ops.js','cc-ui/design39.js'])assert(!read(file).includes('Holiday markouts:'));
-check('app17.js','service/report-photos.json','i<4','Not pulled yet','No photos in BuildOps','fieldPhoto1204','fieldObserver1204.observe');
+check('app17.js','service/report-photos.json','CCUI.PhotoBox','Photos not pulled yet','No photos in BuildOps','fieldPhoto1204','fieldObserver1204.observe');
 check('app3.js','forms/form-flags.json','forms/pull-status.json','handleForm','CCProfiles.email','Closed jobs','openForms','data-form-job');
 const forms=read('app3.js');
 vm.runInContext(forms.slice(forms.indexOf('function formList('),forms.indexOf('V.construction_forms=')),ctx);

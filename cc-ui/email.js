@@ -52,7 +52,8 @@
       (delivery ? '<span>' + escape(delivery) + '</span>' : '') +
       (draftUrl ? '<a href="' + escape(draftUrl) + '" target="_blank" rel="noopener">Outlook Drafts</a>' : '') + '</div>';
     return ui.ItemCard({
-      title, description,
+      title, description:'',
+      bubbles:description?ui.bubbles(String(description).split(/\s*(?:\u00b7|\u00c2\u00b7)\s*/).map(text=>({text,tone:'plain'})),true):'',
       body: '<div class="cc-email">' + context + (fields ? '<div class="cc-email-fields">' + fields + '</div>' : '') + receipt + '</div>',
       actions
     });
@@ -221,11 +222,12 @@
     actions?.remove();
     card.querySelector('.signature24')?.remove();
     const incoming = original?.querySelector('.quote');
-    const context = (mail.needsFact?'<p>'+escape(mail.needsFact)+'</p><div class="acts">'+
-      (mail.answerChoices?.length>=2?mail.answerChoices.slice(0,3):['Yes','No','I need to check']).map(answer=>'<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'" data-answer="'+escape(answer)+'">'+escape(answer)+'</button>').join('')+'</div>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
+    const metadata=ui.bubbles([{text:mail.fromName||mail.from},{text:dts(mail.received)},{text:status},{text:mail.job||mail.jobNumber},{text:mail.folder?.name},{text:mail.needsReply===true?'Needs reply':''},{text:mail.whyMatters||mail.why},{text:mail.folderWhy?'Suggested folder: '+(mail.folder?.name||'')+': '+mail.folderWhy:''},{text:mail.hasAttachments?'Attachments':''}],true);
+    const context = metadata+(mail.needsFact?ui.bubbles([{text:mail.needsFact,tone:'amber'}])+'<div class="acts">'+
+      (mail.answerChoices?.length>=2?mail.answerChoices.slice(0,3):['Yes','No','I need to check']).map(answer=>'<button class="btn" data-x="rqdraft" data-c="'+escape(key)+'" data-answer="'+escape(answer)+'">'+ui.bubbles([{text:answer}],true)+'</button>').join('')+'</div>':'')+(incoming ? '<section class="cc-email-incoming" data-message-id="'+escape(mail.gid)+'"><h4>'+(mail.ownSent?'Your sent message':'Incoming message')+'</h4>' +
       threadBody(mail,incoming.innerHTML) + (original.querySelector('.acts')?.outerHTML || '') + '</section>' : '') + card.innerHTML;
     const data = {
-      title, description: [mail.fromName || mail.from, dts(mail.received), status].filter(Boolean).join(' · '),
+      title, description: '',
       context, fields: field('To', to) + field('Subject', subject) + field('Reply', body),
       actions: actions?.outerHTML || '', signature: CCProfiles.owner() ? 'tom' : 'mailbox',
       delivery: 'Replies are saved to Outlook with this signature.'
@@ -375,6 +377,13 @@
       if (!card) continue;
       if (form.hasAttribute('data-collections-body34')) collectionCard(card);
       else reviewCard(card);
+    }
+    for(const card of root.querySelectorAll('.cc-email-card')){
+      for(const n of card.querySelectorAll('.p:has(>b),.seg [data-x="rqopt"]')){
+        if(n.closest('.mailbody,.cc-email-incoming,.cc-email-fields,[contenteditable]')||n.querySelector('.facts44'))continue;
+        n.innerHTML=ui.bubbles([{text:n.textContent.trim(),tone:'plain'}],true);
+      }
+      ui.bubbleFacts(card);
     }
     serviceComposers(root);
     bidFrames(root);

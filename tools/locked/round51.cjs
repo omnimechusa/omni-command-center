@@ -21,7 +21,7 @@ check('app34.js','task.due>today','days1204(today,3)','days1204(todayYMD(),-60)'
 check('cc-ui/design39.js','job.card.dataset.jobStatus','closed.open=false','data-ar-note','Instagram and Facebook','logo33');
 check('cc-ui/board.js','cardFacts','admin','kpis','table,li');
 check('tools/pc27/buildops_ui.py',"event_types(timecards","row['event_type']","Non-job time");
-check('app17.js','morePhotos','No visit coverage','data-visit-body','reportViewport','getComputedStyle');
+check('app17.js','CCUI.PhotoBox','No visit coverage','data-visit-body','reportViewport','getComputedStyle');
 check('app27.js','Old POs to close out','90*86400000','old:()=>table(oldRows)');
 check('cc-ui/design39.css','[data-form-id]','[data-field-thumb]','[data-x=fieldPhoto1204][hidden]{display:none!important}','[data-command-task]','drawer-panel18 .addrow');
 check('cc-ui/email.js','Find contact','No contact on file','No email found','greeting(card.dataset.given)');
