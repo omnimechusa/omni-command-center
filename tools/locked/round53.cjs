@@ -160,6 +160,12 @@ for(const clipped of ['String(p.lastChangeNote).slice','String(i.notes).slice',"
    }
    assert.deepEqual(errors,[],width+' '+theme+' browser errors');await page.close();
   }
+  // A long list must stay quick. A read and write per card once took 39 seconds for 400 cards.
+  {const page=await browser.newPage({viewport:{width:1440,height:900}});await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><body class="cc-design" data-frame39="sales"><main id="view"></main><div id="sheet" hidden></div></body></html>'}));await page.goto('https://board.example/');
+  for(const css of ['styles.css','cc-ui/core.css','cc-ui/design39.css'])await page.addStyleTag({content:read(css)});
+  await page.evaluate(()=>Object.assign(window,{esc:v=>String(v),todayYMD:()=>'2026-12-23',view:document.getElementById('view')}));await page.addScriptTag({content:read('cc-ui/core.js')});
+  const ms=await page.evaluate(()=>{view.innerHTML='<div class="stats38"><div class="card kpi frame39"><div class="v">1</div><div class="l">Label</div></div></div><div class="grid38">'+Array.from({length:400},(_,i)=>'<article class="card"><div class="t">Fixture '+i+'</div><div class="s">One &middot; Two</div><p>Fixture sentence.</p></article>').join('')+'</div>';const t=performance.now();CCUI.frameCards(view,'report');return {ms:performance.now()-t,boxes:view.querySelectorAll('.kpi .photo-box53').length}});
+  assert(ms.ms<4000,'400 cards took '+Math.round(ms.ms)+' ms');assert.equal(ms.boxes,0,'number tiles never get a photo box');await page.close();}
   // Native host: section decoration preserves the calculator's original controls and text.
   const page=await browser.newPage();
   await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><div id="host"></div>'}));await page.goto('https://board.example/');

@@ -68,7 +68,7 @@
  function bubbleFacts(root){
   for(const n of [...root.querySelectorAll('.s,small,.pill,.tag39,.source-age24,.source-age27,.kv,.fact')]){
    if(!n.closest(cardSelector+',.card-dialog53'))continue;
-   if(n.closest(proseSelector+',.facts44,summary,table,button,a,.card-title53')||n.querySelector('button,a,input,textarea,select,details,.facts44')||(n.textContent.length>240&&!/[\u00b7]/.test(n.textContent)))continue;
+   if(n.closest(proseSelector+',.facts44,.note54,summary,table,button,a,.card-title53')||n.querySelector('button,a,input,textarea,select,details,.facts44')||(n.textContent.length>240&&!/[\u00b7]/.test(n.textContent)))continue;
    const text=n.textContent.trim();if(!text)continue;
    n.innerHTML=bubbles(text.split(/\s*(?:\u00b7|\u00c2\u00b7)\s*/).filter(Boolean).map(text=>({text,tone:factTone(text)})),true);
    n.classList.add('card-fact-source53');
@@ -152,12 +152,14 @@
  // Cards in one group share the height of the tallest one. Long notes scroll, so the tallest stays reasonable.
  function sizeCards(root){
   const groups=new Map();
-  for(const card of root.querySelectorAll('.card-frame53,.dashboard-scroll24>article')){if(!card.offsetWidth)continue;const g=groups.get(card.parentElement)||[];g.push(card);groups.set(card.parentElement,g);}
+  for(const card of [...root.querySelectorAll('.card-frame53,.dashboard-scroll24>article')].filter(card=>card.offsetWidth)){const g=groups.get(card.parentElement)||[];g.push(card);groups.set(card.parentElement,g);}
   for(const cards of groups.values())for(const card of cards)card.style.removeProperty('--card-height53');
   root.querySelectorAll('.card-facts53 .facts44').forEach(fitFacts);
   const sized=[...groups.values()].map(cards=>[cards,Math.ceil(Math.max(...cards.map(c=>c.getBoundingClientRect().height)))]);
   for(const [cards,height]of sized)for(const card of cards){card.style.setProperty('--card-height53',height+'px');}
-  for(const more of root.querySelectorAll('.card-frame53 .card-more53')){const card=more.closest('.card-frame53'),notes=card.querySelector('.card-notes53'),facts=card.querySelector('.card-facts53');more.hidden=!(notes.scrollHeight>notes.clientHeight+2||facts.scrollHeight>facts.clientHeight+2);}
+  // Read every card first, then write. One write between reads makes the browser lay the page out again for each card.
+  const more=[...root.querySelectorAll('.card-frame53 .card-more53')].map(button=>{const card=button.closest('.card-frame53'),notes=card.querySelector('.card-notes53'),facts=card.querySelector('.card-facts53');return [button,!(notes.scrollHeight>notes.clientHeight+2||facts.scrollHeight>facts.clientHeight+2)]});
+  for(const [button,hide]of more)if(button.hidden!==hide)button.hidden=hide;
  }
  // One photo box per card, holding every photo, even when some arrive after the card is drawn.
  function syncPhotos(card){
@@ -229,18 +231,21 @@
    const state={kind,pending:false};watchedFrames.set(root,state);
    new MutationObserver(records=>{
     if(state.pending||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.closest('.card-frame53')?!n.closest('.card-photos53')&&!n.closest('[hidden]')&&(n.matches('.photo-box53')||n.querySelector('.photo-box53')):n.matches(cardSelector)||n.querySelector(cardSelector)))))return;
-    state.pending=true;requestAnimationFrame(()=>{state.pending=false;if(root.isConnected)frameCards(root,state.kind)});
+    // Runs before the next paint, so plain cards never flash on screen.
+    state.pending=true;try{if(root.isConnected)frameCards(root,state.kind)}finally{queueMicrotask(()=>{state.pending=false})}
    }).observe(root,{childList:true,subtree:true});
   }
   if(watchedFrames.has(root))watchedFrames.get(root).kind=kind;
   bubbleFacts(root);
+  const photoGroups=new Map(),hasPhotos=group=>{if(!photoGroups.has(group))photoGroups.set(group,[...group.children].some(n=>n.matches(cardSelector)&&n.querySelector(photoSelector)));return photoGroups.get(group)};
   for(const card of root.querySelectorAll(cardSelector)){
+   if(card.matches('.kpi,.tile38,.stats38>*'))continue;
    if(card.closest('table,.day-calendar31,.stats38,[data-ccview],#native-tool,.cc-email-incoming,.dashboard-scroll24,.todo,.material-item')||card.querySelector(':scope>template[data-visit-body]'))continue;
    if(card.parentElement.closest('.card-frame53')||card.querySelector('.card-frame53'))continue;
    if(card.matches('details')&&card.querySelector('.card,.cc-email-card'))continue;
    // Container sections and charts are not item cards.
    if(card.matches('.dashboard-box24,.chart34,.chart-card,[data-chart]')||card.querySelector(':scope>canvas,:scope>.grid38'))continue;
-   const sectionHasPhotos=[...card.parentElement.children].some(n=>n.matches(cardSelector)&&n.querySelector(photoSelector));
+   const sectionHasPhotos=hasPhotos(card.parentElement);
    CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos?'photo':kind);
   }
   for(const n of root.querySelectorAll('[data-command-task]>b:first-child'))n.classList.add('needs-title');
