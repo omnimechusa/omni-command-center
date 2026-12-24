@@ -666,7 +666,7 @@ body.cc-design .text48 th{font-weight:600;background:var(--raised39)}
 body.cc-design[data-frame39=tools]{--sub-height55:var(--tool-sub-height56,150px)}
 body.cc-design[data-frame39=tools] #sub{display:grid!important;grid-template-columns:repeat(var(--tool-columns56,4),minmax(0,180px))!important;justify-content:center!important;align-content:center!important;gap:6px!important;padding:6px 12px!important;overflow:visible!important;mask-image:none!important}
 body.cc-design[data-frame39=tools] #sub button[data-s]{width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;white-space:normal!important}
-body.cc-design[data-frame39=tools] #view{padding-top:var(--tool-sub-height56,150px)!important}
+body.cc-design[data-frame39=tools] #view{padding-top:16px!important}
 body.cc-design[data-frame39] #view#view .finance-number56{display:block!important;font-size:32px!important;line-height:1.2!important;font-weight:600!important;color:var(--neon39)!important;white-space:normal!important}
 body.cc-design[data-frame39] #view#view .manager-score.finance-number56{color:var(--grade,var(--muted39))!important}
 body.cc-design[data-frame39] #view#view .pl-title56{font-weight:600!important}
@@ -685,6 +685,32 @@ body.cc-design .post-words56{white-space:pre-wrap!important;overflow-wrap:anywhe
 body.cc-design .post-link56{display:flex;flex-wrap:wrap;align-items:center;gap:12px;overflow-wrap:anywhere}
 body.cc-design .hr-calendar56{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:16px}
 body.cc-design .hr-calendar56>div,.delayed-box56{border:1px solid var(--outline39);border-radius:8px;padding:8px;min-width:0;overflow-wrap:anywhere}
+body.cc-design[data-frame39] #view#view .workers-grid57{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:12px;align-items:stretch}
+body.cc-design[data-frame39] #view#view .worker-card57{height:100%!important;min-width:0;box-sizing:border-box}
+body.cc-design .finished-summary57{white-space:pre-wrap}
+body.cc-design .worker-window57{margin-top:12px;min-width:0}
+body.cc-design .worker-window57 small{display:block;color:var(--muted39)}
+body.cc-design .usage-track57{height:8px;border-radius:6px;overflow:hidden;background:var(--raised39);margin-block:6px}
+body.cc-design .usage-track57>span{display:block;height:100%}
+body.cc-design [data-usage-tone=good]{background:#22C55E}
+body.cc-design [data-usage-tone=amber]{background:#F59E0B}
+body.cc-design [data-usage-tone=bad]{background:#EF4444}
+body.cc-design .status-stale57{color:var(--problem39)!important}
+body.cc-design[data-frame39] #view#view .marketing-ideas57 .card-grid31{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}
+body.cc-design[data-frame39] #view#view .marketing-ideas57 :is(.card-title53,h3,.t){display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;line-height:1.5!important;max-height:3em!important}
+body.cc-design .idea-research57 a{font-size:12px;font-weight:400;padding:0;min-height:0;background:none;border:0}
+body.cc-design[data-frame39] #view#view .commission-missing57{font-size:12px!important;font-weight:400!important;color:var(--muted39)!important}
+body.cc-design[data-frame39] #view#view .cash-grid57{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),400px))!important;justify-content:center;gap:16px;margin-bottom:16px}
+body.cc-design[data-frame39] #view#view .cash-grid57>*{width:100%!important;max-width:400px!important;box-sizing:border-box}
+@media(min-width:761px){
+ body.cc-design[data-frame39] #view#view .content-post56.card-frame53:has(.card-photos53:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:start}
+ body.cc-design[data-frame39] #view#view .content-post56 :is(.card-header55,.card-facts53,.card-footer53){grid-column:1/-1}
+ body.cc-design[data-frame39] #view#view .content-post56 .card-notes53{grid-column:1;grid-row:3}
+ body.cc-design[data-frame39] #view#view .content-post56 .card-photos53{grid-column:2;grid-row:3}
+}
+@media(max-width:760px){
+ body.cc-design[data-frame39] #view#view .workers-grid57,body.cc-design[data-frame39] #view#view .marketing-ideas57 .card-grid31{grid-template-columns:minmax(0,1fr)!important}
+}
 body.cc-design #hr-form56{display:grid;gap:12px}
 body.cc-design #hr-form56 label{display:grid;gap:4px}
 body.cc-design .person-left56{color:var(--muted39)!important;opacity:.65}

@@ -35,7 +35,16 @@
  V.marketing_content=async()=>{
    const [feed,watch]=await Promise.all([read(),spJSON(path('watchdog-status')).catch(e=>({error:e.message}))]),posts=docsOf(feed);
    const unique=[...new Map(posts.map(p=>[p.id,p])).values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-   return '<h2>Content queue</h2>'+failureCards56(posts)+'<details class="publishing-status56"><summary>Publishing status</summary>'+statusCard(posts,watch)+'</details><div class="content-rows56">'+unique.map(postCard).join('')+'</div>';
+   // Only posts still in play are cards. Finished ones are a plain list, so old work never looks new.
+   const today=new Date().toLocaleDateString('en-CA'),kind=p=>P.delivery(p).kind,state=p=>String(p.status||'').toLowerCase();
+   const live=unique.filter(p=>state(p)!=='skipped'&&!['published','unverified'].includes(kind(p))),byDate=(a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'));
+   const failed=live.filter(p=>kind(p)==='failed').sort(byDate),review=live.filter(p=>kind(p)==='review').sort(byDate);
+   const missed=live.filter(p=>kind(p)==='approved'&&p.date&&p.date<today).sort(byDate),next=live.filter(p=>kind(p)==='scheduled'||kind(p)==='approved'&&!missed.includes(p)).sort(byDate),site=live.filter(p=>kind(p)==='draft').sort(byDate);
+   const done=unique.filter(p=>!live.includes(p)),made=posts.map(p=>String(p.created||p.createdAt||'').slice(0,10)).filter(Boolean).sort().at(-1);
+   const group=(title,rows,note)=>rows.length?'<section class="content-group57"><h3>'+esc(title)+' ('+rows.length+')</h3>'+(note?'<p>'+esc(note)+'</p>':'')+'<div class="content-rows56">'+rows.map(postCard).join('')+'</div></section>':'';
+   const days=made?Math.floor((Date.parse(today)-Date.parse(made))/864e5):null;
+   const past=done.map(p=>{const d=P.delivery(p);return '<li><b>'+name(p)+'</b> '+esc(p.date?CCUI.shortDate(p.date):'no date')+' · '+(state(p)==='skipped'?'Skipped':d.kind==='published'?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Posted, open it</a>':'Marked posted, no link saved')+'</li>';}).join('');
+   return '<h2>Content queue</h2>'+(days!=null&&days>7?'<article class="card flag"><h3>No new posts written in '+days+' days</h3><p>The last new post was written '+esc(CCUI.shortDate(made))+'.</p></article>':'')+group('Waiting on your OK',review)+group('Did not go out',[...failed,...missed],'Approved, but the date passed or the site refused it.')+group('Coming up',next)+group('Website drafts not published',site)+(live.length?'':'<p>Nothing is waiting.</p>')+'<details class="content-history57"><summary>Finished ('+done.length+')</summary><ul>'+past+'</ul></details><details class="publishing-status56"><summary>Publishing status</summary>'+statusCard(posts,watch)+'</details>';
  };
  const card=postCard;postCard=function(p){
    const d=P.delivery(p),doc=new DOMParser().parseFromString(card(p),'text/html'),root=doc.body.firstElementChild;if(!root)return '';

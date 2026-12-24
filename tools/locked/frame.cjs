@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const expected={
-  "command": "today todo email incidents work personal admin",
+  "command": "today todo email incidents work personal admin status",
   "construction": "week todo materials field visits checkins forms timecards closeout warranty kpis metrics review",
   "service": "dispatch todo materials reports maintenance forms timecards callbacks metrics review",
   "bonus": "commissions bonuses construction service managers",
@@ -95,6 +95,7 @@ const expected={
       for(const area of areas){
         check(CCProfiles.allowedTab(area),'permission '+area);
         const keys=subsOf(area).map(r=>r[0]).filter(k=>area==='command'||k!=='act');
+        if(person&&area==='command')check(!keys.includes('status'),'R57 owner-only status');
         if(person&&area==='bonus')check(!keys.includes('bonuses')&&!keys.includes('commissions'),'R45 private tabs');
         if(!person&&expected[area])check(keys.join(' ')===expected[area],area+' order '+keys.join(' '));
         for(const key of keys){

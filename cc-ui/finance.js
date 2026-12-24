@@ -87,7 +87,8 @@
   }
   function personCard(p,data){
     const markers=p.markers||[],checked=markers.filter(m=>m.d>0&&Number.isFinite(m.score)),score=checked.length?mean(checked.map(m=>m.score)):null;
-    const table=DataTable(['What is measured','This week','Target','On track or not'],markers.filter(m=>m.d>0).map(m=>[esc(m.title),esc(m.n+' of '+m.d),esc(m.target??'Target not on file'),Number.isFinite(m.target)&&Number.isFinite(m.score)?(m.score>=m.target?'On track':'Off track'):'Target or score missing']));
+    const measured=markers.filter(m=>m.d>0),hasTargets=measured.some(m=>Number.isFinite(m.target));
+    const table=DataTable(hasTargets?['What is measured','This week','Target','On track or not']:['What is measured','This week'],measured.map(m=>[esc(m.title),esc(m.n+' of '+m.d),...(hasTargets?[esc(m.target??'Target not on file'),Number.isFinite(m.target)&&Number.isFinite(m.score)?(m.score>=m.target?'On track':'Off track'):'Target or score missing']:[])]))+(!hasTargets?'<small class="muted">Targets not set yet</small>':'');
     return '<article class="card manager-person"><h3>'+esc(p.name||p.displayName||p.key||'Manager name missing')+'</h3><p>'+esc(p.role||'Role missing')+'</p><strong class="finance-number56 manager-score"'+(score==null?'':' data-grade="'+grade(score)+'"')+'>'+(score==null?'Not scored yet':pct(score))+'</strong>'+table+((p.markers||[]).some(m=>m.rows?.length)?fold('Evidence',DataTable(['Measure','Record','Result'],p.markers.flatMap(m=>(m.rows||[]).map(r=>[esc(m.title),esc(r.label+' '+(r.detail||'')),r.ok===false?'Missed':r.ok?'Met':'Not checked'])))):'')+
       ((p.pending||[]).length?'<p>Still to come: '+esc(p.pending.join(', '))+'</p>':'')+
       (markers.some(m=>!m.d)||(p.noneDue||[]).length?'<small>None due this week</small>':'')+'</article>';
@@ -176,7 +177,7 @@
     const values=name=>[sum(rows,r=>paySum((r.slips||[]).filter(v=>v.name===name&&v.date>today).map(v=>v.gross))),earned(name,startM),sum(rows,r=>r.owed[name]||0),earned(name,startQ),earned(name,startY),
       prior?paySum((prior.slips||[]).filter(v=>v.payee===name&&v.paidDate?.slice(0,4)===String(Number(year)-1)).map(v=>Math.round(v.paid*100))):null];
     const company=Grid(['Balance owed','Month to date'].map((label,i)=>'<article class="card commission-company56"><h3>'+label+'</h3><strong class="finance-number56">'+commissionMoney56(sum(people,n=>values(n)[i===0?2:1]))+'</strong></article>').join(''));
-    return company+'<div class="commission-grid56">'+people.map(name=>'<article class="card commission-person56"><h3>'+esc(name)+'</h3><div class="commission-facts56">'+commissionLines56.map((label,i)=>'<div><b>'+label+'</b><span>'+ (values(name)[i]===null?'Not on file':commissionMoney56(values(name)[i]))+'</span></div>').join('')+'</div><div class="commission-owed56"><b>Owed since</b>'+
+    return company+'<div class="commission-grid56">'+people.map(name=>'<article class="card commission-person56"><h3>'+esc(name)+'</h3><div class="commission-facts56">'+commissionLines56.map((label,i)=>'<div><b>'+label+'</b><span>'+ (values(name)[i]===null?'<small class="commission-missing57">Not on file</small>':commissionMoney56(values(name)[i]))+'</span></div>').join('')+'</div><div class="commission-owed56"><b>Owed since</b>'+
       (rows.filter(r=>r.owed[name]).sort((a,b)=>a.end.localeCompare(b.end)).map(r=>'<p>'+esc(r.end.slice(5).replace('-','/'))+' '+commissionMoney56(r.owed[name])+(r.estimate?' est.':'')+'</p>').join('')||'<p>'+commissionMoney56(0)+'</p>')+'</div></article>').join('')+'</div>';
   }
   function bonusEligibility56(rows,file){
@@ -416,10 +417,12 @@
     const iso=(yr,month,day)=>new Date(Date.UTC(yr,month,day)).toISOString().slice(0,10);
     return ({mtd:[iso(y,m-1,1),today],lm:[iso(y,m-2,1),iso(y,m-1,0)],qtd:[iso(y,q,1),today],lq:[iso(y,q-3,1),iso(y,q,0)],ytd:[iso(y,0,1),today],ly:[iso(y-1,0,1),iso(y-1,11,31)]})[key].join(' to ');
   }
+  const mergePLPeriods57=(primary,secondary)=>({...secondary?.periods,...primary?.periods});
   V.finance_pl = async () => {
     if(!privateOwner())return '';
-    const epoch=CCProfiles.epoch,report=await L.pl();CCProfiles.stable(epoch);
-    const periods=report?.periods||{},selected=store.get('plPeriod56','mtd'),key=plPeriods56.some(([k])=>k===selected)?selected:'mtd';
+    const epoch=CCProfiles.epoch;
+    const [report,extra]=await Promise.all([L.pl().catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_periods.json'),'no-store').catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;})]);CCProfiles.stable(epoch);
+    const periods=mergePLPeriods57(report,extra),selected=store.get('plPeriod56','mtd'),key=plPeriods56.some(([k])=>k===selected)?selected:'mtd';
     const label=plPeriods56.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||plRange56(key,todayYMD());
     const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+plPeriods56.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+CCUI.bubbles([{text:label+' · '+since,tone:'info'}]);
     if(!rows.length)return '<section class="pl-page56" data-period="'+key+'">'+picker+'<p role="status">'+esc(period?.missingReason||'QuickBooks P&L export missing or empty')+' since '+esc(since)+'. Export this exact period with department columns.</p></section>';
@@ -430,10 +433,10 @@
       '<article class="card pl-ratio56"><h3>Overhead</h3><strong class="finance-number56">'+percent(now.overheadPct,'revenue or overhead')+'</strong>'+fact('Dollars',now.overhead)+(now.lines.length?DataTable(['Largest lines','Amount'],now.lines.map(([n,v])=>[esc(n),usd(v)])):'<p>Missing overhead account lines for '+esc(since)+'</p>')+'<p>Last period: '+percent(last.overheadPct,'comparison export')+'</p></article>');
     const columns=[...new Set(rows.flatMap(r=>Object.keys(r.amounts||{})))].filter(k=>!/deleted/i.test(k)||rows.some(r=>r.amounts?.[k])).sort((a,b)=>Number(/^(total|unspecified|not specified)$/i.test(a))-Number(/^(total|unspecified|not specified)$/i.test(b)));
     const tables=[...new Set(rows.map(r=>r.section))].map(section=>'<h3>'+esc(section)+'</h3>'+DataTable(['Account',...columns],plRows56(rows.filter(r=>r.section===section),columns,section))).join('');
-    return '<section class="pl-page56" data-period="'+key+'">'+picker+cards+tables+'</section>';
+    return '<section class="pl-page56" data-period="'+key+'">'+picker+(columns.some(k=>/^total$/i.test(k))&&columns.every(k=>/^(total|unspecified|not specified)$/i.test(k))?CCUI.bubbles([{text:'Total only, not split by department',tone:'info'}]):'')+cards+tables+'</section>';
   };
   document.addEventListener('change',event=>{if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
-  window.CCFinance56={plSummary:plSummary56,periodRange:plRange56};
+  window.CCFinance56={plSummary:plSummary56,periodRange:plRange56,mergePeriods:mergePLPeriods57,personCard};
 
   // Keep legacy data retrieval and event delegates while replacing the outer finance frames.
   function financeFrames(root) {
@@ -750,7 +753,10 @@
     const stamp='<small class="muted">Alvina updated: '+esc(pacific43(cash?.savedAt))+' PT &middot; Board read it: '+esc(pacific43(cash?.readAt))+' PT</small>';
     const issue=result.reason?'<p role="alert">'+esc((cash?'Last good report retained. ':'')+result.reason)+'</p>':oldAP(date)?'<p role="alert">AP report is older than 2 business days.</p>':'';
     const top=cash?'<div class="cash-headlines56"><article class="card"><h3>Bank balance / WaFd</h3><strong class="finance-number56">'+usd(cash.wafd)+'</strong>'+CCUI.bubbles([{text:date,tone:'info'}])+'</article><article class="card"><h3>Left after scheduled payments</h3><strong class="finance-number56">'+usd(cash.cashAfterCharges)+'</strong>'+CCUI.bubbles([{text:'Through '+shortDate(cash.through),tone:'info'}])+'</article></div>':'';
-    return issue+top+weeklyCards(pay)+summary+(cash?cash.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+bridge43(snapshot,cash):'')+(tiles?Stats(tiles):'')+root.innerHTML+stamp;
+    const cashGrid=parse(top+weeklyCards(pay)+summary),grid=cashGrid.ownerDocument.createElement('div');grid.className='cash-grid57';
+    for(const card of [...cashGrid.querySelectorAll('.cash-headlines56 > .card,[data-pay46],.stats38 > .tile38')])if(!card.parentElement?.closest('[data-pay46],.tile38'))grid.append(card);
+    cashGrid.querySelectorAll('.cash-headlines56:empty,.stats38:empty').forEach(n=>n.remove());
+    return issue+grid.outerHTML+cashGrid.innerHTML+(cash?cash.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+bridge43(snapshot,cash):'')+(tiles?Stats(tiles):'')+root.innerHTML+stamp;
   };
 
   for (const route of ['finance_plan', 'finance_log']) {
@@ -833,6 +839,11 @@
     const due=r=>[r.nextReviewDue,r.nextDue,r.expires,r.date,key==='people'?anniversary(r.birthday):'',key==='people'?anniversary(r.hireDate):''].filter(Boolean).sort()[0]||'9999';
     rows.sort((a,b)=>due(a).localeCompare(due(b)));
     const mask=v=>v?'???? '+String(v).slice(-4):'Missing';
+    if(key==='vans')return '<section class="hr-page56"><h2>Vans</h2>'+hrAdd56(key)+(rows.length?DataTable(['Van','Driver','Plate last 4','Registration expires','Insurance expires','Setup done','Notes'],rows.map(r=>{
+      const steps=['tools','uniform','safety'],done=steps.filter(k=>r[k]===true||/^\d{4}-\d{2}-\d{2}$/.test(r[k]||'')).length;
+      return [esc(r.van||'Missing'),esc(r.driver||'Missing'),esc(r.plate?String(r.plate).slice(-4):'Missing'),esc(r.registrationExpires||'Missing'),esc(r.insuranceExpires||'Missing'),esc(done+' of '+steps.length),esc(r.notes||'')+(privateOwner()?'<button class="btn" data-x="hrEdit56" data-page="vans" data-id="'+esc(r.id||String(r._sourceIndex56))+'">Edit</button>':'')];
+    })):'<p>No records on file yet. Tap Add to start.</p>')+'</section>';
+
     const cards=rows.map((r,i)=>{
       const expiry=[r.expires,r.registrationExpires,r.insuranceExpires].filter(Boolean).sort()[0],days=expiry?Math.ceil((Date.parse(expiry)-Date.parse(todayYMD()))/864e5):null,tone=days==null?'':days<0?'bad':days<=60?'flag':'good';
       const checklist=['tools','uniform','van','logins','paperwork','handbook','safety'].filter(k=>page[2].includes(k)),done=checklist.filter(k=>r[k]===true||/^\d{4}-\d{2}-\d{2}$/.test(r[k]||'')).length;

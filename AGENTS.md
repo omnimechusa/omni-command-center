@@ -38,3 +38,8 @@ Forgetting a past instruction is the #1 failure on this board. It has caused rev
 - Locked tests: never loosen one to pass. Change a test only where an item below replaces its rule, and mark the old RULES.md line superseded by 2026-12-21 R43.
 - Add this whole SCOPE LOCK to AGENTS.md as section 6 so it covers every future round.
 - Read only in QuickBooks and BuildOps. No emails sent, no sign-ins, no deletes. The repo is public: never put pay, commission or cash amounts in it, in RULES.md, SCOPE-43.md, test files or a shared folder, including the amounts in this prompt.
+
+## 7. HELP FIRST (Tom, 12/24/26)
+- When you don't already know how something works, look it up before you try things: this repo and RULES.md, then the tool's official docs, release notes, FAQ and official forum, then its built-in help or `--help`. Two failed tries means stop and look it up.
+- Check what you find against the real code or page. Never paste customer names, prices, pay, bank or sign-in details into an outside help bot or forum.
+- Put what you learned in the owning file or RULES.md so it is never looked up twice.

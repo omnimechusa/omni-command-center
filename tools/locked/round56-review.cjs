@@ -70,13 +70,13 @@ async function priorityContract(){
  const ctx={console,Date,JSON,Set,Promise,URL,Response,ROOT:'Fixture',GRAPH:'https://graph.example/v1.0',DEMO:false,
   owner:()=>true,CCOwner22:{tom:'owner@example.invalid',boardIdentity:()=>ctx.CCProfiles.email,graphPath:p=>p,filePath:p=>p,backup:()=>false},
   CCProfiles:{email:'owner@example.invalid',epoch:1,owner:()=>true,assertRead(){},learn(){},stable(e){if(e!==this.epoch)throw Error('Account changed');}},
-  cur:{tab:'admin'},sub:()=> 'work',document:{hidden:false,querySelector:()=>null,addEventListener(){}},
+  cur:{tab:'command'},sub:()=> 'status',document:{hidden:false,querySelector:()=>null,addEventListener(){}},
   setTimeout:()=>1,clearTimeout(){},esc:v=>String(v??''),
   spItem:p=>'/drives/fixture/root:/'+p+':',
   pageItems1204:async p=>p.includes('/inbox:')?[{name:'one.json',file:{}},{name:'two.json',file:{}}]:[],
   token:async()=> 'synthetic-token',tokenScopes23:s=>s,scopedToken:async()=> 'synthetic-token',sourceName23:()=> 'Fixture',
   requestFailure23:(method,path,status,message)=>Object.assign(Error(message),{status}),V:{},X:{},
-  render:async()=>{renderCount++;return ctx.V.admin_work();}
+  render:async()=>{renderCount++;return ctx.V.command_status();}
  };
  ctx.window=ctx;
  ctx.fetch=async(url,options)=>{
@@ -105,24 +105,25 @@ async function priorityContract(){
  // Exercise the real g/gw through fetch, rather than a gw that directly stores a value.
  vm.runInContext(take(app,'async function g(path, opt = {}) {','const enc =')+
   take(app,'async function gw(path, opt, scopes, what) {','const PROJECTS ='),ctx);
- ctx.spJSON=async p=>p.endsWith('priority.json')?ctx.g(ctx.spItem(p)+'/content',{cache:'no-store'}):p.endsWith('workers.json')?{workers:[]}:{id:p.includes('one.json')?'one':'two',createdAt:'2026-12-23'};
+ ctx.spJSON=async p=>p.endsWith('priority.json')?ctx.g(ctx.spItem(p)+'/content',{cache:'no-store'}):p.endsWith('workers.json')?{workers:[]}:/usage(-daily)?\.json$/.test(p)?{workers:{}}:{id:p.includes('one.json')?'one':'two',createdAt:'2026-12-23'};
+ vm.runInContext(read('lib/layout21.js'),ctx);ctx.CCProfiles.allowedTab=()=>true;ctx.CCUI={bubbles:()=>''};
  vm.runInContext(workOwner,ctx);
- await ctx.V.admin_work();await ctx.X.workFront56({id:'two'});
+ await ctx.V.command_status();await ctx.X.workFront56({id:'two'});
  assert.equal(Object.hasOwn(writes[0].headers,'If-Match'),false,'creation sends no fabricated eTag');
  assert.deepEqual(stored.front,['two']);assert.equal(stored.version,1);assert.equal(renderCount,1);
  const firstTag=etag;await ctx.X.workFront56({id:'one'});
  assert.equal(writes[1].headers['If-Match'],firstTag);assert.deepEqual(stored.front,['one','two']);assert.equal(stored.version,2);
- stored=null;etag=null;await ctx.V.admin_work();race='create';
+ stored=null;etag=null;await ctx.V.command_status();race='create';
  await assert.rejects(()=>ctx.X.workFront56({id:'two'}),e=>e.status===409);
  assert.deepEqual(stored.front,['one'],'concurrent creation is not overwritten');
- await ctx.V.admin_work();race='update';
+ await ctx.V.command_status();race='update';
  await assert.rejects(()=>ctx.X.workFront56({id:'two'}),e=>e.status===412);
  assert.deepEqual(stored.front,['one'],'concurrent update is not overwritten');
- await ctx.V.admin_work();const count=renderCount;corruptRead=true;
+ await ctx.V.command_status();const count=renderCount;corruptRead=true;
  await assert.rejects(()=>ctx.X.workFront56({id:'two'}),/not confirmed/);
  assert.equal(renderCount,count,'read-back failure is not presented as a completed save');
  ctx.CCProfiles.email='someone@example.invalid';const calls=writes.length;
- await assert.rejects(()=>ctx.X.workFront56({id:'one'}),/Tom/);assert.equal(writes.length,calls);
+ await assert.rejects(()=>ctx.X.workFront56({id:'one'}),/owner board/);assert.equal(writes.length,calls);
 }
 
 (async()=>{await reviewContract();await priorityContract();console.log('Round 56 review corrections: native eligibility and conditional HTTP upload contracts passed. Live Graph acceptance remains a host gate.');})().catch(e=>{console.error(e);process.exitCode=1;});

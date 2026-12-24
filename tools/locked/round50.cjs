@@ -9,7 +9,7 @@ for(const [day,tone]of [['','plain'],['2026-12-21','bad'],['2026-12-22','amber']
 assert.equal(ctx.CCUI.shortDate('2026-12-22'),'Tue 12/22');
 assert(!ctx.CCUI.bubbles([{text:'<script>'}]).includes('<script>'));
 check('cc-ui/design39.css','min-height:0!important','align-items:start!important','gap:8px!important','data-tone=opportunity','data-tone=soon','[data-x=commandClear]','forms-columns');
-check('app34.js','aria-label="Pick a date"','needs-title','first seen ','CCUI.dueFact(row.due)','claude/PARKING-LOT.md','lot.has(key)');
+check('app34.js','aria-label="Pick a date"','needs-item57','CCUI.dueFact(row.due)','claude/PARKING-LOT.md','lot.has(key)');
 check('app24.js','date.after(details)','CCUI.dueFact(due)','repair-approvals','repair-results','approving.has','Already recovered','return approveRepair(r,b)');
 check('app35.js','Confirm skip','CCUI.dueFact(t.due)','CCMaint.cycles','data-service-cycle-fold');
 check('app27.js','data-lead-select27','leadSort27','data-lead-row27','CCUI.bubbles(facts,true)');

@@ -539,7 +539,7 @@
 (() => {
   const originalMenu=subsOf;
   const sequence={
-    command:['today','todo','email','incidents','work','personal','admin'],
+    command:['today','todo','email','incidents','work','personal','admin','status'],
     construction:['week','todo','materials','field','visits','checkins','forms','timecards','closeout','warranty','kpis','metrics','review'],
     service:['dispatch','todo','materials','reports','maintenance','forms','timecards','callbacks','metrics','review']
   };
@@ -762,7 +762,12 @@
   const content=V.marketing_content;
   V.marketing_content=async()=>{
     const [html,health]=await Promise.all([content(),boardRead18('content/meta-status35.json').catch(()=>null)]);
-    return (health?.state==='failed'?'<article class="card" data-tone35="red"><h3>Facebook and Instagram</h3><p>'+esc(health.reason)+'</p></article>':'')+html;
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    for(const card of doc.querySelectorAll('.content-post56'))for(const fact of card.querySelectorAll('p,small,.status-row33')){
+      if(fact.closest('.post-words56,textarea,.mailbody')||fact.querySelector('button,a,input,textarea,.fact44')||!/drafted on site|missing/i.test(fact.textContent)||fact.textContent.length>180)continue;
+      fact.innerHTML=CCUI.bubbles([{text:fact.textContent.trim(),tone:/missing/i.test(fact.textContent)?'amber':'plain'}]);
+    }
+    return (health?.state==='failed'?'<article class="card" data-tone35="red"><h3>Facebook and Instagram</h3><p>'+esc(health.reason)+'</p></article>':'')+doc.body.innerHTML;
   };
 })();
 
