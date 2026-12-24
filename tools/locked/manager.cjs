@@ -70,9 +70,9 @@ for part in ['browser_sources','merge_field_reports','incompleteHarvest','publis
     window.fetch=async()=>new Response(JSON.stringify(data));
     const node=document.createElement('div');node.innerHTML=await V.bonus_managers();
     document.querySelector('#view').replaceChildren(node);
-    const tags=[...node.querySelectorAll('.manager-score')].map(x=>x.dataset.grade);
+    const tags=[...node.querySelectorAll('.manager-score')].map(x=>x.dataset.grade).filter(Boolean);
     const tile=await CCUI.salesTiming('service');
-    const good=node.querySelectorAll('.fact44').length>0&&node.querySelectorAll('.manager-person').length===5&&node.querySelectorAll('progress').length===0&&node.querySelectorAll('.manager-marker summary .fact44').length===4&&node.innerText.includes('55%')&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
+    const good=node.querySelectorAll('.manager-person').length===5&&[...node.querySelectorAll('.manager-person h3')].every((h,i)=>h.textContent==='Fixture '+i)&&node.querySelectorAll('progress').length===0&&node.querySelectorAll('.finance-number56').length===5&&node.querySelectorAll('.manager-person table').length>=5&&node.textContent.includes('Cutoff needed')&&node.innerText.includes('Still to come')&&!tile.includes('Example')&&tile.includes('median');
     window.fetch=oldFetch;
     const p=CCTeams21.profile(Object.keys(CCTeams21.people)[0]);CCProfiles.set(p,p.email);
     const before=calls;

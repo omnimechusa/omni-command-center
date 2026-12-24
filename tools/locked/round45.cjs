@@ -49,7 +49,7 @@ for(const [file,pattern]of Object.entries({
  for(const line of text.split('\n').filter(s=>/contentType:\s*['"]HTML['"]/.test(s)))assert(/htmlBody\(|revHtml\(|CCSignature.reply\(/.test(line),file);
 }
 const finance=read('cc-ui/finance.js');
-for(const word of ['privateOwner()','payoutRows','source.ids','payCards','Balance owed','Paid year to date','Paid quarter to date','No payment found','Paid by vendor payment','Owed since','Building','Christmas','Quarterly','Employer taxes','Company cost','notReady','Jobs left out'])assert(finance.includes(word),word);
+for(const word of ['privateOwner()','payoutRows','source.ids','payCards','Balance owed','Paid year to date','Paid quarter to date','No payment found','Paid by vendor payment','Owed since','Month to date','Christmas','Quarterly','Employer taxes','Company cost','notReady','Jobs left out'])assert(finance.includes(word),word);
 assert(!finance.includes('Earlier Joyce reports'));
 for(const token of ['calendar_extras','payroll-hour-types','payrollHourTypeId','deletedDateTime','dispatch_end=end+timedelta(days=28)','while cursor<end'])assert(read('tools/pc27/buildops_ui.py').includes(token));
 for(const token of ['Previous week','Next week','offset===-2','offset===4','calendarFailed','savedDispatch'])assert(read('cc-ui/ops.js').includes(token));

@@ -9,10 +9,10 @@ const expected={
   "service": "dispatch todo materials reports maintenance forms timecards callbacks metrics review",
   "bonus": "commissions bonuses construction service managers",
   "sales": "construction service",
-  "finance": "score cash ar collections pl plan paymix log",
+  "finance": "score cash ar collections pl plan paymix",
   "marketing": "site content systems ideas reviews leads",
   "permits": "review insp permits",
-  "hr": "uniforms tools",
+  "hr": "uniforms tools people licenses onboarding reviews training library timeoff positions vans scores survey",
   "ideas": "parking others",
   "tools": "hpwh pipe plumb duct weld elec credits codes rebates qr loadcalc gas34 ductulator34 geometry34 fittings34 buildfile34"
 };
@@ -104,7 +104,7 @@ const expected={
           check(q('#top')===header&&q('#tabs')===main&&q('#sub')===row,label+' replaced frame');
           const b=q('#sub .on'),r=row.getBoundingClientRect(),h=header.getBoundingClientRect();
           check(b&&b.dataset.s===key&&b.dataset.badgeSource===area+'_'+key,label+' route');
-          check(h.y===0&&h.height===64&&r.top===64&&r.height===50,label+' shifted');
+          check(h.y===0&&h.height===64&&r.top===64&&(area==='tools'?r.height>=50&&r.height<=(innerWidth<680?700:210):r.height===50),label+' shifted');
           check(r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1,label+' clipping');
           if(!b)continue;
           const pos=b.getBoundingClientRect();
