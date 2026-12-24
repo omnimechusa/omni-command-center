@@ -26,10 +26,10 @@ assert.equal(policy.workerState({status:'cooldown'}).tone,'bad');
 assert(!policy.workerState({reason:'Qualified'}).reason.includes('Qualified'));
 assert.equal(policy.usageWindows([]).length,0);
 assert.equal(policy.stalePC('2026-12-24T00:00:00Z',Date.parse('2026-12-24T00:21:00Z')),true);
-const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.180');
+const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.181');
 assert(pkg.scripts['test:locked'].endsWith(' && node tools/locked/round57.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round57.cjs').length,2);
-assert.equal(JSON.parse(read('version.json')).version,180);
+assert.equal(JSON.parse(read('version.json')).version,181);
 assert(app.includes("admin:[['feeds','Feeds'],['boards','Boards']]"));
 assert(command.includes(".filter(g=>g.rows.length||g.also.length)"));
 assert(finance.includes("['Van','Driver','Plate last 4','Registration expires','Insurance expires','Setup done','Notes']"));
@@ -195,4 +195,17 @@ for(const f of ['app24.js','app34.js'])assert(!/' \? '| \? as of | jobs \? /.tes
   assert.deepEqual(errors,[]);cases++;await page.close();
  }}finally{await browser.close();}
  console.log('Round 57 actual-owner synthetic cases:',cases,'width/theme combinations. Host still verifies live routes and private schemas.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+/* v181: one unreadable receipt never blanks Status, old receipts are not read, titles come from the job file. */
+(async()=>{
+ const source=take(app,' const workDone58=new Map();',' async function workPriority56(){');
+ const reads=[],stamp=i=>'2026-12-24T00:'+String(i).padStart(2,'0')+':00Z';
+ const list=Array.from({length:30},(_,i)=>({name:'j'+i+'.json',file:{},lastModifiedDateTime:stamp(i)})).concat({name:'j29.job-abc123.json',file:{},lastModifiedDateTime:stamp(59)});
+ const box={ROOT:'root',spItem:x=>x,pageItems1204:async()=>list,Map,String,Promise,
+  spJSON:async p=>{reads.push(p);if(p.endsWith('/j28.json'))throw Error('timed out');return p.includes('.job-')?{title:'Real title'}:{id:p};}};
+ const folder=vm.runInNewContext('(()=>{'+source+';return workFolder56;})()',box);
+ const rows=await folder('done');
+ assert.equal(rows.length,13);assert.equal(rows[0].title,'Real title');assert.equal(reads.some(p=>p.endsWith('/j3.json')),false);
+ const before=reads.length;await folder('done');assert.equal(reads.length-before,1,'only the unreadable receipt is tried again');
+ console.log('Status receipt contract passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

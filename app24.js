@@ -59,12 +59,31 @@
  const statusAllowedBefore57=CCProfiles.allowedTab;
  CCProfiles.allowedTab=function(tab,key){if(tab==='command'&&key==='status'||tab==='admin'&&key==='work')return workOwner56();return statusAllowedBefore57(tab,key);};
  let workTimer56=null,workRead56=null;
+ const workDone58=new Map();
  const workPath56=name=>ROOT+'/dispatch/'+name;
  async function workFile56(name){return spJSON(workPath56(name),'no-store');}
  async function workFolder56(folder){
    const list=await pageItems1204(spItem(workPath56(folder))+'/children?$select=name,file,lastModifiedDateTime&$top=200');
-   const files=list.filter(r=>r.file&&(folder==='done'?/\.json$/i:/\.(?:json|job)$/i).test(r.name));
-   return Promise.all(files.map(async file=>({...await workFile56(folder+'/'+file.name),_file:file.name,_modified:file.lastModifiedDateTime})));
+   const done=folder==='done',isJob=/\.job(?:-[\w]+)?(?:\.json)?$/i;
+   let files=list.filter(r=>r.file&&(done?/\.json$/i:/\.(?:json|job)$/i).test(r.name));
+   // The done folder keeps every receipt. Read only the newest few, and let one bad file cost one card.
+   if(done)files=files.filter(r=>!isJob.test(r.name)).sort((a,b)=>String(b.lastModifiedDateTime).localeCompare(String(a.lastModifiedDateTime))).slice(0,14);
+   const readOnce=async file=>{
+     const key=folder+'/'+file.name+'|'+file.lastModifiedDateTime;
+     if(done&&workDone58.has(key))return workDone58.get(key);
+     const row={...await workFile56(folder+'/'+file.name)};
+     if(done&&!row.title){
+       const id=file.name.replace(/\.json$/i,''),job=list.find(r=>r.file&&isJob.test(r.name)&&r.name.startsWith(id+'.job'));
+       if(job)try{const source=await workFile56(folder+'/'+job.name);row.title=source.title||source.brief?.what;}catch(e){}
+     }
+     if(done)workDone58.set(key,row);
+     return row;
+   };
+   const rows=await Promise.all(files.map(async file=>{
+     try{return {...await readOnce(file),_file:file.name,_modified:file.lastModifiedDateTime};}
+     catch(e){return done||e.status===404?null:{id:file.name.replace(/\.(?:json|job)$/i,''),title:file.name.replace(/\.(?:json|job)$/i,''),_file:file.name,_modified:file.lastModifiedDateTime};}
+   }));
+   return rows.filter(Boolean);
  }
  async function workPriority56(){
    try{const meta=await g(spItem(workPath56('priority.json'))+'?$select=eTag',{cache:'no-store'}),value=await workFile56('priority.json');if(!meta.eTag)throw Error('Priority file version missing.');return {value,etag:meta.eTag};}

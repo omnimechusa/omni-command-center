@@ -11,7 +11,7 @@ const permitOwner=take(permits,'const permitState56=','V.permits_review=');
 const inspectionOwner=take(permits,'V.permits_insp=async()=>','\n');
 const workOwner=take(work,' const workOwner56=',' let latestGoodRefresh26');
 assert(read('package.json').includes('node tools/locked/round56.cjs'));
-assert.equal(JSON.parse(read('version.json')).version,180);
+assert.equal(JSON.parse(read('version.json')).version,181);
 assert(finance.includes("ownerData('bonus-eligibility.json')"));
 assert(finance.includes("ownerData('bonus-history.json')"));
 assert(!finance.includes("dbUpdate('hr'"),'no shared HR writes');

@@ -704,6 +704,8 @@ body.cc-design[data-frame39] #view#view .cash-grid57{display:grid!important;grid
 body.cc-design[data-frame39] #view#view .cash-grid57>*{width:100%!important;max-width:400px!important;box-sizing:border-box}
 body.cc-design[data-frame39] #view#view .cash-grid57>details.tile38>summary{display:block!important;overflow-wrap:normal!important}
 body.cc-design[data-frame39] #view#view .cash-grid57>details.tile38>summary>:is(strong,small,.fact44){display:block!important;width:auto!important;margin:4px 0!important;white-space:normal!important}
+body.cc-design[data-frame39] #view#view :is(.cash-grid57,.cash-headlines56) :is(summary,summary *,h2,h3,b){overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+body.cc-design[data-frame39] #view#view :is(.cash-grid57,.cash-headlines56) summary>strong{white-space:nowrap!important}
 body.cc-design[data-frame39] #view#view .cash-grid57>details.tile38[open]{grid-column:1/-1;max-width:100%!important}
 @media(min-width:761px){
  body.cc-design[data-frame39] #view#view .content-post56.card-frame53:has(.card-photos53:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:start}
