@@ -79,7 +79,7 @@
    CCProfiles.stable(epoch);if(!workOwner56())return '';
    const ordered=waitingOrder56(waiting,priority.value);workRead56={priority,epoch};
    const age=r=>{const at=Date.parse(r.startedAt||r.createdAt||r.at||r._modified);return Number.isFinite(at)?Math.max(0,Math.floor((Date.now()-at)/60000))+' min':'Start time missing';};
-   const row=(r,waiting=false)=>'<article class="card"><h3>'+esc(r.brief?.what||r.title||r.id||'Job')+'</h3><p>'+esc(age(r))+'</p>'+ (waiting?'<button class="btn" data-x="workFront56" data-id="'+esc(r.id)+'">Move to front</button>':'<p>'+esc(r.result?.summary||r.summary||r.status||'Working')+'</p>')+'</article>';
+   const row=(r,waiting=false)=>'<article class="card"><h3>'+esc(r.title||r.brief?.what||r.id||'Job')+'</h3><p>'+esc(age(r))+'</p>'+ (waiting?'<button class="btn" data-x="workFront56" data-id="'+esc(r.id)+'">Move to front</button>':'<p>'+esc(r.result?.summary||r.summary||r.status||'Working')+'</p>')+'</article>';
    const workerRows=Array.isArray(workers.workers)?workers.workers:Object.entries(workers.workers||workers).map(([id,w])=>typeof w==='object'?{id,...w}:{id,on:w});
    const html='<h2>Work in line</h2><h3>Working now</h3>'+ (running.map(r=>row(r)).join('')||'<p>Nothing working now.</p>')+'<h3>Waiting in order</h3>'+(ordered.map(r=>row(r,true)).join('')||'<p>No waiting jobs.</p>')+'<h3>Last 10 finished</h3>'+finished.sort((a,b)=>String(b.finishedAt||b.at||b._modified).localeCompare(String(a.finishedAt||a.at||a._modified))).slice(0,10).map(r=>row(r)).join('')+'<h3>Workers</h3>'+workerRows.map(w=>'<p>'+esc(w.name||w.id)+' · '+(w.on===true||w.enabled===true||w.status==='on'?'On':w.on===false||w.enabled===false||w.status==='off'?'Off':'Status missing')+'</p>').join('');
    const admin=document.querySelector('#admin-btn,#admin24,[data-tab="admin"],#boards-admin18');
@@ -573,7 +573,9 @@
  const mgmtRead24=L.mgmt;L.mgmt=async()=>{const rows=await mgmtRead24();return owner()?[...rows].sort((a,b)=>String(a._who||'Unassigned').localeCompare(String(b._who||'Unassigned'))||String(a.DueDate||'9999').localeCompare(String(b.DueDate||'9999'))):rows;};
  window.CCPresent24=function(){
   if(!owner())return;
-  for(const card of view.querySelectorAll('.card:not(.chat-card24)'))if(!card.querySelector('.source-age24')&&!card.closest('.dashboard24')&&!card.querySelector('.card'))card.insertAdjacentHTML('beforeend',sourceAge24(cur.tab,sub()));
+  // One line for the page. The same note on every card hid the real facts.
+  const pageAge=sourceAge24(cur.tab,sub());view.querySelector('.page-age57')?.remove();
+  if(pageAge){const line=document.createElement('p'),old=pageAge.match(/last-good source ([^"]+)/)?.[1],failed=/last refresh failed/.test(pageAge);line.className='page-age57';line.textContent=(failed?'Last refresh failed. Showing ':'Older than usual. Showing ')+(old&&old!=='unknown'?dfmt(old,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'the last saved copy');view.append(line);}
   view.querySelectorAll('.cc-route-asof,.cc-route-source,.cc-source-status,.account-source22,.feed-schedule21').forEach(n=>n.remove());sourceTop18.replaceChildren();
   // A list collapses at its boundary; finished cards retain their entire body.
   const singlePage=cur.tab==='bonus'||cur.tab==='construction'&&sub()==='field';

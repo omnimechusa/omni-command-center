@@ -695,3 +695,15 @@ body.cc-design .commission-grid56,.health-grid56,.hr-grid56,.wrap-grid56,.cash-h
 body.cc-design .hr-calendar56>div{padding:4px;font-size:11px}
 }
 }
+
+/* v177: what the first live look at Round 56 showed. */
+@layer board39 {
+body.cc-design[data-frame39] #view#view .cash-headlines56.cash-headlines56{grid-template-columns:repeat(2,minmax(0,300px))!important;justify-content:center!important}
+body.cc-design[data-frame39] #view#view .content-rows56.content-rows56{grid-template-columns:minmax(0,1fr)!important}
+body.cc-design[data-frame39] #view#view :is([data-inspection56],.permit-card31).bad{border:2px solid var(--problem39)!important;background:rgba(239,68,68,.10)!important}
+body.cc-design[data-frame39] #view#view :is([data-inspection56],.permit-card31).flag{border:2px solid var(--attention39)!important}
+body.cc-design[data-frame39] #view#view :is([data-inspection56],.permit-card31).good{border:2px solid var(--good39)!important}
+body.cc-design[data-frame39] #view#view .finance-number56.below-zero57{color:var(--problem39)!important}
+body.cc-design #view .page-age57{font-size:14px;color:var(--muted39);margin:12px 0 0}
+@media(max-width:679px){body.cc-design[data-frame39] #view#view .cash-headlines56.cash-headlines56{grid-template-columns:minmax(0,1fr)!important}}
+}

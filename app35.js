@@ -577,7 +577,7 @@
   }
   async function wrapFacts56(family){
     // No email is generated or changed. Only the saved wrap-up projection is read.
-    let saved;try{saved=await spJSON(ROOT+'/wrapup/wrapup.json','no-store');}catch{return '<section class="wrap-facts56"><h2>Wrap-up facts</h2><p>Saved wrap-up JSON is missing or unreadable. Its date, job due dates, Delayed facts and running totals are needed.</p></section>';}
+    let saved;try{saved=await spJSON(ROOT+'/wrapup/wrapup.json','no-store');}catch{return '<section class="wrap-facts56"><h2>Wrap-up facts</h2><p>Missing the saved wrap-up facts. They fill in with the next wrap-up run.</p></section>';}
     const date=saved.date||saved.asOf||saved.updatedAt,jobs=(saved.jobs||[]).filter(j=>String(j.department||j.area||'').toLowerCase()===family.toLowerCase());
     if(!date)return '<h2>Wrap-up facts</h2><p>The saved wrap-up needs its date before facts can be displayed.</p>';
     const safeTotals=['jobs','completed','visits','hours','hoursDone','hoursRemaining'],totals=saved.totals?.[family]||saved.totals?.[family.toLowerCase()]||{};

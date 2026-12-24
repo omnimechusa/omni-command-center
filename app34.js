@@ -627,7 +627,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
        esc(row.due)+'</td><td>'+esc(label)+'</td><td>'+cashLabel(+row.open)+'</td></tr>';
     });
     const doc=new DOMParser().parseFromString(html,'text/html');
-    return '<section class="section31"><h2>Open invoice detail</h2><p>Separate collections snapshot ? '+financialDate(ledger.at)+
+    return '<section class="section31"><h2>Open invoice detail</h2><p>Separate collections snapshot · '+financialDate(ledger.at)+
       ' · '+ledger.reconciled+' reconciled or zero-balance rows excluded</p>'+bankReceiptStatus(ledger)+''+
       table('Invoice detail',['Customer','Invoice','Due','Age','Open'],lines)+'</section>'+doc.body.innerHTML;
   };

@@ -26,10 +26,11 @@
  ['Clicks','gscClicks28',/clicks/i],['Sessions','ga4Sessions28',/sessions|analytics/i],['Speed','speedHomeMob',/speed/i]];
  const cards=definitions.map(([title,key,match])=>{
    const metric=metrics.find(r=>match.test(r.metric||'')),state=(latest.scorecard||[]).find(r=>match.test(r.area||'')),value=k[key]??metric?.now??state?.value;
-   const number=typeof value==='number'?value.toLocaleString('en-US'):value!=null&&value!==''?String(value):'Missing';
+   const words=String(state?.note||metric?.note||''),counted=value==null||value===''?(key==='pagesClean'?words.match(/([\d,]+\s*\/\s*[\d,]+)\s*pages/i):key==='linksChecked'?words.match(/([\d,]+)\s*links/i):key==='imagesChecked'?words.match(/([\d,]+)\s*(?:images|photos)/i):null)?.[1]:null;
+   const number=counted?counted:typeof value==='number'?value.toLocaleString('en-US'):value!=null&&value!==''?String(value):'Missing';
    const status=state?.status,tone=status==='fix'?'bad':status==='ok'?'good':status?'flag':'';
    return '<article class="card health-card56 '+tone+'"><h3>'+title+'</h3><strong class="finance-number56">'+esc(number)+'</strong><p>'+esc(state?.note|| (number==='Missing'?title+' count is missing from the latest check.':''))+'</p>'+
-     (metric?'<p>'+esc('Before '+(metric.prev??'missing')+' ? Change '+(metric.change??'missing'))+'</p>':'')+
+     (metric?'<p>'+esc('Before '+(metric.prev??'missing')+' · Change '+(metric.change??'missing'))+'</p>':'')+
      (status==='fix'?'<button class="btn" data-x="siteFix56" data-area="'+esc(state.area)+'">Request fix</button>':'')+'</article>';
  }).join('');
  const report=fragment(await original.site());
@@ -39,7 +40,7 @@
  };
  X.siteFix56=async d=>{const feed=await L.site(),latest=P.rows(feed).sort((a,b)=>String(b.ranAt||b.date||b.id).localeCompare(String(a.ranAt||a.date||a.id)))[0],issue=latest?.scorecard?.find(r=>r.area===d.area&&r.status==='fix');if(!issue)throw Error('This finding changed. Refresh.');await CC.requestContentWork('approved-finding',issue.area+': '+issue.note+'. Draft internal repair only; no publishing.');toast('Repair requested.');};
 
- V.marketing_systems=async()=>{const feed=await dbLoad('content','findings',5),rows=P.rows(feed),doc=fragment(await original.systems());for(const card of doc.querySelectorAll('[data-item24]')){const id=card.dataset.item24.replace(/^marketing-/,''),r=rows.find(r=>r.id===id);if(!r)continue;const state=P.systemStatus(r),info=document.createElement('p');info.className='system-status31';info.innerHTML='<span class="pill '+(state.done?'g':'y')+'">'+esc(state.label)+'</span> '+esc(state.why)+'<small>Source: content/findings.json ? '+esc(r._at||r.foundAt||'Date not published')+'</small>';card.prepend(info);}return doc.innerHTML;};
+ V.marketing_systems=async()=>{const feed=await dbLoad('content','findings',5),rows=P.rows(feed),doc=fragment(await original.systems());for(const card of doc.querySelectorAll('[data-item24]')){const id=card.dataset.item24.replace(/^marketing-/,''),r=rows.find(r=>r.id===id);if(!r)continue;const state=P.systemStatus(r),info=document.createElement('p');info.className='system-status31';info.innerHTML='<span class="pill '+(state.done?'g':'y')+'">'+esc(state.label)+'</span> '+esc(state.why)+'<small>Source: content/findings.json · '+esc(r._at||r.foundAt||'Date not published')+'</small>';card.prepend(info);}return doc.innerHTML;};
  function polish(){const nativeReview=cur.tab==='bonus'||['construction','service'].includes(cur.tab)&&sub()==='review';if(nativeReview){for(const root of [view,...[...view.querySelectorAll('[data-ccview]')].map(n=>n.shadowRoot).filter(Boolean)]){for(const table of root.querySelectorAll('table')){table.classList.remove('stack-table27');table.classList.add('review-table31');if(!table.parentElement.classList.contains('review-scroll31')){const wrap=document.createElement('div');wrap.className='review-scroll31';table.before(wrap);wrap.append(table);}}if(root instanceof ShadowRoot&&!root.querySelector('#review-style31')){const style=document.createElement('style');style.id='review-style31';style.textContent='.review-scroll31{overflow-x:auto;max-width:100%}.review-table31{min-width:640px}.review-table31 th,.review-table31 td{white-space:nowrap}.review-table31 th:first-child,.review-table31 td:first-child{position:sticky;left:0;background:#154b34;z-index:1}';root.append(style);}}}
   if(TABS.marketing){const entry=TABS.marketing.find(r=>r[0]==='ideas');if(entry)entry[1]='Online presence work / ideas';}
  }
