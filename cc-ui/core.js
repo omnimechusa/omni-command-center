@@ -274,6 +274,10 @@
    kids.forEach((child,i)=>{child.style.setProperty('grid-column',(remainder&&i===count-remainder?String(cols-remainder+1)+' / ':'')+'span 2');});
   }
  }
+ // A button's color says what it does, the same on every card. Approve is always neon.
+ const buttonTones=[['approve',/^(?:approve|save edit \+ approve)\b/],['no',/^(?:reject|skip|dismiss|not now|remove|delete|cancel|no answer|lost)\b/],['claude',/^(?:ask claude|send to claude|have claude)\b/],['change',/^(?:edit|ask for changes|request fix|fix it|snooze|move to|review issue|push)\b/],['done',/^(?:done|mark done|save|talked to them|complete|send|reply)\b/],['look',/^(?:open|view|photos|learn more|refresh|see more|back to top|details|show)\b/]];
+ const buttonTone=text=>{const words=String(text||'').toLowerCase().replace(/^[^a-z0-9]+/,'').trim();return buttonTones.find(([,match])=>match.test(words))?.[0]||'';};
+ function toneButtons(root){for(const b of root.querySelectorAll('button,a.btn')){if(b.closest('[data-ccview],#native-tool,nav,.card-title53,.photo-box53')||b.matches('.on,[aria-pressed]'))continue;const tone=buttonTone(b.getAttribute('aria-label')||b.textContent);if(tone){if(b.dataset.btn58!==tone)b.dataset.btn58=tone;}else delete b.dataset.btn58;}}
  const watchedFrames=new WeakMap();
  function suspendFrames(root,value){const state=watchedFrames.get(root);if(state)state.suspended=value;}
  function frameCards(root,kind='standard'){
@@ -298,13 +302,13 @@
    // Container sections and charts are not item cards.
    if(card.matches('.dashboard-box24,.chart34,.chart-card,[data-chart]')||card.querySelector(':scope>canvas,:scope>.grid38'))continue;
    const sectionHasPhotos=hasPhotos(card.parentElement);
-   CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos?'photo':kind);
+   CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos&&card.dataset.noPhotos58==null?'photo':kind);
   }
   for(const n of root.querySelectorAll('[data-command-task]>b:first-child'))n.classList.add('needs-title');
   folds(root);
   for(const n of root.querySelectorAll(':is(.kpi,.tile38) :is(.l,small)'))if(n.textContent.trim()&&!n.closest('.note54')&&!n.querySelector('.v,.fact44,button')){n.classList.add('note54');n.dataset.tone=noteTone(n.textContent);}
   for(const card of root.querySelectorAll('.card-frame53'))syncPhotos(card);
-  balanceCards(root);sizeCards(root);
+  toneButtons(root);balanceCards(root);sizeCards(root);
  }
  // Folds remain native controls: open state, keyboard behavior and caret agree.
  if(typeof document!=='undefined')document.addEventListener('toggle',event=>{if(event.target.open&&event.target.closest('#view'))frameCards(event.target);},true);
@@ -337,5 +341,5 @@
  const fyi=/\b(?:pto (?:notice|approved|notification)|(?:vacation|time off) (?:approved|notice)|proposal (?:was |has been )?sent|password (?:was |has been )?(?:changed|updated)|newsletter|weekly digest|out of office)\b/i;
  function actionable(m){return !fyi.test(m.subject||m.t||'')&&!/\bunsubscribe\b/i.test(m.bodyPreview||'')}
  if(typeof document!=='undefined'){const initial=document.getElementById('view');if(initial)frameCards(initial);}
- window.CCUI={orderCards,suspendFrames,pageLists,balanceCards,headerFacts,folds,syncPhotos,CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
+ window.CCUI={buttonTone,toneButtons,orderCards,suspendFrames,pageLists,balanceCards,headerFacts,folds,syncPhotos,CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
 })();

@@ -738,3 +738,16 @@ body.cc-design[data-frame39] #view#view .finance-number56.below-zero57{color:var
 body.cc-design #view .page-age57{font-size:14px;color:var(--muted39);margin:12px 0 0}
 @media(max-width:679px){body.cc-design[data-frame39] #view#view .cash-headlines56.cash-headlines56{grid-template-columns:minmax(0,1fr)!important}}
 }
+
+/* Button colors by what the button does. Approve is neon with white words; the dark outline keeps them readable. */
+@layer board39 {
+body.cc-design #view#view :is(button,a.btn)[data-btn58]{--btn58:var(--outline39);background:color-mix(in srgb,var(--btn58) 38%,var(--surface39))!important;border:1px solid var(--btn58)!important;color:white!important}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=no]{--btn58:var(--problem39)}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=change]{--btn58:#F59E0B}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=look]{--btn58:var(--info39)}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=claude]{--btn58:#9B8CFF}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=done]{--btn58:var(--good39)}
+body.cc-design #view#view :is(button,a.btn)[data-btn58=approve]{background:var(--neon39)!important;border-color:var(--neon39)!important;color:white!important;font-weight:800!important;-webkit-text-stroke:3px var(--surface39);paint-order:stroke fill;letter-spacing:.02em!important}
+body.cc-design .health-line58{display:block;width:100%;height:40px;margin:8px 0;overflow:visible}
+body.cc-design .health-line58 polyline{fill:none;stroke:var(--neon39);stroke-width:2;vector-effect:non-scaling-stroke}
+}
