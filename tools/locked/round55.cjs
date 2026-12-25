@@ -15,7 +15,7 @@ const fieldStart=source3.indexOf('V.construction_field = async'),field=source3.s
 const forms=between(source3,'function formList(','X.openForms=');
 const serviceSales=between(source34,'/* Keep the original Sales controls','/* Finance data comes');
 const command=between(source34,'/* Command aggregates','/* Dispatch and warranty'),registry=between(read('app24.js'),' window.CCNeeds57=','\n let configured');
-const version=JSON.parse(read('version.json')).version;assert.equal(version,182);
+const version=JSON.parse(read('version.json')).version;assert.equal(version,183);
 for(const [file,text]of [['lib/update25.js','const BUILD='+version],['cc/lib/ccv.js','VER="'+version+'"'],['sw.js',"const SHELL = 'omni-cc-v"+version+"'"],['app17.js','?v='+version],['tools/test-round25.cjs','assert.equal(current,'+version+')']])assert(read(file).includes(text),file+' release');
 assert(read('package.json').includes('node tools/locked/round55.cjs'));
 assert(read('index.html').includes('name="omni-shell-version" content="'+version+'"'));
