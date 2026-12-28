@@ -39,6 +39,7 @@ const data={site:{docs:{a:latest,b:day('2026-12-23',72),c:day('2026-12-22',74)}}
   assert.equal(await post('draft').locator('[data-x="mpost"][data-a="approve"]').count(),1,'a website draft can be approved');
   assert.equal(await post('held').getByText('Approve').count(),0,'a held draft can not');assert.match(await post('held').innerText(),/Held, do not publish: The rule changed/);
   assert.equal(await page.locator('.photo-box53,.photo-empty53').count(),0,'words-only posts ask for no photos');
+  assert.deepEqual(await page.locator('.content-group57 > h3').allTextContents(),['Waiting on your OK (2)','On hold, being fixed (1)','Coming up (1)'],'one place to approve, posts and website words together');
   assert(!(await page.locator('#view').innerText()).includes('Did not go out'),'an approved website draft has no missed date');
   const look=await post('draft').locator('[data-btn58="approve"]').evaluate(n=>{const s=getComputedStyle(n);return [s.backgroundColor,s.color];});
   assert.deepEqual(look,['rgb(57, 255, 106)','rgb(255, 255, 255)']);
