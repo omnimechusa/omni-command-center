@@ -167,22 +167,54 @@
  };
  // R60: one failed refresh batch is one notice, never an action-inventory item.
  function sourceFailures60(failures){
-  const unique=new Map();
-  for(const f of failures){const error=f.error||f,name=f.name||error.sourceName||'Board information',path=error.requestPath||error.sourceKey27||name;if(!unique.has(path))unique.set(path,{name,error,path});}
+  const unique=new Map(),groups=new Map(),now=Date.now();
+  function add(name,error){
+   const path=error.requestPath||error.sourceKey27||name;
+   if(unique.has(path)){
+    if(error.sourceKey27)unique.get(path).keys.add(error.sourceKey27);
+    return;
+   }
+   const at=+new Date(error.failedAt60||now)||now;
+   const cause=error.needsSignIn?'signin':error.status??error.code??error.message??error.name;
+   const key=JSON.stringify([cause,Math.floor(at/60000)]);
+   if(!groups.has(key))groups.set(key,{at,rows:[],keys:new Set()});
+   const group=groups.get(key);
+   unique.set(path,group);
+   if(error.sourceKey27)group.keys.add(error.sourceKey27);
+   group.rows.push({name,error,path});
+  }
+  for(const f of failures){
+   const error=f.error||f;
+   add(f.name||error.sourceName||'Board information',error);
+  }
+  // data() can supply the saved value instead of rejecting the read.
+  if(typeof activeReads1204!=='undefined')for(const key of activeReads1204||[]){
+   const error=mem[key]?.failedRead60;
+   if(!error)continue;
+   const label=/wrap/i.test(key)?'Wrap-up':/todo|^tasks\.|^lists$/i.test(key)?'To Do':/bid/i.test(key)?'Bid board':
+    ({cal:'Calendar',inbox:'Email'})[key]||error.sourceName||'Board information';
+   add(label,error);
+  }
   if(!unique.size)return '';
-  const at=new Date(),time=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  const rows=[...unique.values()].map(f=>{
-   const id=String(++errorId),error=f.error;
-   errors.set(id,{error,tab:cur.tab,sub:sub()});
-   const stamp=error.lastGoodAt27||mem[error.sourceKey27]?.t,lastGood=stamp&&Number.isFinite(+new Date(stamp))?dfmt(stamp,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'not available in this session';
-   return '<li><span>'+esc(f.name)+'</span> <span>Last good: '+esc(lastGood)+'</span> '+button('Retry','error24','data-id="'+id+'" data-action="retry"')+'<small>'+esc(f.path)+'</small></li>';
+  const cards=[...groups.values()].map(({at,rows,keys})=>{
+   const time=new Date(at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+   const details=rows.map(({name,error,path})=>{
+    const id=String(++errorId);
+    errors.set(id,{error,tab:cur.tab,sub:sub(),single60:true});
+    const stamp=error.lastGoodAt27||mem[error.sourceKey27]?.t,lastGood=stamp&&Number.isFinite(+new Date(stamp))?dfmt(stamp,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'not available in this session';
+    return '<li><span>'+esc(name)+'</span> <span>Last good: '+esc(lastGood)+'</span> '+button('Retry','error24','data-id="'+id+'" data-action="retry"')+(error.requestPath?'<small>'+esc(path)+'</small>':'')+'</li>';
+   }).join('');
+   const message=rows.length+' source'+(rows.length===1?'':'s')+' didn\'t refresh at '+time+'. Your saved information is still showing.';
+   const batch=String(++errorId);
+   errors.set(batch,{tab:cur.tab,sub:sub(),keys});
+   return '<article class="card source-batch60"><h3>Sources didn\'t refresh</h3>'+CCUI.bubbles([{text:message,tone:'amber'}])+'<div class="acts">'+button('Retry all','retrySources60','data-id="'+batch+'"')+'</div><details data-source-details60><summary>Details</summary><ul>'+details+'</ul></details></article>';
   }).join('');
-  return '<details class="band24-source-errors"><summary>Sources that didn\'t refresh ('+unique.size+')</summary><article class="card source-batch60"><h3>Sources didn\'t refresh</h3>'+CCUI.bubbles([{text:unique.size+' source'+(unique.size===1?'':'s')+' didn\'t refresh at '+time+'. Your saved information is still showing.',tone:'amber'}])+'<div class="acts">'+button('Retry all','retrySources60','')+'</div><details data-source-details60><summary>Details</summary><ul>'+rows+'</ul></details></article></details>';
+  return '<details class="band24-source-errors"><summary>Sources that didn\'t refresh ('+unique.size+')</summary>'+cards+'</details>';
  }
  window.CCSourceFailures60=sourceFailures60;
- X.retrySources60=async()=>{
-  const keys=new Set(routeReads1204.get(cur.tab+'_'+sub())||[]);
-  for(const r of errors.values())if(r.tab===cur.tab&&r.sub===sub()&&r.error?.sourceKey27)keys.add(r.error.sourceKey27);
+ X.retrySources60=async(d={})=>{
+  const keys=d.id?errors.get(d.id)?.keys:routeReads1204.get(cur.tab+'_'+sub());
+  if(!keys)return;
   for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}
   await render();
  };
@@ -207,7 +239,7 @@
    if(/\/(?:calendar|calendarView|events)/.test(raw))return window.open('https://outlook.office.com/calendar/','_blank','noopener');
    return sheet('<h2>Source details</h2><p>'+esc(raw||r.error?.sourceKey27||'No source URL was supplied by this view.')+'</p><p>'+esc(r.error?.message||'Use Retry on the source card, or Fix it to queue its repair.')+'</p>');
   }
-  const epoch=CCProfiles.epoch;const keys=new Set([...(routeReads1204.get(r.tab+'_'+r.sub)||[]),r.error?.sourceKey27].filter(Boolean));for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}if(b){b.disabled=true;b.textContent='Retrying…';}try{if(cur.tab===r.tab&&sub()===r.sub)await render();}finally{if(epoch===CCProfiles.epoch&&b?.isConnected){b.disabled=false;b.textContent='Retry';}}
+  const epoch=CCProfiles.epoch;const keys=r.single60?new Set([r.error?.sourceKey27].filter(Boolean)):new Set([...(routeReads1204.get(r.tab+'_'+r.sub)||[]),r.error?.sourceKey27].filter(Boolean));for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}if(b){b.disabled=true;b.textContent='Retrying…';}try{if(cur.tab===r.tab&&sub()===r.sub)await render();}finally{if(epoch===CCProfiles.epoch&&b?.isConnected){b.disabled=false;b.textContent='Retry';}}
  };
  // R18 used to discard the drafter's folder; the original predictor remains available.
  let folderHistory={},senderLearn=[];
@@ -505,7 +537,7 @@
   const record=(sec,sub,r,t,why,ref)=>({sec,sub,ref:String(ref??r.id??r.key??t),t:String(t||'Item needs review'),why,due:r.due||r.expires||r.date||'',created:r.createdAt||r.foundAt||r.date,key:sec+':'+String(ref??r.id??r.key??t)});
   const add=(...args)=>rows.push(record(...args));
   const sourceNames=['Dispatch','Operating to-dos','Field reports','Visit reports','Daily check-ins','Quote approvals','Warranty callbacks','Maintenance materials','Service jobs','Material alerts','Permits and inspections','Bid decisions','Content approvals','Site checks','Review requests','Marketing systems','Marketing ideas','Plan actions','Purchase flags','Invoice and bill aging','Book balances'];
-  const run=async fn=>{const slot=sourceIndex++,list=[],epoch=CCProfiles.epoch;try{await fn((...args)=>list.push(record(...args)));needsCache57.set(slot,{epoch,rows:list});rows.push(...list);}catch(error){const saved=needsCache57.get(slot);if(saved?.epoch===epoch)rows.push(...saved.rows);problems.push({name:sourceNames[slot]||'Action items',error});}};
+  const run=async fn=>{const slot=sourceIndex++,list=[],epoch=CCProfiles.epoch;try{await fn((...args)=>list.push(record(...args)));needsCache57.set(slot,{epoch,rows:list});rows.push(...list);}catch(error){const saved=needsCache57.get(slot);if(saved?.epoch===epoch)rows.push(...saved.rows);if(error&&typeof error==='object')error.failedAt60??=Date.now();problems.push({name:sourceNames[slot]||'Action items',error});}};
   const active=d=>d&&(d.action==='dismiss'||d.action==='snooze'&&Date.parse(d.until)>Date.now());
   await Promise.all([
    run(async(add)=>{const [f,state]=await Promise.all([opsRead21('dispatch/week.json'),dbLoad('cc','dispatch-state27',0)]);for(const r of f.visits||[])if(!restore.closed(r)&&r.scheduled_local?.slice(0,10)===today&&!active(state.docs?.[r.id])&&(!r.people?.length||r.scheduled_end_local&&Date.parse(r.scheduled_end_local)<Date.now()&&!r.end)){
@@ -565,7 +597,7 @@
  };
  V.command_today=async()=>{
   if(!owner())return original.command_today();
-  const failures=[];const load=(name,fn,fallback)=>Promise.resolve().then(fn).catch(e=>{failures.push({name,error:e});return fallback;});
+  const failures=[];const load=(name,fn,fallback)=>Promise.resolve().then(fn).catch(e=>{if(e&&typeof e==='object')e.failedAt60??=Date.now();failures.push({name,error:e});return fallback;});
   const [glance,needs,calendar,chats,ideas,jobsite,lead,alerts,bids,queue,todos,inbox,chatStatus,incidents,findings,wrap,follow,personal]=await Promise.all([
    load('Today actions',()=>glance6(),[]),load('Needs you',()=>needs24(),[]),load('Calendar',()=>L.calendar(),{value:[]}),load('Work chats',()=>workItems(false),[]),load('Ideas',()=>dbLoad('parking','items'),{docs:{}}),load('Job pages',()=>boardRead18('jobsite/needs.json'),{}),load('Lead times',()=>L.lead(),null),load('Lead alerts',()=>L.leadAlerts(),{}),load('Sales',()=>L.bids(),{}),load('Systems',()=>L.queue(),{docs:{}}),load('To Do',async()=>{const l=await mainList();return l?(await L.tasks(l.id)).value||[]:[];},[]),load('Email',()=>L.inboxFull(),{value:[]}),load('Chat sessions',()=>boardRead18('cc/chat-status24.json'),{}),load('Incidents',()=>L.incidents(),[]),load('Systems findings',()=>review1204(),{docs:{}}),load('Wrap-up',()=>wrapModel(),null),load('Sales follow-ups',()=>L.followups(),{docs:{}}),load('Personal chats',()=>workItems(true),[])]);
   failures.push(...(window.CCNeeds57.failures||[]));

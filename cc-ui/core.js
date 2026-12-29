@@ -315,6 +315,8 @@
  if(typeof document!=='undefined')document.addEventListener('toggle',event=>{if(event.target.open&&event.target.closest('#view'))frameCards(event.target);},true);
  function folds(root){for(const summary of root.querySelectorAll('details>summary')){
   if(summary.closest('.stats38,.kpis,[data-ccview]'))continue;
+  // Show all names the entire list. Counting only its hidden tail gives a second, conflicting total.
+  if(summary.matches('.calls-all60>summary,.needs-all57>summary,.needs-nothing60>summary,[data-source-details60]>summary'))continue;
   const existing=summary.querySelector('.fold-count55'),count=existing||document.createElement('span');count.className='fact44 fold-count55';
   const match=!existing&&summary.textContent.match(/\((\d+)\)\s*$/),fold=summary.parentElement;
   if(match)count.dataset.declared55=match[1];

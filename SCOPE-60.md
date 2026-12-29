@@ -1,5 +1,5 @@
 # Round 60 scope — 2026-12-28
-Only CODEX-ROUND60.md items 1–4 are authorized. Fake data only. No version change, git, tests, installs, network, deletes or external writes. Host owns execution, screenshots, comparison and PR creation.
+Only CODEX-ROUND60.md items 1–4 are authorized. Fake data only. No version change or live service actions. This follow-up starts from the merged v185 implementation.
 
 | Item | Files / functions | Screen change |
 | --- | --- | --- |
@@ -10,25 +10,15 @@ Only CODEX-ROUND60.md items 1–4 are authorized. Fake data only. No version cha
 | Checks | tools/locked/round60.cjs (new), package.json (append exactly one command), tools/locked/baseline.json (changed-source hashes only if required) | Fake actual-owner checks at 1440, 1024, 390. Existing checks untouched. |
 | Memory | RULES.md (additions/status changes), SCOPE-60.md | R60-1 through R60-4, replacement status and honest host gates. |
 
-## Host gates and known old-check conflicts
-- tools/locked/round57.cjs line 30 requires test:locked to end in round57.cjs; Round 60 explicitly appends round60.cjs. Leave it untouched and report this conflict in the PR.
-- Existing R55-8A compact call/Next steps placement is superseded by R60-1; identify any conflicting existing check without changing it.
-- Host must execute npm test and npm run test:locked, inspect before/after at 1440 and 390 and all requested fake scenarios, attach pictures and open one PR. No acceptance or screenshots are certified by this worker.
+## Follow-up verification
 
-## NOT ASKED FOR
-Startup speed, sign-in alarm and full page-by-page work belong to Rounds 61–62.
+The v184 checks in round55.cjs line 109 and round57.cjs lines 30 and 133 expected the old placement, final script suffix and empty Finance box. The v185 merge already updated those checks. This follow-up only refreshes reviewed source hashes in baseline.json.
 
-Scope addition before edit: app31-results.js / section and paint is the actual owner of Results that need finishing and Done. Item 1 requires nonempty closed folds and item 2 shared result bubbles; preserve its polling, data and actions.
-
-Existing conflict: tools/locked/round55.cjs line 109 requires the compact call card, one-card width and Next steps below calls. R60-1 explicitly supersedes all three; leave the check unchanged and name it in the PR.
-
-## Worker handoff
-Source and fake checks authored; no suites or browser captures executed. The shared board decorator tags homogeneous groups as grid38: the existing CCUI.balanceCards owner now preserves the named call and area column owners. Baseline updates accept changed source hashes only and preserve all existing locked contracts.
-
-| Comparison gate | 1440 | 390 | Rule |
+| Surface | 1440 | 390 | Rule |
 | --- | --- | --- | --- |
-| Needs You order, cards and folds | Host before/after pictures pending | Host before/after pictures pending | R60-1, R60-2 |
-| Shared side list | Host before/after pictures pending | Host before/after pictures pending | R60-3 |
-| Source failure stack / expanded content | Host fake captures pending | Host fake captures pending | R60-4 |
+| Calls | Three columns under Next steps | One column under Next steps | R60-1 |
+| Caller continuation and phone links | Outlined and named | Outlined and named | R60-2 |
+| Section list | Four separate counts in the ten-call fixture | Collapsed behind Jump | R60-3 |
+| Expanded sources | Separate groups fit their rows | Rows wrap within each group | R60-4 |
 
-Status: blocked on host verification and the requested PR. Host must run npm test and npm run test:locked, preserve and report the two named old-contract conflicts, review and attach before/after pictures, then prepare the branch. needs_tom: On GitHub's prepared PR page, choose main as the base, attach the reviewed 1440/390 comparisons and click Create pull request. No PR was opened by this offline worker.
+Run node tools/test-needs-you.cjs for the current comparison, or pass a v184 checkout path for the original. Set CC_CAPTURE=1 to write pictures. It uses local owners, intercepted requests and synthetic records at 1440, 1024 and 390. Pictures are in docs/needs-you. The source checks exercise app.js saved reads and app24.js retries. They verify an individual retry, a group retry, mixed causes and minutes, and recovery. No claim of live data parity.
