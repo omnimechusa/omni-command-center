@@ -675,6 +675,7 @@ body.cc-design[data-frame39] #view#view .needs-areas60{display:grid!important;gr
 body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55){display:flex!important;flex-direction:column!important;height:var(--needs-box61)!important;min-height:0!important;overflow:hidden!important}
 body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55)>h2{flex:none;display:flex!important;align-items:center;gap:8px}
 body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55)>.dashboard-scroll24{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:10px 6px 4px 0!important;min-width:0}
+body.cc-design[data-frame39] #view#view .needs-board34>*{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
 body.cc-design[data-frame39] #view#view .calls-stack56>.calls-panel55{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
 body.cc-design #view .needs-area60 .needs-all57{display:contents}
 body.cc-design #view .needs-area60 .needs-all57::details-content{display:contents;content-visibility:visible}
