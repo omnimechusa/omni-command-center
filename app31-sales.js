@@ -86,13 +86,39 @@
  const outreachPath=()=>C.paths.boards+'/proposal/outreach.json',moneyPath=()=>ROOT+'/assistant/money-list.json';
  const dailyPerson=()=>CCProfiles.owner()?'Tom':({'lucas.barker@omnimechusa.com':'Lucas','jack@omnimechusa.com':'Jack'}[CCProfiles.email]||String(CCProfiles.profile?.name||'').split(' ')[0]);
  const day52=()=>P.pacificDay();
+ // CALL LIST WORDS — one owner, verbatim; opening Claude never submits this.
+ const CALL_LIST_WORDS61=`Build my call list for the next workday, and show it on my Command Center.
+
+1. Use my own Outlook mail, my own calendar, my own bids and my own jobs. Never use Tom's mail.
+2. Pick up to 10 people. One row per person, with everything open with them on that one row. Order: signed or verbal work waiting on something, running jobs that need an answer, live bids, then good customers I haven't talked to in 60 days or more.
+3. Leave out ROMs, anyone who replied in the last 2 days, and anyone I emailed or called in the last 10 days unless they owe me an answer.
+4. Each row needs a real name and a phone number you found in my mail, contacts or BuildOps. Never guess a number. No number means put "no number found".
+5. If I haven't talked to them by phone in 60 days, the first call is not about money. It is thanks, how is the year ending, and what is coming in 2027.
+6. Save it with the Microsoft 365 connector to SharePoint, OmniMech site, Shared Documents / Open Construction Projects / Claude outputs / boards / <my first name, lower case> / call-list.json. Make the folder if it is missing. Read the file first if it is already there, keep any results I logged, and roll the calls I didn't make to the top. Shape:
+{"schemaVersion":1,"updatedAt":"<UTC time>","by":"<my name>","day":"YYYY-MM-DD","calls":[{"id":"<day>-<company>","order":1,"company":"","person":"<one name only>","phone":"","why":"<one short line>","open":[{"kind":"bid or job","ref":"","name":"","amount":null,"due":null,"note":""}],"ask":"","opener":"<one line I can say out loud>","warm":true,"rolled":false,"status":"open","outcome":null}],"emails":[]}
+7. Don't send anything and don't change BuildOps. When it is saved, read it back, then tell me the names in order and ask if I want this built every weekday by 6 AM.`;
+ const teamCallBoard61=()=>!CCProfiles.owner()&&Object.values(window.CCTeams21?.people||{}).some(p=>p.email===CCProfiles.email);
+ const needsCallList61=own=>teamCallBoard61()&&(dailyPerson()!=='Lucas'||day52()>='2027-01-03')&&(!own||own.day<day52());
+ function requestCallList61(){return '<section class="calls-panel55 dashboard-box24" data-call-today55><h2>Call today</h2><article class="card" data-build-call-list61><h3>No call list for today. Want Claude to build it?</h3><div class="acts"><button class="btn" data-x="buildCallList61">Build my call list</button></div><p data-call-list-note61>Uses your own mail and jobs.</p></article></section>';}
+ // CardFrame owns the frame; the requested help line belongs below its action.
+ function placeCallListNote61(){for(const card of view.querySelectorAll('[data-build-call-list61]')){const footer=card.querySelector(':scope > .card-footer53'),note=card.querySelector('[data-call-list-note61]');if(footer&&note)footer.append(note);}}
+ X.buildCallList61=async()=>{
+  if(!teamCallBoard61()||dailyPerson()==='Lucas'&&day52()<'2027-01-03')return;
+  const filled='https://claude.ai/new?q='+encodeURIComponent(CALL_LIST_WORDS61),long=filled.length>1800;
+  let copy=null;if(long)try{copy=navigator.clipboard.writeText(CALL_LIST_WORDS61);}catch(error){copy=Promise.reject(error);}
+  const link=document.createElement('div');link.innerHTML=source1204(long?'https://claude.ai/new':filled,'Open Claude');link.firstElementChild.click();
+  if(copy)try{await copy;toast('Paste it in');}catch{sheet('<h2>Paste it in</h2><p>Copy these words, then paste them in Claude.</p><textarea readonly>'+esc(CALL_LIST_WORDS61)+'</textarea>');}
+ };
  // Everyone else has one list of their own, in their own folder, built on their own runs.
  const ownListPath=()=>C.paths.boards+'/'+CCProfiles.profile.dataRoot+'/call-list.json';
- async function ownList(){if(CCProfiles.owner()||!CCProfiles.profile?.dataRoot)return null;try{const value=await spJSON(ownListPath(),'no-store');return value?.schemaVersion===1&&value.byPerson?value:null;}catch{return null;}}
+ function ownShape61(value){if(value?.schemaVersion!==1||!/^\d{4}-\d{2}-\d{2}$/.test(value.day))throw Error('The daily call list could not be read.');if(value.byPerson)return value;if(!Array.isArray(value.calls)||!Array.isArray(value.emails))throw Error('The daily call list could not be read.');const name=dailyPerson();return {...value,byPerson:{[name]:{calls:value.calls.map(r=>({...r,covers:r.covers||(r.open||[]).filter(o=>o.kind!=='invoice').map(o=>({kind:o.kind,job:o.name,note:o.note||r.why,bidId:o.kind==='bid'?o.ref:'',status:''}))})),emails:value.emails}}};}
+ async function ownList(){if(CCProfiles.owner()||!CCProfiles.profile?.dataRoot)return null;try{return ownShape61(await spJSON(ownListPath(),'no-store'));}catch(error){if(error.status===404)return null;throw error;}}
  let dailyState=null;const dailyEdits=new Map(),dailyBusy=new Set();
  async function loadDaily(){
   dailyState=null;
-  const epoch=CCProfiles.epoch,name=dailyPerson(),own=await ownList();CCProfiles.stable(epoch);const file=P.cleanOutreach(own||await spJSON(outreachPath(),'no-store'));
+  const epoch=CCProfiles.epoch,name=dailyPerson(),own=await ownList();CCProfiles.stable(epoch);
+  if(needsCallList61(own)){dailyState={epoch,account:CCProfiles.email,request61:true,model:{calls:[],emails:[],counts:{calls:0,emails:0}}};return dailyState;}
+  const file=P.cleanOutreach(own||(!CCProfiles.owner()?{schemaVersion:1,day:day52(),byPerson:{}}:await spJSON(outreachPath(),'no-store')));
   CCProfiles.stable(epoch);let privateFile=null,privateError='';
   // Deliberately no shared data()/boardRead18 cache and no team request for the private file.
   if(name==='Tom'&&CCProfiles.owner())try{const value=await spJSON(moneyPath(),'no-store');if(value?.schemaVersion!==1||value.day!==file.day||!Array.isArray(value.calls)||!Array.isArray(value.emails))throw Error('Private list changed');privateFile=value;}catch{privateError='Invoice details and Tom\'s latest approvals could not be read. Refresh before saving or sending.';}
@@ -107,7 +133,7 @@
   const operations=ids.map(id=>{const previous=source.find(r=>r.id===id);if(!previous)throw Error('This row changed. Refresh the list.');const before={};for(const key of Object.keys(patch)){const exists=previous._present.includes(key);before[key]={exists,...(exists?{value:previous[key]}:{})};}return {id:list+':'+state.file.day+':'+id,patch,before};});
   if(!CCProfiles.owner()&&state.model.own){
    const fresh=await spJSON(ownListPath(),'no-store');CCProfiles.stable(epoch);if(fresh.day!==state.file.day)throw Error('The daily list changed. Refresh before saving.');
-   for(const id of ids){const target=fresh.byPerson?.[name]?.[list]?.find(r=>r.id===id);if(!target)throw Error('This row changed. Refresh the list.');Object.assign(target,patch);}
+   for(const id of ids){const target=(fresh.byPerson?.[name]?.[list]||fresh[list])?.find(r=>r.id===id);if(!target)throw Error('This row changed. Refresh the list.');const before=operations.find(op=>op.id===list+':'+state.file.day+':'+id).before;for(const [key,expected]of Object.entries(before))if(Object.hasOwn(target,key)!==expected.exists||expected.exists&&JSON.stringify(target[key])!==JSON.stringify(expected.value))throw Error('A newer result is already saved. Refresh this list.');Object.assign(target,patch);}
    await CCTeamDrive27.fileWrite('call-list.json',JSON.stringify(fresh));CCProfiles.stable(epoch);return {pending:false};
   }
   if(!CCProfiles.owner()){
@@ -155,6 +181,7 @@
  const tomBoard=()=>CCProfiles.owner()&&CCProfiles.email===CCOwner22.tom&&CCOwner22.boardIdentity()===CCOwner22.tom;
  function dailyHtml(state){
   if(!callBoard()||!state||state.epoch!==CCProfiles.epoch)return '';
+  if(state.request61)return requestCallList61();
   const m=state.model,finished=P.callDone,open=m.calls.filter(r=>!finished(r)),done=m.calls.filter(finished);
   if(!CCProfiles.owner()&&!m.calls.length&&!m.emails.length&&!m.nextSteps.near)return '';
   const steps=m.nextSteps;
@@ -163,8 +190,9 @@
  }
  async function panel(state){
   if(!callBoard())return '';
+  if(state?.request61)return dailyHtml(state);
   if(!state)return !CCProfiles.owner()?'':'<section class="calls-panel55 dashboard-box24" data-call-today55><h2>Call today</h2><p>The daily call list could not be read. Refresh to retry.</p><details data-email-today55><summary>Email today</summary><p>The daily email list could not be read.</p></details></section>';
-  const epoch=CCProfiles.epoch;const [followups,bids]=await Promise.all([L.followups().catch(()=>null),L.bids?.().catch(()=>null)]);CCProfiles.stable(epoch);
+  const epoch=CCProfiles.epoch;const [followups,bids]=window.CCStart61?[CCStart61.slot('call follow-ups',()=>L.followups().catch(()=>null),null),CCStart61.slot('call bids',()=>L.bids?.().catch(()=>null),null)]:await Promise.all([L.followups().catch(()=>null),L.bids?.().catch(()=>null)]);CCProfiles.stable(epoch);
   dailyFollowups=new Map(P.rows(followups).map(r=>[r.id,r]));dailyBids=new Map(P.rows(bids).map(r=>[r.id,r]));return dailyHtml(state);
  }
  V.sales_followups=()=>openBids();
@@ -190,6 +218,7 @@
  async function loadSignature(){const key=CCProfiles.cacheKey,epoch=CCProfiles.epoch;if(!signatureLoads.has(key))signatureLoads.set(key,(CCProfiles.owner()?tomSignature.load():CCTeamData24.signature()).catch(()=>''));const value=await signatureLoads.get(key);CCProfiles.stable(epoch);signatureKey=key;signature=value;return value;}
 
  async function decorate(){
+  placeCallListNote61();
   if(cur.tab!=='sales'&&!(cur.tab==='command'&&sub()==='today'&&tomBoard()))return;const epoch=CCProfiles.epoch;
   if(signatureKey!==CCProfiles.cacheKey)await loadSignature();
   if(epoch!==CCProfiles.epoch)return;

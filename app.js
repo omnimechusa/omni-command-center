@@ -50,11 +50,27 @@ function requestFailure23(method,path,status,cause,alreadyLogged=false){
  return Object.assign(CCOwner22.mailError(path,status,'Microsoft 365: '+status+' '+String(cause||'')),{status,requestPath:url,requestMethod:method,sourceName:record.source});
 }
 const fetchBefore23=window.fetch.bind(window);
+// R61: one refresh owns its reads. Only this browser session holds saved data;
+// account + current code policy are part of every saved key (never a shared cache).
+const CCStart61=window.CCStart61={
+ generation:0,route:'auth',files:new Map(),slots:new Map(),lastSlots:new Map(),failures:new Map(),dirtyData:false,busy:0,queue:[],validating:0,rendering:false,progressive:false,timer:0,ready:false,dirty:false,
+ savedKey(key){return 'omni.r61.'+encodeURIComponent(CCProfiles.cacheKey)+'|'+key;},
+ saved(key,value){try{if(arguments.length===2)sessionStorage.setItem(this.savedKey(key),JSON.stringify(value));else return JSON.parse(sessionStorage.getItem(this.savedKey(key))||'null');}catch{}return null;},
+ begin(){if(this.progressive)return;clearTimeout(this.timer);this.timer=0;this.generation++;this.route=cur.tab+'_'+sub();this.files.clear();this.slots.clear();this.failures.clear();this.ready=false;this.dirty=false;this.dirtyData=false;},
+ async read(fn,priority=1){await new Promise(resolve=>{const enter=()=>{this.busy++;resolve();};if(this.busy<6)enter();else this.queue.push({enter,route:this.route,priority});});try{return await fn();}finally{this.busy--;if(this.queue.length){const current=this.queue.filter(item=>item.route===this.route);const pool=current.length?current:this.queue;const next=pool.reduce((best,item)=>item.priority<best.priority?item:best);this.queue.splice(this.queue.indexOf(next),1)[0].enter();}}},
+ repaint(){this.dirty=true;if(this.timer||!this.ready)return;const epoch=CCProfiles.epoch,route=cur.tab+'_'+sub();this.timer=setTimeout(async()=>{this.timer=0;if(epoch!==CCProfiles.epoch||route!==cur.tab+'_'+sub())return;if(document.hidden||liveBusy()||this.validating){this.timer=setTimeout(()=>{this.timer=0;this.repaint();},document.hidden?1000:250);return;}this.dirty=false;if(this.dirtyData){this.slots.clear();this.dirtyData=false;}this.progressive=true;try{await render();}finally{this.progressive=false;}},80);},
+ // Independent card reads never wait for a sibling's request. A settled slot is
+ // reused until the next user/timed refresh, including a failed read.
+ slot(name,fn,fallback){const key=CCProfiles.cacheKey+'|'+name;let slot=this.slots.get(key);if(!slot){const epoch=CCProfiles.epoch,generation=this.generation;slot={value:this.lastSlots.has(key)?this.lastSlots.get(key):fallback};this.slots.set(key,slot);slot.pending=Promise.resolve().then(fn).then(value=>{CCProfiles.stable(epoch);slot.value=value;if(generation===this.generation){this.lastSlots.set(key,value);this.failures.delete(key);}slot.done=true;},error=>{slot.error=error;if(generation===this.generation)this.failures.set(key,{name:name.replace(/^(?:needs|command):/,''),error});slot.done=true;}).finally(()=>{if(epoch===CCProfiles.epoch&&generation===this.generation)this.repaint();});}return slot.value;},
+ badges(fn){if(!this.ready||this.rendering)return Promise.resolve();return fn();}
+};
 window.fetch=async function(input,options={}){
  const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
  const controller27=tracked&&!options.signal&&!input?.signal?new AbortController():null;
- const deadline27=controller27?setTimeout(()=>controller27.abort(),30000):null;
- try{const result=await fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
+ // The 30 seconds count from when the request leaves, not while it waits its turn in line.
+ let deadline27=null;const arm61=()=>{if(controller27&&deadline27===null)deadline27=setTimeout(()=>controller27.abort(),30000);};
+ if(!tracked||method.toUpperCase()!=='GET'||CCStart61.busy<6)arm61();
+ try{const invoke=()=>{arm61();return fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);};const result=await (tracked&&method.toUpperCase()==='GET'?CCStart61.read(async()=>{const response=await invoke();if(response.clone)await response.clone().arrayBuffer();return response;},/\/people\/.*\.json/.test(url.pathname)?-2:/(?:call-list|outreach|money-list)\.json|\/(?:todo|mailFolders\/inbox)(?:\/|$)|mail-stats/i.test(url.pathname)?0:1):invoke());if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
  catch(error){if(tracked){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,0,error?.message);error.__ccFailureLogged23=true;}throw error;}
  finally{if(deadline27)clearTimeout(deadline27);}
 };
@@ -86,6 +102,40 @@ function signInError(error) {
   return failure;
 }
 function profileDiagnostic22(){return profileLoadFailure22?'<div class="profile-error22" role="alert"><p>Signed in as '+esc(profileLoadFailure22.username)+'</p><p>Profile read: '+esc(profileLoadFailure22.path)+'</p><p>Request: '+esc(profileLoadFailure22.request||'Profile validation; no failed HTTP request')+'</p><p>Status: '+esc(profileLoadFailure22.status)+' · '+esc(profileLoadFailure22.message)+'</p></div>':'';}
+const profileTransient61=error=>error?.status===0||error?.status===429||error?.status>=500&&error?.status<=599||!error?.status&&/Failed to fetch|network/i.test(error?.message||'');
+async function retryProfile61(read,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+ for(let attempt=0;;attempt++)try{return await read();}catch(error){if(attempt===3||!profileTransient61(error))throw error;await wait(Math.max([1000,3000,8000][attempt],Number(error.retryAfter61)||0));}
+}
+function loadProfile61(username){
+ const identity=username.toLowerCase(),path=C.paths.boards+'/people/'+identity+'.json',key='omni.r61.profile.'+identity;
+ const configured=typeof CCTeams21!=='undefined'?CCTeams21.forIdentity(identity,new URLSearchParams(location.search).get('person')):null;
+ let saved;try{saved=CCProfiles.savedProfile?.(JSON.parse(sessionStorage.getItem(key)||'null'),identity);}catch{}
+ if(CCProfiles.email!==identity||JSON.stringify(CCProfiles.profile)!==JSON.stringify(saved||configured))CCProfiles.set(saved||configured,identity);
+ const epoch=CCProfiles.epoch;
+ // Keep the signed-in account usable while transient profile reads back off.
+ const first=Promise.resolve().then(()=>spJSON(path,'no-store'));let attempted=false;
+ const pending=retryProfile61(()=>{if(!attempted){attempted=true;return first;}return spJSON(path,'no-store');}).then(profile=>{
+  CCProfiles.stable?.(epoch);if(!profile||Array.isArray(profile)||typeof profile!=='object')throw Error('Profile file did not contain a profile object');
+  if(profile.email?.toLowerCase()!==identity)throw Error('Profile identity mismatch');
+  const safe=CCProfiles.savedProfile?.(profile,identity);if(!safe)throw Error('Profile identity or role is invalid');
+  try{sessionStorage.setItem(key,JSON.stringify(safe));}catch{}
+  if(JSON.stringify(CCProfiles.profile)!==JSON.stringify(safe))CCProfiles.set(safe,identity);
+  if(safe.todoList)C.todoMain=safe.todoList;
+  profileLoadFailure22=null;window.CCNeeds57?.profileRecovered61?.();
+ }).catch(error=>{
+  // Microsoft is already taking this page to sign-in: stop here, as before R61.
+  if(error?.redirectPending23)throw error;
+  if(CCProfiles.email!==identity)return;
+  profileLoadFailure22={username:identity,path,request:error?.requestPath||null,status:error?.status??'profile-validation',message:error?.message||String(error),transient61:profileTransient61(error)||Number.isFinite(error?.status)&&![401,403,404].includes(error.status)};
+  console.error('[Command Center profile load failed]',identity,profileLoadFailure22.status,error);
+ }).finally(()=>{if(CCProfiles.email===identity)window.CCStart61?.repaint();});
+ // A cold start waits for the first answer only. Cached accounts paint without
+ // that wait; retry backoff never holds the first page behind an unavailable file.
+ pending.first61=first.then(()=>pending,error=>profileTransient61(error)?undefined:pending);pending.saved61=!!saved;
+ // With a saved profile nobody waits on these, so a sign-in redirect must not surface as an unhandled error.
+ pending.catch(()=>{});pending.first61.catch(()=>{});
+ return pending;
+}
 window.CCSignIn = async function () {
   if (signInBusy) return;
   signInBusy = true;
@@ -147,14 +197,7 @@ async function initAuth() {
   if (account) {
     profileLoadFailure22 = null;
     CCProfiles.set(null,account.username);
-    try { const configured=CCTeams21.forIdentity(account.username,new URLSearchParams(location.search).get('person'));let profile;try{profile=await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store');}catch(error){if(!configured||configured.role==='owner')throw error;console.warn('[Team profile fallback]',account.username,error.status||'',error.message);profile=configured;}if(!profile||typeof profile!=='object')throw new Error('Profile file did not contain a profile object');CCProfiles.set(profile,account.username); }
-    catch (error) {
-      if(error?.redirectPending23)throw error;
-      if(window.CCStorage23?.isQuota(error)){await CCStorage23.purgeOnce();console.warn('[Optional authentication storage unavailable; profile retry]',account.username);try{CCProfiles.set(await spJSON(C.paths.boards+'/people/'+account.username.toLowerCase()+'.json','no-store'),account.username);}catch(retry){if(!CCStorage23.isQuota(retry))throw retry;}return true;}
-      profileLoadFailure22 = {username:account.username,path:C.paths.boards+'/people/'+account.username.toLowerCase()+'.json',request:error?.requestPath||null,status:error?.status||error?.errorCode||String(error?.message||error).match(/\b[45]\d\d\b/)?.[0]||'profile-validation',message:error?.message||String(error)};
-      console.error('[Command Center profile load failed]', account.username, profileLoadFailure22.status, error);
-      CCProfiles.set(null,account.username);
-    }
+    const profilePending61=loadProfile61(account.username);if(!CCProfiles.profile)await profilePending61;else if(!profilePending61.saved61)await profilePending61.first61;
     Object.keys(mem).forEach(key=>delete mem[key]);
     if(CCProfiles.profile?.todoList)C.todoMain=CCProfiles.profile.todoList;
   }
@@ -192,12 +235,13 @@ async function g(path, opt = {}) {
   CCProfiles.stable(identity);
   if (opt.body && typeof opt.body !== 'string') { h['Content-Type'] = 'application/json'; opt.body = JSON.stringify(opt.body); }
   let r;
-  for (let i = 0; i < 3; i++) {
+  const profileRead61=/\/people\/[^/]+\.json:\/content/.test(decodeURIComponent(path));
+  for (let i = 0; i < (profileRead61?1:3); i++) {
     try{r = await fetch(path.startsWith('http') ? path : GRAPH + path, {method: opt.method || 'GET', headers: h, body: opt.body, cache: opt.cache});}catch(e){throw requestFailure23(opt.method||'GET',path,0,e?.message,e?.__ccFailureLogged23);}
-    if (r.status !== 429 && r.status !== 503) break;
+    if (profileRead61 || r.status !== 429 && r.status !== 503) break;
     await new Promise(res => setTimeout(res, 1500 * (i + 1)));
   }
-  if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error?.message||''; } catch (_) {} throw requestFailure23(opt.method||'GET',path,r.status,m,r.__ccFailureLogged23); }
+  if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error?.message||''; } catch (_) {} const error=requestFailure23(opt.method||'GET',path,r.status,m,r.__ccFailureLogged23);const retryAfter=r.headers.get('Retry-After');error.retryAfter61=retryAfter?(Number.isFinite(Number(retryAfter))?Number(retryAfter)*1000:Math.max(0,Date.parse(retryAfter)-Date.now())):0;throw error; }
   CCProfiles.stable(identity);
   if (opt.raw) return r;
   if (r.status === 204) return null;
@@ -208,8 +252,29 @@ async function g(path, opt = {}) {
 }
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
 const spItem = p => `/drives/${C.driveId}/root:/${enc(p)}:`;
-async function spText(p, cache) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true, cache}); return CCProfiles.projectText(p,CCProfiles.stable(identity,DEMO ? r : await r.text())); }
-async function spBuf(p) { const identity=CCProfiles.epoch,r = await g(spItem(p) + '/content', {raw: true}); return CCProfiles.stable(identity,DEMO ? r : await r.arrayBuffer()); }
+async function spText(p, cache) {
+ const identity=CCProfiles.epoch,key=CCProfiles.cacheKey+'|'+p,profile=/\/people\/[^/]+\.json$/.test(p),reading=CCStart61.rendering&&!CCStart61.validating&&!profile;
+ const read=async()=>{
+  // Graph's size metadata lets the first visit defer a large file without
+  // downloading it to discover its size. Remember that size for this session.
+  if(!profile&&!DEMO&&(reading||cur.tab==='command'&&sub()==='today')){let size=CCStart61.saved('size:'+p);if(size==null){const meta=await g(spItem(p)+'?$select=size');size=Number(meta.size)||0;CCStart61.saved('size:'+p,size);}if(size>500000&&cur.tab==='command'&&sub()==='today'&&!/\/call-list\.json$/.test(p))throw Object.assign(Error('This large file loads when its tab opens.'),{deferred61:true,sourceName:p});}
+  const r=await g(spItem(p)+'/content',{raw:true,cache}),text=CCProfiles.projectText(p,CCProfiles.stable(identity,DEMO?r:await r.text()));if(reading){CCStart61.saved('file:'+p,{text,bytes:new TextEncoder().encode(text).length});CCStart61.failures.delete(key);CCStart61.dirtyData=true;}return text;
+ };
+ if(!reading)return read();
+ if(CCStart61.files.has(key))return CCStart61.files.get(key);
+ const saved=CCStart61.saved('file:'+p);
+ // Content sizes learned in this session gate later aggregate reads. A large
+ // source is only consumed by its own area; no hidden-tab badge may fetch it.
+ if(saved?.bytes>500000&&cur.tab==='command'&&sub()==='today'&&!/\/call-list\.json$/.test(p))throw Object.assign(Error('This large file loads when its tab opens.'),{deferred61:true,sourceName:p});
+ const pending=read().catch(error=>{if(identity===CCProfiles.epoch){CCStart61.failures.set(key,{name:p.split('/').pop().replace(/[-_]/g,' '),error});CCStart61.repaint();}throw error;});CCStart61.files.set(key,pending);
+ if(saved?.text!=null){CCStart61.files.set(key,Promise.resolve(saved.text));void pending.then(text=>{CCStart61.files.set(key,Promise.resolve(text));CCStart61.dirtyData=true;CCStart61.repaint();},()=>{});return saved.text;}
+ return pending;
+}
+async function spBuf(p) {
+ const identity=CCProfiles.epoch,key=CCProfiles.cacheKey+'|buffer:'+p,reading=CCStart61.rendering&&!CCStart61.validating;
+ const read=async()=>{if(!DEMO&&cur.tab==='command'&&sub()==='today'){let size=CCStart61.saved('size:'+p);if(size==null){size=Number((await g(spItem(p)+'?$select=size')).size)||0;CCStart61.saved('size:'+p,size);}if(size>500000)throw Object.assign(Error('This large file loads when its tab opens.'),{deferred61:true,sourceName:p});}const r=await g(spItem(p)+'/content',{raw:true});return CCProfiles.stable(identity,DEMO?r:await r.arrayBuffer());};
+ if(!reading)return read();if(!CCStart61.files.has(key))CCStart61.files.set(key,read());const buffer=await CCStart61.files.get(key);return buffer.slice?buffer.slice(0):buffer;
+}
 function safeJSON(t) { try { return JSON.parse(t); } catch (_) { return JSON.parse(t.replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\\n' : c === '\t' ? '\\t' : ' ')); } }
 async function spJSON(p, cache) { try{return safeJSON(await spText(p, cache));}catch(error){if(error&&typeof error==='object'){error.requestPath=error.requestPath||GRAPH+spItem(p)+'/content';error.sourceName=error.sourceName||p;}throw error;} }
 const board = f => C.paths.boards + '/' + CCProfiles.scoped(f);
@@ -220,16 +285,20 @@ let activeReads1204 = null;
 async function data(key, fn, maxAgeMin = 5) {
   const identity=CCProfiles.epoch;
   activeReads1204?.add(key);
+  if(!mem[key]){const saved=CCStart61.saved('data:'+key);if(saved&&Number.isFinite(saved.t))mem[key]={...saved,forceRefresh27:true};}
   const m = mem[key],backoff=sourceBackoff27.get(CCProfiles.cacheKey+'|'+key);
   if(backoff&&Date.now()<backoff.until){if(m)return m.v;throw backoff.error;}
   if (m && !m.forceRefresh27 && (Date.now() - m.t) / 6e4 < maxAgeMin) return m.v;
   const pendingKey27=identity+'|'+CCProfiles.cacheKey+'|'+key;
-  if(sourceInflight27.has(pendingKey27))return sourceInflight27.get(pendingKey27);
+  if(sourceInflight27.has(pendingKey27))return CCStart61.rendering&&!CCStart61.validating&&m?m.v:sourceInflight27.get(pendingKey27);
+  if(CCStart61.rendering&&!CCStart61.validating&&m?.attemptGeneration61===CCStart61.generation)return m.v;
+  if(m)m.attemptGeneration61=CCStart61.generation;
   const pending27=(async()=>{
-    try { const v = CCProfiles.stable(identity,await fn()); sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
+    try { const v = CCProfiles.stable(identity,await fn()); sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);mem[key] = {v, t: Date.now(), maxAgeMin,attemptGeneration61:CCStart61.generation};CCStart61.saved('data:'+key,mem[key]);CCStart61.dirtyData=true; return v; }
     catch (e) { CCProfiles.stable(identity);if(e&&typeof e==='object'){e.sourceKey27=key;e.lastGoodAt27=m?.t||null;}if([403,404].includes(e.status))sourceBackoff27.set(CCProfiles.cacheKey+'|'+key,{until:Number.POSITIVE_INFINITY,error:e});if(m){if(m.v&&typeof m.v==='object'){m.v.__stale=when(m.t);m.v.__sourceFailure={source:key,date:new Date(m.t).toISOString(),why:e.message,path:e.requestPath};}return m.v;}throw e; }
   })();
   sourceInflight27.set(pendingKey27,pending27);
+  if(CCStart61.rendering&&!CCStart61.validating&&m){void pending27.catch(()=>{}).finally(()=>{if(identity===CCProfiles.epoch)CCStart61.repaint();if(sourceInflight27.get(pendingKey27)===pending27)sourceInflight27.delete(pendingKey27);});return m.v;}
   try{return await pending27;}finally{if(sourceInflight27.get(pendingKey27)===pending27)sourceInflight27.delete(pendingKey27);}
 }
 
@@ -579,6 +648,7 @@ async function render() {
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
   useReviewLink59();
   document.body.classList.remove('account-blocked23');
+  CCStart61.rendering=true;
   const my = ++seq; view.removeAttribute('data-restored');refreshSeat();
   paintNav();
   const key = cur.tab + '_' + sub(), same = key === lastKey && view.children.length && !view.querySelector('.loading'), y = window.scrollY;
@@ -596,7 +666,7 @@ async function render() {
       scheduleRouteRefresh12(key,routeReads1204.get(key)||new Set());
       return;
     }
-    view.inert = true;
+    view.inert = false;
     view.setAttribute('aria-busy', 'true');
   } else if (!same) { rememberDOM33(); lastPaintedHtml = ''; view.innerHTML = '<div class="loading">Loading…</div>'; }
   lastKey = key;
@@ -610,7 +680,9 @@ async function render() {
     const wire = W[key] || W[cur.tab];
     const reuse = showCached && cached.html === html;
     if (!reuse && (!same || html !== lastPaintedHtml)) {
+      const folds61=same?rememberFolds61(view):new Map();
       view.innerHTML = html;
+      restoreFolds61(view,folds61);
       lastPaintedHtml = html;
       wire?.();
     }
@@ -618,7 +690,7 @@ async function render() {
     if(!reuse){window.CCPresentation.present();CCRound9.present(view,cur.tab,sub());}
     showRouteSource(cur.tab);
     showRouteFreshness(key, reads);
-    if (same) window.scrollTo(0, y);
+    if (same) {window.scrollTo(0,y);requestAnimationFrame(()=>{if(lastKey===key&&my===seq)window.scrollTo(0,y);});}
     paintNav();
   } catch (e) { if (my === seq) {
     lastPaintedHtml = '';
@@ -627,9 +699,18 @@ async function render() {
   } }
   finally {
     if (activeReads1204 === reads) { routeReads1204.set(key,reads); activeReads1204=null; }
-    if (my === seq) { view.inert = false; view.removeAttribute('aria-busy'); $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads); }
+    if (my === seq) { CCStart61.rendering=false;CCStart61.ready=true;view.inert = false; view.removeAttribute('aria-busy'); $('#refresh').classList.remove('spin'); $('#stamp').textContent = time(new Date()); scheduleRouteRefresh12(key, reads);if(CCStart61.dirty)CCStart61.repaint(); }
   }
 }
+function foldKey61(node){
+ if(node.id||node.dataset.list18||node.dataset.fold24)return node.id||node.dataset.list18||node.dataset.fold24;
+ const card=node.parentElement?.closest('[data-needs-key57],[data-daily-call52],[data-report-key27],article,.card');
+ const identity=card?.dataset.needsKey57||card?.dataset.dailyCall52||card?.dataset.reportKey27||card?.id||card?.querySelector('h2,h3,.t')?.textContent.trim()||'';
+ const summary=node.querySelector(':scope > summary')?.textContent.replace(/\(\d+\)|\s+\d+$/g,'').trim()||'';
+ const parent=node.parentElement?.closest('details');return [parent?foldKey61(parent):'',identity,summary].join('|');
+}
+function rememberFolds61(root){return new Map([...root.querySelectorAll('details')].map(node=>[foldKey61(node),node.open]));}
+function restoreFolds61(root,saved){for(const node of root.querySelectorAll('details')){const key=foldKey61(node);if(saved.has(key))node.open=saved.get(key);}}
 const staleNote = d => d && d.__stale ? `<div class="muted center">Offline copy from ${esc(d.__stale)}</div>` : '';
 function showRouteFreshness(key, reads) {
   const items = [...reads].map(k => [k, mem[k]]).filter(([,m]) => m?.t);
