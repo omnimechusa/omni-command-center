@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync('app.js','utf8'),start=source.indexOf('window.fetch=async function('),end=source.indexOf('\nconst store =',start);
 assert(start>0&&end>start,'Production request boundary must exist');
-function setup(network){const timers=[],cleared=[],failures=[],context={window:{},CCStart61:{busy:0,read:fn=>fn()},location:{href:'https://board.test/app/'},URL,AbortController,setTimeout:fn=>(timers.push(fn),timers.length),clearTimeout:id=>cleared.push(id),fetchBefore23:network,requestFailure23:(...args)=>failures.push(args)};vm.runInNewContext(source.slice(start,end),context);return {context,timers,cleared,failures};}
+function setup(network){const timers=[],cleared=[],failures=[],context={window:{},CCStart61:{busy:0,limit:16,read:fn=>fn()},location:{href:'https://board.test/app/'},URL,AbortController,setTimeout:fn=>(timers.push(fn),timers.length),clearTimeout:id=>cleared.push(id),fetchBefore23:network,requestFailure23:(...args)=>failures.push(args)};vm.runInNewContext(source.slice(start,end),context);return {context,timers,cleared,failures};}
 (async()=>{
  let signal;const fast=setup(async(url,opt)=>{signal=opt.signal;return {ok:true};});await fast.context.window.fetch('https://graph.microsoft.com/v1.0/me');assert(signal);assert.equal(fast.timers.length,1);assert.deepEqual(fast.cleared,[1]);assert.equal(fast.failures.length,0);
  const stalled=setup((url,opt)=>new Promise((resolve,reject)=>opt.signal.addEventListener('abort',()=>reject(Object.assign(Error('request aborted'),{name:'AbortError'})),{once:true})));

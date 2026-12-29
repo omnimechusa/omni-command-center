@@ -148,7 +148,7 @@
  function CardFrame(card,kind='standard'){
   if(card.classList.contains('card-frame53'))return card;
   if(card.tagName==='DETAILS')card.open=true;
-  card.classList.add('card-frame53');card.dataset.cardKind53=kind;
+  card.classList.add('card-frame53');card.dataset.cardKind53=kind;if(card.querySelector('textarea'))card.classList.add('typing61');
   const title=card.querySelector(':scope>h2,:scope>h3,:scope>h4,:scope>.t,:scope>b,:scope>strong,:scope>.needs-title,:scope>.row .t,:scope>.row>h3,:scope>.row>b,:scope>.grow>.t,:scope>.chat-heading24,:scope>.title39,:scope>summary');
   const head=document.createElement('div');head.className='card-title53';head.tabIndex=0;head.setAttribute('role','button');
   head.title=title?.textContent.trim()||'Untitled';head.setAttribute('aria-label',head.title);
@@ -313,6 +313,7 @@
   folds(root);
   for(const n of root.querySelectorAll(':is(.kpi,.tile38) :is(.l,small)'))if(n.textContent.trim()&&!n.closest('.note54')&&!n.querySelector('.v,.fact44,button')){n.classList.add('note54');n.dataset.tone=noteTone(n.textContent);}
   for(const card of root.querySelectorAll('.card-frame53'))syncPhotos(card);
+  for(const grid of root.querySelectorAll('.card-grid31'))grid.classList.toggle('columns61',!!grid.querySelector(':scope>details.r24-list'));
   toneButtons(root);balanceCards(root);sizeCards(root);
  }
  // Folds remain native controls: open state, keyboard behavior and caret agree.

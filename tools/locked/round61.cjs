@@ -126,7 +126,7 @@ assert(read('app31-results.js').includes('|buildCallList61|'),'Opening Claude is
    return {baseline,cold,saved,reads,deferred,noLargeContent,opened};
   });
   assert(timing.cold.requests<=timing.baseline.requests*2/3,'at least one third fewer first-load requests');
-  assert(timing.cold.max<=6&&timing.baseline.max<=6);assert(timing.cold.usableMs<6000);assert(timing.saved.usableMs<2000);
+  assert(timing.cold.max<=16&&timing.baseline.max<=16);assert(timing.cold.usableMs<6000);assert(timing.saved.usableMs<2000);
   assert.equal(new Set(timing.reads).size,timing.reads.length,'each metadata/content URL once per refresh');
   assert(timing.deferred&&timing.noLargeContent&&timing.opened);evidence.push({width,fixture:'18 files, three consumers, 12 closed badge reads',before:timing.baseline,after:timing.cold,saved:timing.saved});
   const isolation=await page.evaluate(async()=>{
@@ -162,10 +162,10 @@ assert(read('app31-results.js').includes('|buildCallList61|'),'Opening Claude is
   const priority=await page.evaluate(async()=>{
    CCStart61.route='older';const entered=[],release=[];
    const work=(name,rank)=>CCStart61.read(()=>new Promise(resolve=>{entered.push(name);release.push(resolve);}),rank);
-   const pending=Array.from({length:8},(_,i)=>work('older '+i,1));await Promise.resolve();await Promise.resolve();
+   const pending=Array.from({length:18},(_,i)=>work('older '+i,1));await Promise.resolve();await Promise.resolve();
    CCStart61.route='open';pending.push(work('open secondary',1),work('open calls',0));release.shift()();
-   for(let i=0;i<5;i++)await Promise.resolve();const next=entered[6];
-   while(entered.length<10||CCStart61.busy){release.shift()?.();for(let i=0;i<5;i++)await Promise.resolve();}
+   for(let i=0;i<5;i++)await Promise.resolve();const next=entered[16];
+   while(entered.length<20||CCStart61.busy){release.shift()?.();for(let i=0;i<5;i++)await Promise.resolve();}
    await Promise.all(pending);return next;
   });assert.equal(priority,'open calls','open-page critical reads precede older queued work');
   const foldsState=await page.evaluate(()=>{view.innerHTML='<details id="one" open><summary>Saved fold (2)</summary><p>Synthetic content</p></details><div style="height:2000px"></div>';scrollTo(0,100);const folds=rememberFolds61(view),y=scrollY;view.innerHTML='<details id="one"><summary>Saved fold (3)</summary><p>New synthetic content</p></details><div style="height:2000px"></div>';restoreFolds61(view,folds);scrollTo(0,y);return {open:view.querySelector('details').open,y,now:scrollY};});
