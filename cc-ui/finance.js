@@ -399,6 +399,12 @@
     return body;
   }
   const plPeriods56=[['mtd','Month to date'],['lm','Last month'],['qtd','Quarter to date'],['lq','Last quarter'],['ytd','Year to date'],['ly','Last year']];
+  // Any run of whole months, added from the month-by-month QuickBooks file (Tom 12/29/26). Shows only when that file has the months.
+  function plCustom64(months,from,to){
+    const keys=Object.keys(months||{}).filter(m=>m>=from&&m<=to).sort();if(!keys.length)return null;
+    const rows=new Map();for(const m of keys)for(const r of months[m].rows||[]){const k=[r.section,r.code,r.name].join('|'),x=rows.get(k)||{section:r.section,code:r.code,name:r.name,amounts:{}};for(const [c,v]of Object.entries(r.amounts||{}))if(Number.isFinite(v))x.amounts[c]=Math.round(((x.amounts[c]||0)+v)*100)/100;rows.set(k,x);}
+    return {rows:[...rows.values()],dateRange:(months[keys[0]].from||keys[0]+'-01')+' to '+(months[keys.at(-1)].to||keys.at(-1)),months:keys};
+  }
   function plSummary56(period){
     const rows=period?.rows||[],company=r=>Object.entries(r.amounts||{}).find(([k])=>/^total$/i.test(k))?.[1];
     const section=name=>{
@@ -421,10 +427,11 @@
   V.finance_pl = async () => {
     if(!privateOwner())return '';
     const epoch=CCProfiles.epoch;
-    const [report,extra]=await Promise.all([L.pl().catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_periods.json'),'no-store').catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;})]);CCProfiles.stable(epoch);
-    const periods=mergePLPeriods57(report,extra),selected=store.get('plPeriod56','mtd'),key=plPeriods56.some(([k])=>k===selected)?selected:'mtd';
-    const label=plPeriods56.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||plRange56(key,todayYMD());
-    const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+plPeriods56.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+CCUI.bubbles([{text:label+' · '+since,tone:'info'}]);
+    const [report,extra,byMonth]=await Promise.all([L.pl().catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_periods.json'),'no-store').catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_months.json'),'no-store').catch(()=>null)]);CCProfiles.stable(epoch);
+    const months64=Object.keys(byMonth?.months||{}).sort(),choices=months64.length?[...plPeriods56,['custom','Custom months']]:plPeriods56,periods=mergePLPeriods57(report,extra),selected=store.get('plPeriod56','mtd'),key=choices.some(([k])=>k===selected)?selected:'mtd';
+    const last64=months64.at(-1),pick64=k=>{const v=store.get(k,last64);return months64.includes(v)?v:last64;},range64=[pick64('plFrom64'),pick64('plTo64')].sort();if(key==='custom')periods.custom=plCustom64(byMonth.months,...range64);
+    const label=choices.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||(key==='custom'?range64.join(' to '):plRange56(key,todayYMD()));
+    const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+choices.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(key==='custom'?['plFrom64','plTo64'].map((id,i)=>'<label>'+(i?'To':'From')+' <select data-pl-month64="'+id+'">'+months64.map(m=>'<option value="'+m+'"'+(m===range64[i]?' selected':'')+'>'+new Date(m+'-01T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})+'</option>').join('')+'</select></label>').join(''):'')+CCUI.bubbles([{text:label+' · '+since,tone:'info'}]);
     if(!rows.length)return '<section class="pl-page56" data-period="'+key+'">'+picker+'<p role="status">'+esc(period?.missingReason||'QuickBooks P&L export missing or empty')+' since '+esc(since)+'. Export this exact period with department columns.</p></section>';
     const now=plSummary56(period),last=plSummary56(periods[period.previousPeriod||({mtd:'lm',qtd:'lq',ytd:'ly'})[key]]);
     const fact=(title,value)=>'<p><b>'+esc(title)+'</b> '+(Number.isFinite(value)?usd(value):'Missing '+esc(title.toLowerCase())+' for '+esc(since))+'</p>';
@@ -435,8 +442,8 @@
     const tables=[...new Set(rows.map(r=>r.section))].map(section=>'<h3>'+esc(section)+'</h3>'+DataTable(['Account',...columns],plRows56(rows.filter(r=>r.section===section),columns,section))).join('');
     return '<section class="pl-page56" data-period="'+key+'">'+picker+(columns.some(k=>/^total$/i.test(k))&&columns.every(k=>/^(total|unspecified|not specified)$/i.test(k))?CCUI.bubbles([{text:'Total only, not split by department',tone:'info'}]):'')+cards+tables+'</section>';
   };
-  document.addEventListener('change',event=>{if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
-  window.CCFinance56={plSummary:plSummary56,periodRange:plRange56,mergePeriods:mergePLPeriods57,personCard};
+  document.addEventListener('change',event=>{if(event.target.matches('[data-pl-month64]')){store.set(event.target.dataset.plMonth64,event.target.value);window.CCRouteCache33?.invalidate();render();}if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
+  window.CCFinance56={plCustom:plCustom64,plSummary:plSummary56,periodRange:plRange56,mergePeriods:mergePLPeriods57,personCard};
 
   // Keep legacy data retrieval and event delegates while replacing the outer finance frames.
   function financeFrames(root) {

@@ -816,3 +816,10 @@ body.cc-design #view#view :is(button,a.btn)[data-btn58=approve]{background:var(-
 body.cc-design .health-line58{display:block;width:100%;height:40px;margin:8px 0;overflow:visible}
 body.cc-design .health-line58 polyline{fill:none;stroke:var(--neon39);stroke-width:2;vector-effect:non-scaling-stroke}
 }
+
+/* Project Finder: email and project cards, two across, one on a phone */
+body.cc-design .finder-grid64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+body.cc-design .finder-grid64 textarea{width:100%;min-height:150px}
+body.cc-design .finder-grid64 input{width:100%}
+body.cc-design .finder64 label{display:block;margin:6px 0}
+@media (max-width:900px){body.cc-design .finder-grid64{grid-template-columns:minmax(0,1fr)}}

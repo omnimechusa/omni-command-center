@@ -37,9 +37,9 @@ V.bonus_review = async () => ccvSlot('jobboard', 'review');
 V.service_bonus = async () => '<div class="s" style="margin:0 0 8px">Pick <b>Service</b> in the list switch to see the service techs.</div>' + ccvSlot('jobboard', 'review');
 
 V.finance_score = async () => ccvSlot('scorecard', 'scorecard', {dash: {summary: {path: 'boards/finance/scorecard/summary.csv', fmt: 'csv'}, openwork: {path: 'boards/finance/scorecard/openwork.csv', fmt: 'csv'},
-  projects: {path: 'boards/finance/scorecard/projects.csv', fmt: 'csv'}, nonbilled: {path: 'boards/finance/scorecard/nonbilled.csv', fmt: 'csv'}, jobs: {path: 'boards/finance/scorecard/jobs.csv', fmt: 'csv'},
+  projects: {path: 'boards/finance/scorecard/projects.csv', fmt: 'csv'}, nonbilled: {path: 'boards/finance/scorecard/nonbilled.csv', fmt: 'csv'}, jobs: {path: 'boards/finance/scorecard/jobs.csv', fmt: 'csv'}, days: {path: 'boards/finance/scorecard/days.json', fmt: 'json'},
   paymix: {path: 'boards/finance/paymix-pc.json', fallback: 'boards/finance/paymix.json', fmt: 'json'}}});
-V.finance_paymix = async () => ccvSlot('paymix', '', {dash: {mix: {path: 'boards/finance/paymix-pc.json', fallback: 'boards/finance/paymix.json', fmt: 'json'}}});
+V.finance_paymix = async () => ccvSlot('paymix', '', {dash: {mix: {path: 'boards/finance/paymix-pc.json', fallback: 'boards/finance/paymix.json', fmt: 'json'}, days: {path: 'boards/finance/paymix-days.json', fmt: 'json'}}});
 
 /* Service > Needs you: service job flags + service lead-time alerts */
 V.service_act = async () => {

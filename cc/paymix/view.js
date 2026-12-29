@@ -2,6 +2,20 @@
    Runs inside the Command Center (cc/lib/ccv.js gives it VROOT = its own DOM root, SPDB = the shared SharePoint database, LOC = its own tab state). */
 CCV.define("paymix",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LOC=ENV.LOC,dash=ENV.dash,d3=ENV.d3,whenSPDB=function(cb){cb(SPDB)};
 
+// Any dates (Tom 12/29/26). paymix-days.json is the same payments and the same department and fee rules, kept by day.
+const iso64 = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+const span64 = () => { const p = dash.params() || {}, t = iso64(new Date()), y = +t.slice(0, 4), m = +t.slice(5, 7), day = (yy, mm, dd) => new Date(Date.UTC(yy, mm, dd)).toISOString().slice(0, 10), q = Math.floor((m - 1) / 3) * 3;
+  if (p.period === 'custom') { let a = p.from || t.slice(0, 8) + '01', b = p.to || t; return a > b ? [b, a] : [a, b]; }
+  return { this_month: [t.slice(0, 8) + '01', t], last_month: [day(y, m - 2, 1), day(y, m - 1, 0)], last_quarter: [day(y, q - 3, 1), day(y, q, 0)], last_year: [y - 1 + '-01-01', y - 1 + '-12-31'] }[p.period] || null; };
+{ const plain = dash.data; let memo = [];
+  dash.data = (id) => { const d = plain(id), s = id === 'mix' && span64(); if (!s) return d; const D = plain('days'); if (D.status !== 'ok') return { status: D.status, data: [] };
+    const k = s.join() ; if (memo[0] !== k || memo[1] !== D.data) { const f = D.data, rows = f.departments.map((department, i) => { const r = { department }; f.cols.forEach((c, n) => { r[c] = f.days.filter((x) => x[1] === i && x[0] >= s[0] && x[0] <= s[1]).reduce((t, x) => t + x[n + 2], 0); }); r.collected = r.card + r.payabli_ach + r.bank_ach + r.check_other; return r; }); memo = [k, f, { status: 'ok', data: rows }]; }
+    return memo[2]; }; }
+VROOT.querySelectorAll('#period64').forEach((x) => x.addEventListener('change', () => dash.setParams({ period: x.value })));
+VROOT.querySelectorAll('#from64,#to64').forEach((i) => i.addEventListener('change', () => { if (i.value) dash.setParams({ [i.id === 'from64' ? 'from' : 'to']: i.value }); }));
+dash.onData(() => { const p = dash.params() || {}, box = VROOT.getElementById('range64'); if (!box) return; box.hidden = p.period !== 'custom'; const s = span64(); if (s && p.period === 'custom') [['from64', s[0]], ['to64', s[1]]].forEach(([id, v]) => { const i = VROOT.getElementById(id); i.max = iso64(new Date()); if (VROOT.activeElement !== i) i.value = v; }); });
+dash.draw('asof64', (el) => { const d = dash.data('days'), f = (x) => d3.timeFormat('%b %-d, %Y')(d3.timeParse('%Y-%m-%d')(x)); el.textContent = d.status === 'ok' ? 'Payments through ' + f(d.data.to) : ''; });
+
 dash.calc('rates', {
   title: 'Payment Mix and cost by department',
   description: 'Shares of dollars collected by payment method, fee rates, and blended cost per department and company-wide.',
