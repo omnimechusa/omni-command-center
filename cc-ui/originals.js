@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const originals=new Set(['hpwh','pipe','plumb','duct','weld']);
+ const originals=new Set(['hpwh','pipe','plumb','duct','weld','walkin','ductulator','shopmath','gas']);
  CCNativeTool.styles39=(key,doc,scope)=>{
   if(!originals.has(key))return '';
   const styles=[...doc.querySelectorAll('style')].map(node=>scope(node.textContent.replace(/html\.cc(?:\.cc-tool)?/g,'html'))).join('\n');
