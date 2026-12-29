@@ -677,6 +677,12 @@ body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-
 body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55)>.dashboard-scroll24{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:10px 6px 4px 0!important;min-width:0}
 body.cc-design[data-frame39] #view#view .needs-board34>*{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
 body.cc-design[data-frame39] #view#view .calls-stack56>.calls-panel55{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
+body.cc-design[data-frame39] #view#view .needs-board34 .needs-area60>.dashboard-scroll24{display:flex!important;flex-direction:column!important;gap:8px!important;grid-template-columns:none!important}
+body.cc-design[data-frame39] #view#view .needs-board34 .needs-area60>.dashboard-scroll24>*{flex:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+/* R61-1: on every page, a card's long words scroll inside the card so cards stay close to one size. Cards you type in keep their full form. */
+body.cc-design[data-frame39] #view#view .card-frame53:not(.content-post56,.needs-item57,.daily-call52,.cc-email-card,.chat-card24):not(:has(textarea))>.card-notes53{max-height:300px!important;overflow-y:auto!important;overflow-x:hidden!important}
+body.cc-design[data-frame39] #view#view .chat-card24.card-frame53 [data-history48]{height:auto!important;max-height:360px!important;overflow-y:auto!important}
+body.cc-design[data-frame39] #view#view :is(.cc-email-card .mailbody:not(.cc-email-incoming *),.followup-signature31){max-height:300px!important;overflow-y:auto!important}
 body.cc-design #view .needs-area60 .needs-all57{display:contents}
 body.cc-design #view .needs-area60 .needs-all57::details-content{display:contents;content-visibility:visible}
 body.cc-design #view .needs-area60 .needs-all57>summary{display:none!important}
