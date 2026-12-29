@@ -227,7 +227,7 @@ async function data(key, fn, maxAgeMin = 5) {
   if(sourceInflight27.has(pendingKey27))return sourceInflight27.get(pendingKey27);
   const pending27=(async()=>{
     try { const v = CCProfiles.stable(identity,await fn()); sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);mem[key] = {v, t: Date.now(), maxAgeMin}; return v; }
-    catch (e) { CCProfiles.stable(identity);if(e&&typeof e==='object'){e.sourceKey27=key;e.lastGoodAt27=m?.t||null;}if([403,404].includes(e.status))sourceBackoff27.set(CCProfiles.cacheKey+'|'+key,{until:Number.POSITIVE_INFINITY,error:e});if(m){if(m.v&&typeof m.v==='object'){m.v.__stale=when(m.t);m.v.__sourceFailure={source:key,date:new Date(m.t).toISOString(),why:e.message,path:e.requestPath};}return m.v;}throw e; }
+    catch (e) { CCProfiles.stable(identity);if(e&&typeof e==='object'){e.failedAt60=Date.now();e.sourceKey27=key;e.lastGoodAt27=m?.t||null;}if([403,404].includes(e.status))sourceBackoff27.set(CCProfiles.cacheKey+'|'+key,{until:Number.POSITIVE_INFINITY,error:e});if(m){m.failedRead60=e;if(m.v&&typeof m.v==='object'){m.v.__stale=when(m.t);m.v.__sourceFailure={source:key,date:new Date(m.t).toISOString(),why:e.message,path:e.requestPath};}return m.v;}throw e; }
   })();
   sourceInflight27.set(pendingKey27,pending27);
   try{return await pending27;}finally{if(sourceInflight27.get(pendingKey27)===pending27)sourceInflight27.delete(pendingKey27);}

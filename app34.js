@@ -156,7 +156,7 @@
       if(task)return taskCard(task);
       // Some feeds send words or a time in the due field. Only a real date gets a due line.
       const due=/^\d{4}-\d{2}-\d{2}/.test(r.due||'')?r.due.slice(0,10):'',over=due&&due<today?Math.max(1,Math.floor((Date.parse(today)-Date.parse(due))/864e5)):0;
-      const late=over?over+(over===1?' day late':' days late'):due===today?'Due today':due?'Due '+commandMD(due):'';
+      const late=over?over+(over===1?' day late':' days late'):'';
       return '<article class="card needs-item57" data-needs-key57="'+esc(r.key)+'"><h3>'+esc(r.title)+'</h3>'+CCUI.bubbles([{text:r.why,tone:'amber'}])+CCUI.bubbles([{text:late,tone:over?'bad':'plain'},{text:due?'Due '+commandMD(due):'',tone:'info'},{text:r.label,tone:'info'}])+'<div class="acts"><button class="btn" data-x="openItem24" data-tab="'+esc(r.openTab||r.tab)+'" data-s="'+esc(r.openSub||r.sub)+'" data-ref="'+esc(r.ref)+'" data-title="'+esc(r.title)+'">Open</button><button class="btn" data-x="commandClear" data-key="'+esc(r.key)+'" data-title="'+esc(r.title)+'">Clear</button><button class="btn" data-x="commandSnooze57" data-key="'+esc(r.key)+'" data-title="'+esc(r.title)+'">Snooze</button></div></article>';
     };
     const groups=main18.filter(tab=>!['ideas','tools'].includes(tab)).map(tab=>({tab,name:names18[tab]||tab,rows:mine.filter(r=>r.tab===tab&&!r.daily),also:unique.filter(r=>r.fyi&&r.tab===tab)})).filter(g=>g.rows.length||g.also.length);

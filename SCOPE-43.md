@@ -90,3 +90,9 @@ C4. app.js rememberDOM33 skips the dispatch calendar so only a same-page refresh
 - D > app24.js Work/Personal bottom and lib/chat-history.js > closed searchable archive section and status.
 - F and G > tools/locked/round48.cjs and tools/locked/test_chat48.py, tools/locked/baseline.json, RULES.md, package.json > regression checks only.
 - Release > version references via tools/round31/build_piece31.py in index.html, sw.js, manifest.webmanifest, cc/lib/ccv.js, app17.js, lib/update25.js, tools/test-round25.cjs, package.json and version.json. No other surface changes.
+
+## Round 60 follow-up on v185
+- 1 and 2 > app34.js, app31-sales.js, cc-ui/core.js and cc-ui/design39.css > verify order, bubble coverage, readable call details, equal rows and centered controls.
+- 3 > app35.js targets and cc-ui/design39.css > verify counts, one-line sections and active location.
+- 4 > app24.js sourceFailures60 and retries, app.js cached read catch, cc-ui/design39.css > group by cause and minute, preserve saved information and retry the indicated sources without overlapping cards.
+- 1 through 4 > RULES.md, SCOPE-60.md, tools/test-needs-you.cjs and docs/needs-you/*.png > supplemental fake checks and visual evidence. Existing locked files, package and version stay unchanged.
