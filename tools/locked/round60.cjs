@@ -14,7 +14,7 @@ const jumps=take(rail,"(() => {\n  const nav=document.getElementById('sub');\n  
 const results=take(read('app31-results.js'),' function section(title,list,done){',' function paint(){');
 const paintResults=take(read('app31-results.js'),' function paint(){',' async function poll(){');
 const pkg=JSON.parse(read('package.json'));
-assert.equal(pkg.version,'0.0.192','Round 60 does not change version');
+assert.equal(pkg.version,'0.0.193','Round 60 does not change version');
 assert(pkg.scripts['test:locked'].split(' && ').includes('node tools/locked/round60.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round60.cjs').length,2);
 for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
