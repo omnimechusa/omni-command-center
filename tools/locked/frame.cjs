@@ -34,6 +34,8 @@ const expected={
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://localhost/?demo');
    await page.waitForFunction(()=>window.CCUI?.frames);
+   // R61-S2 paints saved information first, then fresh information. Measure after the second paint.
+   await page.evaluate(async()=>{await window.CCBoot33;const v=document.getElementById('view');let last=Date.now();const o=new MutationObserver(()=>{last=Date.now()});o.observe(v,{childList:true,subtree:true});for(let i=0;i<60&&Date.now()-last<700;i++)await new Promise(r=>setTimeout(r,100));o.disconnect();});
    const checks=await page.evaluate(async expected=>{
     await window.CCBoot33;
     const fail=[],check=(v,title)=>{if(!v)fail.push(title)};

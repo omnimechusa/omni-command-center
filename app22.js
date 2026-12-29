@@ -163,7 +163,7 @@ X.moveWaiting18=async d=>{
 const renderBefore22=render;
 render=async function(){
  CCOwner22.denied=false;await renderBefore22();
- if(profileLoadFailure22&&CCProfiles.owner()&&!view.querySelector('.profile-error22'))view.insertAdjacentHTML('afterbegin','<article class="card flag"><b>Owner recovery profile is active</b>'+profileDiagnostic22()+'</article>');
+ if(profileLoadFailure22&&!profileLoadFailure22.transient61&&CCProfiles.owner()&&!view.querySelector('.profile-error22')){const card='<article class="card flag"><b>Owner recovery profile is active</b>'+profileDiagnostic22()+'</article>';const calls=view.querySelector('[data-call-today55]');if(calls)calls.insertAdjacentHTML('afterend',card);else view.insertAdjacentHTML('beforeend',card);} 
  let tag=document.getElementById('backup-seat22');
  if(CCOwner22.backup()){
   if(!tag){tag=document.createElement('small');tag.id='backup-seat22';document.getElementById('top').after(tag);}

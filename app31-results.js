@@ -33,7 +33,7 @@
   if(loadKey!==key){records.clear();pending.clear();readErrors.clear();for(const [id,r]of Object.entries(local()))if(r.board===key){records.set(id,r);pending.set(id,r);}}loadKey=key;
   const epoch=CCProfiles.epoch;loading=(async()=>{try{const current=await read();CCProfiles.stable(epoch);if(who()!==key)return;for(const [id,r]of Object.entries(current.value?.docs||{}))if(r.board===key&&!pending.has(id))records.set(id,r);loadedAt=Date.now();}catch(e){console.warn('[Action history source unavailable]',e.status||e.name);}finally{if(epoch===CCProfiles.epoch)loading=null;paint();}})();return loading;
  }
- const uiOnly=name=>/^(?:managerCutoff|go|personalIdeas|drawer18|drawerClose33|contentRetry33|leadDeferredRetry33|photoRetry33|chatSide33|chatSideClose33|salesPage31|merchResult31|merchProof31|kpiPick6|openItem24|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
+ const uiOnly=name=>/^(?:managerCutoff|go|personalIdeas|drawer18|buildCallList61|drawerClose33|contentRetry33|leadDeferredRetry33|photoRetry33|chatSide33|chatSideClose33|salesPage31|merchResult31|merchProof31|kpiPick6|openItem24|set|sort|filter|search|.*More.*|.*Detail.*|.*Source.*|spendPO)$/.test(name||'');
  function begin(button){
   if(!can())return null;const title=clean(button.innerText||button.getAttribute('aria-label')||button.title||'Board action'),d={...button.dataset};
   if(!d.x||uiOnly(d.x)||d.x==='error24'&&['retry','open'].includes(d.action))return null; // Navigation exposes its result immediately; it is not unfinished business work.
@@ -84,9 +84,9 @@
  function wrap(){
   for(const [name,fn]of Object.entries(X)){if(typeof fn!=='function'||fn.__result31)continue;let replacement=wrapped.get(fn);
    if(!replacement){replacement=function(...args){const button=args[1]?.dataset?args[1]:null,row=button?(records.get(button.dataset.result31)||begin(button)):null,epoch=CCProfiles.epoch;
-     const run=async()=>{if(!row)return fn.apply(this,args);CCProfiles.stable(epoch);const previous=active;if(!row.uiOnly)active=row;
+     const run=async()=>{const cacheGuard61=window.CCStart61&&!uiOnly(name)?window.CCStart61:null;if(cacheGuard61)cacheGuard61.validating++;try{if(!row)return await fn.apply(this,args);CCProfiles.stable(epoch);const previous=active;if(!row.uiOnly)active=row;
       try{const value=await fn.apply(this,args);finish(row,null,value?.result31||value);return value;}catch(e){finish(row,e);throw e;}finally{if(!row.uiOnly)active=previous;}
-     };
+     }finally{if(cacheGuard61)cacheGuard61.validating--;}};
      if(!row||row.uiOnly)return run();const next=actionTail.then(run,run);actionTail=next.catch(()=>{});return next;
     };replacement.__result31=true;wrapped.set(fn,replacement);}X[name]=replacement;
   }

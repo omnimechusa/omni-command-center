@@ -104,12 +104,16 @@
   }
   X.commandSnooze57=async d=>{if(!CCProfiles.owner())return;await dbUpdate('cc','command-cleared',d.key,{title:d.title,date:commandDay(),reason:'Snoozed',until:new Date(Date.now()+864e5).toISOString()});window.CCRouteCache33?.invalidate();await render();};
   const renderToday=V.command_today;
+  const read61=(name,fn,fallback)=>window.CCStart61?CCStart61.slot('command:'+name,fn,fallback):fn();
   V.command_today=async function(){
-    if(!CCProfiles.owner())return renderToday();
+    if(!CCProfiles.owner()){
+      const [html,daily]=await Promise.all([read61('team',()=>renderToday(),'<div class="today18"><p role="status">Refreshing saved information…</p></div>'),read61('team calls',()=>window.CCDailySales52?.load(),null)]);
+      return (await window.CCDailySales52?.panel(daily)||'')+html;
+    }
     const epoch=CCProfiles.epoch,html=await renderToday(),today=commandDay();
     const [cleared,decisions,lateInvoices,cards,requests,management,dailySales]=await Promise.all([
-      readCleared(),dbLoad('cc','ui-decisions24',0).catch(()=>({docs:{}})),window.overdueInvoices34?.().catch(()=>[])||[],
-      opsRead21('timecards/people.json').catch(()=>null),spJSON(board('jobboard/exception-requests.json')).catch(()=>null),L.mgmt().catch(()=>[]),window.CCDailySales52?.load().catch(()=>null)
+      read61('cleared',readCleared,{}),read61('decisions',()=>dbLoad('cc','ui-decisions24',0).catch(()=>({docs:{}})),{docs:{}}),read61('invoices',()=>window.overdueInvoices34?.().catch(()=>[])||[],[]),
+      read61('timecards',()=>opsRead21('timecards/people.json').catch(()=>null),null),read61('exceptions',()=>spJSON(board('jobboard/exception-requests.json')).catch(()=>null),null),read61('management',()=>L.mgmt().catch(()=>[]),[]),read61('calls',()=>window.CCDailySales52?.load(),null)
     ]);
     CCProfiles.stable(epoch);
     const rows=(window.CCNeeds57.sources||[]).map(r=>{
@@ -130,11 +134,11 @@
       const tab=String(r.review_area||'').toLowerCase();if(['construction','service'].includes(tab))add(tab,'review',r.id||r.requestId,r.title||r.jobName||r.job||'Review exception','Exception needs approval',r.date||'');
     }
     // R42-A3: one owner action with the exact sign-in line, only while BuildOps is signed out.
-    const [runner,formsState]=await Promise.all([boardRead18('infrastructure/jobboard-login.json').catch(()=>null),boardRead18('forms/pull-status.json').catch(()=>null)]);
+    const [runner,formsState]=await Promise.all([read61('runner',()=>boardRead18('infrastructure/jobboard-login.json').catch(()=>null),null),read61('forms',()=>boardRead18('forms/pull-status.json').catch(()=>null),null)]);
     if(formsState?.reason==='BuildOps is signed out'||!formsState&&runner?.state==='signed-out')add('construction','forms','runner','Job Board needs BuildOps sign-in','Run this in PowerShell: py "$env:LOCALAPPDATA\\OmniJobBoard\\runner.py" --login',String(formsState?.at||runner?.asOf||'').slice(0,10));
     for(const r of management||[])if(!/completed|done|closed/i.test(r.status||''))add('command','admin',r.id||r.title,r.title||r.text,'Management to-do needs review',String(r.dueDateTime?.dateTime||r.due||'').slice(0,10));
-    if(window.CCPermits56){try{const model=await CCPermits56.model();for(const r of model.insp.filter(r=>CCPermits56.rank(r)===0))add('permits','insp',r.id,r.project||r.type||'Failed inspection','Failed inspection: '+(r.notes||r.reason||'Review the inspection result'),r.date);}catch{}}
-    if(window.CCHR56){try{const file=await CCHR56.read('licenses');for(const r of file.value.records||[])if(r.expires&&r.expires<=days1204(today,60))add('hr','licenses',r.id||[r.person,r.license].join('|'),r.license||'License or certification','License or certification needs renewal',r.expires);}catch{}}
+    if(window.CCPermits56){try{const model=await read61('permits',()=>CCPermits56.model(),{insp:[]});for(const r of model.insp.filter(r=>CCPermits56.rank(r)===0))add('permits','insp',r.id,r.project||r.type||'Failed inspection','Failed inspection: '+(r.notes||r.reason||'Review the inspection result'),r.date);}catch{}}
+    if(window.CCHR56){try{const file=await read61('licenses',()=>CCHR56.read('licenses'),{value:{records:[]}});for(const r of file.value.records||[])if(r.expires&&r.expires<=days1204(today,60))add('hr','licenses',r.id||[r.person,r.license].join('|'),r.license||'License or certification','License or certification needs renewal',r.expires);}catch{}}
     const tasks=JSON.parse(new DOMParser().parseFromString(html,'text/html').querySelector('.dashboard24')?.dataset.tasks||'[]');
     const callsBoard=window.CCDailySales52?.callBoard(),covered=callsBoard&&dailySales?window.CCDailySales52.covered(dailySales.model):new Set();
     const normalized=rows.filter(r=>CCProfiles.allowedTab(r.tab,r.sub)&&!(r.tab==='sales'&&r.sourceSub==='followups'&&covered.has(r.ref)));
@@ -163,8 +167,10 @@
     const waiting=groups.filter(g=>g.rows.length).sort((a,b)=>b.rows.length-a.rows.length);
     const idle=main18.filter(tab=>!['ideas','tools'].includes(tab)&&CCProfiles.allowedTab(tab)).filter(tab=>!waiting.some(g=>g.tab===tab)).map(tab=>groups.find(g=>g.tab===tab)||{tab,name:names18[tab]||tab,also:[]});
     const sections=waiting.map(g=>'<section class="dashboard-box24 needs-area60" id="needs34-'+esc(g.tab)+'" data-section-name60="'+esc(g.name)+'" data-needs-count57="'+g.rows.length+'"><h2>'+esc(g.name)+' '+CCUI.bubbles([{text:String(g.rows.length),tone:'bad'}])+'</h2><div class="dashboard-scroll24">'+g.rows.slice(0,10).map(itemCard).join('')+(g.rows.length>10?'<details class="needs-all57"><summary>Show all '+g.rows.length+'</summary>'+g.rows.slice(10).map(itemCard).join('')+'</details>':'')+(g.also.length?'<details class="needs-also57"><summary>Also open, not waiting on you ('+g.also.length+')</summary>'+g.also.map(itemCard).join('')+'</details>':'')+'</div></section>').join('');
-    const nothing=idle.length?'<details class="needs-nothing60"><summary>Nothing waiting</summary>'+idle.map(g=>'<p>'+esc(g.name)+' '+g.also.length+' also open</p>').join('')+'</details>':'';
-    const callsPanel=callsBoard?await window.CCDailySales52.panel(dailySales)||'':'';
+    const hasInventory61=!window.CCStart61||CCStart61.lastSlots.has(CCProfiles.cacheKey+'|needs:Needs you');
+    const nothing=idle.length&&hasInventory61?'<details class="needs-nothing60"><summary>Nothing waiting</summary>'+idle.map(g=>'<p>'+esc(g.name)+' '+g.also.length+' also open</p>').join('')+'</details>':'';
+    const callsLoading61=window.CCStart61&&!dailySales&&!CCStart61.slots.get(CCProfiles.cacheKey+'|command:calls')?.done;
+    const callsPanel=callsBoard?(callsLoading61?'<section class="calls-panel55 dashboard-box24" data-call-today55><h2>Call today</h2><p role="status">Refreshing saved call list...</p></section>':await window.CCDailySales52.panel(dailySales)||''):'';
     CCProfiles.stable(epoch);
     const doc=new DOMParser().parseFromString(html,'text/html'),previous=doc.querySelector('.dashboard24');if(!previous)return html;
     const errors=previous.querySelector('.band24-source-errors')?.outerHTML||'';

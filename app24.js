@@ -181,6 +181,7 @@
  }
  window.CCSourceFailures60=sourceFailures60;
  X.retrySources60=async()=>{
+  if(typeof profileLoadFailure22!=='undefined'&&profileLoadFailure22)void loadProfile61(CCProfiles.email);
   const keys=new Set(routeReads1204.get(cur.tab+'_'+sub())||[]);
   for(const r of errors.values())if(r.tab===cur.tab&&r.sub===sub()&&r.error?.sourceKey27)keys.add(r.error.sourceKey27);
   for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}
@@ -565,13 +566,15 @@
  };
  V.command_today=async()=>{
   if(!owner())return original.command_today();
-  const failures=[];const load=(name,fn,fallback)=>Promise.resolve().then(fn).catch(e=>{failures.push({name,error:e});return fallback;});
+  const failures=[];const load=(name,fn,fallback)=>Promise.resolve().then(()=>CCStart61.slot('needs:'+name,fn,fallback)).catch(e=>{failures.push({name,error:e});return fallback;});
   const [glance,needs,calendar,chats,ideas,jobsite,lead,alerts,bids,queue,todos,inbox,chatStatus,incidents,findings,wrap,follow,personal]=await Promise.all([
    load('Today actions',()=>glance6(),[]),load('Needs you',()=>needs24(),[]),load('Calendar',()=>L.calendar(),{value:[]}),load('Work chats',()=>workItems(false),[]),load('Ideas',()=>dbLoad('parking','items'),{docs:{}}),load('Job pages',()=>boardRead18('jobsite/needs.json'),{}),load('Lead times',()=>L.lead(),null),load('Lead alerts',()=>L.leadAlerts(),{}),load('Sales',()=>L.bids(),{}),load('Systems',()=>L.queue(),{docs:{}}),load('To Do',async()=>{const l=await mainList();return l?(await L.tasks(l.id)).value||[]:[];},[]),load('Email',()=>L.inboxFull(),{value:[]}),load('Chat sessions',()=>boardRead18('cc/chat-status24.json'),{}),load('Incidents',()=>L.incidents(),[]),load('Systems findings',()=>review1204(),{docs:{}}),load('Wrap-up',()=>wrapModel(),null),load('Sales follow-ups',()=>L.followups(),{docs:{}}),load('Personal chats',()=>workItems(true),[])]);
   failures.push(...(window.CCNeeds57.failures||[]));
-  const sources=await taskSources(),taskItems=todos.filter(core.open).map(t=>taskInfo(t,sources));
+  if(window.CCStart61)failures.push(...[...CCStart61.failures].filter(([key])=>key.startsWith(CCProfiles.cacheKey+'|')).map(([,value])=>value));
+  if(profileLoadFailure22?.transient61)failures.push({name:'Board profile',error:{status:profileLoadFailure22.status,requestPath:profileLoadFailure22.request,message:profileLoadFailure22.message}});
+  const sources=await load('Task facts',()=>taskSources(),{ideas:new Set(),history:{},queue:new Map()}),taskItems=todos.filter(core.open).map(t=>taskInfo(t,sources));
   const taskRows=todos.filter(t=>core.open(t)&&!sources.ideas.has(t.id)).map(t=>({sec:'command',sub:'todo',ref:t.id,t:t.title,key:'todo:'+t.id,lvl:String(t.dueDateTime?.dateTime||'').slice(0,10)<todayYMD()?'late':'today'}));
-  const replyState=await dbLoad('cc','replyq',2).catch(()=>({docs:{}})),replyByIm=new Map(docsOf(replyState).map(r=>[r.imid,r]));
+  const replyState=await load('Reply state',()=>dbLoad('cc','replyq',2),{docs:{}}),replyByIm=new Map(docsOf(replyState).map(r=>[r.imid,r]));
   const byThread=new Map();for(const m of core.latestInbox(inbox.value||[]).filter(m=>CCUI.actionable(m)&&core.mailNeedsAction(m,replyByIm.get(m.internetMessageId)||{}))){const key=m.id;if(!byThread.has(key))byThread.set(key,{sec:'command',sub:'email',ref:m.id,created:m.receivedDateTime,eventText:[m.subject,m.bodyPreview].join(' '),t:m.subject||'(no subject)',why:'Review or reply to '+(m.from?.emailAddress?.name||'sender'),key:'email:'+key,lvl:'needs-you'});}
   const emailRows=[...byThread.values()];
   const wrapRows=wrap?wMine(wrap).filter(a=>!isSunk(wKey(a))).map(a=>({...a,deadline:core.wrapDue(a.due,todayYMD())})).filter(a=>a.deadline&&a.deadline<=todayYMD()||/TODAY|URGENT|OVERDUE/.test(a.due)).map(a=>({sec:'construction',sub:'todo',ref:a.id||a.text,t:a.text,key:'wrap:'+wKey(a),why:a.due,lvl:a.deadline&&a.deadline<todayYMD()?'late':a.deadline===todayYMD()?'today':'needs-you'})):[];
@@ -579,7 +582,7 @@
   const actions=items.filter(r=>['late','today','hold'].includes(r.lvl));
   const department=needs;
   for(const area of ['construction','service','permits','finance','marketing'])actionCounts[area+'_'+(area==='permits'?'permits':'act')]=needs.filter(r=>r.sec===area).length;
-  const pending=await queueReview43(queue),systems=pending.map(r=>({sec:'command',sub:'work',ref:r.ref||r.id,t:r.title||'Claude needs your decision',why:r.text||''}));
+  const pending=await load('Pending decisions',()=>queueReview43(queue),[]),systems=pending.map(r=>({sec:'command',sub:'work',ref:r.ref||r.id,t:r.title||'Claude needs your decision',why:r.text||''}));
   for(const r of incidents.filter(r=>r.status==='needs-tom'))systems.push({sec:'command',sub:'today',ref:r.id,t:incidentName(r),why:'Approval needed',incident:r});
   for(const r of docsOf(findings).filter(r=>['needs-tom','proposed','pending'].includes(r.status)))systems.push({sec:'command',sub:'today',ref:r.id,t:r.title||r.subject||'System finding',why:r.summary||r.text||'',finding:r});
   for(const [seat,status] of Object.entries(chatStatus.seats||{}))if(!status.ok)systems.push({sec:'command',sub:'today',ref:seat,t:'Sign in to Claude: '+seat,why:status.action||'Refresh the stored Claude session for this seat',session:seat});
@@ -593,7 +596,7 @@
   const events=(calendar.value||[]).filter(e=>evOn(e,todayYMD())).sort((a,b)=>Number(following18(a))-Number(following18(b))||String(a.start.dateTime).localeCompare(String(b.start.dateTime))).map(e=>({sec:'command',sub:'today',ref:e.id,t:e.subject,why:e.isAllDay?'All day':time(utc(e.start.dateTime)),faded:following18(e)}));
   const leadRows=[];if(lead)for(const dept of ['construction','service']){const groups=new Map(),rows=leadTimes.rowsFrom(lead,dept),byId=new Map(rows.map(r=>[r.id,r]));for(const a of leadTimes.alertsFor(rows,alerts)){if(!['red','amber'].includes(a.severity))continue;const r=byId.get(a.itemId);if(!r)continue;const job=r.job||'Unassigned',g=groups.get(job)||{sec:dept,sub:'leadtime',ref:r.id,t:job,red:false,n:0};g.red||=a.severity==='red';g.alert=a.message||a.text||a.reason||[r.item,r.status,r.orderedAt?'ordered '+r.orderedAt:''].filter(Boolean).join(' ');g.n++;groups.set(job,g);}leadRows.push(...[...groups.values()].sort((a,b)=>Number(b.red)-Number(a.red)).map(g=>({...g,why:g.alert})));}
   if(lead)for(const area of ['construction','service'])actionCounts[area+'_leadtime']=new Set(leadTimes.alertsFor(leadTimes.rowsFrom(lead,area),alerts).filter(r=>['red','amber'].includes(r.severity)).map(r=>r.itemId)).size;
-  const saleState=await salesActions24(bids,follow),saleRows=saleState.rows;BADGE.sales_act=saleRows.length;
+  const saleState=await load('Sales decisions',()=>salesActions24(bids,follow),{rows:[]}),saleRows=saleState.rows;BADGE.sales_act=saleRows.length;
   BADGE.command_today=actionCounts.command_today=core.unique([...actions,...department,...chatRows,...personalRows,...emailRows,...systems,...wrapRows,...saleRows]).length+(Number(jobsite.count)||0);
   const bidRows=docsOf(bids).filter(b=>openBid1204(b)&&due1204(b.due)&&due1204(b.due)<=days1204(todayYMD(),7)).map(b=>({sec:'sales',sub:'due',ref:b.id,t:bName(b),due:due1204(b.due),created:b.createdAt||b._at,why:[b.estimator,b.due,due1204(b.due)<todayYMD()?'Bid past due · no proposal sent':''].filter(Boolean).filter(Boolean).join(' - ')}));
   const fieldRows=items.filter(r=>r.lvl==='hold'&&r.sec==='construction'&&r.due&&r.due>=todayYMD()&&r.due<=days1204(todayYMD(),1));
@@ -606,7 +609,7 @@
    +box('bids','Bids due '+bidRows.filter(r=>/\bTom\b|tcm@/i.test(r.why)).length+'/'+bidRows.filter(r=>!/\bTom\b|tcm@/i.test(r.why)).length,bidRows,'sales','due')+box('hold','Field holding things up',fieldRows,'construction','field')+box('permits','Permits and inspections',selected('permits'),'permits','insp')+box('lead','Lead time alerts',leadRows,'construction','leadtime')
    +box('construction','Construction needs you',selected('construction'),'construction','act')+box('service','Service needs you',selected('service'),'service','act')+box('sales','Sales needs you',saleRows,'sales','act')+box('marketing','Marketing needs you',selected('marketing'),'marketing','act')+box('finance','Finance needs you',selected('finance'),'finance','act')
    +box('incidents','Incidents needing OK',systems.map(r=>({...r,sec:'command',sub:'incidents'})),'command','incidents')+(jobsite.count>0?box('jobsite','Job pages waiting',[{sec:'tools',sub:'qr',t:jobsite.count+' files waiting for approval',ref:'jobsite-attention'}],'tools','qr'):'')
-   +sourceFailures60(failures)+'</div>'+await L.mailStats().then(mailAvgKpis).catch(()=>'<p class="hint">Email statistics could not refresh.</p>');
+   +sourceFailures60(failures)+'</div>'+await load('Email statistics',()=>L.mailStats().then(mailAvgKpis),'<p class="hint" role="status">Refreshing email statistics...</p>');
  };
  async function wrapTables24(pattern){
   await wrapModel();const doc=new DOMParser().parseFromString(WR.src||'','text/html'),heads=[...doc.querySelectorAll('td')].filter(n=>/border-left:\s*8px solid #39FF14/i.test(n.getAttribute('style')||'')),tables=new Set(heads.map(n=>n.closest('table')));
@@ -708,18 +711,11 @@
  }
  window.CCOpenTarget57=openTarget57;
  X.cardContext24=async(d,b)=>{const c=cardContexts.get(d.key);if(!c)return;if(d.action==='source'){const source=routeSources[c.tab]?.[1];if(source)sheet('<h2>Source</h2><a class="btn" target="_blank" rel="noopener" href="https://omnimechusa.sharepoint.com/sites/OmniMech/Shared%20Documents/'+enc(source)+'">Open '+esc(c.tab)+' source</a>');else go('admin','feeds');return;}if(d.action==='fix'){const p=core.projectFor(c.title+' '+c.tab,await projects());await qAdd('fix',d.key,c.title,c.tab+'/'+c.sub+'\n'+c.text+'\nRead-only on BuildOps and QBO. Never send email; drafts only.',{proj:p.name,projectId:p.id});}else{const decision={action:d.action,until:d.action==='snooze'?new Date(Date.now()+864e5).toISOString():null};await dbUpdate('cc','ui-decisions24',d.key,decision);uiDecisions24.docs[d.key]=decision;}window.CCRouteCache33?.invalidate();await render();};
- const badgesBefore24=bgBadges;
- bgBadges=async()=>{const epoch=CCProfiles.epoch;await badgesBefore24();if(owner()&&epoch===CCProfiles.epoch){
-  actionCounts.command_admin=Number.isInteger(BADGE.command_admin)?BADGE.command_admin:0;
-  await V.command_today().catch(()=>{});
-  const [cards,requests]=await Promise.all([opsRead21('timecards/people.json').catch(()=>null),spJSON(board('jobboard/exception-requests.json')).catch(()=>null)]);
-  if(epoch!==CCProfiles.epoch)return;
-  if(cards)for(const area of ['Construction','Service'])actionCounts[area.toLowerCase()+'_timecards']=CCOperations21.timecards(cards,area).filter(p=>p.cards[0]&&!store.get('timecardReviewed10',{})[p.cards[0].id]).length;
-  if(requests)for(const area of ['construction','service'])actionCounts['bonus_'+area]=actionCounts[area+'_review']=(requests.requests||[]).filter(r=>r.status==='pending'&&String(r.review_area).toLowerCase()===area).length;
-  paintNav();
- }};
+ // R61: Needs You already owns the shared badge union. A badge refresh must
+ // not invoke every closed page or its historical badge loader chain.
+ bgBadges=async()=>{if(!window.CCStart61?.ready||CCStart61.rendering)return;paintNav();};
  const toastBefore24=toast;toast=function(message){if(owner()&&/AADSTS|invalid_grant|consent_required|interaction_required|access denied|HTTP [45]\d\d|Microsoft 365: [45]\d\d/.test(String(message))){sheet(err(new Error(String(message))));return;}toastBefore24(message);};
- render=async function(){configure();if(owner())uiDecisions24=await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
+ render=async function(){configure();if(owner())uiDecisions24=window.CCStart61?CCStart61.slot('ui decisions',()=>dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}})),uiDecisions24):await dbLoad('cc','ui-decisions24',2).catch(()=>({docs:{}}));await oldRender();if(owner())CCPresent24();};
  document.addEventListener('toggle',e=>{const id=e.target.dataset?.fold24||e.target.dataset?.list18;if(id)store.set('fold24.'+id,e.target.open);},true);
  document.addEventListener('change',e=>{if(e.target.matches('#project24,#idea-project24'))e.target.dataset.picked24='true';});
  document.addEventListener('input',e=>{if(!e.target.matches('#new-chat24,#idea-text24')||sub()==='personal')return;const sel=document.getElementById(e.target.id==='new-chat24'?'project24':'idea-project24');if(!sel||sel.dataset.picked24)return;const list=[...sel.options].map(o=>({name:o.dataset.name||o.textContent,id:o.value})),pick=core.projectFor(e.target.value,list);if(pick)sel.value=pick.id;});
