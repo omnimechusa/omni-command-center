@@ -440,28 +440,122 @@ async function newSignedReply(id, kind, text, scopes = MAIL_SCOPES) {
 function revHtml(body, Lk) { body = CCSignature.cleanBody(body); if (Lk && !body.includes('{{REVIEW_LINK}}') && !body.includes(Lk)) body += '\n\n{{REVIEW_LINK}}'; const btn = /^https:\/\//i.test(Lk) ? `<p style="${mailBodyStyle};margin:16px 0"><a href="${esc(Lk)}" style="display:inline-block;background:#0B6B2F;color:#fff;text-decoration:none;font-family:Aptos,Calibri,Arial,sans-serif;font-size:12pt;font-weight:bold;padding:10px 18px;border-radius:6px;border-bottom:3px solid #39FF14">Leave a quick Google review</a></p>` : '';
   return `<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:12pt;color:#000">` + body.split(/\n{2,}/).map(pp => pp.trim() === '{{REVIEW_LINK}}' || (Lk && pp.trim() === Lk) ? btn : `<p style="${mailBodyStyle};margin:0 0 12px">` + esc(pp).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0B6B2F">$1</a>') + '</p>').join('') + revSigHtml() + `</div>`; }
 async function mRev() { const [rv, st] = await Promise.all([dbLoad('marketing', 'reviews', 5), dbLoad('marketing', 'settings', 30).catch(() => ({docs: {}}))]); return {reviews: docsOf(rv), link: String(((st.docs || {}).main || {}).reviewLink || '').trim()}; }
-function revCard(r, link) { const k = 'rev_' + r.id; const body = MK.typed['mrb_' + r.id] != null ? MK.typed['mrb_' + r.id] : r.body || ''; const needLink = /\{\{REVIEW_LINK\}\}/.test(body) && !link;
-  return `<div class="card flag"><div class="row"><div><div class="t">${esc(r.kind === 'agreement' ? 'Agreement visit ' + (r.visitN || '') : r.kind === 'project' ? 'Project' : 'Job')} ${esc(r.number || '')} · ${esc(r.name || '')}</div><div class="s">${esc(r.customer || '')} · ${esc(r.property || '')} · finished ${esc(r.completed || '')}</div></div><span class="pill y">Review request</span></div>
-  <div class="form"><label>To<input data-mk="mrt_${esc(r.id)}" value="${esc(MK.typed['mrt_' + r.id] != null ? MK.typed['mrt_' + r.id] : r.email || '')}" placeholder="To (email)"></label><label>Subject<input data-mk="mrs_${esc(r.id)}" value="${esc(MK.typed['mrs_' + r.id] != null ? MK.typed['mrs_' + r.id] : r.subject || '')}"></label></div>
+// R59: hashes contain opaque row ids only; keep the pending id across Microsoft sign-in.
+const review59={id:null,skip:false,notice:'',busy:new Set(),submitted:new Map()};
+const reviewOwner59=()=>CCProfiles.owner()&&CCOwner22.boardIdentity()===CCSignature.mailbox;
+function captureReviewLink59(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(!params.has('review'))return;
+  review59.id=params.get('review');review59.skip=params.get('skip')==='1';review59.notice='';review59.routed=null;
+  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id:review59.id,skip:review59.skip}));}catch{}
+}
+function useReviewLink59(){
+  if(!account)return false;
+  if(review59.id===null)try{const saved=JSON.parse(sessionStorage.getItem('omni.reviewLink59')||'null');if(saved&&typeof saved.id==='string'){review59.id=saved.id;review59.skip=saved.skip===true;}}catch{}
+  if(review59.id===null)return false;
+  if(!reviewOwner59()){review59.id=null;review59.routed=null;try{sessionStorage.removeItem('omni.reviewLink59');}catch{}return false;}
+  // Apply once per addressed link, so ordinary navigation still works.
+  if(review59.routed===review59.id)return false;
+  review59.routed=review59.id;cur.tab='marketing';cur.sub.marketing='reviews';return true;
+}
+function reviewAll59(){
+  review59.id=null;review59.routed=null;review59.notice='';
+  try{sessionStorage.removeItem('omni.reviewLink59');}catch{}
+  if(new URLSearchParams(location.hash.slice(1)).has('review'))history.replaceState(null,'',location.pathname+location.search);
+}
+function reviewNext59(reviews){
+  const next=reviews.find(r=>r.status==='proposed'&&!review59.submitted.has(r.id));
+  review59.id=next?.id??'';review59.routed=review59.id;review59.skip=false;review59.notice=next?'':'No reviews waiting. 0 left.';
+  cur.tab='marketing';cur.sub.marketing='reviews';
+  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id:review59.id,skip:false}));}catch{}
+  history.replaceState(null,'',location.pathname+location.search+'#review='+encodeURIComponent(review59.id));
+  delete mem['db.marketing.reviews'];window.CCRouteCache33?.invalidate();
+}
+function revCard(r, link) {
+  if(!reviewOwner59()){
+    const k='rev_'+r.id,body=MK.typed['mrb_'+r.id]??r.body??'',needLink=/\{\{REVIEW_LINK\}\}/.test(body)&&!link;
+    return `<div class="card flag"><div class="row"><div><div class="t">${esc(r.kind==='agreement'?'Agreement visit '+(r.visitN||''):r.kind==='project'?'Project':'Job')} ${esc(r.number||'')} &middot; ${esc(r.name||'')}</div><div class="s">${esc(r.customer||'')} &middot; ${esc(r.property||'')} &middot; finished ${esc(r.completed||'')}</div></div><span class="pill y">Review request</span></div>
+    <div class="form"><label>To<input data-mk="mrt_${esc(r.id)}" value="${esc(MK.typed['mrt_'+r.id]??r.email??'')}" placeholder="To (email)"></label><label>Subject<input data-mk="mrs_${esc(r.id)}" value="${esc(MK.typed['mrs_'+r.id]??r.subject??'')}"></label></div>
+    <textarea data-mk="mrb_${esc(r.id)}" rows="8">${esc(body)}</textarea>
+    <details class="fold"><summary>Preview email and signature</summary><div class="mailbody">${CCSignature.preview(revHtml(body,link))}</div></details>${needLink?'<div class="p" style="color:var(--bad)">Add the Google review link at the top of this tab first.</div>':''}
+    <div class="acts"><button class="btn pri" data-x="mrevsend" data-id="${esc(r.id)}">Save review draft</button><button class="btn no" data-x="mrevcancel" data-id="${esc(r.id)}">Cancel for this ${esc(r.kind||'job')}</button>${sinkBtn(k)}</div></div>`;
+  }
+  const focused=reviewOwner59()&&review59.id===r.id,k='rev_'+r.id;
+  const body=MK.typed['mrb_'+r.id]??r.body??'',value=(key,fallback)=>MK.typed[key+'_'+r.id]??fallback??'';
+  const approve='<button class="btn pri" data-x="mrevsend" data-id="'+esc(r.id)+'">Approve and send</button>';
+  const skip='<button class="btn '+(focused&&review59.skip?'pri':'no')+'" data-x="mrevcancel" data-id="'+esc(r.id)+'">Skip this one</button>';
+  return `<div class="card flag" data-review59="${esc(r.id)}"${focused?' data-review-focus59':''}><div class="t">${esc(r.customer||'Review request')} &middot; ${esc(r.number||'')} ${esc(r.name||'')}</div>
+  <div data-review-facts59>${CCUI.bubbles([{text:r.description||r.workDone||r.summary||r.property,tone:'plain'},{text:r.completed?'Finished '+dayS(r.completed):'',tone:'info'}])}</div>
+  <div class="form"><label>To<input data-mk="mrt_${esc(r.id)}" value="${esc(value('mrt',r.email))}"></label><label>Subject<input data-mk="mrs_${esc(r.id)}" value="${esc(value('mrs',r.subject))}"></label></div>
   <textarea data-mk="mrb_${esc(r.id)}" rows="8">${esc(body)}</textarea>
-  <details class="fold"><summary>Preview email and signature</summary><div class="mailbody">${CCSignature.preview(revHtml(body, link))}</div></details>${needLink ? '<div class="p" style="color:var(--bad)">Add the Google review link at the top of this tab first.</div>' : ''}
-  <div class="acts"><button class="btn pri" data-x="mrevsend" data-id="${esc(r.id)}">Send review email</button><button class="btn no" data-x="mrevcancel" data-id="${esc(r.id)}">Cancel for this ${esc(r.kind || 'job')}</button>${sinkBtn(k)}</div></div>`; }
-X.mrevsend = async (d, b) => { if (!isTomMailbox()) return toast('Sign in as Tom to send this review email'); const {reviews, link} = await mRev(); const r = reviews.find(x => x.id === d.id); if (!r) return; const val = k => MK.typed[k + '_' + r.id] != null ? MK.typed[k + '_' + r.id] : null;
-  const to = String(val('mrt') != null ? val('mrt') : r.email || '').trim(), subj = String(val('mrs') != null ? val('mrs') : r.subject || '').trim(), raw = val('mrb') != null ? val('mrb') : r.body || '';
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return toast('Check the To address'); if (!/^https:\/\//i.test(link)) return toast('Add the HTTPS Google review link first');
-  if (!armed(b, 'rev' + r.id, 'Tap again: send to ' + to)) return; b.disabled = true; b.textContent = 'Sending…';
-  try { await tomSignature.load(); } catch (error) { b.disabled = false; b.textContent = 'Send review email'; throw error; }
-  const clean = CCSignature.cleanBody(raw);
-  const body = link ? clean.split('{{REVIEW_LINK}}').join(link) : clean;
-  await gw('/me/sendMail', {body: {message: {subject: subj, body: {contentType: 'HTML', content: revHtml(body, link)}, toRecipients: [{emailAddress: {address: to}}]}, saveToSentItems: true}}, MAIL_SCOPES, 'Sending email');
-  await dbUpdate('marketing', 'reviews', r.id, {status: 'sent', sentAt: new Date().toISOString(), sentTo: to, subject: subj, body, sentFrom: 'phone app'}); toast('Review email sent to ' + to); render(); };
-X.mrevcancel = async d => { await dbUpdate('marketing', 'reviews', d.id, {status: 'cancelled', cancelledAt: new Date().toISOString()}); toast('Cancelled for this one'); render(); };
+  <details class="fold"><summary>Preview email and signature</summary><div class="mailbody">${CCSignature.preview(revHtml(body,link))}</div></details>
+  <p role="status" data-review-status59></p><div class="acts">${focused&&review59.skip?skip+approve:approve+skip}<button class="btn" data-x="mrevedit59" data-id="${esc(r.id)}">Edit</button>${focused?'':sinkBtn(k)}</div></div>`;
+}
+X.mrevedit59=(d,b)=>{b.closest('[data-review59]')?.querySelector('textarea')?.focus();};
+X.mrevall59=()=>{reviewAll59();window.CCRouteCache33?.invalidate();render();};
+async function reviewAction59(d,b,skip){
+  if(!reviewOwner59()||!isTomMailbox())throw Error('Sign in as Tom on the owner board first.');
+  const key=CCProfiles.epoch+':'+d.id;if(review59.busy.has(key)||b?.disabled)return;
+  const card=b?.closest('[data-review59]'),status=card?.querySelector('[data-review-status59]');
+  let verify;
+  if(!skip)verify=CCUserSend26.reviewClick(b);
+  else {const epoch=CCProfiles.epoch;verify=()=>{CCProfiles.stable(epoch);if(!reviewOwner59())throw Error('Open the owner board again.');};}
+  review59.busy.add(key);if(b)b.disabled=true;
+  let sendStarted=false,sendConfirmed=false;
+  try{
+    // Bypass the short read cache before deciding if this row may be acted on.
+    delete mem['db.marketing.reviews'];
+    const fresh=await mRev(),r=[...fresh.reviews,...(fresh.delayed||[])].find(x=>x.id===d.id);verify();
+    if(!r||r.status!=='proposed')throw Error(!r?'This review is missing.':r.status==='sent'?'This review was already sent.':'This review was already skipped or handled.');
+    if(skip){if(review59.submitted.has(r.id))throw Error('This email was sent; finish its board update first.');await dbUpdate('marketing','reviews',r.id,{status:'cancelled',cancelledAt:new Date().toISOString()});verify();r.status='cancelled';}
+    else {
+      const value=(key,fallback)=>card?.querySelector('[data-mk="'+key+'_'+CSS.escape(r.id)+'"]')?.value??MK.typed[key+'_'+r.id]??fallback??'';
+      const to=String(value('mrt',r.email)).trim(),subject=String(value('mrs',r.subject)).trim(),body=CCSignature.cleanBody(value('mrb',r.body));
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))throw Error('Check the To address.');
+      if(!subject||!body.trim())throw Error('Enter a subject and message.');
+      if(!/^https:\/\//i.test(fresh.link))throw Error('Add the HTTPS Google review link first.');
+      if(!await tomSignature.load())throw Error('Outlook signature unavailable.');verify();
+      // A confirmed send whose board save failed can finish logging, never resend.
+      let receipt=review59.submitted.get(r.id);
+      if(!receipt){
+        const draft=await gw('/me/messages',{method:'POST',body:{subject,toRecipients:[{emailAddress:{address:to}}],body:{contentType:'HTML',content:revHtml(body,fresh.link)}}},[CCOwner22.backup()?'Mail.ReadWrite.Shared':'Mail.ReadWrite'],'Preparing review email');verify();
+        if(!draft?.id)throw Error('Outlook did not confirm the draft.');
+        await CCUserSend26.submitDraft(draft.id,'review:'+CCProfiles.email+'|'+r.id,verify,true,()=>{sendStarted=true;});sendConfirmed=true;verify();
+        receipt={status:'sent',sentAt:new Date().toISOString(),sentTo:to,subject,body,sentFrom:'board',draftId:draft.id};review59.submitted.set(r.id,receipt);
+      }else sendConfirmed=true;
+      await dbUpdate('marketing','reviews',r.id,receipt);verify();r.status='sent';
+    }
+    reviewNext59(fresh.reviews);await render();
+  }catch(error){
+    const message=(sendConfirmed?'Outlook accepted the email. The board update needs saving; do not send again. ':sendStarted?'Send outcome needs checking in Outlook before trying again. ':'')+error.message;
+    if(status)status.textContent=message;else toast(message);
+    if(b)b.disabled=sendStarted&&!sendConfirmed;
+  }finally{review59.busy.delete(key);}
+}
+X.mrevsend=async(d,b)=>{
+  if(reviewOwner59())return reviewAction59(d,b,false);
+  const {reviews,delayed=[],link}=await mRev(),r=[...reviews,...delayed].find(x=>x.id===d.id);if(!r)return;
+  const value=(key,fallback)=>MK.typed[key+'_'+r.id]??fallback;
+  const draft=await gw('/me/messages',{method:'POST',body:{subject:value('mrs',r.subject),body:{contentType:'HTML',content:revHtml(value('mrb',r.body),link)},toRecipients:[{emailAddress:{address:value('mrt',r.email)}}]}},['Mail.ReadWrite'],'Saving review draft');
+  await dbUpdate('marketing','reviews',r.id,{draftId:draft.id,status:'drafted'});toast('Review draft saved.');render();
+};
+X.mrevcancel=async(d,b)=>{if(reviewOwner59())return reviewAction59(d,b,true);await dbUpdate('marketing','reviews',d.id,{status:'cancelled',cancelledAt:new Date().toISOString()});toast('Cancelled for this one');render();};
 X.mrevlink = async () => { const v = ((document.getElementById('mrl') || {}).value || '').trim(); if (!/^https?:\/\//.test(v)) return toast('Paste the full https link'); await dbUpdate('marketing', 'settings', 'main', {reviewLink: v, updatedAt: new Date().toISOString()}); toast('Review link saved'); render(); };
 X.mrevfind = async () => { await qAdd('fix', 'mk_revfind_' + Date.now(), 'Find review requests', REVFIND, {proj: 'AI Branding/Online Presence Optimization'}); };
-V.marketing_reviews = async () => { if (isTomMailbox()) await tomSignature.load().catch(() => {}); const {reviews, link} = await mRev(); await loadSunk(); const p = reviews.filter(r => r.status === 'proposed'), done = reviews.filter(r => r.status !== 'proposed').sort((a, b) => String(b.sentAt || b.cancelledAt || '').localeCompare(String(a.sentAt || a.cancelledAt || '')));
+V.marketing_reviews = async () => {
+  if(review59.id!==null&&reviewOwner59()){
+    const all='<button class="btn" data-x="mrevall59">Show all</button>';
+    if(!account)return '<p>Sign in first to open this review.</p>'+all;
+    const {reviews,delayed=[],link}=await mRev(),r=[...reviews,...delayed].find(row=>row.id===review59.id);
+    const left=reviews.filter(row=>row.status==='proposed'&&!review59.submitted.has(row.id)).length;
+    if(!r||r.status!=='proposed')return '<p>'+esc(review59.notice||(!r?'This review is missing.':r.status==='sent'?'This review was already sent.':'This review was already skipped or handled.'))+'</p>'+all;
+    await tomSignature.load().catch(()=>{});
+    return revCard(r,link)+'<p>'+left+' left</p>'+all;
+  }
+  if (isTomMailbox()) await tomSignature.load().catch(() => {}); const {reviews, link} = await mRev(); await loadSunk(); const p = reviews.filter(r => r.status === 'proposed'), done = reviews.filter(r => r.status !== 'proposed').sort((a, b) => String(b.sentAt || b.cancelledAt || '').localeCompare(String(a.sentAt || a.cancelledAt || '')));
   BADGE.marketing_reviews = p.filter(r => !isSunk('rev_' + r.id)).length;
   return `<div class="card"><div class="t">Google review link</div><div class="addrow"><input id="mrl" value="${esc(link)}" placeholder="https://g.page/r/.../review"><button class="btn pri" data-x="mrevlink">Save</button></div><div class="s">Signed with Tom’s Outlook signature. Agreements: only the first 3 maintenance visits, and only if they haven't reviewed us.</div>
-  <div class="acts"><button class="btn pri" data-x="mrevfind">Find finished jobs now ➜</button></div><div class="s">Claude checks BuildOps for completed jobs, projects and agreement visits and preps the emails here. Nothing is sent until you tap Send twice.</div></div>
+  <div class="acts"><button class="btn pri" data-x="mrevfind">Find finished jobs now ➜</button></div><div class="s">Claude checks BuildOps for completed jobs, projects and agreement visits and preps the emails here. Nothing is sent until you click Approve and send.</div></div>
   <h2>Ready to send<small>${p.length}</small></h2>` + lanes(p.map(r => ({k: 'rev_' + r.id, h: revCard(r, link)})), 'None waiting. Tap "Find finished jobs now".')
   + `<details class="handled"><summary>History (${done.length})</summary>${done.slice(0, 60).map(r => `<div class="card fade"><div class="row"><div class="t">${esc(r.number || '')} ${esc(r.name || '')}</div><span class="pill ${r.status === 'sent' ? 'g' : ''}">${esc(r.status)}</span></div><div class="s">${esc(r.customer || '')}${r.sentTo ? ' · to ' + esc(r.sentTo) : ''} · ${esc(String(r.sentAt || r.cancelledAt || '').slice(0, 10))}</div></div>`).join('')}</details>`; };
 V.marketing_act = async () => { const [posts, ideasJ, qsJ, checksJ, rv, leads] = await Promise.all([mPosts(), dbLoad('content', 'ideas', 10), dbLoad('content', 'questions', 10).catch(() => ({docs: {}})), L.site().catch(() => ({docs: {}})), mRev().catch(() => ({reviews: [], link: ''})), L.leads().catch(() => []), loadSunk()]); const it = [];

@@ -211,9 +211,8 @@ const sendReply18=OMNI.sendReply;
 OMNI.sendReply=(id,kind,now,button)=>sendReply18(id,kind,false,button);
 const refreshChats18=X.refreshChats;
 X.refreshChats=async()=>{if(CCProfiles.owner())return refreshChats18();await queueAdd({kind:'refresh-chats',title:'Refresh my chats',text:'Refresh my chat list, including my last message and Claude reply, into my own profile folder.'});toast('Chat refresh queued for your board task.');};
-X.mrevsend=async d=>{const {reviews,delayed,link}=await mRev(),r=[...reviews,...delayed].find(x=>x.id===d.id);if(!r)return;const value=(key,fallback)=>MK.typed[key+'_'+r.id]??fallback;const draft=await gw('/me/messages',{method:'POST',body:{subject:value('mrs',r.subject),body:{contentType:'HTML',content:revHtml(value('mrb',r.body),link)},toRecipients:[{emailAddress:{address:value('mrt',r.email)}}]}},['Mail.ReadWrite'],'Saving review draft');await dbUpdate('marketing','reviews',r.id,{draftId:draft.id,status:'drafted'});toast('Review draft saved.');render();};
 X.reviewDelay18=async d=>{const until=new Date(Date.now()+14*864e5).toISOString();await dbUpdate('marketing','reviews',d.id,{delayUntil:until});render();};
-V.marketing_reviews=async()=>{const {delayed,link}=await mRev(),html=await safe18('marketing_reviews')+(delayed.length?fold18('delayed-reviews18','Delayed review emails',delayed.map(r=>fact18('Delayed until',dayS(r.delayUntil))+revCard(r,link)).join('')):'');return html.replace(/(<button[^>]+data-x="mrevcancel"[^>]+data-id="([^"]+)"[^>]*>)/g,`<button class="btn" data-x="reviewDelay18" data-id="$2">Delay 2 weeks</button>$1`);};
+V.marketing_reviews=async()=>{if(review59.id!==null&&reviewOwner59())return safe18('marketing_reviews');const {delayed,link}=await mRev(),html=await safe18('marketing_reviews')+(delayed.length?fold18('delayed-reviews18','Delayed review emails',delayed.map(r=>fact18('Delayed until',dayS(r.delayUntil))+revCard(r,link)).join('')):'');return html.replace(/(<button[^>]+data-x="mrevcancel"[^>]+data-id="([^"]+)"[^>]*>)/g,`<button class="btn" data-x="reviewDelay18" data-id="$2">Delay 2 weeks</button>$1`);};
 
 L.inboxFull=()=>data('inboxFull',()=>CCLayout21.allPages('/me/mailFolders/inbox/messages?$top=100&$orderby=receivedDateTime desc&$select=id,internetMessageId,subject,from,receivedDateTime,isRead,uniqueBody,bodyPreview,body,conversationId,parentFolderId,webLink,hasAttachments',g),2);
 L.drafts=()=>data('drafts',()=>g('/me/mailFolders/drafts/messages?$filter=createdDateTime ge '+new Date(Date.now()-14*864e5).toISOString()+'&$top=100&$select=id,subject,body,bodyPreview,toRecipients,createdDateTime,lastModifiedDateTime,webLink,hasAttachments&$expand=attachments($select=id,name,contentType)'),2);
@@ -411,7 +410,6 @@ function present18(){
  }
  for(const button of view.querySelectorAll('button')){
   if(button.dataset.x==='rqreply')button.textContent=button.dataset.kind==='replyAll'?'Draft reply all':'Draft reply';
-  if(button.dataset.x==='mrevsend')button.textContent='Save review draft';
   if(button.getAttribute('onclick')?.includes('OMNI.sendDraft'))button.textContent='Open draft';
  }
 }

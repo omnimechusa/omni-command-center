@@ -111,7 +111,8 @@
   for(const b of children.slice().reverse()){
    if(children.length<=3&&children.reduce((count,node)=>count+node.textContent.length,0)<32)break;
    const type=rank(b);if(!type)continue;
-   b.title=b.textContent.trim();b.setAttribute('aria-label',b.title);
+   // Keep the action name when another shared decorator has already drawn its icon.
+   b.title=b.getAttribute('aria-label')||b.title||b.textContent.trim()||['','Ask Claude','Hide','Remind me later','Open'][type];b.setAttribute('aria-label',b.title);
    b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="'+icons[type]+'"/></svg>';
   }
  }

@@ -285,10 +285,11 @@
     const form = card.querySelector('.form'), body = card.querySelector('[data-mk^="mrb_"]');
     const send = card.querySelector('[data-x="mrevsend"]');
     const actions = (card.querySelector('.acts')?.innerHTML || '') +
-      (send && isTomMailbox() ? '<button class="btn" data-x="reviewDraft38" data-id="' + escape(send.dataset.id) + '">Save draft</button>' : '');
+      (send && isTomMailbox() && !card.hasAttribute('data-review-focus59') ? '<button class="btn" data-x="reviewDraft38" data-id="' + escape(send.dataset.id) + '">Save draft</button>' : '');
     if (!form || !body) return;
     const fields = form.innerHTML + field('Message', body);
-    const context = card.querySelector('.fold + .p')?.outerHTML || '';
+    const context = card.hasAttribute('data-review59') ? (card.querySelector('[data-review-facts59]')?.outerHTML || '') +
+      (card.querySelector('.fold')?.outerHTML || '') + (card.querySelector('[data-review-status59]')?.outerHTML || '') : card.querySelector('.fold + .p')?.outerHTML || '';
     replace(card, {title, fields, actions, context: CCUI.bubbles([{text:description,tone:'plain'}])+context, delivery: 'Send and Save draft include this signature.'});
   }
 
