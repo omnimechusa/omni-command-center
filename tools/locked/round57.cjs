@@ -26,10 +26,10 @@ assert.equal(policy.workerState({status:'cooldown'}).tone,'bad');
 assert(!policy.workerState({reason:'Qualified'}).reason.includes('Qualified'));
 assert.equal(policy.usageWindows([]).length,0);
 assert.equal(policy.stalePC('2026-12-24T00:00:00Z',Date.parse('2026-12-24T00:21:00Z')),true);
-const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.184');
-assert(pkg.scripts['test:locked'].endsWith(' && node tools/locked/round57.cjs'));
+const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.185');
+assert(pkg.scripts['test:locked'].includes(' && node tools/locked/round57.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round57.cjs').length,2);
-assert.equal(JSON.parse(read('version.json')).version,184);
+assert.equal(JSON.parse(read('version.json')).version,185);
 assert(app.includes("admin:[['feeds','Feeds'],['boards','Boards']]"));
 assert(command.includes(".filter(g=>g.rows.length||g.also.length)"));
 assert(finance.includes("['Van','Driver','Plate last 4','Registration expires','Insurance expires','Setup done','Notes']"));
@@ -130,7 +130,8 @@ for(const f of ['app24.js','app34.js'])assert(!/' \? '| \? as of | jobs \? /.tes
   await page.evaluate(()=>{CCNeeds57.sources=[{sec:'hr',sub:'fixture',ref:'mine',t:'Mine fixture',why:'Needs a decision'},{sec:'hr',sub:'fixture',ref:'other',t:'Waiting elsewhere fixture',why:'Parts need ordering'},{sec:'finance',sub:'fixture',ref:'listed',t:'Listed fixture',why:'Parts need ordering'}];return render();});
   assert.deepEqual(await page.evaluate(()=>[CCNeeds57.total('hr'),CCNeeds57.total('finance'),CCNeeds57.total('command'),CCNeeds57.rows.map(r=>r.ref),BADGE.hr_fixture,BADGE.finance_fixture]),[1,0,1,['mine'],1,0]);
   assert.deepEqual(await page.locator('#needs34-hr').evaluate(n=>{const fold=n.querySelector('.needs-also57');return [n.dataset.needsCount57,n.querySelectorAll('.dashboard-scroll24 > article').length,fold.open,fold.querySelector('summary').textContent,fold.querySelectorAll('article').length];}),['1',1,false,'Also open, not waiting on you (1)',1]);
-  assert.match(await page.locator('#needs34-finance').innerText(),/Nothing waiting on you\./);assert.equal(await page.locator('#needs34-finance').getAttribute('data-needs-count57'),'0');
+  /* R60-1: an area with nothing waiting is one line in the closed Nothing waiting fold, never a box. */
+  assert.equal(await page.locator('#needs34-finance').count(),0);assert.deepEqual(await page.locator('.needs-nothing60').evaluate(n=>[n.open,/finance\W*1\W*also open/i.test(n.textContent)]),[false,true]);
   // Counts refresh in the background: the page render settles first and never awaits the refresh.
   assert.deepEqual(await page.evaluate(async()=>{
    const command=V.command_today,native=window.setTimeout,queued=[];let reads=0;

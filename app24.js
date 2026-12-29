@@ -165,6 +165,27 @@
   line.textContent=at?'Refreshed '+dfmt(at,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'No successful refresh yet';line.dataset.refreshedAt=at?new Date(at).toISOString():'';line.title='Newest successful source fetch; older source dates and reasons appear on their own cards.';line.classList.remove('stale24');
 
  };
+ // R60: one failed refresh batch is one notice, never an action-inventory item.
+ function sourceFailures60(failures){
+  const unique=new Map();
+  for(const f of failures){const error=f.error||f,name=f.name||error.sourceName||'Board information',path=error.requestPath||error.sourceKey27||name;if(!unique.has(path))unique.set(path,{name,error,path});}
+  if(!unique.size)return '';
+  const at=new Date(),time=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const rows=[...unique.values()].map(f=>{
+   const id=String(++errorId),error=f.error;
+   errors.set(id,{error,tab:cur.tab,sub:sub()});
+   const stamp=error.lastGoodAt27||mem[error.sourceKey27]?.t,lastGood=stamp&&Number.isFinite(+new Date(stamp))?dfmt(stamp,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'not available in this session';
+   return '<li><span>'+esc(f.name)+'</span> <span>Last good: '+esc(lastGood)+'</span> '+button('Retry','error24','data-id="'+id+'" data-action="retry"')+'<small>'+esc(f.path)+'</small></li>';
+  }).join('');
+  return '<details class="band24-source-errors"><summary>Sources that didn\'t refresh ('+unique.size+')</summary><article class="card source-batch60"><h3>Sources didn\'t refresh</h3>'+CCUI.bubbles([{text:unique.size+' source'+(unique.size===1?'':'s')+' didn\'t refresh at '+time+'. Your saved information is still showing.',tone:'amber'}])+'<div class="acts">'+button('Retry all','retrySources60','')+'</div><details data-source-details60><summary>Details</summary><ul>'+rows+'</ul></details></article></details>';
+ }
+ window.CCSourceFailures60=sourceFailures60;
+ X.retrySources60=async()=>{
+  const keys=new Set(routeReads1204.get(cur.tab+'_'+sub())||[]);
+  for(const r of errors.values())if(r.tab===cur.tab&&r.sub===sub()&&r.error?.sourceKey27)keys.add(r.error.sourceKey27);
+  for(const key of keys){sourceBackoff27.delete(CCProfiles.cacheKey+'|'+key);if(mem[key])mem[key].forceRefresh27=true;}
+  await render();
+ };
  window.CCError24=function(error){
   const key=String(++errorId),record={error,tab:cur?.tab||'command',sub:cur?.sub?.[cur?.tab]||'today'};record.context=record.tab+'/'+record.sub+': '+String(error?.message||error)+'\nSource: '+(error?.requestPath||'Current board view');record.decisionKey=sunkKey(record.context);errors.set(key,record);
   const source=error?.sourceName||names18[cur?.tab]||'This view';
@@ -585,7 +606,7 @@
    +box('bids','Bids due '+bidRows.filter(r=>/\bTom\b|tcm@/i.test(r.why)).length+'/'+bidRows.filter(r=>!/\bTom\b|tcm@/i.test(r.why)).length,bidRows,'sales','due')+box('hold','Field holding things up',fieldRows,'construction','field')+box('permits','Permits and inspections',selected('permits'),'permits','insp')+box('lead','Lead time alerts',leadRows,'construction','leadtime')
    +box('construction','Construction needs you',selected('construction'),'construction','act')+box('service','Service needs you',selected('service'),'service','act')+box('sales','Sales needs you',saleRows,'sales','act')+box('marketing','Marketing needs you',selected('marketing'),'marketing','act')+box('finance','Finance needs you',selected('finance'),'finance','act')
    +box('incidents','Incidents needing OK',systems.map(r=>({...r,sec:'command',sub:'incidents'})),'command','incidents')+(jobsite.count>0?box('jobsite','Job pages waiting',[{sec:'tools',sub:'qr',t:jobsite.count+' files waiting for approval',ref:'jobsite-attention'}],'tools','qr'):'')
-   +(failures.length?box('source-errors','Sources needing repair',[],'command','incidents',failures.map(f=>err(f.error)).join('')):'')+'</div>'+await L.mailStats().then(mailAvgKpis).catch(()=>'<p class="hint">Email statistics could not refresh.</p>');
+   +sourceFailures60(failures)+'</div>'+await L.mailStats().then(mailAvgKpis).catch(()=>'<p class="hint">Email statistics could not refresh.</p>');
  };
  async function wrapTables24(pattern){
   await wrapModel();const doc=new DOMParser().parseFromString(WR.src||'','text/html'),heads=[...doc.querySelectorAll('td')].filter(n=>/border-left:\s*8px solid #39FF14/i.test(n.getAttribute('style')||'')),tables=new Set(heads.map(n=>n.closest('table')));

@@ -200,112 +200,32 @@
     return el;
   }
   function targets(){
-    const key=routeKey(),root=view.querySelector(':scope > .drawer-shell18 > .drawer-main18')||view;
-    if(key==='command/email'){
-      return [...root.querySelectorAll('[data-email-jump35]')].map(node=>({node,label:node.dataset.emailJump35,note:node.dataset.emailKind35}));
+    const root=view.querySelector(':scope > .drawer-shell18 > .drawer-main18')||view;
+    if(routeKey()==='command/today')return [...root.querySelectorAll('[data-section-name60][data-needs-count57]')].filter(node=>Number(node.dataset.needsCount57)>0).map(node=>({node,label:node.dataset.sectionName60,count:Number(node.dataset.needsCount57)}));
+    const items=[],seen=new Set();
+    for(const heading of root.querySelectorAll('h2,.section-title31,section>h3')){
+      if(heading.closest('.card,.board-notes35,.drawer-panel18,details,.tile38'))continue;
+      const label=text(heading.cloneNode(true)).replace(/\s*\d+\s*$/,'').trim();
+      if(!label||/^(?:Show all|Also open|Done|Nothing waiting)\b/i.test(label)||seen.has(label))continue;
+      const section=heading.closest('section'),nodes=[];
+      if(section&&section!==root)nodes.push(...section.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35]'));
+      else for(let n=heading.nextElementSibling;n&&!n.matches('h2,.section-title31');n=n.nextElementSibling){if(n.matches('.card,article,[data-email-jump35],[data-chat-jump35]'))nodes.push(n);else nodes.push(...n.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35]'));}
+      const count=Number(heading.querySelector('small,.fold-count55')?.textContent)||nodes.filter(n=>!n.closest('details')).length;
+      if(count){seen.add(label);items.push({node:section||heading,label,count});}
     }
-    if(['command/work','command/personal'].includes(key)){
-      const exact=[...root.querySelectorAll('[data-chat-jump35]')];
-      if(exact.length)return exact.filter(node=>!node.closest('details.handled')&&
-        !/^(?:done|archived|closed)$/i.test(text(node.querySelector('.pill')))).map(node=>{
-        const section=node.closest('details');
-        let heading=section?.querySelector(':scope > summary');
-        if(!heading){heading=node.previousElementSibling;while(heading&&!heading.matches('h2'))heading=heading.previousElementSibling;}
-        return {node,label:node.dataset.chatJump35,group:text(heading?.firstChild).replace(/\s*\d+$/,'')||(key==='command/work'?'Other':'Personal')};
-      });
-    }
-    if(['construction/timecards','service/timecards'].includes(key)){
-      const cards=[...root.querySelectorAll('.card')].filter(node=>!node.closest('details:not([open])'));
-      const seen=new Set();
-      return cards.map(node=>{
-        const title=text(node.querySelector(':scope > .row .t,:scope > .t,:scope > h3,:scope > h2'));
-        const person=title.match(/(?:^|\b)([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})(?:\b|$)/)?.[1]||'';
-        if(!person||seen.has(person))return null;
-        seen.add(person);return {node,label:person};
-      }).filter(Boolean);
-    }
-    if(key==='hr/tools'){
-      return [...root.querySelectorAll('.hr-tool-table37 tbody tr')]
-        .map(node=>({node,label:text(node.cells[0])})).filter(item=>item.label);
-    }
-    if(key==='bonus/commissions'){
-      return [...root.querySelectorAll('details.section31 > summary')]
-        .filter(node=>/^\d{4}-\d{2}$/.test(text(node)))
-        .map(node=>({node,label:text(node)}));
-    }
-    if(['command/admin','construction/todo','service/todo'].includes(key)){
-      const filters=[...root.querySelectorAll('.todo-chips27 button,[data-owner-jump35],.management-people35 button')];
-      if(filters.length)return filters.map(node=>({node,label:text(node),run:()=>node.click()}));
-    }
-    if(key.endsWith('/materials')){
-      const jobs=new Map();
-      for(const row of root.querySelectorAll('[data-job39]'))if(!jobs.has(row.dataset.job39))jobs.set(row.dataset.job39,row);
-      return [...jobs].map(([label,node])=>({node,label}));
-    }
-    if(/\/(?:reports|field|visits|maintenance)$/.test(key)){
-      const records=[...root.querySelectorAll('[data-report-jump35]')];
-      const cutoff=new Date(todayYMD()+'T12:00:00Z');
-      cutoff.setUTCDate(cutoff.getUTCDate()-6);
-      const first=cutoff.toISOString().slice(0,10);
-      const recent=records.filter(node=>node.dataset.reportDay35>=first);
-      if(recent.length)return recent.sort((a,b)=>b.dataset.reportDay35.localeCompare(a.dataset.reportDay35))
-        .map(node=>({node,label:node.dataset.reportJump35,day:node.dataset.reportDay35}));
-    }
-    if(key==='construction/metrics'){
-      const sections=[...root.querySelectorAll(':scope > details.r24-list')];
-      return sections.flatMap(section=>{
-        const summary=section.querySelector(':scope > summary');
-        const rows=summary?[{node:summary,label:text(summary)}]:[];
-        if(/commercial\s*\/\s*residential/i.test(text(summary))){
-          rows.push(...[...section.querySelectorAll(':scope > article.card')]
-            .map(card=>card.querySelector(':scope > h3')).filter(Boolean)
-            .map(node=>({node,label:text(node),indent:true})));
-        }
-        return rows;
-      });
-    }
-    const sectionNodes=[...root.querySelectorAll('h2,.section-title31,section > h3,details > summary')].filter(node=>
-      !node.closest('.card,.board-notes35,.drawer-head33,.drawer-panel18,.tile38,[data-service-cycle-fold]')&&
-      (!node.closest('details:not([open])')||node.matches('summary')));
-    return sectionNodes.map(node=>({node,label:text(node)})).filter(item=>item.label&&item.label.length<120);
+    return items;
   }
+  window.CCJumpTargets60=targets;
   function jumpMenu(container){
     const items=targets().filter(item=>item.label);
     if(!items.length)return;
     const list=document.createElement('div');list.className='jump-list35';
-    function controls(){
-      const row=document.createElement('div');row.className='ends38';
-      for(const [label,fn,angle] of [['Top',top,0],['Bottom',bottom,180]]){
-        const b=button(label,fn);b.title=label;b.setAttribute('aria-label',label);
-        b.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path transform="rotate('+angle+' 10 10)" d="M3 3H17 M4 13L10 7L16 13 M10 7V18"/></svg>';row.append(b);
-      }return row;
+    for(const {node,label,count} of items){
+      const entry=button(label,()=>scrollToNode(node));
+      const badge=document.createElement('small');badge.className='jump-count60';badge.textContent=String(count);entry.append(badge);
+      entry.dataset.jumpItem35='';entry._jumpTarget35=node;list.append(entry);
     }
-    list.append(controls());
-    const days=new Map(),groups=new Map();
-    for(const {node,label,note,day,group,run,indent} of items){
-      const entry=button(label,run||(()=>scrollToNode(node)),note);
-      if(indent)entry.classList.add('jump-child35');
-      if(day){
-        if(!days.has(day)){
-          const group=document.createElement('details');
-          const summary=document.createElement('summary');
-          summary.textContent=new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-          group.append(summary);
-          days.set(day,group);
-          list.append(group);
-        }
-        days.get(day).append(entry);
-      }else if(group){
-        if(!groups.has(group)){
-          const groupBox=document.createElement('details');groupBox.open=true;groupBox.className='jump-group37';
-          const heading=document.createElement('summary');heading.className='jump-group-title37';heading.textContent=group;
-          groupBox.append(heading);groups.set(group,groupBox);list.append(groupBox);
-        }
-        groups.get(group).append(entry);
-      }else list.append(entry);
-      entry.dataset.jumpItem35='';entry._jumpTarget35=node;
-    }
-    list.append(controls());container.append(list);
+    container.append(list);
     const entries=[...list.querySelectorAll('[data-jump-item35]')];
     const highlight=()=>{let current=entries[0];for(const entry of entries){if(entry._jumpTarget35?.getBoundingClientRect().top<=window.innerHeight*.5)current=entry;}for(const entry of entries)entry.classList.toggle('current35',entry===current);};
     window.removeEventListener('scroll',window._jumpScroll35);window._jumpScroll35=highlight;window.addEventListener('scroll',highlight,{passive:true});highlight();
@@ -315,7 +235,7 @@
     rail.replaceChildren();
     if(CCBoard35.frozen()){document.body.removeAttribute('data-secondary-open35');return;}
     const items=targets().filter(item=>item.label);
-    if(items.length<2){document.body.removeAttribute('data-secondary-open35');return;}
+    if(!items.length){document.body.removeAttribute('data-secondary-open35');return;}
     if(opened===undefined)opened=isDesktop();
     const handle=button(isDesktop()?'‹':'Jump',()=>setOpen(!opened));
     handle.className='btn secondary-handle35';

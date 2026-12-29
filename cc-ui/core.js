@@ -90,7 +90,7 @@
   if(/\b(?:source|updated|checked|refreshed|first seen|last)\b/i.test(text))return 'info';
   return 'area';
  }
- const noteSkip=proseSelector+',table,canvas,svg,.facts44,.note-label53,.note54,button,a.btn,.btn,.acts,.actions38,label,output,.photo-box53,.photo-empty53,.card-title53,.needs-title,summary,script,style,template,[data-followup-signature31],.v,.t,.pill,.tag39,.fact,.badge,strong:only-child,h2,h3,h4';
+ const noteSkip=proseSelector+',.call-spoken60,[data-source-details60],table,canvas,svg,.facts44,.note-label53,.note54,button,a.btn,.btn,.acts,.actions38,label,output,.photo-box53,.photo-empty53,.card-title53,.needs-title,summary,script,style,template,[data-followup-signature31],.v,.t,.pill,.tag39,.fact,.badge,strong:only-child,h2,h3,h4';
  const noteBlock='p,div,li,ul,ol,section,article,details,table,dl,dt,dd,blockquote,pre,h2,h3,h4,h5,figure';
  function noteBubbles(root){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),blocks=new Set();
@@ -108,7 +108,7 @@
   }
   for(const block of blocks){if(block.closest('.note54')||block.querySelector('.note54,.fact44,.pill,.v'))continue;block.classList.add('note54');if(!block.dataset.tone)block.dataset.tone=noteTone(block.textContent);}
  }
- // Cards in one group share the height of the tallest one. Long notes scroll, so the tallest stays reasonable.
+ // Shared row heights are minimums: late content and opened folds must grow the grid row.
  function sizeCards(root){
   const cards=[...root.querySelectorAll('.card-frame53')].filter(c=>c.offsetWidth);
   for(const c of cards){c.style.removeProperty('--card-height53');c.classList.remove('card-stacked55');}
@@ -180,7 +180,8 @@
   notes.append(...card.childNodes);noteSections(notes);
   // A sentence reads better as a note than as a pill.
   for(const n of [...facts.querySelectorAll('.fact44')].reverse())if(n.textContent.length>160){const line=document.createElement('div');line.textContent=n.textContent;if(n.dataset.tone!=='plain')line.dataset.tone=n.dataset.tone;n.remove();notes.prepend(line);}
-  // R55 notes stay prose; only short facts are bubbles.
+  // R60 restores the shared bubble rule on Needs You, call, source and result cards.
+  if(card.closest('.needs-board34,#action-results31')||card.matches('.daily-call52,.source-batch60,.result31'))noteBubbles(notes);
   const more=document.createElement('button');more.type='button';more.className='btn card-more53';more.textContent='See more';
   more.onclick=()=>cardDialog(head.title,[...notes.childNodes],more);
   foot.prepend(more);
@@ -197,11 +198,11 @@
   head.title=head.textContent.trim()||'Untitled';head.setAttribute('aria-label',head.title);
   header.append(head,primary);card.prepend(header);
   const actions=document.createElement('div');actions.className='acts';
-  const seen=new Set(),rank=b=>/ask claude/i.test(b.title||b.textContent)?1:/dismiss/i.test(b.title||b.textContent)?2:/snooze/i.test(b.title||b.textContent)?3:/^open (?:source|original)$/i.test((b.title||b.textContent).trim())?4:0;
+  const seen=new Set(),rank=b=>/ask claude/i.test(b.title||b.textContent)?1:/^(?:dismiss|clear)$/i.test((b.title||b.textContent).trim())?2:/snooze/i.test(b.title||b.textContent)?3:/^open (?:source|original)$/i.test((b.title||b.textContent).trim())?4:0;
   for(const n of [...foot.querySelectorAll('.facts44')])if(!n.closest('button,a.btn'))facts.append(n);
   const buttons=[...foot.querySelectorAll('button,a.btn')];
   for(const button of buttons){const key=JSON.stringify([...button.attributes].filter(a=>a.name.startsWith('data-')||a.name==='href').map(a=>[a.name,a.value]).sort())+'|'+(button.title||button.textContent.trim());if(seen.has(key)){button.remove();continue;}seen.add(key);actions.append(button);}
-  for(const b of [...actions.children].sort((a,b)=>rank(a)-rank(b))){actions.append(b);if(rank(b)){b.setAttribute('aria-label',b.title||b.textContent.trim());b.title=b.getAttribute('aria-label');b.textContent=['','\u2726','\u00d7','\u25f7','\u2197'][rank(b)];b.classList.add('card-icon55');}}
+  for(const b of [...actions.children].sort((a,b)=>rank(a)-rank(b))){actions.append(b);if(rank(b)){b.setAttribute('aria-label',b.title||b.textContent.trim());b.title=b.getAttribute('aria-label');if(!/^clear$/i.test(b.title)){b.textContent=['','\u2726','\u00d7','\u25f7','\u2197'][rank(b)];b.classList.add('card-icon55');}}}
   for(const child of [...foot.childNodes]){
    if(child.nodeType===1){for(const n of [child,...child.querySelectorAll('.acts,.actions38,.footer39')])n.classList.remove('acts','actions38','footer39');}
    if(child.textContent.trim()||child.nodeType===1&&(child.matches('input,select,textarea,label,[role=status]')||child.querySelector('input,select,textarea,label,[role=status]')))notes.append(child);
@@ -260,7 +261,7 @@
   const plans=[];
   const grids='.grid38,.grid39,.stats38,.kpis,.field-grid37,.visit-grid37,.card-grid31';
   for(const grid of [...(root.matches?.(grids)?[root]:[]),...root.querySelectorAll(grids)]){
-   if(grid.closest('.drawer-panel18,#jump-rail35,.chat-side26')||grid.matches('.cash-headlines56,.content-rows56'))continue;
+   if(grid.closest('.drawer-panel18,#jump-rail35,.chat-side26')||grid.matches('.cash-headlines56,.content-rows56,.needs-areas60,.daily-calls52,.daily-emails52'))continue;
    const kids=[...grid.children].filter(n=>!n.hidden&&!n.matches('.list-more55')),count=Number(grid.dataset.total55)||kids.length;
    if(!kids.length||kids.some(n=>!n.matches('.card,.card-frame53,.kpi,.tile38,article')))continue;
    const width=grid.clientWidth,max=Math.max(1,Math.floor((width+12)/352));let cols=Math.min(count,max);

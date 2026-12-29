@@ -92,7 +92,8 @@
   }
  }
  function section(title,list,done){
-  return '<section class="results-box31 '+(done?'done-results31':'unfinished-results31')+'"><h2>'+title+' <small>'+list.length+'</small></h2><div class="results-scroll31">'+(list.length?list.map(r=>'<article class="result31 '+(!done&&r.severity==='urgent'?'urgent31':'')+'"><b>'+esc(r.title)+'</b><small>'+esc(dts(r.completedAt||r.at))+'</small><p>'+esc(window.CCUI?.readable39?.(r.message)||'Review this result')+'</p>'+(window.CCCloseout31?.outputLinks(r.outputs)||'')+(r.localOnly?'<small>Result saved on this device; the cloud log is unavailable.</small>':'')+(!done?'<button class="btn" data-result-open31="'+esc(r.id)+'">Open item / finish it</button>':'')+(r.details?'<details><summary>Details</summary>'+esc(window.CCUI?.readable39?.(r.details)||'Open the item for details')+'</details>':'')+'</article>').join(''):'<p>'+(done?'Successful results stay here for four days.':'Nothing is waiting for you here.')+'</p>')+'</div></section>';
+  if(!list.length)return '';
+  return '<details class="results-box31 '+(done?'done-results31':'unfinished-results31')+'"><summary>'+title+' <small>'+list.length+'</small></summary><div class="results-scroll31">'+(list.length?list.map(r=>'<article class="card result31 '+(!done&&r.severity==='urgent'?'urgent31':'')+'"><h3>'+esc(r.title)+'</h3><small>Updated '+esc(dts(r.completedAt||r.at))+'</small><p>'+esc(window.CCUI?.readable39?.(r.message)||'Review this result')+'</p>'+(window.CCCloseout31?.outputLinks(r.outputs)||'')+(r.localOnly?'<small>Result saved on this device; the cloud log is unavailable.</small>':'')+(!done?'<button class="btn" data-result-open31="'+esc(r.id)+'">Open item / finish it</button>':'')+(r.details?'<details><summary>Details</summary>'+esc(window.CCUI?.readable39?.(r.details)||'Open the item for details')+'</details>':'')+'</article>').join(''):'<p>'+(done?'Successful results stay here for four days.':'Nothing is waiting for you here.')+'</p>')+'</div></details>';
  }
  function paint(){
   if (!can() || cur.tab!=='command' || sub()!=='today') return;
@@ -102,12 +103,20 @@
    host.id='action-results31';
    view.append(host);
   }
+  const localDone=view.querySelector('.needs-board34>.needs-done60');
+  if(localDone){localDone.before(host);host.localDoneMarkup60=localDone.outerHTML;localDone.remove();}
   const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&!r.uiOnly));
   const visible=Core.visible(all);
   const html=section('Results that need finishing',visible.waiting,false)+section('Done',visible.done,true);
-  if (host.resultsMarkup34===html) return;
-  host.resultsMarkup34=html;
+  const signature=html+'|'+(host.localDoneMarkup60||'');
+  if (host.resultsMarkup34===signature) return;
+  host.resultsMarkup34=signature;
   host.innerHTML=html;
+  if(host.localDoneMarkup60){
+   const history=new DOMParser().parseFromString(host.localDoneMarkup60,'text/html').querySelector('details'),done=host.querySelector('.done-results31');
+   if(done)done.append(...[...history.children].filter(n=>n.tagName!=='SUMMARY'));else host.append(history);
+  }
+  window.CCUI?.noteBubbles(host);
   for(const b of host.querySelectorAll('[data-result-open31]'))b.onclick=()=>{const r=records.get(b.dataset.resultOpen31);if(r&&CCProfiles.allowedTab(r.route.tab,r.route.sub))go(r.route.tab,r.route.sub);};
  }
  async function poll(){

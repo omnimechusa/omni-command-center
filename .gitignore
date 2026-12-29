@@ -17,3 +17,5 @@ tools/dispatch30/legacy-r28/
 *.private.*
 **/vendor30/
 **/.venv30/
+
+node_modules/
