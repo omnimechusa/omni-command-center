@@ -26,10 +26,10 @@ assert.equal(policy.workerState({status:'cooldown'}).tone,'bad');
 assert(!policy.workerState({reason:'Qualified'}).reason.includes('Qualified'));
 assert.equal(policy.usageWindows([]).length,0);
 assert.equal(policy.stalePC('2026-12-24T00:00:00Z',Date.parse('2026-12-24T00:21:00Z')),true);
-const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.185');
+const pkg=JSON.parse(read('package.json'));assert.equal(pkg.version,'0.0.186');
 assert(pkg.scripts['test:locked'].includes(' && node tools/locked/round57.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round57.cjs').length,2);
-assert.equal(JSON.parse(read('version.json')).version,185);
+assert.equal(JSON.parse(read('version.json')).version,186);
 assert(app.includes("admin:[['feeds','Feeds'],['boards','Boards']]"));
 assert(command.includes(".filter(g=>g.rows.length||g.also.length)"));
 assert(finance.includes("['Van','Driver','Plate last 4','Registration expires','Insurance expires','Setup done','Notes']"));
@@ -125,7 +125,7 @@ for(const f of ['app24.js','app34.js'])assert(!/' \? '| \? as of | jobs \? /.tes
   assert.deepEqual(await page.evaluate(()=>[CCNeeds57.count('sales','construction'),CCNeeds57.count('sales','service'),CCNeeds57.count('sales','due'),CCNeeds57.count('service','quotes')]),[1,1,1,1]);
   await page.evaluate(()=>{CCNeeds57.sources[0].status='done';return render();});assert.equal(await page.locator('#needs34-sales article').count(),1);
   await page.evaluate(()=>{CCNeeds57.sources=Array.from({length:12},(_,i)=>({sec:'hr',sub:'fixture',ref:'long-'+i,t:'Urgent item '+i,why:'Needs a decision'}));return render();});
-  assert.equal(await page.locator('#needs34-hr .dashboard-scroll24 > article').count(),10);assert.equal(await page.locator('.needs-all57 article').count(),2);assert.equal(await page.locator('.needs-all57 summary').innerText(),'Show all 12');
+  assert.equal(await page.locator('#needs34-hr .dashboard-scroll24 > article').count(),10);assert.equal(await page.locator('.needs-all57 article').count(),2);assert.equal(await page.locator('.needs-all57').evaluate(n=>getComputedStyle(n.querySelector('summary')).display+' '+(n.querySelector('article').getBoundingClientRect().height>0)),'none true');
   // R57-B4: only work waiting on the owner is counted. The rest sits in a closed, uncounted fold.
   await page.evaluate(()=>{CCNeeds57.sources=[{sec:'hr',sub:'fixture',ref:'mine',t:'Mine fixture',why:'Needs a decision'},{sec:'hr',sub:'fixture',ref:'other',t:'Waiting elsewhere fixture',why:'Parts need ordering'},{sec:'finance',sub:'fixture',ref:'listed',t:'Listed fixture',why:'Parts need ordering'}];return render();});
   assert.deepEqual(await page.evaluate(()=>[CCNeeds57.total('hr'),CCNeeds57.total('finance'),CCNeeds57.total('command'),CCNeeds57.rows.map(r=>r.ref),BADGE.hr_fixture,BADGE.finance_fixture]),[1,0,1,['mine'],1,0]);
