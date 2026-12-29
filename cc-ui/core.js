@@ -200,11 +200,11 @@
   head.title=head.textContent.trim()||'Untitled';head.setAttribute('aria-label',head.title);
   header.append(head,primary);card.prepend(header);
   const actions=document.createElement('div');actions.className='acts';
-  const seen=new Set(),rank=b=>/ask claude/i.test(b.title||b.textContent)?1:/^(?:dismiss|clear)$/i.test((b.title||b.textContent).trim())?2:/snooze/i.test(b.title||b.textContent)?3:/^open (?:source|original)$/i.test((b.title||b.textContent).trim())?4:0;
+  const seen=new Set(),rank=b=>b.dataset.x==='cardContext24'&&(!/[a-z]/i.test(b.textContent)||b.classList.contains('card-icon55'))?({fix:1,dismiss:2,snooze:3,source:4}[b.dataset.action]||0):/ask claude/i.test(b.title||b.textContent)?1:/^(?:dismiss|clear)$/i.test((b.title||b.textContent).trim())?2:/snooze/i.test(b.title||b.textContent)?3:/^open (?:source|original)$/i.test((b.title||b.textContent).trim())?4:0;
   for(const n of [...foot.querySelectorAll('.facts44')])if(!n.closest('button,a.btn'))facts.append(n);
   const buttons=[...foot.querySelectorAll('button,a.btn')];
   for(const button of buttons){const key=JSON.stringify([...button.attributes].filter(a=>a.name.startsWith('data-')||a.name==='href').map(a=>[a.name,a.value]).sort())+'|'+(button.title||button.textContent.trim());if(seen.has(key)){button.remove();continue;}seen.add(key);actions.append(button);}
-  for(const b of [...actions.children].sort((a,b)=>rank(a)-rank(b))){actions.append(b);if(rank(b)){b.setAttribute('aria-label',b.title||b.textContent.trim());b.title=b.getAttribute('aria-label');if(!/^clear$/i.test(b.title)){b.textContent=['','\u2726','\u00d7','\u25f7','\u2197'][rank(b)];b.classList.add('card-icon55');}}}
+  for(const b of [...actions.children].sort((a,b)=>rank(a)-rank(b))){actions.append(b);if(rank(b)){const kind=rank(b),raw=b.getAttribute('aria-label')||b.title||b.textContent.trim(),label=/^(?:[\u2726\u00d7\u25f7\u2197]|)$/.test(raw)?['','Ask Claude','Hide','Remind me later','Open'][kind]:raw;b.setAttribute('aria-label',label);b.title=label;if(!/^clear$/i.test(b.title)){b.textContent=['','\u2726','\u00d7','\u25f7','\u2197'][kind];b.classList.add('card-icon55');}}}
   for(const child of [...foot.childNodes]){
    if(child.nodeType===1){for(const n of [child,...child.querySelectorAll('.acts,.actions38,.footer39')])n.classList.remove('acts','actions38','footer39');}
    if(child.textContent.trim()||child.nodeType===1&&(child.matches('input,select,textarea,label,[role=status]')||child.querySelector('input,select,textarea,label,[role=status]')))notes.append(child);

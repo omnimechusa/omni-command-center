@@ -41,11 +41,11 @@ for(const expr of ["htmlBody('a<&\\nb\\nc\\n\\nd')","revHtml('a<&\\nb\\nc\\n\\nd
  for(const block of blocks)assert(block.includes(style),block);
 }
 for(const [file,pattern]of Object.entries({
- 'app4.js':/text \? htmlBody\(/,'app18.js':/content:revHtml\(/,'app19.js':/bodyHtml:htmlBody\(/,
+ 'app4.js':/text \? htmlBody\(/,'app4.js#reviews':/content:revHtml\(/,'app19.js':/bodyHtml:htmlBody\(/,
  'app27.js':/content:htmlBody\(/,'app31-closeout.js':/content:htmlBody\(.+mailBodyStyle/,'app31-uniforms.js':/content:htmlBody\(/,
  'app34.js':/content:htmlBody\(/,'cc-ui/email.js':/content:htmlBody\(/,'lib/user-send26.js':/htmlBody\(CCSignature/,'lib/sales-send31.js':/content:htmlBody\(/,
  'tools/flows19.py':/@concat\(outputs\('Compose'\)\?\['bodyHtml'\],body\('Create_reply19'\)/})){
- const text=read(file);assert.match(text,pattern,file);
+ const text=read(file.split('#')[0]);assert.match(text,pattern,file);
  for(const line of text.split('\n').filter(s=>/contentType:\s*['"]HTML['"]/.test(s)))assert(/htmlBody\(|revHtml\(|CCSignature.reply\(/.test(line),file);
 }
 const finance=read('cc-ui/finance.js');

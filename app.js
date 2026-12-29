@@ -577,6 +577,7 @@ document.addEventListener('change',previewTaskDate);
 async function render() {
   if(!DEMO&&!account)return signInScreen();
   if (!CCProfiles.profile) { notSetupScreen23(); return; }
+  useReviewLink59();
   document.body.classList.remove('account-blocked23');
   const my = ++seq; view.removeAttribute('data-restored');refreshSeat();
   paintNav();
@@ -1299,7 +1300,7 @@ function useLeadLink() {
   go(boardName, 'leadtime');
   return true;
 }
-window.addEventListener('hashchange', () => { captureLeadLink(); if (account || DEMO) useLeadLink(); });
+window.addEventListener('hashchange', () => { captureReviewLink59(); captureLeadLink(); if (account || DEMO) { if(useReviewLink59())render(); else useLeadLink(); } });
 
 const OMNI_X = {
   uniView(k) { store.set('uniView', k); render(); },
@@ -1438,11 +1439,13 @@ function setupScreen() {
 function signInScreen(error) {
   document.body.classList.remove('account-blocked23');
   view.innerHTML = `<div class="setup center"><img class="cc-splash" src="icons/brand/logo33.png" width="604" height="567" alt="Omni Mechanical" decoding="async"><h2 style="margin-top:14px">Omni Command Center</h2><div class="muted">Sign in with your Omni Microsoft account</div>
+  ${review59.id!==null?'<p role="status">Sign in first to open this review.</p>':''}
   ${error ? '<div class="err" role="alert">'+esc(signInError(error).message)+'</div>' : ''}
   <p><button class="btn pri big" id="signin">${error ? 'Try sign-in again' : 'Sign in'}</button></p></div>`;
   $('#signin').onclick = window.CCSignIn;
 }
 async function boot() {
+  captureReviewLink59();
   captureLeadLink();
   if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register((location.pathname.includes('/next/') ? '../' : '') + 'sw.js', {updateViaCache:'none'}).catch(() => {});
   if (DEMO) { await new Promise(r => { const s = document.createElement('script'); s.src = 'mock.js'; s.onload = r; document.head.appendChild(s); }); }
