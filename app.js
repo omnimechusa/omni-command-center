@@ -53,9 +53,12 @@ const fetchBefore23=window.fetch.bind(window);
 // R61: one refresh owns its reads. Only this browser session holds saved data;
 // account + current code policy are part of every saved key (never a shared cache).
 const CCStart61=window.CCStart61={
- limit:16,generation:0,route:'auth',files:new Map(),slots:new Map(),lastSlots:new Map(),failures:new Map(),dirtyData:false,busy:0,queue:[],validating:0,rendering:false,progressive:false,timer:0,ready:false,dirty:false,
+ limit:16,writes:0,generation:0,route:'auth',files:new Map(),slots:new Map(),lastSlots:new Map(),failures:new Map(),dirtyData:false,busy:0,queue:[],validating:0,rendering:false,progressive:false,timer:0,ready:false,dirty:false,
  savedKey(key){return 'omni.r61.'+encodeURIComponent(CCProfiles.cacheKey)+'|'+key;},
- saved(key,value){try{if(arguments.length===2)sessionStorage.setItem(this.savedKey(key),JSON.stringify(value));else return JSON.parse(sessionStorage.getItem(this.savedKey(key))||'null');}catch{}return null;},
+ // R61-S6: Microsoft sign-in needs this same 5 MB. Saved copies stay under 1.5 MB in
+ // all and 200 KB each; a full store is emptied of them, never left full.
+ trim(max=1500000){try{const keys=Object.keys(sessionStorage).filter(k=>k.startsWith('omni.r61.')&&!k.startsWith('omni.r61.profile.'));let total=0;const sized=keys.map(k=>[k,k.length+(sessionStorage.getItem(k)||'').length]);for(const [,n]of sized)total+=n;for(const [k,n]of sized.sort((a,b)=>b[1]-a[1])){if(total<=max)break;sessionStorage.removeItem(k);total-=n;}return total;}catch{return 0;}},
+ saved(key,value){try{if(arguments.length===2){const text=JSON.stringify(value);if(text===undefined)return null;if(text.length>200000){sessionStorage.removeItem(this.savedKey(key));return null;}try{sessionStorage.setItem(this.savedKey(key),text);}catch(e){this.trim(0);return null;}if(++this.writes%20===0)this.trim();}else return JSON.parse(sessionStorage.getItem(this.savedKey(key))||'null');}catch{}return null;},
  begin(){if(this.progressive)return;clearTimeout(this.timer);this.timer=0;this.generation++;this.route=cur.tab+'_'+sub();this.files.clear();this.slots.clear();this.failures.clear();this.ready=false;this.dirty=false;this.dirtyData=false;},
  async read(fn,priority=1){await new Promise(resolve=>{const enter=()=>{this.busy++;resolve();};if(this.busy<this.limit)enter();else this.queue.push({enter,route:this.route,priority});});try{return await fn();}finally{this.busy--;if(this.queue.length){const current=this.queue.filter(item=>item.route===this.route);const pool=current.length?current:this.queue;const next=pool.reduce((best,item)=>item.priority<best.priority?item:best);this.queue.splice(this.queue.indexOf(next),1)[0].enter();}}},
  // R61-S5: gather answers instead of redrawing the page for each one. Wait until reads
@@ -67,6 +70,7 @@ const CCStart61=window.CCStart61={
  slot(name,fn,fallback){const key=CCProfiles.cacheKey+'|'+name;let slot=this.slots.get(key);if(!slot){const epoch=CCProfiles.epoch,generation=this.generation;slot={value:this.lastSlots.has(key)?this.lastSlots.get(key):fallback};this.slots.set(key,slot);slot.pending=Promise.resolve().then(fn).then(value=>{CCProfiles.stable(epoch);slot.value=value;if(generation===this.generation){this.lastSlots.set(key,value);this.failures.delete(key);}slot.done=true;},error=>{slot.error=error;if(generation===this.generation)this.failures.set(key,{name:name.replace(/^(?:needs|command):/,''),error});slot.done=true;}).finally(()=>{if(epoch===CCProfiles.epoch&&generation===this.generation)this.repaint();});}return slot.value;},
  badges(fn){if(!this.ready||this.rendering)return Promise.resolve();return fn();}
 };
+CCStart61.trim();
 window.fetch=async function(input,options={}){
  const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
  const controller27=tracked&&!options.signal&&!input?.signal?new AbortController():null;
@@ -134,7 +138,9 @@ function loadProfile61(username){
  }).finally(()=>{if(CCProfiles.email===identity)window.CCStart61?.repaint();});
  // A cold start waits for the first answer only. Cached accounts paint without
  // that wait; retry backoff never holds the first page behind an unavailable file.
- pending.first61=first.then(()=>pending,error=>profileTransient61(error)?undefined:pending);pending.saved61=!!saved;
+ pending.first61=first.then(()=>pending,error=>profileTransient61(error)?undefined:pending);
+ // A known account never waits more than 8 seconds to see its page.
+ if(configured)pending.first61=Promise.race([pending.first61,new Promise(resolve=>setTimeout(resolve,8000))]);pending.saved61=!!saved;
  // With a saved profile nobody waits on these, so a sign-in redirect must not surface as an unhandled error.
  pending.catch(()=>{});pending.first61.catch(()=>{});
  return pending;
