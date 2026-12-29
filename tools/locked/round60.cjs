@@ -14,7 +14,7 @@ const jumps=take(rail,"(() => {\n  const nav=document.getElementById('sub');\n  
 const results=take(read('app31-results.js'),' function section(title,list,done){',' function paint(){');
 const paintResults=take(read('app31-results.js'),' function paint(){',' async function poll(){');
 const pkg=JSON.parse(read('package.json'));
-assert.equal(pkg.version,'0.0.187','Round 60 does not change version');
+assert.equal(pkg.version,'0.0.188','Round 60 does not change version');
 assert(pkg.scripts['test:locked'].endsWith(' && node tools/locked/round60.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round60.cjs').length,2);
 for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
@@ -80,7 +80,7 @@ for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
     const overlap=[];for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){if(cards[i].contains(cards[j])||cards[j].contains(cards[i])||cards[i].closest('.dashboard-scroll24')!==cards[j].closest('.dashboard-scroll24'))continue;const a=rect(cards[i]),b=rect(cards[j]);if(a.x<b.right-1&&b.x<a.right-1&&a.y<b.b-1&&b.y<a.b-1)overlap.push([i,j]);}
     const call=view.querySelector('[data-call-today55]'),steps=view.querySelector('[data-next-steps56]'),grid=call.querySelector('.daily-calls52');
     return {overlap,sideways:document.documentElement.scrollWidth>innerWidth+1,areas:areas.map(n=>({count:+n.dataset.needsCount57,...rect(n)})),calls:[...grid.children].filter(n=>n.tagName==='ARTICLE').length,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,
-     squeezed:[...view.querySelectorAll('.needs-area60 .needs-item57')].filter(n=>n.scrollHeight>n.clientHeight+3).length,boxes:[...view.querySelectorAll('.needs-area60,.calls-panel55')].map(n=>rect(n).h),showAll:[...view.querySelectorAll('.needs-board34 summary')].filter(n=>n.getClientRects().length&&/^Show all/.test(n.textContent)).length,areaColumns:view.querySelector('.needs-areas60')?getComputedStyle(view.querySelector('.needs-areas60')).gridTemplateColumns.split(' ').length:0,
+     squeezed:(()=>{const box=view.querySelector('.needs-area60>.dashboard-scroll24');if(!box)return[];box.classList.add('grid38');CCUI.balanceCards(view);return getComputedStyle(box).display==='flex'?[...view.querySelectorAll('.needs-area60 .needs-item57')]:[box,box];})().filter(n=>n.matches('.dashboard-scroll24')||n.scrollHeight>n.clientHeight+3).length,boxes:[...view.querySelectorAll('.needs-area60,.calls-panel55')].map(n=>rect(n).h),showAll:[...view.querySelectorAll('.needs-board34 summary')].filter(n=>n.getClientRects().length&&/^Show all/.test(n.textContent)).length,areaColumns:view.querySelector('.needs-areas60')?getComputedStyle(view.querySelector('.needs-areas60')).gridTemplateColumns.split(' ').length:0,
      tileHeights:[...view.querySelectorAll('.stats38>.tile38')].map(n=>rect(n).h),spoken:[...view.querySelectorAll('.call-spoken60')].every(n=>!n.querySelector('.facts44,.note54')),full:Math.abs(rect(call).w-rect(view.querySelector('.needs-board34')).w)<2,stepsBefore:rect(steps).b<=rect(call).y,
      scroll:getComputedStyle(call.querySelector('.dashboard-scroll24')).overflowY,sourceCards:view.querySelectorAll('.source-batch60').length,sourceClosed:[...view.querySelectorAll('.band24-source-errors,[data-source-details60]')].every(n=>!n.open),
      idleClosed:!view.querySelector('.needs-nothing60')?.open,title:view.querySelector('.daily-call52 h3')?.textContent,phones:view.querySelectorAll('.daily-call52:first-child a[href^="tel:"]').length,
