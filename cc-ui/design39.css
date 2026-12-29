@@ -638,10 +638,7 @@ body.cc-design .calls-panel55 .dashboard-scroll24>*{flex:none;min-width:0}
 body.cc-design .calls-panel55 .daily-call52 ul{margin:0;padding-left:18px}
 /* R60: the page order owns empty areas; no CSS empty-card exception. */
 body.cc-design[data-frame39] #view#view .needs-board34{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0}
-body.cc-design[data-frame39] #view#view .needs-board34 .dashboard-scroll24{height:auto!important;max-height:none!important;overflow:visible!important;min-width:0;padding-top:12px!important}
-body.cc-design[data-frame39] #view#view .needs-areas60{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;align-items:stretch;min-width:0}
 body.cc-design[data-frame39] #view#view .needs-areas60>.needs-area60{align-self:stretch!important;min-width:0;grid-column:auto!important}
-body.cc-design[data-frame39] #view#view .needs-areas60>.needs-area60:last-child:nth-child(odd){grid-column:1/-1!important}
 body.cc-design[data-frame39] #view#view .calls-panel55 .daily-calls52{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch;min-width:0}
 body.cc-design[data-frame39] #view#view .calls-panel55 .daily-calls52>.daily-call52{grid-column:auto!important;min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;flex-shrink:0!important}
 body.cc-design .next-steps56{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;min-width:0;font-size:14px}
@@ -659,7 +656,7 @@ body.cc-design[data-frame39] #jump-rail35#jump-rail35 .jump-target35{display:fle
 body.cc-design[data-frame39] #jump-rail35#jump-rail35 .jump-target35>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
 body.cc-design #jump-rail35 .jump-count60{flex:none;margin-left:auto!important;padding:2px 7px;border-radius:999px;background:var(--problem39)!important;color:var(--ink39)!important;line-height:20px}
 @media(min-width:900px) and (max-width:1439px){body.cc-design[data-frame39] #view#view .calls-panel55 .daily-calls52{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:899px){body.cc-design[data-frame39] #view#view :is(.needs-areas60,.calls-panel55 .daily-calls52){grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:899px){body.cc-design[data-frame39] #view#view .calls-panel55 .daily-calls52{grid-template-columns:minmax(0,1fr)!important}}
 /* R60: full-width owners win over the older needs-board columns; buttons sit in one row at the right. */
 body.cc-design[data-frame39][data-cc-section="command"] #view#view .needs-board34{align-items:stretch!important}
 body.cc-design[data-frame39][data-cc-section="command"] #view#view .needs-board34>*{width:100%!important;max-width:100%!important;box-sizing:border-box!important;align-self:stretch!important}
@@ -672,6 +669,25 @@ body.cc-design #view#view .calls-panel55 .daily-call52 ul{list-style:none!import
 body.cc-design #view#view .calls-panel55 .daily-call52 li{list-style:none!important;border:1px solid var(--outline39);border-radius:14px;padding:3px 10px;line-height:1.4}
 body.cc-design #view .results-box31>summary>small{display:none}
 @media(max-width:760px){body.cc-design[data-frame39][data-cc-section="command"] #view#view .needs-board34 .calls-panel55 article .acts>.btn{min-height:44px!important}}
+/* R60-6: every Needs You box is the same height and scrolls inside. Three across on desktop, two on a tablet, one on a phone. */
+body.cc-design #view .needs-board34{--needs-box61:470px}
+body.cc-design[data-frame39] #view#view .needs-areas60{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px;align-items:stretch;min-width:0}
+body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55){display:flex!important;flex-direction:column!important;height:var(--needs-box61)!important;min-height:0!important;overflow:hidden!important}
+body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55)>h2{flex:none;display:flex!important;align-items:center;gap:8px}
+body.cc-design[data-frame39] #view#view .needs-board34 :is(.needs-area60,.calls-panel55)>.dashboard-scroll24{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:10px 6px 4px 0!important;min-width:0}
+body.cc-design[data-frame39] #view#view .needs-board34>*{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
+body.cc-design[data-frame39] #view#view .calls-stack56>.calls-panel55{width:100%!important;max-width:100%!important;align-self:stretch!important;box-sizing:border-box!important}
+body.cc-design #view .needs-area60 .needs-all57{display:contents}
+body.cc-design #view .needs-area60 .needs-all57::details-content{display:contents;content-visibility:visible}
+body.cc-design #view .needs-area60 .needs-all57>summary{display:none!important}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57.card-frame53{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:6px 8px!important;padding:10px 12px!important;height:auto!important;min-height:0!important}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57>.card-header55{flex:1 0 100%!important;margin:0!important}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57>.card-facts53{flex:1 1 170px!important;margin:0!important;min-width:0}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57>.card-notes53{flex:1 1 100%!important;margin:0!important;min-height:0!important}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57>.card-notes53:empty{display:none!important}
+body.cc-design[data-frame39] #view#view .needs-area60 .needs-item57>.card-footer53{flex:0 0 auto!important;width:auto!important;margin:0 0 0 auto!important;padding:0!important}
+@media(max-width:1199px){body.cc-design[data-frame39] #view#view .needs-areas60{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){body.cc-design[data-frame39] #view#view .needs-areas60{grid-template-columns:minmax(0,1fr)!important}}
 body.cc-design .bubble24{font:400 15px/23px system-ui!important;white-space:normal!important;padding:12px!important;border:0!important}
 body.cc-design .assistant24{background:transparent!important;max-width:100%!important}
 body.cc-design .human24{background:var(--raised39)!important;margin-left:auto!important;max-width:85%!important}

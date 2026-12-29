@@ -14,7 +14,7 @@ const jumps=take(rail,"(() => {\n  const nav=document.getElementById('sub');\n  
 const results=take(read('app31-results.js'),' function section(title,list,done){',' function paint(){');
 const paintResults=take(read('app31-results.js'),' function paint(){',' async function poll(){');
 const pkg=JSON.parse(read('package.json'));
-assert.equal(pkg.version,'0.0.185','Round 60 does not change version');
+assert.equal(pkg.version,'0.0.186','Round 60 does not change version');
 assert(pkg.scripts['test:locked'].endsWith(' && node tools/locked/round60.cjs'));
 assert.equal(pkg.scripts['test:locked'].split('node tools/locked/round60.cjs').length,2);
 for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
@@ -63,7 +63,7 @@ for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
     CCNeeds57.sources.push({sec:'bonus',sub:'act',ref:'also',t:'Fake reference',why:'New report needs review'});
     const fail=scenario==='one source'?1:scenario==='15 sources'?15:0;
     __failures=Array.from({length:fail},(_,i)=>({name:['Wrap-up','To Do','Bid board'][i%3]+' '+i,error:{status:0,sourceKey27:'source-'+i,requestPath:'https://fake.invalid/source-'+i,lastGoodAt27:'2026-12-28T14:00:00Z'}}));
-    __state={epoch:1,model:{calls:Array.from({length:scenario==='ten calls'||scenario==='long names'?10:0},(_,i)=>({id:'call-'+i,person:scenario==='long names'?'Alexandra Extremely Long Family Name, then Another Person (office)':'Fake Person',company:'Synthetic Company',phone:'2065550100 / 2065550101',covers:[{kind:'job',job:'Fake project',note:'Ask about the next step'}],invoices:[],ask:'Ask what is coming.',opener:'Hello. These spoken words stay together.',status:'open'})),emails:[],counts:{emails:0},nextSteps:{near:'Make all calls',short:'Check next dates'}}};
+    __state={epoch:1,model:{calls:Array.from({length:scenario==='ten calls'||scenario==='long names'?10:0},(_,i)=>({id:'call-'+i,person:scenario==='long names'?'Alexandra Extremely Long Family Name, then Another Person (office)':'Fake Person',company:'Synthetic Company',phone:'206-555-0100 (cell) / 206-555-0101 (Another Person)',covers:[{kind:'job',job:'Fake project',note:'Ask about the next step'}],invoices:[],ask:'Ask what is coming.',opener:'Hello. These spoken words stay together.',status:'open'})),emails:[],counts:{emails:0},nextSteps:{near:'Make all calls',short:'Check next dates'}}};
     view.innerHTML=await V.command_today();
     if(__resultSection('Done',[],true)!=='')throw Error('Empty Done fold');
     window.__resultVisible={waiting:[{id:'result',title:'Fake result',message:'Review the fake result',at:'2026-12-28'}],done:scenario==='all'?[{id:'done',title:'Fake done result',message:'Fake completion',at:'2026-12-28'}]:[]};
@@ -77,22 +77,23 @@ for(const id of [1,2,3,4])assert(read('RULES.md').includes('- R60-'+id+' |'));
     const visible=n=>!!n.getClientRects().length&&!n.closest('details:not([open])');
     const areas=[...view.querySelectorAll('.needs-area60')];
     const cards=[...view.querySelectorAll('article')].filter(visible);
-    const overlap=[];for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){if(cards[i].contains(cards[j])||cards[j].contains(cards[i]))continue;const a=rect(cards[i]),b=rect(cards[j]);if(a.x<b.right-1&&b.x<a.right-1&&a.y<b.b-1&&b.y<a.b-1)overlap.push([i,j]);}
+    const overlap=[];for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){if(cards[i].contains(cards[j])||cards[j].contains(cards[i])||cards[i].closest('.dashboard-scroll24')!==cards[j].closest('.dashboard-scroll24'))continue;const a=rect(cards[i]),b=rect(cards[j]);if(a.x<b.right-1&&b.x<a.right-1&&a.y<b.b-1&&b.y<a.b-1)overlap.push([i,j]);}
     const call=view.querySelector('[data-call-today55]'),steps=view.querySelector('[data-next-steps56]'),grid=call.querySelector('.daily-calls52');
     return {overlap,sideways:document.documentElement.scrollWidth>innerWidth+1,areas:areas.map(n=>({count:+n.dataset.needsCount57,...rect(n)})),calls:[...grid.children].filter(n=>n.tagName==='ARTICLE').length,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+     boxes:[...view.querySelectorAll('.needs-area60,.calls-panel55')].map(n=>rect(n).h),showAll:[...view.querySelectorAll('.needs-board34 summary')].filter(n=>n.getClientRects().length&&/^Show all/.test(n.textContent)).length,areaColumns:view.querySelector('.needs-areas60')?getComputedStyle(view.querySelector('.needs-areas60')).gridTemplateColumns.split(' ').length:0,
      tileHeights:[...view.querySelectorAll('.stats38>.tile38')].map(n=>rect(n).h),spoken:[...view.querySelectorAll('.call-spoken60')].every(n=>!n.querySelector('.facts44,.note54')),full:Math.abs(rect(call).w-rect(view.querySelector('.needs-board34')).w)<2,stepsBefore:rect(steps).b<=rect(call).y,
      scroll:getComputedStyle(call.querySelector('.dashboard-scroll24')).overflowY,sourceCards:view.querySelectorAll('.source-batch60').length,sourceClosed:[...view.querySelectorAll('.band24-source-errors,[data-source-details60]')].every(n=>!n.open),
      idleClosed:!view.querySelector('.needs-nothing60')?.open,title:view.querySelector('.daily-call52 h3')?.textContent,phones:view.querySelectorAll('.daily-call52:first-child a[href^="tel:"]').length,
      urlsOutsideDetails:[...view.querySelectorAll('.source-batch60 *')].filter(n=>!n.closest('[data-source-details60]')&&!n.querySelector('[data-source-details60]')).some(n=>/https?:/.test(n.textContent)),sourceRows:view.querySelectorAll('[data-source-details60] li').length,count:__count,expected:__mine.length,rail:[...document.querySelectorAll('[data-jump-item35]')].map(n=>({label:n.firstElementChild.textContent,badge:n.querySelector('.jump-count60')?.textContent})),
      railScroll:document.querySelector('.jump-list35')?.scrollHeight>document.querySelector('.jump-list35')?.clientHeight+1,
-     doneFolds:view.querySelectorAll('.done-results31,.needs-done60').length,plain:[...view.querySelectorAll('.needs-item57 p')].filter(n=>!n.matches('.note54')&&!n.querySelector('.fact44')).length};
+     doneFolds:view.querySelectorAll('.done-results31,.needs-done60').length,phoneNames:[...view.querySelectorAll('.daily-call52:first-child a[href^="tel:"]')].map(n=>n.textContent),plain:[...view.querySelectorAll('.needs-item57 p')].filter(n=>!n.matches('.note54')&&!n.querySelector('.fact44')).length};
    });
    const label=[width,theme,scenario].join(' ');
    assert.deepEqual(state.overlap,[],label+' cards overlap');assert(!state.sideways,label+' sideways scroll');
-   assert(state.tileHeights.every(h=>Math.abs(h-state.tileHeights[0])<2),label+' equal number tiles');assert(state.spoken,label+' spoken words stay in one box');assert(state.full&&state.stepsBefore,label+' R60-1 full calls and slim steps order');assert.equal(state.scroll,'visible',label+' no inner scroll');
+   assert(state.tileHeights.every(h=>Math.abs(h-state.tileHeights[0])<2),label+' equal number tiles');assert(state.spoken,label+' spoken words stay in one box');assert(state.full&&state.stepsBefore,label+' R60-1 full calls and slim steps order');assert.equal(state.scroll,'auto',label+' R60-6 long lists scroll inside the box');assert(state.boxes.every(h=>Math.abs(h-state.boxes[0])<2),label+' R60-6 every box is the same height');assert.equal(state.showAll,0,label+' R60-6 no Show all fold');
    assert(state.areas.every(a=>a.count>0),label+' no empty area card');assert.deepEqual(state.areas.map(a=>a.count),state.areas.map(a=>a.count).sort((a,b)=>b-a),label+' waiting first');
-   if(width>=900){for(let i=0;i+1<state.areas.length;i+=2)assert(Math.abs(state.areas[i].h-state.areas[i+1].h)<2,label+' equal area row');if(state.areas.length%2&&state.areas.length>1)assert(state.areas.at(-1).w>state.areas[0].w*1.8,label+' odd full row');}
-   if(scenario==='ten calls'||scenario==='long names'){assert.equal(state.calls,6,label+' first six');assert.equal(state.columns,width>=1440?3:width>=900?2:1,label+' 3/2/1 calls');assert(state.phones>=2,label+' named tap phone bubbles');}
+   if(state.areas.length){assert.equal(state.areaColumns,width>=1200?3:width>760?2:1,label+' R60-6 three, two or one box across');assert(state.areas.every(a=>Math.abs(a.w-state.areas[0].w)<2),label+' R60-6 no box stretched to fill a row');}
+   if(scenario==='ten calls'||scenario==='long names'){assert.equal(state.calls,10,label+' every call in the box');assert.equal(state.columns,width>=1440?3:width>=900?2:1,label+' 3/2/1 calls');assert(state.phones>=2,label+' named tap phone bubbles');assert.match(state.phoneNames[1],/^Another Person /,label+' R60-7 a number keeps its own name');}
    if(scenario==='long names')assert.equal(state.title,'Alexandra Extremely Long Family Name · Synthetic Company',label+' R60-2 one person title');
    assert.equal(state.doneFolds,scenario==='all'?1:0,label+' one nonempty Done fold');assert.equal(state.plain,0,label+' R60-2 shared bubbles');assert(state.idleClosed,label+' Nothing waiting closed');
    assert(!state.railScroll,label+' R60-3 no second scroll');assert(state.rail.every(r=>r.badge&&!/Show all|Also open|Done|Nothing waiting/.test(r.label)),label+' section-only counted rail');

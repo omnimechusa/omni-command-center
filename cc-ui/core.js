@@ -182,6 +182,8 @@
   for(const n of [...facts.querySelectorAll('.fact44')].reverse())if(n.textContent.length>160){const line=document.createElement('div');line.textContent=n.textContent;if(n.dataset.tone!=='plain')line.dataset.tone=n.dataset.tone;n.remove();notes.prepend(line);}
   // R60 restores the shared bubble rule on Needs You, call, source and result cards.
   if(card.closest('.needs-board34,#action-results31')||card.matches('.daily-call52,.source-batch60,.result31'))noteBubbles(notes);
+  // R60-6: one fact shows once. "Due 12/29" from the card and from its record is the same fact.
+  if(card.closest('.needs-board34')){const said=new Set();for(const n of [...facts.querySelectorAll('.fact44'),...notes.querySelectorAll('.fact44,.note54')]){const key=n.textContent.replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(key&&(said.has(key)||/^due \d/.test(key)&&said.has('due today')))n.remove();else said.add(key);}}
   const more=document.createElement('button');more.type='button';more.className='btn card-more53';more.textContent='See more';
   more.onclick=()=>cardDialog(head.title,[...notes.childNodes],more);
   foot.prepend(more);
@@ -292,6 +294,8 @@
   }
   if(watchedFrames.has(root))watchedFrames.get(root).kind=kind;
   orderCards(root);pageLists(root);
+  // R60-6: a Needs You box holds its whole list and scrolls. Nothing hides behind a Show all fold.
+  for(const all of root.querySelectorAll('.needs-area60 .needs-all57'))all.open=true;
   bubbleFacts(root);
   const photoGroups=new Map(),hasPhotos=group=>{if(!photoGroups.has(group))photoGroups.set(group,[...group.children].some(n=>n.matches(cardSelector)&&n.querySelector(photoSelector)));return photoGroups.get(group)};
   for(const card of root.querySelectorAll(cardSelector)){

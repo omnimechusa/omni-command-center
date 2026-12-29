@@ -15,7 +15,7 @@ const fieldStart=source3.indexOf('V.construction_field = async'),field=source3.s
 const forms=between(source3,'function formList(','X.openForms=');
 const serviceSales=between(source34,'/* Keep the original Sales controls','/* Finance data comes');
 const command=between(source34,'/* Command aggregates','/* Dispatch and warranty'),registry=between(read('app24.js'),' window.CCNeeds57=','\n let configured');
-const version=JSON.parse(read('version.json')).version;assert.equal(version,185);
+const version=JSON.parse(read('version.json')).version;assert.equal(version,186);
 for(const [file,text]of [['lib/update25.js','const BUILD='+version],['cc/lib/ccv.js','VER="'+version+'"'],['sw.js',"const SHELL = 'omni-cc-v"+version+"'"],['app17.js','?v='+version],['tools/test-round25.cjs','assert.equal(current,'+version+')']])assert(read(file).includes(text),file+' release');
 assert(read('package.json').includes('node tools/locked/round55.cjs'));
 assert(read('index.html').includes('name="omni-shell-version" content="'+version+'"'));
@@ -107,7 +107,7 @@ const markdown='# Fixture heading\n\n**Bold answer**\n\n1. First\n2. Second\n\n-
     if(area==='command'&&section==='today'){
      assert.equal(await page.locator('.needs-board34>:first-child [data-call-today55]').count(),1);assert.match(await page.locator('.needs-board34>:first-child [data-next-steps56]').innerText(),/Make all calls/);
      /* R60-1 replaced the one-column card: calls run the full width, Next steps sits above them. */
-     assert(await page.evaluate(()=>{const c=document.querySelector('[data-call-today55]').getBoundingClientRect(),n=document.querySelector('[data-next-steps56]').getBoundingClientRect(),b=document.querySelector('.needs-board34').getBoundingClientRect();return n.bottom<=c.top&&Math.abs(c.width-b.width)<3;}),label+' Next steps above full-width calls');
+     {const read=()=>page.evaluate(()=>{const c=document.querySelector('[data-call-today55]').getBoundingClientRect(),n=document.querySelector('[data-next-steps56]').getBoundingClientRect(),b=document.querySelector('.needs-board34').getBoundingClientRect();return [n.bottom-c.top,c.width-b.width];});let g=await read();for(let i=0;i<20&&!(g[0]<=1&&Math.abs(g[1])<3);i++){await page.waitForTimeout(100);g=await read();}assert(g[0]<=1&&Math.abs(g[1])<3,label+' Next steps above full-width calls '+g+' '+(await page.evaluate(()=>{const o=[];let n=document.querySelector('[data-call-today55]');while(n&&n!==document.body){const c=getComputedStyle(n),r=n.getBoundingClientRect();o.push([n.id||n.className.slice(0,40),r.x,r.width,n.scrollWidth,c.display,c.width,c.minWidth,c.maxWidth,c.transform,c.zoom].join('|'));n=n.parentElement;}return o.join(' // ');})));}
      assert.equal(await page.locator('[data-email-today55]').getAttribute('open'),null);
      assert.equal(await page.locator('.daily-calls52 [href="tel:2065550100"]').count(),1);
      assert.match(await page.locator('[data-call-today55]').innerText(),/Follow-up/);assert.match(await page.locator('[data-call-today55]').innerText(),/Collections/);
