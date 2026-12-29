@@ -1,7 +1,7 @@
 /* R31 Sales: existing construction views, consolidated Service sales, guarded own-mail compose. */
 'use strict';
 (() => {
- const P=CCSalesPolicy31,old={...V},lower=[['followups','Follow-ups'],['due','Active bids'],['mightbid','Might bid'],['submitted','Submitted'],['hold','On hold']],pending=new Map();
+ const P=CCSalesPolicy31,old={...V},lower=[['followups','Follow-ups'],['due','Active bids'],['mightbid','Might bid'],['submitted','Submitted'],['hold','On hold'],['finder','Project Finder']],pending=new Map();
  const canEdit=()=>P.canEdit(CCProfiles.profile,CCProfiles.email),buttons=new Set(['fu','sact','bid','bact','biddone','sold24','salesSend31','salesDraft31']);
  function guard(){if(!canEdit())throw Error('Sales is view only for this account. Tom, Jack and Lucas can edit.');}
  const previousSubs=subsOf;subsOf=function(tab){if(tab==='sales')return [['act','Needs you'],['construction','Construction'],['service','Service']];return (previousSubs(tab)||[]).filter(([key])=>tab!=='service'||!['jobs','agreements','quotes'].includes(key));};

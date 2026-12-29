@@ -3,7 +3,7 @@
 CCV.define("scorecard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LOC=ENV.LOC,dash=ENV.dash,d3=ENV.d3,whenSPDB=function(cb){cb(SPDB)};
 
 window.OSC = window.OSC || {};
-OSC.PERIODS = ['this_week','this_month','last_month','this_quarter','last_quarter','ytd','last_12','last_year','all'];
+OSC.PERIODS = ['this_week','this_month','last_month','this_quarter','last_quarter','ytd','last_12','last_year','all','custom'];
 OSC.p = () => { const v = (dash.params() || {}).period; return OSC.PERIODS.includes(v) ? v : 'ytd'; };
 OSC.cur = (rows) => rows.filter((r) => r.period === OSC.p());
 OSC.num = (v) => (v === null || v === undefined || v === '' ? null : +v);
@@ -24,6 +24,52 @@ OSC.key = (...v) => v.map((x) => encodeURIComponent(String(x))).join(',');
 OSC.effColor = (e) => (e === null ? 'transparent' : e >= 75 ? 'var(--omni-neon)' : e >= 55 ? 'var(--color-warn)' : 'var(--color-bad)');
 OSC.effClass = (e) => (e === null ? '' : e >= 75 ? 'ok' : e >= 55 ? 'warn' : 'bad');
 
+// CUSTOM DATES (Tom 12/29/26). days.json holds the same hours, billed share and invoices by day, so any start and end adds up the same way.
+OSC.iso = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+OSC.range = () => { const p = dash.params() || {}, t = OSC.iso(new Date()); let a = p.from || t.slice(0, 8) + '01', b = p.to || t; if (a > b) [a, b] = [b, a]; return [a, b]; };
+OSC.customRows = (D, a, b, known) => {
+  const inr = (r) => r[0] >= a && r[0] <= b, r2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100, base = { period: 'custom', period_label: 'Custom dates', period_start: a, period_end: b };
+  const T = {}, at = (s) => (T[s] ||= { f: 0, b: 0, x: 0, r: 0, jobs: 0, jobd: 0 }), U = {}, NB = {}, nb = (s, w, h) => { if (h > 0.004) { const k = s + '|' + w; NB[k] = (NB[k] || 0) + h; } };
+  for (const [, i, h, bh] of D.hours.filter(inr)) { const u = D.units[i], s = at(u[0]); s.f += h; s.b += bh; const e = (U[i] ||= [0, 0]); e[0] += h; e[1] += bh;
+    const how = u[12]; nb(u[0], (/arranty/.test(u[3] || '') ? 'Warranty' : u[3]) + ' – ' + (how === 'Budget' ? 'over budget' : how === '$0 billed' ? '$0 billed' : 'billed short'), h - bh); }
+  for (const [, s, w, h] of D.other.filter(inr)) { at(s).f += h; nb(s, w, h); }
+  for (const [, s, h] of D.excluded.filter(inr)) at(s).x += h;
+  for (const [, s, v] of D.revenue.filter(inr)) at(s).r += v;
+  for (const [, s, v] of D.completed.filter(inr)) { at(s).jobs++; at(s).jobd += v; }
+  const summary = [];
+  for (const [dep, part] of [['Commercial Service', 'Total'], ['Commercial Service', 'Agreements'], ['Commercial Service', 'Repairs'], ['Residential Service', 'Total'], ['Residential Service', 'Agreements'], ['Residential Service', 'Repairs'], ['Commercial Construction', 'Total'], ['Residential Construction', 'Total']]) {
+    const t = Object.entries(T).filter(([s]) => (part === 'Total' ? s === dep || s.startsWith(dep + ' – ') : s === dep + ' – ' + part)).map(([, v]) => v), sum = (k) => t.reduce((n, v) => n + v[k], 0), f = sum('f'), bh = sum('b'), jobs = sum('jobs');
+    summary.push({ ...base, department: dep, part, revenue: r2(sum('r')), jobs_completed: jobs, avg_job_price: jobs ? r2(sum('jobd') / jobs) : null, projects_completed: null, avg_project_price: null, field_hours: r2(f), billed_hours: r2(bh), nonbilled_hours: r2(f - bh), efficiency_pct: f ? r2(bh / f * 100) : null, excluded_not_billed_yet_hours: r2(sum('x')) });
+  }
+  const nonbilled = Object.entries(NB).map(([k, h]) => { const [s, reason] = k.split('|'), [department, part] = s.split(' – '); return { ...base, department, part: part || 'Total', reason, hours: r2(h) }; }).sort((x, y) => x.department.localeCompare(y.department) || y.hours - x.hours);
+  const jobs = Object.entries(U).map(([i, [h, bh]]) => { const u = D.units[i], o = { ...base }; D.unitCols.forEach((c, k) => { o[c] = u[k]; }); return { ...o, 'Field hrs': r2(h), 'Billed hrs': r2(bh), 'Non-billed hrs': r2(h - bh) }; }).sort((x, y) => x['Report dept'].localeCompare(y['Report dept']) || y['Field hrs'] - x['Field hrs']);
+  const projects = Object.entries(U).filter(([i]) => /^Project/.test(D.units[i][3] || '')).map(([i, [h, bh]]) => { const u = D.units[i], k = (known || []).find((r) => r.project === u[1]), bud = u[8] === '' ? null : +u[8], L = +u[9];
+    return { ...base, project: u[1], name: u[2], department: k ? k.department : u[0], status: u[4], budget_hours: bud, lifetime_hours: L, field_hours: r2(h), billed_hours: r2(bh), billed_to_date: u[10], materials: u[11], closed: /^(Closed|Work Complete)$/.test(u[4]) ? 'yes' : 'no', over_budget_hours: bud ? r2(L - bud) : null, pct_of_budget_used: bud ? r2(L / bud * 100) : '' }; });
+  return { summary, nonbilled, jobs, projects };
+};
+{ const plain = dash.data; let key = null, made = {};
+  dash.data = (id) => { const d = plain(id); if (OSC.p() !== 'custom' || !['summary', 'nonbilled', 'jobs', 'projects'].includes(id) || d.status !== 'ok') return d;
+    const D = plain('days'); if (D.status !== 'ok') return { status: D.status, data: [] };
+    const [a, b] = OSC.range(), k = a + b; if (!key || key[0] !== k || key[1] !== D.data) { key = [k, D.data]; const all = plain('projects'); made = { rows: OSC.customRows(D.data, a, b, all.status === 'ok' ? all.data : []), out: {} }; }
+    return (made.out[id] ||= { status: 'ok', data: d.data.concat(made.rows[id]), columns: d.columns }); }; }
+OSC.span = () => { if (OSC.p() === 'custom') return OSC.range(); const d = dash.data('summary'), r = d.status === 'ok' && OSC.cur(d.data)[0]; return r ? [r.period_start, r.period_end] : null; };
+VROOT.querySelectorAll('#from64,#to64').forEach((i) => i.addEventListener('change', () => { if (i.value) dash.setParams({ [i.id === 'from64' ? 'from' : 'to']: i.value }); }));
+dash.onData(() => { const box = VROOT.getElementById('range64'); if (!box) return; box.hidden = OSC.p() !== 'custom'; const [a, b] = OSC.range(); for (const [id, v] of [['from64', a], ['to64', b]]) { const i = VROOT.getElementById(id); i.max = OSC.iso(new Date()); if (VROOT.activeElement !== i) i.value = v; } });
+dash.draw('stale64', (el) => {
+  const d = dash.data('days'); el.hidden = true; if (d.status !== 'ok' || !d.data.newestHours) return;
+  const age = Math.round((Date.parse(OSC.iso(new Date())) - Date.parse(d.data.newestHours)) / 864e5); if (age <= 5) return;
+  el.hidden = false; el.textContent = 'Job hours stop at ' + d3.timeFormat('%b %-d, %Y')(d3.timeParse('%Y-%m-%d')(d.data.newestHours)) + '. BuildOps has not handed over anything newer, so later dates show no hours here.';
+});
+dash.draw('service-hours64', (el) => {
+  const d = dash.data('days'), span = OSC.span(); el.replaceChildren(); if (d.status !== 'ok' || !span) { el.textContent = d.status === 'missing' ? 'Waiting on the next morning run.' : '—'; return; }
+  const P = {}; let all = 0; for (const [, , e, h, out] of d.data.service.filter((r) => r[0] >= span[0] && r[0] <= span[1])) { const p = (P[e] ||= { h: 0, out: 0 }); p.h += h; if (out) p.out += h; all += h; }
+  const scored = d3.sum(d.data.hours.filter((r) => r[0] >= span[0] && r[0] <= span[1] && /Service/.test(d.data.units[r[1]][0])), (r) => r[2]), left = d3.sum(Object.values(P), (p) => p.out), wait = all - scored - left;
+  const table = document.createElement('table'); table.className = 'tbl'; const row = (cells, tag = 'td') => { const tr = document.createElement('tr'); cells.forEach((c, i) => { const x = document.createElement(tag); if (i) x.className = 'n'; x.textContent = c; tr.append(x); }); return tr; };
+  const h = document.createElement('thead'); h.append(row(['Person', 'Hours on service jobs', 'In the efficiency score'], 'th')); const b = document.createElement('tbody');
+  for (const [e, p] of Object.entries(P).sort((x, y) => y[1].h - x[1].h)) b.append(row([e, OSC.fmt(p.h, 'h'), p.out ? 'No, not on the service list' : 'Yes']));
+  b.append(row(['Total', OSC.fmt(all, 'h'), ''])); b.lastChild.className = 'tot'; table.append(h, b); const wrap = document.createElement('div'); wrap.className = 'tablewrap'; wrap.append(table); el.append(wrap);
+  const p = document.createElement('p'); p.textContent = OSC.fmt(all, 'h') + ' clocked = ' + OSC.fmt(scored, 'h') + ' scored below + ' + OSC.fmt(wait, 'h') + ' on jobs not billed yet + ' + OSC.fmt(left, 'h') + ' by people not on the service list (Dillon and Jack are).'; el.append(p);
+});
 VROOT.querySelectorAll('#period').forEach((sel) => sel.addEventListener('change', () => dash.setParams({ period: sel.value })));
 dash.onData(() => { VROOT.querySelectorAll('#period').forEach((sel) => { if (VROOT.activeElement !== sel) sel.value = OSC.p(); }); });
 

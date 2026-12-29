@@ -15,7 +15,9 @@
         <option value="last_12">Last 12 months</option>
         <option value="last_year">Last year</option>
         <option value="all">All time (since Jan 2025)</option>
+        <option value="custom">Custom dates</option>
       </select>
+      <span class="range-pick64" id="range64" hidden><label>From <input type="date" id="from64" min="2025-01-01"></label> <label>To <input type="date" id="to64" min="2025-01-01"></label></span>
       <span class="range" data-draw="prange" data-source="summary">—</span>
     </div>
     <p class="lede sc-only">All four departments together: <b data-draw="val" data-source="totals" data-field="revenue" data-base="" data-fmt="$0">—</b> in revenue on <b data-draw="val" data-source="totals" data-field="field_hours" data-base="" data-fmt="h0">—</b> field hours, and <b data-draw="val" data-source="totals" data-field="efficiency_pct" data-base="" data-fmt="%">—</b> of those hours were budgeted or billed.</p>
@@ -24,12 +26,18 @@
       <a class="btn alt" data-save="Omni_Department_Scorecard_YTD.pdf" href="/_blob/5ad96f3198370e756f6c3f053bafe200">Download PDF</a>
       <span class="muted">Rebuilt every morning from BuildOps. Excel has every period; the PDF is this year to date.</span>
     </div>
+    <p class="sc-only stale64" id="stale64" data-draw="stale64" role="status" hidden></p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Dashboard pages">
     <button class="tab" type="button" role="tab" id="tab-scorecard" data-tab="scorecard" aria-selected="true">Department Scorecard</button>
 
   </nav>
+
+  <section id="service-hours64" data-tab-page="scorecard">
+    <h2>Service hours by person</h2><p class="metric-explanation31">Every hour clocked to a service job in these dates, the same way BuildOps adds it up, and where it lands on this page.</p>
+    <div data-draw="service-hours64" data-source="days"></div>
+  </section>
 
   <section id="departments" data-tab-page="scorecard">
     <h2>Departments</h2><p class="metric-explanation31">Revenue is billed work. Field hours are actual job time; budgeted / billed hours are the hours allowed or invoiced. Efficiency = budgeted / billed hours divided by actual field hours. Non-billed hours are actual hours not covered by that allowance. Average job is revenue divided by jobs in the selected period. Payment Mix has its own Finance page.</p>
