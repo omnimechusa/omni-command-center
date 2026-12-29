@@ -820,7 +820,7 @@ body.cc-design .health-line58 polyline{fill:none;stroke:var(--neon39);stroke-wid
 /* Project Finder: email and project cards, two across, one on a phone */
 body.cc-design .finder-grid64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
 body.cc-design #view .finder-grid64 .finder64 textarea{width:100%;min-height:300px}
-body.cc-design #view .seg .btn[data-x="finderPick64"].on{background:var(--primary);border-color:var(--neon);color:#fff}
+body.cc-design #view .seg .btn[data-x="finderPick64"].on{background:var(--primary);border-color:var(--neon);color:var(--cc-text)}
 body.cc-design .finder-grid64 input{width:100%}
 body.cc-design .finder64 label{display:block;margin:6px 0}
 @media (max-width:900px){body.cc-design .finder-grid64{grid-template-columns:minmax(0,1fr)}}
