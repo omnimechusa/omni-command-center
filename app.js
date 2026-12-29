@@ -67,8 +67,10 @@ const CCStart61=window.CCStart61={
 window.fetch=async function(input,options={}){
  const raw=typeof input==='string'?input:input.url,url=new URL(raw,location.href),method=options.method||input.method||'GET',tracked=/^(?:graph\.microsoft\.com|[^/]+\.sharepoint\.com)$/i.test(url.hostname);
  const controller27=tracked&&!options.signal&&!input?.signal?new AbortController():null;
- const deadline27=controller27?setTimeout(()=>controller27.abort(),30000):null;
- try{const invoke=()=>fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);const result=await (tracked&&method.toUpperCase()==='GET'?CCStart61.read(async()=>{const response=await invoke();if(response.clone)await response.clone().arrayBuffer();return response;},/\/people\/.*\.json/.test(url.pathname)?-2:/(?:call-list|outreach|money-list)\.json|\/(?:todo|mailFolders\/inbox)(?:\/|$)|mail-stats/i.test(url.pathname)?0:1):invoke());if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
+ // The 30 seconds count from when the request leaves, not while it waits its turn in line.
+ let deadline27=null;const arm61=()=>{if(controller27&&deadline27===null)deadline27=setTimeout(()=>controller27.abort(),30000);};
+ if(!tracked||method.toUpperCase()!=='GET'||CCStart61.busy<6)arm61();
+ try{const invoke=()=>{arm61();return fetchBefore23(input,controller27?{...options,signal:controller27.signal}:options);};const result=await (tracked&&method.toUpperCase()==='GET'?CCStart61.read(async()=>{const response=await invoke();if(response.clone)await response.clone().arrayBuffer();return response;},/\/people\/.*\.json/.test(url.pathname)?-2:/(?:call-list|outreach|money-list)\.json|\/(?:todo|mailFolders\/inbox)(?:\/|$)|mail-stats/i.test(url.pathname)?0:1):invoke());if(tracked&&!result.ok){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,result.status,'');result.__ccFailureLogged23=true;}return result;}
  catch(error){if(tracked){requestFailure23(method,url.hostname==='graph.microsoft.com'?url.href:url.origin+url.pathname,0,error?.message);error.__ccFailureLogged23=true;}throw error;}
  finally{if(deadline27)clearTimeout(deadline27);}
 };
@@ -121,6 +123,8 @@ function loadProfile61(username){
   if(safe.todoList)C.todoMain=safe.todoList;
   profileLoadFailure22=null;window.CCNeeds57?.profileRecovered61?.();
  }).catch(error=>{
+  // Microsoft is already taking this page to sign-in: stop here, as before R61.
+  if(error?.redirectPending23)throw error;
   if(CCProfiles.email!==identity)return;
   profileLoadFailure22={username:identity,path,request:error?.requestPath||null,status:error?.status??'profile-validation',message:error?.message||String(error),transient61:profileTransient61(error)||Number.isFinite(error?.status)&&![401,403,404].includes(error.status)};
   console.error('[Command Center profile load failed]',identity,profileLoadFailure22.status,error);
@@ -128,6 +132,8 @@ function loadProfile61(username){
  // A cold start waits for the first answer only. Cached accounts paint without
  // that wait; retry backoff never holds the first page behind an unavailable file.
  pending.first61=first.then(()=>pending,error=>profileTransient61(error)?undefined:pending);pending.saved61=!!saved;
+ // With a saved profile nobody waits on these, so a sign-in redirect must not surface as an unhandled error.
+ pending.catch(()=>{});pending.first61.catch(()=>{});
  return pending;
 }
 window.CCSignIn = async function () {
