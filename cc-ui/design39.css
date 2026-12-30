@@ -824,3 +824,13 @@ body.cc-design #view .seg .btn[data-x="finderPick64"].on{background:var(--primar
 body.cc-design .finder-grid64 input{width:100%}
 body.cc-design .finder64 label{display:block;margin:6px 0}
 @media (max-width:900px){body.cc-design .finder-grid64{grid-template-columns:minmax(0,1fr)}}
+
+/* Lead sources: two fields side by side on a card, stacked on a phone; two count lists on Marketing > Leads */
+body.cc-design .lead-source69{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;min-width:0}
+body.cc-design .lead-source69 label{display:block;min-width:0}
+body.cc-design .lead-source69 :is(select,input){width:100%;min-width:0;box-sizing:border-box}
+body.cc-design .lead-source69 .source-ask69{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.cc-design .lead-counts69{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+body.cc-design .lead-counts69 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;max-width:320px;margin:0}
+body.cc-design .lead-counts69 dd{margin:0;text-align:right}
+@media (max-width:679px){body.cc-design :is(.lead-source69,.lead-counts69){grid-template-columns:minmax(0,1fr)}}

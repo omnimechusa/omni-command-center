@@ -46,6 +46,12 @@ class SalesRequests31(unittest.TestCase):
    r=self.outreach_request('emails',patch)
    with self.assertRaises(ValueError):validate(r,'lucas')
   with self.assertRaises(ValueError):validate(self.outreach_request(),'jack')
+ def test_lead_source_can_start_a_row_and_refuses_unknown_choices(self):
+  r=self.request();r['collection']='lead-sources';r['operations']=[{'id':'bid-1','patch':{'title':'Fixture bid','kind':'bid','source':'Referral','detail':'Fixture friend'},'before':{k:{'exists':False}for k in ['title','kind','source','detail']}}]
+  saved=change({'docs':{'other':{'source':'Social'}}},r,'jack');self.assertEqual(saved['docs']['bid-1']['source'],'Referral');self.assertEqual(saved['docs']['bid-1']['_by'],'jack@omnimechusa.com');self.assertEqual(saved['docs']['other'],{'source':'Social'})
+  for patch in [{'source':'Unknown'},{'source':'Made up'},{'detail':'x'*301},{'amount':'1'}]:
+   r['operations'][0]={'id':'bid-1','patch':patch,'before':{k:{'exists':False}for k in patch}}
+   with self.assertRaises(ValueError):change({'docs':{}},r,'jack')
  def test_outreach_two_boards_keep_both_changes_after_conflict(self):
   from sales_actions31 import apply_remote
   class Response:
