@@ -276,6 +276,8 @@
  const prefs={},handles={},shown={};
  let active=null,frame=0;
  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+ // R70: sizing cards changes their own classes. Drop those records, or the page would measure itself again on every frame, forever.
+ let sizeWatch=null;const sizeAll=()=>{columns44();ui.balanceCards(view);namedLayouts57();ui.sizeCards(view);sizeWatch?.takeRecords();};
  function sizePanels(){
   frame=0;
   const body=document.body,style=body.style;
@@ -304,7 +306,7 @@
    handle.setAttribute('aria-valuenow',shown[side]);
    handle.setAttribute('aria-valuemax',Math.min(max,room-(side==='left'?(right?240:0):(left?160:l))));
   }
-  columns44();ui.balanceCards(view);namedLayouts57();ui.sizeCards(view);
+  sizeAll();
  }
  function scheduleSize(){if(!frame)frame=requestAnimationFrame(sizePanels);}
  for(const [side,min,def,max] of sides){
@@ -333,7 +335,7 @@
  new MutationObserver(scheduleSize).observe(document.body,{attributes:true,attributeFilter:['data-secondary-open35']});
  const rail=document.getElementById('jump-rail35');
  if(rail)new MutationObserver(scheduleSize).observe(rail,{childList:true});
- new MutationObserver(scheduleSize).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+ sizeWatch=new MutationObserver(scheduleSize);sizeWatch.observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
  document.addEventListener('pointerover',e=>{
   if(!desktop.matches)return;
   const n=e.target.closest('#jump-rail35 .jump-target35 span,.drawer-panel18 :is(span,b,strong,button,summary,a,.t)');
@@ -350,7 +352,7 @@
     document.body.style.removeProperty('--tool-columns56');document.body.style.removeProperty('--tool-sub-height56');
   }
 
-  requestAnimationFrame(()=>{columns44();ui.balanceCards(view);namedLayouts57();ui.sizeCards(view)});
+  requestAnimationFrame(sizeAll);
   if(cur.tab==='command')command();
   if(['construction','service','bonus'].includes(cur.tab))operations();
   for(const n of all(view,'.dashboard-row24 small,.dashboard-row24 b'))if(!n.children.length)n.textContent=readable(n.textContent).replace(/\b(?:null|undefined)\b|\bok\s*:?\s*(?:true|false)\b/ig,'').trim();
