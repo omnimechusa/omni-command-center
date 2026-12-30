@@ -216,13 +216,17 @@
  X.salesWho31=async d=>{store.set('fuWho',d.person);return render();};
  let signatureKey='',signature='';const signatureLoads=new Map();
  async function loadSignature(){const key=CCProfiles.cacheKey,epoch=CCProfiles.epoch;if(!signatureLoads.has(key))signatureLoads.set(key,(CCProfiles.owner()?tomSignature.load():CCTeamData24.signature()).catch(()=>''));const value=await signatureLoads.get(key);CCProfiles.stable(epoch);signatureKey=key;signature=value;return value;}
+ // Tom's follow-ups and Project Finder emails carry a team name, not his (Tom 12/29/26). Everyone else keeps their own signature.
+ const teamSignature=(value,team)=>value&&CCProfiles.owner()?CCSignature.company(value,team):value;
+ async function loadTeamSignature(team){return teamSignature(await loadSignature(),team);}
 
+ function signaturePreview(){try{return signature?CCSignature.preview(teamSignature(signature,'followup')):'';}catch{return '';}}
  async function decorate(){
   placeCallListNote61();
   if(cur.tab!=='sales'&&!(cur.tab==='command'&&sub()==='today'&&tomBoard()))return;const epoch=CCProfiles.epoch;
   if(signatureKey!==CCProfiles.cacheKey)await loadSignature();
   if(epoch!==CCProfiles.epoch)return;
-  for(const box of view.querySelectorAll('[data-followup-signature31]'))box.innerHTML=(signature?CCSignature.preview(signature):'')||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
+  for(const box of view.querySelectorAll('[data-followup-signature31]'))box.innerHTML=signaturePreview()||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
   if(!canEdit()){
    for(const b of view.querySelectorAll('button'))if(!['go','salesPage31','salesWho31','drawer18','fucopy','salesDetail24'].includes(b.dataset.x)&&!b.closest('.seg,.toolbar')){b.disabled=true;b.title='View only: Tom, Jack and Lucas manage Sales.';}
    for(const f of view.querySelectorAll('.followup-compose31 input,.followup-compose31 textarea'))f.readOnly=true;
@@ -240,5 +244,5 @@
   parent.append(nav);requestAnimationFrame(()=>{if(!nav.isConnected)return;const selected=nav.querySelector('[aria-current=page]');if(selected)nav.scrollLeft=Math.max(0,selected.offsetLeft-nav.offsetLeft);});
  }
  X.salesServicePage55=async d=>{if(!serviceMenu.some(([key])=>key===d.page))return;store.set('salesServicePage55',d.page);return render();};
- const previous=render;render=async function(...args){configure();submenu();await previous(...args);configure();submenu();await decorate();};window.CCSales31={submenu,serviceMenu,canEdit,guard,old,configure,pending,loadSignature,signature:()=>signatureKey===CCProfiles.cacheKey?signature:''};configure();
+ const previous=render;render=async function(...args){configure();submenu();await previous(...args);configure();submenu();await decorate();};window.CCSales31={submenu,serviceMenu,canEdit,guard,old,configure,pending,loadSignature,loadTeamSignature,signature:()=>signatureKey===CCProfiles.cacheKey?signature:''};configure();
 })();
