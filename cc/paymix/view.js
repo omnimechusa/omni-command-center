@@ -7,20 +7,30 @@ const iso64 = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_A
 const span64 = () => { const p = dash.params() || {}, t = iso64(new Date()), y = +t.slice(0, 4), m = +t.slice(5, 7), day = (yy, mm, dd) => new Date(Date.UTC(yy, mm, dd)).toISOString().slice(0, 10), q = Math.floor((m - 1) / 3) * 3;
   if (p.period === 'custom') { let a = p.from || t.slice(0, 8) + '01', b = p.to || t; return a > b ? [b, a] : [a, b]; }
   return { this_month: [t.slice(0, 8) + '01', t], last_month: [day(y, m - 2, 1), day(y, m - 1, 0)], last_quarter: [day(y, q - 3, 1), day(y, q, 0)], last_year: [y - 1 + '-01-01', y - 1 + '-12-31'] }[p.period] || null; };
+// R67-1: a display filter over daily receipts, never an interpolation of period totals.
+const MP67=window.CCUI?.monthPicker;
+const months67=()=>{const d=raw67('days'),available=d.status==='ok'?MP67.days(d.data):[];return MP67.keys(dash.params().months||MP67.saved('paymix',available,available.slice(-1))).filter(m=>available.includes(m));};
+const raw67=dash.data;
+MP67?.bind(VROOT,'paymix',months=>dash.setParams({period:'months',months}));
+dash.onData(()=>{const d=raw67('days'),sel=VROOT.getElementById('period64');if(!MP67||!sel||d.status!=='ok')return;const available=MP67.days(d.data);if(!available.length)return;if(!sel.querySelector('[value=months]')){const o=document.createElement('option');o.value='months';o.textContent='Custom months';sel.append(o);}
+ let box=VROOT.getElementById('months67');if(!box){box=document.createElement('div');box.id='months67';sel.closest('.range-bar64').after(box);}box.hidden=dash.params().period!=='months';MP67.update(box,'paymix',available,months67());sel.value=dash.params().period||'ytd';
+});
 { const plain = dash.data; let memo = [];
-  dash.data = (id) => { const d = plain(id), s = id === 'mix' && span64(); if (!s) return d; const D = plain('days'); if (D.status !== 'ok') return { status: D.status, data: [] };
-    const k = s.join() ; if (memo[0] !== k || memo[1] !== D.data) { const f = D.data, rows = f.departments.map((department, i) => { const r = { department }; f.cols.forEach((c, n) => { r[c] = f.days.filter((x) => x[1] === i && x[0] >= s[0] && x[0] <= s[1]).reduce((t, x) => t + x[n + 2], 0); }); r.collected = r.card + r.payabli_ach + r.bank_ach + r.check_other; return r; }); memo = [k, f, { status: 'ok', data: rows }]; }
+  dash.data = (id) => { const d = plain(id), months = dash.params().period==='months'?months67():null, s = id === 'mix' && (months ? ['',''] : span64()); if (!s) return d; const D = plain('days'); if (D.status !== 'ok') return { status: D.status, data: [] };
+    if(months&&!months.length)return {status:'ok',data:[]};
+    const k = months ? 'months:'+months.join(',') : s.join() ; if (memo[0] !== k || memo[1] !== D.data) { const f = D.data, rows = f.departments.map((department, i) => { const r = { department }; f.cols.forEach((c, n) => { r[c] = f.days.filter((x) => x[1] === i && (months ? MP67.includes(months,x[0]) : x[0] >= s[0] && x[0] <= s[1])).reduce((t, x) => t + Math.round(x[n + 2]*100), 0)/100; }); r.collected = Math.round((r.card + r.payabli_ach + r.bank_ach + r.check_other)*100)/100; return r; }); memo = [k, f, { status: 'ok', data: rows }]; }
     return memo[2]; }; }
 VROOT.querySelectorAll('#period64').forEach((x) => x.addEventListener('change', () => dash.setParams({ period: x.value })));
 VROOT.querySelectorAll('#from64,#to64').forEach((i) => i.addEventListener('change', () => { if (i.value) dash.setParams({ [i.id === 'from64' ? 'from' : 'to']: i.value }); }));
 dash.onData(() => { const p = dash.params() || {}, box = VROOT.getElementById('range64'); if (!box) return; box.hidden = p.period !== 'custom'; const s = span64(); if (s && p.period === 'custom') [['from64', s[0]], ['to64', s[1]]].forEach(([id, v]) => { const i = VROOT.getElementById(id); i.max = iso64(new Date()); if (VROOT.activeElement !== i) i.value = v; }); });
-dash.draw('asof64', (el) => { const d = dash.data('days'), f = (x) => d3.timeFormat('%b %-d, %Y')(d3.timeParse('%Y-%m-%d')(x)); el.textContent = d.status === 'ok' ? 'Payments through ' + f(d.data.to) : ''; });
+dash.draw('asof64', (el) => { const d = dash.data('days'), f = (x) => d3.timeFormat('%b %-d, %Y')(d3.timeParse('%Y-%m-%d')(x)); el.textContent = dash.params().period==='months'?MP67.label(months67()):d.status === 'ok' ? 'Payments through ' + f(d.data.to) : ''; });
 
 dash.calc('rates', {
   title: 'Payment Mix and cost by department',
   description: 'Shares of dollars collected by payment method, fee rates, and blended cost per department and company-wide.',
   inputs: ['mix'],
   fn: (mix) => {
+    if(!mix.length)return [];
     const rows = mix.map((r) => ({...r}));
     const tot = {department: 'Company'};
     for (const k of ['collected', 'card', 'payabli_ach', 'bank_ach', 'check_other', 'card_fees', 'ach_fees']) tot[k] = rows.reduce((s, r) => s + (+r[k] || 0), 0);

@@ -106,19 +106,32 @@
   const localDone=view.querySelector('.needs-board34>.needs-done60');
   if(localDone){localDone.before(host);host.localDoneMarkup60=localDone.outerHTML;localDone.remove();}
   const all=Object.fromEntries([...records].filter(([,r])=>r.board===who()&&!r.uiOnly));
-  const visible=Core.visible(all);
-  const html=section('Results that need finishing',visible.waiting,false)+section('Done',visible.done,true);
+  // R67-1: month history projects retained receipts; status and polling stay unchanged.
+  const MP=window.CCUI?.monthPicker,id='results',modeKey='result-month-mode67.'+CCProfiles.cacheKey;
+  MP?.bind(document,id,()=>paint());
+  const updated=r=>r.completedAt||r.at,available=MP?.keys(Object.values(all).map(r=>String(updated(r)||'').slice(0,7)))||[];
+  const months=MP?.saved(id,available,available)||[],custom=!!MP&&store.get(modeKey,'recent')==='months';
+  let visible=Core.visible(all);
+  if(custom){
+   const dated=Object.fromEntries(Object.entries(all).filter(([,r])=>MP.includes(months,updated(r))));
+   visible=Core.visible(dated);
+   // Recent keeps the four-day Done rule; explicit months show retained history.
+   visible.done=Object.values(dated).filter(r=>r.id&&r.actor&&Number.isFinite(Date.parse(r.at))&&r.status==='done').sort((a,b)=>Date.parse(updated(b))-Date.parse(updated(a)));
+  }
+  const picker=MP?'<label>Results shown<select data-result-period67><option value="recent"'+(!custom?' selected':'')+'>Recent results</option><option value="months"'+(custom?' selected':'')+'>Custom months</option></select></label>'+(custom?'<p>By the updated date shown on each result. Only retained receipts are available.</p>'+MP.html(id,available,months)+(!months.length?'<p role="status">No months selected. Pick months to show results.</p>':''):''):'';
+  const html=picker+section('Results that need finishing',visible.waiting,false)+section('Done',visible.done,true);
   const signature=html+'|'+(host.localDoneMarkup60||'');
   if (host.resultsMarkup34===signature) return;
   host.resultsMarkup34=signature;
   host.innerHTML=html;
-  if(host.localDoneMarkup60){
+  if(host.localDoneMarkup60&&!custom){
    const history=new DOMParser().parseFromString(host.localDoneMarkup60,'text/html').querySelector('details'),done=host.querySelector('.done-results31');
    if(done)done.append(...[...history.children].filter(n=>n.tagName!=='SUMMARY'));else host.append(history);
   }
   window.CCUI?.noteBubbles(host);
   for(const b of host.querySelectorAll('[data-result-open31]'))b.onclick=()=>{const r=records.get(b.dataset.resultOpen31);if(r&&CCProfiles.allowedTab(r.route.tab,r.route.sub))go(r.route.tab,r.route.sub);};
  }
+ document.addEventListener('change',event=>{if(event.target.matches('[data-result-period67]')){store.set('result-month-mode67.'+CCProfiles.cacheKey,event.target.value);paint();}});
  async function poll(){
   if(polling||!can()||document.hidden)return;polling=true;const epoch=CCProfiles.epoch;
   try{

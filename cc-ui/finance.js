@@ -208,10 +208,16 @@
   async function bonusHistory56(){
     const file=await ownerData('bonus-history.json').catch(()=>null),payments=file?.payments;
     if(!Array.isArray(payments))return '<h2>Bonus history</h2><p>Private bonus payment history is missing.</p>';
-    const ordered=[...payments].sort((a,b)=>String(b.datePaid).localeCompare(String(a.datePaid))),groups=new Map();
-    for(const p of ordered){if(!p.datePaid||!p.person||!Number.isSafeInteger(p.amountCents))return '<p>Bonus history needs date paid, person and reconciled cents.</p>';const key=p.payoutId||[p.datePaid,p.covers,p.type].join('|');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
-    return '<h2>Bonus history</h2>'+[...groups.values()].map(group=>DataTable(['Date paid','What it covers','Person','Amount'],[...group.map(p=>[esc(p.datePaid),esc([p.type,p.covers].filter(Boolean).join(' · ')),esc(p.person),fmtPay(p.amountCents)]),['Payout total','','',fmtPay(paySum(group.map(p=>p.amountCents)))]] )).join('');
+    // R67-1: payment-month display only. Quarterly allocation never reads this pick.
+    if(payments.some(p=>!/^\d{4}-(?:0[1-9]|1[0-2])-\d{2}$/.test(p.datePaid||'')||!p.person||!Number.isSafeInteger(p.amountCents)))return '<p>Bonus history needs date paid, person and reconciled cents.</p>';
+    const MP=CCUI.monthPicker,available=MP.keys(payments.map(p=>p.datePaid.slice(0,7))),months=MP.saved('bonus-history',available,available);
+    const picker='<h2>Bonus history</h2><p>Payment months only. Quarterly scores, cutoffs and payouts stay the same.</p>'+MP.html('bonus-history',available,months);
+    if(!months.length)return picker+'<p role="status">No months selected. Pick months to show bonus payments.</p>';
+    const ordered=payments.filter(p=>MP.includes(months,p.datePaid)).sort((a,b)=>String(b.datePaid).localeCompare(String(a.datePaid))),groups=new Map();
+    for(const p of ordered){const key=[p.datePaid,p.payoutId||[p.covers,p.type].join('|')].join('|');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+    return picker+([...groups.values()].map(group=>DataTable(['Date paid','What it covers','Person','Amount'],[...group.map(p=>[esc(p.datePaid),esc([p.type,p.covers].filter(Boolean).join(' · ')),esc(p.person),fmtPay(p.amountCents)]),['Payout total','','',fmtPay(paySum(group.map(p=>p.amountCents)))]] )).join('')||'<p>No payments in these months.</p>')+'<p>Selected payments total: '+fmtPay(paySum(ordered.map(p=>p.amountCents)))+'</p>';
   }
+  CCUI.monthPicker?.bind(document,'bonus-history',()=>{window.CCRouteCache33?.invalidate();render();});
   function payCards(people,rows,bonus){
     const today=todayYMD(),quarter=d=>d.slice(0,4)+'Q'+Math.ceil(Number(d.slice(5,7))/3);
     return Grid(people.map(name=>{
@@ -399,11 +405,15 @@
     return body;
   }
   const plPeriods56=[['mtd','Month to date'],['lm','Last month'],['qtd','Quarter to date'],['lq','Last quarter'],['ytd','Year to date'],['ly','Last year']];
-  // Any run of whole months, added from the month-by-month QuickBooks file (Tom 12/29/26). Shows only when that file has the months.
+  // R67-1: sum each exported value as integer cents; the legacy from/to API remains supported.
   function plCustom64(months,from,to){
-    const keys=Object.keys(months||{}).filter(m=>m>=from&&m<=to).sort();if(!keys.length)return null;
-    const rows=new Map();for(const m of keys)for(const r of months[m].rows||[]){const k=[r.section,r.code,r.name].join('|'),x=rows.get(k)||{section:r.section,code:r.code,name:r.name,amounts:{}};for(const [c,v]of Object.entries(r.amounts||{}))if(Number.isFinite(v))x.amounts[c]=Math.round(((x.amounts[c]||0)+v)*100)/100;rows.set(k,x);}
-    return {rows:[...rows.values()],dateRange:(months[keys[0]].from||keys[0]+'-01')+' to '+(months[keys.at(-1)].to||keys.at(-1)),months:keys};
+    const available=Object.keys(months||{}).filter(m=>/^\d{4}-(?:0[1-9]|1[0-2])$/.test(m));
+    const keys=Array.isArray(from)?[...new Set(from)].filter(m=>available.includes(m)).sort():available.filter(m=>m>=from&&m<=to).sort();
+    if(!keys.length)return null;
+    if(keys.some(m=>!Array.isArray(months[m]?.rows)))return {rows:[],months:keys,missingReason:'A selected month export is unavailable'};
+    const rows=new Map();for(const m of keys)for(const r of months[m].rows){const k=JSON.stringify([r.section,r.code,r.name]),x=rows.get(k)||{section:r.section,code:r.code,name:r.name,amounts:{}};for(const [c,v]of Object.entries(r.amounts||{}))if(Number.isFinite(v))x.amounts[c]=(x.amounts[c]||0)+Math.round(v*100);rows.set(k,x);}
+    for(const r of rows.values())for(const c of Object.keys(r.amounts))r.amounts[c]/=100;
+    return {rows:[...rows.values()],dateRange:Array.isArray(from)?CCUI.monthPicker.label(keys):(months[keys[0]].from||keys[0]+'-01')+' to '+(months[keys.at(-1)].to||keys.at(-1)),months:keys};
   }
   function plSummary56(period){
     const rows=period?.rows||[],company=r=>Object.entries(r.amounts||{}).find(([k])=>/^total$/i.test(k))?.[1];
@@ -429,9 +439,12 @@
     const epoch=CCProfiles.epoch;
     const [report,extra,byMonth]=await Promise.all([L.pl().catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_periods.json'),'no-store').catch(e=>{if(e.status===404||/404|itemNotFound/.test(e.message||''))return null;throw e;}),spJSON(board('finance/pl_months.json'),'no-store').catch(()=>null)]);CCProfiles.stable(epoch);
     const months64=Object.keys(byMonth?.months||{}).sort(),choices=months64.length?[...plPeriods56,['custom','Custom months']]:plPeriods56,periods=mergePLPeriods57(report,extra),selected=store.get('plPeriod56','mtd'),key=choices.some(([k])=>k===selected)?selected:'mtd';
-    const last64=months64.at(-1),pick64=k=>{const v=store.get(k,last64);return months64.includes(v)?v:last64;},range64=[pick64('plFrom64'),pick64('plTo64')].sort();if(key==='custom')periods.custom=plCustom64(byMonth.months,...range64);
-    const label=choices.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||(key==='custom'?range64.join(' to '):plRange56(key,todayYMD()));
-    const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+choices.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(key==='custom'?['plFrom64','plTo64'].map((id,i)=>'<label>'+(i?'To':'From')+' <select data-pl-month64="'+id+'">'+months64.map(m=>'<option value="'+m+'"'+(m===range64[i]?' selected':'')+'>'+new Date(m+'-01T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})+'</option>').join('')+'</select></label>').join(''):'')+CCUI.bubbles([{text:label+' · '+since,tone:'info'}]);
+    const MP=CCUI.monthPicker,last64=months64.at(-1),oldRange=[store.get('plFrom64',last64),store.get('plTo64',last64)].sort();
+    const chosen67=MP?.saved('pl',months64,months64.filter(m=>m>=oldRange[0]&&m<=oldRange[1]))||[];
+    if(key==='custom')periods.custom=plCustom64(byMonth.months,chosen67);
+    const label=choices.find(([k])=>k===key)[1],period=periods[key],rows=period?.rows||[],since=period?.dateRange||(key==='custom'?MP.label(chosen67):plRange56(key,todayYMD()));
+    const picker='<h2 class="pl-title56">Profit &amp; loss</h2><label>Period <select data-pl-period56>'+choices.map(([k,l])=>'<option value="'+k+'"'+(k===key?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(key==='custom'?MP.html('pl',months64,chosen67):'')+CCUI.bubbles([{text:label+' \u00b7 '+since,tone:'info'}]);
+    if(key==='custom'&&!chosen67.length)return '<section class="pl-page56" data-period="custom">'+picker+'<p role="status">No months selected. Pick months to show the report.</p></section>';
     if(!rows.length)return '<section class="pl-page56" data-period="'+key+'">'+picker+'<p role="status">'+esc(period?.missingReason||'QuickBooks P&L export missing or empty')+' since '+esc(since)+'. Export this exact period with department columns.</p></section>';
     const now=plSummary56(period),last=plSummary56(periods[period.previousPeriod||({mtd:'lm',qtd:'lq',ytd:'ly'})[key]]);
     const fact=(title,value)=>'<p><b>'+esc(title)+'</b> '+(Number.isFinite(value)?usd(value):'Missing '+esc(title.toLowerCase())+' for '+esc(since))+'</p>';
@@ -442,7 +455,8 @@
     const tables=[...new Set(rows.map(r=>r.section))].map(section=>'<h3>'+esc(section)+'</h3>'+DataTable(['Account',...columns],plRows56(rows.filter(r=>r.section===section),columns,section))).join('');
     return '<section class="pl-page56" data-period="'+key+'">'+picker+(columns.some(k=>/^total$/i.test(k))&&columns.every(k=>/^(total|unspecified|not specified)$/i.test(k))?CCUI.bubbles([{text:'Total only, not split by department',tone:'info'}]):'')+cards+tables+'</section>';
   };
-  document.addEventListener('change',event=>{if(event.target.matches('[data-pl-month64]')){store.set(event.target.dataset.plMonth64,event.target.value);window.CCRouteCache33?.invalidate();render();}if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
+  CCUI.monthPicker?.bind(document,'pl',()=>{window.CCRouteCache33?.invalidate();render();});
+  document.addEventListener('change',event=>{if(event.target.matches('[data-pl-period56]')){store.set('plPeriod56',event.target.value);window.CCRouteCache33?.invalidate();render();}});
   window.CCFinance56={plCustom:plCustom64,plSummary:plSummary56,periodRange:plRange56,mergePeriods:mergePLPeriods57,personCard};
 
   // Keep legacy data retrieval and event delegates while replacing the outer finance frames.

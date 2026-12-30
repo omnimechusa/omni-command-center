@@ -3,7 +3,7 @@
 CCV.define("scorecard",function(ENV){var VROOT=ENV.R,host=ENV.host,SPDB=ENV.SP,LOC=ENV.LOC,dash=ENV.dash,d3=ENV.d3,whenSPDB=function(cb){cb(SPDB)};
 
 window.OSC = window.OSC || {};
-OSC.PERIODS = ['this_week','this_month','last_month','this_quarter','last_quarter','ytd','last_12','last_year','all','custom'];
+OSC.PERIODS = ['this_week','this_month','last_month','this_quarter','last_quarter','ytd','last_12','last_year','all','custom','months'];
 OSC.p = () => { const v = (dash.params() || {}).period; return OSC.PERIODS.includes(v) ? v : 'ytd'; };
 OSC.cur = (rows) => rows.filter((r) => r.period === OSC.p());
 OSC.num = (v) => (v === null || v === undefined || v === '' ? null : +v);
@@ -27,8 +27,9 @@ OSC.effClass = (e) => (e === null ? '' : e >= 75 ? 'ok' : e >= 55 ? 'warn' : 'ba
 // CUSTOM DATES (Tom 12/29/26). days.json holds the same hours, billed share and invoices by day, so any start and end adds up the same way.
 OSC.iso = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 OSC.range = () => { const p = dash.params() || {}, t = OSC.iso(new Date()); let a = p.from || t.slice(0, 8) + '01', b = p.to || t; if (a > b) [a, b] = [b, a]; return [a, b]; };
-OSC.customRows = (D, a, b, known) => {
-  const inr = (r) => r[0] >= a && r[0] <= b, r2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100, base = { period: 'custom', period_label: 'Custom dates', period_start: a, period_end: b };
+OSC.customRows = (D, a, b, known, months) => {
+  const inr = (r) => months ? CCUI.monthPicker.includes(months,r[0]) : r[0] >= a && r[0] <= b, r2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100, base = { period: months ? 'months' : 'custom', period_label: months ? CCUI.monthPicker.label(months) : 'Custom dates', period_start: a, period_end: b };
+  if(months&&!months.length)return {summary:[],nonbilled:[],jobs:[],projects:[]};
   const T = {}, at = (s) => (T[s] ||= { f: 0, b: 0, x: 0, r: 0, jobs: 0, jobd: 0 }), U = {}, NB = {}, nb = (s, w, h) => { if (h > 0.004) { const k = s + '|' + w; NB[k] = (NB[k] || 0) + h; } };
   for (const [, i, h, bh] of D.hours.filter(inr)) { const u = D.units[i], s = at(u[0]); s.f += h; s.b += bh; const e = (U[i] ||= [0, 0]); e[0] += h; e[1] += bh;
     const how = u[12]; nb(u[0], (/arranty/.test(u[3] || '') ? 'Warranty' : u[3]) + ' – ' + (how === 'Budget' ? 'over budget' : how === '$0 billed' ? '$0 billed' : 'billed short'), h - bh); }
@@ -48,11 +49,18 @@ OSC.customRows = (D, a, b, known) => {
   return { summary, nonbilled, jobs, projects };
 };
 { const plain = dash.data; let key = null, made = {};
-  dash.data = (id) => { const d = plain(id); if (OSC.p() !== 'custom' || !['summary', 'nonbilled', 'jobs', 'projects'].includes(id) || d.status !== 'ok') return d;
+  dash.data = (id) => { const d = plain(id); if (!['custom','months'].includes(OSC.p()) || !['summary', 'nonbilled', 'jobs', 'projects'].includes(id) || d.status !== 'ok') return d;
     const D = plain('days'); if (D.status !== 'ok') return { status: D.status, data: [] };
-    const [a, b] = OSC.range(), k = a + b; if (!key || key[0] !== k || key[1] !== D.data) { key = [k, D.data]; const all = plain('projects'); made = { rows: OSC.customRows(D.data, a, b, all.status === 'ok' ? all.data : []), out: {} }; }
+    const months = OSC.p()==='months'?months67():null, [a, b] = months?.length ? CCUI.monthPicker.bounds(months) : OSC.range(), k = months ? 'months:'+months.join(',') : a + b; if (!key || key[0] !== k || key[1] !== D.data) { key = [k, D.data]; const all = plain('projects'); made = { rows: OSC.customRows(D.data, a, b, all.status === 'ok' ? all.data : [], months), out: {} }; }
     return (made.out[id] ||= { status: 'ok', data: d.data.concat(made.rows[id]), columns: d.columns }); }; }
-OSC.span = () => { if (OSC.p() === 'custom') return OSC.range(); const d = dash.data('summary'), r = d.status === 'ok' && OSC.cur(d.data)[0]; return r ? [r.period_start, r.period_end] : null; };
+// R67-1: all custom month measures use the same membership test, including service people.
+const MP67=window.CCUI?.monthPicker;
+const months67=()=>{const d=dash.data('days'),available=d.status==='ok'?MP67.days(d.data):[];return MP67.keys(dash.params().months||MP67.saved('scorecard',available,available.slice(-1))).filter(m=>available.includes(m));};
+MP67?.bind(VROOT,'scorecard',months=>dash.setParams({period:'months',months}));
+dash.onData(()=>{const d=dash.data('days'),sel=VROOT.getElementById('period');if(!MP67||!sel||d.status!=='ok')return;const available=MP67.days(d.data);if(!available.length)return;if(!sel.querySelector('[value=months]')){const o=document.createElement('option');o.value='months';o.textContent='Custom months';sel.append(o);}
+ let box=VROOT.getElementById('months67');if(!box){box=document.createElement('div');box.id='months67';sel.closest('.bar').after(box);}box.hidden=OSC.p()!=='months';MP67.update(box,'scorecard',available,months67());
+});
+OSC.span = () => { if(OSC.p()==='months'){const ms=months67();return CCUI.monthPicker.bounds(ms);} if (OSC.p() === 'custom') return OSC.range(); const d = dash.data('summary'), r = d.status === 'ok' && OSC.cur(d.data)[0]; return r ? [r.period_start, r.period_end] : null; };
 VROOT.querySelectorAll('#from64,#to64').forEach((i) => i.addEventListener('change', () => { if (i.value) dash.setParams({ [i.id === 'from64' ? 'from' : 'to']: i.value }); }));
 dash.onData(() => { const box = VROOT.getElementById('range64'); if (!box) return; box.hidden = OSC.p() !== 'custom'; const [a, b] = OSC.range(); for (const [id, v] of [['from64', a], ['to64', b]]) { const i = VROOT.getElementById(id); i.max = OSC.iso(new Date()); if (VROOT.activeElement !== i) i.value = v; } });
 dash.draw('stale64', (el) => {
@@ -61,9 +69,9 @@ dash.draw('stale64', (el) => {
   el.hidden = false; el.textContent = 'Job hours stop at ' + d3.timeFormat('%b %-d, %Y')(d3.timeParse('%Y-%m-%d')(d.data.newestHours)) + '. BuildOps has not handed over anything newer, so later dates show no hours here.';
 });
 dash.draw('service-hours64', (el) => {
-  const d = dash.data('days'), span = OSC.span(); el.replaceChildren(); if (d.status !== 'ok' || !span) { el.textContent = d.status === 'missing' ? 'Waiting on the next morning run.' : '—'; return; }
-  const P = {}; let all = 0; for (const [, , e, h, out] of d.data.service.filter((r) => r[0] >= span[0] && r[0] <= span[1])) { const p = (P[e] ||= { h: 0, out: 0 }); p.h += h; if (out) p.out += h; all += h; }
-  const scored = d3.sum(d.data.hours.filter((r) => r[0] >= span[0] && r[0] <= span[1] && /Service/.test(d.data.units[r[1]][0])), (r) => r[2]), left = d3.sum(Object.values(P), (p) => p.out), wait = all - scored - left;
+  const d = dash.data('days'), span = OSC.span(); el.replaceChildren(); if(OSC.p()==='months'&&!months67().length){el.textContent='No months selected.';return;} if (d.status !== 'ok' || !span) { el.textContent = d.status === 'missing' ? 'Waiting on the next morning run.' : '—'; return; }
+  const P = {}; let all = 0; for (const [, , e, h, out] of d.data.service.filter((r) => (OSC.p()==='months'?CCUI.monthPicker.includes(months67(),r[0]):r[0] >= span[0] && r[0] <= span[1]))) { const p = (P[e] ||= { h: 0, out: 0 }); p.h += h; if (out) p.out += h; all += h; }
+  const scored = d3.sum(d.data.hours.filter((r) => (OSC.p()==='months'?CCUI.monthPicker.includes(months67(),r[0]):r[0] >= span[0] && r[0] <= span[1]) && /Service/.test(d.data.units[r[1]][0])), (r) => r[2]), left = d3.sum(Object.values(P), (p) => p.out), wait = all - scored - left;
   const table = document.createElement('table'); table.className = 'tbl'; const row = (cells, tag = 'td') => { const tr = document.createElement('tr'); cells.forEach((c, i) => { const x = document.createElement(tag); if (i) x.className = 'n'; x.textContent = c; tr.append(x); }); return tr; };
   const h = document.createElement('thead'); h.append(row(['Person', 'Hours on service jobs', 'In the efficiency score'], 'th')); const b = document.createElement('tbody');
   for (const [e, p] of Object.entries(P).sort((x, y) => y[1].h - x[1].h)) b.append(row([e, OSC.fmt(p.h, 'h'), p.out ? 'No, not on the service list' : 'Yes']));
@@ -114,6 +122,7 @@ dash.draw('prange', (el) => {
   const r = OSC.cur(d.data)[0];
   if (!r) { el.textContent = '—'; return; }
   const f = d3.timeFormat('%b %-d, %Y'), pr = d3.timeParse('%Y-%m-%d');
+  if(OSC.p()==='months'){el.textContent=CCUI.monthPicker.label(months67());return;}
   el.textContent = f(pr(r.period_start)) + ' – ' + f(pr(r.period_end));
 });
 
