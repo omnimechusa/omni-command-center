@@ -96,7 +96,7 @@
     if(frozen()||legacyTool())return;
     numberLabels(root);
     plainBullets(root);
-    boardNotes(view);
+    boardNotes(root);
   }
 
 
@@ -208,9 +208,9 @@
       const label=text(heading.cloneNode(true)).replace(/\s*\d+\s*$/,'').trim();
       if(!label||/^(?:Show all|Also open|Done|Nothing waiting)\b/i.test(label)||seen.has(label))continue;
       const section=heading.closest('section'),nodes=[];
-      if(section&&section!==root)nodes.push(...section.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35]'));
-      else for(let n=heading.nextElementSibling;n&&!n.matches('h2,.section-title31');n=n.nextElementSibling){if(n.matches('.card,article,[data-email-jump35],[data-chat-jump35]'))nodes.push(n);else nodes.push(...n.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35]'));}
-      const count=Number(heading.querySelector('small,.fold-count55')?.textContent)||nodes.filter(n=>!n.closest('details')).length;
+      if(section&&section!==root)nodes.push(...section.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35],template[data-sales-list68]'));
+      else for(let n=heading.nextElementSibling;n&&!n.matches('h2,.section-title31');n=n.nextElementSibling){if(n.matches('.card,article,[data-email-jump35],[data-chat-jump35],template[data-sales-list68]'))nodes.push(n);else nodes.push(...n.querySelectorAll('.card,article,[data-email-jump35],[data-chat-jump35],template[data-sales-list68]'));}
+      const count=Number(heading.querySelector('small,.fold-count55')?.textContent)||nodes.filter(n=>!n.closest('details')).reduce((sum,n)=>sum+(n.matches('template')?Number(n.dataset.total55):1),0);
       if(count){seen.add(label);items.push({node:section||heading,label,count});}
     }
     return items;

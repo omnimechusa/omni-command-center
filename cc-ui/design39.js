@@ -116,8 +116,8 @@
    b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="'+icons[type]+'"/></svg>';
   }
  }
- function cards(){
-  const entries=all(view,'.item38:not(.kpi,.cc-email-card),.frame39');
+ function cards(root=view){
+  const entries=all(root,'.item38:not(.kpi,.cc-email-card),.frame39');
 
   for(const card of entries){
    card.dataset.priority39=card.matches('.blocked,[data-tone="red"],[data-cc-state="problem"]')?2:card.matches('.warn,.hot,.bad,.late,[data-tone="amber"]')?1:0;
@@ -335,7 +335,8 @@
  new MutationObserver(scheduleSize).observe(document.body,{attributes:true,attributeFilter:['data-secondary-open35']});
  const rail=document.getElementById('jump-rail35');
  if(rail)new MutationObserver(scheduleSize).observe(rail,{childList:true});
- sizeWatch=new MutationObserver(scheduleSize);sizeWatch.observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+ // Sales batches are already decorated off document. Do not remeasure the entire page per batch.
+ sizeWatch=new MutationObserver(records=>{if(records.every(r=>r.type==='childList'&&[...r.addedNodes,...r.removedNodes].every(n=>n.nodeType!==1||n.matches('[data-sales-card68],template[data-sales-list68]'))))return;scheduleSize();});sizeWatch.observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
  document.addEventListener('pointerover',e=>{
   if(!desktop.matches)return;
   const n=e.target.closest('#jump-rail35 .jump-target35 span,.drawer-panel18 :is(span,b,strong,button,summary,a,.t)');
@@ -483,5 +484,6 @@ if(!main.querySelector(':scope>.stats38')){
  }
  const refresh=()=>checkMail().catch(()=>{});
  setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);window.addEventListener('focus',refresh);
+ ui.salesPolish68=root=>{for(const card of all(root,'article.card,.cc-email-card,.card:has([data-x="bid"])'))card.classList.add('frame39');cards(root);words(root);};
  Object.assign(ui,{readable39:readable,areas39:areas,command39:command,tiles39:tiles,decorate39:decorate});
 })();
