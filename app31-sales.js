@@ -53,16 +53,20 @@
  X.salesPage31=async d=>{store.set('salesPage31',d.page);await render();return {result31:{status:'done',message:'Opened '+(lower.find(([k])=>k===d.page)?.[1]||'Sales')+'.'}};};
  V.sales_act=async()=>{
   if(!canEdit())return '<h2>Needs you</h2><p>Nothing needs you in Sales. Your seat can view Construction and Service sales.</p><button class="btn" data-x="go" data-tab="sales" data-s="construction">Construction sales</button><button class="btn" data-x="go" data-tab="sales" data-s="service">Service sales</button>';
-  const name=CCProfiles.profile.name,rows=P.rows(await L.followups()).filter(r=>String(r.estimator||'').toLowerCase()===String(name).toLowerCase()&&fDue(r));
-  const html=CCProfiles.owner()?await old.sales_act():'<h2>Needs you</h2>'+(rows.map(r=>fuCard(r,name)).join('')||'<p>No Sales follow-ups need '+esc(name)+' today.</p>');
+  const name=CCProfiles.profile.name,today=todayYMD(),rows=P.rows(await L.followups()).filter(r=>String(r.estimator||'').toLowerCase()===String(name).toLowerCase()&&fDue(r,today));
+  const html=CCProfiles.owner()?await old.sales_act():'<h2>Needs you</h2>'+(CCUI.salesCards68(rows,r=>fuCard(r,name))||'<p>No Sales follow-ups need '+esc(name)+' today.</p>');
   return html;
  };
- const priorFollow=old.sales_followups;async function openBids(){
-  const source=await L.followups(),selected=store.get('fuWho',CCProfiles.owner()?'Tom':CCProfiles.profile.name),groups=fuLists(P.rows(source),selected),original=new DOMParser().parseFromString(await priorFollow(),'text/html'),closed=[...original.querySelectorAll('details')].find(d=>/Closed out/.test(d.querySelector('summary')?.textContent||''));
+ async function openBids(){
+  const source=await L.followups(),selected=store.get('fuWho',CCProfiles.owner()?'Tom':CCProfiles.profile.name),groups=fuLists(P.rows(source),selected);
+  // R68: the legacy page built every due card merely to throw it away after extracting history.
+  const closedRows=groups.done||[];
+  const closed=closedRows.length?'<details class="handled"><summary>Closed out (last '+closedRows.length+')</summary>'+CCUI.salesCards68(closedRows,d=>followupHistoryRow68({...d,step:d.status},selected))+'</details>':'';
   BADGE.sales_followups=fuLists(P.rows(source),CCProfiles.owner()?'Tom':CCProfiles.profile.name).due.length;
   const crm=docsOf(await dbLoad('proposal','crm',5).catch(()=>({docs:{}}))).filter(x=>x.status==='done'&&x.bid_id&&x.fields);
+  const crmByBid=new Map();for(const row of crm){if(!crmByBid.has(row.bid_id))crmByBid.set(row.bid_id,[]);crmByBid.get(row.bid_id).push(row.fields);}
   const active=P.displayBids(groups.all).filter(row=>fLive(row)&&row.status!=='lost').map(row=>{
-    const matches=crm.filter(x=>x.bid_id===row.bid_id).map(x=>x.fields);
+    const matches=crmByBid.get(row.bid_id)||[];
     const contacts=new Map(matches.filter(x=>x.contact?.email).map(x=>[x.contact.email.toLowerCase(),x.contact]));
     const amounts=new Set(matches.map(x=>Number(x.amount)).filter(n=>Number.isFinite(n)&&n>0));
     const job=String(row.job||'').split(' ').map(word=>{
@@ -77,11 +81,11 @@
   active.sort((a,b)=>String(b.sent_date||b._at||'').localeCompare(String(a.sent_date||a._at||''))||
     String(b.next_date||'').localeCompare(String(a.next_date||'')));
   const months=new Map();for(const row of active){const month=String(row.sent_date||row._at||'').slice(0,7)||'No sent date';if(!months.has(month))months.set(month,[]);months.get(month).push(row);}
-  const list=[...months].map(([month,rows])=>'<div class="sales-month37"><h3>'+esc(/^\d{4}-\d{2}$/.test(month)?new Date(month+'-01T12:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}):month)+'</h3>'+rows.map(row=>fuCard(row,selected)).join('')+'</div>').join('');
+  const list=[...months].map(([month,rows])=>'<div class="sales-month37"><h3>'+esc(/^\d{4}-\d{2}$/.test(month)?new Date(month+'-01T12:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}):month)+'</h3>'+CCUI.salesCards68(rows,row=>fuCard(row,selected))+'</div>').join('');
   return '<div class="kpis">'+kpi(active.length,'Open follow-ups')+kpi(groups.due.length,'Due now')+
     kpi(groups.up.length,'Waiting on the customer')+'</div><div class="seg">'+
     ['Tom','Lucas','Jack','All'].map(name=>'<button class="btn '+(name===selected?'on':'')+'" data-x="salesWho31" data-person="'+name+'">'+name+'</button>').join('')+
-    '</div><h2>Follow-ups</h2><div class="sales-followups37">'+(list||'<p>No open follow-ups.</p>')+'</div>'+(closed?.outerHTML||'');
+    '</div><h2>Follow-ups</h2><div class="sales-followups37">'+(list||'<p>No open follow-ups.</p>')+'</div>'+closed;
  }
  const outreachPath=()=>C.paths.boards+'/proposal/outreach.json',moneyPath=()=>ROOT+'/assistant/money-list.json';
  const dailyPerson=()=>CCProfiles.owner()?'Tom':({'lucas.barker@omnimechusa.com':'Lucas','jack@omnimechusa.com':'Jack'}[CCProfiles.email]||String(CCProfiles.profile?.name||'').split(' ')[0]);
@@ -221,16 +225,19 @@
  async function loadTeamSignature(team){return teamSignature(await loadSignature(),team);}
 
  function signaturePreview(){try{return signature?CCSignature.preview(teamSignature(signature,'followup')):'';}catch{return '';}}
+ function decorateCards(root){
+  for(const box of root.querySelectorAll('[data-followup-signature31]'))box.innerHTML=signaturePreview()||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
+  if(!canEdit()){
+   for(const b of root.querySelectorAll('button'))if(!['go','salesPage31','salesWho31','drawer18','fucopy','salesDetail24'].includes(b.dataset.x)&&!b.closest('.seg,.toolbar')){b.disabled=true;b.title='View only: Tom, Jack and Lucas manage Sales.';}
+   for(const f of root.querySelectorAll('.followup-compose31 input,.followup-compose31 textarea'))f.readOnly=true;
+  }
+ }
  async function decorate(){
   placeCallListNote61();
   if(cur.tab!=='sales'&&!(cur.tab==='command'&&sub()==='today'&&tomBoard()))return;const epoch=CCProfiles.epoch;
   if(signatureKey!==CCProfiles.cacheKey)await loadSignature();
   if(epoch!==CCProfiles.epoch)return;
-  for(const box of view.querySelectorAll('[data-followup-signature31]'))box.innerHTML=signaturePreview()||'<small>Your saved signature could not be read. Check the signature in Outlook before sending.</small>';
-  if(!canEdit()){
-   for(const b of view.querySelectorAll('button'))if(!['go','salesPage31','salesWho31','drawer18','fucopy','salesDetail24'].includes(b.dataset.x)&&!b.closest('.seg,.toolbar')){b.disabled=true;b.title='View only: Tom, Jack and Lucas manage Sales.';}
-   for(const f of view.querySelectorAll('.followup-compose31 input,.followup-compose31 textarea'))f.readOnly=true;
-  }
+  decorateCards(view);
   if(cur.tab==='sales'&&sub()==='service'){const key=store.get('salesServicePage55','followups');if(key==='jobs')W.service_jobs?.();if(key==='agreements')W.service_agreements?.();}
  }
  const serviceMenu=[['followups','Follow-ups'],['active','Active'],['jobs','Sold jobs'],['agreements','Sold agreements'],['submitted','Submitted'],['lost','Lost']];
@@ -244,5 +251,5 @@
   parent.append(nav);requestAnimationFrame(()=>{if(!nav.isConnected)return;const selected=nav.querySelector('[aria-current=page]');if(selected)nav.scrollLeft=Math.max(0,selected.offsetLeft-nav.offsetLeft);});
  }
  X.salesServicePage55=async d=>{if(!serviceMenu.some(([key])=>key===d.page))return;store.set('salesServicePage55',d.page);return render();};
- const previous=render;render=async function(...args){configure();submenu();await previous(...args);configure();submenu();await decorate();};window.CCSales31={submenu,serviceMenu,canEdit,guard,old,configure,pending,loadSignature,loadTeamSignature,signature:()=>signatureKey===CCProfiles.cacheKey?signature:''};configure();
+ const previous=render;render=async function(...args){configure();submenu();await previous(...args);configure();submenu();await decorate();};window.CCSales31={decorateCards,submenu,serviceMenu,canEdit,guard,old,configure,pending,loadSignature,loadTeamSignature,signature:()=>signatureKey===CCProfiles.cacheKey?signature:''};configure();
 })();

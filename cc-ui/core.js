@@ -242,6 +242,61 @@
    for(const child of [...parent.children]){if(child.matches(cardSelector)&&!child.matches('.kpi,.tile38'))run.push(child);else flush();}flush();
   }
  }
+ // R68: defer card construction itself, not just framing already-built DOM. No layout reads here.
+ const salesLists68=new Map();let salesId68=0,salesTimer68=0;
+ function salesCards68(rows,draw,empty=''){
+  if(!rows.length)return empty;
+  if(typeof cur==='undefined'||cur.tab!=='sales')return rows.map(draw).join('');
+  const first=rows.slice(0,6).map(draw).join('');
+  if(rows.length<=6)return first;
+  const id=String(++salesId68),state={rows,draw,index:6,account:window.CCProfiles?.cacheKey};
+  salesLists68.set(id,state);
+  return first+'<template data-sales-list68="'+id+'" data-total55="'+(rows.length-6)+'"></template>';
+ }
+ function salesLanes68(rows,key,draw,empty){
+  const ordered=items=>CCSalesPolicy31.displayBids(items).sort((a,b)=>String(b.due||'').localeCompare(String(a.due||'')));
+  const up=ordered(rows.filter(r=>!isSunk(key(r)))),down=ordered(rows.filter(r=>isSunk(key(r))));
+  return window.CCUI.salesCards68(up,draw,'<div class="empty">'+esc(empty||'Nothing here.')+'</div>')+(down.length?'<details class="handled"><summary>Handled ('+down.length+') \u00b7 answered or dropped</summary>'+window.CCUI.salesCards68(down,draw)+'</details>':'');
+ }
+ function resumeSales68(){
+  if(salesTimer68)return;
+  salesTimer68=setTimeout(fillSales68,0);
+ }
+ function fillSales68(){
+  salesTimer68=0;
+  const host=document.getElementById('view');if(!host)return;
+  const anchors=[...host.querySelectorAll('template[data-sales-list68]')];
+  for(const anchor of anchors){
+   const state=anchor.salesState68||salesLists68.get(anchor.dataset.salesList68);if(!state)continue;
+   anchor.salesState68=state;salesLists68.delete(anchor.dataset.salesList68);
+   if(state.account!==window.CCProfiles?.cacheKey||anchor.closest('details:not([open])'))continue;
+   // Every insert restyles the whole page, so each batch is twice the last one. Under 40, where pageLists would split it.
+   state.size=Math.min(36,(state.size||6)*2);
+   const batch=document.createElement('div'),started=performance.now();
+   do{batch.insertAdjacentHTML('beforeend',state.draw(state.rows[state.index++]));}while(state.index<state.rows.length&&batch.childElementCount<state.size&&performance.now()-started<40);
+   // Existing owners decorate only new nodes, off document, once per card.
+   window.CCBoard35?.polish(batch);window.CCUI.frames?.(batch);window.CCUI.salesPolish68?.(batch);
+   frameCards(batch);window.CCSales31?.decorateCards(batch);
+   const parent=anchor.parentElement,columns=parent.style.gridTemplateColumns.match(/^repeat\((\d+)/),cols=columns?Number(columns[1])/2:0,firstIndex=state.index-batch.childElementCount;
+   for(const [i,card]of [...batch.children].entries()){
+    card.dataset.salesCard68='';
+    if(cols){const remainder=state.rows.length%cols;card.style.setProperty('grid-column',(remainder&&firstIndex+i===state.rows.length-remainder?String(cols-remainder+1)+' / ':'')+'span 2');}
+   }
+   anchor.before(...batch.childNodes);
+   if(state.index===state.rows.length){anchor.replaceWith(document.createComment('Sales list complete'));if(!parent.querySelector(':scope>template[data-sales-list68]'))orderCards(parent);}
+   else anchor.dataset.total55=String(state.rows.length-state.index);
+   // One batch across all lists in a task, including when a page has many month groups.
+   resumeSales68();return;
+  }
+ }
+ if(typeof document!=='undefined'){
+  const host=document.getElementById('view');
+  if(host&&typeof MutationObserver!=='undefined')new MutationObserver(records=>{
+   if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('template[data-sales-list68]')||n.querySelector('template[data-sales-list68]')))))resumeSales68();
+  }).observe(host,{childList:true,subtree:true});
+  document.addEventListener('toggle',e=>{if(e.target.open&&e.target.closest('#view'))resumeSales68();},true);
+ }
+
  // Render and frame long lists in batches, keeping the complete count on their owner.
  const listWatches=new WeakMap();
  function pageLists(root){
@@ -264,7 +319,7 @@
   const grids='.grid38,.grid39,.stats38,.kpis,.field-grid37,.visit-grid37,.card-grid31';
   for(const grid of [...(root.matches?.(grids)?[root]:[]),...root.querySelectorAll(grids)]){
    if(grid.closest('.drawer-panel18,#jump-rail35,.chat-side26')||grid.matches('.cash-headlines56,.content-rows56,.needs-areas60,.needs-area60>.dashboard-scroll24,.daily-calls52,.daily-emails52'))continue;
-   const kids=[...grid.children].filter(n=>!n.hidden&&!n.matches('.list-more55')),count=Number(grid.dataset.total55)||kids.length;
+   const kids=[...grid.children].filter(n=>!n.hidden&&!n.matches('.list-more55,template[data-sales-list68]')),pending=[...grid.querySelectorAll(':scope>template[data-sales-list68]')].reduce((n,t)=>n+Number(t.dataset.total55),0),count=Number(grid.dataset.total55)||kids.length+pending;
    if(!kids.length||kids.some(n=>!n.matches('.card,.card-frame53,.kpi,.tile38,article')))continue;
    const width=grid.clientWidth,max=Math.max(1,Math.floor((width+12)/352));let cols=Math.min(count,max);
    if(innerWidth>=900&&(count===5||count===6))cols=3;
@@ -284,7 +339,7 @@
  const watchedFrames=new WeakMap();
  function suspendFrames(root,value){const state=watchedFrames.get(root);if(state)state.suspended=value;}
  function frameCards(root,kind='standard'){
-  if(!watchedFrames.has(root)&&typeof MutationObserver!=='undefined'){
+  if(root.isConnected&&!watchedFrames.has(root)&&typeof MutationObserver!=='undefined'){
    const state={kind,pending:false};watchedFrames.set(root,state);
    new MutationObserver(records=>{
     if(state.suspended||state.pending||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.closest('.card-frame53')?!n.closest('.card-photos53')&&!n.closest('[hidden]')&&(n.matches('img,.photo-box53')||n.querySelector('img,.photo-box53')):n.matches(cardSelector)||n.querySelector(cardSelector)))))return;
@@ -296,7 +351,7 @@
   orderCards(root);pageLists(root);
   // R60-6: a Needs You box holds its whole list and scrolls. Nothing hides behind a Show all fold.
   for(const all of root.querySelectorAll('.needs-area60 .needs-all57'))all.open=true;
-  bubbleFacts(root);
+  if(typeof cur==='undefined'||cur.tab!=='sales')bubbleFacts(root);
   const photoGroups=new Map(),hasPhotos=group=>{if(!photoGroups.has(group))photoGroups.set(group,[...group.children].some(n=>n.matches(cardSelector)&&n.querySelector(photoSelector)));return photoGroups.get(group)};
   for(const card of root.querySelectorAll(cardSelector)){
    if(card.matches('.kpi,.tile38,.stats38>*,.kpis>*'))continue;
@@ -307,6 +362,7 @@
    // Container sections and charts are not item cards.
    if(card.matches('.dashboard-box24,.chart34,.chart-card,[data-chart]')||card.querySelector(':scope>canvas,:scope>.grid38'))continue;
    const sectionHasPhotos=hasPhotos(card.parentElement);
+   if(typeof cur!=='undefined'&&cur.tab==='sales')card.dataset.salesCard68='';
    CardFrame(card,card.matches('.cc-email-card')?'email':card.matches('.chat-card24')?'conversation':kind==='standard'&&sectionHasPhotos&&card.dataset.noPhotos58==null?'photo':kind);
   }
   for(const n of root.querySelectorAll('[data-command-task]>b:first-child'))n.classList.add('needs-title');
@@ -314,7 +370,7 @@
   for(const n of root.querySelectorAll(':is(.kpi,.tile38) :is(.l,small)'))if(n.textContent.trim()&&!n.closest('.note54')&&!n.querySelector('.v,.fact44,button')){n.classList.add('note54');n.dataset.tone=noteTone(n.textContent);}
   for(const card of root.querySelectorAll('.card-frame53'))syncPhotos(card);
   for(const grid of root.querySelectorAll('.card-grid31'))grid.classList.toggle('columns61',!!grid.querySelector(':scope>details.r24-list'));
-  toneButtons(root);balanceCards(root);sizeCards(root);
+  toneButtons(root);if(root.isConnected){balanceCards(root);sizeCards(root);}
  }
  // Folds remain native controls: open state, keyboard behavior and caret agree.
  if(typeof document!=='undefined')document.addEventListener('toggle',event=>{if(event.target.open&&event.target.closest('#view'))frameCards(event.target);},true);
@@ -367,5 +423,5 @@
  const fyi=/\b(?:pto (?:notice|approved|notification)|(?:vacation|time off) (?:approved|notice)|proposal (?:was |has been )?sent|password (?:was |has been )?(?:changed|updated)|newsletter|weekly digest|out of office)\b/i;
  function actionable(m){return !fyi.test(m.subject||m.t||'')&&!/\bunsubscribe\b/i.test(m.bodyPreview||'')}
  if(typeof document!=='undefined'){const initial=document.getElementById('view');if(initial)frameCards(initial);}
- window.CCUI={monthPicker,buttonTone,toneButtons,orderCards,suspendFrames,pageLists,balanceCards,headerFacts,folds,syncPhotos,CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
+ window.CCUI={monthPicker,salesCards68,salesLanes68,resumeSales68,buttonTone,toneButtons,orderCards,suspendFrames,pageLists,balanceCards,headerFacts,folds,syncPhotos,CardFrame,noteBubbles,sizeCards,frameCards,PhotoBox,bubbleFacts,cardDialog,displayDates,bubbles,dueFact,shortDate,ItemCard,JobCard:ItemCard,StatTile,Grid:h=>wrap('grid38',h),Stats:h=>wrap('stats38',h),BulletList,DayAccordion,DataTable,PhotoStrip,FixIt,actionable};
 })();

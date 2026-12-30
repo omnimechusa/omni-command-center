@@ -760,7 +760,7 @@
       ]
     },
     "app18.js": {
-      "sha": "179e6694787704eada5135b9cd712596c105a153046c102108ea08ddb06f8bbb",
+      "sha": "5ac3c96e84ea28c06a6b7d54fbdbcd8bf1a61253ff570f1c03d2b1c8165c6225",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -846,7 +846,7 @@
       ]
     },
     "app35.js": {
-      "sha": "509ead796b6e13264c5eeb7d7865b0fa0068fd7653a8c6e56597895f1c5b0285",
+      "sha": "9f4ace60a4b1865923b9c5c47c347117bb8995b36fab5a07bc7003007cbda2fe",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -970,7 +970,7 @@
       ]
     },
     "cc-ui/board.js": {
-      "sha": "e58d02b0e31af3cf2d0f8b4ab6bab02fa76a169b8e72082fdaf1111b0f8b7f92",
+      "sha": "32d22245c6888487982664c343eb7ec99b683f792aeadf9a00c5993fc066062a",
       "ids": [
         "R27-A1",
         "R27-A2",
@@ -1458,7 +1458,7 @@
       ]
     },
     "cc-ui/design39.js": {
-      "sha": "16fb9385944373848823bdf8e3f1254c946e59da7ac6f79d91b66b9772b8dcb6",
+      "sha": "bb16e3e79ee66bb8987f6d945fd4a841af472fe9d854384ce5051f05cdfadaee",
       "ids": [
         "R27-A3",
         "R27-A5",
@@ -1830,7 +1830,7 @@
       ]
     },
     "app34.js": {
-      "sha": "579dc66da2b87b7f81ad35af37be73c4c2e3db1f32aaf1b9b8c8ed404592e14b",
+      "sha": "c35f5b725ddf012bcd697c06ee1499b57a5859499a3acbb9702d2d6cdda712ea",
       "ids": [
         "R27-B1",
         "R27-C40",
@@ -2592,7 +2592,7 @@
       ]
     },
     "cc-ui/core.js": {
-      "sha": "3ddc2e97aadac60230f6f75c355b55c37439aa1a91558511b4ce1dee81215572",
+      "sha": "f633ff40b03fca0c9cc70a7f09b71932b66e677555fca0eef17d40a40e511d7a",
       "ids": [
         "R27-B8",
         "R27-C16",
@@ -2918,7 +2918,7 @@
       ]
     },
     "app31-sales.js": {
-      "sha": "3151fd99f5d1873fa59f6548ce9e8dedf536ddc5507dbd8122a50e293da51404",
+      "sha": "5050c6e88b5871b5656bb7ffc7332b61d6e37cf5b61f6b7d1534db2d4622a1a1",
       "ids": [
         "R27-C06",
         "R27-C40",
@@ -3113,7 +3113,7 @@
       ]
     },
     "app24.js": {
-      "sha": "e8f49150d11fac9d3ef9ca7824926e460212ece4621fd02996aa087d958c4419",
+      "sha": "38b2537f4bb23463fe851b2fd120c48488849a1f31783de935924e16e12d6b55",
       "ids": [
         "R41-C2",
         "R42-B1",
@@ -3197,7 +3197,7 @@
       ]
     },
     "app17.js": {
-      "sha": "3aa1539b3894a44d54e8e9febf20d87a77cf84749302b3009f0f9a1cc97e88de",
+      "sha": "3127119abd6812bf56083ef26f51a0fb0be326de0afe041c41bed371ac9f4c41",
       "ids": [
         "R41-K12",
         "R42-F",
@@ -3240,7 +3240,7 @@
       ]
     },
     "app4.js": {
-      "sha": "3996817bd456f4511d4375f2be420485a706a23c37e1fd30062b0469f17f1415",
+      "sha": "d10b6b6202faaf5d8bd554e750bad10ca1cd7e04fdd70af51064b5b204b1e4fc",
       "ids": [
         "R41-F2",
         "R41-M1",
@@ -3292,7 +3292,7 @@
       ]
     },
     "lib/update25.js": {
-      "sha": "060f239ad6493d0f86d8b6369fb2ca06fea5be63e74b5ad82fd248ca31300f3d",
+      "sha": "20c8c1d53fdeb6ad025e6632f66cc63ea3d88fe7d78373f7bfae18fabd783898",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3325,7 +3325,7 @@
       ]
     },
     "sw.js": {
-      "sha": "c17247f65e9a2aa73356e939ec860da1cc1cddcb549294de812cd37f8158177b",
+      "sha": "44d18989db5cd20ecabe32d61775111dcc5de3ad8ac4a1764f9afad7806b7d50",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3358,7 +3358,7 @@
       ]
     },
     "index.html": {
-      "sha": "43391b9612fd85850caf6ebb824ba57ce16eb3eb370cbb94e611355ab0ac4a82",
+      "sha": "3c70662462444e96a7caff8e1d5c46a8d19c6d8c7f67d90eac379f3cade954c5",
       "ids": [
         "R42-F",
         "R43-1a",
@@ -3450,7 +3450,7 @@
       ]
     },
     "cc/lib/ccv.js": {
-      "sha": "705606456aa0d178d802a0228a22abee12b02c29fff06c34bf850d31887c8830",
+      "sha": "ec4637daa9c8fbb4412ab2bb295a9b20eb753e0774faa4b35cfa6914cb422ae8",
       "ids": [
         "R42-F",
         "R43-1a",

@@ -561,7 +561,8 @@
  V.sales_act=async()=>{
   if(!owner())return original.sales_act();
   const state=await salesActions24(),ch=await L.chats().catch(()=>({chats:[]}));
-  const cards=state.records.map(b=>sBidCard(b,ch.chats.find(r=>nrm(r[1])===nrm(bName(b)))?.[0]||'','Needs Tom today','pend')).join('')+state.followRecords.map(r=>fuCard(r,'Tom')).join('')+state.decisions.map(r=>systemCard24({ref:'meta24-'+r.index,t:r.title,why:r.doit,project:'Proposal Engine',finding:{title:r.title,text:r.what,sourceText:r.sourceText}})).join('');
+  const chats=new Map();for(const row of ch.chats||[]){const key=nrm(row[1]);if(!chats.has(key))chats.set(key,row[0]);}
+  const cards=CCUI.salesCards68(state.records,b=>sBidCard(b,chats.get(nrm(bName(b)))||'','Needs Tom today','pend'))+CCUI.salesCards68(state.followRecords,r=>fuCard(r,'Tom'))+CCUI.salesCards68(state.decisions,r=>systemCard24({ref:'meta24-'+r.index,t:r.title,why:r.doit,project:'Proposal Engine',finding:{title:r.title,text:r.what,sourceText:r.sourceText}}));
   return leadDrawer18('construction',fold('sales-needs24','Needs you ('+state.rows.length+')',cards||'<p>No Sales decisions due today.</p>'));
  };
  V.command_today=async()=>{

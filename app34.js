@@ -250,7 +250,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
   const strip=html=>CCService31.noLeads(html);
   const empty=message=>'<p>'+esc(message)+'</p>';
   function simple(rows,category){
-    return [...rows].sort((a,b)=>String(b.sent_date||b.sentDate||b.date||'').localeCompare(String(a.sent_date||a.sentDate||a.date||''))).map(row=>{
+    return CCUI.salesCards68([...rows].sort((a,b)=>String(b.sent_date||b.sentDate||b.date||'').localeCompare(String(a.sent_date||a.sentDate||a.date||''))),row=>{
       const name=row.job||row.jobName||row.customerPropertyName||row.name||row.quoteNumber||row.no||category;
       const number=row.jobNumber||row.job_no||row.quoteNumber||row.quote_no||row.no;
       const detail=row.description||row.issueDescription||row.summary;
@@ -258,7 +258,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
         esc(name)+'</h3>'+CCUI.headerFacts({date:row.sent_date||row.sentDate||row.date,person:row.estimator||row.author,customer:row.customerName,department:row.department})+fact18('Status',String(row.status||row.internalApprovalStatus||'').replace(/SentToCustomer/gi,'Sent to customer'))+
         fact18('Sent',row.sent_date||row.sentDate)+fact18('Origin',row.source)+
         (detail?'<p>'+esc(detail)+'</p>':'')+source1204(row.webUrl||row.url||row.thread,'Open record')+'</article>';
-    }).join('')||empty('No matches.');
+    })||empty('No matches.');
   }
 
   const views={
@@ -313,13 +313,13 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
       /\b(copy|template|untitled)\b/i.test(row.name))).sort((a,b)=>Number(a.pipeline==='bidding')-Number(b.pipeline==='bidding')));
     const folders=Object.values(pipelineFeed?.folders||{});
     const staged=key=>pipeline.filter(row=>row.pipeline===key);
-    const customerCards=items=>items.map(row=>'<article class="card"'+(row.followup||row.unsentReview?' data-tone35="amber"':'')+
+    const customerCards=items=>CCUI.salesCards68(items,row=>'<article class="card"'+(row.followup||row.unsentReview?' data-tone35="amber"':'')+
       '><h3>'+esc(row.name)+'</h3><span class="pill">'+esc(row.status)+'</span>'+
       (row.followup?'<span class="pill">Follow up</span>':row.unsentReview?'<span class="pill">Check whether sent</span>':'')+
       (row.sentDate?fact18('Last sent',dts(row.sentDate)):'')+(row.viewedDate?fact18('Viewed',dts(row.viewedDate)):'')+
       (row.completedDate?fact18('Signed',dts(row.completedDate)):'')+
       (row.declinedDate?fact18('Declined',dts(row.declinedDate)):'')+
-      (row.sentDate?fact18('Days since sent',row.daysSince):'')+'</article>').join('');
+      (row.sentDate?fact18('Days since sent',row.daysSince):'')+'</article>');
     const pending=CCSalesPolicy31.rows(followupFeed).filter(row=>/^(?:service|maintenance|agreement)$/i.test(row.kind||''));
     const agreementRows=pending.filter(row=>row.agreementId||row.serviceAgreementId||
       /agreement/i.test([row.kind,row.job,row.summary].filter(Boolean).join(' ')));
@@ -334,7 +334,7 @@ function warrantyNewest34(a,b) { return lastWarrantyDate34(b)-lastWarrantyDate34
     const submitted=new Set([...agreementFollow,...folderFollow,...staged('submitted')].map(keyFor));
     const bidding=unique([...agreementRows.filter(r=>!sent(r)&&!won(r)&&!lost(r)),...staged('bidding')])
       .filter(r=>!submitted.has(keyFor(r))&&!folders.some(f=>keyFor(f)===keyFor(r)));
-    const fromPending=rows=>rows.map(row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement')).join('');
+    const fromPending=rows=>CCUI.salesCards68(rows,row=>row.draft||row.contact?fuCard(row,row.estimator):simple([row],'Maintenance agreement'));
     const byStage=stage=>customerCards(folders.filter(row=>row.pipeline===stage&&(stage!=='bidding'||!submitted.has(keyFor(row)))));
     const totals39=CCUI.Stats([CCUI.StatTile(quoteFollow.length,'Quote follow-ups'),CCUI.StatTile((folderFollow.length+agreementFollow.length),'Agreement follow-ups'),CCUI.StatTile(quotes.filter(row=>!sent(row)&&!won(row)&&!lost(row)).length,'Active quotes')].join(''));
     const selected=store.get('salesServicePage55','followups');
