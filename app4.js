@@ -421,7 +421,7 @@ const tomSignature = CCSignature.loader({
     {method: 'PUT', body: JSON.stringify(value)}, WRITE_SCOPES, 'Updating signature'),
   isTom: isTomMailbox
 });
-function revSigHtml() { return tomSignature.current(); }
+function revSigHtml() { return CCSignature.company(tomSignature.current()); }
 
 async function newSignedReply(id, kind, text, scopes = MAIL_SCOPES) {
   const signature = window.CCTeamData24&&!CCProfiles.owner()?await CCTeamData24.signature():await tomSignature.load();
@@ -554,7 +554,7 @@ V.marketing_reviews = async () => {
   }
   if (isTomMailbox()) await tomSignature.load().catch(() => {}); const {reviews, link} = await mRev(); await loadSunk(); const p = reviews.filter(r => r.status === 'proposed'), done = reviews.filter(r => r.status !== 'proposed').sort((a, b) => String(b.sentAt || b.cancelledAt || '').localeCompare(String(a.sentAt || a.cancelledAt || '')));
   BADGE.marketing_reviews = p.filter(r => !isSunk('rev_' + r.id)).length;
-  return `<div class="card"><div class="t">Google review link</div><div class="addrow"><input id="mrl" value="${esc(link)}" placeholder="https://g.page/r/.../review"><button class="btn pri" data-x="mrevlink">Save</button></div><div class="s">Signed with Tom’s Outlook signature. Agreements: only the first 3 maintenance visits, and only if they haven't reviewed us.</div>
+  return `<div class="card"><div class="t">Google review link</div><div class="addrow"><input id="mrl" value="${esc(link)}" placeholder="https://g.page/r/.../review"><button class="btn pri" data-x="mrevlink">Save</button></div><div class="s">Signed by the Quality Control & Customer Success Team with office contacts, not Tom’s name. Agreements: only the first 3 maintenance visits, and only if they haven't reviewed us.</div>
   <div class="acts"><button class="btn pri" data-x="mrevfind">Find finished jobs now ➜</button></div><div class="s">Claude checks BuildOps for completed jobs, projects and agreement visits and preps the emails here. Nothing is sent until you click Approve and send.</div></div>
   <h2>Ready to send<small>${p.length}</small></h2>` + lanes(p.map(r => ({k: 'rev_' + r.id, h: revCard(r, link)})), 'None waiting. Tap "Find finished jobs now".')
   + `<details class="handled"><summary>History (${done.length})</summary>${done.slice(0, 60).map(r => `<div class="card fade"><div class="row"><div class="t">${esc(r.number || '')} ${esc(r.name || '')}</div><span class="pill ${r.status === 'sent' ? 'g' : ''}">${esc(r.status)}</span></div><div class="s">${esc(r.customer || '')}${r.sentTo ? ' · to ' + esc(r.sentTo) : ''} · ${esc(String(r.sentAt || r.cancelledAt || '').slice(0, 10))}</div></div>`).join('')}</details>`; };
