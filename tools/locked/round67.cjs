@@ -2,7 +2,7 @@
 // R67-1. Synthetic actual owners only. Host executes; no real records, remote reads or pictures.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'../..');
-const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
 assert(read('RULES.md').includes('- R67-1 |'));
 const ledger=fs.readFileSync(path.join(root,'RULES.md'));
 const ledgerStart=ledger.indexOf(Buffer.from('- R67-1 |'));

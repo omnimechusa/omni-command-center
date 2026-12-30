@@ -3,7 +3,7 @@
 // Host runs this in addition to round67.cjs. Synthetic records and routed browser only.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'../..');
-const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n').replace(/\r\n/g,'\n');
 const extract=(file,start,end)=>{const s=read(file),a=s.indexOf(start),b=s.indexOf(end,a);assert(a>=0&&b>a,file+' owner boundaries');return s.slice(a,b);};
 const bonus=extract('cc-ui/finance.js','  async function bonusHistory56(){','  CCUI.monthPicker?.bind(document,\'bonus-history\'');
 const purchases=extract('app27.js',' const input27='," for(const area of ['construction','service'])V[area+'_leadtime']");

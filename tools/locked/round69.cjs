@@ -1,7 +1,7 @@
 'use strict';
 // Synthetic only. Every bid and quote card asks where it came from, and the lead log shows with counts by source.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
-const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),S=require('../../lib/lead-sources.js');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n'),S=require('../../lib/lead-sources.js');
 for(const id of ['R69-1','R69-2'])assert(read('RULES.md').includes('- '+id+' |'));
 const merged=S.merge({docs:{a:{source:'Unknown',setBy:'claude 1',_at:'3'},b:{source:'Referral',confirmed:true,setBy:'fixture-owner',_at:'5'}},sources:['Referral','Unknown']},{docs:{a:{source:'Social',_by:'fixture-mate',_at:'2'},b:{source:'Social',_by:'fixture-mate',_at:'4'},c:{source:'Social',_by:'fixture-mate',_at:'1'}}});
 assert.equal(merged.docs.a.source,'Social','a person beats a guess');assert.equal(merged.docs.b.source,'Referral','the newest answer from a person wins');assert.equal(merged.docs.c.confirmed,true);
