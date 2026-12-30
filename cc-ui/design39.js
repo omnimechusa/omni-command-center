@@ -461,7 +461,9 @@ if(!main.querySelector(':scope>.stats38')){
  window.CCRouteCache33?.invalidate();
  const renderBefore=render;
  render=async function(...args){
-  const key=cur.tab+'/'+sub();ui.suspendFrames(view,true);view.setAttribute('data-layout-pending55','');
+  const key=cur.tab+'/'+sub();ui.suspendFrames(view,true);
+  // R70-2: a page already on screen stays on screen while it checks for news.
+  if(key.replace('/','_')!==lastKey||!view.children.length||view.querySelector('.loading'))view.setAttribute('data-layout-pending55','');
   try{
    const ready=window.CCShellReady55?await window.CCShellReady55:true;if(!ready)return;
    const result=await renderBefore.apply(this,args);

@@ -243,14 +243,17 @@
   }
  }
  // R68: defer card construction itself, not just framing already-built DOM. No layout reads here.
- const salesLists68=new Map();let salesId68=0,salesTimer68=0;
+ const salesLists68=new Map();let salesTimer68=0;
+ // The marker's id comes from the cards still to draw. Same list, same page text, so a background refresh with nothing new repaints nothing.
+ const salesKey68=rows=>{let h=2166136261;const text=JSON.stringify(rows);for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(36)+'-'+rows.length;};
  function salesCards68(rows,draw,empty=''){
   if(!rows.length)return empty;
   if(typeof cur==='undefined'||cur.tab!=='sales')return rows.map(draw).join('');
   const first=rows.slice(0,6).map(draw).join('');
   if(rows.length<=6)return first;
-  const id=String(++salesId68),state={rows,draw,index:6,account:window.CCProfiles?.cacheKey};
-  salesLists68.set(id,state);
+  const id=salesKey68(rows);
+  salesLists68.delete(id);salesLists68.set(id,{rows,draw,index:6,account:window.CCProfiles?.cacheKey});
+  if(salesLists68.size>200)salesLists68.delete(salesLists68.keys().next().value);
   return first+'<template data-sales-list68="'+id+'" data-total55="'+(rows.length-6)+'"></template>';
  }
  function salesLanes68(rows,key,draw,empty){
@@ -267,8 +270,8 @@
   const host=document.getElementById('view');if(!host)return;
   const anchors=[...host.querySelectorAll('template[data-sales-list68]')];
   for(const anchor of anchors){
-   const state=anchor.salesState68||salesLists68.get(anchor.dataset.salesList68);if(!state)continue;
-   anchor.salesState68=state;salesLists68.delete(anchor.dataset.salesList68);
+   const saved=salesLists68.get(anchor.dataset.salesList68),state=anchor.salesState68||saved&&{...saved};if(!state)continue;
+   anchor.salesState68=state;
    if(state.account!==window.CCProfiles?.cacheKey||anchor.closest('details:not([open])'))continue;
    // Every insert restyles the whole page, so each batch is twice the last one. Under 40, where pageLists would split it.
    state.size=Math.min(36,(state.size||6)*2);
