@@ -31,7 +31,7 @@ async function base(browser,width){
   window.V=new Proxy({},{get:(o,k)=>o[k]||async function(){return '';}});window.store={values:{plPeriod56:'custom'},get(k,f){return Object.hasOwn(this.values,k)?this.values[k]:f;},set(k,v){this.values[k]=v;}};
   window.CCRouteCache33={invalidate(){}};window.view=document.getElementById('view');window.render=async()=>{view.innerHTML=await V.finance_pl();};
  });
- for(const css of ['cc-ui/core.css','cc-ui/design39.css'])await page.addStyleTag({content:read(css)});
+ for(const css of ['shell31.css','cc-ui/core.css','cc-ui/design39.css'])await page.addStyleTag({content:read(css)});
  await page.addScriptTag({content:read('cc-ui/core.js')});return page;
 }
 async function overflow(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no page overflow');}

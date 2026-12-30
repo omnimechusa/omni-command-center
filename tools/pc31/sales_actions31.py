@@ -3,7 +3,9 @@ import copy,datetime,json
 EDITORS={'lucas':'lucas.barker@omnimechusa.com','jack':'jack@omnimechusa.com'}
 FIELDS={'followups':{'status','step','next_date','snooze_until','custom_next','picks','skipped_steps','draft','last_touch','relationship','lost','updated_at','_at','_by','board_sent_steps','board_sends','force_follow'},
 'bids':{'status','section','stage','soldAt','crm','_at','_by','updated_at','updatedAt','hold_until','declineReason','not_bidding','notBidding','sent','sentAt','sent_date'},
-'outreach':{'status','outcome','draftUrl','sentAt'}}
+'outreach':{'status','outcome','draftUrl','sentAt'},
+'lead-sources':{'title','kind','source','detail'}}
+SOURCES={'Existing customer','GC bid invite','Bid site','Referral','Google or website','AI assistant','Vendor or rep','Social','Omni reached out','Phone or email, not stated'}
 
 def outreach_target(document,person,identity):
  parts=identity.split(':',2)
@@ -33,6 +35,8 @@ def validate(request,person):
     if not isinstance(outcome,dict)or set(outcome)!={'text','date'}or not all(isinstance(v,str)for v in outcome.values())or len(outcome['text'])>10000:raise ValueError('Daily Sales outcome')
     if outcome['date']:datetime.date.fromisoformat(outcome['date'])
    if any(not isinstance(patch[k],str)or len(patch[k])>2000 for k in ['draftUrl','sentAt']if k in patch):raise ValueError('Daily Sales mail receipt')
+  if collection=='lead-sources':
+   if any(not isinstance(v,str)or len(v)>300 for v in patch.values())or 'source'in patch and patch['source']not in SOURCES or patch.get('kind','bid')not in {'bid','service quote'}:raise ValueError('Lead source fields')
   for field,expected in op['before'].items():
    if not isinstance(expected,dict)or type(expected.get('exists'))is not bool or set(expected)-{'exists','value'} or expected['exists']!=('value'in expected):raise ValueError('Sales compare-and-save contract')
   for key,value in patch.items():
@@ -45,7 +49,7 @@ def validate(request,person):
 def change(document,request,person):
  collection=validate(request,person);result=copy.deepcopy(document);docs={}if collection=='outreach'else result.setdefault('docs',{})
  for op in request['operations']:
-  row=outreach_target(result,person,op['id'])if collection=='outreach'else docs.get(op['id'])
+  row=outreach_target(result,person,op['id'])if collection=='outreach'else docs.setdefault(op['id'],{})if collection=='lead-sources'else docs.get(op['id'])
   if not isinstance(row,dict)or row.get('_deleted'):raise ValueError('Sales item no longer exists')
   for field,expected in op['before'].items():
    if (field in row)!=expected['exists']or expected['exists']and row[field]!=expected['value']:raise ValueError('A newer Sales edit exists; refresh before retrying')

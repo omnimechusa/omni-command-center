@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),root=path.resolve(__dirname,'../..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
 const extract=(file,start,end)=>{const s=read(file),a=s.indexOf(start),b=s.indexOf(end,a);assert(a>=0&&b>a,file+' owner boundaries');return s.slice(a,b);};
 const bonus=extract('cc-ui/finance.js','  async function bonusHistory56(){','  CCUI.monthPicker?.bind(document,\'bonus-history\'');
-const purchases=extract('app27.js',' async function leadView27(area){'," for(const area of ['construction','service'])V[area+'_leadtime']");
+const purchases=extract('app27.js',' const input27='," for(const area of ['construction','service'])V[area+'_leadtime']");
 const results=extract('app31-results.js',' function section(title,list,done){',' async function poll(){');
 const allocation=extract('cc-ui/finance.js','  function bonusEligibility56(','  async function bonusHistory56(');
 assert.equal(crypto.createHash('sha256').update(allocation).digest('hex'),'b99b0ee09c423adddcdae6640e96eff2ea00a00e4994abeedd436c4e27f61cf6','quarterly allocation remains byte-identical');

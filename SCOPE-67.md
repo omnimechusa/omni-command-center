@@ -71,3 +71,7 @@ RULES.md prior bytes must remain exact. No git command or comparison against mai
 | Every remaining route | No intended difference | Host pending | Host pending |
 
 NOT ASKED FOR: no unrelated fixes.
+## Round 69 (same release): sources and the lead log
+- Marketing > Leads: `app34.js`, new `lib/lead-sources.js`. The lead log, counts by source and open bids without a source sit above the permanent lead list.
+- Source choice on every bid and service quote card: `lib/lead-sources.js`, `app18.js`, `cc-ui/design39.css`, `index.html`, `sw.js`.
+- Read access for the source file and the PC writer for team answers: `lib/profiles18.js`, `tools/pc31/sales_actions31.py` and its test.
