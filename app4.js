@@ -472,10 +472,10 @@ function useReviewLink59(){
 function consumeReviewApproval71(id){
   if(id!==review59.id)return false;
   const approved=review59.go&&!review59.skip;
-  review59.go=false;review59.skip=false;
-  const params=new URLSearchParams(location.hash.slice(1));params.delete('go');params.delete('skip');
+  review59.go=false;
+  const params=new URLSearchParams(location.hash.slice(1));params.delete('go');
   history.replaceState(null,'',location.pathname+location.search+'#'+params.toString());
-  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id,skip:false,go:false}));}catch{}
+  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id,skip:review59.skip,go:false}));}catch{}
   return approved;
 }
 const reviewOutside71=to=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)&&!/(?:^|@|\.)omnimechusa\.com$/i.test(to);
@@ -541,7 +541,7 @@ async function reviewAction59(d,b,skip,fromLink=false){
   const card=b?.closest('[data-review59]'),status=card?.querySelector('[data-review-status59]');
   let verify;
   if(!skip)verify=fromLink?CCUserSend26.reviewLink(d.id):CCUserSend26.reviewClick(b);
-  else {if(fromLink)consumeReviewApproval71(d.id);const epoch=CCProfiles.epoch;verify=()=>{CCProfiles.stable(epoch);if(!reviewOwner59())throw Error('Open the owner board again.');};}
+  else {const epoch=CCProfiles.epoch;verify=()=>{CCProfiles.stable(epoch);if(!reviewOwner59())throw Error('Open the owner board again.');};}
   // R71: even a repeated link must consume its URL action before the busy return.
   if(review59.busy.has(key))return;
   review59.busy.add(key);if(b)b.disabled=true;
@@ -552,7 +552,7 @@ async function reviewAction59(d,b,skip,fromLink=false){
     const fresh=await mRev(),r=[...fresh.reviews,...(fresh.delayed||[])].find(x=>x.id===d.id);verify();
     // Only a fresh foreground click may retry saving an accepted-mail receipt.
     const reason=reviewReady71(r);if(reason&&(fromLink||!review59.submitted.has(d.id)))throw Error(reason);
-    if(skip){if(review59.submitted.has(r.id))throw Error('This email was sent; finish its board update first.');await reviewClaim71(r.id,verify,token,'claim');claimed=true;await reviewClaim71(r.id,verify,token,'finish',{status:'cancelled',cancelledAt:new Date().toISOString()});verify();r.status='cancelled';}
+    if(skip){if(review59.submitted.has(r.id))throw Error('This email was sent; finish its board update first.');await dbUpdate('marketing','reviews',r.id,{status:'cancelled',cancelledAt:new Date().toISOString()});verify();r.status='cancelled';}
     else {
       const value=(key,fallback)=>fromLink?(fallback??''):(card?.querySelector('[data-mk="'+key+'_'+CSS.escape(r.id)+'"]')?.value??MK.typed[key+'_'+r.id]??fallback??'');
       const to=String(value('mrt',r.email)).trim(),subject=String(value('mrs',r.subject)).trim(),body=CCSignature.cleanBody(value('mrb',r.body));
@@ -563,16 +563,16 @@ async function reviewAction59(d,b,skip,fromLink=false){
       // A confirmed send whose board save failed can finish logging, never resend.
       let receipt=review59.submitted.get(r.id);
       if(!receipt){
-        await reviewClaim71(r.id,verify,token,'claim');claimed=true;verify();
+        if(fromLink){await reviewClaim71(r.id,verify,token,'claim');claimed=true;verify();}
         const draft=await gw('/me/messages',{method:'POST',body:{subject,toRecipients:[{emailAddress:{address:to}}],body:{contentType:'HTML',content:revHtml(body,fresh.link)}}},[CCOwner22.backup()?'Mail.ReadWrite.Shared':'Mail.ReadWrite'],'Preparing review email');verify();
         if(!draft?.id)throw Error('Outlook did not confirm the draft.');
-        await reviewClaim71(r.id,verify,token,'submitting');verify();
+        if(fromLink){await reviewClaim71(r.id,verify,token,'submitting');verify();}
         await CCUserSend26.submitDraft(draft.id,'review:'+CCProfiles.email+'|'+r.id,verify,true,()=>{sendStarted=true;});sendConfirmed=true;verify();
-        receipt={claimToken71:token,status:'sent',sentAt:new Date().toISOString(),sentTo:to,subject,body,sentFrom:'board',draftId:draft.id};review59.submitted.set(r.id,receipt);
+        receipt={status:'sent',sentAt:new Date().toISOString(),sentTo:to,subject,body,sentFrom:'board',draftId:draft.id};review59.submitted.set(r.id,receipt);
       }else sendConfirmed=true;
-      await reviewClaim71(r.id,verify,receipt.claimToken71||token,'finish',receipt);verify();r.status='sent';
+      if(fromLink)await reviewClaim71(r.id,verify,token,'finish',receipt);else await dbUpdate('marketing','reviews',r.id,receipt);verify();r.status='sent';
     }
-    if(fromLink){review59.result=skip?'Skipped this review.':'Sent to '+(r.contactName||r.firstName||r.email)+', '+(r.customer||'customer');review59.notice='';return;}
+    if(fromLink){review59.result='Sent to '+(r.contactName||r.firstName||r.email)+', '+(r.customer||'customer');review59.notice='';return;}
     reviewNext59(fresh.reviews);await render();
   }catch(error){
     const message=(sendConfirmed?'Outlook accepted the email. The board update needs saving; do not send again. ':sendStarted?'Send outcome needs checking in Outlook before trying again. ':'')+error.message;
@@ -593,7 +593,7 @@ X.mrevlink = async () => { const v = ((document.getElementById('mrl') || {}).val
 X.mrevfind = async () => { await qAdd('fix', 'mk_revfind_' + Date.now(), 'Find review requests', REVFIND, {proj: 'AI Branding/Online Presence Optimization'}); };
 V.marketing_reviews = async () => {
   if(review59.id!==null&&reviewOwner59()){
-    if(review59.go||review59.skip)try{await reviewAction59({id:review59.id},null,review59.skip,true);}catch(error){consumeReviewApproval71(review59.id);review59.notice=error.message;}
+    if(review59.go&&!review59.skip)try{await reviewAction59({id:review59.id},null,false,true);}catch(error){consumeReviewApproval71(review59.id);review59.notice=error.message;}
     if(review59.result)return '<p role="status">'+esc(review59.result)+'</p><button class="btn" data-x="mrevall59">Close</button>';
     const all='<button class="btn" data-x="mrevall59">Show all</button>';
     if(!account)return '<p>Sign in first to open this review.</p>'+all;
