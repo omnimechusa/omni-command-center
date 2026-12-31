@@ -450,25 +450,58 @@ function revHtml(body, Lk) { body = CCSignature.cleanBody(body); if (Lk && !body
   return `<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:12pt;color:#000">` + body.split(/\n{2,}/).map(pp => pp.trim() === '{{REVIEW_LINK}}' || (Lk && pp.trim() === Lk) ? btn : `<p style="${mailBodyStyle};margin:0 0 12px">` + esc(pp).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0B6B2F">$1</a>') + '</p>').join('') + revSigHtml() + `</div>`; }
 async function mRev() { const [rv, st] = await Promise.all([dbLoad('marketing', 'reviews', 5), dbLoad('marketing', 'settings', 30).catch(() => ({docs: {}}))]); return {reviews: docsOf(rv), link: String(((st.docs || {}).main || {}).reviewLink || '').trim()}; }
 // R59: hashes contain opaque row ids only; keep the pending id across Microsoft sign-in.
-const review59={id:null,skip:false,notice:'',busy:new Set(),submitted:new Map()};
+const review59={id:null,skip:false,go:false,notice:'',result:'',busy:new Set(),submitted:new Map()};
 const reviewOwner59=()=>CCProfiles.owner()&&CCOwner22.boardIdentity()===CCSignature.mailbox;
 function captureReviewLink59(){
   const params=new URLSearchParams(location.hash.slice(1));
   if(!params.has('review'))return;
-  review59.id=params.get('review');review59.skip=params.get('skip')==='1';review59.notice='';review59.routed=null;
-  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id:review59.id,skip:review59.skip}));}catch{}
+  review59.id=params.get('review');review59.skip=params.get('skip')==='1';review59.go=params.get('go')==='1';review59.notice='';review59.result='';review59.routed=null;
+  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id:review59.id,skip:review59.skip,go:review59.go}));}catch{}
 }
 function useReviewLink59(){
   if(!account)return false;
-  if(review59.id===null)try{const saved=JSON.parse(sessionStorage.getItem('omni.reviewLink59')||'null');if(saved&&typeof saved.id==='string'){review59.id=saved.id;review59.skip=saved.skip===true;}}catch{}
+  if(review59.id===null)try{const saved=JSON.parse(sessionStorage.getItem('omni.reviewLink59')||'null');if(saved&&typeof saved.id==='string'){review59.id=saved.id;review59.skip=saved.skip===true;review59.go=saved.go===true;}}catch{}
   if(review59.id===null)return false;
-  if(!reviewOwner59()){review59.id=null;review59.routed=null;try{sessionStorage.removeItem('omni.reviewLink59');}catch{}return false;}
+  if(!reviewOwner59()){consumeReviewApproval71(review59.id);sheet('<p>Sign in as the owner on the owner board to approve this review.</p>');review59.id=null;review59.routed=null;try{sessionStorage.removeItem('omni.reviewLink59');}catch{}return false;}
   // Apply once per addressed link, so ordinary navigation still works.
   if(review59.routed===review59.id)return false;
   review59.routed=review59.id;cur.tab='marketing';cur.sub.marketing='reviews';return true;
 }
+// R71: the addressed action is approval, retained only until an account is known.
+// replaceState happens synchronously before any draft, claim or send request.
+function consumeReviewApproval71(id){
+  if(id!==review59.id)return false;
+  const approved=review59.go&&!review59.skip;
+  review59.go=false;review59.skip=false;
+  const params=new URLSearchParams(location.hash.slice(1));params.delete('go');params.delete('skip');
+  history.replaceState(null,'',location.pathname+location.search+'#'+params.toString());
+  try{sessionStorage.setItem('omni.reviewLink59',JSON.stringify({id,skip:false,go:false}));}catch{}
+  return approved;
+}
+const reviewOutside71=to=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)&&!/(?:^|@|\.)omnimechusa\.com$/i.test(to);
+function reviewReady71(r){
+  if(!r)return 'This review is missing.';
+  if(r.status!=='proposed'||r.sentAt||r.sentTo)return r.status==='sent'||r.sentAt||r.sentTo?'This review was already sent.':'This review was already skipped or handled.';
+  if(r.sendClaim71)return 'This review is already being handled. Check Outlook before trying again.';
+  return '';
+}
+// Use the existing conditional-write/read-back owner on the existing review file.
+// A submitting claim never expires: an ambiguous Outlook outcome needs human inspection.
+async function reviewClaim71(id,verify,token,phase,patch){
+  return CCOwnerRequests27.update(board('marketing/reviews.json'),doc=>{
+    verify();const r=doc.docs?.[id];
+    if(phase==='claim'){const reason=reviewReady71(r);if(reason)throw Error(reason);r.sendClaim71={token,phase:'claimed'};}
+    else {
+      if(r?.sendClaim71?.token!==token)throw Error('This review changed. Open it again.');
+      if(phase==='release')r.sendClaim71=null;
+      else if(phase==='finish'){if(r.sendClaim71.phase==='finished')return null;Object.assign(r,patch);r.sendClaim71={token,phase:'finished'};}
+      else {if(r.status!=='proposed'||r.sentAt)throw Error('This review was already handled.');r.sendClaim71={token,phase};}
+    }
+    doc.updatedAt=new Date().toISOString();return doc;
+  });
+}
 function reviewAll59(){
-  review59.id=null;review59.routed=null;review59.notice='';
+  review59.id=null;review59.routed=null;review59.notice='';review59.result='';review59.go=false;review59.skip=false;
   try{sessionStorage.removeItem('omni.reviewLink59');}catch{}
   if(new URLSearchParams(location.hash.slice(1)).has('review'))history.replaceState(null,'',location.pathname+location.search);
 }
@@ -502,42 +535,49 @@ function revCard(r, link) {
 }
 X.mrevedit59=(d,b)=>{b.closest('[data-review59]')?.querySelector('textarea')?.focus();};
 X.mrevall59=()=>{reviewAll59();window.CCRouteCache33?.invalidate();render();};
-async function reviewAction59(d,b,skip){
+async function reviewAction59(d,b,skip,fromLink=false){
   if(!reviewOwner59()||!isTomMailbox())throw Error('Sign in as Tom on the owner board first.');
-  const key=CCProfiles.epoch+':'+d.id;if(review59.busy.has(key)||b?.disabled)return;
+  const key=CCProfiles.epoch+':'+d.id;if(b?.disabled||(!fromLink&&review59.busy.has(key)))return;
   const card=b?.closest('[data-review59]'),status=card?.querySelector('[data-review-status59]');
   let verify;
-  if(!skip)verify=CCUserSend26.reviewClick(b);
-  else {const epoch=CCProfiles.epoch;verify=()=>{CCProfiles.stable(epoch);if(!reviewOwner59())throw Error('Open the owner board again.');};}
+  if(!skip)verify=fromLink?CCUserSend26.reviewLink(d.id):CCUserSend26.reviewClick(b);
+  else {if(fromLink)consumeReviewApproval71(d.id);const epoch=CCProfiles.epoch;verify=()=>{CCProfiles.stable(epoch);if(!reviewOwner59())throw Error('Open the owner board again.');};}
+  // R71: even a repeated link must consume its URL action before the busy return.
+  if(review59.busy.has(key))return;
   review59.busy.add(key);if(b)b.disabled=true;
-  let sendStarted=false,sendConfirmed=false;
+  let sendStarted=false,sendConfirmed=false,claimed=false;const token=crypto.randomUUID();
   try{
     // Bypass the short read cache before deciding if this row may be acted on.
     delete mem['db.marketing.reviews'];
     const fresh=await mRev(),r=[...fresh.reviews,...(fresh.delayed||[])].find(x=>x.id===d.id);verify();
-    if(!r||r.status!=='proposed')throw Error(!r?'This review is missing.':r.status==='sent'?'This review was already sent.':'This review was already skipped or handled.');
-    if(skip){if(review59.submitted.has(r.id))throw Error('This email was sent; finish its board update first.');await dbUpdate('marketing','reviews',r.id,{status:'cancelled',cancelledAt:new Date().toISOString()});verify();r.status='cancelled';}
+    // Only a fresh foreground click may retry saving an accepted-mail receipt.
+    const reason=reviewReady71(r);if(reason&&(fromLink||!review59.submitted.has(d.id)))throw Error(reason);
+    if(skip){if(review59.submitted.has(r.id))throw Error('This email was sent; finish its board update first.');await reviewClaim71(r.id,verify,token,'claim');claimed=true;await reviewClaim71(r.id,verify,token,'finish',{status:'cancelled',cancelledAt:new Date().toISOString()});verify();r.status='cancelled';}
     else {
-      const value=(key,fallback)=>card?.querySelector('[data-mk="'+key+'_'+CSS.escape(r.id)+'"]')?.value??MK.typed[key+'_'+r.id]??fallback??'';
+      const value=(key,fallback)=>fromLink?(fallback??''):(card?.querySelector('[data-mk="'+key+'_'+CSS.escape(r.id)+'"]')?.value??MK.typed[key+'_'+r.id]??fallback??'');
       const to=String(value('mrt',r.email)).trim(),subject=String(value('mrs',r.subject)).trim(),body=CCSignature.cleanBody(value('mrb',r.body));
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))throw Error('Check the To address.');
+      if(!reviewOutside71(to))throw Error('Add a valid outside email address.');
       if(!subject||!body.trim())throw Error('Enter a subject and message.');
       if(!/^https:\/\//i.test(fresh.link))throw Error('Add the HTTPS Google review link first.');
       if(!await tomSignature.load())throw Error('Outlook signature unavailable.');verify();
       // A confirmed send whose board save failed can finish logging, never resend.
       let receipt=review59.submitted.get(r.id);
       if(!receipt){
+        await reviewClaim71(r.id,verify,token,'claim');claimed=true;verify();
         const draft=await gw('/me/messages',{method:'POST',body:{subject,toRecipients:[{emailAddress:{address:to}}],body:{contentType:'HTML',content:revHtml(body,fresh.link)}}},[CCOwner22.backup()?'Mail.ReadWrite.Shared':'Mail.ReadWrite'],'Preparing review email');verify();
         if(!draft?.id)throw Error('Outlook did not confirm the draft.');
+        await reviewClaim71(r.id,verify,token,'submitting');verify();
         await CCUserSend26.submitDraft(draft.id,'review:'+CCProfiles.email+'|'+r.id,verify,true,()=>{sendStarted=true;});sendConfirmed=true;verify();
-        receipt={status:'sent',sentAt:new Date().toISOString(),sentTo:to,subject,body,sentFrom:'board',draftId:draft.id};review59.submitted.set(r.id,receipt);
+        receipt={claimToken71:token,status:'sent',sentAt:new Date().toISOString(),sentTo:to,subject,body,sentFrom:'board',draftId:draft.id};review59.submitted.set(r.id,receipt);
       }else sendConfirmed=true;
-      await dbUpdate('marketing','reviews',r.id,receipt);verify();r.status='sent';
+      await reviewClaim71(r.id,verify,receipt.claimToken71||token,'finish',receipt);verify();r.status='sent';
     }
+    if(fromLink){review59.result=skip?'Skipped this review.':'Sent to '+(r.contactName||r.firstName||r.email)+', '+(r.customer||'customer');review59.notice='';return;}
     reviewNext59(fresh.reviews);await render();
   }catch(error){
     const message=(sendConfirmed?'Outlook accepted the email. The board update needs saving; do not send again. ':sendStarted?'Send outcome needs checking in Outlook before trying again. ':'')+error.message;
-    if(status)status.textContent=message;else toast(message);
+    if(claimed&&!sendStarted&&!sendConfirmed)try{await reviewClaim71(d.id,verify,token,'release');}catch{}
+    if(fromLink)review59.notice=message;else if(status)status.textContent=message;else toast(message);
     if(b)b.disabled=sendStarted&&!sendConfirmed;
   }finally{review59.busy.delete(key);}
 }
@@ -553,13 +593,15 @@ X.mrevlink = async () => { const v = ((document.getElementById('mrl') || {}).val
 X.mrevfind = async () => { await qAdd('fix', 'mk_revfind_' + Date.now(), 'Find review requests', REVFIND, {proj: 'AI Branding/Online Presence Optimization'}); };
 V.marketing_reviews = async () => {
   if(review59.id!==null&&reviewOwner59()){
+    if(review59.go||review59.skip)try{await reviewAction59({id:review59.id},null,review59.skip,true);}catch(error){consumeReviewApproval71(review59.id);review59.notice=error.message;}
+    if(review59.result)return '<p role="status">'+esc(review59.result)+'</p><button class="btn" data-x="mrevall59">Close</button>';
     const all='<button class="btn" data-x="mrevall59">Show all</button>';
     if(!account)return '<p>Sign in first to open this review.</p>'+all;
     const {reviews,delayed=[],link}=await mRev(),r=[...reviews,...delayed].find(row=>row.id===review59.id);
     const left=reviews.filter(row=>row.status==='proposed'&&!review59.submitted.has(row.id)).length;
     if(!r||r.status!=='proposed')return '<p>'+esc(review59.notice||(!r?'This review is missing.':r.status==='sent'?'This review was already sent.':'This review was already skipped or handled.'))+'</p>'+all;
     await tomSignature.load().catch(()=>{});
-    return revCard(r,link)+'<p>'+left+' left</p>'+all;
+    return (review59.notice?'<p role="status">'+esc(review59.notice)+'</p>':'')+revCard(r,link)+'<p>'+left+' left</p>'+all;
   }
   if (isTomMailbox()) await tomSignature.load().catch(() => {}); const {reviews, link} = await mRev(); await loadSunk(); const p = reviews.filter(r => r.status === 'proposed'), done = reviews.filter(r => r.status !== 'proposed').sort((a, b) => String(b.sentAt || b.cancelledAt || '').localeCompare(String(a.sentAt || a.cancelledAt || '')));
   BADGE.marketing_reviews = p.filter(r => !isSunk('rev_' + r.id)).length;
