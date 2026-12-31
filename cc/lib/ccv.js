@@ -2,7 +2,7 @@
    A view = cc/<name>/view.html + view.css + view.js, all owned and edited here. It draws inside its own root (so its styles
    can't leak), is kept alive across renders, and reads the shared SharePoint database (SPDB / CC.ccDirect). */
 (function(){
-const VER="201",DEF={},LIVE={},LOADING={};
+const VER="202",DEF={},LIVE={},LOADING={};
 const get=p=>new Promise(res=>{const x=new XMLHttpRequest();x.open("GET",p+"?v="+VER);x.onload=()=>res(x.status<300?x.responseText:null);x.onerror=()=>res(null);x.send()});
 const script=p=>LOADING[p]||(LOADING[p]=new Promise(res=>{const s=document.createElement("script");s.src=p+"?v="+VER;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)}));
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -37,6 +37,6 @@ window.CCV={ver:VER,define(n,f){DEF[n]=f},live:n=>LIVE[n],open,
  go(name,tab){const M=LIVE[name];if(M&&M.host.isConnected){M.go(tab);return true}return false},
  call(name,fn,...a){const M=LIVE[name];if(M&&typeof M[fn]=="function"){try{return M[fn](...a)}catch(e){console.warn(e)}}return false}};
 function scan(){document.querySelectorAll("#view .ccview").forEach(attach)}
-function boot(){const m=document.getElementById("view");if(!m)return setTimeout(boot,201);new MutationObserver(scan).observe(m,{childList:true,subtree:true});scan()}
+function boot(){const m=document.getElementById("view");if(!m)return setTimeout(boot,202);new MutationObserver(scan).observe(m,{childList:true,subtree:true});scan()}
 boot();
 })();

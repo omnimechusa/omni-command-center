@@ -227,11 +227,19 @@ dash.draw('nb-list', (el) => {
   const intentionalRows=allRows.filter(intentional);if(intentionalRows.length){const fold=E('details','intentional-nonbilling31'),summary=E('summary',null,'Intentionally non-billable warranty / marketing work');fold.append(summary,E('p',null,'Billing is not expected on these jobs. Recorded hours remain visible here for cost review.'));for(const r of intentionalRows)fold.append(E('p',null,r.department+' · '+r.reason+' · '+OSC.fmt(r.hours,'h')+' hours'));el.append(fold);}
   const per = (dep) => {
     const K = (OSC.NB[dep] || {}).cards || {};
-    let L = rows.filter((r) => r.department === dep);
+    // R71: PTO/Holiday are already in field hours. Project their reasons only,
+    // preferring a supplied Total over its component parts to avoid duplicates.
+    const special=r=>r.reason==='PTO'||r.reason==='Holiday';
+    const paid=['PTO','Holiday'].flatMap(reason=>{
+      const found=rows.filter(r=>r.department===dep&&r.reason===reason);
+      const totals=found.filter(r=>!r.part||r.part==='Total'),chosen=totals.length?totals:found;
+      return chosen.length?[{department:dep,part:'Total',reason,hours:d3.sum(chosen,r=>+r.hours)}]:[];
+    });
+    let L = rows.filter((r) => r.department === dep&&!special(r));
     if (dep.endsWith('Service')) { const p = L.filter((r) => r.part && r.part !== 'Total'); if (p.length) L = p; }
     const key = (r) => (r.part && r.part !== 'Total' ? r.part : '') + '|' + r.reason;
     L = L.map((r) => ({ r, k: key(r), h: +r.hours, c: K[key(r)] })).sort((a, b) => (!!(a.c && a.c.low) - !!(b.c && b.c.low)) || b.h - a.h);
-    return L;
+    return L.concat(paid.map(r=>({r,k:'|'+r.reason,h:+r.hours,c:null})));
   };
   el.appendChild(E('h3', 't3h', '3 biggest items to work on — every department'));
   for (const dep of OSC.DEPTS) {
